@@ -1,0 +1,177 @@
+# Test Depth — Design Findings v0.3 (supersedes conflicting details in the v0.1/v0.2 docs)
+
+**Librarian type:** rules
+**Status:** DRAFT for sign-off (design Stage D0/D1). Not code. Written 2026-12-12.
+
+> Precedence: where this file conflicts with the Design Bible or the v0.2 files, **this file wins**. The older files are left unedited as the idea quarry (per `project-guide.md` §3). Items marked **[PROPOSED]** are my suggestions awaiting your approval; everything else is your stated decision.
+
+---
+
+## 1. Decision record (from the 2026-12-12 answers)
+
+| # | Decision | Source |
+|---|---|---|
+| 1 | **Spine**: the spy hunt starts the game; trade, jobs and careers fund and shape the ship; the true goal is freeing humanity from manufactured war and misery. | User |
+| 2 | **The game is nearly endless** (sandbox between Resets). The spy case is the *starter task*, not the whole game. | User |
+| 3 | **Player is the Captain**, sent by Haldmark Command to learn about the Demons and how to fight them, told to blend in with ordinary spacefarers. Command liaisons and government intermediaries hand out "real" jobs. | User |
+| 4 | **Complete Reset**: credits, cargo, parts, upgrades are all lost. No Strongbox. | User |
+| 5 | **The player discovers the Loop at the first Reset; the player's character does not** (the character keeps no memory). | User |
+| 6 | **Exposure mechanic approved**: passengers for rescue, defection, witness and extraction jobs. Hired specialists are allowed (e.g. a mercenary for assassin work). **The Ship Mind, once discovered, can serve as the crew's hacker.** | User |
+| 7 | **The LLM is required for free text** (8 GB GPU requirement stands); chips and authored text always work underneath. | User (10.1) |
+| 8 | **Start small and grow**: scale ladder in §6. | User asks, I recommend |
+| 9 | **Team**: you and me, part time. | User |
+| 10 | **Static location images; interactive maps** at galaxy, system and location levels; every location has a main image, a text box, optionally a terminal and a menu system. | User |
+| 11 | **Slice uses 4 crew.** | User |
+| 12 | **Careers**: available jobs and the way the game develops follow the player's previous choices and demonstrated skills (§4). | User |
+| 13 | **Demons are drawn to human suffering, not warmth.** | User correction |
+| 14 | **Parasites** control world leaders under the Demons. The **harmonic pulse** is the true ending (§3). | User |
+| 15 | On a dive the player *may* investigate (talk to crew, fix things, search the AI's logs) but **it is never enforced unless the storyline calls for it.** | User |
+| 16 | The Demons stay central to the story. | User |
+
+---
+
+## 2. Cosmology corrections (the "warmth" rule is wrong)
+
+The v0.2 cosmology rule 3 ("They respond to warmth... Heat... draw their attention") and everything built on it is **superseded**.
+
+| Old (v0.2) | New |
+|---|---|
+| Rule 3: Demons respond to heat, desire, waking minds and loud signals. | **Rule 3': Demons are drawn to human suffering.** They cultivate it: war, famine, debt, fear. Manufactured misery is their food and the reason for the endless wars. |
+| Attention rises with heat flares, signal bursts, awakening, Moon contact. | **Attention [PROPOSED]** rises with (a) the player *reducing* suffering at scale (ending a siege, feeding a famine, breaking the war's stalemate): the Demons see a threat to the harvest; (b) Ship Mind awakening events; (c) Moon contact; (d) exposing parasites. Heat flares no longer feed Attention. |
+| Combine hunters track heat flares; Demons smell them. | Hunters still track heat flares (a mechanical, human-scale threat). The Demons do not. **Heat and Attention are now separate clocks**, which also helps meter overload (C11). |
+| Rule 5: Moons "went cold" because cold fusion hides from Demons. | **[PROPOSED]** "Cold" is both literal (resonance power, no waste heat) and a *choice not to feel*. The Moons suppressed their own suffering to stop being a door for the Demons, and it cost them something they now regret. Resonance power's lack of waste heat is a safety measure against the human hunters, not the Demons. |
+| Rule 6: the Moons banned sentient AI because a waking mind is a warm mind. | **[PROPOSED]** The ban exists because *a mind that can suffer is food and a door*. A waking AI can suffer, so it can be farmed or hosted by the Demons' parasites. The Ship Mind is both the thing the Moons fear and the only mind that can carry memory across Resets. This keeps the irony and gives the Ship Mind a moral choice: to feel (and risk it) or stay cold. |
+| Staying-under heat link to Demons. | The heat gauge keeps its job as the dive/surface clock and as the hunter clock. Its metaphor (warmth = feeling) is kept in the writing, not in the rules. |
+
+**Open check (Q-F1 in §7):** do you accept the proposed Moon motive ("cold = chose not to feel") and the proposed Attention drivers?
+
+### 2.1 Parasites are constant; what varies is the infection map
+Parasite-controlled leaders are now the *canonical* reality, not one Truth among six. Consequences:
+- **T2 ("no demons, mundane corporate") is dropped**: it contradicts the Demons being constant. T4, T5 and T6 are absorbed: T4 (Moons engineered the war) is dropped; T5 (the ship is a Moon relic) becomes a Ship Mind origin variant; T6 is the default reality.
+- **What re-rolls each Loop (the "Truth" variable):** *which* leaders are hosts, how deep the parasites are in Haldmark's own command (the old T3), and which handler contacts you.
+- Constant: the parasites exist, they answer to the Demons, and the harmonic kills them.
+- Old "210 seeds" arithmetic is void. New variability budget is computed in D3.
+
+### 2.2 The true ending: the Harmonic [PROPOSED shape]
+1. The ship reaches **Hearth** (resonance), **Ledger** (time), **Warden** (permission to stay under), and learns the harmonic from the **Mirror** (language/protocol). **Hollow** is the twist.
+2. The ship, now able to stay under, travels the web and **releases the harmonic over each planet** (a chain of anchor/"chord" worlds, then the rest). The harmonic kills the parasites and frees the leaders.
+3. The Demons detect the threat and **Reset** the timeline to stop it. **The Moons answer with a cosmic pulse** that intervenes across the Reset, so the harmonic survives it. The ship, partly outside time, is the witness.
+4. Humanity is free. (Ending variants: Seal, Ascension, Bargain etc. from 02 §9 remain as lesser or alternative endings.)
+
+Gameplay shape: a late-game **campaign of releases**, each chord world needing its own preparation (a job arc), with Attention rising with every release and the Reset threshold as the pressure. Design in D4.
+
+---
+
+## 3. Structure of play (how "nearly endless" works)
+
+| Phase | What it is | Rough length (design target, unverified) |
+|---|---|---|
+| **Prologue** | Yard Night, the Event, the Escape, the Note (Bible §5.3), now with the player as Captain on a Command mission. Doubles as the tutorial. | 20–30 min |
+| **Act I: The Spy** | A closed starter case: someone aboard is selling the ship out. Funded by early jobs. Gives purpose while the player builds ship and reputation. | 4–6 h |
+| **Sandbox (the Long Patrol)** | Jobs, careers, trade, exploration, Command missions, Moon rumours. The spy is solved or faded; new threats (plants among recruits, rival crews, hunters) keep the crew puzzle alive. | open-ended |
+| **Reset** | Triggered by Attention max, a Threshold, or ship loss. Everything but the persistent set is lost. | first Reset around 12–20 h |
+| **Later Loops** | Faster opening, knowledge as progression, Moon Trust carries. | 6–12 h each |
+| **The Harmonic campaign** | The true ending (§2.2). | 8–15 h |
+
+The old "Loop pacing" table in 02 §3.6 and the 4–6-Loop assumption are replaced by this. The game does not end until the player chooses an ending; after the true ending a free sandbox may continue.
+
+**Persistence set (unchanged except Strongbox removed):** Ship Log, Ship Mind level, Moon Trust, Recall charges. **Resets:** everything else, including career Renown (the character forgets). **[PROPOSED]** Contacts' names and locations stay in the Log as *knowledge* so the player can find them again; the contacts themselves don't remember.
+
+**Spy per Loop [PROPOSED]:** in Loop 1 there is always a spy. In later Loops the director rolls whether a traitor exists (about half the time), and recruits hired from ports can be plants. This keeps the investigation as an occasional return, not a mandatory chore every Loop.
+
+---
+
+## 4. Careers: jobs that follow what you are good at
+
+You want the board to reflect previous choices and developing skills, the way a D&D warrior becomes a sell-sword or a thief becomes an assassin.
+
+### 4.1 Seven tracks
+Each track has **Renown 0–5**, raised by completing jobs of that kind (more for harder, cleaner or tighter-deadline jobs; reduced by failures and fallout).
+
+| Track | Typical jobs | Early (R1) | Mid (R3) | Late (R5) |
+|---|---|---|---|---|
+| **Trader** | Buy/sell runs, price arbitrage | Spot trades | Standing contracts, market tips | Cartel offers, market-moving deals |
+| **Courier** | Sealed packages, deadlines | Parcels | Diplomatic pouches | State secrets, Command couriers |
+| **Transporter** | Rescue, defectors, witnesses (Exposure) | Rescues | Extractions | High-value defections |
+| **Smuggler** | Contraband, blockade running | Small runs | Syndicate contacts | Blockade arcs |
+| **Explorer** | Survey, relics, salvage | Surveys | Relic sites | Moon pilgrimage routes |
+| **Spy / Hacker** | Plant, copy, intercept transmissions, note troop movements | Observation | Intercepts, ledger copies | Corporate and government secrets (needs the Ship Mind or a hacker aboard) |
+| **Mercenary / Assassin** | Hits, boardings, strikes | Escorts, strikes | Targeted removals (needs a mercenary aboard) | Contract killings with major consequences (see §4.4) |
+
+### 4.2 Branching
+Combinations of Renown open **branch invitations**, e.g. Courier 3 + Smuggler 2 -> *Runner* offers; Spy 3 + Mercenary 2 -> *Black-bag* contracts; Explorer 3 + Transporter 2 -> *Pathfinder* work. A branch is a new job family and a new patron type, not a class lock.
+
+### 4.3 How it plugs into the existing job director (03 §5.4)
+- The storyteller weights job templates by the player's **Renown vector**: about 60% on-career, 25% adjacent, 15% wildcard (so the player is offered, but never trapped).
+- Higher Renown unlocks *tiers* (pay, secrecy, risk, arc availability) and patrons who remember you.
+- Command's **Mandate jobs** (from Haldmark liaisons) are always present, ignore careers, and push the storyline (learn about the Demons). Liaisons may be compromised by parasites (variable per Loop).
+
+### 4.4 Crew development
+- Each crew member has 3–5 skills that grow with use (the person who does the work improves). Crew also have **roles** that unlock jobs: a hacker enables hacking jobs, a mercenary enables assassin jobs.
+- The **Ship Mind as hacker** unlocks at Level 2 (Speaking) or when discovered by the crew; it becomes the strongest Spy/Hacker asset and a point of crew tension.
+- Moral weight (Bible §12) stays: assassin and piracy jobs have witnesses, rumours and reputation consequences; some patrons and crew refuse such work.
+
+---
+
+## 5. Inconsistencies resolved
+
+| # | Item | Resolution |
+|---|---|---|
+| C1 | Broken cross-references; two Status lines | The v0.2 file names map as below. Doc references to `00_README`, `01_`–`05_` are read through this table. |
+| C2 | Truths vs. Demons | §2.1. Parasites constant; infection map and Haldmark compromise vary. T2 dropped. |
+| C3 | Player role vs. authority | Player is the **Captain** on a Command mission. Rauth becomes **First Officer** (still can be the spy). Mutiny, accusation and "kill the spy" now all make sense. |
+| C4 | Loop erases the economy | Accepted by design. Mitigations: Loop 2+ opens with a "Fast Opening" (known cast, starting loan), knowledge shortcuts (Log) and faster early jobs. To be paper-tested in D8. |
+| C5 | Loop vs. spy pillar | Spy hunt is the Act I starter; later Loops roll a traitor about half the time and plants arrive via recruits. The Log stores *methods and tells*, not identities. |
+| C6 | Marsh's tell | Marsh's spy tell becomes **"keeps unlogged trips to the cold locker"** (a physical/telemetry tell). "Knows things before they happen" stays as her lore trait (time-exposure), not a tell. |
+| C7 | Staying under kills the dive rhythm | Late-game clock becomes: (a) **outside time skipped** (prices and borders move), (b) Attention, (c) the Warden's conditions, (d) the Harmonic release schedule. Dive/surface remains the core until Stage 3. |
+| C8 | Passengers | Exposure mechanic approved. Quest seeds 25, 53, 65 (Bible §8.5) are now legal: passengers pay Exposure. Standard fare passengers stay unavailable. |
+| C9 | Factions and anchors | **Canonical powers = 04 §5.1 (12 powers) + overlays (Combine, Syndicates, Cold Choir shrines, Salvage Fleets).** Bible §4.1 maps: Haldmark -> Haldmark Union; Combine -> overlay; Free Ports -> Free Ports League; Tidal Reach, Verdant Compact, Foundry Houses unchanged; Syndicates -> overlay; Cold Choir -> enclaves and shrines; Quiet -> Moon anchors; Salvage Fleets -> overlay. **Anchors: about 5% of systems (about 150 at 3,000), hand-authored, never re-rolled.** The "few hundred" in 02 is replaced. |
+| C10 | Sister ships | **Lost in every Loop (constant).** Feature 19 changes to: a *wreck* or log of a sister ship may be found (different dead crew each Loop), never a survivor. |
+| C11 | Meter overload | See §5.1. |
+| C12 | Time granularity | **One clock:** 1 day = 4 watches. Ship events and the crew ledger run per watch; economy, jobs and dives run per day. |
+| C13 | Leaving the ship | The Captain leaves by the boat, scene by scene, never free-roam. Relic sections and station rooms are scene pages. |
+| C14 | AI helper from the start | Level 0 "Instrument" is a terse status console, not a character. The "Ask the Ship" mode is hidden until Level 2. |
+| C15 | Infected handler | Allowed: the Combine's top ranks are parasite hosts. Handler options remain. |
+| C16 | Store/platform | Undecided; flagged in the tech doc. |
+| (new) | Sentence "no surveillance cameras" and Ship Mind as witness | Retained; the Ship Mind's telemetry is the in-fiction evidence source. |
+
+**File name map:** 00_README = `Test Depth  Index, Decision Log and Open Questions.md`; 01 = `Test Depth Design Bible.md`; 02 = `Test Depth  Cosmology, Reset Loop and Plot (v0.2).md`; 03 = `Test Depth  Economy, Jobs and Money (v0.2).md`; 04 = `Test Depth  Galaxy Generation and Nations (v0.2).md`; 05 = `Test Depth  Interface and 8 GB GPU Budget (v0.2).md`.
+
+### 5.1 Meter consolidation [PROPOSED]
+| Group | Player sees | Hidden director variables |
+|---|---|---|
+| Ship | Heat, Hull, Gas, Power, Rations, Air (combined "Supplies"), Hold | Noise (scene-only), Fuel/Charge |
+| Threat | **Pursuit** (hunters), **Attention** (Demons; hidden until the first Reset) | Leak (feeds Pursuit, shown only as evidence), Neglect (director only), Exposure (shown only while a passenger is aboard) |
+| Crew | Morale, Trust (per crew) | Fear, Loyalty, Suspicion matrix, Secret exposure |
+| World | Reputation per bloc, Renown per career | Front control, market state |
+| Plot | Moon Trust, Ship Mind level, Loop number | Truth map, handler, spy |
+
+---
+
+## 6. Scale ladder (answers 8.2)
+
+I recommend keeping "thousands" as the long-term architecture and growing through tiers. Because the generator is seeded and deterministic, adding systems costs mainly art, writing and testing, not engineering.
+
+| Tier | Systems | Anchors | Purpose |
+|---|---|---|---|
+| **Slice** | ~40 (one region, 3–4 powers) | ~12 | A complete small game: Act I plus a short sandbox |
+| **Alpha** | ~150 | ~30 | Full careers, two Moons reachable |
+| **Beta** | ~400 | ~60 | First full Loop cycle and Harmonic prototype |
+| **Release** | ~1,000 | ~100 | Everything shipping |
+| **Post-release / architecture limit** | 3,000+ | ~150 | Growth by updates, region packs |
+
+---
+
+## 7. New open questions arising from this round
+
+| # | Question | Recommended |
+|---|---|---|
+| F1 | Accept the proposed Moon motive ("cold" = chose not to feel) and Attention drivers (§2)? | Yes |
+| F2 | Do contacts' names carry over as Log knowledge after a Reset (§3)? | Yes |
+| F3 | Spy exists in about half of later Loops, and recruits can be plants? | Yes |
+| F4 | Does the Captain have a name, a record and a background, and did Command pick them for a reason? (a hook for the nemesis and the liaison) | Yes: named, a short service record |
+| F5 | Is Haldmark Command itself partly parasite-held (the old T3), and does the Captain learn this in Loop 1? | Varies per Loop; revealed late |
+| F6 | Do crew carry over *as people* in later Loops (same seven)? | Yes, fixed people |
+| F7 | Mercenary: a named seventh or eighth crew member hired in Act I or Sandbox? | Hired in Sandbox; a recurring face |
+| F8 | After the true ending, does a free sandbox continue? | Yes |
+| F9 | The Harmonic needs how many "chord" worlds (a count to design the campaign)? | 7 |

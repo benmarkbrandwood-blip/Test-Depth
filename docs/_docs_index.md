@@ -1,0 +1,22 @@
+# Starship_Game — Docs Index
+
+> **Claude sessions:** you may edit the "Update when editing" column directly.
+> Replace `(always)` with the specific source file(s) a doc covers
+> (e.g. `src/router.py`) so Librarian can flag it stale when those files change.
+> Keep `(always)` if the doc should be re-read every session regardless.
+
+
+| Doc | Type | Update when editing |
+|---|---|---|
+| project-guide.md | reference | (always) |
+| staged_implementation.md | skill | (always) |
+| Test Depth  Cosmology, Reset Loop and Plot (v0.2).md | reference | (always) |
+| Test Depth  Economy, Jobs and Money (v0.2).md | reference | (always) |
+| Test Depth  Galaxy Generation and Nations (v0.2).md | reference | (always) |
+| Test Depth  Index, Decision Log and Open Questions.md | reference | (always) |
+| Test Depth  Interface and 8 GB GPU Budget (v0.2).md | reference | (always) |
+| Test Depth Design Bible.md | reference | (always) |
+| plan-game-design.md | plan | (always) |
+| design-findings-v0.3.md | rules | (always) |
+| design-draft-play-structure.md | plan | design-findings-v0.3.md |
+| design-draft-tech-and-budget.md | plan | design-findings-v0.3.md |
