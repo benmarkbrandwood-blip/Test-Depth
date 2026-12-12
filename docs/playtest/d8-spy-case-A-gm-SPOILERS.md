@@ -7,6 +7,8 @@
 
 ---
 
+> **New to this? Read `d8-facilitator-guide.md` first.** It explains how to run the test step by step; this file is the Case File it refers to.
+
 ## 1. The truth (never show this)
 
 ### 1.1 True schedule (room per watch)

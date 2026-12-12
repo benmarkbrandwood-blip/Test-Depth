@@ -17,3 +17,6 @@ dist/
 *.local
 credentials*
 secrets*
+
+# LibreOffice lock files
+.~lock.*#
