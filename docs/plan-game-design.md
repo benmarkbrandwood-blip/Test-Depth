@@ -285,4 +285,5 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | D4 | DRAFT (`design-draft-narrative.md`) | 2026-12-12 | Single-Loop endings, Ship Mind levels, reveal timeline, voice cards |
 | Primer | DRAFT (`game-primer.md`) | 2026-12-12 | Reader document from canon |
 | Round 3b | RECORDED (findings R3.7) | 2026-12-12 | Command's knowledge, spy every Loop, ship notices Resets |
-| D8 | not started | | |
+| Round 3c | RECORDED (findings R3.8) | 2026-12-12 | Mercenary fifth crew; physics in Escape scene; Jump Dance; Moons' knock-out tests |
+| D8 | Spy case A kit WRITTEN, not yet played (`docs/playtest/`) | 2026-12-12 | Fairness invariants checked by script; paper plays pending; trade-loop paper test not started |

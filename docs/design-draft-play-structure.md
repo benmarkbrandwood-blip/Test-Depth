@@ -148,6 +148,15 @@ To keep the project buildable by two part-time people, build **one reusable scen
 
 Rules that follow from this: hunters cannot kill you by gunfire either (shields), so the threat from hunters stays **Silent Running, pursuit and boarding**, not damage races. Snares are **optional and rare**, a strong tool for the Mercenary/Assassin and Spy tracks, and morally weighty. No torpedo option (Bible §7 is superseded). *Unverified: balance numbers; tune in the D8 paper test.*
 
+### 8.2c The Jump Dance (ship-versus-ship, decision 2026-12-12)
+Ships do not shoot (shields stop weapons). They **jump**. The **Navigator** is the key station.
+- **Scene meters:** **Position** (who has the advantage of angle and range), **Heat** (every jump costs), **Residue** (how readable your last jump is).
+- **Navigator orders each tick:** `Jump in front` (the Snare: collapses subspace ahead of the target and disables its drive if Position is good), `Feint` (jump to bait a counter-jump), `Close`, `Hold`, `Fade` (jump away), `Scatter` (burn extra heat to blur your Residue).
+- **A ship that jumps away leaves a readable Residue.** The pursuer can read the subspace or quantum effects to learn **which lane** the runner took. Hide a jump by using **busy lanes** (traffic masks Residue), **old noisy lanes**, or by paying heat to Scatter; a clean jump on a quiet new lane is easy to follow. This reuses the lane properties from 04 (traffic, age).
+- **The enemy has Navigators too:** they can Snare you. Your Navigator's skill and trust matter; if the Navigator is the spy (Kovac in the slice), the Dance is where it hurts.
+- **Outcomes:** *Escaped clean*, *Escaped but tracked* (the pursuer follows your lane; Pursuit +1), *Snared* (you are disabled and boarded), *You snared them* (boarding scene follows, see 8.2b).
+- **Design rule:** being followed is not a leak. A leak is an enemy waiting at the destination **before** you jump (see findings R3.8 item 6).
+
 ### 8.3 The Fix (the room is the puzzle)
 - **Presentation:** a schematic of the failed room: a small grid of nodes and pipes (coolant, power, data) with some tiles broken.
 - **Goal:** restore flow from source to sink within a move/tick budget, using the part you hold (a missing part forces a lower-quality workaround).

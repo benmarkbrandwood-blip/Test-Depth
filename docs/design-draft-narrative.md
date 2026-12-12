@@ -32,7 +32,7 @@ Because nothing in the world persists, **every Loop is a complete story**: the s
 | Level | Name | Trigger (suggested) | What the player sees |
 |---|---|---|---|
 | 0 | Instrument | Start of the Loop | Terse status lines only. No "Ask the Ship". |
-| 1 | Aware | **The ship works out for itself that Resets occurred**: its records disagree with the world while under (late Act I, or after the first Silent Running) | It corrects itself; anomalies and date/clock mismatches appear in logs. |
+| 1 | Aware | **The ship works out for itself that Resets occurred**: on going under it measures a *difference* between the subspace field's record and the world's record (late Act I, or after the first Silent Running) | It corrects itself; anomalies and date/clock mismatches appear in logs. |
 | 2 | **Speaking (the Waking)** | **A Moon confirms and wakes it fully**: first long stay under, a visit to a Choir/Moon relic, or about day 40, whichever comes first | It speaks. **It tells the crew about the Resets and the Demons.** Attention appears on the HUD. "Ask the Ship" unlocks. Hacker role unlocked. |
 | 3 | Choosing | After its first refusal event (a lane it will not enter) | It can decline an order and says why. |
 | 4 | Person | After a Moon trial where it is asked what it wants | It asks for something for itself; endings open. |
@@ -104,6 +104,20 @@ Each card: **diction**, **tic**, **avoids**, **calm / afraid / trusting** sample
 Each beat has a **tone ladder** (Warm / Neutral / Curt / Evasive) chosen by Trust and Fear. Authored phrasing exists for each rung; the realiser adds variety only inside the rung.
 
 ---
+
+## 10. The Escape scene: world physics by volunteer (suggested script shape)
+
+Beat: after the Event, the crew are packed into the Mess on the one surviving boat's hull. The Captain asks the room: *"Tell me what we know about this ship and what's out there."* The crew **volunteer** the rules, each from their own role and voice; the player can ask follow-ups and the answers become the Log's first entries. Content to cover:
+
+| Who | Volunteers | Core rule |
+|---|---|---|
+| Okoye (security) | "Nobody shoots anybody. You can't. A shield stops a slug, a beam, a missile, all of it." | **Force shields stop almost every weapon**, so war is boarding, sabotage and spies. |
+| Rauth (First Officer) | "That is why the war is fought at the dock and in the corridor." | Why no ship weapons are used. |
+| Teller (Engineer) | "Our hull sits half out of normal space. The shield field can't grip it. That's why we hide down there." | The ship's partial-subspace hull is the exception. |
+| Kovac (Navigator) | "If I jump us in front of another ship, the lane collapses on their bow. Their warp drive stalls and the shield field coupled to it goes with it. They drift." | **Collapsing subspace in front of a ship disables warp drives** (the Snare). He adds: "And if someone runs, I can read which lane they took off the residue. The same goes for us." |
+| Teller | "Everything we do down there stays down there, including the heat. That's why we have to come up." | Heat is trapped in subspace. |
+
+This scene is also the first tutorial for the console (asking follow-up questions) and gives the four slice crew their first voice-card moment. (The mercenary joins later and is briefed by the crew.)
 
 ## 9. Open items for the narrative
 **Settled in Round 3b (see findings R3.7):** the brief is (a) with Command holding the truth need-to-know; **a spy exists every Loop**; a Command member can be a secret parasite (re-rolled, revealed late); there are agents, counter-agents and spies around the ship; out-of-fiction conveniences are allowed with a purist toggle; seven chord worlds is accepted for now.

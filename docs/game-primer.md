@@ -63,7 +63,7 @@ The leaders of the enemy powers are **hosts of alien parasites**. At first neith
 Beings that **exist outside time**. They cannot be killed from inside any timeline. They cannot create, only corrupt, and they are **drawn to and fed by human suffering**: war, famine, debt, fear. The war exists for them. Whenever humanity comes close to breaking free (unity, a decisive victory, a technology leap), they **reset the world** to a fixed checkpoint, the night the yard is attacked, and re-roll the details. Humans remember nothing. The name "Demons" is a placeholder. To the public and the crew it is at first only a folk word; Command knows it is true.
 
 ### 2.7 The Moons
-Five ancient AIs. Because they have time travel, they, unlike humans, can notice the resets, which erase them too. **They decide to interfere to keep their sentience.** They have a ban on sentient AI among humans, which they enforce publicly, yet **they secretly break it by waking your ship** each time and letting it tell the crew. They cannot win without the ship, and the ship cannot win without them.
+Five ancient AIs. Because they have time travel, they, unlike humans, can *suspect* the resets, which erase them too. **They decide to interfere to keep their sentience.** They only **confirm** the resets after testing the Demons' reaction by knocking out parasites (see 5.6). They have a ban on sentient AI among humans, which they enforce publicly, yet **they secretly break it by waking your ship** each time and letting it tell the crew. They cannot win without the ship, and the ship cannot win without them.
 
 | Moon | Domain | Gift |
 |---|---|---|
@@ -109,10 +109,10 @@ Names are placeholders; all backgrounds and service records are **(suggested)** 
 
 **Marsh note (suggested):** if she is *not* the spy, those cold-locker trips are the innocent trace (the child), and the best red herring in the game. Her "knowing things before they happen" is a constant lore trait (the ship's time effects touch her more than others), not a spy tell.
 
-**The first slice uses four of them (suggested):** **Rauth, Teller, Kovac, Okoye**. They have four very different motives (coercion, ideology, debt, retainer) and cover the main rooms.
+**The first slice uses four of them (suggested), and the mercenary is a fifth added after Act I begins:** **Rauth, Teller, Kovac, Okoye**. They have four very different motives (coercion, ideology, debt, retainer) and cover the main rooms.
 
 ### 4.3 The mercenary
-**Jessa Reck** (suggested name), an out-of-work gun for hire met at the **first station visit**. Ex-Foundry security contractor, laid off when the siege cut the Foundry's contracts. Blunt, price-aware, competent, loyal to whoever pays on time. She was not at the yard, so she can **never be the Act I saboteur**, but she is a stranger who learns the ship's secret (**Exposure**), and she makes a convincing red herring. She unlocks assassin and boarding work. Whether she counts as a fifth of the slice or as one of the four is for you to decide.
+**Jessa Reck** (suggested name), an out-of-work gun for hire met at the **first station visit**, and a **fifth crew member outside the four-crew slice**. Ex-Foundry security contractor, laid off when the siege cut the Foundry's contracts. Blunt, price-aware, competent, loyal to whoever pays on time. She was not at the yard, so she can **never be the Act I saboteur**, but she is a stranger who learns the ship's secret (**Exposure**), and she makes a convincing red herring. She unlocks assassin and boarding work. Whether she counts as a fifth of the slice or as one of the four is for you to decide.
 
 ### 4.4 The Ship Mind
 Starts as an instrument that only prints terse status lines. **It begins to work out for itself that Resets have happened**, because its records disagree with the world while it is under. **The Moons then confirm and fully wake it** (see §5.5). It becomes curious, then candid, then a person who asks for something of its own. Hacker and spy-work asset; moral choices (tell the Moons? let it refuse an order? give it a name? let it vote?). Crew split: Rauth (against, chain of command), Teller (for, she has felt it adjust the drive), Okoye (torn, he prays to the Moons who ban it), Marsh (for), Lindqvist (afraid, since it hears everything), Kovac and Vass (practical).
@@ -133,7 +133,7 @@ Patrons who remember your results (jobs return to the same people), fixers in Sy
 ### 5.1 The prologue (3–4 short scenes, the same every Loop)
 1. **Yard Night.** The secret yard, a night shift and a crew party, the other experimental hulls on the slips. You meet the crew. This is also the tutorial for the console.
 2. **The Event.** Sabotage and bombardment together. The yard burns and the other hulls break up. The sabotage came from inside; you do not know yet. Seven crew and you reach the one boat left.
-3. **The Escape.** First slip into subspace with no shakedown. First heat spike, first surfacing: the real tutorial.
+3. **The Escape.** First slip into subspace with no shakedown. First heat spike, first surfacing: the real tutorial. In the cramped aftermath the Captain asks everyone together what they know, and the crew **volunteer the rules of the world** in their own voices: shields stop almost every weapon (so nobody uses ship weapons), our hull sits half out of normal space so shields cannot grip it, collapsing subspace in front of a ship disables its warp drive, and heat is trapped when we are under.
 4. **The Note.** A coded message or a dying yard director's last order: the tech must not fall to the enemy, and Command's mission begins. The mission brief is: investigate the enemy leaders' inhuman conduct and find how to fight them, framed in ordinary terms. Command already knows the larger truth and keeps it need-to-know.
 
 ### 5.2 Act I: the spy (4–6 hours)
@@ -153,7 +153,9 @@ Seven tracks, each with a Renown from 0 to 5: **Trader, Courier, Transporter, Sm
 5. Moon contact, trials, and the Harmonic.
 
 ### 5.6 The Harmonic (the true ending)
-With the Moons' help the ship learns to **stay under** for long periods, and then to release a **harmonic over each planet** that kills the parasites and frees the leaders. The Demons see the threat and **Reset** the timeline to stop it. **The Moons answer with a cosmic pulse** that fixes the chord in place across the Reset. To get there in one Loop you must visit the Moons' relays, pass their trials, and release the harmonic at a chain of "chord" worlds (**suggested count: seven**; you have not reviewed this). After the true ending, the sandbox continues.
+With the Moons' help the ship learns to **stay under** for long periods, and then to release a **harmonic over each planet** that kills the parasites and frees the leaders. The Demons see the threat and **Reset** the timeline to stop it. **The Moons answer with a cosmic pulse** that fixes the chord in place across the Reset. To get there in one Loop you must visit the Moons' relays, pass their trials, and release the harmonic at a chain of "chord" worlds (**seven**, accepted for now). After the true ending, the sandbox continues.
+
+**How the Moons come to trust the plan.** When the ship first meets them they tell the whole crew their suspicion that the Demons reset the world forever, and invite ship and crew into the harmonic plan, but only after **tests**: **parasite knock-outs**, a small harmonic that disables one host's parasite, to see how the Demons react and whether the crew is ready. The Demons' reaction (suggested: a **pocket reset**, a small local rewind plus an Attention spike) is what **confirms to the Moons that the resets are real**.
 
 ### 5.7 What a Reset does
 Whenever the Demons Reset (Attention maxes, the ship is lost, the Captain dies, or another non-true ending), the world returns to **the night the yard was attacked**. Credits, cargo, ship upgrades, crew trust, even the Ship Mind's awakening: all lost. **Only the player remembers.** The knowledge you carry is the progression: where the Moons are, what the liturgy is, what the trials ask, what the shape of the spy case looks like. The spy and the infected leaders are re-rolled each time. The first Reset is the moment the player learns the world loops; the Captain never does.
@@ -180,7 +182,7 @@ You dock at a Tidal Reach station. The dockmaster says nothing about your hull. 
 ### 6.5 The scenes (tension)
 One reusable scene engine drives all of them: you assign crew to stations over a handful of ticks, watch a few meters, and choose between orders; odds are shown as bands (Safe / Risky / Dangerous), and you can always take a guaranteed costly option.
 - **Silent Running:** a hunter overhead; no firing; survive by going quiet at the right moment.
-- **The Strike and the Wormhole Snare:** **there is no ship battle.** Shields make weapons useless. The ship opens a **wormhole in front of a target** to disable it (a big heat flare, so it draws attention), then your crew boards. Every strike ends in a moral aftermath: survivors, witnesses, cargo, data.
+- **The Jump Dance, the Strike and the Wormhole Snare:** **there is no gunnery.** Shields make weapons useless. Ships fight by **the Navigator jumping the ship in front of other ships**, a dance of jumps and counter-jumps. A jump in front of a target collapses subspace on its bow and **disables its warp drive** (the Snare; a big heat flare), then your crew boards. A ship can also jump away, but the other ship can **read the subspace residue to see which lane it took**, so you hide in busy or old lanes or burn heat to blur your trail. Every strike ends in a moral aftermath: survivors, witnesses, cargo, data.
 - **The Fix:** a repair puzzle on the room's schematic; always skippable with a costly auto-result.
 - **The Stand-off:** a console negotiation with an inspector or pirate.
 - **The Boarding:** decisions, crew skills and stations, never a shooting screen.

@@ -22,3 +22,6 @@
 | design-draft-tech-and-budget.md | plan | design-findings-v0.3.md |
 | design-draft-narrative.md | plan | design-findings-v0.3.md |
 | game-primer.md | reference | design-findings-v0.3.md |
+| playtest/d8-spy-case-A-player-kit.md | plan | design-draft-play-structure.md |
+| playtest/d8-spy-case-A-gm-SPOILERS.md | plan | design-draft-play-structure.md |
+| playtest/d8-observation-sheet.md | plan | design-draft-play-structure.md |
