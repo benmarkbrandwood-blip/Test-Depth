@@ -19,6 +19,8 @@ You are the **Captain**. Your ship, Siebenschläfer (VB-7), is on a long dive af
 
 Each of them has a **private secret** that may look guilty and may be innocent. Some secrets will point at the wrong person. That is on purpose.
 
+**Also for you:** the deck plan `d8-ship-map.svg`, the list of everything you can ask or read in `d8-what-you-can-ask.md`, and crew portraits in `../../images/`.
+
 ## The ship (five rooms)
 **CTL** Control Room (command, console, safe) · **KEEL** the drive core (engineer's room, drive log cartridges) · **CHT** Chart Room (lane charts, route log) · **MESS** Mess and galley (meals, security roster on the wall) · **BNK** Bunks (each crew member's locker).
 

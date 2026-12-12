@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Helvetica, Arial, sans-serif">
+<title>Tilde Marsh: placeholder portrait</title>
+<rect width="300" height="420" rx="14" fill="#1b2330"/>
+<rect x="10" y="10" width="280" height="300" rx="8" fill="#2c3a50"/>
+<path d="M50 310 Q50 232 150 232 Q250 232 250 310 Z" fill="#5a7a5a"/>
+<rect x="132" y="196" width="36" height="42" fill="#e8c0a0"/>
+<ellipse cx="150" cy="150" rx="52" ry="62" fill="#e8c0a0"/>
+<path d="M90 140 Q90 70 150 70 Q210 70 210 140 Q196 96 150 96 Q104 96 90 140 Z" fill="#a8442a"/><path d="M100 96 Q150 40 200 96 Q150 80 100 96 Z" fill="#a8442a"/><circle cx="127" cy="150" r="6" fill="#222"/><circle cx="173" cy="150" r="6" fill="#222"/><path d="M132 190 q18 14 36 0" stroke="#5a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M110 240 L190 240 L196 296 L104 296 Z" fill="#f4eee0" opacity=".9"/>
+<rect x="10" y="318" width="280" height="92" rx="8" fill="#0f141c"/>
+<text x="150" y="354" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">Tilde Marsh</text>
+<text x="150" y="380" text-anchor="middle" font-size="14" fill="#9fb4d0">Quartermaster and Cook</text>
+<text x="150" y="400" text-anchor="middle" font-size="10" fill="#6a7c96">SIEBENSCHLÄFER (VB-7) · PLACEHOLDER ART</text>
+</svg>

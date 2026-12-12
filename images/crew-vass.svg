@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Helvetica, Arial, sans-serif">
+<title>Dr. Ferenc Vass: placeholder portrait</title>
+<rect width="300" height="420" rx="14" fill="#1b2330"/>
+<rect x="10" y="10" width="280" height="300" rx="8" fill="#2c3a50"/>
+<path d="M50 310 Q50 232 150 232 Q250 232 250 310 Z" fill="#e8eef0"/>
+<rect x="132" y="196" width="36" height="42" fill="#e6c4a4"/>
+<ellipse cx="150" cy="150" rx="52" ry="62" fill="#e6c4a4"/>
+<path d="M98 126 Q104 92 130 88 Q150 84 150 88 Q200 84 202 126 Q196 100 150 98 Q108 100 98 126 Z" fill="#6a5a4a"/><circle cx="127" cy="150" r="16" fill="none" stroke="#333" stroke-width="4"/><circle cx="173" cy="150" r="16" fill="none" stroke="#333" stroke-width="4"/><path d="M143 150 h14" stroke="#333" stroke-width="4"/><circle cx="127" cy="150" r="6" fill="#222"/><circle cx="173" cy="150" r="6" fill="#222"/><path d="M134 192 h32" stroke="#5a2a2a" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 232 v50 M135 258 h30" stroke="#c33" stroke-width="8"/>
+<rect x="10" y="318" width="280" height="92" rx="8" fill="#0f141c"/>
+<text x="150" y="354" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">Dr. Ferenc Vass</text>
+<text x="150" y="380" text-anchor="middle" font-size="14" fill="#9fb4d0">Medic</text>
+<text x="150" y="400" text-anchor="middle" font-size="10" fill="#6a7c96">SIEBENSCHLÄFER (VB-7) · PLACEHOLDER ART</text>
+</svg>

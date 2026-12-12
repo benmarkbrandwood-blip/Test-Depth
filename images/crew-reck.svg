@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Helvetica, Arial, sans-serif">
+<title>Jessa Reck: placeholder portrait</title>
+<rect width="300" height="420" rx="14" fill="#1b2330"/>
+<rect x="10" y="10" width="280" height="300" rx="8" fill="#2c3a50"/>
+<path d="M50 310 Q50 232 150 232 Q250 232 250 310 Z" fill="#4a4036"/>
+<rect x="132" y="196" width="36" height="42" fill="#c89878"/>
+<ellipse cx="150" cy="150" rx="52" ry="62" fill="#c89878"/>
+<path d="M100 130 Q100 80 150 80 Q200 80 200 130 Q150 104 100 130 Z" fill="#4a2a1a"/><path d="M196 120 Q232 150 206 214" stroke="#4a2a1a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M170 128 l22 36" stroke="#b86a6a" stroke-width="4"/><circle cx="127" cy="150" r="6" fill="#222"/><circle cx="173" cy="150" r="6" fill="#222"/><path d="M108 128 l24 -6 M168 122 l24 6" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M132 192 q22 8 38 -6" stroke="#5a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M96 246 Q96 226 130 232 L130 270 L96 270 Z" fill="#777"/>
+<rect x="10" y="318" width="280" height="92" rx="8" fill="#0f141c"/>
+<text x="150" y="354" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">Jessa Reck</text>
+<text x="150" y="380" text-anchor="middle" font-size="14" fill="#9fb4d0">Mercenary (fifth crew)</text>
+<text x="150" y="400" text-anchor="middle" font-size="10" fill="#6a7c96">SIEBENSCHLÄFER (VB-7) · PLACEHOLDER ART</text>
+</svg>

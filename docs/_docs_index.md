@@ -23,6 +23,9 @@
 | design-draft-narrative.md | plan | design-findings-v0.3.md |
 | game-primer.md | reference | design-findings-v0.3.md |
 | playtest/d8-facilitator-guide.md | skill | playtest/d8-spy-case-A-gm-SPOILERS.md |
+| playtest/d8-ship-map.svg | skill | playtest/d8-spy-case-A-player-kit.md |
+| playtest/d8-what-you-can-ask.md | skill | playtest/d8-spy-case-A-player-kit.md |
+| playtest/d8-spy-case-A-cards-FACILITATOR.html | plan | playtest/d8-spy-case-A-gm-SPOILERS.md |
 | playtest/d8-spy-case-A-player-kit.md | plan | design-draft-play-structure.md |
 | playtest/d8-spy-case-A-gm-SPOILERS.md | plan | design-draft-play-structure.md |
 | playtest/d8-observation-sheet.md | plan | design-draft-play-structure.md |

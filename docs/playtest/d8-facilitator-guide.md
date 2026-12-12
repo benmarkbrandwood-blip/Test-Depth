@@ -16,6 +16,8 @@
 | This guide | You | |
 | The Case File (`d8-spy-case-A-gm-SPOILERS.md`) | You only | Keep it hidden from the Player. Open it on a laptop or print it. |
 | The Player Kit (`d8-spy-case-A-player-kit.md`) | The Player | Print or send it. It has no spoilers. |
+| Deck plan `d8-ship-map.svg`, handout `d8-what-you-can-ask.md`, crew portraits `../../images/crew-*.svg` (Rauth, Teller, Kovac, Okoye) | The Player | Hand over with the kit. No spoilers. |
+| Evidence cards `d8-spy-case-A-cards-FACILITATOR.html` | You only | Print at 100% on A4, cut out (4 across, 16 per page, 4 pages; each card 47.5 x 66 mm). Hand over the card whose header matches the Player's Action. Replaces writing cards by hand; blank and "Nothing unusual" cards are included. Card numbers are labels only (no PHY-03; TEL-13 is split into 13A/13B). |
 | The Observation Sheet (`d8-observation-sheet.md`) | You | Print one copy, or fill it in on screen. |
 | Paper and pen | The Player | For their Evidence board. |
 | Scrap paper or index cards and a pen | You | To write each evidence card for the Player (see 4.2). |
