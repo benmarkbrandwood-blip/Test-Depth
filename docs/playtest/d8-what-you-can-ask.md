@@ -3,14 +3,14 @@
 **Librarian type:** skill
 **Status:** DRAFT. Give this to the Player together with `d8-spy-case-A-player-kit.md` and the deck plan `d8-ship-map.svg`.
 
-You are the Captain. You have **3 Actions per watch**. Each Action is **one** of the four things below. If you ask for something the ship does not record, the facilitator will say so; that costs the Action, so read this list first.
+You are the Captain. You have **2 Actions per watch**. Each Action is **one** of the four things below. If you ask for something the ship does not record, the facilitator will say so; that costs the Action, so read this list first.
 
 ## 1. READ: the ship's logs
 The ship has no cameras. It does record the following. Each Action reads **one log for one room (where it applies) in one watch**.
 
 | Log | What it tells you | You name |
 |---|---|---|
-| **Door log** | How many times a room's door opened and closed (a "door cycle"). It does **not** say who. | a room and a watch |
+| **Door log** | How many times a door opened or closed (a "door cycle": one person arriving or leaving). It does **not** say who. Fitted **only** in CTL, CHT, KEEL and CGO. | one of those four rooms and a watch |
 | **Power draw** | Unusual power use in a room (for example equipment running). | a room and a watch |
 | **Heat** | Hull and drive heat readings, and whether the sensors agree. | a watch |
 | **Mess dispenser** | Who drew a ration from the galley dispenser. It is by crew ID. | a watch |
@@ -23,7 +23,7 @@ The ship has no cameras. It does record the following. Each Action reads **one l
 **Warnings.** Logs record what happened to the ship, not who did it. Logs can be altered by someone with the right access, and altered logs can read differently later. If something matters, read it early. You cannot read a watch that has not happened yet, and the ship only started keeping these logs at Watch 1.
 
 ## 2. INSPECT: look at a room
-You go and look at **one room** as it is now. You see what is physically there, such as equipment, tools, marks and anything out of place. You need a room name (CTL, KEEL, CHT, MESS or BNK). Inspect again later and the room may look different.
+You go and look at **one room** as it is now. You see what is physically there, such as equipment, tools, marks and anything out of place. You need a room name (CTL, KEEL, CHT, MESS, BNK, OFF or CGO). Inspect again later and the room may look different.
 
 ## 3. SEARCH: a crew member's locker
 Lockers are in the bunks. Naming one person per Action. It always works, but an **innocent person loses trust in you** and remembers it. At 0 Trust they stop speaking to you. Use it deliberately.

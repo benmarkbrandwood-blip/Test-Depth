@@ -1,9 +1,9 @@
 # D8 Paper Playtest — Observation Sheet
 
 **Librarian type:** plan
-**Status:** DRAFT template. Copy it per playtest. Written 2026-12-12.
+**Status:** DRAFT template. Copy it per playtest. Written 2026-12-12; updated 2026-12-13 for Case A2.
 
-**Playtest #** ___  **Date** ___  **Player** (initials only, no personal details) ___  **Facilitator** ___  **Case** A  **Played before?** Y / N
+**Playtest #** ___  **Date** ___  **Player** (initials only, no personal details) ___  **Facilitator** ___  **Case** A2  **Played before?** Y / N
 
 ## 1. What we are testing (acceptance, from `plan-game-design.md` D8)
 - The paper spy case can be solved **fairly in 30–45 minutes**.
@@ -31,9 +31,11 @@
 | Case strength reached at accusation (Weak / Strong / Conclusive) | |
 | Correct? | |
 | Total time (minutes) | |
-| Actions used / 27 | |
+| Actions used / 18 | |
 | Did they read the tamper-able logs before W11? | |
 | Did they search lockers? Whose? Trust cost felt? | |
+| Did the facilitator have to look at the true schedule to answer? How many times? | |
+| Which innocent reached Strong, if any? | |
 
 ## 4. Questions for the player (ask afterwards)
 1. Did you ever feel certain? When? What card made you certain?
