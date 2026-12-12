@@ -3,13 +3,15 @@
 **Librarian type:** plan
 **Status:** Stage D0/D1 drafted in `design-findings-v0.3.md`; D2/D3/D5 drafted in `design-draft-play-structure.md`; D6/D7 drafted in `design-draft-tech-and-budget.md`. Awaiting your sign-off on D0–D1, then answers to the new questions (findings §7, tech §6).
 **Started:** 2026-12-12
-**Last updated:** 2026-12-12 (round 2: answers recorded)
+**Last updated:** 2026-12-12 (round 3: persistence reversed; narrative draft and primer added)
 
 > **Round 2 (2026-12-12):** the Question Bank answers were given as "defaults except 4.1, 8.2, 10.1" plus extra direction. Where the user's reply overrides a default, `design-findings-v0.3.md` §1 is authoritative. In particular: 1.1/1.2 (player is the Captain, not a correspondent), 5.2 (complete Reset, no Strongbox), 5.1 (the *player* discovers the Loop, not the character), 8.2 (grow from a small slice), 3.x (dive investigation optional), and the correction that Demons are drawn to suffering, not warmth. Defaults in §5 that conflict (e.g. 1.2 Rauth dead, 1.6 no skills, 2.5/2.6 campaign length) are superseded by the findings doc.
 
 > This is a **design** plan. `staged_implementation.md` is a code-safety ladder (prototype, dry run, test, copy, main) and applies *after* Stage D8 below. No code is written until D8 is signed off.
 
 ---
+
+> **Round 3 (2026-12-12):** the user reversed persistence: nothing in-world carries over a Reset. Defaults **5.4, 5.8 and 5.10** and the Archive/Recall/Moon-Trust carry-overs are superseded by `design-findings-v0.3.md` Round 3. Draft D4 is in `design-draft-narrative.md`; the human-readable overview is `game-primer.md`.
 
 ## 1. What was asked for
 
@@ -280,4 +282,7 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | D1 | DRAFTED, awaiting sign-off | 2026-12-12 | Spine, role, length in findings §1, §3 |
 | D2/D3/D5 | DRAFT (`design-draft-play-structure.md`) | 2026-12-12 | Scene engine, deduction ruleset, menus; untested |
 | D6/D7 | DRAFT (`design-draft-tech-and-budget.md`) | 2026-12-12 | Godot spike proposed; budget estimates |
-| D4, D8 | not started | | |
+| D4 | DRAFT (`design-draft-narrative.md`) | 2026-12-12 | Single-Loop endings, Ship Mind levels, reveal timeline, voice cards |
+| Primer | DRAFT (`game-primer.md`) | 2026-12-12 | Reader document from canon |
+| Round 3b | RECORDED (findings R3.7) | 2026-12-12 | Command's knowledge, spy every Loop, ship notices Resets |
+| D8 | not started | | |

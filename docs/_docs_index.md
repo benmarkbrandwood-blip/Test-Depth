@@ -20,3 +20,5 @@
 | design-findings-v0.3.md | rules | (always) |
 | design-draft-play-structure.md | plan | design-findings-v0.3.md |
 | design-draft-tech-and-budget.md | plan | design-findings-v0.3.md |
+| design-draft-narrative.md | plan | design-findings-v0.3.md |
+| game-primer.md | reference | design-findings-v0.3.md |

@@ -26,6 +26,8 @@ Working title: Test Depth. Ship: Siebenschläfer (VB-7). Last updated 12 Decembe
 | 2026-12-12 | Proposal (not yet approved): Loops with knowledge-as-progression; person transport allowed via an Exposure mechanic | Assistant |
 | 2026-12-12 | Proposal (not yet approved): humanity only, 12 territorial powers plus overlays; 4B-class model as the default | Assistant |
 | 2026-12-12 | **Round 2 decisions recorded in `design-findings-v0.3.md` §1** (Captain role, complete Reset, Exposure approved, careers, endless sandbox, parasites and the Harmonic ending, Demons drawn to suffering). That file supersedes conflicting details here. | User |
+| 2026-12-12 | **Round 3b** (findings R3.7): Command knows Demons, parasites and suspected Resets and resists them; Captain's brief is (a) need-to-know; spy every Loop; a Command member can be a parasite; ship works out Resets itself | User |
+| 2026-12-12 | **Round 3** (findings, Round 3 section): nothing persists in-world; Moons wake the ship; alien parasites revealed mid/late; Godot, AI art, generated music, itch.io approved; no ship battles (Wormhole Snare plus boarding) | User |
 
 ## Open questions
 

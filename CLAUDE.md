@@ -11,9 +11,11 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 ## 2. Current Status
 
-**Phase: DESIGN ONLY. No code is to be written until design stage D8 is signed off** (see `docs/plan-game-design.md`).
+**Phase: DESIGN ONLY. No code is to be written until design stage D8 is signed off** (see `docs/plan-game-design.md`). **One exception, approved: a throwaway Godot spike (1–2 days) inside D7 to prove UI, headless sim and LLM call.** Discard it afterwards.
 
-**Working design (authoritative order):** `docs/design-findings-v0.3.md` > `design-draft-*.md` > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
+**Human-readable overview:** `docs/game-primer.md`.
+
+**Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
 **Not yet built:** everything.
 
@@ -37,7 +39,7 @@ None yet. After D8, each slice feature gets a plan doc and follows `docs/staged_
 
 ## 6. Constraints and Engineering Notes
 
-- **Operator corrections (keep):** Demons are drawn to **human suffering**, not warmth. Heat is the dive/surface and hunter clock only. The player is the **Captain** (sent by Haldmark Command), not a correspondent. Resets are **complete** (no Strongbox). The *player* learns of the Loop, not the character.
+- **Operator corrections (keep):** Demons are drawn to **human suffering**, not warmth. Heat is the dive/surface and hunter clock only. The player is the **Captain** (sent by Haldmark Command), not a correspondent. Resets are **complete: NOTHING in-world persists** (no Log, Ship Mind level, Moon Trust, Recall carry-over); only the player's own knowledge carries. The true ending must be reachable in one Loop. The Moons notice the Resets because they are reset too, and secretly wake the ship each Loop. Parasites are alien and the Demons' hands; the Captain, crew and public think them psychopathic humans until mid/late game, **but Haldmark Command already knows about the Demons, the parasites and the suspected Resets**, and is resisting another Reset (hence the nations mobilised against it); it briefs the Captain need-to-know. **A spy exists every Loop;** a Command member can be a secret parasite; the ship itself works out the Resets (Level 1) before the Moons wake it (Level 2). **No ship battles:** force shields negate weapons; the only ship action is the Wormhole Snare plus boarding. Approved: Godot, AI art, generated music, itch.io.
 - **8 GB GPU is a requirement.** The LLM is required for free text; chips and authored text must always work underneath.
 - The game owns facts; the model only rewords. Spy tells come only from simulation, never scripted betrayals.
 - Team: the operator and Claude, part time.
@@ -46,9 +48,10 @@ None yet. After D8, each slice feature gets a plan doc and follows `docs/staged_
 
 | Issue | Symptom | Status |
 |---|---|---|
-| Moon motive and Attention drivers after the "suffering" correction are proposals | Findings §2 marks them [PROPOSED] | Awaiting operator (findings §7 F1) |
+| Attention drivers are still proposals (Moon motive is settled in findings Round 3) | Findings §2 marks them [PROPOSED] | Awaiting operator |
 | All numbers (prices, spy counts, VRAM, latency) are unverified placeholders | Nothing benchmarked or playtested | Open until D8 / spike |
-| v0.2 docs contain superseded rules (warmth, Truths T1–T6, sister ship survivors) | Contradictions with findings | Superseded by findings v0.3; originals left intact |
+| v0.2 docs contain superseded rules (warmth, Truths T1–T6, sister ship survivors, persistence, correspondent player, torpedoes) | Contradictions with findings | Superseded by findings v0.3; originals left intact |
+| To confirm: Command knows the truth but gives the Captain the ordinary-terms brief; mercenary as fifth crew outside the slice | `design-draft-narrative.md` §9, findings R3.7 | Awaiting operator |
 
 ## 8. Working Conventions
 

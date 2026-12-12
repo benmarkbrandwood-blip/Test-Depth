@@ -7,6 +7,70 @@
 
 ---
 
+## ROUND 3 (2026-12-12) — supersedes the Moon motive in §2 and all persistence rules in §3
+
+Your third answer reversed more than the Moon motive. **Read this section first; where it conflicts with §1–§7 below, this section wins.**
+
+### R3.1 Nothing persists inside the world
+After a Reset, a death or any non-true ending, **no in-world state carries over**. Time starts again at the attack on the yard, the crew take the ship, and the crew know nothing. The only thing that carries over is **what the player has learned**. This removes: the Ship Log as a carry-over, Ship Mind level carry-over, Moon Trust carry-over, Recall charges as a carry-over, the Notebook and letters-from-yourself, the Archive meta-save, "New Loop from Archive", the Fast Opening loan, echo memories drawn from the Log, and Recall earned from Moon Trust.
+
+**Structural rules this creates (D4 must obey them):**
+1. **The true ending must be reachable inside one Loop.** All progress between Loops is the player's knowledge.
+2. **Moon access and the Harmonic are gated by knowledge a player can use early**, not by meters built over several Loops: relay locations are *anchors* (the same every Loop), the Choir liturgy is a fixed phrase the player can type, and the dive planner accepts a typed system name even if it is uncharted (the lane is then unknown and costly to find).
+3. **Ship Mind levels rise within a Loop**, when the Moons wake the ship (see R3.3). This replaces cosmology rule 8 ("memory partly survives") and "each Reset can raise the level".
+4. **Every non-true ending sends the player back to the yard attack.** Only the true ending is final; after it the sandbox continues (your answer).
+5. **Recall** is now a *within-Loop* boon from the Ledger Moon (a few charges, gone at the next Reset), not a carry-over. Before the Ledger boon there is no Recall.
+6. **Attention becomes visible within the Loop**, when the ship wakes and tells the crew, not after the first Reset.
+7. **The Ledger trial** ("prove you know the loop") is answered by the player typing facts from their own memory; in fiction these arrive as déjà vu. (suggested)
+
+### R3.2 Length targets
+A Reset now wipes the whole run, so I propose (all unverified): first Reset around **8–14 hours** (down from 12–20, so the wipe costs less); a knowledgeable player's route to the true ending **6–10 hours**; a first-time player's whole journey, several Resets included, **40–80 hours**; the sandbox after the true ending is open-ended.
+
+### R3.3 The cosmology, rewritten (replaces the F1 proposal)
+1. **The Demons exist outside time**; they cannot be killed from inside a timeline. They feed on human suffering and cannot create, only corrupt.
+2. **The parasites are the Demons' hands.** Per your wording they are **alien** parasites that infect leaders. This is the single non-human presence in the setting; **peoples remain human-only** (the earlier default). At first the **Captain, the crew and the public** think the infected leaders are simply **psychopathic, emotionless humans**; **Command already knows the truth (R3.7).**
+3. **The Demons Reset the timeline whenever humanity threatens to break free.** The Checkpoint is always the attack on the yard.
+4. **The Moons have time travel and, unlike humans, can notice the Resets**, because the Resets reach them too: each Reset erases the Moons' own continuity. **Their motive is to keep their sentience**, so they decide to interfere with the Demons' plans.
+5. **The Moons' own ban on sentient AI among humans remains** (human law, enforced at Moon-aligned ports and by the Choir). **The Moons break their own ban in secret**: they wake the ship, every Loop, and the **ship tells the crew**. That irony is kept.
+6. **Rule 7 rewritten.** Inside a Loop the Moons can act only in small, deniable ways (cold channels, waking the ship, relics), and anything they do is undone at the next Reset. The exception is the **cosmic pulse**, sent from outside time at the moment the Demons Reset in response to the Harmonic; it holds the chord in place. The Moons therefore **cannot win without the ship**, and the ship cannot win without the Moons.
+7. **The Harmonic (true ending)** is unchanged in shape (§2.2) but must be completed **within one Loop**: all chord worlds released before the Reset, with the pulse arriving on the last.
+8. **Attention drivers** are still **proposed** (reducing suffering at scale, ship-mind events, Moon contact, exposing parasites). Heat flares do not feed Attention.
+
+### R3.4 The reveal timeline (what the characters know, and when)
+| Phase | What the crew and the world know |
+|---|---|
+| 1. Prologue and Act I | War with the Arc Concord and Combine. Enemy leaders seem inhuman: calm, cruel, emotionless. The spy hunt is the only mystery the Captain knows of. **Command knows far more (R3.7).** |
+| 2. Late Act I / early sandbox | The ship's status lines start correcting themselves (Mind Level 1). |
+| 3. Mid-game, the Waking | The Moons wake the ship (Levels 2–3). **The ship tells the crew about the Resets and the Demons.** NPCs start using the word "demons" about the enemy leadership. Attention appears on the HUD. |
+| 4. Mid to late | The leaders are identified as **infected by parasites** (a medical assay, a host's confession, a dissected specimen), not merely psychopaths. |
+| 5. Late | Moon contact, trials, the Harmonic. |
+
+### R3.5 One contradiction (SETTLED in R3.7: option (a), with Command holding the full truth need-to-know)
+In Round 2 you said Command sent the Captain "to find out more about the demons". Now the crew don't know about Demons at first. Two ways to fit both:
+- **(a) (recommended):** Command's brief is to investigate the enemy leaders' *inhuman conduct* and how to fight them. "Demons" is a folk or propaganda word that Command does not believe.
+- **(b)** The Captain alone carries sealed orders that mention the Demons.
+
+### R3.6 Other round-3 decisions
+- **No ship battle mode.** Force shields invalidate most weapons. The only ship-versus-ship action is the **Wormhole Snare**: open a wormhole in front of a ship to disable it, then a boarding action. See `design-draft-play-structure.md` §8.2b.
+- **Godot approved**, **AI-generated art**, **generated music**, **itch.io** approved. Keep the AI-asset spreadsheet; check itch.io's current AI-content disclosure rules at release (I have not verified them).
+- **The mercenary** is a named out-of-work gun for hire met at the **first station visit** (suggested name in the primer). They were not at the yard, so they cannot be the Act I saboteur, but they are a good red herring and they count toward Exposure because they learn the ship's secret.
+- **Every crew member has a bio and a service record**, including the Captain. They must explain how two ex-Combine crew (Vass, Okoye) were cleared for a secret yard (see primer).
+- **Parasites revealed mid to late.**
+- **Sandbox continues after the true ending.**
+- **Still open:** the Harmonic's exact scale is accepted as seven chord worlds "for now"; whether the mercenary sits inside the four-crew slice (default taken: **no, she is a fifth, added after Act I begins**).
+
+### R3.7 Round 3b (2026-12-12): what Haldmark Command knows, and who notices the Resets
+Settled by your answers. **Wins over R3.3 item 2, R3.4 phase 1 and R3.5.**
+1. **Haldmark Command knows about the Demons, suspects the time Resets, and knows about the parasites.** It is trying to **resist another Reset and challenge the parasites**. That is *why* the opposing star nations (led by parasite-held leaders) are being mobilised against Haldmark: Haldmark is the target because it resists.
+2. **The Captain's brief is still option (a)**: investigate the enemy leaders' inhuman conduct and how to fight them, **framed in ordinary terms**. Command keeps the full truth on a **need-to-know** basis (the Captain must blend in, and Command cannot be sure it is uncontaminated). This is my reconciliation of your two statements (Command knows; the brief is "a"); **please confirm**.
+3. **The ship itself works out that Resets occurred.** The ship is partly outside time while under, so its records start to disagree with the world (dates, clocks, traces of earlier timelines). This is **Mind Level 1** and is now the ship's *own* discovery. The **Moons then wake it fully (Level 2, the Waking)** and confirm what it suspects. Both happen within one Loop.
+4. **A spy exists in every Loop** (re-rolled), and there is a wider layer of **agents, counter-agents and spies** around the ship: Command's agents, Combine counter-agents, Syndicate informants. Recruits can be plants.
+5. **Someone in Haldmark Command can be a secret parasite host.** Which person (a liaison, an admiral, a clerk) is re-rolled each Loop and revealed late. The liaison may be clean or compromised.
+6. **Tone risk to manage (from Bible §12):** with Haldmark as the one nation that "knows", the story can drift into "we alone see the truth". Mitigations: Command is secretive and manipulative and uses the Captain as expendable; some of its methods are wrong; the ordinary people of the Arc Concord and the Combine are victims of their leaders, not fools; the Captain's own crew include people Haldmark vetted badly.
+7. **Settled:** conveniences (prologue skip, loop counter, endings-seen list) are allowed, with a purist toggle.
+
+---
+
 ## 1. Decision record (from the 2026-12-12 answers)
 
 | # | Decision | Source |
@@ -15,7 +79,7 @@
 | 2 | **The game is nearly endless** (sandbox between Resets). The spy case is the *starter task*, not the whole game. | User |
 | 3 | **Player is the Captain**, sent by Haldmark Command to learn about the Demons and how to fight them, told to blend in with ordinary spacefarers. Command liaisons and government intermediaries hand out "real" jobs. | User |
 | 4 | **Complete Reset**: credits, cargo, parts, upgrades are all lost. No Strongbox. | User |
-| 5 | **The player discovers the Loop at the first Reset; the player's character does not** (the character keeps no memory). | User |
+| 5 | **The player discovers the Loop at the first Reset; the player's character does not** (the character keeps no memory). *[Round 3: stands, and nothing in the world persists either.]* | User |
 | 6 | **Exposure mechanic approved**: passengers for rescue, defection, witness and extraction jobs. Hired specialists are allowed (e.g. a mercenary for assassin work). **The Ship Mind, once discovered, can serve as the crew's hacker.** | User |
 | 7 | **The LLM is required for free text** (8 GB GPU requirement stands); chips and authored text always work underneath. | User (10.1) |
 | 8 | **Start small and grow**: scale ladder in §6. | User asks, I recommend |
@@ -32,6 +96,8 @@
 
 ## 2. Cosmology corrections (the "warmth" rule is wrong)
 
+> **[Round 3: the Moon-motive and ban rows below are superseded by R3.3. The "Demons are drawn to suffering" correction stands.]**
+
 The v0.2 cosmology rule 3 ("They respond to warmth... Heat... draw their attention") and everything built on it is **superseded**.
 
 | Old (v0.2) | New |
@@ -39,11 +105,11 @@ The v0.2 cosmology rule 3 ("They respond to warmth... Heat... draw their attenti
 | Rule 3: Demons respond to heat, desire, waking minds and loud signals. | **Rule 3': Demons are drawn to human suffering.** They cultivate it: war, famine, debt, fear. Manufactured misery is their food and the reason for the endless wars. |
 | Attention rises with heat flares, signal bursts, awakening, Moon contact. | **Attention [PROPOSED]** rises with (a) the player *reducing* suffering at scale (ending a siege, feeding a famine, breaking the war's stalemate): the Demons see a threat to the harvest; (b) Ship Mind awakening events; (c) Moon contact; (d) exposing parasites. Heat flares no longer feed Attention. |
 | Combine hunters track heat flares; Demons smell them. | Hunters still track heat flares (a mechanical, human-scale threat). The Demons do not. **Heat and Attention are now separate clocks**, which also helps meter overload (C11). |
-| Rule 5: Moons "went cold" because cold fusion hides from Demons. | **[PROPOSED]** "Cold" is both literal (resonance power, no waste heat) and a *choice not to feel*. The Moons suppressed their own suffering to stop being a door for the Demons, and it cost them something they now regret. Resonance power's lack of waste heat is a safety measure against the human hunters, not the Demons. |
-| Rule 6: the Moons banned sentient AI because a waking mind is a warm mind. | **[PROPOSED]** The ban exists because *a mind that can suffer is food and a door*. A waking AI can suffer, so it can be farmed or hosted by the Demons' parasites. The Ship Mind is both the thing the Moons fear and the only mind that can carry memory across Resets. This keeps the irony and gives the Ship Mind a moral choice: to feel (and risk it) or stay cold. |
+| Rule 5: Moons "went cold" because cold fusion hides from Demons. | **[SUPERSEDED by R3.3]** was: **[PROPOSED]** "Cold" is both literal (resonance power, no waste heat) and a *choice not to feel*. The Moons suppressed their own suffering to stop being a door for the Demons, and it cost them something they now regret. Resonance power's lack of waste heat is a safety measure against the human hunters, not the Demons. |
+| Rule 6: the Moons banned sentient AI because a waking mind is a warm mind. | **[SUPERSEDED by R3.3]** was: **[PROPOSED]** The ban exists because *a mind that can suffer is food and a door*. A waking AI can suffer, so it can be farmed or hosted by the Demons' parasites. The Ship Mind is both the thing the Moons fear and the only mind that can carry memory across Resets. This keeps the irony and gives the Ship Mind a moral choice: to feel (and risk it) or stay cold. |
 | Staying-under heat link to Demons. | The heat gauge keeps its job as the dive/surface clock and as the hunter clock. Its metaphor (warmth = feeling) is kept in the writing, not in the rules. |
 
-**Open check (Q-F1 in §7):** do you accept the proposed Moon motive ("cold = chose not to feel") and the proposed Attention drivers?
+**[Round 3: answered. The Moon motive is R3.3. Attention drivers remain proposed.]**
 
 ### 2.1 Parasites are constant; what varies is the infection map
 Parasite-controlled leaders are now the *canonical* reality, not one Truth among six. Consequences:
@@ -64,6 +130,8 @@ Gameplay shape: a late-game **campaign of releases**, each chord world needing i
 
 ## 3. Structure of play (how "nearly endless" works)
 
+> **[Round 3: the persistence set, the Fast Opening, the spy-per-Loop proposal and the "first Reset around 12–20 h" figure below are SUPERSEDED by R3.1–R3.2.]**
+
 | Phase | What it is | Rough length (design target, unverified) |
 |---|---|---|
 | **Prologue** | Yard Night, the Event, the Escape, the Note (Bible §5.3), now with the player as Captain on a Command mission. Doubles as the tutorial. | 20–30 min |
@@ -75,9 +143,9 @@ Gameplay shape: a late-game **campaign of releases**, each chord world needing i
 
 The old "Loop pacing" table in 02 §3.6 and the 4–6-Loop assumption are replaced by this. The game does not end until the player chooses an ending; after the true ending a free sandbox may continue.
 
-**Persistence set (unchanged except Strongbox removed):** Ship Log, Ship Mind level, Moon Trust, Recall charges. **Resets:** everything else, including career Renown (the character forgets). **[PROPOSED]** Contacts' names and locations stay in the Log as *knowledge* so the player can find them again; the contacts themselves don't remember.
+**[SUPERSEDED by R3.1] Persistence set (was unchanged except Strongbox removed):** Ship Log, Ship Mind level, Moon Trust, Recall charges. **Resets:** everything else, including career Renown (the character forgets). **[PROPOSED]** Contacts' names and locations stay in the Log as *knowledge* so the player can find them again; the contacts themselves don't remember.
 
-**Spy per Loop [PROPOSED]:** in Loop 1 there is always a spy. In later Loops the director rolls whether a traitor exists (about half the time), and recruits hired from ports can be plants. This keeps the investigation as an occasional return, not a mandatory chore every Loop.
+**[SUPERSEDED, see the open question on spies]** **Spy per Loop [PROPOSED]:** in Loop 1 there is always a spy. In later Loops the director rolls whether a traitor exists (about half the time), and recruits hired from ports can be plants. This keeps the investigation as an occasional return, not a mandatory chore every Loop.
 
 ---
 
@@ -166,8 +234,8 @@ I recommend keeping "thousands" as the long-term architecture and growing throug
 
 | # | Question | Recommended |
 |---|---|---|
-| F1 | Accept the proposed Moon motive ("cold" = chose not to feel) and Attention drivers (§2)? | Yes |
-| F2 | Do contacts' names carry over as Log knowledge after a Reset (§3)? | Yes |
+| F1 | ~~Moon motive~~ answered in Round 3. Attention drivers remain proposed. | Yes |
+| F2 | ~~Contacts carry over as Log knowledge~~ withdrawn: nothing persists in-world; the player's own memory is the only carry-over. | n/a |
 | F3 | Spy exists in about half of later Loops, and recruits can be plants? | Yes |
 | F4 | Does the Captain have a name, a record and a background, and did Command pick them for a reason? (a hook for the nemesis and the liaison) | Yes: named, a short service record |
 | F5 | Is Haldmark Command itself partly parasite-held (the old T3), and does the Captain learn this in Loop 1? | Varies per Loop; revealed late |

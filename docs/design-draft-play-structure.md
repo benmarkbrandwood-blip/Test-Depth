@@ -4,6 +4,8 @@
 **Status:** DRAFT proposals for design stages D2, D3 and D5. Nothing here is tested. All numbers are placeholders until the D8 paper playtest. Written 2026-12-12.
 Precedence: `design-findings-v0.3.md` wins on any conflict.
 
+> **[Round 3 supersede notes]** The findings doc Round 3 (R3.1) removes all in-world persistence. In this file the following are superseded: the Recall rule and Player-knowledge row in §2, the Meta-save row in §3 (the Archive), the "Archive" menu item in §4.1, "Reset Summary -> Fast Opening" in §4.4, "Loop 2+ skips the Prologue" in §5, and the first-Reset and whole-game lengths in §1. Each is marked inline.
+
 ---
 
 ## 1. Session and campaign length
@@ -14,8 +16,8 @@ Precedence: `design-findings-v0.3.md` wins on any conflict.
 | Day | **4 watches**; a Port visit is 1–6 scene pages | Fixes C12 |
 | A dive | 3–10 days; each day offers 0–3 *optional* ship scenes (see §6) | Dives must never be dead waiting |
 | Act I (spy) | 4–6 hours (about 4–6 sessions) | The starter task |
-| First Reset | around 12–20 hours | After the sandbox has had time to build things worth losing |
-| Whole game | 40–80 h typical to the true ending; the sandbox is open-ended | Nearly endless, as you want |
+| First Reset | ~~around 12–20 hours~~ **[Round 3: around 8–14 hours]** | A wipe is now total |
+| Whole game | 40–80 h typical to the true ending (several Resets); a knowledgeable route is 6–10 h; the sandbox is open-ended | Nearly endless, as you want |
 
 ## 2. Fail states (a Loop game fails softly)
 
@@ -25,14 +27,14 @@ Failure never dumps the player on a "game over" screen. It ends the Loop.
 1. **Setback**: damage, a fine, a lost job, a crew injury.
 2. **Crisis**: detention, impounded ship, a debt-collector scene, a mutiny warning, a hunter standoff. Always has at least two ways out.
 3. **Loss**: ship lost, Captain captured or killed, mutiny succeeds, bankrupt with the crew walking off, Attention at max.
-4. **Soft Reset**: the Loop ends, a Ship Log entry explains *why*, the Reset Summary page shows what persisted, and the next Loop begins with the Fast Opening.
+4. **Soft Reset**: the Loop ends with an ending card explaining *why* **[Round 3: nothing in-world persists, so there is no "what persisted" list and no Fast Opening; the world returns to the yard attack]**.
 
 | Rule | Detail |
 |---|---|
 | Crew death | Permanent *within* the Loop; the person returns next Loop. The death is logged. |
-| Recall | 1 charge per Loop (+1 per Moon Trust level, [PROPOSED]); undoes the **last scene only**, once. Cannot undo a Reset. |
+| Recall | **[Round 3: no carry-over. A within-Loop boon from the Ledger Moon only, a few charges, gone at Reset.]** Undoes the **last scene only**, once. Cannot undo a Reset. |
 | Ironman | Optional at New Game: one save slot, no manual saves, Recall disabled. |
-| Player knowledge | The Log is player knowledge; the Captain forgets. In fiction the Log is *the ship's archive*, which the Captain finds but does not understand. |
+| Player knowledge | **[Round 3]** The only thing that carries over is the player's own memory. The in-game Log is a within-Loop record and is wiped at Reset. |
 
 ---
 
@@ -43,7 +45,7 @@ Failure never dumps the player on a "game over" screen. It ends the Loop.
 | What a save holds | `generator_version + galaxy_seed + loop_number + day/watch + RNG state + deltas (what the player changed) + crew/ledger state + Ship Mind state` |
 | Autosave | On arriving at any Port, before every dive, before every scene engine scene, before every Reset. Last 5 autosaves rotate. |
 | Manual save | 3 slots, available at rest (map, ship, port screens), not mid-scene |
-| Meta-save | The **Archive** (Log, Ship Mind level, Moon Trust, Recall, unlocked settings) is stored separately so it survives Resets and a New Campaign can start from it ("New Loop from Archive"). |
+| Meta-save | **[SUPERSEDED by Round 3]** was: the Archive. Now only out-of-world data (settings, endings seen, loop counter) is kept, and only if you approve those conveniences. |
 | Determinism | Boards, markets and the spy's actions regenerate from `(seed, loop, day)` so a reload shows the same world. Hidden dice are seeded per scene, so reload-scumming a scene gives the same roll (Recall is the only legitimate retry). |
 | Versioning | Saves carry `generator_version`; incompatible saves get a clear message, never a silent break. |
 
@@ -52,7 +54,7 @@ Failure never dumps the player on a "game over" screen. It ends the Loop.
 ## 4. Menu flow and screen map
 
 ### 4.1 Main menu
-`Continue` · `New Campaign` · `Load` · `Archive` (Log across Loops, endings seen) · `Settings` · `Credits` · `Quit`
+`Continue` · `New Campaign` · `Load` · ~~`Archive`~~ *(only an "endings seen" list if approved)* · `Settings` · `Credits` · `Quit`
 
 ### 4.2 New Campaign
 1. Name the Captain (a default exists; written per findings F4).
@@ -71,7 +73,7 @@ Ship -> Map -> System ray -> Location -> {Market | Job board | Talk | Repair | L
 Location -> Dive planner -> DIVE (daily watch scenes, optional) -> Surface site -> Location
 Any screen -> Crew / Evidence board / Ledger / Career / Log
 Scene (Silent Running / Strike / Fix / Stand-off) interrupts Dive or Surface, returns to the screen it came from
-Reset -> Reset Summary -> Fast Opening (Loop 2+)
+Reset -> ending card -> Prologue again (skip option only if approved as an out-of-fiction convenience)
 ```
 
 ### 4.5 Console behaviour
@@ -91,7 +93,7 @@ Phrase chips are always present and cover every critical action; free text (LLM 
 | First small sabotage (ambiguous) | The Log, the Evidence board, the Spy case begins |
 | First hunter | **Silent Running** (a tutorial scene with generous settings) |
 
-An optional **hint line** shows context tips; it can be switched off in Settings. Loop 2+ skips the Prologue ("Fast Opening").
+An optional **hint line** shows context tips; it can be switched off in Settings. ~~Loop 2+ skips the Prologue~~ **[Round 3: only if the skip is approved as an out-of-fiction convenience]**.
 
 ---
 
@@ -135,6 +137,16 @@ To keep the project buildable by two part-time people, build **one reusable scen
 2. **Action:** the **Window** meter counts ticks before reinforcements or a distress call lands. Assign crew: who rides the boat (skills matter), who stays at Signals jamming, who holds the Keel. Events: resistance, a hidden guard, a booby-trapped hold.
 3. **Aftermath (moral beat):** survivors, lifeboats, witnesses. Choices: leave them, tow them, silence them (assassin/mercenary route). Consequences: Reputation per bloc, Pursuit, crew Morale and Trust, rumours on boards. **Das Boot's rule: every strike has a visible human cost.**
 - Same engine as 8.1 with different stations and a Window instead of a Search meter.
+
+### 8.2b The Wormhole Snare (the only "ship battle") — decision 2026-12-12
+**Answer to "do we need a ship battle mode?": no separate mode.** Ships fight with shields, and **force shields make almost every weapon useless** (a world rule). So there is no gunnery. The only ship-versus-ship action is the Strike scene with a signature move:
+
+1. **Approach:** choose a surfacing position and a target. Your ship's partial-subspace hull is the one thing shields do not stop.
+2. **The Snare:** the ship opens a **wormhole directly in front of the target**; the target's drive and shield field are thrown out of true and it is **disabled** (adrift, shields down, not destroyed). The Snare costs a large burst of **Power and Heat** (a visible flare), so every Snare raises Pursuit and risks a hunter response. Stronger shields or an alert target lower the odds; Signals jamming and a good approach raise them. Bands shown (Safe / Risky / Dangerous).
+3. **Boarding:** the crew and the mercenary go over by boat (the Boarding scene in 8.4: stations, skills, decisions, no shooting screen) inside a **Window** of ticks before help arrives.
+4. **Aftermath (moral beat):** survivors, witnesses, cargo, data. Das Boot's rule applies.
+
+Rules that follow from this: hunters cannot kill you by gunfire either (shields), so the threat from hunters stays **Silent Running, pursuit and boarding**, not damage races. Snares are **optional and rare**, a strong tool for the Mercenary/Assassin and Spy tracks, and morally weighty. No torpedo option (Bible §7 is superseded). *Unverified: balance numbers; tune in the D8 paper test.*
 
 ### 8.3 The Fix (the room is the puzzle)
 - **Presentation:** a schematic of the failed room: a small grid of nodes and pipes (coolant, power, data) with some tiles broken.
