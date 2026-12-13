@@ -139,3 +139,14 @@ Results: `playtest/RESULTS-trade-1.md`.
 | Interface | In-game calculator and average prices |
 | Length | Players spend weeks on games like this; aim for longevity |
 
+
+## 8. Money rules, version 2 (2026-12-13; bot-tested, not played)
+Supersedes 3.7 on refinancing and adds to 3.2. Numbers, method and limits: `playtest/trade/trade-balance.md`.
+
+- **Difficulty** (operator: 70 / 50 / 30% should meet the goal): easy, medium and hard vary starting cash, wages, fuel, mooring, die luck and upgrade prices. Simulated result 69 / 52 / 32%.
+- **Travel is cheaper** (operator): fuel, mooring and wages are all below version 1.
+- **Jobs renew** (operator): a job returns after 8 days with slightly changed pay.
+- **Rollover** (operator): a shark buys your debt at 35% more. It delays the assassin, compounds each time, and a single debt of 2,300 or more brings the assassin anyway.
+- **Shortage runs:** six ports pay far above normal for one good each; learnt by visiting or by rumour.
+- **Risk pays:** options needing a roll pay 30% more, and taking one gives +1 on the next.
+- **Run 1 counts as a completed trade-loop test** (operator: the player reached the end).

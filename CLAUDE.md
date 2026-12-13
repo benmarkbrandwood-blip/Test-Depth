@@ -13,6 +13,8 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Phase: DESIGN ONLY. No code is to be written until design stage D8 is signed off** (see `docs/plan-game-design.md`). **One exception, approved: a throwaway Godot spike (1–2 days) inside D7 to prove UI, headless sim and LLM call.** Discard it afterwards.
 
+**Second exception (operator, 2026-12-13):** the money balance simulator is kept in `tools/money-sim/`. A design tool, not game code.
+
 **Human-readable overview:** `docs/game-primer.md`.
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).

@@ -44,3 +44,5 @@
 | trade-claude-prompt.md | skill | playtest/trade/trade-facilitator.md |
 | RESULTS-trade-1.md | plan | design-draft-economy-careers.md |
 | trade-1-log.md | reference | RESULTS-trade-1.md |
+| trade-balance.md | reference | playtest/trade/trade-facilitator.md |
+| RESULTS-trade-jobs.md | plan | tools/money-sim/results.json |

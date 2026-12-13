@@ -292,4 +292,7 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | D8 Play 2 | DONE (`playtest/archive/case-A2/RESULTS-play-2.md`) | 2026-12-13 | Fairness not testable (Player knew the answer). Three days too fast; wants quiet days, more spacing, free distracting clues, evidence board each turn |
 | D8 Case B | WRITTEN, not yet played | 2026-12-13 | Spy picked at random by script and not read; 6 days, 5 Actions a day, quiet first day |
 | D8 Play 3 | DONE (`playtest/RESULTS-play-3.md`); spy case accepted by operator | 2026-12-13 | Correct at Strong, 29/30 Actions, ratings 5/5. One experienced player. D8 NOT signed off: trade-loop paper test and slice definition outstanding |
-| D8 trade loop, run 1 | PLAYED, pass awaiting operator: fun 5/5, goal not met, trade barely pays (`playtest/RESULTS-trade-1.md`) | 2026-12-13 | One player; retune trade and re-run before sign-off |
+| D8 trade loop, run 1 | ACCEPTED by operator (reached the end): fun 5/5, goal not met, trade barely pays (`playtest/RESULTS-trade-1.md`) | 2026-12-13 | One player; retune trade and re-run before sign-off |
+| D8 money rules v2 | BOT-TESTED (`playtest/trade/trade-balance.md`), not played | 2026-12-13 | Easy/medium/hard meet goal 69/52/32%. D8 NOT signed off: slice definition outstanding |
+| D8 trade loop | **PASS** (operator; `playtest/RESULTS-trade-jobs.md`) | 2026-12-13 | Run 1 played; v2 rules bot-tested. Only `plan-vertical-slice.md` is outstanding for D8 |
+| Exception | Money simulator kept in `tools/money-sim/` | 2026-12-13 | Operator approved: a design tool, not game code |
