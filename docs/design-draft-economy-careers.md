@@ -89,6 +89,8 @@ A failed system or a missing comfort lowers morale. Low morale means worse work 
 | Shield fault | Snare and boarding unsafe; hunters more dangerous | Jobs refused |
 | No luxuries or decent food bought | Morale drifts down | Poor work, more accidents |
 
+**Faults block work (operator).** A player short of money whose ship needs repair cannot take some or all jobs, or carries on and risks serious morale trouble. That is when a player may *choose* a loan shark: borrowing is a tool to get back to work, not only a penalty for running out.
+
 **A spiral needs a floor.** Broke, unhappy and breaking down must be recoverable: a shark will always lend once more, a cheap patch repair is always possible (and fails again sooner), and some low-risk job is always on the board. The paper test and the simulator must try to drive a player into the spiral and get out.
 
 ### 3.9 Getting comfortable: upgrades
@@ -101,13 +103,9 @@ Good or lucky players may become comfortable and spend on upgrades (operator).
 | Recycler, life support, shields | Fewer failures |
 | Crew comforts (Rec Room, galley, hygiene) | Morale holds up longer |
 
-## 4. Paper test (not yet built)
-- 6 ports, 10 goods, 4 job types plus one Mandate job, about 20 game days, 45-60 minutes, Claude as facilitator.
-- The facilitator prints a ledger every turn: day, credits, fuel, heat, hold, active job, Renown.
-- All events, inspections and prices come from tables; nothing is improvised.
-- Includes two factions' standing, one loan shark, one system failure and one upgrade to buy.
-- **It tests** whether choosing between a job, a trade and a risk is fun under deadline and heat. **It does not test** balance over hours.
-- **Left out on purpose:** canary traps and spy leaks through job records (doc 03 §7), and Exposure beyond one rescue job.
+## 4. Paper test (built: `playtest/trade/`)
+6 ports, 10 goods, 18 jobs plus one Mandate, 24 days, about 45-60 minutes, Claude facilitating with a printed ledger. Includes standing with six trade factions and Command, two loan sharks, system failures and three upgrades. Fuel is a cost per day of travel; **heat is not tracked** in this test. Canary traps and Exposure are left out.
+- **It tests** whether choosing between a job, a trade and a risk is fun, and whether debt and morale bite without trapping the player.
 
 ## 5. Answered (operator, 2026-12-13)
 
@@ -121,3 +119,23 @@ Good or lucky players may become comfortable and spend on upgrades (operator).
 
 ## 6. To test, not yet decided
 Which factions there are; interest rates and due dates; assassination odds; failure rates; how fast morale falls and recovers; whether "half" is the right share of decision jobs. The simulation in section 2 predates 3.6-3.9 and includes none of them.
+
+## 7. Ideas from money playtest 1 (operator, 2026-12-13; recorded, not yet designed)
+Results: `playtest/RESULTS-trade-1.md`.
+
+| Area | Idea |
+|---|---|
+| Information | Rumours: crew spend a day in station or city bars to learn of jobs and trade routes elsewhere. Costs money and risks being found (assassins, upset guilds) |
+| Trade | Profitable runs the player can return to; more trade and smuggling jobs, at the war front with the home nation, at risk from both armies |
+| Contraband | A risk meter that raises the odds of seizure and quarantine until a fine is paid, which may need a loan |
+| Jobs | The board refills during play; some offers are tempting but upset key players |
+| Pirates | They approach once the ship is known for espionage and blockade running; pirate strongholds as places to sell |
+| War | A blockade against Haldmark appears after a point in the game |
+| Ships | Take a ship by hand-to-hand boarding and sell it; standing suffers if caught (fits Snare plus boarding) |
+| Favours | Now and then, ask an ambassador of a friendly faction for help in return for a risky job and more standing |
+| Crew | Extreme cases are hospitalised; surgery may need a loan |
+| Difficulty | Easy to hard, or separate settings for money, luck (die thresholds) and standing; crew experience counts; a saboteur still aboard means more repairs, deep dives, delays and exposure |
+| Risk | Risk takers should get more luck or reward, or players will avoid all risk |
+| Interface | In-game calculator and average prices |
+| Length | Players spend weeks on games like this; aim for longevity |
+

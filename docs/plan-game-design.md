@@ -292,3 +292,4 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | D8 Play 2 | DONE (`playtest/archive/case-A2/RESULTS-play-2.md`) | 2026-12-13 | Fairness not testable (Player knew the answer). Three days too fast; wants quiet days, more spacing, free distracting clues, evidence board each turn |
 | D8 Case B | WRITTEN, not yet played | 2026-12-13 | Spy picked at random by script and not read; 6 days, 5 Actions a day, quiet first day |
 | D8 Play 3 | DONE (`playtest/RESULTS-play-3.md`); spy case accepted by operator | 2026-12-13 | Correct at Strong, 29/30 Actions, ratings 5/5. One experienced player. D8 NOT signed off: trade-loop paper test and slice definition outstanding |
+| D8 trade loop, run 1 | PLAYED, pass awaiting operator: fun 5/5, goal not met, trade barely pays (`playtest/RESULTS-trade-1.md`) | 2026-12-13 | One player; retune trade and re-run before sign-off |
