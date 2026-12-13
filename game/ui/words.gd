@@ -147,6 +147,16 @@ static func event(data, e: Dictionary) -> String:
 			return "%s has slipped off the ship in the night. There was your spy." % crew(data, e.person)
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
+		"hunter":
+			return "A hunter is overhead. Silent running."
+		"swept":
+			return "The sweep passes over you. Search %d, heat %d." % [e.search, e.heat]
+		"silence":
+			return "Nothing but the hull ticking. Search %d, heat %d." % [e.search, e.heat]
+		"dive_over":
+			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
+				"costly": "The hunter gives up, but not before shaking something loose.",
+				"found": "You are found, and forced up far from where you wanted to be."}[e.outcome]
 		"ended":
 			return "The case is closed."
 	return ""

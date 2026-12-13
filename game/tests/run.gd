@@ -9,6 +9,7 @@ const Num = preload("res://core/num.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
+const Dive = preload("res://core/dive.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const SpyCase = preload("res://core/spy_case.gd")
@@ -61,6 +62,7 @@ func _init() -> void:
 		test_verdict()
 		test_strength_kinds()
 		test_no_early_charge()
+		test_dive()
 		test_detective()
 		test_ship()
 	print("%d checks, %d failures" % [checks, failures])
@@ -161,7 +163,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 5", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 6", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -175,10 +177,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v5.json")
-	check(Save.to_text(game) == golden, "saving matches the version 5 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v6.json")
+	check(Save.to_text(game) == golden, "saving matches the version 6 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 5 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 6 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -303,6 +305,7 @@ func fresh(seed_number := 1):
 	game.fault["in"] = 0
 	game.next_treat = 9999
 	game.deadline = 9999
+	game.dive_in = 0
 	return game
 
 
@@ -426,7 +429,7 @@ func test_random_games() -> void:
 	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
 	check(reached.size() >= 13 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
 	check(ended == 1200 and outcomes.has("fled"), "every game reaches an ending: %d, %s" % [ended, outcomes.keys()])
-	for kind in ["report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
+	for kind in ["hunter", "dive_over", "report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
 			"recycler_failed", "seized", "patched", "repaired"]:
 		check(happened.has(kind), "random games reach: " + kind)
 
@@ -883,6 +886,7 @@ func test_ship() -> void:
 	for s in 60:
 		var g = full_game(s)
 		g.next_treat = 9999
+		g.dive_in = 0
 		var when: int = g.fault["in"]
 		first[when] = true
 		for n in when:
@@ -1123,7 +1127,7 @@ func test_detective() -> void:
 		var steps := 0
 		while game.ending.is_empty() and steps < 400:
 			steps += 1
-			var action: Dictionary = game.legal_actions()[0] if game.vacancy != "" else detective(game)
+			var action: Dictionary = game.legal_actions()[0] if game.vacancy != "" or not game.dive.is_empty() else detective(game)
 			var why: String = game.apply(action)
 			if why != "":
 				check(false, "the detective's step is refused: %s %s" % [why, action])
@@ -1205,3 +1209,101 @@ func test_no_early_charge() -> void:
 		for e in later.case.incidents:
 			check(e.watch < (Verdict.first_day(later) - 1) * 4 and e.report_day < Verdict.first_day(later), "nothing is left to happen")
 	check(strong > 100, "strong cases that had to wait: %d" % strong)
+
+
+# A game with the hunter just arrived.
+func hunted(seed_number: int):
+	var game = full_game(seed_number)
+	game.dive_in = 1
+	game.next_treat = 9999
+	game.fault["in"] = 0
+	game.apply({"type": "travel", "to": "rafe"})
+	game.apply({"type": "wait", "watches": 12})
+	return game
+
+
+func give_all(game, choose: Callable) -> String:
+	var outcome := ""
+	var guard := 0
+	while not game.dive.is_empty() and guard < 30:
+		guard += 1
+		var order: String = choose.call(game)
+		var span: Vector2i = Dive.range_of(game, order)
+		var shown: String = Dive.band(game, order)
+		var was: int = game.dive.search
+		check(game.apply({"type": "order", "order": order}) == "", "order " + order)
+		for e in game.events:
+			if e.kind in ["swept", "silence"]:
+				check(e.search >= maxi(0, was + span.x) and e.search <= maxi(0, was + span.y), "within what was shown")
+				check(shown != "Safe" or e.search <= was, "safe never raises the search")
+			if e.kind == "dive_over":
+				outcome = e.outcome
+				check(shown == "Dangerous" or outcome != "found", "only a dangerous order gets you found")
+	return outcome
+
+
+func test_dive() -> void:
+	var game = hunted(1)
+	check(not game.dive.is_empty() and game.day() == 2 and game.port == "haven", "halfway to Rafe, wait cut short: day %d" % game.day())
+	check(game.legal_actions().size() == 4 and game.apply({"type": "wait", "watches": 1}) == "a hunter is overhead", "only orders")
+	check(game.apply({"type": "order", "order": "shout"}) != "" and game.apply({"type": "read_integrity"}) != "", "nothing else")
+	check(fresh().apply({"type": "order", "order": "quiet"}) == "there is no hunter overhead", "no orders without a hunter")
+
+	var quiet := func(_g): return "quiet"
+	var sharp := func(g):
+		if not g.dive.known:
+			return "listen"
+		if Dive.sweeping(g):
+			return "quiet"
+		return "vent" if g.dive.heat >= 6 else "drift"
+	var seen := {"quiet": {}, "sharp": {}, "random": {}}
+	for s in 600:
+		var pick = Rng.new()
+		pick.setup(s + 77)
+		var reckless := func(_g): return ["quiet", "listen", "drift", "vent"][pick.between("events", 0, 3)]
+		for run in [["quiet", quiet], ["sharp", sharp], ["random", reckless]]:
+			var g = hunted(s)
+			var cash: int = g.cash
+			var morale: int = g.morale
+			var arrive: int = g.voyage.arrive
+			var outcome := give_all(g, run[1])
+			seen[run[0]][outcome] = seen[run[0]].get(outcome, 0) + 1
+			match outcome:
+				"clean":
+					check(g.cash == cash and g.morale == mini(5, morale + 1), "clean: spirits up")
+				"costly":
+					check(g.cash == cash - 150 and g.voyage.arrive == arrive, "costly: repairs")
+				"found":
+					check(g.morale == morale - 1 and g.voyage.arrive == arrive + 8 and g.ending.is_empty(), "found: spirits, delay, not the end")
+					check(g.cash == cash - 400 - 2 * (70 + data.ports.haven.fuel_per_day), "found: 400 cr and two days of wages and fuel (%d)" % (cash - g.cash))
+			wait_out(g)
+			check(g.port == "rafe" and g.dive_in == 0, "sails on, once a game")
+	check(seen.quiet == {"costly": 600}, "all quiet is always costly: %s" % [seen.quiet])
+	check(seen.random.has("found") and seen.sharp.get("clean", 0) > 150, "recklessness is found out and skill pays: %s %s" % [seen.random, seen.sharp])
+
+	for limit in [["search", 9, 1, "drift"], ["heat", 0, 9, "quiet"]]:      # each limit on its own
+		var at_edge = hunted(3)
+		at_edge.dive.offset = 0                 # a sweep on this turn
+		at_edge.dive.search = limit[1]
+		at_edge.dive.heat = limit[2] if limit[0] == "heat" else 0
+		at_edge.apply({"type": "order", "order": limit[3]})
+		check(at_edge.events.any(func(e): return e.kind == "dive_over" and e.outcome == "found"), limit[0] + " at its limit means found")
+
+	var part = hunted(9)
+	part.apply({"type": "order", "order": "listen"})
+	part.apply({"type": "order", "order": "drift"})
+	var loaded = Save.from_text(Save.to_text(part), data).game
+	check(loaded != null and loaded.dive == part.dive, "saved mid-dive")
+	for g in [part, loaded]:
+		give_all(g, sharp)
+	check(Save.to_text(loaded) == Save.to_text(part), "and it goes on the same")
+
+	for s in 200:                                   # not before the chosen journey
+		var g = full_game(s)
+		var when: int = g.dive_in
+		check(when >= 2 and when <= 4, "second to fourth journey")
+		for n in when:
+			g.apply({"type": "travel", "to": ["greenreach", "haven"][n % 2]})
+			check(g.voyage.has("hunter") == (n == when - 1), "only on journey %d" % when)
+			g.voyage.erase("hunter")
+			wait_out(g)

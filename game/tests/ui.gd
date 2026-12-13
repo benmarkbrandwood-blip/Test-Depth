@@ -48,6 +48,13 @@ func _visible_text(node: Node, bad: Array) -> Array:
 	return bad
 
 
+func _save_buttons(node: Node, out: Array) -> void:
+	if node is Button and node.text.begins_with("Save "):
+		out.append(node)
+	for child in node.get_children():
+		_save_buttons(child, out)
+
+
 func data_name(person: String) -> String:
 	return ui.data.crew[person].name
 
@@ -128,7 +135,7 @@ func _run() -> void:
 			chip.pressed.emit()
 			used[action.type] = true
 			check(Save.to_text(ui.game) == Save.to_text(twin), "the chip does what apply does: %s" % [action])
-			if step % 9 == 0 and ui.game.ending.is_empty():
+			if step % 9 == 0 and ui.game.ending.is_empty() and ui.game.dive.is_empty():
 				for name in ui.TABS:
 					ui.look_at("tab", name)
 					await process_frame
@@ -148,7 +155,7 @@ func _run() -> void:
 			steps += 1
 			var legal: Array = game.legal_actions()
 			var action: Dictionary = legal[0]
-			if game.vacancy == "":
+			if game.vacancy == "" and game.dive.is_empty():
 				var charges: Array = legal.filter(func(a): return a.type == "accuse")
 				if not charges.is_empty():
 					action = charges.filter(func(a): return a.person == game.case.spy)[0] if charges.any(func(a): return a.person == game.case.spy) else charges[0]
@@ -170,9 +177,31 @@ func _run() -> void:
 		check(chips(ui, []).is_empty(), "nothing left to do")
 		check(_visible_text(ui, []).is_empty(), "the end card's text has a size")
 
+	ui.start(1)                                   # the dive's screen
+	ui.game.dive_in = 1
+	ui.act({"type": "travel", "to": "rafe"})
+	ui.act({"type": "wait", "watches": 12})
+	await process_frame
+	await process_frame
+	check(chips(ui, []).size() == 4 and _visible_text(ui, []).is_empty(), "four orders, all readable")
+	var saves: Array = []
+	_save_buttons(ui, saves)
+	check(saves.size() == 3 and saves.all(func(b): return b.disabled), "no saving in the middle of a dive")
+	var steps_taken := 0
+	while not ui.game.dive.is_empty() and steps_taken < 20:
+		steps_taken += 1
+		var order := {"type": "order", "order": "quiet"}
+		var button := find_chip(order)
+		check(button != null, "there is a chip to run quiet")
+		if button == null:
+			break
+		button.pressed.emit()
+	check(ui.game.dive.is_empty() and steps_taken == 9, "nine turns, then back to the ship: %d" % steps_taken)
+
 	ui.start(1)                                   # a choice shows the pay on offer, not the listed pay
 	ui.game.standing.brokers = -1
 	ui.game.fault["in"] = 0
+	ui.game.dive_in = 0
 	ui.act({"type": "accept", "job": "j02"})
 	ui.act({"type": "travel", "to": "kilnholm"})
 	ui.act({"type": "wait", "watches": 8})

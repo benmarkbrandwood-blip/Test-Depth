@@ -46,5 +46,16 @@
  "trust_search_cost": 2,
  "trust_confront_cost": 1,
  "case_deadline_day": 20,
- "wrong_leaves_percent": 50
+ "wrong_leaves_percent": 50,
+ "dive": {
+  "first_journey": 2, "last_journey": 4,
+  "turns": 9, "cycle": 3, "search_max": 10, "heat_max": 10, "clean_at_most": 2,
+  "costly_repairs": 150, "found_cost": 400, "found_days": 2,
+  "orders": {
+   "quiet":  {"name": "Run quiet",    "heat": 1,  "gap": 0,  "sweep": 1, "spread": 0},
+   "listen": {"name": "Listen",       "heat": 1,  "gap": 0,  "sweep": 2, "spread": 0},
+   "drift":  {"name": "Drift away",   "heat": 2,  "gap": -1, "sweep": 3, "spread": 1},
+   "vent":   {"name": "Vent heat",    "heat": -4, "gap": 0,  "sweep": 4, "spread": 1}
+  }
+ }
 }

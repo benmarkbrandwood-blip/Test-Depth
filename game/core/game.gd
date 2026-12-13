@@ -9,6 +9,7 @@ const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
 const Verdict = preload("verdict.gd")
+const Dive = preload("dive.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -46,6 +47,8 @@ var hired: Dictionary = {}        # post -> replacement
 var verdict: String = ""          # how the spy left: exposed, removed or fled
 var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
+var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
+var dive_in: int = 0              # journeys until the hunter; 0 once it has come
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
@@ -98,7 +101,9 @@ func new_game(new_seed: int) -> void:
 	trust = {}
 	for person in data.crew:
 		trust[person] = data.rules.trust_start
+	dive = {}
 	rng.setup(game_seed)
+	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
 	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
 
@@ -124,6 +129,8 @@ func watch_of_day() -> int:
 func legal_actions() -> Array:
 	if not ending.is_empty():
 		return []
+	if not dive.is_empty():
+		return data.rules.dive.orders.keys().map(func(o): return {"type": "order", "order": o})
 	if vacancy != "" and deciding.is_empty():
 		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
 	var out := _moves()
@@ -173,11 +180,13 @@ func apply(action: Dictionary) -> String:
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
 	if not ending.is_empty():
 		return "the story is over"
+	if dive.is_empty() == (action.get("type") == "order"):
+		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
 	if vacancy != "" and deciding.is_empty() and action.get("type") != "hire":
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
-	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire"]:
+	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order"]:
 		return "the ship is under way"
 	var why := ""
 	var happened: Array = events
@@ -192,9 +201,14 @@ func apply(action: Dictionary) -> String:
 			else:
 				var before: int = day()
 				var under_way: bool = not voyage.is_empty()
+				if voyage.has("hunter"):      # the wait is cut short; refusing would warn of the hunter
+					watches = mini(watches, voyage.hunter - watch)
 				watch += watches
 				if under_way:
-					if watch == voyage.arrive:
+					if voyage.has("hunter") and watch == voyage.hunter:
+						voyage.erase("hunter")
+						Dive.start(self)
+					elif watch == voyage.arrive:
 						Jobs.arrive(self)
 				elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
 					Money.pay(self, (day() - before) * data.rules.wage_per_day)
@@ -224,6 +238,8 @@ func apply(action: Dictionary) -> String:
 			why = Verdict.accuse(self, action.get("person"))
 		"hire":
 			why = Verdict.hire(self, action.get("candidate"))
+		"order":
+			why = Dive.give(self, action.get("order"))
 		_:
 			why = Investigate.look(self, action) if looking else "unknown action"
 	if why != "":

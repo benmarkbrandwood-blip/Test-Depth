@@ -9,10 +9,12 @@
 	"debts": {},
 	"deciding": {},
 	"delivered": {},
+	"dive": {},
+	"dive_in": 4,
 	"ending": {},
 	"fault": {
 		"broken": 0,
-		"in": 3,
+		"in": 1,
 		"patched": 0
 	},
 	"gone": [],
@@ -138,7 +140,7 @@
 	"port": "haven",
 	"rng": {
 		"dice": 4184455950,
-		"events": 3047117787,
+		"events": 1406586260,
 		"market": 2658014284,
 		"spy": 1471576953
 	},
@@ -160,7 +162,7 @@
 	},
 	"vacancy": "",
 	"verdict": "",
-	"version": 5,
+	"version": 6,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,

@@ -121,7 +121,7 @@ func _check() -> void:
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
 			"sharks", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
-			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent"]:
+			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
 	for person in crew:
@@ -129,5 +129,13 @@ func _check() -> void:
 			errors.append("replacements: %s needs two candidates" % person)
 		if not spy_case.crew.get(person, {}).has("reason"):
 			errors.append("spy case: %s has no reason" % person)
+	var dive: Variant = rules.get("dive")
+	if not dive is Dictionary or not dive.has_all(["first_journey", "last_journey", "turns", "cycle", "search_max", "heat_max",
+			"clean_at_most", "costly_repairs", "found_cost", "found_days", "orders"]) or dive.cycle < 1:
+		errors.append("rules: the dive is missing a number")
+	else:
+		for order in dive.orders:
+			if not dive.orders[order].has_all(["name", "heat", "gap", "sweep", "spread"]):
+				errors.append("rules: dive order %s is missing a field" % order)
 	if not ports.has(rules.start_port):
 		errors.append("unknown start port")

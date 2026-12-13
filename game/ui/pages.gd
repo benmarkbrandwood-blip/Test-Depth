@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Words = preload("words.gd")
+const Dive = preload("res://core/dive.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
@@ -171,6 +172,31 @@ static func _vacancy(ui, page: Node) -> void:
 	for c in ui.data.replacements[post].candidates:
 		_text(page, "%s. %s" % [c.name, c.about])
 		_chip(ui, _row(page), "Take on %s" % c.name, {"type": "hire", "candidate": c.id})
+
+
+static func dive(ui, box: Node) -> void:
+	var game = ui.game
+	var rules: Dictionary = ui.data.rules.dive
+	_text(box, "SILENT RUNNING", true)
+	_text(box, "Turn %d of %d.   Search %d of %d.   Heat %d of %d." % [game.dive.turn + 1, rules.turns,
+		game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
+	if game.dive.known:
+		_text(box, "You have the hunter's rhythm: " + ("a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."))
+	else:
+		_text(box, "A sweep passes every %d turns. Listen to learn which." % rules.cycle)
+	_text(box, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
+	for name in rules.orders:
+		var order: Dictionary = rules.orders[name]
+		var span: Vector2i = Dive.range_of(game, name)
+		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
+		_chip(ui, _row(box), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, order.heat],
+			{"type": "order", "order": name})
+	var told := _text(box, ui.message)
+	told.name = "Told"
+	var row := _row(box)
+	for slot in range(1, ui.SLOTS + 1):
+		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), true)     # not mid-scene
+		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 
 
 static func ending(ui, box: Node) -> void:

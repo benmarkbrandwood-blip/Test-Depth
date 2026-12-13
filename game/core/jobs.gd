@@ -59,6 +59,10 @@ static func travel(game, to: Variant) -> String:
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
 	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY}
+	if game.dive_in > 0:
+		game.dive_in -= 1
+		if game.dive_in == 0:      # halfway there
+			game.voyage["hunter"] = game.watch + days * game.WATCHES_PER_DAY / 2
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
 

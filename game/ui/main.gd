@@ -124,6 +124,9 @@ func refresh() -> void:
 	if not game.ending.is_empty():
 		Pages.ending(self, rows)
 		return
+	if not game.dive.is_empty():
+		Pages.dive(self, rows)
+		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()
 	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL

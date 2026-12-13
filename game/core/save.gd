@@ -4,9 +4,9 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 5
+const VERSION := 6
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending"]
 
 
@@ -47,6 +47,8 @@ static func to_text(game) -> String:
 		"verdict": game.verdict,
 		"ending": game.ending,
 		"deadline": game.deadline,
+		"dive": game.dive,
+		"dive_in": game.dive_in,
 		"looks": game.looks,
 	}
 	return JSON.stringify(state, "\t", true, true) + "\n"
@@ -60,7 +62,7 @@ static func from_text(text: String, data) -> Dictionary:
 	var state: Dictionary = Num.whole(json.data)
 	if state.get("version") != VERSION:
 		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
-	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline"]:
+	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline", "dive_in"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
 	if not data.ports.has(state.get("port")):
@@ -102,7 +104,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -142,6 +144,8 @@ static func _bad_story(state: Dictionary, data) -> String:
 		return "ending"
 	if state.trust.keys().any(func(p): return not data.crew.has(p)) or state.trust.size() != data.crew.size():
 		return "trust"
+	if not state.dive.is_empty() and not (state.dive.has_all(["turn", "search", "heat", "offset", "known"]) and state.voyage.has("arrive")):
+		return "dive"
 	return ""
 
 

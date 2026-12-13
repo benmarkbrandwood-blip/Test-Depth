@@ -173,7 +173,7 @@
   "heat": {
    "name": "Heat sensor",
    "room": "keel",
-   "incident": "The drive's heat reading drops sharply, then recovers.",
+   "incident": "The drive's heat reading drops, and stays lower than it should.",
    "quiet": [
     "Heat steady.",
     "Heat creeping up, within limits.",

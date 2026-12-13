@@ -57,6 +57,6 @@ Each gets its own short plan and is finished before the next starts.
 | F4 | Trade, sharks, morale, fault | 3 |
 | F5 | Investigation actions; screens: frame, map, chips, evidence board | 4 |
 | F6 | Accusation and ending | 3, 4 |
-| F7 | Heat clock and Silent Running (settle heat sabotage first: the current logic is backwards) | |
+| F7 | Silent Running; heat only inside it (heat clock over journeys NOT built, open in `plan-f7-dive.md`) | 3 |
 | F8 | Language model (action only; code finds the target) and validator | 5, 6 |
 | F9 | Playtest and polish | 7 |

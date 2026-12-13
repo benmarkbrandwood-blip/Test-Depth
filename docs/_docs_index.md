@@ -54,3 +54,4 @@
 | plan-f4-trade.md | plan | game/core/market.gd, game/core/money.gd, game/core/ship.gd |
 | plan-f5-screens.md | plan | game/core/investigate.gd, game/ui/ |
 | plan-f6-accuse.md | plan | game/core/verdict.gd, game/core/strength.gd, game/data/replacements.json |
+| plan-f7-dive.md | plan | game/core/dive.gd, game/data/rules.json |
