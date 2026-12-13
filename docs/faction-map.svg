@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 820" font-family="Helvetica, Arial, sans-serif"><title>Test Depth: factions and connections</title><rect width="1300" height="820" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<text x="650" y="36" text-anchor="middle" font-size="24" font-weight="bold">FACTIONS AND HOW THEY CONNECT (spoilers)</text>
+<rect x="820" y="60" width="200" height="66" rx="8" fill="#e9d5f0" stroke="#222" stroke-width="2"/><text x="920.0" y="84" text-anchor="middle" font-size="16" font-weight="bold">Demons</text>
+<text x="920.0" y="104" text-anchor="middle" font-size="12" fill="#333">outside time; feed on suffering</text>
+<rect x="820" y="200" width="200" height="66" rx="8" fill="#e9d5f0" stroke="#222" stroke-width="2"/><text x="920.0" y="224" text-anchor="middle" font-size="16" font-weight="bold">Parasites</text>
+<text x="920.0" y="244" text-anchor="middle" font-size="12" fill="#333">alien; the Demons' hands</text>
+<rect x="280" y="60" width="220" height="66" rx="8" fill="#d5ecf0" stroke="#222" stroke-width="2"/><text x="390.0" y="84" text-anchor="middle" font-size="16" font-weight="bold">Moons</text>
+<text x="390.0" y="104" text-anchor="middle" font-size="12" fill="#333">five AIs; suspect the Resets</text>
+<rect x="60" y="200" width="230" height="80" rx="8" fill="#e3edf9" stroke="#222" stroke-width="2"/><text x="175.0" y="224" text-anchor="middle" font-size="16" font-weight="bold">Haldmark Command</text>
+<text x="175.0" y="244" text-anchor="middle" font-size="12" fill="#333">Deep Office; knows the truth</text>
+<text x="175.0" y="260" text-anchor="middle" font-size="12" fill="#333">may be infiltrated</text>
+<rect x="330" y="200" width="220" height="80" rx="8" fill="#cfe0fa" stroke="#222" stroke-width="2"/><text x="440.0" y="224" text-anchor="middle" font-size="16" font-weight="bold">THE SHIP and crew</text>
+<text x="440.0" y="244" text-anchor="middle" font-size="12" fill="#333">the Captain</text>
+<text x="440.0" y="260" text-anchor="middle" font-size="12" fill="#333">a spy aboard every Loop</text>
+<rect x="60" y="370" width="230" height="66" rx="8" fill="#e3edf9" stroke="#222" stroke-width="2"/><text x="175.0" y="394" text-anchor="middle" font-size="16" font-weight="bold">Haldmark Union</text>
+<text x="175.0" y="414" text-anchor="middle" font-size="12" fill="#333">besieged home nation</text>
+<rect x="820" y="340" width="200" height="66" rx="8" fill="#fbe3e0" stroke="#222" stroke-width="2"/><text x="920.0" y="364" text-anchor="middle" font-size="16" font-weight="bold">Combine</text>
+<text x="920.0" y="384" text-anchor="middle" font-size="12" fill="#333">corporations, press, hunters</text>
+<rect x="1060" y="340" width="200" height="66" rx="8" fill="#fbe3e0" stroke="#222" stroke-width="2"/><text x="1160.0" y="364" text-anchor="middle" font-size="16" font-weight="bold">Arc Concord</text>
+<text x="1160.0" y="384" text-anchor="middle" font-size="12" fill="#333">coalition at war</text>
+<rect x="330" y="370" width="220" height="80" rx="8" fill="#d5ecf0" stroke="#222" stroke-width="2"/><text x="440.0" y="394" text-anchor="middle" font-size="16" font-weight="bold">Cold Choir</text>
+<text x="440.0" y="414" text-anchor="middle" font-size="12" fill="#333">venerates the Moons</text>
+<text x="440.0" y="430" text-anchor="middle" font-size="12" fill="#333">shrines and enclaves</text>
+<rect x="40" y="505" width="1220" height="280" rx="10" fill="#fbfaf3" stroke="#999" stroke-dasharray="6 4"/><text x="60" y="530" font-size="14" font-weight="bold">NEUTRAL POWERS AND THE TRADE FACTIONS INSIDE THEM (jobs, goods, standing)</text>
+<rect x="60" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="152.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Verdant Compact</text>
+<text x="152.5" y="589" text-anchor="middle" font-size="12" fill="#333">Agriculture Guild</text>
+<rect x="260" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="352.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Foundry Houses</text>
+<text x="352.5" y="589" text-anchor="middle" font-size="12" fill="#333">Foundry Consortium</text>
+<rect x="460" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="552.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Dustborn + Deepfolk</text>
+<text x="552.5" y="589" text-anchor="middle" font-size="12" fill="#333">Miners' Union</text>
+<rect x="660" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="752.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Free Ports League</text>
+<text x="752.5" y="589" text-anchor="middle" font-size="12" fill="#333">Brokers; loan sharks</text>
+<rect x="860" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="952.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Tidal Reach</text>
+<text x="952.5" y="589" text-anchor="middle" font-size="12" fill="#333">marine goods, drugs</text>
+<rect x="1060" y="545" width="185" height="62" rx="8" fill="#fdf2dc" stroke="#222" stroke-width="2"/><text x="1152.5" y="569" text-anchor="middle" font-size="16" font-weight="bold">Meridian Reaches</text>
+<text x="1152.5" y="589" text-anchor="middle" font-size="12" fill="#333">courted by both sides</text>
+<rect x="260" y="690" width="260" height="66" rx="8" fill="#eeeeee" stroke="#222" stroke-width="2"/><text x="390.0" y="714" text-anchor="middle" font-size="16" font-weight="bold">Syndicates</text>
+<text x="390.0" y="734" text-anchor="middle" font-size="12" fill="#333">smuggling, informants</text>
+<rect x="580" y="690" width="240" height="66" rx="8" fill="#eeeeee" stroke="#222" stroke-width="2"/><text x="700.0" y="714" text-anchor="middle" font-size="16" font-weight="bold">Salvage Fleets</text>
+<text x="700.0" y="734" text-anchor="middle" font-size="12" fill="#333">rival wreck crews</text>
+<rect x="900" y="690" width="280" height="66" rx="8" fill="#eeeeee" stroke="#222" stroke-width="2"/><text x="1040.0" y="714" text-anchor="middle" font-size="16" font-weight="bold">Ungoverned frontier</text>
+<text x="1040.0" y="734" text-anchor="middle" font-size="12" fill="#333">pirates; hungry for everything</text>
+<line x1="920" y1="128" x2="920" y2="198" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="880.8" y="152.0" width="78.4" height="16" fill="#fff"/><text x="920.0" y="164.0" text-anchor="middle" font-size="12" fill="#333">act through</text>
+<line x1="920" y1="268" x2="920" y2="338" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="903.2" y="292.0" width="33.6" height="16" fill="#fff"/><text x="920.0" y="304.0" text-anchor="middle" font-size="12" fill="#333">lead</text>
+<line x1="1022" y1="240" x2="1150" y2="338" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1069.2" y="278.0" width="33.6" height="16" fill="#fff"/><text x="1086.0" y="290.0" text-anchor="middle" font-size="12" fill="#333">lead</text>
+<polyline points="820,215 760,215 760,160 175,160 175,198" fill="none" stroke="#8a3aa8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/><rect x="590" y="152" width="140" height="16" fill="#fff"/><text x="660" y="164" text-anchor="middle" font-size="12" fill="#8a3aa8">one may hide inside</text>
+<line x1="1020" y1="373" x2="1058" y2="373" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1035.0" y="362.0" width="8.0" height="16" fill="#fff"/><text x="1039.0" y="374.0" text-anchor="middle" font-size="12" fill="#333"></text>
+<line x1="392" y1="126" x2="420" y2="198" stroke="#1f6fb2" stroke-width="2" marker-end="url(#a)"/>
+<rect x="384.4" y="149" width="91.2" height="16" fill="#fff"/><text x="430" y="161" text-anchor="middle" font-size="12" fill="#1f6fb2">wake the ship</text>
+<line x1="500" y1="100" x2="818" y2="100" stroke="#1f6fb2" stroke-width="2"/>
+<rect x="635.8" y="89.0" width="46.400000000000006" height="16" fill="#fff"/><text x="659.0" y="101.0" text-anchor="middle" font-size="12" fill="#1f6fb2">oppose</text>
+<line x1="300" y1="128" x2="345" y2="368" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="257.6" y="319" width="84.80000000000001" height="16" fill="#fff"/><text x="300" y="331" text-anchor="middle" font-size="12" fill="#555">venerated by</text>
+<line x1="292" y1="252" x2="328" y2="252" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306.0" y="241.0" width="8.0" height="16" fill="#fff"/><text x="310.0" y="253.0" text-anchor="middle" font-size="12" fill="#333"></text>
+<line x1="175" y1="282" x2="175" y2="368" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="151.8" y="314.0" width="46.400000000000006" height="16" fill="#fff"/><text x="175.0" y="326.0" text-anchor="middle" font-size="12" fill="#333">serves</text>
+<polyline points="1160,408 1160,475 175,475 175,438" fill="none" stroke="#b00" stroke-width="2" marker-end="url(#a)"/><rect x="640" y="467" width="90" height="16" fill="#fff"/><text x="685" y="479" text-anchor="middle" font-size="12" fill="#b00">at war with</text>
+<line x1="820" y1="373" x2="552" y2="262" stroke="#b00" stroke-width="2" marker-end="url(#a)"/>
+<rect x="670.0" y="307" width="40.0" height="16" fill="#fff"/><text x="690" y="319" text-anchor="middle" font-size="12" fill="#b00">hunts</text>
+<text x="650" y="655" text-anchor="middle" font-size="13" fill="#333">Below: groups that live inside the powers above and across the whole map</text>
+<text x="40" y="808" font-size="12" fill="#444">Solid = acts on / serves / fights. Dashed purple = hidden and uncertain. Which neutrals annoy which is in design-factions.md section 6.</text></svg>
