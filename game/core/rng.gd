@@ -7,10 +7,11 @@ const STREAMS: Array[String] = ["spy", "events", "market", "dice"]
 var states: Dictionary = {}
 
 
-func setup(game_seed: int) -> void:
+# A prefix gives a separate set of streams from the same seed.
+func setup(game_seed: int, prefix := "") -> void:
 	states = {}
 	for stream in STREAMS:
-		states[stream] = _fnv1a("%d:%s" % [game_seed, stream])
+		states[stream] = _fnv1a("%d:%s%s" % [game_seed, prefix, stream])
 
 
 func next(stream: String) -> int:

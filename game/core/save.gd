@@ -4,7 +4,7 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 1
+const VERSION := 2
 
 
 static func to_text(game) -> String:
@@ -16,6 +16,15 @@ static func to_text(game) -> String:
 		"cash": game.cash,
 		"rng": game.rng.states,
 		"history": game.history,
+		"morale": game.morale,
+		"standing": game.standing,
+		"job": game.job,
+		"deciding": game.deciding,
+		"voyage": game.voyage,
+		"taken": game.taken,
+		"pay_percent": game.pay_percent,
+		"delivered": game.delivered,
+		"nerve_until": game.nerve_until,
 	}
 	return JSON.stringify(state, "\t", true, true) + "\n"
 
@@ -28,15 +37,30 @@ static func from_text(text: String, data) -> Dictionary:
 	var state: Dictionary = Num.whole(json.data)
 	if state.get("version") != VERSION:
 		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
-	for key in ["seed", "watch", "cash"]:
+	for key in ["seed", "watch", "cash", "morale", "nerve_until"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
 	if not data.ports.has(state.get("port")):
 		return _refuse("the save file is damaged: port")
 	if not state.get("history") is Array or not state.get("rng") is Dictionary:
 		return _refuse("the save file is damaged")
+	for key in ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered"]:
+		var text_field: String = {"job": "id", "voyage": "to"}.get(key, "")
+		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_field):
+			return _refuse("the save file is damaged: " + key)
+	if not state.job.is_empty() and not (state.job.has_all(["id", "day", "pay", "scale"]) and data.jobs.has(state.job.id)):
+		return _refuse("the save file is damaged: job")
+	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and data.jobs[state.job.id].has("decision")):
+		return _refuse("the save file is damaged: decision")
+	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch):
+		return _refuse("the save file is damaged: voyage")
+	for key in ["taken", "pay_percent"]:
+		if state[key].keys().any(func(id): return not data.jobs.has(id)):
+			return _refuse("the save file is damaged: " + key)
 	var game = Game.new(data)
 	game.new_game(state.seed)
+	if state.standing.keys().any(func(f): return not game.standing.has(f)) or state.standing.size() != game.standing.size():
+		return _refuse("the save file is damaged: standing")
 	for stream in game.rng.STREAMS:
 		if not state.rng.get(stream) is int:
 			return _refuse("the save file is damaged: random stream " + stream)
@@ -45,6 +69,8 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
+	for key in ["morale", "standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered", "nerve_until"]:
+		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
 
@@ -66,6 +92,10 @@ static func read(path: String, data) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _refuse("no save at " + path)
 	return from_text(FileAccess.get_file_as_string(path), data)
+
+
+static func _all_numbers(table: Dictionary, except: String) -> bool:
+	return table.keys().all(func(k): return k == except or table[k] is int)
 
 
 static func _refuse(why: String) -> Dictionary:

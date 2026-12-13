@@ -17,7 +17,7 @@
   "pay": 700,
   "crates": 6,
   "decision": {
-   "situation": "Drive parts for Kilnholm. At the dock a buyer offers 1,000 cr for them now.",
+   "situation": "Drive parts for Kilnholm. At the dock a buyer offers more for them, now.",
    "options": [
     {
      "text": "Deliver to the Consortium",
@@ -145,7 +145,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hand the organiser to the port for a 300 bounty",
+     "text": "Hand the organiser to the port for the bounty",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,

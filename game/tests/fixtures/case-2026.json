@@ -1,33 +1,33 @@
 {
 	"heard": {
-		"teller:9": "prayer beads ticking"
+		"okoye:10": "a coin being turned over and over, click, click"
 	},
 	"incidents": [
 		{
-			"claim": "cargo",
-			"report": "a data wafer is hidden among the games",
-			"room": "rec",
+			"claim": "chart",
+			"report": "the Captain's personal log has been read",
+			"room": "captain",
 			"watch": 3
 		},
 		{
-			"claim": "cargo",
-			"report": "the surfacing order has been altered",
-			"room": "control",
-			"watch": 4
-		},
-		{
-			"claim": "mess",
-			"report": "a charge cartridge is gone from the drive spares",
-			"room": "keel",
-			"watch": 9
+			"claim": "rec",
+			"report": "someone has moved the plotted route",
+			"room": "chart",
+			"watch": 6
 		},
 		{
 			"claim": "bunks",
-			"report": "someone has moved the plotted route",
-			"room": "chart",
+			"report": "a beacon is hidden in the outbound freight",
+			"room": "cargo",
+			"watch": 10
+		},
+		{
+			"claim": "mess",
+			"report": "a note has been left in the card box",
+			"room": "rec",
 			"watch": 12
 		}
 	],
-	"item": "solvent",
-	"spy": "okoye"
+	"item": "sealant",
+	"spy": "kovac"
 }

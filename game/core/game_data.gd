@@ -108,5 +108,14 @@ func _check() -> void:
 		incident_rooms[incident.room] = true
 	if incident_rooms.size() < spy_case.incidents:
 		errors.append("spy case: incidents need %d different rooms" % spy_case.incidents)
+	for job in jobs.values():
+		if not job.has("decision"):
+			continue
+		for option in job.decision.options:
+			if not option.has_all(["text", "pay", "roll_needed", "fail_cost", "standing_pass", "standing_fail", "morale", "extra_days", "up_front_cost", "paid_on_fail"]):
+				errors.append("job %s: an option is missing a field" % job.id)
+	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "risk_bonus", "risk_bonus_days"]:
+		if not rules.has(key):
+			errors.append("rules: missing " + key)
 	if not ports.has(rules.start_port):
 		errors.append("unknown start port")

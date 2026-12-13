@@ -1,5 +1,7 @@
 {
 	"cash": 1500,
+	"deciding": {},
+	"delivered": {},
 	"history": [
 		{
 			"type": "wait",
@@ -50,6 +52,10 @@
 			"watches": 3
 		}
 	],
+	"job": {},
+	"morale": 4,
+	"nerve_until": 0,
+	"pay_percent": {},
 	"port": "haven",
 	"rng": {
 		"dice": 4184455950,
@@ -58,6 +64,16 @@
 		"spy": 1471576953
 	},
 	"seed": 2026,
-	"version": 1,
+	"standing": {
+		"brokers": 0,
+		"choir": 0,
+		"consortium": 0,
+		"guild": 0,
+		"syndicates": 0,
+		"union": 0
+	},
+	"taken": {},
+	"version": 2,
+	"voyage": {},
 	"watch": 55
 }

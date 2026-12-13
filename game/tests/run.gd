@@ -6,6 +6,7 @@ const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
 const Num = preload("res://core/num.gd")
+const Jobs = preload("res://core/jobs.gd")
 const SpyCase = preload("res://core/spy_case.gd")
 const CaseCheck = preload("res://core/case_check.gd")
 
@@ -42,6 +43,11 @@ func _init() -> void:
 		test_spy_case()
 		test_checker()
 		test_golden_case()
+		test_travel_and_jobs()
+		test_random_games()
+		test_voyage()
+		test_job_rules()
+		test_risk_and_choice_pay()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -140,7 +146,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 1", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 2", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -154,10 +160,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v1.json")
-	check(Save.to_text(game) == golden, "saving matches the version 1 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v2.json")
+	check(Save.to_text(game) == golden, "saving matches the version 2 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 1 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 2 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -259,3 +265,279 @@ func test_golden_case() -> void:
 static func case_summary(made) -> Dictionary:
 	return {"spy": made.spy, "item": made.used_item, "heard": made.heard,
 		"incidents": made.incidents.map(func(e): return {"room": e.room, "watch": e.watch, "report": e.report, "claim": made.claims[e.watch]})}
+
+
+# Sail and wait out the voyage.
+func sail(game, to: String) -> String:
+	var why: String = game.apply({"type": "travel", "to": to})
+	wait_out(game)
+	return why
+
+
+func wait_out(game) -> void:
+	while not game.voyage.is_empty():
+		game.apply({"type": "wait", "watches": 1})
+
+
+func fresh(seed_number := 1):
+	var game = Game.new(data)
+	game.new_game(seed_number)
+	return game
+
+
+func test_travel_and_jobs() -> void:
+	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
+	for route in expected.journey_cost:
+		var p: PackedStringArray = route.split(">")
+		var game = fresh()
+		game.port = p[0]
+		check(sail(game, p[1]) == "" and game.port == p[1], "travel " + route)
+		check(game.cash == 1500 - expected.journey_cost[route], "charge " + route)
+		check(game.day() == 1 + data.days_between(p[0], p[1]), "days " + route)
+
+	var game = fresh()
+	check(game.apply({"type": "accept", "job": "j01"}) == "" and game.job.pay == 520, "take j01 at 520")
+	check(game.apply({"type": "accept", "job": "j02"}) != "", "only one job at a time")
+	var before: int = game.cash
+	var fare: int = expected.journey_cost["haven>greenreach"]
+	sail(game, "greenreach")
+	check(game.cash == before - fare + 520 and game.job.is_empty(), "delivered on time and paid: %d" % game.cash)
+	check(game.standing.brokers == 0, "one delivery does not change standing")
+	sail(game, "haven")
+	check(not Jobs.offers(game).any(func(o): return o.id == "j01"), "a taken job is not back after 4 days")
+	game.apply({"type": "wait", "watches": 20})
+	var again: Array = Jobs.offers(game).filter(func(o): return o.id == "j01")
+	check(again.size() == 1 and again[0].pay in [470, 520, 570], "it returns after 8 days at 90, 100 or 110%")
+
+	game = fresh()                                  # late: 5 days allowed, 3 days over
+	game.apply({"type": "accept", "job": "j01"})
+	game.apply({"type": "wait", "watches": 24})
+	before = game.cash
+	sail(game, "greenreach")
+	check(game.cash == before - fare + 520 * 70 / 100, "3 days late pays 70 percent: %d" % (game.cash - before))
+
+	game = fresh()
+	game.standing.brokers = -1
+	check(Jobs.offers(game).filter(func(o): return o.id == "j01")[0].pay == 420, "poor standing pays 80%")
+	game.standing.brokers = -2
+	check(Jobs.offers(game).is_empty(), "hostile: no jobs")
+
+	game = fresh()                                  # a decision with no roll
+	game.apply({"type": "accept", "job": "j02"})
+	sail(game, "kilnholm")
+	check(not game.deciding.is_empty(), "arrival opens the decision")
+	check(sail(game, "haven") == "a decision is waiting", "nothing else until decided")
+	check(game.legal_actions().size() == 2, "two choices offered")
+	check(game.apply({"type": "decide", "option": 5}) != "", "no such choice")
+	before = game.cash
+	check(game.apply({"type": "decide", "option": 1}) == "", "sell to the buyer")
+	check(game.cash == before + 1000 and game.standing.consortium == -1 and game.standing.brokers == -1, "paid, and two factions remember")
+
+	var passes := 0                                 # a choice that needs 3 or better
+	for s in 3000:
+		var g = fresh(s)
+		g.apply({"type": "accept", "job": "j03"})
+		sail(g, "rafe")
+		g.apply({"type": "decide", "option": 1})
+		var rolled: Dictionary = g.events.filter(func(e): return e.kind == "rolled")[0]
+		passes += int(rolled.passed)
+		check(g.nerve_until == g.day() + 5 and rolled.passed == (rolled.die >= 3), "roll %d needs 3" % rolled.die)
+	check(passes > 1850 and passes < 2150, "3 or better about two times in three: %d of 3000" % passes)
+
+
+# Random play using only the listed actions.
+func test_random_games() -> void:
+	var stuck := 0
+	var refused := 0
+	var replays := 0
+	var reached := {}
+	for s in 3000:
+		var game = fresh(s)
+		var pick = Rng.new()
+		pick.setup(s + 500000)
+		var saved_at := pick.between("events", 0, 20)
+		var saved := ""
+		var step := 0
+		while game.day() < 24:
+			var legal: Array = game.legal_actions()
+			if legal.is_empty():
+				stuck += 1
+				break
+			if step == saved_at:
+				saved = Save.to_text(game)
+			var action: Dictionary = legal[pick.between("events", 0, legal.size() - 1)]
+			reached[action.type] = true
+			refused += int(game.apply(action) != "")
+			step += 1
+		var replay = fresh(s)
+		for action in game.history:
+			replay.apply(action)
+		replays += int(Save.to_text(replay) == Save.to_text(game))
+		if saved != "":
+			var loaded = Save.from_text(saved, data).game
+			for action in game.history.slice(saved_at):
+				loaded.apply(action)
+			check(Save.to_text(loaded) == Save.to_text(game), "game %d continues the same after loading" % s)
+	check(stuck == 0, "no game gets stuck (%d)" % stuck)
+	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
+	check(replays == 3000, "every game replays to the same bytes (%d of 3000)" % replays)
+	check(reached.size() == 4, "all four actions were used: %s" % [reached.keys()])
+
+
+func test_voyage() -> void:
+	var game = fresh()
+	game.apply({"type": "accept", "job": "j01"})
+	check(game.apply({"type": "travel", "to": "sanctum"}) == "" and game.port == "haven", "departed, not arrived")
+	check(game.legal_actions() == [{"type": "wait", "watches": 1}], "only waiting while under way")
+	check(game.apply({"type": "travel", "to": "rafe"}) != "" and game.apply({"type": "accept", "job": "j02"}) != "", "nothing else under way")
+	var total: int = data.days_between("haven", "sanctum") * 4
+	check(game.apply({"type": "wait", "watches": total + 1}) != "", "cannot wait past the arrival")
+	var arrivals := 0
+	for n in total:
+		check(game.port == "haven", "not there early")
+		game.apply({"type": "wait", "watches": 1})
+		arrivals += game.events.filter(func(e): return e.kind == "arrived").size()
+	check(arrivals == 1 and game.port == "sanctum" and game.voyage.is_empty() and game.day() == 5, "arrives once, on day 5")
+	var part = fresh()
+	part.apply({"type": "travel", "to": "sanctum"})
+	part.apply({"type": "wait", "watches": 6})
+	var loaded = Save.from_text(Save.to_text(part), data).game
+	check(loaded != null and loaded.voyage == part.voyage, "a voyage is saved")
+	check(game.rng.states.spy != SpyCase.generate(data, 1)._rng.states.spy, "the game's streams are not the case's")
+
+
+# Each rule, on its own.
+func test_job_rules() -> void:
+	var game = fresh()                              # second ordinary delivery for a port
+	for n in 2:
+		game.apply({"type": "accept", "job": "j01"})
+		sail(game, "greenreach")
+		sail(game, "haven")
+		game.apply({"type": "wait", "watches": 32})
+	check(game.standing.brokers == 1, "two deliveries earn +1: %d" % game.standing.brokers)
+
+	game = fresh()
+	game.standing.guild = -2
+	check(not Jobs.offers(game).any(func(o): return o.id == "j01"), "no job to a closed port")
+
+	game = fresh()                                  # late on a decision job: 4 days allowed, 2 over
+	game.apply({"type": "accept", "job": "j02"})
+	game.apply({"type": "wait", "watches": 16})
+	sail(game, "kilnholm")
+	var before: int = game.cash
+	game.apply({"type": "decide", "option": 0})
+	check(game.cash == before + 700 * 80 / 100, "late decision job pays less: %d" % (game.cash - before))
+
+	game = fresh()                                  # wait it out: two more days, paid for
+	game.apply({"type": "accept", "job": "j03"})
+	sail(game, "rafe")
+	before = game.cash
+	var day_before: int = game.day()
+	game.apply({"type": "decide", "option": 0})
+	check(game.cash == before + 1100 - 2 * (70 + data.ports.rafe.fuel_per_day), "the delay costs wages and fuel")
+	check(game.day() == day_before and not game.voyage.is_empty(), "the delay has to be waited")
+	wait_out(game)
+	check(game.day() == day_before + 2 and game.port == "rafe", "two days later, same port")
+
+	game = fresh()                                  # paying up front
+	game.apply({"type": "accept", "job": "j03"})
+	sail(game, "rafe")
+	before = game.cash
+	game.apply({"type": "decide", "option": 2})
+	check(game.cash == before - 400 + 1100 and game.standing.syndicates == 1, "bribe paid, then the fee")
+
+	game = fresh()                                  # a choice that costs morale
+	game.port = "greenreach"
+	game.apply({"type": "accept", "job": "j05"})
+	sail(game, "saltmere")
+	before = game.morale
+	game.apply({"type": "decide", "option": 0})
+	check(game.morale == before - 1, "carrying both costs morale: %d to %d" % [before, game.morale])
+
+	var seen := {}
+	for s in 200:                                   # failed rolls, and low morale
+		for job_case in [["j03", "rafe", 1], ["j08", "greenreach", 0], ["j05", "saltmere", 2]]:
+			var g = fresh(s)
+			g.port = data.jobs[job_case[0]].from_port
+			g.morale = 2 if s % 2 else 4
+			g.apply({"type": "accept", "job": job_case[0]})
+			sail(g, job_case[1])
+			before = g.cash
+			g.apply({"type": "decide", "option": job_case[2]})
+			var rolled: Dictionary = g.events.filter(func(e): return e.kind == "rolled")[0]
+			check(rolled.total == rolled.die - (1 if s % 2 else 0), "low morale takes 1 off the roll")
+			if rolled.passed:
+				continue
+			seen[job_case[0]] = true
+			if job_case[0] == "j03":
+				check(g.cash == before - 300 and g.standing.union == 0, "failed bluff: fined, not paid")
+			elif job_case[0] == "j08":
+				check(g.cash == before and g.standing.guild == -1, "caught copying: no pay, Guild remembers")
+			else:
+				check(g.cash > before and g.standing.guild == -1, "paid even on a fail, Guild remembers")
+	check(seen.size() == 3, "each kind of failure happened")
+
+	game = fresh()                                  # standing stays within -2..2
+	game.standing.guild = 1
+	game.port = "kilnholm"
+	game.apply({"type": "accept", "job": "j08"})
+	sail(game, "greenreach")
+	game.apply({"type": "decide", "option": 2})
+	check(game.standing.guild == 2, "standing stops at 2: %d" % game.standing.guild)
+
+	var text := Save.to_text(game)
+	for bad in [text.replace("\"taken\": {\n\t\t\"j08\"", "\"taken\": {\n\t\t\"j99\""),
+			Save.to_text(fresh()).replace("\"job\": {}", "\"job\": {\"id\": \"j99\", \"day\": 1, \"pay\": 5}")]:
+		check(bad.contains("j99") and Save.from_text(bad, data).game == null, "an unknown job in a save is refused")
+
+
+# A risky roll, taken `days_on` days after the last one.
+func roll_after(days_on: int, seed_number: int) -> Dictionary:
+	var game = fresh(seed_number)
+	game.apply({"type": "accept", "job": "j03"})
+	sail(game, "rafe")
+	game.nerve_until = game.day() + 5 - days_on
+	game.apply({"type": "decide", "option": 1})
+	var rolled: Dictionary = game.events.filter(func(e): return e.kind == "rolled")[0]
+	rolled["bonus"] = rolled.total - rolled.die
+	rolled["left"] = game.nerve_until - game.day()
+	return rolled
+
+
+func test_risk_and_choice_pay() -> void:
+	for s in 30:
+		var first = fresh(s)
+		first.apply({"type": "accept", "job": "j03"})
+		sail(first, "rafe")
+		first.apply({"type": "decide", "option": 1})
+		check(first.events.filter(func(e): return e.kind == "rolled")[0].total <= 6, "no bonus on the first risk")
+		check(roll_after(1, s).bonus == 1 and roll_after(5, s).bonus == 1, "+1 up to 5 days later")
+		check(roll_after(6, s).bonus == 0, "gone after 5 days")
+		check(roll_after(0, s).bonus == 1 and roll_after(0, s).left == 5, "never more than 1, and the 5 days restart")
+
+	var game = fresh()                              # a choice job's pay follows standing
+	game.standing.consortium = 0
+	game.standing.brokers = -1
+	game.apply({"type": "accept", "job": "j02"})
+	check(game.job.pay == 560, "poor standing: offered at 80 percent: %d" % game.job.pay)
+	sail(game, "kilnholm")
+	var before: int = game.cash
+	game.apply({"type": "decide", "option": 1})
+	check(game.cash == before + 800, "the chosen option is scaled too: %d" % (game.cash - before))
+
+	var seen := {}                                  # and varies when it comes round again
+	for s in 60:
+		var g = fresh(s)
+		g.apply({"type": "accept", "job": "j02"})
+		sail(g, "kilnholm")
+		g.apply({"type": "decide", "option": 0})
+		sail(g, "haven")
+		g.apply({"type": "wait", "watches": 32})
+		g.apply({"type": "accept", "job": "j02"})
+		var offered: int = g.job.pay
+		sail(g, "kilnholm")
+		before = g.cash
+		g.apply({"type": "decide", "option": 0})
+		check(g.cash - before == offered, "paid what was offered: %d" % offered)
+		seen[offered] = true
+	check(seen.size() == 3 and seen.has_all([630, 700, 770]), "90, 100 and 110 percent: %s" % [seen.keys()])

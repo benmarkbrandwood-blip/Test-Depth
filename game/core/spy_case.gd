@@ -25,7 +25,7 @@ static func generate(game_data, game_seed: int):
 
 
 func _build(game_seed: int) -> void:
-	_rng.setup(game_seed & Rng.MASK)
+	_rng.setup(game_seed & Rng.MASK, "case-")
 	var rules: Dictionary = data.spy_case
 	crew = data.crew.keys()
 	spy = _pick(crew)

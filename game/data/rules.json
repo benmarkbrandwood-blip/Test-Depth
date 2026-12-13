@@ -4,5 +4,11 @@
  "wage_per_day": 70,
  "hold_crates": 16,
  "start_morale": 4,
+ "job_renew_days": 8,
+ "job_renew_pay_percents": [90, 100, 110],
+ "late_percent_per_day": 10,
+ "low_standing_pay_percent": 80,
+ "risk_bonus": 1,
+ "risk_bonus_days": 5,
  "other_factions": []
 }

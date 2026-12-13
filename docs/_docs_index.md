@@ -50,3 +50,4 @@
 | design-tech-spike.md | plan | design-draft-tech-and-budget.md |
 | plan-f1-core.md | plan | game/core/game.gd, game/core/save.gd, game/core/rng.gd |
 | plan-f2-spy.md | plan | game/core/spy_case.gd, game/core/case_check.gd, game/data/spy_case.json |
+| plan-f3-jobs.md | plan | game/core/jobs.gd, game/core/game.gd |
