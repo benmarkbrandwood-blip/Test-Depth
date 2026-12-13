@@ -1,0 +1,8 @@
+{
+ "start_cash": 1500,
+ "start_port": "haven",
+ "wage_per_day": 70,
+ "hold_crates": 16,
+ "start_morale": 4,
+ "other_factions": []
+}

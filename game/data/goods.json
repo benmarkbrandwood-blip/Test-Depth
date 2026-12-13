@@ -1,0 +1,62 @@
+[
+ {
+  "id": "staples",
+  "name": "Staples",
+  "crates_per_visit": 8,
+  "legal": "legal"
+ },
+ {
+  "id": "water",
+  "name": "Water",
+  "crates_per_visit": 8,
+  "legal": "legal"
+ },
+ {
+  "id": "alloys",
+  "name": "Alloys",
+  "crates_per_visit": 8,
+  "legal": "legal"
+ },
+ {
+  "id": "parts",
+  "name": "Parts",
+  "crates_per_visit": 6,
+  "legal": "legal"
+ },
+ {
+  "id": "medicine",
+  "name": "Medicine",
+  "crates_per_visit": 5,
+  "legal": "legal"
+ },
+ {
+  "id": "electronics",
+  "name": "Electronics",
+  "crates_per_visit": 4,
+  "legal": "legal"
+ },
+ {
+  "id": "coolant",
+  "name": "Coolant",
+  "crates_per_visit": 8,
+  "legal": "legal"
+ },
+ {
+  "id": "luxuries",
+  "name": "Luxuries",
+  "crates_per_visit": 2,
+  "legal": "legal"
+ },
+ {
+  "id": "stimulants",
+  "name": "Stimulants",
+  "crates_per_visit": 5,
+  "legal": "restricted"
+ },
+ {
+  "id": "elixir",
+  "name": "Elixir",
+  "crates_per_visit": 4,
+  "legal": "illegal"
+ }
+]

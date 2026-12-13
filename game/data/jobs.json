@@ -1,0 +1,312 @@
+[
+ {
+  "id": "j01",
+  "from_port": "haven",
+  "to_port": "greenreach",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 520,
+  "crates": 8
+ },
+ {
+  "id": "j02",
+  "from_port": "haven",
+  "to_port": "kilnholm",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 700,
+  "crates": 6,
+  "decision": {
+   "situation": "Drive parts for Kilnholm. At the dock a buyer offers 1,000 cr for them now.",
+   "options": [
+    {
+     "text": "Deliver to the Consortium",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell to the buyer",
+     "pay": 1000,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": -1,
+      "brokers": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j03",
+  "from_port": "haven",
+  "to_port": "rafe",
+  "type": "smuggling",
+  "days_allowed": 6,
+  "pay": 1100,
+  "crates": 4,
+  "decision": {
+   "situation": "Sealed medicine for the miners; a patrol hails you outside Rafe.",
+   "options": [
+    {
+     "text": "Dive and wait it out (2 extra days)",
+     "pay": 1100,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "pay": 1430,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay the patrol 400",
+     "pay": 1100,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1,
+      "syndicates": 1,
+      "brokers": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 400,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j04",
+  "from_port": "greenreach",
+  "to_port": "haven",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 560,
+  "crates": 10
+ },
+ {
+  "id": "j05",
+  "from_port": "greenreach",
+  "to_port": "saltmere",
+  "type": "rescue",
+  "days_allowed": 4,
+  "pay": 800,
+  "crates": 2,
+  "decision": {
+   "situation": "A drifting boat from the farm world. Two survivors; one is a wanted union organiser. The crew dislike the risk of carrying them openly.",
+   "options": [
+    {
+     "text": "Deliver both, as asked",
+     "pay": 800,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1,
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hand the organiser to the port for a 300 bounty",
+     "pay": 1100,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Put the organiser ashore secretly first. On a fail the Guild hears of it",
+     "pay": 1040,
+     "roll_needed": 3,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "union": 1,
+      "guild": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "j07",
+  "from_port": "kilnholm",
+  "to_port": "rafe",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 540,
+  "crates": 8
+ },
+ {
+  "id": "j08",
+  "from_port": "kilnholm",
+  "to_port": "greenreach",
+  "type": "espionage",
+  "days_allowed": 6,
+  "pay": 1150,
+  "crates": 0,
+  "decision": {
+   "situation": "Copy a Guild seed ledger for the Consortium.",
+   "options": [
+    {
+     "text": "Copy everything. On a fail you are caught: no pay",
+     "pay": 1500,
+     "roll_needed": 3,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": -1,
+      "consortium": 1
+     },
+     "standing_fail": {
+      "guild": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Copy only the prices",
+     "pay": 450,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Warn the Guild instead: no pay",
+     "pay": 0,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 2,
+      "consortium": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j11",
+  "from_port": "rafe",
+  "to_port": "haven",
+  "type": "smuggling",
+  "days_allowed": 6,
+  "pay": 1050,
+  "crates": 4,
+  "decision": {
+   "situation": "Ore that is on no manifest, for a Haven buyer.",
+   "options": [
+    {
+     "text": "Run it through. On a fail it is seized and you are fined 300",
+     "pay": 1500,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1,
+      "brokers": -1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Declare it at customs",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1,
+      "syndicates": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j13",
+  "from_port": "saltmere",
+  "to_port": "greenreach",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 480,
+  "crates": 8
+ },
+ {
+  "id": "j16",
+  "from_port": "sanctum",
+  "to_port": "rafe",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 520,
+  "crates": 6
+ }
+]

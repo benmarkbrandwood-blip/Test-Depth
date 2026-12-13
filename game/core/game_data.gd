@@ -1,0 +1,84 @@
+# Loads and checks the authored data. Read-only during play.
+extends RefCounted
+
+const Num = preload("num.gd")
+const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules"]
+
+var ports: Dictionary = {}   # id -> port
+var goods: Dictionary = {}
+var jobs: Dictionary = {}
+var rooms: Dictionary = {}
+var crew: Dictionary = {}
+var rules: Dictionary = {}
+var errors: PackedStringArray = []
+var _travel: Dictionary = {}  # "a>b" -> days
+
+
+func load_from(dir: String) -> bool:
+	errors = []
+	var raw: Dictionary = {}
+	for file_name in FILES:
+		var path := dir.path_join(file_name + ".json")
+		var json := JSON.new()
+		if not FileAccess.file_exists(path):
+			errors.append("missing " + path)
+		elif json.parse(FileAccess.get_file_as_string(path)) != OK:
+			errors.append("%s line %d: %s" % [path, json.get_error_line(), json.get_error_message()])
+		else:
+			raw[file_name] = Num.whole(json.data)
+	if not errors.is_empty():
+		return false
+	ports = _by_id(raw.ports, "ports")
+	goods = _by_id(raw.goods, "goods")
+	jobs = _by_id(raw.jobs, "jobs")
+	rooms = _by_id(raw.rooms, "rooms")
+	crew = _by_id(raw.crew, "crew")
+	rules = raw.rules
+	_travel = {}
+	for leg in raw.travel:
+		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
+		_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
+	_check()
+	return errors.is_empty()
+
+
+func days_between(a: String, b: String) -> int:
+	return _travel.get("%s>%s" % [a, b], 0)
+
+
+func _by_id(list: Array, what: String) -> Dictionary:
+	var out: Dictionary = {}
+	for item in list:
+		if out.has(item.id):
+			errors.append("%s: duplicate id %s" % [what, item.id])
+		out[item.id] = item
+	return out
+
+
+func _check() -> void:
+	for a in ports:
+		for b in ports:
+			if a != b and days_between(a, b) <= 0:
+				errors.append("no travel time %s to %s" % [a, b])
+		for table in ["buy", "sell"]:
+			for good in goods:
+				if not ports[a][table].has(good):
+					errors.append("port %s has no %s price for %s" % [a, table, good])
+	for job in jobs.values():
+		for key in ["from_port", "to_port"]:
+			if not ports.has(job[key]):
+				errors.append("job %s: unknown port %s" % [job.id, job[key]])
+		if job.crates > rules.hold_crates:
+			errors.append("job %s does not fit the hold" % job.id)
+	var factions: Array = ports.values().map(func(port): return port.faction)
+	factions.append_array(rules.other_factions)
+	for job in jobs.values():
+		for option in job.get("decision", {}).get("options", []):
+			for faction in option.standing_pass.keys() + option.standing_fail.keys():
+				if not faction in factions:
+					errors.append("job %s: unknown faction %s" % [job.id, faction])
+	for port in ports:
+		if jobs.values().filter(func(job): return job.from_port == port).is_empty():
+			errors.append("port %s offers no job" % port)
+	if not ports.has(rules.start_port):
+		errors.append("unknown start port")

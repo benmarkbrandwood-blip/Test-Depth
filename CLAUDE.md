@@ -19,15 +19,15 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
-**Not yet built:** everything.
+**Built:** F1 headless core (`docs/plan-f1-core.md`). **Not yet built:** everything else.
 
 ## 3. Architecture
 
-Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Still proposed: YAML/JSON content compiled to SQLite, local 4B-class LLM behind a validator. See `docs/design-draft-tech-and-budget.md`.
+Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Data is JSON in `game/data/`, read directly (SQLite deferred). Code is in `game/core/`. Still proposed: local 4B-class LLM behind a validator. See `docs/design-draft-tech-and-budget.md`.
 
 ## 4. Build and Development Workflow
 
-No build yet. Each slice feature gets a plan doc and follows `docs/staged_implementation.md`.
+Tests: `game/tests/run.sh` (headless, Godot 4.8 in `~/Applications/godot-4.8/`, or set `GODOT`). Each slice feature gets a plan doc and follows `docs/staged_implementation.md`.
 
 ## 5. Key Files
 

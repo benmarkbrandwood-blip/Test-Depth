@@ -1,0 +1,34 @@
+[
+ {
+  "id": "control",
+  "name": "Control Room"
+ },
+ {
+  "id": "chart",
+  "name": "Chart Room"
+ },
+ {
+  "id": "keel",
+  "name": "Keel"
+ },
+ {
+  "id": "mess",
+  "name": "Mess"
+ },
+ {
+  "id": "bunks",
+  "name": "Bunks"
+ },
+ {
+  "id": "cargo",
+  "name": "Cargo Hold"
+ },
+ {
+  "id": "rec",
+  "name": "Rec Room"
+ },
+ {
+  "id": "captain",
+  "name": "Captain's Cabin"
+ }
+]

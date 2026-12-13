@@ -1,0 +1,63 @@
+{
+	"cash": 1500,
+	"history": [
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 7
+		},
+		{
+			"type": "wait",
+			"watches": 6
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 9
+		},
+		{
+			"type": "wait",
+			"watches": 2
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		}
+	],
+	"port": "haven",
+	"rng": {
+		"dice": 4184455950,
+		"events": 392682018,
+		"market": 2658014284,
+		"spy": 1471576953
+	},
+	"seed": 2026,
+	"version": 1,
+	"watch": 55
+}

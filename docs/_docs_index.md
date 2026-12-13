@@ -48,3 +48,4 @@
 | RESULTS-trade-jobs.md | plan | tools/money-sim/results.json |
 | plan-vertical-slice.md | plan | design-findings-v0.3.md |
 | design-tech-spike.md | plan | design-draft-tech-and-budget.md |
+| plan-f1-core.md | plan | game/core/game.gd, game/core/save.gd, game/core/rng.gd |

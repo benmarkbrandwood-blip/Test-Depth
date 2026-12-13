@@ -1,0 +1,194 @@
+[
+ {
+  "id": "haven",
+  "name": "Haven",
+  "kind": "Free Ports hub",
+  "faction": "brokers",
+  "fuel_per_day": 28,
+  "mooring": 84,
+  "buy": {
+   "staples": 10,
+   "water": 8,
+   "alloys": 60,
+   "parts": 110,
+   "medicine": 130,
+   "electronics": 180,
+   "coolant": 90,
+   "luxuries": 280,
+   "stimulants": 150,
+   "elixir": 160
+  },
+  "sell": {
+   "staples": 9,
+   "water": 7,
+   "alloys": 53,
+   "parts": 97,
+   "medicine": 114,
+   "electronics": 158,
+   "coolant": 79,
+   "luxuries": 246,
+   "stimulants": 132,
+   "elixir": 141
+  }
+ },
+ {
+  "id": "greenreach",
+  "name": "Greenreach",
+  "kind": "Verdant farm world",
+  "faction": "guild",
+  "fuel_per_day": 35,
+  "mooring": 56,
+  "buy": {
+   "staples": 6,
+   "water": 6,
+   "alloys": 84,
+   "parts": 143,
+   "medicine": 104,
+   "electronics": 234,
+   "coolant": 90,
+   "luxuries": 308,
+   "stimulants": 150,
+   "elixir": 192
+  },
+  "sell": {
+   "staples": 5,
+   "water": 6,
+   "alloys": 74,
+   "parts": 126,
+   "medicine": 92,
+   "electronics": 206,
+   "coolant": 79,
+   "luxuries": 271,
+   "stimulants": 132,
+   "elixir": 169
+  }
+ },
+ {
+  "id": "kilnholm",
+  "name": "Kilnholm",
+  "kind": "Foundry world",
+  "faction": "consortium",
+  "fuel_per_day": 21,
+  "mooring": 77,
+  "buy": {
+   "staples": 13,
+   "water": 10,
+   "alloys": 54,
+   "parts": 66,
+   "medicine": 130,
+   "electronics": 126,
+   "coolant": 72,
+   "luxuries": 308,
+   "stimulants": 165,
+   "elixir": 192
+  },
+  "sell": {
+   "staples": 11,
+   "water": 8,
+   "alloys": 48,
+   "parts": 58,
+   "medicine": 114,
+   "electronics": 111,
+   "coolant": 63,
+   "luxuries": 271,
+   "stimulants": 145,
+   "elixir": 169
+  }
+ },
+ {
+  "id": "rafe",
+  "name": "Rafe",
+  "kind": "mining station",
+  "faction": "union",
+  "fuel_per_day": 24,
+  "mooring": 56,
+  "buy": {
+   "staples": 14,
+   "water": 11,
+   "alloys": 36,
+   "parts": 132,
+   "medicine": 169,
+   "electronics": 216,
+   "coolant": 108,
+   "luxuries": 336,
+   "stimulants": 195,
+   "elixir": 192
+  },
+  "sell": {
+   "staples": 12,
+   "water": 10,
+   "alloys": 32,
+   "parts": 116,
+   "medicine": 149,
+   "electronics": 190,
+   "coolant": 95,
+   "luxuries": 296,
+   "stimulants": 172,
+   "elixir": 169
+  }
+ },
+ {
+  "id": "saltmere",
+  "name": "Saltmere",
+  "kind": "Tidal Reach water world",
+  "faction": "syndicates",
+  "fuel_per_day": 31,
+  "mooring": 62,
+  "buy": {
+   "staples": 7,
+   "water": 6,
+   "alloys": 78,
+   "parts": 143,
+   "medicine": 130,
+   "electronics": 234,
+   "coolant": 72,
+   "luxuries": 280,
+   "stimulants": 135,
+   "elixir": 96
+  },
+  "sell": {
+   "staples": 6,
+   "water": 5,
+   "alloys": 69,
+   "parts": 126,
+   "medicine": 114,
+   "electronics": 206,
+   "coolant": 63,
+   "luxuries": 246,
+   "stimulants": 119,
+   "elixir": 84
+  }
+ },
+ {
+  "id": "sanctum",
+  "name": "Sanctum",
+  "kind": "Cold Choir monastery",
+  "faction": "choir",
+  "fuel_per_day": 38,
+  "mooring": 28,
+  "buy": {
+   "staples": 11,
+   "water": 8,
+   "alloys": 60,
+   "parts": 110,
+   "medicine": 156,
+   "electronics": 162,
+   "coolant": 90,
+   "luxuries": 224,
+   "stimulants": 180,
+   "elixir": 160
+  },
+  "sell": {
+   "staples": 10,
+   "water": 7,
+   "alloys": 53,
+   "parts": 97,
+   "medicine": 137,
+   "electronics": 143,
+   "coolant": 79,
+   "luxuries": 197,
+   "stimulants": 158,
+   "elixir": 141
+  }
+ }
+]
