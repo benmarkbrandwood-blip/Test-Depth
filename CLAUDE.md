@@ -19,7 +19,7 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
-**Built:** F1 headless core (`docs/plan-f1-core.md`). **Not yet built:** everything else.
+**Built:** F1 headless core (`docs/plan-f1-core.md`), F2 spy case (`docs/plan-f2-spy.md`). **Not yet built:** everything else.
 
 ## 3. Architecture
 

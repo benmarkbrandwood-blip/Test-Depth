@@ -6,6 +6,8 @@ const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
 const Num = preload("res://core/num.gd")
+const SpyCase = preload("res://core/spy_case.gd")
+const CaseCheck = preload("res://core/case_check.gd")
 
 var failures := 0
 var checks := 0
@@ -37,6 +39,9 @@ func _init() -> void:
 		test_clock()
 		test_saves()
 		test_golden_save()
+		test_spy_case()
+		test_checker()
+		test_golden_case()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -157,3 +162,100 @@ func test_golden_save() -> void:
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
 	check(again.game != null and again.game.game_seed == big.game_seed and Save.to_text(again.game) == Save.to_text(big), "a huge seed survives saving")
+
+
+func test_spy_case() -> void:
+	var broken := {}
+	var spies := {}
+	var first_report := {}   # first report -> the spies it has gone with
+	var item_spies := {}
+	for s in 10000:
+		var made = SpyCase.generate(data, s)
+		var why: String = CaseCheck.check(made)
+		if why != "":
+			broken[why] = broken.get(why, []) + [s]
+		spies[made.spy] = spies.get(made.spy, 0) + 1
+		first_report.get_or_add(made.incidents[0].report, {})[made.spy] = true
+		item_spies.get_or_add(made.used_item, {})[made.spy] = true
+	for why in broken:
+		print("  %s: %d games, first %d" % [why, broken[why].size(), broken[why][0]])
+	check(broken.is_empty(), "10,000 cases are fair")
+	check(spies.size() == 4 and spies.values().min() > 2300, "each crew member is the spy about a quarter of the time: %s" % spies)
+	check(first_report.size() == 12 and first_report.values().all(func(v): return v.size() == 4), "no first report gives the spy away")
+	check(item_spies.size() == 4 and item_spies.values().all(func(v): return v.size() == 2), "each clue item points at two people")
+	var a = SpyCase.generate(data, 77)
+	var b = SpyCase.generate(data, 77)
+	check(a.spy == b.spy and a.schedule == b.schedule and a.claims == b.claims and a.incidents == b.incidents and a.heard == b.heard, "same number, same case")
+	var game = Game.new(data)
+	game.new_game(77)
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game.case.schedule == a.schedule and loaded.game.case.spy == a.spy, "a loaded game has the same case")
+	check(a.door_log(a.incidents[0].room, a.incidents[0].watch, 1).is_empty(), "today's logs cannot be read yet")
+	check(a.inspect(a.incidents[3].room, 1).is_empty(), "nothing to find before it happens")
+
+
+class LeakyConfront extends "res://core/spy_case.gd":
+	func confront(person: String, kind: String, ref, _today: int) -> String:
+		return super.confront(person, kind, ref, 30)
+
+
+class LeakySearch extends "res://core/spy_case.gd":
+	func search(person: String, _today: int) -> Array:
+		return super.search(person, 30)
+
+
+# The checker must catch cases that are wrong. Each entry damages a good case in one way.
+func test_checker() -> void:
+	var damage := {
+		"spy has an alibi": func(c): c.schedule[c.spy][c.incidents[0].watch] = "mess",
+		"story can be disproved": func(c): c.claims[c.incidents[0].watch] = "mess",
+		"story cannot be disproved": func(c): c.claims[c.incidents[3].watch] = c.incidents[3].room,
+		"last two": func(c):
+			for i in [2, 3]:       # nobody innocent has an alibi: each alone in an unrecorded room
+				var free: Array = c.data.rooms.keys().filter(func(r): return r != c.incidents[i].room and not r in ["mess", "bunks"])
+				for p in c.crew:
+					if p != c.spy:
+						c.schedule[p][c.incidents[i].watch] = free.pop_back(),
+		"first two": func(c):
+			for p in c.crew:
+				if p != c.spy:
+					c.schedule[p][c.incidents[0].watch] = "mess",
+		"both watches": func(c):
+			var e: Dictionary = c.incidents[2]
+			var extra: Dictionary = e.duplicate()
+			extra.watch = e.window[0] if e.window[1] == e.watch else e.window[1]
+			c.incidents.append(extra),
+	}
+	# Ways of giving the spy away early. The first two are faults in the answers, the third in the case.
+	for leaky in [LeakyConfront, LeakySearch]:
+		var bad = leaky.new()
+		bad.data = data
+		bad._build(5)
+		var said: String = CaseCheck.check(bad)
+		check(said.contains("too early"), "checker catches %s (said: '%s')" % [leaky.resource_name, said])
+	var caught := 0
+	var passed := 0
+	for s in 200:
+		var made = SpyCase.generate(data, s)
+		var first: int = made.incidents[0].watch
+		made.schedule[made.other_owner()][first] = "mess"        # clear the twin at the first incident
+		caught += int(CaseCheck.check_early(made).contains("too early"))
+		passed += int(CaseCheck.check(made) == "")
+	check(caught == 200 and passed == 0, "a cleared twin is always caught (%d by the early rule, %d passed)" % [caught, passed])
+	for expected in damage:
+		var made = SpyCase.generate(data, 5)
+		check(CaseCheck.check(made) == "", "case 5 starts fair")
+		damage[expected].call(made)
+		var why: String = CaseCheck.check(made)
+		check(why.contains(expected), "checker catches '%s' (said: '%s')" % [expected, why])
+
+
+# The case is not saved, so a change in the order of random rolls would rewrite existing games.
+func test_golden_case() -> void:
+	var golden: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/case-2026.json")))
+	check(case_summary(SpyCase.generate(data, 2026)) == golden, "game 2026 has the same case as when recorded")
+
+
+static func case_summary(made) -> Dictionary:
+	return {"spy": made.spy, "item": made.used_item, "heard": made.heard,
+		"incidents": made.incidents.map(func(e): return {"room": e.room, "watch": e.watch, "report": e.report, "claim": made.claims[e.watch]})}

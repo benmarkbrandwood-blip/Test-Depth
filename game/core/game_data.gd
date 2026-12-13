@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules"]
+const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case"]
 
 var ports: Dictionary = {}   # id -> port
 var goods: Dictionary = {}
@@ -10,6 +10,7 @@ var jobs: Dictionary = {}
 var rooms: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
+var spy_case: Dictionary = {}
 var errors: PackedStringArray = []
 var _travel: Dictionary = {}  # "a>b" -> days
 
@@ -34,6 +35,7 @@ func load_from(dir: String) -> bool:
 	rooms = _by_id(raw.rooms, "rooms")
 	crew = _by_id(raw.crew, "crew")
 	rules = raw.rules
+	spy_case = raw.spy_case
 	_travel = {}
 	for leg in raw.travel:
 		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
@@ -80,5 +82,31 @@ func _check() -> void:
 	for port in ports:
 		if jobs.values().filter(func(job): return job.from_port == port).is_empty():
 			errors.append("port %s offers no job" % port)
+	var sensed: Array = spy_case.door_sensor_rooms
+	for room in sensed + spy_case.logged_rooms:
+		if not rooms.has(room):
+			errors.append("spy case: unknown room %s" % room)
+	for person in crew:
+		if not spy_case.crew.has(person):
+			errors.append("spy case: nothing for %s" % person)
+			continue
+		var entry: Dictionary = spy_case.crew[person]
+		for room in entry.routine:
+			if not rooms.has(room):
+				errors.append("spy case: %s has unknown room %s" % [person, room])
+		for item in entry.items:
+			if not spy_case.trace_items.has(item):
+				errors.append("spy case: %s has unknown item %s" % [person, item])
+	for item in spy_case.trace_items:
+		var owners: Array = spy_case.crew.keys().filter(func(p): return item in spy_case.crew[p].items)
+		if owners.size() != 2:
+			errors.append("spy case: %s needs exactly two owners" % item)
+	var incident_rooms: Dictionary = {}
+	for incident in spy_case.incident_pool:
+		if not incident.room in sensed:
+			errors.append("spy case: an incident is in %s, which has no door sensor" % incident.room)
+		incident_rooms[incident.room] = true
+	if incident_rooms.size() < spy_case.incidents:
+		errors.append("spy case: incidents need %d different rooms" % spy_case.incidents)
 	if not ports.has(rules.start_port):
 		errors.append("unknown start port")

@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Rng = preload("rng.gd")
+const SpyCase = preload("spy_case.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -11,6 +12,7 @@ var watch: int = 0          # watches since the start; the clock's only unit
 var port: String = ""
 var cash: int = 0
 var rng = Rng.new()
+var case              # the spy case, rebuilt from the seed; never saved
 var history: Array = []     # every action applied, in order
 
 
@@ -26,6 +28,7 @@ func new_game(new_seed: int) -> void:
 	cash = data.rules.start_cash
 	history = []
 	rng.setup(game_seed)
+	case = SpyCase.generate(data, game_seed)
 
 
 func day() -> int:

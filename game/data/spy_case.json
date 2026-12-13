@@ -1,0 +1,158 @@
+{
+ "incidents": 4,
+ "routine_percent": 80,
+ "logged_rooms": [
+  "mess",
+  "bunks"
+ ],
+ "door_sensor_rooms": [
+  "control",
+  "chart",
+  "keel",
+  "cargo",
+  "rec",
+  "captain"
+ ],
+ "crew": {
+  "rauth": {
+   "routine": [
+    "control",
+    "control",
+    "mess",
+    "bunks"
+   ],
+   "habit": "heels clicking, parade-step",
+   "secret_item": "A uniform and a photograph of a family.",
+   "secret_answer": "Sealed orders, about the ship if we are boarded. That is all you get.",
+   "items": [
+    "polish",
+    "graphite"
+   ]
+  },
+  "teller": {
+   "routine": [
+    "keel",
+    "keel",
+    "bunks",
+    "mess"
+   ],
+   "habit": "someone humming under their breath",
+   "secret_item": "A second drive-log cartridge with Teller's initials.",
+   "secret_answer": "My own copy of my own work. Don't tell Command.",
+   "items": [
+    "sealant",
+    "solvent"
+   ]
+  },
+  "kovac": {
+   "routine": [
+    "chart",
+    "mess",
+    "chart",
+    "bunks"
+   ],
+   "habit": "a coin being turned over and over, click, click",
+   "secret_item": "A datachip and a note: 'S.F. - 300 cr, chart set 14.'",
+   "secret_answer": "Let's say I sell old lane charts to a friend. Old ones. Nothing about this ship.",
+   "items": [
+    "sealant",
+    "graphite"
+   ]
+  },
+  "okoye": {
+   "routine": [
+    "cargo",
+    "mess",
+    "bunks",
+    "cargo"
+   ],
+   "habit": "prayer beads ticking",
+   "secret_item": "Prayer beads, a Moon-cipher card and an unlisted sidearm.",
+   "secret_answer": "My prayers and a spare sidearm. I am not proud of the second.",
+   "items": [
+    "polish",
+    "solvent"
+   ]
+  }
+ },
+ "incident_pool": [
+  {
+   "room": "control",
+   "report": "the surfacing order has been altered",
+   "scene": "The order slate has been wiped and rewritten."
+  },
+  {
+   "room": "control",
+   "report": "the security override has been used",
+   "scene": "The override key has been left turned."
+  },
+  {
+   "room": "chart",
+   "report": "someone has moved the plotted route",
+   "scene": "The paper chart still carries the old lane."
+  },
+  {
+   "room": "chart",
+   "report": "a door sensor has been disabled",
+   "scene": "The sensor cover is loose."
+  },
+  {
+   "room": "keel",
+   "report": "the drive heat sensor has been re-set",
+   "scene": "The sensor housing screws have been re-seated."
+  },
+  {
+   "room": "keel",
+   "report": "a charge cartridge is gone from the drive spares",
+   "scene": "A spares drawer is out of order."
+  },
+  {
+   "room": "cargo",
+   "report": "a beacon is hidden in the outbound freight",
+   "scene": "A crate has a new, rough seal."
+  },
+  {
+   "room": "cargo",
+   "report": "a weapon is missing from the armoury cage",
+   "scene": "The cage latch has been forced gently."
+  },
+  {
+   "room": "rec",
+   "report": "a data wafer is hidden among the games",
+   "scene": "The games case has been emptied and repacked."
+  },
+  {
+   "room": "rec",
+   "report": "a note has been left in the card box",
+   "scene": "The card box has been moved."
+  },
+  {
+   "room": "captain",
+   "report": "the order safe has been opened",
+   "scene": "The safe dial has been left off its mark."
+  },
+  {
+   "room": "captain",
+   "report": "the Captain's personal log has been read",
+   "scene": "The log is open at the wrong page."
+  }
+ ],
+ "trace_items": {
+  "polish": {
+   "clue": "a smear of black boot polish",
+   "item": "a tin of black boot polish"
+  },
+  "sealant": {
+   "clue": "flecks of blue thread sealant",
+   "item": "a tube of blue thread sealant"
+  },
+  "graphite": {
+   "clue": "a smudge of pencil graphite",
+   "item": "a soft graphite chart pencil"
+  },
+  "solvent": {
+   "clue": "a trace of gun solvent",
+   "item": "a bottle of gun solvent"
+  }
+ }
+}

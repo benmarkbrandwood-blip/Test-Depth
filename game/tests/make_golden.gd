@@ -1,4 +1,4 @@
-# Rewrites tests/fixtures/save-v1.json. Run only when the save format changes on purpose.
+# Rewrites the kept save and case in tests/fixtures. Run only when a change to them is intended.
 extends "res://tests/run.gd"
 
 
@@ -8,4 +8,6 @@ func _init() -> void:
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
 	FileAccess.open("res://tests/fixtures/save-v1.json", FileAccess.WRITE).store_string(Save.to_text(game))
+	FileAccess.open("res://tests/fixtures/case-2026.json", FileAccess.WRITE).store_string(
+		JSON.stringify(case_summary(load("res://core/spy_case.gd").generate(data, 2026)), "\t", true) + "\n")
 	quit()
