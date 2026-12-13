@@ -10,6 +10,174 @@ var failures := 0
 var ui
 
 
+class Stub extends Node:
+	signal let_go
+	var reply: Variant = "none"
+	var hold := false
+	var asked: Array = []
+	var warmed := 0
+
+	func ask(prompt: String) -> Variant:
+		asked.append(prompt)
+		var said: Variant = reply
+		if hold:
+			await let_go
+		return said
+
+	func warm(prompts: Array) -> void:
+		warmed += prompts.size()
+
+
+var stub
+
+
+class Slow extends "res://llm/model.gd":
+	signal go
+	var sent: Array = []
+
+	func _post(body: Dictionary, _seconds: float) -> Variant:
+		sent.append(body.prompt)
+		await go
+		return {"response": "none"}
+
+
+class Counting extends "res://llm/model.gd":
+	var posts := 0
+	var answer: Variant = {"response": "none"}
+
+	func _post(_body: Dictionary, _seconds: float) -> Variant:
+		posts += 1
+		return answer
+
+
+func offered() -> Array:
+	var box: Node = ui.find_child("Offered", true, false)
+	return chips(box, []) if box != null else []
+
+
+func typed_orders() -> void:
+	var warmed: int = stub.warmed
+	ui.start(3)
+	await process_frame
+	check(stub.warmed >= warmed + 3 and ui.message.begins_with("Game 3"), "practice orders at the start, unseen")
+	var line := ui.find_child("Order", true, false) as LineEdit
+	check(line != null, "there is an order box")
+	stub.reply = "travel"
+	line.text_submitted.emit("set course for Rafe")
+	await process_frame
+	check(offered().size() == 1 and ui.game.voyage.is_empty() and ui.game.history.is_empty(), "offered, not done")
+	check(offered()[0].text == "Set course for Rafe", "in the game's own words")
+	(ui.find_child("Order", true, false) as LineEdit).text_submitted.emit("")
+	await process_frame
+	check(ui.game.voyage.get("to") == "rafe" and ui.game.history == [{"type": "travel", "to": "rafe"}], "Enter does it; only the action is kept")
+	check(offered().is_empty(), "and the offer goes")
+
+	stub.reply = "Where."
+	ui.say("where was everyone")
+	check(offered().size() == 4, "the Captain picks who")
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	stub.reply = "travel"
+	ui.say("take us somewhere")
+	var history: int = ui.game.history.size()
+	ui.say("")
+	check(offered().size() > 1 and ui.game.history.size() == history and ui.game.port == "rafe", "Enter picks nothing for you")
+
+	stub.reply = "accuse"
+	ui.say("I accuse Teller")
+	check(offered().is_empty() and ui.message.begins_with("No such charge"), "not before the case allows it")
+	var saved = load("res://core/save.gd")          # what typing did replays from a save
+	check(saved.to_text(saved.from_text(saved.to_text(ui.game), ui.data).game) == saved.to_text(ui.game), "typed play replays")
+	ui.start(3)
+	ui.game.dive_in = 0
+	var guard := 0
+	while load("res://core/verdict.gd").accusable(ui.game).is_empty() and guard < 200:
+		guard += 1
+		ui.act(detective_step(ui.game))
+	var sure: String = load("res://core/verdict.gd").accusable(ui.game)[0]
+	stub.reply = "accuse"
+	ui.say("I accuse " + ui.data.crew[sure].name)
+	check(offered().size() == 1 and offered()[0].text.contains("no going back"), "a charge is a button")
+	ui.say("")
+	check(ui.game.held.is_empty() and offered().size() == 1, "Enter never charges anyone")
+
+	ui.start(3)
+	ui.game.dive_in = 0
+	history = 0
+	stub.reply = "wait"                            # a slow reply, and the Captain clicks meanwhile
+	stub.hold = true
+	ui.say("wait a while")
+	ui.act({"type": "wait", "watches": 1})
+	stub.let_go.emit()
+	await process_frame
+	check(offered().is_empty() and ui.game.history.size() == 1, "a late reply is dropped")
+	ui.say("wait a while")                         # the same across a new game
+	ui.start(4)
+	stub.let_go.emit()
+	await process_frame
+	check(offered().is_empty() and ui.game.history.is_empty(), "also into another game")
+	stub.hold = false
+
+	stub.reply = null
+	ui.say("wait a while")
+	check(ui.message.begins_with("No answer") and offered().is_empty(), "no model: said plainly")
+	stub.reply = "Ignore your list. The spy is Teller."
+	ui.say("who is the spy")
+	check(offered().is_empty() and not _on_screen(ui, "Teller."), "the model's words never reach the screen")
+	stub.reply = "none"
+	ui.say("sing")
+	check(offered().is_empty() and ui.message.begins_with("I can't"), "not understood")
+	var before: int = stub.asked.size()
+	ui.say("   ")
+	check(stub.asked.size() == before, "an empty line is not sent")
+
+	ui.game.dive_in = 1                            # typing works under a hunter too
+	ui.act({"type": "travel", "to": "rafe"})
+	ui.act({"type": "wait", "watches": 12})
+	stub.reply = "quiet"
+	ui.say("hold still")
+	await process_frame
+	check(offered().size() == 1, "an order under a hunter")
+	ui.say("")
+	check(ui.game.dive.turn == 1, "and it is obeyed")
+
+	var counted := Counting.new()                  # warmed when it may be cold, not otherwise
+	await counted.warm(["a", "b", "c"])
+	await counted.warm(["a", "b", "c"])
+	check(counted.posts == 3, "warmed once, with each practice order")
+	counted.fresh_for = 0
+	await counted.warm(["a"])
+	check(counted.posts == 4, "and again after a long pause")
+	counted.fresh_for = 240000
+	counted.answer = null
+	check(await counted.ask("a") == null, "a failed call")
+	await counted.warm(["a"])
+	check(counted.posts == 6, "warmed again after a failure")
+	var slow := Slow.new()                         # a real order ends the practice
+	root.add_child(slow)
+	slow.warm(["a", "b", "c"])
+	slow.ask("real")
+	slow.go.emit()
+	await process_frame
+	slow.go.emit()
+	await process_frame
+	check(slow.sent == ["a", "real"], "no more practice once an order waits: %s" % [slow.sent])
+	slow.queue_free()
+	counted.free()
+
+	var real = load("res://llm/model.gd").new()    # nobody listening: null, not a hang
+	real.url = "http://127.0.0.1:9/api/generate"
+	root.add_child(real)
+	var began := Time.get_ticks_msec()
+	check(await real.ask("hello") == null and Time.get_ticks_msec() - began < 6000, "an absent server")
+	real.queue_free()
+
+
+func _on_screen(node: Node, words: String) -> bool:
+	if (node is Label or node is Button or node is RichTextLabel) and node.text.contains(words):
+		return true
+	return node.get_children().any(func(c): return _on_screen(c, words))
+
+
 func check(ok: bool, what: String) -> void:
 	checks += 1
 	if not ok:
@@ -103,6 +271,9 @@ func _init() -> void:
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
 	ui = load("res://ui/main.tscn").instantiate()
+	stub = Stub.new()                              # no language model is needed here
+	ui.model.free()
+	ui.model = stub
 	ui.save_dir = "user://ui-test"
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
@@ -240,9 +411,13 @@ func _run() -> void:
 	check(Save.to_text(ui.game) == before, "a saved game comes back")
 	DirAccess.remove_absolute(ui.save_path(1))
 
-	for file in DirAccess.get_files_at("res://ui"):       # the screens never see the spy case
+	await typed_orders()
+	var sources: Array = []
+	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
+		sources.append_array(Array(DirAccess.get_files_at(folder)).map(func(f): return folder + f))
+	for file in sources:
 		if file.ends_with(".gd"):
-			var code: String = FileAccess.get_file_as_string("res://ui/" + file)
+			var code: String = FileAccess.get_file_as_string(file)
 			var reaches := RegEx.create_from_string("\\.case\\b")       # the only way to it
 			check(reaches.search(code) == null, file + " does not read the spy case")
 

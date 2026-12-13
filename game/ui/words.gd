@@ -29,6 +29,8 @@ static func shark(id: String) -> String:
 
 
 static func watch(w: int) -> String:
+	if w < 0:
+		return "no watch on record"
 	return "day %d watch %d" % [1 + w / 4, w % 4 + 1]
 
 
@@ -78,6 +80,66 @@ static func note(data, n: Dictionary) -> String:
 			if n.about == "trace":
 				about = data.spy_case.trace_items[n.ref].clue
 			return "Day %d. You put %s to %s. \"%s\"" % [n.day, about, crew(data, n.person), r]
+	return ""
+
+
+# What pressing a button for this action would do.
+static func action(game, a: Dictionary) -> String:
+	var data = game.data
+	match a.type:
+		"travel":
+			return "Set course for %s" % port(data, a.to)
+		"wait":
+			var until: int = game.watch + a.watches
+			var late: String = " (past your deadline)" if game.verdict == "" and 1 + until / 4 > game.deadline else ""
+			return "Wait %d watch%s, until %s%s" % [a.watches, "" if a.watches == 1 else "es", watch(until), late]
+		"accept":
+			return "Take the job: %s" % job(data, a.job)
+		"decide":
+			return data.jobs[game.job.id].decision.options[a.option].text
+		"buy", "sell":
+			return "%s %d %s" % [a.type.capitalize(), a.crates, good(data, a.good)]
+		"borrow":
+			return "Borrow from %s" % shark(a.shark)
+		"repay":
+			return "Repay %s" % shark(a.shark)
+		"rollover":
+			return "Roll the debts over"
+		"treat":
+			return "Stand the crew a treat"
+		"patch":
+			return "Patch the recycler"
+		"repair":
+			return "Repair the recycler"
+		"accuse":
+			return "Accuse %s (no going back)" % crew(data, a.person)
+		"hire":
+			return "Take on %s" % candidate(data, game.vacancy, a.candidate).name
+		"order":
+			return data.rules.dive.orders[a.order].name
+		"ask_where":
+			return "Ask %s where they were, %s" % [crew(data, a.person), watch(a.watch)]
+		"ask_saw":
+			return "Ask %s who they saw, %s" % [crew(data, a.person), watch(a.watch)]
+		"ask_about":
+			return "Ask %s about their habits" % crew(data, a.person)
+		"read_door":
+			return "Door log, %s, %s" % [room(data, a.room), watch(a.watch)]
+		"read_record":
+			return "Records, %s, %s" % [room(data, a.room), watch(a.watch)]
+		"read_ship":
+			return "%s, %s" % [data.spy_case.ship_records[a.record].name, watch(a.watch)]
+		"read_integrity":
+			return "Check the ship's record"
+		"inspect":
+			return "Inspect the %s" % room(data, a.room)
+		"search":
+			return "Search %s's locker" % crew(data, a.person)
+		"confront":
+			var what: String = {"secret": "the locker", "alibi": "their story"}.get(a.about, "")
+			if a.about == "trace":
+				what = data.spy_case.trace_items[a.ref].clue
+			return "Put %s to %s" % [what, crew(data, a.person)]
 	return ""
 
 

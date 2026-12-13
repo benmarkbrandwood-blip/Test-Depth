@@ -20,14 +20,14 @@ A small complete game: take jobs, keep the ship running and unmask the spy, in o
 | Money trouble | Loan sharks with rollover; morale; assassins |
 | Ship | Heat clock; one fault (water recycler) |
 | Danger | One dive: the Silent Running scene |
-| Ending | The spy is named and put off the ship (or gets away), a replacement joins, then an Act I end card |
+| Ending | The spy is named and put off the ship, a replacement joins, then an Act I end card. If the spy gets away, the ship is found and the crew arrested |
 | Play | Chips for every action; save and load |
 | Language model | Added last: free text behind a validator. The game is complete without it |
 
 Money values start from the Medium preset (`playtest/trade/trade-balance.md`).
 
 ## Out (parked)
-Difficulty settings, rumours and shortage runs, upgrades, Ship Mind awakening, the Moons, Resets, careers, galaxy generation, mercenary, boarding, Snare and Jump Dance, voice, music.
+Difficulty settings, rumours and shortage runs, upgrades, Ship Mind awakening, the Moons, Resets, careers, galaxy generation, mercenary, boarding, Snare and Jump Dance, voice, music, dives chosen on smuggling and espionage jobs (asked for by the operator 2026-12-14, `plan-f7-dive.md`).
 
 This is smaller than findings §6 (about 40 systems and 12 anchors) and **replaces it for the slice**. The hour estimate in the tech draft §5 assumed the larger size.
 
@@ -58,5 +58,5 @@ Each gets its own short plan and is finished before the next starts.
 | F5 | Investigation actions; screens: frame, map, chips, evidence board | 4 |
 | F6 | Accusation and ending | 3, 4 |
 | F7 | Silent Running; heat matters only during dives (operator, 2026-12-14) | 3 |
-| F8 | Language model (action only; code finds the target) and validator | 5, 6 |
+| F8 | Typed orders: the model picks the action, code finds the target (`plan-f8-llm.md`); no rewording | 5, 6 |
 | F9 | Playtest and polish | 7 |

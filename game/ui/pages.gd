@@ -3,6 +3,7 @@ extends RefCounted
 
 const Words = preload("words.gd")
 const Dive = preload("res://core/dive.gd")
+const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
@@ -83,8 +84,30 @@ static func top_bar(ui, box: Node) -> void:
 	_text(box, line, true).name = "Top"
 
 
+# The order box, and under it whatever the last order could mean.
+static func orders(ui, box: Node) -> void:
+	if not ui.proposals.is_empty():
+		var offered := HFlowContainer.new()
+		offered.name = "Offered"
+		box.add_child(offered)
+		for action in ui.proposals:
+			_chip(ui, offered, Words.action(ui.game, action), action)
+	var line := LineEdit.new()
+	line.name = "Order"
+	line.placeholder_text = "Type an order, e.g. ask Teller where they were"
+	line.max_length = 200
+	line.text_submitted.connect(func(t):
+		ui.typing = true
+		ui.say(t))
+	line.focus_entered.connect(func(): ui.model.warm(Reader.practice(ui.game)))
+	box.add_child(line)
+	if ui.typing:
+		line.grab_focus.call_deferred()
+
+
 static func bottom_bar(ui, box: Node) -> void:
 	var game = ui.game
+	orders(ui, box)
 	var row := _row(box)
 	if game.deciding.is_empty() and game.vacancy == "":
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
@@ -193,6 +216,7 @@ static func dive(ui, box: Node) -> void:
 			{"type": "order", "order": name})
 	var told := _text(box, ui.message)
 	told.name = "Told"
+	orders(ui, box)
 	var row := _row(box)
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), true)     # not mid-scene

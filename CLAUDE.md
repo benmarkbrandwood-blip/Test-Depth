@@ -19,11 +19,11 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
-**Built:** F1 headless core (`docs/plan-f1-core.md`), F2 spy case (`docs/plan-f2-spy.md`), F3 travel and jobs (`docs/plan-f3-jobs.md`), F4 trade, sharks, morale and the recycler (`docs/plan-f4-trade.md`), F5 investigation and screens (`docs/plan-f5-screens.md`; run with `game/play.sh`), F6 accusation and ending (`docs/plan-f6-accuse.md`), F7 Silent Running (`docs/plan-f7-dive.md`). **Not yet built:** everything else.
+**Built:** F1 headless core (`docs/plan-f1-core.md`), F2 spy case (`docs/plan-f2-spy.md`), F3 travel and jobs (`docs/plan-f3-jobs.md`), F4 trade, sharks, morale and the recycler (`docs/plan-f4-trade.md`), F5 investigation and screens (`docs/plan-f5-screens.md`; run with `game/play.sh`), F6 accusation and ending (`docs/plan-f6-accuse.md`), F7 Silent Running (`docs/plan-f7-dive.md`), F8 typed orders through the local model (`docs/plan-f8-llm.md`; code in `game/llm/`). **Not yet built:** everything else.
 
 ## 3. Architecture
 
-Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Data is JSON in `game/data/`, read directly (SQLite deferred). Code is in `game/core/`. Still proposed: local 4B-class LLM behind a validator. See `docs/design-draft-tech-and-budget.md`.
+Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Data is JSON in `game/data/`, read directly (SQLite deferred). Code is in `game/core/`. The local model (`qwen3:4b-instruct` via Ollama) only picks an order word in the slice; none of its text is shown. Rewording (below, "the model only rewords") is not built and is open for the operator. Live check, not in the tests: `game/tests/llm_live.gd`. See `docs/design-draft-tech-and-budget.md`.
 
 ## 4. Build and Development Workflow
 

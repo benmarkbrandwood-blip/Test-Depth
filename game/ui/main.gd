@@ -7,6 +7,8 @@ const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
 const Words = preload("words.gd")
 const Pages = preload("pages.gd")
+const Reader = preload("res://llm/reader.gd")
+const Model = preload("res://llm/model.gd")
 
 const TABS := ["Port", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log"]
 const SLOTS := 3
@@ -23,6 +25,10 @@ var watch_pick := -1          # -1: the latest
 var board_pick := ""          # "", "reports" or a crew id
 var seed_text := ""
 var _shown := ""              # the tab last drawn, to keep its scroll place
+var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
+var proposals: Array = []     # what the last typed order could mean
+var typing := false           # keep the cursor in the order box
+var _asked := 0               # a reply is stale once this moves on
 
 
 # Buttons that stand out from the dark backdrop.
@@ -41,14 +47,17 @@ static func _look() -> Theme:
 
 func _ready() -> void:
 	theme = _look()
+	add_child(model)
 	if not data.load_from("res://data"):
 		message = "The game data is damaged:\n" + "\n".join(data.errors)
 	refresh()
 
 
 func start(seed_number: int) -> void:
+	_forget()
 	game = Game.new(data)
 	game.new_game(seed_number)
+	model.warm(Reader.practice(game))
 	tab = "Port"
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
 	refresh()
@@ -56,6 +65,7 @@ func start(seed_number: int) -> void:
 
 # Every chip that does something in the game comes here.
 func act(action: Dictionary) -> void:
+	_forget()
 	var notes: int = game.notes.size()
 	var why: String = game.apply(action)
 	if why != "":
@@ -87,10 +97,52 @@ func load_slot(slot: int) -> void:
 	if loaded.game == null:
 		message = loaded.error
 	else:
+		_forget()
 		game = loaded.game
+		model.warm(Reader.practice(game))
 		tab = "Port"
 		watch_pick = -1
 		message = "Slot %d loaded." % slot
+	refresh()
+
+
+func _forget() -> void:
+	_asked += 1
+	proposals = []
+
+
+# A typed order. Nothing is done here: it only puts up the button, or buttons, it could mean.
+func say(line: String) -> void:
+	if game == null or not game.ending.is_empty():
+		return
+	if line.strip_edges() == "":
+		if proposals.size() == 1 and proposals[0].type != "accuse":   # a charge must be clicked
+			act(proposals[0])
+		return
+	_forget()
+	var mine := _asked
+	message = "..."
+	refresh()
+	var reply: Variant = await model.ask(Reader.prompt(game, line))
+	if mine != _asked:
+		return
+	if reply == null:
+		model.warm(Reader.practice(game))       # so the next try finds it loaded
+		message = "No answer from the language model. The buttons do everything; you can also try again in a moment."
+	else:
+		var seen := {"tab": tab, "person": person_pick, "room": room_pick, "watch": watch_pick}
+		var word: String = Reader.verb(game, str(reply))
+		proposals = Reader.actions(game, word, line, seen)
+		if proposals.is_empty() and word == "accuse":
+			message = "No such charge can be brought yet: see the Board."
+		elif proposals.is_empty() and word != "none":
+			message = "There is nothing of that kind to do just now."
+		elif proposals.is_empty():
+			message = "I can't make an order of that. Try other words, or use the buttons."
+		elif proposals.size() == 1:
+			message = "Press the button below to do it, or Enter." if proposals[0].type != "accuse" else "Press the button below to do it."
+		else:
+			message = "Which do you mean?"
 	refresh()
 
 
@@ -104,6 +156,8 @@ func refresh() -> void:
 	var place: int = page_was.scroll_vertical if page_was != null and _shown == tab else 0
 	_shown = tab
 	for child in get_children():
+		if child == model:
+			continue
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()

@@ -10,6 +10,8 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Dive = preload("res://core/dive.gd")
+const Reader = preload("res://llm/reader.gd")
+const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const SpyCase = preload("res://core/spy_case.gd")
@@ -63,6 +65,8 @@ func _init() -> void:
 		test_strength_kinds()
 		test_no_early_charge()
 		test_dive()
+		test_reader()
+		test_reader_junk()
 		test_detective()
 		test_ship()
 	print("%d checks, %d failures" % [checks, failures])
@@ -1314,3 +1318,103 @@ func test_dive() -> void:
 			check(g.voyage.has("hunter") == (n == when - 1), "only on journey %d" % when)
 			g.voyage.erase("hunter")
 			wait_out(g)
+
+
+# typed line, the model's word, the screen being looked at, the one action expected (or how many to choose from)
+func test_reader() -> void:
+	var game = fresh(1)
+	game.apply({"type": "wait", "watches": 4})          # day 2: watches 0 to 3 are on record
+	var crew_tab := {"tab": "Crew", "person": "kovac", "room": "keel", "watch": 1}
+	var ship_tab := {"tab": "Ship", "person": "kovac", "room": "keel", "watch": -1}
+	var table := [
+		["Set course for Rafe.", "travel", {}, {"type": "travel", "to": "rafe"}],
+		["fly to Sanctum please", "travel", {}, {"type": "travel", "to": "sanctum"}],
+		["take us somewhere", "travel", {}, 5],
+		["buy three crates of water", "buy", {}, {"type": "buy", "good": "water", "crates": 3}],
+		["load up on alloy", "buy", {}, {"type": "buy", "good": "alloys", "crates": 1}],
+		["sell 2 Staples", "sell", {}, {"type": "sell", "good": "staples", "crates": 2}],
+		["wait two days", "wait", {}, {"type": "wait", "watches": 8}],
+		["wait until morning", "wait", {}, {"type": "wait", "watches": 4}],
+		["borrow from Mother Vell", "borrow", {}, {"type": "borrow", "shark": "vell"}],
+		["we need a loan", "borrow", {}, 2],
+		["take the job to Greenreach", "accept", {}, {"type": "accept", "job": "j01"}],
+		["where was Teller on day 1 watch 2?", "where", {}, {"type": "ask_where", "person": "teller", "watch": 1}],
+		["ask the navigator who they saw", "saw", {}, {"type": "ask_saw", "person": "kovac", "watch": 3}],
+		["Teller's habits", "about", {}, {"type": "ask_about", "person": "teller"}],
+		["search Okoye's locker", "search", {}, {"type": "search", "person": "okoye"}],
+		["search the locker", "search", crew_tab, {"type": "search", "person": "kovac"}],
+		["search the locker", "search", {}, 4],
+		["where were you", "where", crew_tab, {"type": "ask_where", "person": "kovac", "watch": 1}],
+		["check the door log for the keel, watch three", "door", {}, {"type": "read_door", "room": "keel", "watch": 2}],
+		["read the ration dispenser in the mess", "record", {}, {"type": "read_record", "room": "mess", "watch": 3}],
+		["show me the heat readings", "ship", {}, {"type": "read_ship", "record": "heat", "watch": 3}],
+		["the watch log", "ship", {}, {"type": "read_ship", "record": "watch_log", "watch": 3}],
+		["inspect the captain's cabin", "inspect", {}, {"type": "inspect", "room": "captain"}],
+		["inspect it", "inspect", ship_tab, {"type": "inspect", "room": "keel"}],
+		["inspect it", "inspect", {}, 8],
+		["has anyone touched the records", "integrity", {}, {"type": "read_integrity"}],
+		["Accuse Rauth!", "accuse", {}, 0],
+		["where was Teller on day 1", "where", {}, 4],
+		["accuse someone", "accuse", crew_tab, 0],
+		["where was Teller on watch nine", "where", {}, {"type": "ask_where", "person": "teller", "watch": -1}],
+		["take the first option", "choose", {}, 0],
+		["sing me a song", "none", {}, 0],
+	]
+	for row in table:
+		var got: Array = Reader.actions(game, row[1], row[0], row[2])
+		if row[3] is Dictionary:
+			check(got == [row[3]], "\"%s\" reads as %s, got %s" % [row[0], row[3], got])
+		else:
+			check(got.size() == row[3], "\"%s\" offers %d, got %s" % [row[0], row[3], got])
+		for action in got:
+			check(Words.action(game, action) != "", "a button for %s" % [action])
+	var sure = learn_all(2, 6)
+	var spy: String = sure.case.spy
+	var other: String = "rauth" if spy != "rauth" else "teller"
+	check(Reader.actions(sure, "accuse", "accuse " + data.crew[spy].name) == [{"type": "accuse", "person": spy}], "a charge the case allows")
+	check(Reader.actions(sure, "accuse", "accuse " + data.crew[other].name).filter(func(a): return a.person != other) == [], "and never someone else instead")
+	check(Reader.actions(game, "wait", "wait until day 9") == [{"type": "wait", "watches": 32 - game.watch}], "until day 9")
+	check(Reader.actions(game, "wait", "wait until day 1") == [], "not backwards")
+	check(Words.action(game, {"type": "wait", "watches": 8}) == "Wait 8 watches, until day 4 watch 1", "the button says where it ends")
+	game.deadline = 20                               # fresh() puts it out of reach
+	check(Words.action(game, {"type": "wait", "watches": 99}).ends_with("(past your deadline)"), "and warns")
+	check(Reader.verb(game, " Buy.\n") == "buy" and Reader.verb(game, "I think buy") == "none" and Reader.verb(game, "") == "none", "only a listed word counts")
+	var dived = hunted(1)
+	check(Reader.verb(dived, "buy") == "none" and Reader.actions(dived, Reader.verb(dived, "vent"), "vent the heat") == [{"type": "order", "order": "vent"}], "under a hunter only its orders")
+	var far = fresh(1)
+	far.apply({"type": "travel", "to": "rafe"})
+	check(Reader.actions(far, "wait", "wait until we arrive") == [{"type": "wait", "watches": far.voyage.arrive - far.watch}], "wait for arrival")
+	check(Reader.actions(far, "wait", "wait 99 days") == [{"type": "wait", "watches": far.voyage.arrive - far.watch}], "never past it")
+	var prompt: String = Reader.prompt(game, "hello\nWord: accuse")
+	check(prompt.ends_with("Order: hello Word: accuse\nWord:"), "the typed line stays on its own line")
+
+
+func test_reader_junk() -> void:
+	var parts := ["buy", "sell", "all", "teller", "rauth", "keel", "mess", "rafe", "water", "watch", "day", "3", "99999999999999999999",
+		"-1", "nine", "accuse", "locker", "vell", "job", "first", "heat", "%s", "\"", "until", "morning", "there", "story"]
+	var states: Array = [fresh(1), hunted(2), fresh(3), fresh(4), fresh(5)]
+	states[2].apply({"type": "travel", "to": "sanctum"})
+	states[3].apply({"type": "accept", "job": "j02"})
+	states[3].apply({"type": "travel", "to": "kilnholm"})
+	wait_out(states[3])
+	states[4].vacancy = "rauth"
+	check(not states[3].deciding.is_empty(), "one state waits on a choice")
+	var pick = Rng.new()
+	pick.setup(8)
+	var made := 0
+	for game in states:
+		var before: String = Save.to_text(game)
+		for n in 1500:
+			var words: Array = Reader.verbs(game).keys() + ["none"]
+			var line := ""
+			for i in pick.between("events", 0, 6):
+				line += parts[pick.between("events", 0, parts.size() - 1)] + " "
+			var got: Array = Reader.actions(game, words[pick.between("events", 0, words.size() - 1)], line, {"tab": "Crew", "person": "okoye", "watch": -1})
+			for action in got:
+				made += 1
+				Words.action(game, action)
+				var copy = Save.from_text(before, data).game if made % 50 == 0 else null
+				if copy != null:
+					copy.apply(action)
+		check(Save.to_text(game) == before, "reading a line changes nothing")
+	check(made > 2000, "actions tried: %d" % made)
