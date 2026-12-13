@@ -7,6 +7,7 @@ const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
 const Num = preload("res://core/num.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Market = preload("res://core/market.gd")
 const SpyCase = preload("res://core/spy_case.gd")
 const CaseCheck = preload("res://core/case_check.gd")
 
@@ -48,6 +49,10 @@ func _init() -> void:
 		test_voyage()
 		test_job_rules()
 		test_risk_and_choice_pay()
+		test_market()
+		test_sharks()
+		test_wound_and_choice()
+		test_ship()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -146,7 +151,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 2", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 3", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -160,10 +165,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v2.json")
-	check(Save.to_text(game) == golden, "saving matches the version 2 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v3.json")
+	check(Save.to_text(game) == golden, "saving matches the version 3 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 2 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 3 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -276,10 +281,21 @@ func sail(game, to: String) -> String:
 
 func wait_out(game) -> void:
 	while not game.voyage.is_empty():
-		game.apply({"type": "wait", "watches": 1})
+		var why: String = game.apply({"type": "wait", "watches": 1})
+		if why != "":              # a stuck game must fail a check, not hang the run
+			check(false, "stuck while waiting: " + why)
+			return
 
 
+# A game with a sound ship and a patient crew, so that one rule can be tested at a time.
 func fresh(seed_number := 1):
+	var game = full_game(seed_number)
+	game.fault["in"] = 0
+	game.next_treat = 9999
+	return game
+
+
+func full_game(seed_number: int):
 	var game = Game.new(data)
 	game.new_game(seed_number)
 	return game
@@ -347,29 +363,39 @@ func test_travel_and_jobs() -> void:
 
 # Random play using only the listed actions.
 func test_random_games() -> void:
-	var stuck := 0
 	var refused := 0
 	var replays := 0
+	var broken := {}
 	var reached := {}
+	var happened := {}
 	for s in 3000:
-		var game = fresh(s)
+		var game = full_game(s)
 		var pick = Rng.new()
 		pick.setup(s + 500000)
-		var saved_at := pick.between("events", 0, 20)
+		var saved_at := pick.between("events", 0, 60)
 		var saved := ""
 		var step := 0
 		while game.day() < 24:
 			var legal: Array = game.legal_actions()
-			if legal.is_empty():
-				stuck += 1
-				break
 			if step == saved_at:
 				saved = Save.to_text(game)
 			var action: Dictionary = legal[pick.between("events", 0, legal.size() - 1)]
 			reached[action.type] = true
-			refused += int(game.apply(action) != "")
+			if game.apply(action) != "":      # stop: a game that refuses its own list may never end
+				refused += 1
+				break
+			for e in game.events:
+				happened[e.kind] = true
 			step += 1
-		var replay = fresh(s)
+			if game.cash < 0:
+				broken["cash below zero"] = s
+			if Market.space(game) < 0:
+				broken["hold overfull"] = s
+			if game.morale < 0 or game.morale > 5 or game.standing.values().any(func(v): return absi(v) > 2):
+				broken["morale or standing out of range"] = s
+			if game.debts.values().any(func(d): return d.owed <= 0):
+				broken["a debt of nothing"] = s
+		var replay = full_game(s)
 		for action in game.history:
 			replay.apply(action)
 		replays += int(Save.to_text(replay) == Save.to_text(game))
@@ -378,10 +404,13 @@ func test_random_games() -> void:
 			for action in game.history.slice(saved_at):
 				loaded.apply(action)
 			check(Save.to_text(loaded) == Save.to_text(game), "game %d continues the same after loading" % s)
-	check(stuck == 0, "no game gets stuck (%d)" % stuck)
+	check(broken.is_empty(), "limits held: %s" % [broken])
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
 	check(replays == 3000, "every game replays to the same bytes (%d of 3000)" % replays)
-	check(reached.size() == 4, "all four actions were used: %s" % [reached.keys()])
+	check(reached.size() == 12, "every kind of action was used: %s" % [reached.keys()])
+	for kind in ["borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
+			"recycler_failed", "seized", "patched", "repaired"]:
+		check(happened.has(kind), "random games reach: " + kind)
 
 
 func test_voyage() -> void:
@@ -541,3 +570,239 @@ func test_risk_and_choice_pay() -> void:
 		check(g.cash - before == offered, "paid what was offered: %d" % offered)
 		seen[offered] = true
 	check(seen.size() == 3 and seen.has_all([630, 700, 770]), "90, 100 and 110 percent: %s" % [seen.keys()])
+
+
+func test_market() -> void:
+	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/prices.json")))
+	var wrong := 0
+	var game = fresh()
+	for key in expected:
+		var part: PackedStringArray = key.split(":")
+		game.port = part[0]
+		game.standing[data.ports[part[0]].faction] = int(part[2])
+		wrong += int(Market.price(game, part[1], "buy") != expected[key][0] or Market.price(game, part[1], "sell") != expected[key][1])
+	check(wrong == 0 and expected.size() == 180, "prices match the simulator (%d wrong of %d)" % [wrong, expected.size()])
+
+	game = fresh()                                  # Haven: alloys 60, sold back at 53, 8 a visit
+	check(game.apply({"type": "buy", "good": "alloys", "crates": 9}) != "", "no more than 8 a visit")
+	check(game.apply({"type": "buy", "good": "alloys", "crates": 5}) == "" and game.cash == 1200, "bought 5")
+	check(game.apply({"type": "buy", "good": "alloys", "crates": 4}) != "", "only 3 left")
+	check(game.apply({"type": "sell", "good": "alloys", "crates": 2}) == "" and game.cash == 1306, "sold 2 at 53")
+	check(game.cargo == {"alloys": 3} and game.cargo_cost == {"alloys": 180}, "cost follows the crates")
+	game.apply({"type": "wait", "watches": 12})
+	check(Market.can_buy(game, "alloys") == 3, "not restocked after 3 days")
+	game.apply({"type": "wait", "watches": 4})
+	check(Market.can_buy(game, "alloys") == 8, "restocked after 4")
+
+	game = fresh()                                  # the job's crates and the trade cargo share the hold
+	game.apply({"type": "accept", "job": "j01"})
+	check(Market.space(game) == 8, "j01 takes 8 of 16")
+	game.apply({"type": "buy", "good": "water", "crates": 8})
+	check(Market.can_buy(game, "staples") == 0, "hold full")
+	game = fresh()
+	game.apply({"type": "buy", "good": "water", "crates": 8})
+	game.apply({"type": "buy", "good": "staples", "crates": 1})
+	check(not Jobs.offers(game).any(func(o): return o.id == "j01"), "no job that will not fit")
+
+	game = fresh()                                  # demand per visit, and a new visit on arrival
+	game.cargo = {"luxuries": 5}
+	game.cargo_cost = {"luxuries": 500}
+	check(Market.can_sell(game, "luxuries") == 2, "a port takes 2 luxuries")
+	game.apply({"type": "sell", "good": "luxuries", "crates": 2})
+	game.apply({"type": "wait", "watches": 4})
+	check(Market.can_sell(game, "luxuries") == 0, "waiting is not a new visit")
+	sail(game, "greenreach")
+	check(Market.can_sell(game, "luxuries") == 2, "arriving is")
+	game.standing.guild = -2
+	check(Market.can_sell(game, "luxuries") == 0 and Market.can_buy(game, "water") == 0, "hostile: no market")
+
+	var seized := 0                                 # inspections
+	var at_rafe := 0
+	for s in 1200:
+		var g = fresh(s)
+		g.cargo = {"stimulants": 2, "water": 2}
+		g.cargo_cost = {"stimulants": 200, "water": 20}
+		var fare: int = data.days_between("haven", "kilnholm") * 98 + 77
+		sail(g, "kilnholm")
+		if not g.cargo.has("stimulants"):
+			seized += 1
+			check(g.cash == 1500 - fare - 200 and g.cargo == {"water": 2}, "seized and fined 200, legal goods left")
+		g = fresh(s)
+		g.cargo = {"elixir": 1}
+		g.cargo_cost = {"elixir": 100}
+		sail(g, "rafe")
+		at_rafe += int(not g.cargo.has("elixir"))
+	check(seized > 60 and seized < 150, "about 1 journey in 12 loses restricted goods: %d of 1200" % seized)
+	check(at_rafe > 400 and at_rafe < 540, "elixir is often found at Rafe: %d of 1200" % at_rafe)
+
+
+func test_sharks() -> void:
+	var game = fresh()
+	check(game.apply({"type": "borrow", "shark": "vell"}) == "" and game.cash == 2500, "1,000 lent")
+	check(game.debts.vell == {"owed": 1300, "due": 9}, "1,300 in 8 days")
+	check(game.apply({"type": "borrow", "shark": "vell"}) != "", "one loan each")
+	check(game.apply({"type": "repay", "shark": "vell"}) == "" and game.cash == 1200 and game.debts.is_empty(), "repaid")
+
+	game = fresh()                                  # a cost that cannot be met forces a loan
+	game.cash = 10
+	sail(game, "greenreach")
+	check(game.debts.has("vell") and game.cash == 1010 - 252, "borrowed to sail: %d" % game.cash)
+	game.debts = {"vell": {"owed": 1300, "due": 30}, "dace": {"owed": 1300, "due": 30}}
+	game.cash = 0
+	game.apply({"type": "wait", "watches": 4})
+	check(game.cash == 930 and game.debts.vell == {"owed": 2600, "due": 30}, "both owed: Vell lends again, same due date")
+
+	game = fresh()                                  # late
+	game.apply({"type": "borrow", "shark": "vell"})
+	game.cargo = {"water": 3, "staples": 3}
+	game.cargo_cost = {"water": 24, "staples": 30}
+	game.apply({"type": "wait", "watches": 32})
+	check(game.debts.vell.owed == 1300, "not late on day 9")
+	game.apply({"type": "wait", "watches": 4})
+	check(game.debts.vell == {"owed": 1630, "due": 17}, "a quarter more: %s" % [game.debts.vell])
+	check(Market.space(game) == 14, "the collector took 4 of 6 crates")
+
+	game = fresh()                                  # rollover
+	game.apply({"type": "borrow", "shark": "vell"})
+	check(game.apply({"type": "rollover"}) == "" and game.debts == {"dace": {"owed": 1760, "due": 9}}, "rolled at +35: %s" % [game.debts])
+	check(game.apply({"type": "rollover"}) != "", "once a visit")
+
+	game = fresh()                                  # borrowing from one to pay the other, both orders
+	game.apply({"type": "borrow", "shark": "vell"})
+	sail(game, "greenreach")
+	game.apply({"type": "borrow", "shark": "dace"})
+	game.apply({"type": "repay", "shark": "vell"})
+	check(game.debts.dace.owed == 1760, "borrow then repay costs the rollover: %d" % game.debts.dace.owed)
+	game = fresh()
+	game.apply({"type": "borrow", "shark": "vell"})
+	sail(game, "greenreach")
+	game.apply({"type": "repay", "shark": "vell"})
+	game.apply({"type": "borrow", "shark": "dace"})
+	check(game.debts.dace.owed == 1760, "repay then borrow costs it too: %d" % game.debts.dace.owed)
+	game = fresh()
+	game.apply({"type": "borrow", "shark": "vell"})
+	sail(game, "greenreach")
+	game.apply({"type": "repay", "shark": "vell"})
+	sail(game, "haven")
+	game.apply({"type": "borrow", "shark": "dace"})
+	check(game.debts.dace.owed == 1300, "a later visit is an ordinary loan")
+
+	var tries := [0, 0, 0]                          # assassins: both owed, a big debt, a small one
+	var wounds := 0
+	var cases := [{"vell": {"owed": 1300, "due": 30}, "dace": {"owed": 1300, "due": 30}},
+		{"vell": {"owed": 2300, "due": 30}}, {"vell": {"owed": 2290, "due": 30}}]
+	for s in 600:
+		for i in 3:
+			var g = fresh(s)
+			g.debts = cases[i].duplicate(true)
+			g.apply({"type": "travel", "to": "greenreach"})
+			while g.port != "greenreach":          # stop at arrival: a wound must still be waited out
+				g.apply({"type": "wait", "watches": 1})
+			for e in g.events:
+				if e.kind == "assassin":
+					tries[i] += 1
+					if e.wounded:
+						wounds += 1
+						check(g.day() == 3 and g.cash == 1500 - 252 - 300 and g.legal_actions() == [{"type": "wait", "watches": 1}], "wounded: 300, and laid up")
+						wait_out(g)
+						check(g.day() == 5 and g.port == "greenreach", "two days later")
+					else:
+						check(g.morale == 3, "escaped: shaken")
+	check(tries[0] > 60 and tries[1] > 60 and tries[2] == 0 and wounds > 0, "who is hunted: %s, %d wounded" % [tries, wounds])
+
+
+# Wounded on arrival while a choice is waiting.
+func test_wound_and_choice() -> void:
+	var found := 0
+	for s in 600:
+		var game = fresh(s)
+		game.apply({"type": "accept", "job": "j03"})
+		game.debts = {"vell": {"owed": 1300, "due": 30}, "dace": {"owed": 1300, "due": 30}}
+		game.apply({"type": "travel", "to": "rafe"})
+		for n in 12:
+			game.apply({"type": "wait", "watches": 1})
+		if game.deciding.is_empty() or game.voyage.is_empty():
+			continue
+		found += 1
+		check(game.legal_actions()[0].type == "decide" and game.apply({"type": "decide", "option": 0}) == "", "can still decide")
+		wait_out(game)
+		check(game.day() == 8 and game.deciding.is_empty(), "both delays served, 2 and 2: day %d" % game.day())
+	check(found > 0, "a wound met a waiting choice %d times" % found)
+
+
+func test_ship() -> void:
+	var game = fresh()                              # treats
+	game.next_treat = 8
+	game.apply({"type": "wait", "watches": 28})     # day 8
+	check(game.morale == 4 and game.apply({"type": "treat"}) == "" and game.next_treat == 16 and game.morale == 4, "the due treat")
+	check(game.apply({"type": "treat"}) == "" and game.morale == 5, "one extra")
+	game.morale = 3
+	check(game.apply({"type": "treat"}) != "", "only one extra a visit")
+	game.apply({"type": "wait", "watches": 32})     # day 16
+	check(game.morale == 3, "not yet missed")
+	game.apply({"type": "wait", "watches": 4})
+	check(game.morale == 2 and game.next_treat == 24, "missed: morale falls")
+	game = fresh()
+	game.next_treat = 8
+	game.apply({"type": "wait", "watches": 20})     # day 6: two days early counts
+	game.apply({"type": "treat"})
+	check(game.next_treat == 16, "bought early")
+
+	var accidents := 0
+	for s in 600:
+		for low in [2, 3]:
+			var g = fresh(s)
+			g.morale = low
+			sail(g, "greenreach")
+			var had: bool = g.events.any(func(e): return e.kind == "accident")
+			check(not had or (low == 2 and g.cash == 1500 - 252 - 150), "accidents only when miserable, costing 150")
+			accidents += int(had)
+	check(accidents > 240 and accidents < 360, "half of miserable arrivals: %d of 600" % accidents)
+
+	var first := {}                                 # the recycler
+	for s in 60:
+		var g = full_game(s)
+		g.next_treat = 9999
+		var when: int = g.fault["in"]
+		first[when] = true
+		for n in when:
+			check(g.fault.broken == 0, "not broken early")
+			sail(g, ["greenreach", "haven"][n % 2])
+		check(g.fault.broken == 1 and g.morale == 3, "fails on journey %d" % when)
+	check(first.size() == 3, "on any of the first three")
+	game = fresh()
+	game.fault = {"broken": 1, "patched": 0, "in": 0}
+	game.port = "greenreach"
+	check(not Jobs.offers(game).any(func(o): return o.id == "j05"), "no passengers while broken")
+	sail(game, "haven")
+	check(game.morale == 3, "another point each journey")
+	var before: int = game.cash
+	check(game.apply({"type": "repair"}) != "", "not at Haven")
+	check(game.apply({"type": "patch"}) == "" and game.cash == before - 120, "patched for 120")
+	for n in 2:
+		sail(game, ["greenreach", "haven"][n])
+	check(game.fault.broken == 0, "holds two journeys")
+	sail(game, "kilnholm")
+	check(game.fault.broken == 1, "fails again on the third")
+	game.cash = 1000
+	check(game.apply({"type": "repair"}) == "" and game.cash == 600, "repaired for 400")
+	for n in 6:
+		sail(game, ["haven", "kilnholm"][n % 2])
+	check(game.fault.broken == 0, "stays repaired")
+
+	game = fresh()                                  # wages while waiting
+	before = game.cash
+	game.apply({"type": "wait", "watches": 3})
+	check(game.cash == before, "nothing within a day")
+	game.apply({"type": "wait", "watches": 9})
+	check(game.cash == before - 3 * 70, "three days' wages")
+	game = fresh()                                  # no charges at sea
+	game.apply({"type": "borrow", "shark": "vell"})
+	game.debts.vell.due = 2
+	game.apply({"type": "travel", "to": "sanctum"})
+	before = game.cash
+	game.apply({"type": "wait", "watches": 12})
+	check(game.cash == before and game.debts.vell.owed == 1300, "no wages or collectors under way")
+
+	var bad := Save.to_text(fresh()).replace("\"cargo\": {}", "\"cargo\": {\"gold\": 1}").replace("\"cargo_cost\": {}", "\"cargo_cost\": {\"gold\": 1}")
+	check(bad.contains("gold") and Save.from_text(bad, data).game == null, "unknown goods in a save are refused")

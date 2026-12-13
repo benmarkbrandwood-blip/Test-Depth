@@ -1,6 +1,10 @@
 # Travel, jobs and arrival decisions. Each function changes the game and returns "" or why not.
 extends RefCounted
 
+const Market = preload("market.gd")
+const Money = preload("money.gd")
+const Ship = preload("ship.gd")
+
 
 # Jobs offered where the ship is, with today's pay.
 static func offers(game) -> Array:
@@ -14,7 +18,7 @@ static func offers(game) -> Array:
 			continue
 		if game.taken.has(entry.id) and game.day() - game.taken[entry.id] < renew:
 			continue
-		if entry.crates > data.rules.hold_crates:
+		if entry.crates > Market.space(game) or (game.fault.broken and entry.type == "rescue"):
 			continue
 		var offer: Dictionary = entry.duplicate(true)
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.
@@ -53,7 +57,7 @@ static func travel(game, to: Variant) -> String:
 		return "no such journey"
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
-	game.cash -= cost
+	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY}
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
@@ -64,8 +68,12 @@ static func arrive(game) -> void:
 	var data = game.data
 	var to: String = game.voyage.to
 	game.voyage = {}
+	if to == game.port:          # the end of a chosen delay, not of a journey
+		return
 	game.port = to
+	game.visit = game.new_visit()
 	game.events.append({"kind": "arrived", "at": to})
+	Ship.inspect_and_wear(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
 		var late: int = maxi(0, game.day() - game.job.day - entry.days_allowed)
@@ -78,6 +86,10 @@ static func arrive(game) -> void:
 			if game.delivered[entry.from_port] % 2 == 0:
 				game.change_standing({data.ports[entry.from_port].faction: 1})
 			game.job = {}
+	Ship.missed_treats(game)
+	Ship.accident(game)
+	Money.overdue(game)
+	Money.assassin(game)
 
 
 static func _day_cost(game, place: String) -> int:
@@ -101,10 +113,10 @@ static func decide(game, choice: Variant) -> String:
 	var option: Dictionary = options[choice]
 	var late: int = game.deciding.late
 	var pay: int = scaled(option.pay, game.job.scale)
-	game.cash -= option.up_front_cost
+	Money.pay(game, option.up_front_cost)
 	if option.extra_days > 0:      # the delay passes watch by watch, like a journey
-		game.voyage = {"to": game.port, "arrive": game.watch + option.extra_days * game.WATCHES_PER_DAY}
-		game.cash -= option.extra_days * _day_cost(game, game.port)
+		game.lay_up(option.extra_days)
+		Money.pay(game, option.extra_days * _day_cost(game, game.port))
 	var passed := true
 	if option.roll_needed > 0:
 		var die: int = game.rng.between("dice", 1, 6)
@@ -117,9 +129,9 @@ static func decide(game, choice: Variant) -> String:
 		_pay(game, pay, late)
 		game.change_standing(option.standing_pass)
 	else:
-		game.cash -= option.fail_cost
 		if option.paid_on_fail:
 			_pay(game, pay, late)
+		Money.pay(game, option.fail_cost)
 		game.change_standing(option.standing_fail)
 	game.change_morale(option.morale)
 	game.job = {}

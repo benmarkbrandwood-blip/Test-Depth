@@ -114,7 +114,12 @@ func _check() -> void:
 		for option in job.decision.options:
 			if not option.has_all(["text", "pay", "roll_needed", "fail_cost", "standing_pass", "standing_fail", "morale", "extra_days", "up_front_cost", "paid_on_fail"]):
 				errors.append("job %s: an option is missing a field" % job.id)
-	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "risk_bonus", "risk_bonus_days"]:
+	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "risk_bonus", "risk_bonus_days",
+			"buy_good_percent", "sell_good_percent", "buy_poor_percent", "sell_poor_percent", "restock_days",
+			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
+			"sharks", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
+			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
+			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
 	if not ports.has(rules.start_port):

@@ -19,7 +19,7 @@ The player's working life, without screens: take a job, travel, decide on arriva
 ## Out
 Trade, market prices, loan sharks, morale upkeep, the ship fault (F4). Screens (F5).
 
-Until F4 adds loans, cash may go below zero.
+Loans arrived in F4; cash no longer goes below zero.
 
 ## Done when
 1. Replaying a game's actions gives byte-identical state, and so does saving part-way.

@@ -1,7 +1,17 @@
 {
-	"cash": 1500,
+	"bought_day": {},
+	"bought_n": {},
+	"cargo": {},
+	"cargo_cost": {},
+	"cash": 590,
+	"debts": {},
 	"deciding": {},
 	"delivered": {},
+	"fault": {
+		"broken": 0,
+		"in": 3,
+		"patched": 0
+	},
 	"history": [
 		{
 			"type": "wait",
@@ -53,13 +63,14 @@
 		}
 	],
 	"job": {},
-	"morale": 4,
+	"morale": 3,
 	"nerve_until": 0,
+	"next_treat": 16,
 	"pay_percent": {},
 	"port": "haven",
 	"rng": {
 		"dice": 4184455950,
-		"events": 392682018,
+		"events": 3047117787,
 		"market": 2658014284,
 		"spy": 1471576953
 	},
@@ -73,7 +84,14 @@
 		"union": 0
 	},
 	"taken": {},
-	"version": 2,
+	"version": 3,
+	"visit": {
+		"borrowed": {},
+		"extra_treat": 0,
+		"repaid": {},
+		"rolled": 0,
+		"sold": {}
+	},
 	"voyage": {},
 	"watch": 55
 }

@@ -1,0 +1,83 @@
+# Buying and selling at the port where the ship is.
+extends RefCounted
+
+
+static func price(game, good: String, side: String) -> int:
+	var place: Dictionary = game.data.ports[game.port]
+	var listed: int = place[side][good]
+	var standing: int = game.standing[place.faction]
+	if standing == 0:
+		return listed
+	var key: String = side + ("_good" if standing > 0 else "_poor") + "_percent"
+	return (listed * game.data.rules[key] + 50) / 100
+
+
+static func is_open(game) -> bool:
+	return game.standing[game.data.ports[game.port].faction] > -2
+
+
+# Free crates, after trade cargo and the job's cargo.
+static func space(game) -> int:
+	var used := 0
+	for good in game.cargo:
+		used += game.cargo[good]
+	if not game.job.is_empty():
+		used += game.data.jobs[game.job.id].crates
+	return game.data.rules.hold_crates - used
+
+
+# Crates of this good already bought here and not yet restocked.
+static func _taken(game, good: String) -> int:
+	var key: String = game.port + ":" + good
+	if not game.bought_day.has(key) or game.day() - game.bought_day[key] >= game.data.rules.restock_days:
+		return 0
+	return game.bought_n[key]
+
+
+static func can_buy(game, good: String) -> int:
+	if not is_open(game):
+		return 0
+	var stock: int = game.data.goods[good].crates_per_visit - _taken(game, good)
+	return maxi(0, mini(mini(stock, space(game)), game.cash / price(game, good, "buy")))
+
+
+static func can_sell(game, good: String) -> int:
+	if not is_open(game):
+		return 0
+	var demand: int = game.data.goods[good].crates_per_visit - game.visit.sold.get(good, 0)
+	return maxi(0, mini(demand, game.cargo.get(good, 0)))
+
+
+static func buy(game, good: Variant, crates: Variant) -> String:
+	if not game.data.goods.has(good) or not crates is int or crates < 1 or crates > can_buy(game, good):
+		return "that cannot be bought here now"
+	var cost: int = crates * price(game, good, "buy")
+	var key: String = game.port + ":" + good
+	game.bought_n[key] = _taken(game, good) + crates
+	game.bought_day[key] = game.day()
+	game.cash -= cost
+	game.cargo[good] = game.cargo.get(good, 0) + crates
+	game.cargo_cost[good] = game.cargo_cost.get(good, 0) + cost
+	game.events.append({"kind": "bought", "good": good, "crates": crates, "cost": cost})
+	return ""
+
+
+static func sell(game, good: Variant, crates: Variant) -> String:
+	if not game.data.goods.has(good) or not crates is int or crates < 1 or crates > can_sell(game, good):
+		return "that cannot be sold here now"
+	var got: int = crates * price(game, good, "sell")
+	game.cash += got
+	game.visit.sold[good] = game.visit.sold.get(good, 0) + crates
+	remove(game, good, crates)
+	game.events.append({"kind": "sold", "good": good, "crates": crates, "got": got})
+	return ""
+
+
+# Takes crates out of the hold, with their share of what was paid.
+static func remove(game, good: String, crates: int) -> void:
+	var have: int = game.cargo[good]
+	game.cargo_cost[good] -= game.cargo_cost[good] * crates / have
+	game.cargo[good] = have - crates
+	if game.cargo[good] == 0:
+		game.cargo.erase(good)
+		game.cargo_cost.erase(good)

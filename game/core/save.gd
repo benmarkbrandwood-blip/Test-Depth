@@ -4,7 +4,9 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 2
+const VERSION := 3
+const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault"]
 
 
 static func to_text(game) -> String:
@@ -25,6 +27,14 @@ static func to_text(game) -> String:
 		"pay_percent": game.pay_percent,
 		"delivered": game.delivered,
 		"nerve_until": game.nerve_until,
+		"cargo": game.cargo,
+		"cargo_cost": game.cargo_cost,
+		"bought_day": game.bought_day,
+		"bought_n": game.bought_n,
+		"debts": game.debts,
+		"visit": game.visit,
+		"fault": game.fault,
+		"next_treat": game.next_treat,
 	}
 	return JSON.stringify(state, "\t", true, true) + "\n"
 
@@ -37,17 +47,20 @@ static func from_text(text: String, data) -> Dictionary:
 	var state: Dictionary = Num.whole(json.data)
 	if state.get("version") != VERSION:
 		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
-	for key in ["seed", "watch", "cash", "morale", "nerve_until"]:
+	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
 	if not data.ports.has(state.get("port")):
 		return _refuse("the save file is damaged: port")
 	if not state.get("history") is Array or not state.get("rng") is Dictionary:
 		return _refuse("the save file is damaged")
-	for key in ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered"]:
+	for key in TABLES:
 		var text_field: String = {"job": "id", "voyage": "to"}.get(key, "")
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_field):
 			return _refuse("the save file is damaged: " + key)
+	var bad := _bad_trade(state, data)
+	if bad != "":
+		return _refuse("the save file is damaged: " + bad)
 	if not state.job.is_empty() and not (state.job.has_all(["id", "day", "pay", "scale"]) and data.jobs.has(state.job.id)):
 		return _refuse("the save file is damaged: job")
 	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and data.jobs[state.job.id].has("decision")):
@@ -69,7 +82,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in ["morale", "standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered", "nerve_until"]:
+	for key in TABLES + ["morale", "nerve_until", "next_treat"]:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -94,8 +107,28 @@ static func read(path: String, data) -> Dictionary:
 	return from_text(FileAccess.get_file_as_string(path), data)
 
 
+# Whole numbers all the way down, apart from the one named text field.
 static func _all_numbers(table: Dictionary, except: String) -> bool:
-	return table.keys().all(func(k): return k == except or table[k] is int)
+	return table.keys().all(func(k): return k == except or table[k] is int \
+		or (table[k] is Dictionary and _all_numbers(table[k], "")))
+
+
+# The first of the trade, debt and ship tables that makes no sense, or "".
+static func _bad_trade(state: Dictionary, data) -> String:
+	for good in state.cargo:
+		if not data.goods.has(good) or not state.cargo[good] is int or state.cargo[good] < 1 or not state.cargo_cost.has(good):
+			return "cargo"
+	for who in state.debts:
+		if not who in data.rules.sharks or not state.debts[who] is Dictionary or not state.debts[who].has_all(["owed", "due"]):
+			return "debts"
+	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]):
+		return "visit"
+	if not state.fault.has_all(["broken", "patched", "in"]):
+		return "fault"
+	for key in state.bought_day:
+		if not state.bought_n.has(key):
+			return "bought"
+	return ""
 
 
 static func _refuse(why: String) -> Dictionary:

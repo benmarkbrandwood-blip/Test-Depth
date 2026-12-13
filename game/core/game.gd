@@ -4,6 +4,9 @@ extends RefCounted
 const Rng = preload("rng.gd")
 const SpyCase = preload("spy_case.gd")
 const Jobs = preload("jobs.gd")
+const Market = preload("market.gd")
+const Money = preload("money.gd")
+const Ship = preload("ship.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -21,6 +24,14 @@ var taken: Dictionary = {}        # job id -> day it was last taken
 var pay_percent: Dictionary = {}  # job id -> pay change for its next offer
 var delivered: Dictionary = {}    # port id -> ordinary jobs delivered for it
 var nerve_until: int = 0          # last day on which a recent risk still helps a roll
+var cargo: Dictionary = {}        # good -> crates held for trade
+var cargo_cost: Dictionary = {}   # good -> what those crates cost
+var bought_day: Dictionary = {}   # "port:good" -> day last bought
+var bought_n: Dictionary = {}     # "port:good" -> crates bought since it last restocked
+var debts: Dictionary = {}        # shark -> {owed, due}
+var visit: Dictionary = {}        # what has been done since arriving
+var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": journeys until it fails)
+var next_treat: int = 0           # day the crew next expect one
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
@@ -52,8 +63,25 @@ func new_game(new_seed: int) -> void:
 	delivered = {}
 	nerve_until = 0
 	events = []
+	cargo = {}
+	cargo_cost = {}
+	bought_day = {}
+	bought_n = {}
+	debts = {}
+	visit = new_visit()
+	next_treat = data.rules.treat_every
 	rng.setup(game_seed)
+	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
+
+
+static func new_visit() -> Dictionary:
+	return {"sold": {}, "borrowed": {}, "repaid": {}, "extra_treat": 0, "rolled": 0}
+
+
+# A die roll. A miserable crew does everything worse.
+func roll() -> int:
+	return rng.between("dice", 1, 6) - (1 if morale <= 2 else 0)
 
 
 func day() -> int:
@@ -79,6 +107,24 @@ func legal_actions() -> Array:
 			out.append({"type": "travel", "to": place})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})
+	for good in data.goods:          # one crate stands for any number the hold and purse allow
+		if Market.can_buy(self, good) > 0:
+			out.append({"type": "buy", "good": good, "crates": 1})
+		if Market.can_sell(self, good) > 0:
+			out.append({"type": "sell", "good": good, "crates": 1})
+	for who in data.rules.sharks:
+		if not debts.has(who):
+			out.append({"type": "borrow", "shark": who})
+		elif cash >= debts[who].owed:
+			out.append({"type": "repay", "shark": who})
+	if not debts.is_empty() and visit.rolled == 0:
+		out.append({"type": "rollover"})
+	if cash >= data.rules.treat_cost and (Ship.treat_is_due(self) or (visit.extra_treat == 0 and morale < 5)):
+		out.append({"type": "treat"})
+	if fault.broken:
+		out.append({"type": "patch"})
+	if port == data.rules.repair_port and (fault.broken or fault.patched):
+		out.append({"type": "repair"})
 	return out
 
 
@@ -86,7 +132,7 @@ func legal_actions() -> Array:
 func apply(action: Dictionary) -> String:
 	if not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
-	if not voyage.is_empty() and action.get("type") != "wait":
+	if deciding.is_empty() and not voyage.is_empty() and action.get("type") != "wait":
 		return "the ship is under way"
 	var why := ""
 	var happened: Array = events
@@ -99,22 +145,52 @@ func apply(action: Dictionary) -> String:
 			elif not voyage.is_empty() and watches > voyage.arrive - watch:
 				why = "that would pass the arrival"
 			else:
+				var before: int = day()
+				var under_way: bool = not voyage.is_empty()
 				watch += watches
-				if not voyage.is_empty() and watch == voyage.arrive:
-					Jobs.arrive(self)
+				if under_way:
+					if watch == voyage.arrive:
+						Jobs.arrive(self)
+				elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
+					Money.pay(self, (day() - before) * data.rules.wage_per_day)
 		"accept":
 			why = Jobs.accept(self, action.get("job"))
 		"travel":
 			why = Jobs.travel(self, action.get("to"))
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
+		"buy":
+			why = Market.buy(self, action.get("good"), action.get("crates"))
+		"sell":
+			why = Market.sell(self, action.get("good"), action.get("crates"))
+		"borrow":
+			why = Money.borrow(self, action.get("shark"))
+		"repay":
+			why = Money.repay(self, action.get("shark"))
+		"rollover":
+			why = Money.rollover(self)
+		"treat":
+			why = Ship.treat(self)
+		"patch":
+			why = Ship.patch(self)
+		"repair":
+			why = Ship.repair(self)
 		_:
 			why = "unknown action"
 	if why != "":
 		events = happened
 		return why
+	if voyage.is_empty():            # collectors and the crew's patience wait for port
+		Ship.missed_treats(self)
+		Money.overdue(self)
 	history.append(action.duplicate(true))
 	return ""
+
+
+# Days spent in port that must be waited out: a chosen delay, or a wound. They add up.
+func lay_up(days: int) -> void:
+	var from: int = watch if voyage.is_empty() else voyage.arrive
+	voyage = {"to": port, "arrive": from + days * WATCHES_PER_DAY}
 
 
 func change_standing(changes: Dictionary) -> void:

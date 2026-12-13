@@ -1,0 +1,722 @@
+{
+ "haven:staples:-1": [
+  11,
+  8
+ ],
+ "haven:staples:0": [
+  10,
+  9
+ ],
+ "haven:staples:1": [
+  10,
+  9
+ ],
+ "haven:water:-1": [
+  9,
+  6
+ ],
+ "haven:water:0": [
+  8,
+  7
+ ],
+ "haven:water:1": [
+  8,
+  7
+ ],
+ "haven:alloys:-1": [
+  66,
+  48
+ ],
+ "haven:alloys:0": [
+  60,
+  53
+ ],
+ "haven:alloys:1": [
+  57,
+  56
+ ],
+ "haven:parts:-1": [
+  121,
+  87
+ ],
+ "haven:parts:0": [
+  110,
+  97
+ ],
+ "haven:parts:1": [
+  105,
+  102
+ ],
+ "haven:medicine:-1": [
+  143,
+  103
+ ],
+ "haven:medicine:0": [
+  130,
+  114
+ ],
+ "haven:medicine:1": [
+  124,
+  120
+ ],
+ "haven:electronics:-1": [
+  198,
+  142
+ ],
+ "haven:electronics:0": [
+  180,
+  158
+ ],
+ "haven:electronics:1": [
+  171,
+  166
+ ],
+ "haven:coolant:-1": [
+  99,
+  71
+ ],
+ "haven:coolant:0": [
+  90,
+  79
+ ],
+ "haven:coolant:1": [
+  86,
+  83
+ ],
+ "haven:luxuries:-1": [
+  308,
+  221
+ ],
+ "haven:luxuries:0": [
+  280,
+  246
+ ],
+ "haven:luxuries:1": [
+  266,
+  258
+ ],
+ "haven:stimulants:-1": [
+  165,
+  119
+ ],
+ "haven:stimulants:0": [
+  150,
+  132
+ ],
+ "haven:stimulants:1": [
+  143,
+  139
+ ],
+ "haven:elixir:-1": [
+  176,
+  127
+ ],
+ "haven:elixir:0": [
+  160,
+  141
+ ],
+ "haven:elixir:1": [
+  152,
+  148
+ ],
+ "greenreach:staples:-1": [
+  7,
+  5
+ ],
+ "greenreach:staples:0": [
+  6,
+  5
+ ],
+ "greenreach:staples:1": [
+  6,
+  5
+ ],
+ "greenreach:water:-1": [
+  7,
+  5
+ ],
+ "greenreach:water:0": [
+  6,
+  6
+ ],
+ "greenreach:water:1": [
+  6,
+  6
+ ],
+ "greenreach:alloys:-1": [
+  92,
+  67
+ ],
+ "greenreach:alloys:0": [
+  84,
+  74
+ ],
+ "greenreach:alloys:1": [
+  80,
+  78
+ ],
+ "greenreach:parts:-1": [
+  157,
+  113
+ ],
+ "greenreach:parts:0": [
+  143,
+  126
+ ],
+ "greenreach:parts:1": [
+  136,
+  132
+ ],
+ "greenreach:medicine:-1": [
+  114,
+  83
+ ],
+ "greenreach:medicine:0": [
+  104,
+  92
+ ],
+ "greenreach:medicine:1": [
+  99,
+  97
+ ],
+ "greenreach:electronics:-1": [
+  257,
+  185
+ ],
+ "greenreach:electronics:0": [
+  234,
+  206
+ ],
+ "greenreach:electronics:1": [
+  222,
+  216
+ ],
+ "greenreach:coolant:-1": [
+  99,
+  71
+ ],
+ "greenreach:coolant:0": [
+  90,
+  79
+ ],
+ "greenreach:coolant:1": [
+  86,
+  83
+ ],
+ "greenreach:luxuries:-1": [
+  339,
+  244
+ ],
+ "greenreach:luxuries:0": [
+  308,
+  271
+ ],
+ "greenreach:luxuries:1": [
+  293,
+  285
+ ],
+ "greenreach:stimulants:-1": [
+  165,
+  119
+ ],
+ "greenreach:stimulants:0": [
+  150,
+  132
+ ],
+ "greenreach:stimulants:1": [
+  143,
+  139
+ ],
+ "greenreach:elixir:-1": [
+  211,
+  152
+ ],
+ "greenreach:elixir:0": [
+  192,
+  169
+ ],
+ "greenreach:elixir:1": [
+  182,
+  177
+ ],
+ "kilnholm:staples:-1": [
+  14,
+  10
+ ],
+ "kilnholm:staples:0": [
+  13,
+  11
+ ],
+ "kilnholm:staples:1": [
+  12,
+  12
+ ],
+ "kilnholm:water:-1": [
+  11,
+  7
+ ],
+ "kilnholm:water:0": [
+  10,
+  8
+ ],
+ "kilnholm:water:1": [
+  10,
+  8
+ ],
+ "kilnholm:alloys:-1": [
+  59,
+  43
+ ],
+ "kilnholm:alloys:0": [
+  54,
+  48
+ ],
+ "kilnholm:alloys:1": [
+  51,
+  50
+ ],
+ "kilnholm:parts:-1": [
+  73,
+  52
+ ],
+ "kilnholm:parts:0": [
+  66,
+  58
+ ],
+ "kilnholm:parts:1": [
+  63,
+  61
+ ],
+ "kilnholm:medicine:-1": [
+  143,
+  103
+ ],
+ "kilnholm:medicine:0": [
+  130,
+  114
+ ],
+ "kilnholm:medicine:1": [
+  124,
+  120
+ ],
+ "kilnholm:electronics:-1": [
+  139,
+  100
+ ],
+ "kilnholm:electronics:0": [
+  126,
+  111
+ ],
+ "kilnholm:electronics:1": [
+  120,
+  117
+ ],
+ "kilnholm:coolant:-1": [
+  79,
+  57
+ ],
+ "kilnholm:coolant:0": [
+  72,
+  63
+ ],
+ "kilnholm:coolant:1": [
+  68,
+  66
+ ],
+ "kilnholm:luxuries:-1": [
+  339,
+  244
+ ],
+ "kilnholm:luxuries:0": [
+  308,
+  271
+ ],
+ "kilnholm:luxuries:1": [
+  293,
+  285
+ ],
+ "kilnholm:stimulants:-1": [
+  182,
+  131
+ ],
+ "kilnholm:stimulants:0": [
+  165,
+  145
+ ],
+ "kilnholm:stimulants:1": [
+  157,
+  152
+ ],
+ "kilnholm:elixir:-1": [
+  211,
+  152
+ ],
+ "kilnholm:elixir:0": [
+  192,
+  169
+ ],
+ "kilnholm:elixir:1": [
+  182,
+  177
+ ],
+ "rafe:staples:-1": [
+  15,
+  11
+ ],
+ "rafe:staples:0": [
+  14,
+  12
+ ],
+ "rafe:staples:1": [
+  13,
+  13
+ ],
+ "rafe:water:-1": [
+  12,
+  9
+ ],
+ "rafe:water:0": [
+  11,
+  10
+ ],
+ "rafe:water:1": [
+  10,
+  11
+ ],
+ "rafe:alloys:-1": [
+  40,
+  29
+ ],
+ "rafe:alloys:0": [
+  36,
+  32
+ ],
+ "rafe:alloys:1": [
+  34,
+  34
+ ],
+ "rafe:parts:-1": [
+  145,
+  104
+ ],
+ "rafe:parts:0": [
+  132,
+  116
+ ],
+ "rafe:parts:1": [
+  125,
+  122
+ ],
+ "rafe:medicine:-1": [
+  186,
+  134
+ ],
+ "rafe:medicine:0": [
+  169,
+  149
+ ],
+ "rafe:medicine:1": [
+  161,
+  156
+ ],
+ "rafe:electronics:-1": [
+  238,
+  171
+ ],
+ "rafe:electronics:0": [
+  216,
+  190
+ ],
+ "rafe:electronics:1": [
+  205,
+  200
+ ],
+ "rafe:coolant:-1": [
+  119,
+  86
+ ],
+ "rafe:coolant:0": [
+  108,
+  95
+ ],
+ "rafe:coolant:1": [
+  103,
+  100
+ ],
+ "rafe:luxuries:-1": [
+  370,
+  266
+ ],
+ "rafe:luxuries:0": [
+  336,
+  296
+ ],
+ "rafe:luxuries:1": [
+  319,
+  311
+ ],
+ "rafe:stimulants:-1": [
+  215,
+  155
+ ],
+ "rafe:stimulants:0": [
+  195,
+  172
+ ],
+ "rafe:stimulants:1": [
+  185,
+  181
+ ],
+ "rafe:elixir:-1": [
+  211,
+  152
+ ],
+ "rafe:elixir:0": [
+  192,
+  169
+ ],
+ "rafe:elixir:1": [
+  182,
+  177
+ ],
+ "saltmere:staples:-1": [
+  8,
+  5
+ ],
+ "saltmere:staples:0": [
+  7,
+  6
+ ],
+ "saltmere:staples:1": [
+  7,
+  6
+ ],
+ "saltmere:water:-1": [
+  7,
+  5
+ ],
+ "saltmere:water:0": [
+  6,
+  5
+ ],
+ "saltmere:water:1": [
+  6,
+  5
+ ],
+ "saltmere:alloys:-1": [
+  86,
+  62
+ ],
+ "saltmere:alloys:0": [
+  78,
+  69
+ ],
+ "saltmere:alloys:1": [
+  74,
+  72
+ ],
+ "saltmere:parts:-1": [
+  157,
+  113
+ ],
+ "saltmere:parts:0": [
+  143,
+  126
+ ],
+ "saltmere:parts:1": [
+  136,
+  132
+ ],
+ "saltmere:medicine:-1": [
+  143,
+  103
+ ],
+ "saltmere:medicine:0": [
+  130,
+  114
+ ],
+ "saltmere:medicine:1": [
+  124,
+  120
+ ],
+ "saltmere:electronics:-1": [
+  257,
+  185
+ ],
+ "saltmere:electronics:0": [
+  234,
+  206
+ ],
+ "saltmere:electronics:1": [
+  222,
+  216
+ ],
+ "saltmere:coolant:-1": [
+  79,
+  57
+ ],
+ "saltmere:coolant:0": [
+  72,
+  63
+ ],
+ "saltmere:coolant:1": [
+  68,
+  66
+ ],
+ "saltmere:luxuries:-1": [
+  308,
+  221
+ ],
+ "saltmere:luxuries:0": [
+  280,
+  246
+ ],
+ "saltmere:luxuries:1": [
+  266,
+  258
+ ],
+ "saltmere:stimulants:-1": [
+  149,
+  107
+ ],
+ "saltmere:stimulants:0": [
+  135,
+  119
+ ],
+ "saltmere:stimulants:1": [
+  128,
+  125
+ ],
+ "saltmere:elixir:-1": [
+  106,
+  76
+ ],
+ "saltmere:elixir:0": [
+  96,
+  84
+ ],
+ "saltmere:elixir:1": [
+  91,
+  88
+ ],
+ "sanctum:staples:-1": [
+  12,
+  9
+ ],
+ "sanctum:staples:0": [
+  11,
+  10
+ ],
+ "sanctum:staples:1": [
+  10,
+  11
+ ],
+ "sanctum:water:-1": [
+  9,
+  6
+ ],
+ "sanctum:water:0": [
+  8,
+  7
+ ],
+ "sanctum:water:1": [
+  8,
+  7
+ ],
+ "sanctum:alloys:-1": [
+  66,
+  48
+ ],
+ "sanctum:alloys:0": [
+  60,
+  53
+ ],
+ "sanctum:alloys:1": [
+  57,
+  56
+ ],
+ "sanctum:parts:-1": [
+  121,
+  87
+ ],
+ "sanctum:parts:0": [
+  110,
+  97
+ ],
+ "sanctum:parts:1": [
+  105,
+  102
+ ],
+ "sanctum:medicine:-1": [
+  172,
+  123
+ ],
+ "sanctum:medicine:0": [
+  156,
+  137
+ ],
+ "sanctum:medicine:1": [
+  148,
+  144
+ ],
+ "sanctum:electronics:-1": [
+  178,
+  129
+ ],
+ "sanctum:electronics:0": [
+  162,
+  143
+ ],
+ "sanctum:electronics:1": [
+  154,
+  150
+ ],
+ "sanctum:coolant:-1": [
+  99,
+  71
+ ],
+ "sanctum:coolant:0": [
+  90,
+  79
+ ],
+ "sanctum:coolant:1": [
+  86,
+  83
+ ],
+ "sanctum:luxuries:-1": [
+  246,
+  177
+ ],
+ "sanctum:luxuries:0": [
+  224,
+  197
+ ],
+ "sanctum:luxuries:1": [
+  213,
+  207
+ ],
+ "sanctum:stimulants:-1": [
+  198,
+  142
+ ],
+ "sanctum:stimulants:0": [
+  180,
+  158
+ ],
+ "sanctum:stimulants:1": [
+  171,
+  166
+ ],
+ "sanctum:elixir:-1": [
+  176,
+  127
+ ],
+ "sanctum:elixir:0": [
+  160,
+  141
+ ],
+ "sanctum:elixir:1": [
+  152,
+  148
+ ]
+}
