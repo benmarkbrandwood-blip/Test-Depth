@@ -227,6 +227,7 @@ Running the ship will take the Captain's actions, so a player may miss or ignore
 - Refusal to speak should be a reachable outcome of searching.
 - Some incidents are discovered by the Captain, not reported by crew.
 - Full list and limits of the evidence: `playtest/RESULTS-play-3.md`.
+- **Added 2026-12-13:** the spy always leaves the ship and the post is refilled at or soon after the first station. Rooms and all seven cases: `design-draft-spy-cases.md`.
 
 ---
 
