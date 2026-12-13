@@ -144,7 +144,7 @@ static func event(data, e: Dictionary) -> String:
 		"left":
 			return "%s was not the spy, and will not serve under you again: they leave the ship." % crew(data, e.person)
 		"fled":
-			return "%s has slipped off the ship in the night. There was your spy." % crew(data, e.person)
+			return "%s has slipped ashore and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
 		"hunter":

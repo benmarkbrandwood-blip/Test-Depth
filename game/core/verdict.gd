@@ -64,8 +64,9 @@ static func settle(game) -> void:
 				game.events.append({"kind": "released", "person": person})
 		game.held = {}
 	if game.vacancy == "" and game.held.is_empty() and not spy in game.gone and game.day() > game.deadline:
-		game.verdict = "fled"
-		_leave(game, spy)
+		# The spy slips ashore and reports the ship: no post to fill, the story is over.
+		game.verdict = "arrested"
+		game.gone.append(spy)
 		game.events.append({"kind": "fled", "person": spy})
 	if game.vacancy == "" and spy in game.gone:
 		var owed := 0

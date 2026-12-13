@@ -206,14 +206,14 @@ static func ending(ui, box: Node) -> void:
 	_text(box, "THE CASE IS CLOSED", true)
 	_text(box, {"exposed": "You set it out from three directions. %s does not deny it, and is put off the ship." % who,
 		"removed": "%s denies it to the last. You put them off the ship all the same, and you were right." % who,
-		"fled": "%s slipped away before you could name them. The spy got out." % who}[end.outcome])
+		"arrested": "%s slipped ashore before you could name them, and reported the ship. It is taken, and you and your crew are arrested." % who}[end.outcome])
 	_text(box, end.reason)
 	if not end.wrong.is_empty():
 		_text(box, "Wrongly accused on the way: %s." % ", ".join(end.wrong.map(func(p): return data.crew[p].name)))
 	for post in end.hired:
 		_text(box, "New %s: %s." % [data.crew[post].role, Words.candidate(data, post, end.hired[post]).name])
 	_text(box, "Day %d. %d cr in hand, %d cr owed, morale %d of 5." % [end.day, end.cash, end.owed, end.morale])
-	_text(box, "Here Act I ends. The war goes on.", true)
+	_text(box, "Here it ends, in a cell." if end.outcome == "arrested" else "Here Act I ends. The war goes on.", true)
 	var row := _row(box)
 	_button(row, "Main menu", func():
 		ui.game = null

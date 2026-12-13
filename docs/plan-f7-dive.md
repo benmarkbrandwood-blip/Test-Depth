@@ -37,3 +37,8 @@ Tuned before first use: venting on a quiet turn adds 0 to 1 noise (it added 1 to
 **Open:** the screen shows whether each sweep passed, so a player can work out the rhythm without Listen, while the bands still treat it as unknown until Listen is used. Listen is worth little; the 72% figure is a lower bound for a player who tracks the sweeps.
 
 Saved games are version 6.
+
+## Operator decisions (2026-12-14)
+- **Heat matters only during dives.** What is built is right; no heat clock over ordinary journeys. Closes the open item above.
+- The scene and listening are confirmed. Hunters are to be expected: this is a ship of war and the parasites want it, as do other factions.
+- **Later, not built:** the player also dives by choice on smuggling and espionage jobs (intercepting radio and messages). The dive makes the job go better (not found out), and raises **exposure**: the chance the opposition find the ship when people report the heat anomaly.

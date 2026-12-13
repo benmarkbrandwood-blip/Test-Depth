@@ -44,3 +44,7 @@ All three met; 22 rules broken in copies each fail a check. Before day 4 the spy
 - The 5-a-day limit, the sell cap and the alibi button (F5) stand as built.
 
 **Not built:** the bolting, hostage, attack and plea scenes of play-structure §9.6; a risk in confronting without proof; anything the replacement does after joining. Saved games are version 5.
+
+## Operator decisions (2026-12-14)
+- **If the spy gets away, the ship is found and the crew arrested.** The story ends there; no replacement. Supersedes "the spy gets away" above.
+- Confirmed: 5 questions a day; a port never pays more than it asks (prices differ between ports); the confront button; accusing needs a Strong case; search and confrontation cost trust.

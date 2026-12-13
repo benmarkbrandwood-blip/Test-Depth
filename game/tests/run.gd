@@ -428,7 +428,7 @@ func test_random_games() -> void:
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
 	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
 	check(reached.size() >= 13 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
-	check(ended == 1200 and outcomes.has("fled"), "every game reaches an ending: %d, %s" % [ended, outcomes.keys()])
+	check(ended == 1200 and outcomes.has("arrested"), "every game reaches an ending: %d, %s" % [ended, outcomes.keys()])
 	for kind in ["hunter", "dive_over", "report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
 			"recycler_failed", "seized", "patched", "repaired"]:
 		check(happened.has(kind), "random games reach: " + kind)
@@ -1068,9 +1068,16 @@ func test_verdict() -> void:
 	game.apply({"type": "wait", "watches": 76})       # day 20
 	check(game.verdict == "", "still time")
 	game.apply({"type": "wait", "watches": 4})
-	check(game.verdict == "fled" and game.vacancy == game.case.spy, "then the spy is gone")
-	game.apply(game.legal_actions()[0])
-	check(game.ending.outcome == "fled", "and the story ends")
+	check(game.ending.get("outcome") == "arrested" and game.vacancy == "", "then the ship is found and the story ends at once")
+	check(game.case.spy in game.gone and game.legal_actions().is_empty(), "with the spy gone and nothing left to do")
+
+	game = fresh(3)                                  # the deadline passes at sea: the spy waits for the next port
+	game.deadline = 1
+	game.apply({"type": "travel", "to": "greenreach"})
+	game.apply({"type": "wait", "watches": 4})
+	check(game.day() > game.deadline and game.ending.is_empty() and not game.voyage.is_empty(), "no leaving a ship at sea")
+	wait_out(game)
+	check(game.ending.get("outcome") == "arrested", "gone at the next port")
 
 
 # A player who uses only the five looks a day and reasons only from the notes.
