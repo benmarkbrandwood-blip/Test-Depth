@@ -48,6 +48,36 @@ func _visible_text(node: Node, bad: Array) -> Array:
 	return bad
 
 
+func data_name(person: String) -> String:
+	return ui.data.crew[person].name
+
+
+func _labels(node: Node, out: Array) -> void:
+	if node is Label:
+		out.append(node.text)
+	for child in node.get_children():
+		_labels(child, out)
+
+
+# Enough looking to bring a case: rooms, lockers, then accounts of the reported watches.
+func detective_step(game) -> Dictionary:
+	if Investigate.left_today(game) > 0:
+		var wants: Array = []
+		for note in game.notes.filter(func(n): return n.type == "report"):
+			wants.append({"type": "inspect", "room": note.result.room})
+			for w in note.result.window:
+				for p in ui.data.crew:
+					if w <= Investigate.last_watch(game):
+						wants.append({"type": "ask_where", "person": p, "watch": w})
+		for p in ui.data.crew:
+			wants.append({"type": "search", "person": p})
+		for want in wants:
+			if not game.notes.any(func(n): return want.keys().all(func(k): return n.get(k) == want[k])):
+				if not want.has("person") or want.type == "search" or Investigate.will_answer(game, want.person):
+					return want
+	return {"type": "wait", "watches": 4 - game.watch_of_day()}
+
+
 func click(at: Vector2) -> void:
 	for down in [true, false]:
 		var event := InputEventMouseButton.new()
@@ -81,6 +111,8 @@ func _run() -> void:
 		var pick = Rng.new()
 		pick.setup(seed_number)
 		for step in 120:
+			if not ui.game.ending.is_empty():
+				break
 			var legal: Array = ui.game.legal_actions()
 			var action: Dictionary = legal[pick.between("events", 0, legal.size() - 1)]
 			if action.has("watch"):
@@ -96,7 +128,7 @@ func _run() -> void:
 			chip.pressed.emit()
 			used[action.type] = true
 			check(Save.to_text(ui.game) == Save.to_text(twin), "the chip does what apply does: %s" % [action])
-			if step % 9 == 0:
+			if step % 9 == 0 and ui.game.ending.is_empty():
 				for name in ui.TABS:
 					ui.look_at("tab", name)
 					await process_frame
@@ -107,6 +139,36 @@ func _run() -> void:
 					var page: Node = ui.find_child("Page", true, false).get_child(0)
 					check(page.get_child_count() > 0, "%s is never blank (game %d step %d)" % [name, seed_number, step])
 	check(used.size() >= 18, "kinds of action driven through chips: %s" % [used.keys()])
+
+	for seed_number in [11, 12, 13]:              # the end of a case, through the chips
+		ui.start(seed_number)
+		var game = ui.game
+		var steps := 0
+		while game.ending.is_empty() and steps < 400:
+			steps += 1
+			var legal: Array = game.legal_actions()
+			var action: Dictionary = legal[0]
+			if game.vacancy == "":
+				var charges: Array = legal.filter(func(a): return a.type == "accuse")
+				if not charges.is_empty():
+					action = charges.filter(func(a): return a.person == game.case.spy)[0] if charges.any(func(a): return a.person == game.case.spy) else charges[0]
+				elif seed_number == 13:
+					action = {"type": "wait", "watches": 4}
+				else:
+					action = detective_step(game)
+			var chip := find_chip(action)
+			check(chip != null, "there is a chip for %s" % [action])
+			if chip == null:
+				break
+			chip.pressed.emit()
+		check(not game.ending.is_empty(), "game %d ends" % seed_number)
+		await process_frame
+		await process_frame
+		var shown: Array = []
+		_labels(ui, shown)
+		check(shown.any(func(t): return "THE CASE IS CLOSED" in t) and shown.any(func(t): return data_name(game.ending.spy) in t), "the end card names the spy")
+		check(chips(ui, []).is_empty(), "nothing left to do")
+		check(_visible_text(ui, []).is_empty(), "the end card's text has a size")
 
 	ui.start(1)                                   # a choice shows the pay on offer, not the listed pay
 	ui.game.standing.brokers = -1

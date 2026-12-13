@@ -104,6 +104,11 @@ static func check_early(made) -> String:
 			suspects = suspects.filter(func(p): return p in recent)
 		if suspects.size() < 2:
 			return "the spy is identified too early (day %d)" % today
+		for record in made.data.spy_case.ship_records:
+			for w in made.schedule[made.crew[0]].size():
+				var line: String = made.ship_record(record, w, today)
+				if made.crew.any(func(p): return line.to_lower().contains(p)):
+					return "the spy is identified too early (day %d, the %s names someone)" % [today, record]
 		# People still under suspicion must answer every confrontation alike.
 		var asks: Array = []       # secrets are left out: each is its own, spy or not
 		for item in made.data.spy_case.trace_items:

@@ -41,5 +41,10 @@
  "patch_journeys": 3,
  "repair_cost": 400,
  "repair_port": "kilnholm",
- "looks_per_day": 5
+ "looks_per_day": 5,
+ "trust_start": 3,
+ "trust_search_cost": 2,
+ "trust_confront_cost": 1,
+ "case_deadline_day": 20,
+ "wrong_leaves_percent": 50
 }

@@ -65,7 +65,7 @@ func act(action: Dictionary) -> void:
 		for note in game.notes.slice(notes):
 			lines.append(Words.note(data, note))
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
-		if game.events.any(func(e): return e.kind == "decision"):
+		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
 			tab = "Port"
 		if action.type == "travel":
 			port_pick = ""
@@ -120,6 +120,9 @@ func refresh() -> void:
 	margin.add_child(rows)
 	if game == null:
 		Pages.start(self, rows)
+		return
+	if not game.ending.is_empty():
+		Pages.ending(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

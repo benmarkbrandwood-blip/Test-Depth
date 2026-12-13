@@ -2,6 +2,8 @@
 extends RefCounted
 
 const Words = preload("words.gd")
+const Strength = preload("res://core/strength.gd")
+const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
@@ -73,13 +75,17 @@ static func top_bar(ui, box: Node) -> void:
 	var line := "%s   |   %s   |   %d cr   |   morale %d of 5   |   hold %d of %d   |   owed %d   |   questions left %d" % [
 		Words.watch(game.watch).capitalize(), where, game.cash, game.morale,
 		ui.data.rules.hold_crates - Market.space(game), ui.data.rules.hold_crates, owed, Investigate.left_today(game)]
+	if game.verdict == "":
+		line += "   |   name the spy by day %d" % game.deadline
+	if not game.held.is_empty():
+		line += "   |   %s is confined" % Words.crew(ui.data, game.held.person)
 	_text(box, line, true).name = "Top"
 
 
 static func bottom_bar(ui, box: Node) -> void:
 	var game = ui.game
 	var row := _row(box)
-	if game.deciding.is_empty():
+	if game.deciding.is_empty() and game.vacancy == "":
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
 		if not game.voyage.is_empty():
@@ -136,6 +142,9 @@ static func _port(ui, page: Node) -> void:
 	if not game.deciding.is_empty():
 		_choice(ui, page)
 		return
+	if game.vacancy != "":
+		_vacancy(ui, page)
+		return
 	if _busy(ui, page):
 		return
 	_text(page, "Jobs on offer", true)
@@ -154,6 +163,36 @@ static func _port(ui, page: Node) -> void:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
 		if game.port == data.rules.repair_port:
 			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+
+
+static func _vacancy(ui, page: Node) -> void:
+	var post: String = ui.game.vacancy
+	_text(page, "The %s's post is empty. Choose who fills it." % ui.data.crew[post].role, true)
+	for c in ui.data.replacements[post].candidates:
+		_text(page, "%s. %s" % [c.name, c.about])
+		_chip(ui, _row(page), "Take on %s" % c.name, {"type": "hire", "candidate": c.id})
+
+
+static func ending(ui, box: Node) -> void:
+	var data = ui.data
+	var end: Dictionary = ui.game.ending
+	var who: String = data.crew[end.spy].name
+	_text(box, "THE CASE IS CLOSED", true)
+	_text(box, {"exposed": "You set it out from three directions. %s does not deny it, and is put off the ship." % who,
+		"removed": "%s denies it to the last. You put them off the ship all the same, and you were right." % who,
+		"fled": "%s slipped away before you could name them. The spy got out." % who}[end.outcome])
+	_text(box, end.reason)
+	if not end.wrong.is_empty():
+		_text(box, "Wrongly accused on the way: %s." % ", ".join(end.wrong.map(func(p): return data.crew[p].name)))
+	for post in end.hired:
+		_text(box, "New %s: %s." % [data.crew[post].role, Words.candidate(data, post, end.hired[post]).name])
+	_text(box, "Day %d. %d cr in hand, %d cr owed, morale %d of 5." % [end.day, end.cash, end.owed, end.morale])
+	_text(box, "Here Act I ends. The war goes on.", true)
+	var row := _row(box)
+	_button(row, "Main menu", func():
+		ui.game = null
+		ui.message = "Choose a new game or load a saved one."
+		ui.refresh())
 
 
 static func _choice(ui, page: Node) -> void:
@@ -273,7 +312,7 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "Crew", true)
 	_text(page, "Morale %d of 5. A treat is expected by day %d. Waiting in port costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
 	if trading and game.legal_actions().has({"type": "treat"}):
-		_chip(ui, _row(page), "Stand the crew a treat (%d cr)" % rules.treat_cost, {"type": "treat"})
+		_chip(ui, _row(page), "Stand the crew a treat (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
 	_text(page, "Standing", true)
 	for faction in game.standing:
 		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
@@ -316,6 +355,9 @@ static func _ship(ui, page: Node) -> void:
 	if watch < 0:
 		return
 	row = _row(page)
+	for record in data.spy_case.ship_records:
+		_chip(ui, row, data.spy_case.ship_records[record].name, {"type": "read_ship", "record": record, "watch": watch})
+	row = _row(page)
 	if sensor:
 		_chip(ui, row, "Read the door log", {"type": "read_door", "room": room, "watch": watch})
 	if logged:
@@ -337,12 +379,21 @@ static func _crew(ui, page: Node) -> void:
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	face.custom_minimum_size = Vector2(150, 210)
 	head.add_child(face)
-	_text(head, "%s\n%s" % [data.crew[person].name, data.crew[person].role], true)
+	var mood: String = ["Will not speak to you.", "Barely civil.", "Wary.", "Speaks freely."][game.trust[person]]
+	if person in game.gone:
+		mood = "No longer aboard."
+		if game.hired.has(person):
+			mood += " %s holds the post." % Words.candidate(data, person, game.hired[person]).name
+	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
+	if person in game.gone:
+		return
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for questions today.")
 		return
 	row = _row(page)
-	_chip(ui, row, "Ask about their habits", {"type": "ask_about", "person": person})
+	var answers: bool = Investigate.will_answer(game, person)
+	if answers:
+		_chip(ui, row, "Ask about their habits", {"type": "ask_about", "person": person})
 	_chip(ui, row, "Search their locker", {"type": "search", "person": person})
 	for ask in Investigate.confrontations(game):
 		if ask.person != person:
@@ -351,6 +402,8 @@ static func _crew(ui, page: Node) -> void:
 		if ask.about == "trace":
 			what = data.spy_case.trace_items[ask.ref].clue
 		_chip(ui, row, "Confront: %s" % what, ask)
+	if not answers:
+		return
 	var watch := _watch_picker(ui, page)
 	if watch < 0:
 		return
@@ -361,6 +414,24 @@ static func _crew(ui, page: Node) -> void:
 
 # The notes, and nothing else.
 static func _board(ui, page: Node) -> void:
+	var game = ui.game
+	_text(page, "The case", true)
+	var accusable: Array = Verdict.accusable(game)
+	if game.day() < Verdict.first_day(game):
+		_text(page, "Charges can be brought from day %d, when these first days are on record in full." % Verdict.first_day(game))
+	for person in ui.data.crew:
+		var support: Array = Strength.support(game.notes, person)
+		var line := "%s: %s" % [Words.crew(ui.data, person), Strength.LEVELS[mini(support.size(), 3)]]
+		if not support.is_empty():
+			line += " (%s)" % "; ".join(support.map(func(k): return Strength.WORDS[k]))
+		if person in game.gone:
+			line += " (no longer aboard)"
+		elif person in game.accused:
+			line += " (already accused)"
+		_text(page, line)
+		if person in accusable:
+			_chip(ui, _row(page), "Accuse %s (no going back)" % Words.crew(ui.data, person), {"type": "accuse", "person": person})
+	_text(page, "What you have seen and been told", true)
 	var row := _row(page)
 	_pick(ui, row, "Everything", "board_pick", "")
 	_pick(ui, row, "Reports", "board_pick", "reports")

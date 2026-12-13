@@ -1,17 +1,23 @@
 {
+	"accused": [],
 	"bought_day": {},
 	"bought_n": {},
 	"cargo": {},
 	"cargo_cost": {},
 	"cash": 590,
+	"deadline": 20,
 	"debts": {},
 	"deciding": {},
 	"delivered": {},
+	"ending": {},
 	"fault": {
 		"broken": 0,
 		"in": 3,
 		"patched": 0
 	},
+	"gone": [],
+	"held": {},
+	"hired": {},
 	"history": [
 		{
 			"type": "wait",
@@ -146,7 +152,15 @@
 		"union": 0
 	},
 	"taken": {},
-	"version": 4,
+	"trust": {
+		"kovac": 3,
+		"okoye": 3,
+		"rauth": 3,
+		"teller": 3
+	},
+	"vacancy": "",
+	"verdict": "",
+	"version": 5,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,
@@ -155,5 +169,6 @@
 		"sold": {}
 	},
 	"voyage": {},
-	"watch": 55
+	"watch": 55,
+	"wrong": []
 }

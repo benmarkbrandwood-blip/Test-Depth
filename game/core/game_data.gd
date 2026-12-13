@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case"]
+const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements"]
 
 var ports: Dictionary = {}   # id -> port
 var goods: Dictionary = {}
@@ -11,6 +11,7 @@ var rooms: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
 var spy_case: Dictionary = {}
+var replacements: Dictionary = {}   # crew id -> {candidates}
 var errors: PackedStringArray = []
 var _travel: Dictionary = {}  # "a>b" -> days
 
@@ -36,6 +37,7 @@ func load_from(dir: String) -> bool:
 	crew = _by_id(raw.crew, "crew")
 	rules = raw.rules
 	spy_case = raw.spy_case
+	replacements = _by_id(raw.replacements, "replacements")
 	_travel = {}
 	for leg in raw.travel:
 		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
@@ -119,8 +121,13 @@ func _check() -> void:
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
 			"sharks", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
-			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day"]:
+			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
+	for person in crew:
+		if not replacements.has(person) or replacements[person].candidates.size() != 2:
+			errors.append("replacements: %s needs two candidates" % person)
+		if not spy_case.crew.get(person, {}).has("reason"):
+			errors.append("spy case: %s has no reason" % person)
 	if not ports.has(rules.start_port):
 		errors.append("unknown start port")

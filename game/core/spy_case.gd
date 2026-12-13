@@ -5,6 +5,8 @@ extends RefCounted
 const Rng = preload("rng.gd")
 
 const PER_DAY := 4
+const SLIP_ALIBI := "I must have the watch wrong."
+const SLIP_TRACE := "Half the ship uses that."
 
 var data
 var spy: String = ""
@@ -228,6 +230,16 @@ func ask_saw(person: String, watch: int, today: int) -> Dictionary:
 	return {"seen": seen, "heard": heard.get("%s:%d" % [person, watch], "")}
 
 
+# A ship record for one watch. It shows what happened, never who was where.
+func ship_record(record: String, watch: int, today: int) -> String:
+	if not _past(watch, today):
+		return ""
+	var entry: Dictionary = data.spy_case.ship_records[record]
+	if incidents.any(func(e): return e.watch == watch and e.room == entry.room):
+		return entry.incident
+	return entry.quiet[watch * 7 % entry.quiet.size()]
+
+
 # What a person says about each habit, so an overheard one can be matched.
 func ask_about(person: String) -> String:
 	return data.spy_case.crew[person].habit
@@ -251,10 +263,10 @@ func confront(person: String, kind: String, ref, today: int) -> String:
 			if not ref in data.spy_case.crew[person].items or not _trace_seen(ref, today):
 				return "I don't have anything like that. Look, if you want."
 			if person == spy and today >= tell_day():
-				return "Half the ship uses that."
+				return SLIP_TRACE
 			return "I have one, yes. See for yourself."
 		"alibi":
 			if person == spy and ref >= 2 and today >= incidents[ref].report_day:
-				return "I must have the watch wrong."
+				return SLIP_ALIBI
 			return "I told you where I was."
 	return "I don't know what you want me to say about that."

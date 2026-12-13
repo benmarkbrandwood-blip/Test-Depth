@@ -8,6 +8,7 @@ const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
+const Verdict = preload("verdict.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -35,6 +36,16 @@ var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": j
 var next_treat: int = 0           # day the crew next expect one
 var notes: Array = []             # what the Captain has seen and been told
 var looks: Dictionary = {}        # investigating done today: {day, n}
+var trust: Dictionary = {}        # crew id -> 0..trust_start
+var gone: Array = []              # crew who have left the ship
+var accused: Array = []           # everyone ever charged
+var wrong: Array = []             # those charged who were not the spy
+var held: Dictionary = {}         # the accused awaiting a port: {person, level}
+var vacancy: String = ""          # the post that must be filled before anything else
+var hired: Dictionary = {}        # post -> replacement
+var verdict: String = ""          # how the spy left: exposed, removed or fled
+var deadline: int = 0             # after this day the spy gets away
+var ending: Dictionary = {}       # set once the story is over
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
@@ -75,6 +86,18 @@ func new_game(new_seed: int) -> void:
 	next_treat = data.rules.treat_every
 	notes = []
 	looks = {"day": 1, "n": 0}
+	gone = []
+	accused = []
+	wrong = []
+	held = {}
+	vacancy = ""
+	hired = {}
+	verdict = ""
+	deadline = data.rules.case_deadline_day
+	ending = {}
+	trust = {}
+	for person in data.crew:
+		trust[person] = data.rules.trust_start
 	rng.setup(game_seed)
 	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
@@ -99,8 +122,14 @@ func watch_of_day() -> int:
 
 # Every action that would be accepted now. Screens offer these as chips.
 func legal_actions() -> Array:
+	if not ending.is_empty():
+		return []
+	if vacancy != "" and deciding.is_empty():
+		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
 	var out := _moves()
 	out.append_array(Investigate.examples(self))
+	for person in Verdict.accusable(self):
+		out.append({"type": "accuse", "person": person})
 	return out
 
 
@@ -142,9 +171,13 @@ func _moves() -> Array:
 # Returns "" on success, otherwise why the action was refused (and nothing changes).
 func apply(action: Dictionary) -> String:
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
+	if not ending.is_empty():
+		return "the story is over"
+	if vacancy != "" and deciding.is_empty() and action.get("type") != "hire":
+		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
-	if not looking and deciding.is_empty() and not voyage.is_empty() and action.get("type") != "wait":
+	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire"]:
 		return "the ship is under way"
 	var why := ""
 	var happened: Array = events
@@ -187,6 +220,10 @@ func apply(action: Dictionary) -> String:
 			why = Ship.patch(self)
 		"repair":
 			why = Ship.repair(self)
+		"accuse":
+			why = Verdict.accuse(self, action.get("person"))
+		"hire":
+			why = Verdict.hire(self, action.get("candidate"))
 		_:
 			why = Investigate.look(self, action) if looking else "unknown action"
 	if why != "":
@@ -195,6 +232,7 @@ func apply(action: Dictionary) -> String:
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)
+	Verdict.settle(self)
 	Investigate.reports(self)
 	history.append(action.duplicate(true))
 	return ""
@@ -209,6 +247,10 @@ func lay_up(days: int) -> void:
 func change_standing(changes: Dictionary) -> void:
 	for faction in changes:
 		standing[faction] = clampi(standing[faction] + changes[faction], -2, 2)
+
+
+func change_trust(person: String, by: int) -> void:
+	trust[person] = clampi(trust[person] + by, 0, data.rules.trust_start)
 
 
 func change_morale(by: int) -> void:

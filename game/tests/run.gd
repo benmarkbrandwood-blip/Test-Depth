@@ -9,6 +9,8 @@ const Num = preload("res://core/num.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
+const Strength = preload("res://core/strength.gd")
+const Verdict = preload("res://core/verdict.gd")
 const SpyCase = preload("res://core/spy_case.gd")
 const CaseCheck = preload("res://core/case_check.gd")
 
@@ -54,6 +56,12 @@ func _init() -> void:
 		test_sharks()
 		test_wound_and_choice()
 		test_notes()
+		test_trust_and_records()
+		test_strength_leaks()
+		test_verdict()
+		test_strength_kinds()
+		test_no_early_charge()
+		test_detective()
 		test_ship()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -153,7 +161,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 4", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 5", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -167,10 +175,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v4.json")
-	check(Save.to_text(game) == golden, "saving matches the version 4 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v5.json")
+	check(Save.to_text(game) == golden, "saving matches the version 5 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 4 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 5 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -294,6 +302,7 @@ func fresh(seed_number := 1):
 	var game = full_game(seed_number)
 	game.fault["in"] = 0
 	game.next_treat = 9999
+	game.deadline = 9999
 	return game
 
 
@@ -370,6 +379,8 @@ func test_random_games() -> void:
 	var broken := {}
 	var reached := {}
 	var happened := {}
+	var ended := 0
+	var outcomes := {}
 	for s in 1200:
 		var game = full_game(s)
 		var pick = Rng.new()
@@ -377,7 +388,7 @@ func test_random_games() -> void:
 		var saved_at := pick.between("events", 0, 60)
 		var saved := ""
 		var step := 0
-		while game.day() < 24:
+		while game.ending.is_empty() and game.day() < 30:
 			var legal: Array = game.legal_actions()
 			if step == saved_at:
 				saved = Save.to_text(game)
@@ -397,6 +408,10 @@ func test_random_games() -> void:
 				broken["morale or standing out of range"] = s
 			if game.debts.values().any(func(d): return d.owed <= 0):
 				broken["a debt of nothing"] = s
+		ended += int(not game.ending.is_empty())
+		if not game.ending.is_empty():
+			outcomes[game.ending.outcome] = true
+			check(game.legal_actions().is_empty() and game.apply({"type": "wait", "watches": 1}) == "the story is over", "nothing after the end")
 		var replay = full_game(s)
 		for action in game.history:
 			replay.apply(action)
@@ -409,7 +424,8 @@ func test_random_games() -> void:
 	check(broken.is_empty(), "limits held: %s" % [broken])
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
 	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
-	check(reached.size() == 12 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
+	check(reached.size() >= 13 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
+	check(ended == 1200 and outcomes.has("fled"), "every game reaches an ending: %d, %s" % [ended, outcomes.keys()])
 	for kind in ["report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
 			"recycler_failed", "seized", "patched", "repaired"]:
 		check(happened.has(kind), "random games reach: " + kind)
@@ -738,11 +754,14 @@ func moves(game) -> Array:
 
 
 func vary(game, action: Dictionary, pick) -> Dictionary:
-	if not action.type in Investigate.KINDS or action.type == "confront":
+	if not action.type in Investigate.KINDS or action.type == "confront" or action.type == "search" and pick.between("events", 0, 1) == 0:
 		return action
 	var out := action.duplicate()
 	if out.has("person"):
-		out.person = game.case.crew[pick.between("events", 0, game.case.crew.size() - 1)]
+		var people: Array = game.case.crew.filter(func(p): return not p in game.gone and (Investigate.will_answer(game, p) or not out.type.begins_with("ask_")))
+		out.person = people[pick.between("events", 0, people.size() - 1)]
+	if out.has("record"):
+		out.record = data.spy_case.ship_records.keys()[pick.between("events", 0, data.spy_case.ship_records.size() - 1)]
 	if out.has("watch"):
 		out.watch = pick.between("events", 0, Investigate.last_watch(game))
 	if out.has("room"):
@@ -907,3 +926,282 @@ func test_ship() -> void:
 
 	var bad := Save.to_text(fresh()).replace("\"cargo\": {}", "\"cargo\": {\"gold\": 1}").replace("\"cargo_cost\": {}", "\"cargo_cost\": {\"gold\": 1}")
 	check(bad.contains("gold") and Save.from_text(bad, data).game == null, "unknown goods in a save are refused")
+
+
+func test_trust_and_records() -> void:
+	var game = fresh(4)
+	game.apply({"type": "wait", "watches": 4})
+	look(game, {"type": "search", "person": "kovac"})
+	check(game.trust.kovac == 1 and game.trust.rauth == 3, "a search costs 2")
+	look(game, {"type": "ask_where", "person": "kovac", "watch": 0})
+	look(game, {"type": "confront", "person": "kovac", "about": "secret", "ref": ""})
+	check(game.trust.kovac == 0, "a confrontation costs 1")
+	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) == "they will not speak to you", "and then silence")
+	check(not Investigate.examples(game).any(func(a): return a.type.begins_with("ask_") and a.person == "kovac"), "not offered either")
+	game.apply({"type": "treat"})
+	check(game.trust.kovac == 1 and game.trust.rauth == 3, "a treat mends 1, up to 3")
+	for s in 200:                                   # the same for spy and innocent
+		var g = fresh(s)
+		g.apply({"type": "wait", "watches": 4})
+		for person in data.crew:
+			g.apply({"type": "search", "person": person})
+		check(g.trust.values().all(func(v): return v == 1), "no one reacts differently")
+
+	for s in 300:                                   # ship records say what happened, never who was where
+		var made = SpyCase.generate(data, s)
+		for record in data.spy_case.ship_records:
+			for w in 20:
+				var line: String = made.ship_record(record, w, 30)
+				var room: String = data.spy_case.ship_records[record].room
+				var hit: bool = made.incidents.any(func(e): return e.watch == w and e.room == room)
+				check(line != "" and (line == data.spy_case.ship_records[record].incident) == hit, "%s, watch %d" % [record, w])
+				check(not data.crew.keys().any(func(p): return line.to_lower().contains(p)), "names nobody")
+	check(SpyCase.generate(data, 1).ship_record("heat", 8, 3) == "", "not on record yet")
+	var leaky = LeakyRecord.new()
+	leaky.data = data
+	leaky._build(5)
+	check(CaseCheck.check(leaky).contains("names someone"), "the checker catches a record that names the spy")
+
+
+# Everything that can be learned by `today`, with the daily limit and patience ignored.
+func learn_all(seed_number: int, today: int):
+	var game = fresh(seed_number)
+	game.apply({"type": "wait", "watches": (today - 1) * 4})
+	var free := func(action):
+		game.looks = {"day": game.day(), "n": 0}
+		for p in game.trust:
+			game.trust[p] = 3
+		game.apply(action)
+	for w in Investigate.last_watch(game) + 1:
+		for p in data.crew:
+			free.call({"type": "ask_where", "person": p, "watch": w})
+			free.call({"type": "ask_saw", "person": p, "watch": w})
+		for room in data.spy_case.door_sensor_rooms:
+			free.call({"type": "read_door", "room": room, "watch": w})
+		for room in data.spy_case.logged_rooms:
+			free.call({"type": "read_record", "room": room, "watch": w})
+	for room in data.rooms:
+		free.call({"type": "inspect", "room": room})
+	for p in data.crew:
+		free.call({"type": "search", "person": p})
+		free.call({"type": "ask_about", "person": p})
+	for ask in Investigate.confrontations(game):
+		free.call(ask)
+	return game
+
+
+func test_strength_leaks() -> void:
+	var early_bad := 0
+	var spy_low := 0
+	var innocent_high := 0
+	var twin_strong := 0
+	for s in 150:
+		for today in range(1, 4):                     # before the third incident is reported (day 4)
+			var game = learn_all(s, today)
+			var spy: String = game.case.spy
+			var twin: String = game.case.other_owner()
+			early_bad += int(Strength.support(game.notes, spy) != Strength.support(game.notes, twin))
+		var full = learn_all(s, 6)
+		for p in data.crew:
+			var level: int = Strength.level(full.notes, p)
+			if p == full.case.spy:
+				spy_low += int(level < 3)
+			else:
+				innocent_high += int(level > 2)
+				twin_strong += int(p == full.case.other_owner() and level == 2)
+	check(early_bad == 0, "before day 4 the spy and the clue's other owner look alike (%d differ)" % early_bad)
+	check(spy_low == 0, "the spy can always be shown conclusively (%d not)" % spy_low)
+	check(innocent_high == 0, "no innocent ever looks conclusive")
+	check(twin_strong > 100, "but the other owner often looks strong: %d of 150" % twin_strong)
+
+
+func test_verdict() -> void:
+	var outcomes := {"left": 0, "released": 0}
+	for s in 300:
+		var game = learn_all(s, 6)
+		var spy: String = game.case.spy
+		var twin: String = game.case.other_owner()
+		if Strength.level(game.notes, twin) < 2:
+			continue
+		var weak: Array = data.crew.keys().filter(func(p): return Strength.level(game.notes, p) < 2)
+		if not weak.is_empty():
+			check(game.apply({"type": "accuse", "person": weak[0]}) != "", "a weak case cannot be brought")
+		var morale: int = game.morale
+		for p in game.trust:
+			game.trust[p] = 3
+		check(game.apply({"type": "accuse", "person": twin}) == "", "accuse the other owner")
+		check(game.wrong == [twin] and game.morale == morale - 1 and game.ending.is_empty(), "wrong: it costs, and goes on")
+		check(game.trust.values().all(func(v): return v == 2), "everyone trusts less")
+		if twin in game.gone:
+			outcomes.left += 1
+			check(game.vacancy == twin and game.legal_actions().size() == 2, "their post must be filled first")
+			check(game.apply({"type": "wait", "watches": 1}) != "" and game.apply({"type": "hire", "candidate": "nobody"}) != "", "only hiring")
+			check(game.apply(game.legal_actions()[1]) == "" and game.vacancy == "", "hired")
+		else:
+			outcomes.released += 1
+		check(game.apply({"type": "accuse", "person": twin}) != "", "not twice")
+		check(game.apply({"type": "accuse", "person": spy}) == "" and game.verdict == "exposed", "then the spy, conclusively")
+		check(game.ending.is_empty() and game.vacancy == spy, "one post to fill")
+		var saved = Save.from_text(Save.to_text(game), data).game
+		check(saved != null and saved.vacancy == spy and saved.gone == game.gone, "saved part way through")
+		game.apply(game.legal_actions()[0])
+		check(game.ending.outcome == "exposed" and game.ending.spy == spy and game.ending.wrong == [twin], "the end card")
+		check(Save.from_text(Save.to_text(game), data).game.ending == game.ending, "and it is kept")
+	check(outcomes.left > 60 and outcomes.released > 60, "a wrong charge loses them about half the time: %s" % [outcomes])
+
+	var game = fresh(2)                              # at sea the accused waits for port
+	game.deadline = 20
+	game = learn_all(2, 6)
+	var spy: String = game.case.spy
+	game.apply({"type": "travel", "to": "greenreach"})
+	game.apply({"type": "accuse", "person": spy})
+	check(game.held.get("person") == spy and not spy in game.gone, "held until port")
+	wait_out(game)
+	check(spy in game.gone and game.vacancy == spy, "put off on arrival")
+
+	game = fresh(3)                                  # nobody accused
+	game.deadline = 20
+	game.apply({"type": "wait", "watches": 76})       # day 20
+	check(game.verdict == "", "still time")
+	game.apply({"type": "wait", "watches": 4})
+	check(game.verdict == "fled" and game.vacancy == game.case.spy, "then the spy is gone")
+	game.apply(game.legal_actions()[0])
+	check(game.ending.outcome == "fled", "and the story ends")
+
+
+# A player who uses only the five looks a day and reasons only from the notes.
+func detective(game) -> Dictionary:
+	var has := func(want: Dictionary) -> bool:
+		return game.notes.any(func(n): return want.keys().all(func(k): return n.get(k) == want[k]))
+	var reports: Array = game.notes.filter(func(n): return n.type == "report")
+	for p in Verdict.accusable(game):
+		if Strength.level(game.notes, p) >= 3 or game.day() >= game.deadline - 2:
+			return {"type": "accuse", "person": p}
+	if Investigate.left_today(game) > 0:
+		var last: int = Investigate.last_watch(game)
+		var wants: Array = []
+		for ask in Investigate.confrontations(game):
+			if ask.about != "secret" and not has.call(ask):
+				wants.append(ask)
+		for r in reports:
+			wants.append({"type": "inspect", "room": r.result.room})
+		for r in reports:
+			for w in r.result.window:
+				if w <= last and has.call({"type": "read_door", "room": r.result.room, "watch": w}) == false and r.result.room in data.spy_case.door_sensor_rooms:
+					wants.append({"type": "read_door", "room": r.result.room, "watch": w})
+				if w > last or game.notes.any(func(n): return n.type == "read_door" and n.watch == w and n.room == r.result.room and n.result.openings == 0 and not n.result.mismatch):
+					continue
+				for p in data.crew:
+					wants.append({"type": "ask_where", "person": p, "watch": w})
+		for n in game.notes:
+			if n.type == "ask_where" and n.result in data.spy_case.logged_rooms:
+				wants.append({"type": "read_record", "room": n.result, "watch": n.watch})
+		if game.notes.any(func(n): return n.type == "inspect" and n.result.any(func(f): return f.has("trace"))):
+			for p in data.crew:
+				wants.append({"type": "search", "person": p})
+		for r in reports:
+			for w in r.result.window:
+				for p in data.crew:
+					if w <= last:
+						wants.append({"type": "ask_saw", "person": p, "watch": w})
+		if game.notes.any(func(n): return n.type == "ask_saw" and n.result.heard != ""):
+			for p in data.crew:
+				wants.append({"type": "ask_about", "person": p})
+		for want in wants:
+			if has.call(want) or want.has("person") and (want.person in game.gone or want.type.begins_with("ask_") and game.trust[want.person] <= 0):
+				continue
+			return want
+	return {"type": "wait", "watches": 4 - game.watch_of_day()}
+
+
+func test_detective() -> void:
+	var days: Array = []
+	var right := 0
+	var wrong := 0
+	for s in 300:
+		var game = full_game(s)
+		var steps := 0
+		while game.ending.is_empty() and steps < 400:
+			steps += 1
+			var action: Dictionary = game.legal_actions()[0] if game.vacancy != "" else detective(game)
+			var why: String = game.apply(action)
+			if why != "":
+				check(false, "the detective's step is refused: %s %s" % [why, action])
+				break
+		if game.ending.get("outcome", "") in ["exposed", "removed"]:
+			right += 1
+			days.append(game.ending.day)
+		wrong += game.wrong.size()
+	days.sort()
+	check(right >= 285, "found within the deadline in %d of 300" % right)
+	print("detective: %d of 300 solved, median day %d, 95th percentile day %d, %d wrong accusations" % [right,
+		days[days.size() / 2] if days else 0, days[days.size() * 95 / 100] if days else 0, wrong])
+
+
+class LeakyRecord extends "res://core/spy_case.gd":
+	func ship_record(record: String, watch: int, today: int) -> String:
+		var line: String = super.ship_record(record, watch, today)
+		return line + " Signed: %s." % spy if record == "watch_log" and line != "" else line
+
+
+# Each kind of support on its own, from hand-written notes.
+func test_strength_kinds() -> void:
+	var report := {"type": "report", "day": 2, "incident": 0, "result": {"room": "keel", "window": [1, 2], "reporter": "captain", "text": ""}}
+	var said := {"type": "ask_where", "day": 2, "person": "kovac", "watch": 1, "result": "mess"}
+	var there := {"type": "read_record", "day": 2, "room": "mess", "watch": 1, "result": ["kovac"]}
+	var absent := {"type": "read_record", "day": 2, "room": "mess", "watch": 1, "result": []}
+	var seen := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 1, "result": {"seen": ["kovac"], "heard": ""}}
+	var own := {"type": "ask_saw", "day": 2, "person": "kovac", "watch": 1, "result": {"seen": ["kovac"], "heard": ""}}
+	var clue := {"type": "inspect", "day": 2, "room": "keel", "result": [{"incident": 0, "trace": "polish", "text": ""}]}
+	var locker := {"type": "search", "day": 2, "person": "kovac", "result": [{"item": "polish", "text": ""}]}
+	var heard := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 2, "result": {"seen": [], "heard": "a tune"}}
+	var habit := {"type": "ask_about", "day": 2, "person": "kovac", "result": "a tune"}
+	var slip := {"type": "confront", "day": 2, "person": "kovac", "about": "alibi", "ref": 2, "result": SpyCase.SLIP_ALIBI}
+	var firm := {"type": "confront", "day": 2, "person": "kovac", "about": "alibi", "ref": 2, "result": "I told you where I was."}
+	for wanted in [
+			[[report, said], ["no_alibi"], "an unbacked account"],
+			[[said], [], "no incident, no alibi needed"],
+			[[report, said, there], [], "a record backs it"],
+			[[report, said, seen], [], "another's sighting backs it"],
+			[[report, said, own], ["no_alibi"], "their own word does not"],
+			[[report, said, absent], ["lie"], "a contradiction counts once, as a lie"],
+			[[clue, locker], ["item"], "a matching item"],
+			[[locker], [], "an item with no clue"],
+			[[heard, habit], ["habit"], "the habit that was heard"],
+			[[habit], [], "a habit nobody heard"],
+			[[slip], ["slip"], "a slip"],
+			[[firm], [], "holding firm"],
+			]:
+		check(Strength.support(wanted[0], "kovac") == wanted[1], "%s: %s" % [wanted[2], Strength.support(wanted[0], "kovac")])
+	check(Strength.level([report, said, clue, locker, heard, habit, slip], "kovac") == 3, "Conclusive is the top")
+
+	var strong := 0                                  # a Strong case takes the spy off, but does not expose them
+	for s in 100:
+		var game = learn_all(s, 6)
+		var spy: String = game.case.spy
+		var trimmed: Array = game.notes.filter(func(n): return n.type in ["report", "inspect"] \
+			or n.type == "search" and n.person == spy or n.type == "ask_where" and n.watch == game.case.incidents[0].watch)
+		game.notes = trimmed
+		if Strength.level(game.notes, spy) != 2:
+			continue
+		strong += 1
+		game.apply({"type": "accuse", "person": spy})
+		check(game.verdict == "removed", "Strong: removed, not exposed (%s)" % game.verdict)
+	check(strong > 80, "Strong cases tried: %d" % strong)
+
+
+# The case is written days ahead: nobody may be confined or put off while it still has things to happen.
+func test_no_early_charge() -> void:
+	var strong := 0
+	for s in 100:
+		for today in [2, 5]:
+			var game = learn_all(s, today)
+			var spy: String = game.case.spy
+			if Strength.level(game.notes, spy) >= 2:
+				strong += 1
+				check(Verdict.accusable(game).is_empty() and game.apply({"type": "accuse", "person": spy}) != "", "no charge on day %d" % today)
+		var later = learn_all(s, 6)
+		check(later.case.spy in Verdict.accusable(later), "from day 6 it can be brought")
+		for e in later.case.incidents:
+			check(e.watch < (Verdict.first_day(later) - 1) * 4 and e.report_day < Verdict.first_day(later), "nothing is left to happen")
+	check(strong > 100, "strong cases that had to wait: %d" % strong)

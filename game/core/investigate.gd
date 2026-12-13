@@ -1,7 +1,8 @@
 # Questioning and inspecting. Each result is kept as a note: the evidence board shows notes and nothing else.
 extends RefCounted
 
-const KINDS := ["ask_where", "ask_saw", "ask_about", "read_door", "read_record", "read_integrity", "inspect", "search", "confront"]
+const Strength = preload("strength.gd")
+const KINDS := ["read_ship", "ask_where", "ask_saw", "ask_about", "read_door", "read_record", "read_integrity", "inspect", "search", "confront"]
 
 
 static func left_today(game) -> int:
@@ -34,6 +35,8 @@ static func confrontations(game) -> Array:
 			"read_record":
 				records.append(note)
 	for person in game.data.crew:
+		if person in game.gone:
+			continue
 		if searched.has(person):
 			out.append({"type": "confront", "person": person, "about": "secret", "ref": ""})
 		for item in traces:
@@ -41,7 +44,7 @@ static func confrontations(game) -> Array:
 	# An alibi: what they said of an incident's watch, against a record read for the same place and time.
 	for claim in said:
 		for record in records:
-			if record.watch != claim.watch or record.room != claim.result or claim.person in record.result:
+			if claim.person in game.gone or not Strength.contradicts(claim, record):
 				continue
 			for note in game.notes:
 				if note.type == "report" and game.case.incidents[note.incident].watch == claim.watch:
@@ -51,23 +54,33 @@ static func confrontations(game) -> Array:
 	return out
 
 
+# Whether this person is aboard and will still answer.
+static func will_answer(game, person: String) -> bool:
+	return not person in game.gone and game.trust[person] > 0
+
+
 # One example of each kind that is possible now. The screens offer every person, room and watch.
 static func examples(game) -> Array:
 	var out: Array = []
 	if left_today(game) <= 0:
 		return out
 	var rules: Dictionary = game.data.spy_case
-	var person: String = game.case.crew[0]
+	var talkers: Array = game.case.crew.filter(func(p): return will_answer(game, p))
+	var aboard: Array = game.case.crew.filter(func(p): return not p in game.gone)
 	var watch := last_watch(game)
 	if watch >= 0:
-		out.append({"type": "ask_where", "person": person, "watch": watch})
-		out.append({"type": "ask_saw", "person": person, "watch": watch})
+		if not talkers.is_empty():
+			out.append({"type": "ask_where", "person": talkers[0], "watch": watch})
+			out.append({"type": "ask_saw", "person": talkers[0], "watch": watch})
 		out.append({"type": "read_door", "room": rules.door_sensor_rooms[0], "watch": watch})
 		out.append({"type": "read_record", "room": rules.logged_rooms[0], "watch": watch})
-	out.append({"type": "ask_about", "person": person})
+		out.append({"type": "read_ship", "record": rules.ship_records.keys()[0], "watch": watch})
+	if not talkers.is_empty():
+		out.append({"type": "ask_about", "person": talkers[0]})
 	out.append({"type": "read_integrity"})
 	out.append({"type": "inspect", "room": game.data.rooms.keys()[0]})
-	out.append({"type": "search", "person": person})
+	if not aboard.is_empty():
+		out.append({"type": "search", "person": aboard[0]})
 	out.append_array(confrontations(game))
 	return out
 
@@ -81,6 +94,10 @@ static func look(game, action: Dictionary) -> String:
 	if type in ["ask_where", "ask_saw", "ask_about", "search", "confront"]:
 		if not action.get("person") in game.case.crew:
 			return "no such person"
+		if action.person in game.gone:
+			return "they are no longer aboard"
+		if type.begins_with("ask_") and game.trust[action.person] <= 0:
+			return "they will not speak to you"
 		note.person = action.person
 	if type in ["read_door", "read_record", "inspect"]:
 		var rooms: Array = game.data.rooms.keys()
@@ -91,7 +108,11 @@ static func look(game, action: Dictionary) -> String:
 		if not action.get("room") in rooms:
 			return "there is nothing of that kind there"
 		note.room = action.room
-	if type in ["ask_where", "ask_saw", "read_door", "read_record"]:
+	if type == "read_ship":
+		if not action.get("record") in rules.ship_records:
+			return "there is no such record"
+		note.record = action.record
+	if type in ["ask_where", "ask_saw", "read_door", "read_record", "read_ship"]:
 		var watch: Variant = action.get("watch")
 		if not watch is int or watch < 0 or watch > last_watch(game):
 			return "no record of that watch yet"
@@ -106,6 +127,8 @@ static func look(game, action: Dictionary) -> String:
 			note.result = game.case.ask_about(note.person)
 		"read_door":
 			note.result = game.case.door_log(note.room, note.watch, today)
+		"read_ship":
+			note.result = game.case.ship_record(note.record, note.watch, today)
 		"read_record":
 			note.result = game.case.room_record(note.room, note.watch, today)
 		"read_integrity":
@@ -114,6 +137,7 @@ static func look(game, action: Dictionary) -> String:
 			note.result = game.case.inspect(note.room, today)
 		"search":
 			note.result = game.case.search(note.person, today)
+			game.change_trust(note.person, -game.data.rules.trust_search_cost)
 		"confront":
 			var ask := {"type": type, "person": action.get("person"), "about": action.get("about"), "ref": action.get("ref")}
 			if not ask in confrontations(game):
@@ -121,6 +145,7 @@ static func look(game, action: Dictionary) -> String:
 			note.about = ask.about
 			note.ref = ask.ref
 			note.result = game.case.confront(note.person, note.about, note.ref, today)
+			game.change_trust(note.person, -game.data.rules.trust_confront_cost)
 	game.looks = {"day": today, "n": game.data.rules.looks_per_day - left_today(game) + 1}
 	game.notes.append(note)
 	return ""

@@ -52,6 +52,8 @@ static func note(data, n: Dictionary) -> String:
 		"ask_saw":
 			var heard: String = " They also heard %s." % r.heard if r.heard != "" else ""
 			return "%s says they saw %s on %s.%s" % [crew(data, n.person), _names(data, r.seen), watch(n.watch), heard]
+		"read_ship":
+			return "%s, %s: %s" % [data.spy_case.ship_records[n.record].name, watch(n.watch), r]
 		"ask_about":
 			return "%s, when waiting: %s." % [crew(data, n.person), r]
 		"read_door":
@@ -77,6 +79,14 @@ static func note(data, n: Dictionary) -> String:
 				about = data.spy_case.trace_items[n.ref].clue
 			return "Day %d. You put %s to %s. \"%s\"" % [n.day, about, crew(data, n.person), r]
 	return ""
+
+
+# A crew member's short name, or a replacement's full one.
+static func candidate(data, post: String, id: String) -> Dictionary:
+	for c in data.replacements[post].candidates:
+		if c.id == id:
+			return c
+	return {}
 
 
 static func event(data, e: Dictionary) -> String:
@@ -125,4 +135,18 @@ static func event(data, e: Dictionary) -> String:
 			return "The recycler is repaired."
 		"report":
 			return "Something has happened aboard: see the evidence board."
+		"accused":
+			return "You charge %s. They are confined until you can put them off the ship." % crew(data, e.person)
+		"handed_over":
+			return "%s is put off the ship. It was the right one." % crew(data, e.person)
+		"released":
+			return "%s was not the spy, and stays, bitterly." % crew(data, e.person)
+		"left":
+			return "%s was not the spy, and will not serve under you again: they leave the ship." % crew(data, e.person)
+		"fled":
+			return "%s has slipped off the ship in the night. There was your spy." % crew(data, e.person)
+		"hired":
+			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
+		"ended":
+			return "The case is closed."
 	return ""

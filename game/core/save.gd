@@ -4,9 +4,10 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 4
+const VERSION := 5
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust"]
+const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending"]
 
 
 static func to_text(game) -> String:
@@ -36,6 +37,16 @@ static func to_text(game) -> String:
 		"fault": game.fault,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
+		"trust": game.trust,
+		"gone": game.gone,
+		"accused": game.accused,
+		"wrong": game.wrong,
+		"held": game.held,
+		"vacancy": game.vacancy,
+		"hired": game.hired,
+		"verdict": game.verdict,
+		"ending": game.ending,
+		"deadline": game.deadline,
 		"looks": game.looks,
 	}
 	return JSON.stringify(state, "\t", true, true) + "\n"
@@ -49,7 +60,7 @@ static func from_text(text: String, data) -> Dictionary:
 	var state: Dictionary = Num.whole(json.data)
 	if state.get("version") != VERSION:
 		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
-	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat"]:
+	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
 	if not data.ports.has(state.get("port")):
@@ -64,6 +75,9 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: notes")
 	if not state.looks.has_all(["day", "n"]):
 		return _refuse("the save file is damaged: looks")
+	var odd := _bad_story(state, data)
+	if odd != "":
+		return _refuse("the save file is damaged: " + odd)
 	var bad := _bad_trade(state, data)
 	if bad != "":
 		return _refuse("the save file is damaged: " + bad)
@@ -88,7 +102,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes"]:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -113,12 +127,32 @@ static func read(path: String, data) -> Dictionary:
 	return from_text(FileAccess.get_file_as_string(path), data)
 
 
+# The first field about the case and its ending that makes no sense, or "".
+static func _bad_story(state: Dictionary, data) -> String:
+	for key in ["gone", "accused", "wrong"]:
+		if not state.get(key) is Array or not state[key].all(func(p): return data.crew.has(p)):
+			return key
+	if not state.get("vacancy") is String or (state.vacancy != "" and not data.crew.has(state.vacancy)):
+		return "vacancy"
+	if not state.get("verdict") is String or not state.get("hired") is Dictionary:
+		return "verdict"
+	if not state.get("held") is Dictionary or not (state.held.is_empty() or state.held.has_all(["person", "level"]) and data.crew.has(state.held.person)):
+		return "held"
+	if not state.get("ending") is Dictionary or not (state.ending.is_empty() or state.ending.has_all(["outcome", "spy", "day", "reason", "wrong", "hired", "cash", "owed", "morale"])):
+		return "ending"
+	if state.trust.keys().any(func(p): return not data.crew.has(p)) or state.trust.size() != data.crew.size():
+		return "trust"
+	return ""
+
+
 static func _good_note(note: Variant, data) -> bool:
 	if not note is Dictionary or not note.get("day") is int or not note.has("result"):
 		return false
 	if not (note.get("type") == "report" and note.get("incident") is int or note.get("type") in Game.Investigate.KINDS):
 		return false
 	if note.has("person") and not data.crew.has(note.person):
+		return false
+	if note.has("record") and not data.spy_case.ship_records.has(note.record):
 		return false
 	return not note.has("room") or data.rooms.has(note.room)
 

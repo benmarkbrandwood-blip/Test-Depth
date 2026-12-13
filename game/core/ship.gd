@@ -61,6 +61,8 @@ static func treat(game) -> String:
 		game.visit.extra_treat = 1
 		game.change_morale(1)
 	game.cash -= rules.treat_cost
+	for person in game.trust:
+		game.change_trust(person, 1)
 	game.events.append({"kind": "treat"})
 	return ""
 

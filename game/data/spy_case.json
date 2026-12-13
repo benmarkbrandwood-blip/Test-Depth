@@ -27,7 +27,8 @@
    "items": [
     "polish",
     "graphite"
-   ]
+   ],
+   "reason": "Rauth's family were held as leverage."
   },
   "teller": {
    "routine": [
@@ -42,7 +43,8 @@
    "items": [
     "sealant",
     "solvent"
-   ]
+   ],
+   "reason": "Teller believed that sharing the drive would end the war."
   },
   "kovac": {
    "routine": [
@@ -57,7 +59,8 @@
    "items": [
     "sealant",
     "graphite"
-   ]
+   ],
+   "reason": "Kovac had a gambling debt that someone bought."
   },
   "okoye": {
    "routine": [
@@ -72,7 +75,8 @@
    "items": [
     "polish",
     "solvent"
-   ]
+   ],
+   "reason": "Okoye was still on a Combine retainer."
   }
  },
  "incident_pool": [
@@ -153,6 +157,49 @@
   "solvent": {
    "clue": "a trace of gun solvent",
    "item": "a bottle of gun solvent"
+  }
+ },
+ "ship_records": {
+  "power": {
+   "name": "Power draw",
+   "room": "keel",
+   "incident": "A short surge, drawn in the Keel.",
+   "quiet": [
+    "Steady draw.",
+    "Steady draw, lights dimmed for the night cycle.",
+    "A normal rise as the pumps cycle."
+   ]
+  },
+  "heat": {
+   "name": "Heat sensor",
+   "room": "keel",
+   "incident": "The drive's heat reading drops sharply, then recovers.",
+   "quiet": [
+    "Heat steady.",
+    "Heat creeping up, within limits.",
+    "Heat vented on schedule."
+   ]
+  },
+  "intercom": {
+   "name": "Intercom",
+   "room": "",
+   "incident": "",
+   "quiet": [
+    "No calls.",
+    "One routine call.",
+    "Two short calls about supper.",
+    "A call cut off after a word."
+   ]
+  },
+  "watch_log": {
+   "name": "Control watch log",
+   "room": "control",
+   "incident": "One entry has been scored through and written again.",
+   "quiet": [
+    "Routine entries, signed off.",
+    "Course checks, nothing to report.",
+    "A note that the coffee is finished."
+   ]
   }
  }
 }
