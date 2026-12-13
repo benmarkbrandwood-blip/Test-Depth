@@ -4,9 +4,9 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 3
+const VERSION := 4
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks"]
 
 
 static func to_text(game) -> String:
@@ -35,6 +35,8 @@ static func to_text(game) -> String:
 		"visit": game.visit,
 		"fault": game.fault,
 		"next_treat": game.next_treat,
+		"notes": game.notes,
+		"looks": game.looks,
 	}
 	return JSON.stringify(state, "\t", true, true) + "\n"
 
@@ -58,6 +60,10 @@ static func from_text(text: String, data) -> Dictionary:
 		var text_field: String = {"job": "id", "voyage": "to"}.get(key, "")
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_field):
 			return _refuse("the save file is damaged: " + key)
+	if not state.get("notes") is Array or not state.notes.all(func(n): return _good_note(n, data)):
+		return _refuse("the save file is damaged: notes")
+	if not state.looks.has_all(["day", "n"]):
+		return _refuse("the save file is damaged: looks")
 	var bad := _bad_trade(state, data)
 	if bad != "":
 		return _refuse("the save file is damaged: " + bad)
@@ -82,7 +88,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat"]:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes"]:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -105,6 +111,16 @@ static func read(path: String, data) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _refuse("no save at " + path)
 	return from_text(FileAccess.get_file_as_string(path), data)
+
+
+static func _good_note(note: Variant, data) -> bool:
+	if not note is Dictionary or not note.get("day") is int or not note.has("result"):
+		return false
+	if not (note.get("type") == "report" and note.get("incident") is int or note.get("type") in Game.Investigate.KINDS):
+		return false
+	if note.has("person") and not data.crew.has(note.person):
+		return false
+	return not note.has("room") or data.rooms.has(note.room)
 
 
 # Whole numbers all the way down, apart from the one named text field.

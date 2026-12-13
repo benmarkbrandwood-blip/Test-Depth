@@ -3,24 +3,24 @@
   "id": "rauth",
   "name": "Anselm Rauth",
   "role": "First Officer",
-  "portrait": "crew-rauth.svg"
+  "portrait": "crew/crew-rauth.svg"
  },
  {
   "id": "teller",
   "name": "Mara Teller",
   "role": "Chief Engineer",
-  "portrait": "crew-teller.svg"
+  "portrait": "crew/crew-teller.svg"
  },
  {
   "id": "kovac",
   "name": "Ilya Kovac",
   "role": "Navigator",
-  "portrait": "crew-kovac.svg"
+  "portrait": "crew/crew-kovac.svg"
  },
  {
   "id": "okoye",
   "name": "Bram Okoye",
   "role": "Security",
-  "portrait": "crew-okoye.svg"
+  "portrait": "crew/crew-okoye.svg"
  }
 ]

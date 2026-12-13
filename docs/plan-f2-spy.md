@@ -14,7 +14,7 @@ From a game number, produce a case (who the spy is, where everyone was each watc
 - A checker that uses only those observations.
 
 ## Out
-Evidence board, case strength, accusation, trust and refusals (F6); screens (F5); the extra ship records of play-structure §9.9 (power, heat, intercom, Control watch log), to be added before F6.
+Evidence board and screens (F5); case strength, accusation, trust and refusals (F6); the extra ship records of play-structure §9.9 (power, heat, intercom, Control watch log), to be added before F6.
 
 ## Fairness rules checked (play-structure §9.4, §9.8)
 1. The spy could have been at every incident.

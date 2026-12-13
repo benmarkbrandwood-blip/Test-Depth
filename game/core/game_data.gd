@@ -119,7 +119,7 @@ func _check() -> void:
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
 			"sharks", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
-			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port"]:
+			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
 	if not ports.has(rules.start_port):

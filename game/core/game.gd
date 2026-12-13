@@ -7,6 +7,7 @@ const Jobs = preload("jobs.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
+const Investigate = preload("investigate.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -32,6 +33,8 @@ var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
 var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": journeys until it fails)
 var next_treat: int = 0           # day the crew next expect one
+var notes: Array = []             # what the Captain has seen and been told
+var looks: Dictionary = {}        # investigating done today: {day, n}
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
@@ -70,6 +73,8 @@ func new_game(new_seed: int) -> void:
 	debts = {}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
+	notes = []
+	looks = {"day": 1, "n": 0}
 	rng.setup(game_seed)
 	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
@@ -94,6 +99,12 @@ func watch_of_day() -> int:
 
 # Every action that would be accepted now. Screens offer these as chips.
 func legal_actions() -> Array:
+	var out := _moves()
+	out.append_array(Investigate.examples(self))
+	return out
+
+
+func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
 		for i in data.jobs[job.id].decision.options.size():
@@ -130,9 +141,10 @@ func legal_actions() -> Array:
 
 # Returns "" on success, otherwise why the action was refused (and nothing changes).
 func apply(action: Dictionary) -> String:
-	if not deciding.is_empty() and action.get("type") != "decide":
+	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
+	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
-	if deciding.is_empty() and not voyage.is_empty() and action.get("type") != "wait":
+	if not looking and deciding.is_empty() and not voyage.is_empty() and action.get("type") != "wait":
 		return "the ship is under way"
 	var why := ""
 	var happened: Array = events
@@ -176,13 +188,14 @@ func apply(action: Dictionary) -> String:
 		"repair":
 			why = Ship.repair(self)
 		_:
-			why = "unknown action"
+			why = Investigate.look(self, action) if looking else "unknown action"
 	if why != "":
 		events = happened
 		return why
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)
+	Investigate.reports(self)
 	history.append(action.duplicate(true))
 	return ""
 

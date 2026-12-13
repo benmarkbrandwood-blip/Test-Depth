@@ -1,0 +1,391 @@
+# The contents of each tab. Every button that changes the game carries its action.
+extends RefCounted
+
+const Words = preload("words.gd")
+const Jobs = preload("res://core/jobs.gd")
+const Market = preload("res://core/market.gd")
+const Investigate = preload("res://core/investigate.gd")
+const MapView = preload("map_view.gd")
+
+
+static func _text(box: Node, words: String, heading := false) -> Label:
+	var label := Label.new()
+	label.text = words
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if heading:
+		label.add_theme_color_override("font_color", Color(0.95, 0.8, 0.4))
+	box.add_child(label)
+	return label
+
+
+static func _row(box: Node) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	box.add_child(row)
+	return row
+
+
+static func _button(box: Node, words: String, pressed: Callable, off := false) -> Button:
+	var button := Button.new()
+	button.text = words
+	button.disabled = off
+	button.pressed.connect(pressed)
+	box.add_child(button)
+	return button
+
+
+# A button that does something in the game.
+static func _chip(ui, box: Node, words: String, action: Dictionary) -> Button:
+	var button := _button(box, words, ui.act.bind(action))
+	button.set_meta("action", action)
+	return button
+
+
+# A button that only changes what is being looked at.
+static func _pick(ui, box: Node, words: String, what: String, value: Variant) -> Button:
+	return _button(box, words, ui.look_at.bind(what, value), ui.get(what) == value)
+
+
+static func start(ui, box: Node) -> void:
+	_text(box, "TEST DEPTH", true)
+	_text(box, ui.message)
+	var row := _row(box)
+	var seed_box := LineEdit.new()
+	seed_box.placeholder_text = "game number (blank: any)"
+	seed_box.custom_minimum_size.x = 240
+	seed_box.text = ui.seed_text
+	seed_box.text_changed.connect(func(t): ui.seed_text = t)
+	row.add_child(seed_box)
+	_button(row, "New game", func(): ui.start(int(ui.seed_text) if ui.seed_text.is_valid_int() else randi())).name = "New"
+	for slot in range(1, ui.SLOTS + 1):
+		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+
+
+static func top_bar(ui, box: Node) -> void:
+	var game = ui.game
+	var where: String = Words.port(ui.data, game.port)
+	if not game.voyage.is_empty():
+		where = ("Laid up at %s until %s" % [where, Words.watch(game.voyage.arrive)]) if game.voyage.to == game.port \
+			else "To %s, arriving %s" % [Words.port(ui.data, game.voyage.to), Words.watch(game.voyage.arrive)]
+	var owed: int = 0
+	for debt in game.debts.values():
+		owed += debt.owed
+	var line := "%s   |   %s   |   %d cr   |   morale %d of 5   |   hold %d of %d   |   owed %d   |   questions left %d" % [
+		Words.watch(game.watch).capitalize(), where, game.cash, game.morale,
+		ui.data.rules.hold_crates - Market.space(game), ui.data.rules.hold_crates, owed, Investigate.left_today(game)]
+	_text(box, line, true).name = "Top"
+
+
+static func bottom_bar(ui, box: Node) -> void:
+	var game = ui.game
+	var row := _row(box)
+	if game.deciding.is_empty():
+		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
+		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
+		if not game.voyage.is_empty():
+			rest = mini(rest, game.voyage.arrive - game.watch)
+			_chip(ui, row, "Wait until arrival", {"type": "wait", "watches": game.voyage.arrive - game.watch})
+		var cost: String = " (%d cr wages)" % ui.data.rules.wage_per_day if game.voyage.is_empty() else ""
+		_chip(ui, row, "Wait until morning" + cost, {"type": "wait", "watches": rest})
+	for slot in range(1, ui.SLOTS + 1):
+		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), not game.deciding.is_empty())
+		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+	_button(row, "Main menu", func():
+		ui.game = null
+		ui.message = "Choose a new game or load a saved one."
+		ui.refresh())
+
+
+static func build(ui, page: Node) -> void:
+	match ui.tab:
+		"Port": _port(ui, page)
+		"Map": _map(ui, page)
+		"Market": _market(ui, page)
+		"Money": _money(ui, page)
+		"Ship": _ship(ui, page)
+		"Crew": _crew(ui, page)
+		"Board": _board(ui, page)
+		"Log": _log(ui, page)
+
+
+# Says why nothing can be done here now, if so.
+static func _busy(ui, page: Node) -> bool:
+	if not ui.game.deciding.is_empty():
+		_text(page, "Settle the choice on the Port page first.")
+	elif not ui.game.voyage.is_empty():
+		_text(page, "Not possible until the ship is in port and you are on your feet.")
+	else:
+		return false
+	return true
+
+
+static func _mind(changes: Dictionary) -> String:
+	var out: Array = []
+	for faction in changes:
+		out.append("%s %s" % [Words.faction(faction), "will be pleased" if changes[faction] > 0 else "will mind"])
+	return ", ".join(out)
+
+
+static func _port(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
+	if not game.job.is_empty():
+		var entry: Dictionary = data.jobs[game.job.id]
+		_text(page, "In hand: %s, %d crates, due by day %d." % [Words.job(data, game.job.id), entry.crates, game.job.day + entry.days_allowed])
+	if not game.deciding.is_empty():
+		_choice(ui, page)
+		return
+	if _busy(ui, page):
+		return
+	_text(page, "Jobs on offer", true)
+	var offers: Array = Jobs.offers(game)
+	if offers.is_empty():
+		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
+	for offer in offers:
+		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
+		_text(page, "%s: %d days allowed, %d days' travel, %d crates, %s." % [Words.job(data, offer.id), offer.days_allowed,
+			data.days_between(game.port, offer.to_port), offer.crates, pay])
+		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
+	if game.fault.broken or game.fault.patched:
+		_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"), true)
+		var row := _row(page)
+		if game.fault.broken:
+			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
+		if game.port == data.rules.repair_port:
+			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+
+
+static func _choice(ui, page: Node) -> void:
+	var game = ui.game
+	var decision: Dictionary = ui.data.jobs[game.job.id].decision
+	_text(page, decision.situation, true)
+	if game.deciding.late > 0:
+		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
+	for i in decision.options.size():
+		var option: Dictionary = decision.options[i]
+		var keep: int = maxi(0, 100 - game.deciding.late * ui.data.rules.late_percent_per_day)
+		var pay: int = Jobs.scaled(option.pay, game.job.scale) * keep / 100
+		var facts: Array = ["pays %d cr" % pay if pay > 0 else "no pay"]
+		if option.up_front_cost > 0:
+			facts.append("costs %d cr now" % option.up_front_cost)
+		if option.extra_days > 0:
+			facts.append("%d more days" % option.extra_days)
+		if option.morale < 0:
+			facts.append("the crew will not like it")
+		if option.roll_needed > 0:
+			var bonus: int = ui.data.rules.risk_bonus if game.day() <= game.nerve_until else 0
+			var low: int = 1 if game.morale <= 2 else 0
+			facts.append("needs %d or better on a die (yours: %+d)" % [option.roll_needed, bonus - low])
+			var fail: Array = []
+			if option.fail_cost > 0:
+				fail.append("fined %d cr" % option.fail_cost)
+			fail.append("still paid" if option.paid_on_fail else "not paid")
+			if not option.standing_fail.is_empty():
+				fail.append(_mind(option.standing_fail))
+			facts.append("on a fail: " + ", ".join(fail))
+		if not option.standing_pass.is_empty():
+			facts.append(_mind(option.standing_pass))
+		_text(page, "%s\n%s." % [option.text, "; ".join(facts)])
+		_chip(ui, _row(page), "Choose this", {"type": "decide", "option": i})
+
+
+static func _map(ui, page: Node) -> void:
+	var game = ui.game
+	var view := MapView.new()
+	view.name = "Map"
+	view.data = ui.data
+	view.at = game.port
+	view.chosen = ui.port_pick
+	view.picked.connect(func(p): ui.look_at("port_pick", p))
+	page.add_child(view)
+	var row := _row(page)
+	for place in ui.data.ports:
+		if place != game.port:
+			_pick(ui, row, Words.port(ui.data, place), "port_pick", place)
+	if _busy(ui, page):
+		return
+	var to: String = ui.port_pick
+	if to == "" or to == game.port:
+		_text(page, "Pick a port.")
+		return
+	var days: int = ui.data.days_between(game.port, to)
+	_text(page, "%s: %d days, %d cr." % [Words.port(ui.data, to), days, _fare(game, to)])
+	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
+
+
+static func _fare(game, to: String) -> int:
+	return game.data.days_between(game.port, to) * Jobs._day_cost(game, game.port) + game.data.ports[to].mooring
+
+
+static func _market(ui, page: Node) -> void:
+	var game = ui.game
+	if _busy(ui, page):
+		return
+	if not Market.is_open(game):
+		_text(page, "No one here will trade with you.")
+		return
+	_text(page, "Free hold: %d crates." % Market.space(game), true)
+	for good in ui.data.goods:
+		var held: int = game.cargo.get(good, 0)
+		var legal: String = "" if ui.data.goods[good].legal == "legal" else "  (%s)" % ui.data.goods[good].legal
+		var paid: String = ", paid %d" % (game.cargo_cost[good] / held) if held > 0 else ""
+		_text(page, "%s%s: buy %d, sell %d, aboard %d%s" % [Words.good(ui.data, good), legal,
+			Market.price(game, good, "buy"), Market.price(game, good, "sell"), held, paid])
+		var row := _row(page)
+		var buy: int = Market.can_buy(game, good)
+		var sell: int = Market.can_sell(game, good)
+		if buy > 0:
+			_chip(ui, row, "Buy 1", {"type": "buy", "good": good, "crates": 1})
+		if buy > 1:
+			_chip(ui, row, "Buy %d" % buy, {"type": "buy", "good": good, "crates": buy})
+		if sell > 0:
+			_chip(ui, row, "Sell 1", {"type": "sell", "good": good, "crates": 1})
+		if sell > 1:
+			_chip(ui, row, "Sell %d" % sell, {"type": "sell", "good": good, "crates": sell})
+
+
+static func _money(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var rules: Dictionary = data.rules
+	_text(page, "Loan sharks", true)
+	var cheapest := 1 << 30
+	for place in data.ports:
+		if place != game.port:
+			cheapest = mini(cheapest, _fare(game, place))
+	var trading: bool = not _busy(ui, page)
+	for who in rules.sharks:
+		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]
+		if game.debts.has(who):
+			row_text = "You owe %s %d cr by day %d." % [Words.shark(who), game.debts[who].owed, game.debts[who].due]
+		_text(page, row_text)
+		if not trading:
+			continue
+		var row := _row(page)
+		if not game.debts.has(who):
+			_chip(ui, row, "Borrow", {"type": "borrow", "shark": who})
+		elif game.cash >= game.debts[who].owed:
+			_chip(ui, row, "Repay: leaves %d cr; cheapest journey %d cr" % [game.cash - game.debts[who].owed, cheapest], {"type": "repay", "shark": who})
+	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
+	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
+		_chip(ui, _row(page), "Roll everything over (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
+	_text(page, "Crew", true)
+	_text(page, "Morale %d of 5. A treat is expected by day %d. Waiting in port costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
+	if trading and game.legal_actions().has({"type": "treat"}):
+		_chip(ui, _row(page), "Stand the crew a treat (%d cr)" % rules.treat_cost, {"type": "treat"})
+	_text(page, "Standing", true)
+	for faction in game.standing:
+		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
+
+
+static func _watch_picker(ui, page: Node) -> int:
+	var last: int = Investigate.last_watch(ui.game)
+	if last < 0:
+		_text(page, "Nothing is on record yet: ask again tomorrow.")
+		return -1
+	var chosen: int = last if ui.watch_pick < 0 or ui.watch_pick > last else ui.watch_pick
+	var list := OptionButton.new()
+	list.name = "Watch"
+	for w in last + 1:
+		list.add_item(Words.watch(w).capitalize())
+	list.select(chosen)
+	list.item_selected.connect(func(i): ui.look_at.call_deferred("watch_pick", i))
+	_row(page).add_child(list)
+	return chosen
+
+
+static func _ship(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	_text(page, "The Siebenschlaefer", true)
+	var row := _row(page)
+	for room in data.rooms:
+		_pick(ui, row, Words.room(data, room), "room_pick", room)
+	if Investigate.left_today(game) <= 0:
+		_text(page, "No more time for looking into things today.")
+		return
+	var room: String = ui.room_pick
+	row = _row(page)
+	_chip(ui, row, "Inspect the %s" % Words.room(data, room), {"type": "inspect", "room": room})
+	_chip(ui, row, "Check the ship's record", {"type": "read_integrity"})
+	_text(page, "Records for the %s" % Words.room(data, room), true)
+	var sensor: bool = room in data.spy_case.door_sensor_rooms
+	var logged: bool = room in data.spy_case.logged_rooms
+	var watch := _watch_picker(ui, page)
+	if watch < 0:
+		return
+	row = _row(page)
+	if sensor:
+		_chip(ui, row, "Read the door log", {"type": "read_door", "room": room, "watch": watch})
+	if logged:
+		_chip(ui, row, "Read the %s" % ("ration dispenser" if room == "mess" else "bunk monitor"), {"type": "read_record", "room": room, "watch": watch})
+
+
+static func _crew(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var row := _row(page)
+	for person in data.crew:
+		_pick(ui, row, Words.crew(data, person), "person_pick", person)
+	var person: String = ui.person_pick
+	var head := HBoxContainer.new()
+	page.add_child(head)
+	var face := TextureRect.new()
+	face.texture = load("res://art/" + data.crew[person].portrait)
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(150, 210)
+	head.add_child(face)
+	_text(head, "%s\n%s" % [data.crew[person].name, data.crew[person].role], true)
+	if Investigate.left_today(game) <= 0:
+		_text(page, "No more time for questions today.")
+		return
+	row = _row(page)
+	_chip(ui, row, "Ask about their habits", {"type": "ask_about", "person": person})
+	_chip(ui, row, "Search their locker", {"type": "search", "person": person})
+	for ask in Investigate.confrontations(game):
+		if ask.person != person:
+			continue
+		var what: String = {"secret": "what was in the locker", "alibi": "the record against their story"}.get(ask.about, "")
+		if ask.about == "trace":
+			what = data.spy_case.trace_items[ask.ref].clue
+		_chip(ui, row, "Confront: %s" % what, ask)
+	var watch := _watch_picker(ui, page)
+	if watch < 0:
+		return
+	row = _row(page)
+	_chip(ui, row, "Where were you?", {"type": "ask_where", "person": person, "watch": watch})
+	_chip(ui, row, "Who did you see?", {"type": "ask_saw", "person": person, "watch": watch})
+
+
+# The notes, and nothing else.
+static func _board(ui, page: Node) -> void:
+	var row := _row(page)
+	_pick(ui, row, "Everything", "board_pick", "")
+	_pick(ui, row, "Reports", "board_pick", "reports")
+	for person in ui.data.crew:
+		_pick(ui, row, Words.crew(ui.data, person), "board_pick", person)
+	var shown := 0
+	for note in ui.game.notes:
+		if ui.board_pick == "reports" and note.type != "report":
+			continue
+		if ui.board_pick != "" and ui.board_pick != "reports" and note.get("person") != ui.board_pick:
+			continue
+		_text(page, Words.note(ui.data, note))
+		shown += 1
+	if shown == 0:
+		_text(page, "Nothing yet.")
+
+
+# Rebuilt by playing the game's actions again, so it is the same after loading.
+static func _log(ui, page: Node) -> void:
+	var again = ui.game.get_script().new(ui.data)
+	again.new_game(ui.game.game_seed)
+	var lines: Array = []
+	for action in ui.game.history:
+		again.apply(action)
+		for event in again.events:
+			lines.append("Day %d. %s" % [again.day(), Words.event(ui.data, event)])
+	lines.reverse()
+	_text(page, "\n".join(lines) if not lines.is_empty() else "Nothing yet.")

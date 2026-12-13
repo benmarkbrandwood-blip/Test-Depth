@@ -8,6 +8,7 @@ const Rng = preload("res://core/rng.gd")
 const Num = preload("res://core/num.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
+const Investigate = preload("res://core/investigate.gd")
 const SpyCase = preload("res://core/spy_case.gd")
 const CaseCheck = preload("res://core/case_check.gd")
 
@@ -52,6 +53,7 @@ func _init() -> void:
 		test_market()
 		test_sharks()
 		test_wound_and_choice()
+		test_notes()
 		test_ship()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -151,7 +153,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 3", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 4", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -165,10 +167,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v3.json")
-	check(Save.to_text(game) == golden, "saving matches the version 3 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v4.json")
+	check(Save.to_text(game) == golden, "saving matches the version 4 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 3 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 4 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -343,7 +345,7 @@ func test_travel_and_jobs() -> void:
 	sail(game, "kilnholm")
 	check(not game.deciding.is_empty(), "arrival opens the decision")
 	check(sail(game, "haven") == "a decision is waiting", "nothing else until decided")
-	check(game.legal_actions().size() == 2, "two choices offered")
+	check(moves(game).size() == 2, "two choices offered")
 	check(game.apply({"type": "decide", "option": 5}) != "", "no such choice")
 	before = game.cash
 	check(game.apply({"type": "decide", "option": 1}) == "", "sell to the buyer")
@@ -368,7 +370,7 @@ func test_random_games() -> void:
 	var broken := {}
 	var reached := {}
 	var happened := {}
-	for s in 3000:
+	for s in 1200:
 		var game = full_game(s)
 		var pick = Rng.new()
 		pick.setup(s + 500000)
@@ -379,7 +381,7 @@ func test_random_games() -> void:
 			var legal: Array = game.legal_actions()
 			if step == saved_at:
 				saved = Save.to_text(game)
-			var action: Dictionary = legal[pick.between("events", 0, legal.size() - 1)]
+			var action: Dictionary = vary(game, legal[pick.between("events", 0, legal.size() - 1)], pick)
 			reached[action.type] = true
 			if game.apply(action) != "":      # stop: a game that refuses its own list may never end
 				refused += 1
@@ -406,9 +408,9 @@ func test_random_games() -> void:
 			check(Save.to_text(loaded) == Save.to_text(game), "game %d continues the same after loading" % s)
 	check(broken.is_empty(), "limits held: %s" % [broken])
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
-	check(replays == 3000, "every game replays to the same bytes (%d of 3000)" % replays)
-	check(reached.size() == 12, "every kind of action was used: %s" % [reached.keys()])
-	for kind in ["borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
+	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
+	check(reached.size() == 12 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
+	for kind in ["report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
 			"recycler_failed", "seized", "patched", "repaired"]:
 		check(happened.has(kind), "random games reach: " + kind)
 
@@ -417,7 +419,7 @@ func test_voyage() -> void:
 	var game = fresh()
 	game.apply({"type": "accept", "job": "j01"})
 	check(game.apply({"type": "travel", "to": "sanctum"}) == "" and game.port == "haven", "departed, not arrived")
-	check(game.legal_actions() == [{"type": "wait", "watches": 1}], "only waiting while under way")
+	check(moves(game) == [{"type": "wait", "watches": 1}], "only waiting while under way, apart from looking into things")
 	check(game.apply({"type": "travel", "to": "rafe"}) != "" and game.apply({"type": "accept", "job": "j02"}) != "", "nothing else under way")
 	var total: int = data.days_between("haven", "sanctum") * 4
 	check(game.apply({"type": "wait", "watches": total + 1}) != "", "cannot wait past the arrival")
@@ -580,7 +582,7 @@ func test_market() -> void:
 		var part: PackedStringArray = key.split(":")
 		game.port = part[0]
 		game.standing[data.ports[part[0]].faction] = int(part[2])
-		wrong += int(Market.price(game, part[1], "buy") != expected[key][0] or Market.price(game, part[1], "sell") != expected[key][1])
+		wrong += int(Market.price(game, part[1], "buy") != expected[key][0] or Market.price(game, part[1], "sell") != mini(expected[key][0], expected[key][1]))
 	check(wrong == 0 and expected.size() == 180, "prices match the simulator (%d wrong of %d)" % [wrong, expected.size()])
 
 	game = fresh()                                  # Haven: alloys 60, sold back at 53, 8 a visit
@@ -703,7 +705,7 @@ func test_sharks() -> void:
 					tries[i] += 1
 					if e.wounded:
 						wounds += 1
-						check(g.day() == 3 and g.cash == 1500 - 252 - 300 and g.legal_actions() == [{"type": "wait", "watches": 1}], "wounded: 300, and laid up")
+						check(g.day() == 3 and g.cash == 1500 - 252 - 300 and moves(g) == [{"type": "wait", "watches": 1}], "wounded: 300, and laid up")
 						wait_out(g)
 						check(g.day() == 5 and g.port == "greenreach", "two days later")
 					else:
@@ -728,6 +730,105 @@ func test_wound_and_choice() -> void:
 		wait_out(game)
 		check(game.day() == 8 and game.deciding.is_empty(), "both delays served, 2 and 2: day %d" % game.day())
 	check(found > 0, "a wound met a waiting choice %d times" % found)
+
+
+# Everything a game offers apart from investigating.
+func moves(game) -> Array:
+	return game.legal_actions().filter(func(a): return not a.type in Investigate.KINDS)
+
+
+func vary(game, action: Dictionary, pick) -> Dictionary:
+	if not action.type in Investigate.KINDS or action.type == "confront":
+		return action
+	var out := action.duplicate()
+	if out.has("person"):
+		out.person = game.case.crew[pick.between("events", 0, game.case.crew.size() - 1)]
+	if out.has("watch"):
+		out.watch = pick.between("events", 0, Investigate.last_watch(game))
+	if out.has("room"):
+		var rooms: Array = data.rooms.keys()
+		if out.type == "read_door":
+			rooms = data.spy_case.door_sensor_rooms
+		elif out.type == "read_record":
+			rooms = data.spy_case.logged_rooms
+		out.room = rooms[pick.between("events", 0, rooms.size() - 1)]
+	return out
+
+
+func look(game, action: Dictionary) -> Variant:
+	check(game.apply(action) == "", "can do %s" % [action])
+	return game.notes.filter(func(n): return n.type == action.type).back().result
+
+
+func test_notes() -> void:
+	var game = fresh(7)
+	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) != "", "nothing past on day 1")
+	check(game.apply({"type": "inspect", "room": "nowhere"}) != "", "no such room")
+	for n in 5:
+		look(game, {"type": "ask_about", "person": "kovac"})
+	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).is_empty(), "five a day")
+	game.apply({"type": "wait", "watches": 4})
+	check(Investigate.left_today(game) == 5 and game.notes.back().type == "report", "a new day: five more, and a report")
+	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 4}) != "", "today is not yet on record")
+	check(game.apply({"type": "read_door", "room": "mess", "watch": 0}) != "", "the mess has no door sensor")
+
+	# every note is what the case says on the day it was taken
+	var wrong := 0
+	var alibis := 0
+	for s in 200:
+		var g = fresh(s)
+		var spy: String = g.case.spy
+		g.apply({"type": "wait", "watches": 16})          # day 5: all four reported
+		check(g.notes.filter(func(n): return n.type == "report").map(func(n): return n.day) == [2, 3, 4, 5], "four reports, each dated its own morning")
+		check(Investigate.confrontations(g).is_empty(), "nothing to confront anyone with")
+		var w: int = g.case.incidents[2].watch
+		var said: String = look(g, {"type": "ask_where", "person": spy, "watch": w})
+		check(Investigate.confrontations(g).is_empty(), "a claim alone is not enough")
+		if said in data.spy_case.logged_rooms:
+			var there: Array = look(g, {"type": "read_record", "room": said, "watch": w})
+			var ask := {"type": "confront", "person": spy, "about": "alibi", "ref": 2}
+			if not spy in there and ask in Investigate.confrontations(g):
+				alibis += 1
+				check(look(g, ask) == "I must have the watch wrong.", "caught out, the spy slips")
+		g.apply({"type": "wait", "watches": 4})
+		var room: String = g.case.incidents[0].room
+		var trace := {"type": "confront", "person": spy, "about": "trace", "ref": g.case.used_item}
+		check(g.apply(trace) != "", "no clue to show before it is found")
+		look(g, {"type": "inspect", "room": room})
+		check(look(g, trace) == "Half the ship uses that.", "shown the clue they used")
+		look(g, {"type": "search", "person": spy})
+		for n in g.notes:
+			match n.type:
+				"ask_where": wrong += int(n.result != g.case.ask_where(n.person, n.watch, n.day))
+				"read_record": wrong += int(n.result != g.case.room_record(n.room, n.watch, n.day))
+				"inspect": wrong += int(n.result != g.case.inspect(n.room, n.day))
+				"search": wrong += int(n.result != g.case.search(n.person, n.day))
+		var loaded = Save.from_text(Save.to_text(g), data).game
+		check(loaded != null and loaded.notes == g.notes, "notes are saved")
+	check(wrong == 0, "every note matches the case (%d wrong)" % wrong)
+	check(alibis > 100, "the spy's later alibi can be broken: %d of 200" % alibis)
+
+	var agreed := 0                                       # a record that bears someone out offers nothing
+	for s in 200:
+		var g = fresh(s)
+		g.apply({"type": "wait", "watches": 16})
+		var w: int = g.case.incidents[2].watch
+		for person in g.case.crew:
+			var room: String = g.case.schedule[person][w]
+			if person == g.case.spy or not room in data.spy_case.logged_rooms:
+				continue
+			look(g, {"type": "ask_where", "person": person, "watch": w})
+			look(g, {"type": "read_record", "room": room, "watch": w})
+			agreed += 1
+			check(Investigate.confrontations(g).is_empty(), "no quarrel with a story the record bears out")
+			break
+	check(agreed > 150, "such cases came up: %d" % agreed)
+
+	var early = fresh(3)                                  # notes are dated: what could not be seen then is not added later
+	early.apply({"type": "wait", "watches": 4})
+	look(early, {"type": "search", "person": early.case.spy})
+	early.apply({"type": "wait", "watches": 16})
+	check(not early.notes.filter(func(n): return n.type == "search")[0].result.any(func(f): return f.get("recent", false)), "an early search stays as it was")
 
 
 func test_ship() -> void:

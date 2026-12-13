@@ -2,7 +2,14 @@
 extends RefCounted
 
 
+# A port never pays more for a good than it asks, whatever the standing.
 static func price(game, good: String, side: String) -> int:
+	if side == "sell":
+		return mini(_listed(game, good, "sell"), _listed(game, good, "buy"))
+	return _listed(game, good, side)
+
+
+static func _listed(game, good: String, side: String) -> int:
 	var place: Dictionary = game.data.ports[game.port]
 	var listed: int = place[side][good]
 	var standing: int = game.standing[place.faction]

@@ -9,7 +9,7 @@ The player's working life, without screens: take a job, travel, decide on arriva
 ## In
 - Actions: `accept` a job, `travel`, `decide` on arrival, `wait`. The game lists which are legal at any moment.
 - Travel takes days and costs wages, fuel and docking.
-- Journeys pass watch by watch: under way the only action is waiting (F6 adds investigating), so the spy case unfolds aboard. A chosen delay is waited the same way.
+- Journeys pass watch by watch: under way the only move is waiting (investigating arrived in F5), so the spy case unfolds aboard. A chosen delay is waited the same way.
 - One job at a time. Late delivery pays 10% less a day. Jobs return 8 days after being taken, pay up or down 10%.
 - Five jobs carry a choice, some needing a die roll. A roll taken within 5 days of the last one gets +1 (never more); low morale gives -1.
 - Every job's pay, chosen options included, follows standing and the 10% change on renewal. Fines and costs do not.

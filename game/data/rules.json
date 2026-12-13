@@ -40,5 +40,6 @@
  "patch_cost": 120,
  "patch_journeys": 3,
  "repair_cost": 400,
- "repair_port": "kilnholm"
+ "repair_port": "kilnholm",
+ "looks_per_day": 5
 }

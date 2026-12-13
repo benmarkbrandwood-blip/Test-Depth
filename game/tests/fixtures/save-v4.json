@@ -63,9 +63,71 @@
 		}
 	],
 	"job": {},
+	"looks": {
+		"day": 1,
+		"n": 0
+	},
 	"morale": 3,
 	"nerve_until": 0,
 	"next_treat": 16,
+	"notes": [
+		{
+			"day": 2,
+			"incident": 0,
+			"result": {
+				"reporter": "okoye",
+				"room": "captain",
+				"text": "the Captain's personal log has been read",
+				"window": [
+					2,
+					3
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 3,
+			"incident": 1,
+			"result": {
+				"reporter": "okoye",
+				"room": "chart",
+				"text": "someone has moved the plotted route",
+				"window": [
+					5,
+					6
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 4,
+			"incident": 2,
+			"result": {
+				"reporter": "captain",
+				"room": "cargo",
+				"text": "a beacon is hidden in the outbound freight",
+				"window": [
+					9,
+					10
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 5,
+			"incident": 3,
+			"result": {
+				"reporter": "kovac",
+				"room": "rec",
+				"text": "a note has been left in the card box",
+				"window": [
+					12,
+					13
+				]
+			},
+			"type": "report"
+		}
+	],
 	"pay_percent": {},
 	"port": "haven",
 	"rng": {
@@ -84,7 +146,7 @@
 		"union": 0
 	},
 	"taken": {},
-	"version": 3,
+	"version": 4,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,

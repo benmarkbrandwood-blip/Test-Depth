@@ -1,0 +1,128 @@
+# Turns ids, events and notes into sentences. Reads the data, never the spy case.
+extends RefCounted
+
+const SHARKS := {"vell": "Mother Vell", "dace": "Dace"}
+
+
+static func crew(data, id: String) -> String:
+	return "the Captain" if id == "captain" else data.crew[id].name.get_slice(" ", 1)
+
+
+static func room(data, id: String) -> String:
+	return data.rooms[id].name
+
+
+static func port(data, id: String) -> String:
+	return data.ports[id].name
+
+
+static func good(data, id: String) -> String:
+	return data.goods[id].name
+
+
+static func faction(id: String) -> String:
+	return id.capitalize()
+
+
+static func shark(id: String) -> String:
+	return SHARKS.get(id, id.capitalize())
+
+
+static func watch(w: int) -> String:
+	return "day %d watch %d" % [1 + w / 4, w % 4 + 1]
+
+
+static func job(data, id: String) -> String:
+	var entry: Dictionary = data.jobs[id]
+	return "%s from %s to %s" % [entry.type.capitalize(), port(data, entry.from_port), port(data, entry.to_port)]
+
+
+static func _names(data, ids: Array) -> String:
+	return "nobody" if ids.is_empty() else ", ".join(ids.map(func(p): return crew(data, p)))
+
+
+static func note(data, n: Dictionary) -> String:
+	var r: Variant = n.result
+	match n.type:
+		"report":
+			var by: String = "You notice" if r.reporter == "captain" else crew(data, r.reporter) + " reports"
+			return "Day %d. %s: %s, in the %s, between %s and %s." % [n.day, by, r.text, room(data, r.room), watch(r.window[0]), watch(r.window[1])]
+		"ask_where":
+			return "%s says they were in the %s on %s." % [crew(data, n.person), room(data, r), watch(n.watch)]
+		"ask_saw":
+			var heard: String = " They also heard %s." % r.heard if r.heard != "" else ""
+			return "%s says they saw %s on %s.%s" % [crew(data, n.person), _names(data, r.seen), watch(n.watch), heard]
+		"ask_about":
+			return "%s, when waiting: %s." % [crew(data, n.person), r]
+		"read_door":
+			var what: String = "the record does not agree with itself" if r.mismatch else "the door opened %d times" % r.openings
+			return "Door log, %s, %s: %s." % [room(data, n.room), watch(n.watch), what]
+		"read_record":
+			var log: String = "Ration dispenser" if n.room == "mess" else "Bunk monitor"
+			return "%s, %s: %s." % [log, watch(n.watch), _names(data, r)]
+		"read_integrity":
+			if not r.altered:
+				return "Day %d. Record check: the ship's record is sound." % n.day
+			return "Day %d. Record check: door records for %s were altered on %s." % [n.day,
+				" and ".join(r.rooms.map(func(x): return "the " + room(data, x))), watch(r.watch)]
+		"inspect":
+			var texts: Array = r.map(func(f): return f.text)
+			return "Day %d, the %s: %s" % [n.day, room(data, n.room), "nothing out of place." if texts.is_empty() else " ".join(texts)]
+		"search":
+			var things: Array = r.map(func(f): return f.text + (" (used in the last few days)" if f.get("recent", false) else ""))
+			return "Day %d, %s's locker: %s." % [n.day, crew(data, n.person), "; ".join(things)]
+		"confront":
+			var about: String = {"secret": "what was in the locker", "alibi": "the record against their story"}.get(n.about, "")
+			if n.about == "trace":
+				about = data.spy_case.trace_items[n.ref].clue
+			return "Day %d. You put %s to %s. \"%s\"" % [n.day, about, crew(data, n.person), r]
+	return ""
+
+
+static func event(data, e: Dictionary) -> String:
+	match e.kind:
+		"accepted":
+			return "Job taken: %s." % job(data, e.job)
+		"departed":
+			return "Under way to %s: %d days, %d cr." % [port(data, e.to), e.days, e.cost]
+		"arrived":
+			return "Arrived at %s." % port(data, e.at)
+		"decision":
+			return "Before you are paid, there is a choice to make."
+		"paid":
+			return "Paid %d cr%s." % [e.amount, " (%d days late)" % e.late if e.late > 0 else ""]
+		"rolled":
+			return "The die shows %d, making %d; %d was needed. %s" % [e.die, e.total, e.needed, "It works." if e.passed else "It fails."]
+		"bought":
+			return "Bought %d %s for %d cr." % [e.crates, good(data, e.good), e.cost]
+		"sold":
+			return "Sold %d %s for %d cr." % [e.crates, good(data, e.good), e.got]
+		"borrowed":
+			return "%s lends you %d cr." % [shark(e.shark), e.got]
+		"refinanced":
+			return "%s notices where the money went: %d cr more is owed." % [shark(e.shark), e.extra]
+		"repaid":
+			return "%s is repaid %d cr." % [shark(e.shark), e.cost]
+		"rolled_over":
+			return "%s buys your debts: you owe %d cr." % [shark(e.shark), e.owed]
+		"overdue":
+			return "Late payment to %s: you now owe %d cr, and a collector takes %d crates." % [shark(e.shark), e.owed, e.taken]
+		"assassin":
+			return "An assassin finds you. You are wounded, and laid up." if e.wounded else "An assassin misses you. The crew are shaken."
+		"recycler_failed":
+			return "The water recycler has failed."
+		"seized":
+			return "Customs seize your %s and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
+		"treat":
+			return "You stand the crew a treat."
+		"treat_missed":
+			return "The crew expected a treat. Morale falls."
+		"accident":
+			return "A careless crew: an accident."
+		"patched":
+			return "The recycler is patched. It will not last."
+		"repaired":
+			return "The recycler is repaired."
+		"report":
+			return "Something has happened aboard: see the evidence board."
+	return ""
