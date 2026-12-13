@@ -46,3 +46,5 @@
 | trade-1-log.md | reference | RESULTS-trade-1.md |
 | trade-balance.md | reference | playtest/trade/trade-facilitator.md |
 | RESULTS-trade-jobs.md | plan | tools/money-sim/results.json |
+| plan-vertical-slice.md | plan | design-findings-v0.3.md |
+| design-tech-spike.md | plan | design-draft-tech-and-budget.md |

@@ -296,3 +296,5 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | D8 money rules v2 | BOT-TESTED (`playtest/trade/trade-balance.md`), not played | 2026-12-13 | Easy/medium/hard meet goal 69/52/32%. D8 NOT signed off: slice definition outstanding |
 | D8 trade loop | **PASS** (operator; `playtest/RESULTS-trade-jobs.md`) | 2026-12-13 | Run 1 played; v2 rules bot-tested. Only `plan-vertical-slice.md` is outstanding for D8 |
 | Exception | Money simulator kept in `tools/money-sim/` | 2026-12-13 | Operator approved: a design tool, not game code |
+| D0-D8 | **SIGNED OFF** by the operator, including [PROPOSED] defaults | 2026-12-13 | D5-D7 exist as the play-structure and tech drafts, not the separate files named in section 4. Slice scope: `plan-vertical-slice.md` |
+| Godot trial | PASS, with the model picking only the action (`design-tech-spike.md`) | 2026-12-13 | Godot 4.8. Next: slice feature F1 |

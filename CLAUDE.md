@@ -11,9 +11,9 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 ## 2. Current Status
 
-**Phase: DESIGN ONLY. No code is to be written until design stage D8 is signed off** (see `docs/plan-game-design.md`). **One exception, approved: a throwaway Godot spike (1–2 days) inside D7 to prove UI, headless sim and LLM call.** Discard it afterwards.
+**Phase: BUILDING THE VERTICAL SLICE.** Design stages D0-D8 signed off 2026-12-13. Build one feature at a time from `docs/plan-vertical-slice.md`, each with its own short plan. The Godot trial passed (`docs/design-tech-spike.md`); its code is throwaway.
 
-**Second exception (operator, 2026-12-13):** the money balance simulator is kept in `tools/money-sim/`. A design tool, not game code.
+**Before sign-off (operator, 2026-12-13):** the money balance simulator is kept in `tools/money-sim/`. A design tool, not game code.
 
 **Human-readable overview:** `docs/game-primer.md`.
 
@@ -23,11 +23,11 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 ## 3. Architecture
 
-Not decided. Proposed (unverified): Godot 4 + GDScript, UI-free headless sim core, YAML/JSON content compiled to SQLite, local 4B-class LLM behind a validator. See `docs/design-draft-tech-and-budget.md`.
+Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Still proposed: YAML/JSON content compiled to SQLite, local 4B-class LLM behind a validator. See `docs/design-draft-tech-and-budget.md`.
 
 ## 4. Build and Development Workflow
 
-None yet. After D8, each slice feature gets a plan doc and follows `docs/staged_implementation.md`.
+No build yet. Each slice feature gets a plan doc and follows `docs/staged_implementation.md`.
 
 ## 5. Key Files
 
@@ -50,10 +50,10 @@ None yet. After D8, each slice feature gets a plan doc and follows `docs/staged_
 
 | Issue | Symptom | Status |
 |---|---|---|
-| Attention drivers are still proposals (Moon motive is settled in findings Round 3) | Findings §2 marks them [PROPOSED] | Awaiting operator |
+| Attention drivers are still proposals (Moon motive is settled in findings Round 3) | Findings §2 marks them [PROPOSED] | Accepted at design sign-off |
 | All numbers (prices, spy counts, VRAM, latency) are unverified placeholders | Nothing benchmarked or playtested | Open until D8 / spike |
 | v0.2 docs contain superseded rules (warmth, Truths T1–T6, sister ship survivors, persistence, correspondent player, torpedoes) | Contradictions with findings | Superseded by findings v0.3; originals left intact |
-| To confirm: Command knows the truth but gives the Captain the ordinary-terms brief; mercenary as fifth crew outside the slice | `design-draft-narrative.md` §9, findings R3.7 | Awaiting operator |
+| To confirm: Command knows the truth but gives the Captain the ordinary-terms brief; mercenary as fifth crew outside the slice | `design-draft-narrative.md` §9, findings R3.7 | Accepted at design sign-off |
 
 ## 8. Working Conventions
 
@@ -61,4 +61,4 @@ None yet. After D8, each slice feature gets a plan doc and follows `docs/staged_
 - Dry-run before the first write to any file or database.
 - Keep diffs small.
 - Supersede, don't rewrite, older design docs; record rejected ideas with the mechanism in a sibling doc.
-- No code before D8 sign-off.
+- One slice feature at a time.
