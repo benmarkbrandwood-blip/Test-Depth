@@ -36,6 +36,8 @@ The Design Bible already lists **13 rooms**; the paper plays used a cut-down 7. 
 
 **Fuel pods give fuel a place.** Findings §5.1 already lists Fuel/Charge as a hidden variable. With pods aboard, decide in the trade-loop work whether the player sees it and pays to refuel.
 
+Deck plan: `ship-map.svg`.
+
 ## 2. Logic shared by all seven cases
 
 1. The spy is at every incident. Four incidents, each in a different room that fits the spy's skill.

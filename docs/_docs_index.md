@@ -33,4 +33,6 @@
 | playtest/archive/case-A-v1/RESULTS-play-1.md | plan | playtest/d8-spy-case-B-gm-SPOILERS.md |
 | playtest/RESULTS-play-3.md | plan | design-draft-play-structure.md |
 | design-draft-spy-cases.md | plan | design-draft-play-structure.md |
+| design-draft-economy-careers.md | plan | design-findings-v0.3.md |
+| ship-map.svg | plan | design-draft-spy-cases.md |
 | playtest/archive/case-A2/RESULTS-play-2.md | plan | playtest/d8-spy-case-B-gm-SPOILERS.md |

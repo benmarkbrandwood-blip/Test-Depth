@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" font-family="Helvetica, Arial, sans-serif"><title>Siebenschläfer (VB-7): full deck plan</title><rect width="1400" height="760" fill="#fff"/>
+<text x="700.0" y="42" text-anchor="middle" font-size="28" font-weight="bold">SIEBENSCHLÄFER (VB-7): FULL DECK PLAN</text>
+<text x="700.0" y="68" text-anchor="middle" font-size="15" fill="#444">Draft layout, not to scale. Bow (front) on the left, engines aft.</text>
+<path d="M 30 390 C 30 150 40 88 160 88 L 1340 88 Q 1385 88 1385 140 L 1385 640 Q 1385 692 1340 692 L 160 692 C 40 692 30 630 30 390 Z" fill="#f4f6f8" stroke="#222" stroke-width="4"/>
+<text x="110" y="112" font-size="14" font-weight="bold" fill="#333">UPPER DECK: command</text>
+<rect x="110" y="120" width="245" height="130" rx="4" fill="#e3edf9" stroke="#111" stroke-width="4"/>
+<text x="233" y="160" text-anchor="middle" font-size="16" font-weight="bold">Captain&#x27;s Cabin</text>
+<text x="233" y="208" text-anchor="middle" font-size="12" fill="#333">desk, evidence board</text>
+<text x="118" y="136" font-size="11" fill="#777">15</text>
+<rect x="361" y="120" width="290" height="130" rx="4" fill="#e3edf9" stroke="#111" stroke-width="4"/>
+<text x="506" y="160" text-anchor="middle" font-size="16" font-weight="bold">Control Room</text>
+<text x="506" y="208" text-anchor="middle" font-size="12" fill="#333">command, intercom</text>
+<text x="369" y="136" font-size="11" fill="#777">1</text>
+<rect x="657" y="120" width="245" height="130" rx="4" fill="#e3edf9" stroke="#111" stroke-width="4"/>
+<text x="780" y="160" text-anchor="middle" font-size="16" font-weight="bold">Chart Room</text>
+<text x="780" y="208" text-anchor="middle" font-size="12" fill="#333">lanes, route</text>
+<text x="665" y="136" font-size="11" fill="#777">2</text>
+<rect x="908" y="120" width="223" height="130" rx="4" fill="#e3edf9" stroke="#667" stroke-width="1.5"/>
+<text x="1020" y="160" text-anchor="middle" font-size="16" font-weight="bold">Signals Room</text>
+<text x="1020" y="208" text-anchor="middle" font-size="12" fill="#333">talking outward</text>
+<text x="916" y="136" font-size="11" fill="#777">8</text>
+<rect x="1137" y="120" width="223" height="130" rx="4" fill="#e3edf9" stroke="#667" stroke-width="1.5"/>
+<text x="1249" y="160" text-anchor="middle" font-size="16" font-weight="bold">Sensor Room</text>
+<text x="1249" y="208" text-anchor="middle" font-size="12" fill="#333">listening</text>
+<text x="1145" y="136" font-size="11" fill="#777">18</text>
+<rect x="110" y="260" width="1250" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="735.0" y="282" text-anchor="middle" font-size="13" fill="#333">PASSAGE and ladders between decks</text>
+<text x="110" y="312" font-size="14" font-weight="bold" fill="#333">MIDDLE DECK: living</text>
+<rect x="110" y="320" width="202" height="130" rx="4" fill="#fdf2dc" stroke="#111" stroke-width="4"/>
+<text x="211" y="360" text-anchor="middle" font-size="16" font-weight="bold">Rec Room</text>
+<text x="211" y="408" text-anchor="middle" font-size="12" fill="#333">off-watch</text>
+<text x="118" y="336" font-size="11" fill="#777">14</text>
+<rect x="318" y="320" width="219" height="130" rx="4" fill="#fdf2dc" stroke="#111" stroke-width="4"/>
+<text x="428" y="360" text-anchor="middle" font-size="16" font-weight="bold">Mess &amp; Galley</text>
+<text x="428" y="408" text-anchor="middle" font-size="12" fill="#333">meals, cold locker</text>
+<text x="326" y="336" font-size="11" fill="#777">5</text>
+<rect x="544" y="320" width="219" height="130" rx="4" fill="#fdf2dc" stroke="#111" stroke-width="4"/>
+<text x="653" y="360" text-anchor="middle" font-size="16" font-weight="bold">Bunks</text>
+<text x="653" y="408" text-anchor="middle" font-size="12" fill="#333">lockers, sleep</text>
+<text x="552" y="336" font-size="11" fill="#777">6</text>
+<rect x="769" y="320" width="118" height="130" rx="4" fill="#fdf2dc" stroke="#667" stroke-width="1.5"/>
+<text x="828" y="360" text-anchor="middle" font-size="16" font-weight="bold">Head</text>
+<text x="828" y="408" text-anchor="middle" font-size="12" fill="#333">toilet</text>
+<text x="777" y="336" font-size="11" fill="#777">16</text>
+<rect x="893" y="320" width="152" height="130" rx="4" fill="#fdf2dc" stroke="#667" stroke-width="1.5"/>
+<text x="969" y="360" text-anchor="middle" font-size="16" font-weight="bold">Hygiene Unit</text>
+<text x="969" y="408" text-anchor="middle" font-size="12" fill="#333">showers</text>
+<text x="901" y="336" font-size="11" fill="#777">19</text>
+<rect x="1050" y="320" width="169" height="130" rx="4" fill="#fdf2dc" stroke="#667" stroke-width="1.5"/>
+<text x="1135" y="360" text-anchor="middle" font-size="16" font-weight="bold">Sick Bay</text>
+<text x="1135" y="408" text-anchor="middle" font-size="12" fill="#333">treatment</text>
+<text x="1058" y="336" font-size="11" fill="#777">7</text>
+<rect x="1225" y="320" width="135" height="130" rx="4" fill="#fdf2dc" stroke="#667" stroke-width="1.5"/>
+<text x="1293" y="360" text-anchor="middle" font-size="16" font-weight="bold">Brig</text>
+<text x="1293" y="408" text-anchor="middle" font-size="12" fill="#333">holding</text>
+<text x="1233" y="336" font-size="11" fill="#777">17</text>
+<rect x="110" y="460" width="1250" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="735.0" y="482" text-anchor="middle" font-size="13" fill="#333">PASSAGE and ladders between decks</text>
+<text x="110" y="512" font-size="14" font-weight="bold" fill="#333">LOWER DECK: engineering and stores</text>
+<rect x="110" y="520" width="120" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="170" y="560" text-anchor="middle" font-size="16" font-weight="bold">Boat Bay</text>
+<text x="170" y="608" text-anchor="middle" font-size="12" fill="#333">tender, airlock</text>
+<text x="118" y="536" font-size="11" fill="#777">12</text>
+<rect x="236" y="520" width="132" height="130" rx="4" fill="#fbe3e0" stroke="#111" stroke-width="4"/>
+<text x="301" y="560" text-anchor="middle" font-size="16" font-weight="bold">Cargo Hold</text>
+<text x="301" y="608" text-anchor="middle" font-size="12" fill="#333">freight, void</text>
+<text x="244" y="536" font-size="11" fill="#777">9</text>
+<rect x="373" y="520" width="132" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="439" y="560" text-anchor="middle" font-size="16" font-weight="bold">Workshop &amp;</text>
+<text x="439" y="579" text-anchor="middle" font-size="16" font-weight="bold">Stores</text>
+<text x="439" y="608" text-anchor="middle" font-size="12" fill="#333">parts, armoury</text>
+<text x="381" y="536" font-size="11" fill="#777">10</text>
+<rect x="511" y="520" width="120" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="571" y="560" text-anchor="middle" font-size="16" font-weight="bold">Water</text>
+<text x="571" y="579" text-anchor="middle" font-size="16" font-weight="bold">Recycling</text>
+<text x="571" y="608" text-anchor="middle" font-size="12" fill="#333">water loop</text>
+<text x="519" y="536" font-size="11" fill="#777">20</text>
+<rect x="636" y="520" width="108" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="690" y="560" text-anchor="middle" font-size="16" font-weight="bold">Life</text>
+<text x="690" y="579" text-anchor="middle" font-size="16" font-weight="bold">Support</text>
+<text x="690" y="608" text-anchor="middle" font-size="12" fill="#333">air</text>
+<text x="644" y="536" font-size="11" fill="#777">21</text>
+<rect x="750" y="520" width="108" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="804" y="560" text-anchor="middle" font-size="16" font-weight="bold">Lung</text>
+<text x="804" y="608" text-anchor="middle" font-size="12" fill="#333">heat</text>
+<text x="758" y="536" font-size="11" fill="#777">4</text>
+<rect x="864" y="520" width="108" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="917" y="560" text-anchor="middle" font-size="16" font-weight="bold">Core</text>
+<text x="917" y="579" text-anchor="middle" font-size="16" font-weight="bold">Locker</text>
+<text x="917" y="608" text-anchor="middle" font-size="12" fill="#333">Ship Mind</text>
+<text x="872" y="536" font-size="11" fill="#777">11</text>
+<rect x="977" y="520" width="144" height="130" rx="4" fill="#fbe3e0" stroke="#111" stroke-width="4"/>
+<text x="1049" y="560" text-anchor="middle" font-size="16" font-weight="bold">Keel</text>
+<text x="1049" y="608" text-anchor="middle" font-size="12" fill="#333">drive core</text>
+<text x="985" y="536" font-size="11" fill="#777">3</text>
+<rect x="1127" y="520" width="108" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="1181" y="560" text-anchor="middle" font-size="16" font-weight="bold">Fuel Pods</text>
+<text x="1181" y="608" text-anchor="middle" font-size="12" fill="#333">thrust fuel</text>
+<text x="1135" y="536" font-size="11" fill="#777">22</text>
+<rect x="1240" y="520" width="120" height="130" rx="4" fill="#fbe3e0" stroke="#667" stroke-width="1.5"/>
+<text x="1300" y="560" text-anchor="middle" font-size="16" font-weight="bold">Aft</text>
+<text x="1300" y="579" text-anchor="middle" font-size="16" font-weight="bold">Compartment</text>
+<text x="1300" y="608" text-anchor="middle" font-size="12" fill="#333">opens by story</text>
+<text x="1248" y="536" font-size="11" fill="#777">13</text>
+<rect x="110" y="712" width="22" height="14" fill="#fff" stroke="#111" stroke-width="4"/><text x="142" y="724" font-size="14">Thick border: the 8 rooms proposed for the first slice. Numbers match the room table in design-draft-spy-cases.md.</text></svg>
