@@ -2,7 +2,7 @@
   <title>Siebenschläfer (VB-7): paper-playtest deck plan</title>
   <rect width="960" height="570" fill="#ffffff"/>
   <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="bold">SIEBENSCHLÄFER (VB-7): DECK PLAN</text>
-  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#444">Test layout for the paper game. Not to scale. Bow (front) is on the left. Power draw is logged for every room.</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#444">Test layout for the paper game. Not to scale. Bow (front) is on the left.</text>
 
   <!-- hull -->
   <path d="M 40 300 C 40 190 130 110 250 110 L 860 110 Q 920 110 920 170 L 920 430 Q 920 490 860 490 L 250 490 C 130 490 40 410 40 300 Z"

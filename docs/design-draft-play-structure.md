@@ -217,6 +217,17 @@ Per Bible §9.3 (flee in the boat, hostage, attack, plead, last sabotage), chose
 - **Paper playtest (D8):** a friend plays the case from a deck of cards (cards = traces) with you as game master. Success: solvable in 30–45 minutes, with at least one wrong-accusation temptation and no "unfair" moments.
 - *Unverified:* every number above (k, trace counts, watches) is a starting guess.
 
+### 9.8 Players who skip early incidents (2026-12-13, adds to 9.4)
+Running the ship will take the Captain's actions, so a player may miss or ignore the first incidents while learning the ship. The generator must therefore guarantee: (1) the **later** incidents alone identify the spy; (2) dropping **any one** incident still identifies the spy; (3) the first two incidents alone do **not**; (4) early evidence stays readable later. Note how paper Case B meets this only after Play 3. The validator and detective-bot in 9.7 should assert these and measure the path for a player who starts at incident 3.
+
+### 9.9 Settled by the D8 paper plays (2026-12-13)
+- **All ship records exist in the game**, including power draw, heat sensor, intercom and Control watch logs, which paper Case B left out (operator decision). A player **may waste attempts** reading records that show nothing useful. The ship may record these all the time; to be decided later.
+- The generator must give those records real entries, so that a wasted read is a plausible one.
+- Evidence board: its own screen, reachable from the menu, later reused for other plot threads. Confronting with a card must be a visible action.
+- Refusal to speak should be a reachable outcome of searching.
+- Some incidents are discovered by the Captain, not reported by crew.
+- Full list and limits of the evidence: `playtest/RESULTS-play-3.md`.
+
 ---
 
 ## 10. Failure modes I am watching
