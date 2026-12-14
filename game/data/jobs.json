@@ -120,6 +120,7 @@
  },
  {
   "id": "j05",
+  "faction_job": true,
   "from_port": "greenreach",
   "to_port": "saltmere",
   "type": "rescue",
@@ -189,6 +190,7 @@
  },
  {
   "id": "j08",
+  "faction_job": true,
   "from_port": "kilnholm",
   "to_port": "greenreach",
   "type": "espionage",

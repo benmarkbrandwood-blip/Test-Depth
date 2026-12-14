@@ -58,13 +58,32 @@ static func travel(game, to: Variant) -> String:
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
 	Money.pay(game, cost)
-	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY}
+	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}
 	if game.dive_in > 0:
 		game.dive_in -= 1
 		if game.dive_in == 0:      # halfway there
 			game.voyage["hunter"] = game.watch + days * game.WATCHES_PER_DAY / 2
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
+
+
+# The last day on which the job in hand can still be delivered.
+static func last_day(game) -> int:
+	return game.job.day + game.data.jobs[game.job.id].days_allowed + game.data.rules.job_grace_days
+
+
+static func forfeit_cost(data, id: String) -> int:
+	return data.rules.faction_forfeit_standing if data.jobs[id].get("faction_job", false) else data.rules.forfeit_standing
+
+
+# Too late: the job is gone, its cargo is taken off the books, and its faction remembers.
+static func expire(game) -> void:
+	if game.job.is_empty() or not game.deciding.is_empty() or game.day() <= last_day(game):
+		return
+	var id: String = game.job.id
+	game.change_standing({game.data.ports[game.data.jobs[id].from_port].faction: -forfeit_cost(game.data, id)})
+	game.job = {}
+	game.events.append({"kind": "forfeited", "job": id})
 
 
 # Runs once, when the clock reaches the arrival watch.

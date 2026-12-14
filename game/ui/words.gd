@@ -4,6 +4,15 @@ extends RefCounted
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace"}
 
 
+static func days(n: int) -> String:
+	return "1 day" if n == 1 else "%d days" % n
+
+
+static func places(data, ids: Array) -> String:
+	var names: Array = ids.map(func(p): return data.ports[p].name)
+	return names[0] if names.size() == 1 else "%s or %s" % [", ".join(names.slice(0, -1)), names[-1]]
+
+
 static func crew(data, id: String) -> String:
 	return "the Captain" if id == "captain" else data.crew[id].name.get_slice(" ", 1)
 
@@ -234,6 +243,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Customs seize your %s and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
 		"treat":
 			return "You give the crew a night on the town."
+		"forfeited":
+			return "The job %s is forfeit: its cargo is taken back, and %s think less of you." % [job(data, e.job), faction(data.ports[data.jobs[e.job].from_port].faction)]
 		"treat_missed":
 			return "The crew expected a night on the town. Morale falls."
 		"accident":

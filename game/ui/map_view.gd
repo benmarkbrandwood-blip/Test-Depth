@@ -1,18 +1,45 @@
-# The six ports. Clicking one picks it.
+# The six ports, the ship on its way, and dots for the job and the debts. Clicking a port picks it.
 extends Control
 
 signal picked(port: String)
 
+const Jobs = preload("res://core/jobs.gd")
+
 const SPOTS := {"haven": Vector2(300, 200), "greenreach": Vector2(120, 80), "kilnholm": Vector2(470, 80),
 	"rafe": Vector2(540, 290), "saltmere": Vector2(100, 320), "sanctum": Vector2(330, 370)}
+const JOB := Color(1.0, 0.6, 0.15)
+const DEBT := Color(0.95, 0.3, 0.3)
 
 var data
+var game
 var at := ""
 var chosen := ""
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(620, 420)
+
+
+# What to flag: {port, text, colour}. The job where it is going; each debt wherever it can be paid.
+func marks() -> Array:
+	var out: Array = []
+	if not game.job.is_empty():
+		var left: int = Jobs.last_day(game) - game.day()
+		out.append({"port": data.jobs[game.job.id].to_port, "text": "job %dd" % left, "colour": JOB})
+	for who in game.debts:
+		var left: int = game.debts[who].due - game.day()
+		for port in data.rules.repay_at[who]:
+			out.append({"port": port, "text": "%s %dd" % [who.capitalize(), left], "colour": DEBT})
+	return out
+
+
+# Where the ship is drawn: along the way, by the share of the journey gone.
+func ship_at() -> Vector2:
+	var voyage: Dictionary = game.voyage
+	if voyage.is_empty() or not voyage.has("from") or voyage.to == game.port:
+		return SPOTS[game.port]
+	var share: float = float(game.watch - voyage.left) / float(voyage.arrive - voyage.left)
+	return SPOTS[voyage.from].lerp(SPOTS[voyage.to], clampf(share, 0.0, 1.0))
 
 
 func _draw() -> void:
@@ -22,9 +49,18 @@ func _draw() -> void:
 			draw_line(SPOTS[at], SPOTS[p], Color(0.3, 0.35, 0.45), 1.5)
 			draw_string(font, SPOTS[at].lerp(SPOTS[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
+	var stacked := {}
 	for p in SPOTS:
 		draw_circle(SPOTS[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
 		draw_string(font, SPOTS[p] + Vector2(-36, 34), data.ports[p].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
+	for mark in marks():
+		var row: int = stacked.get(mark.port, 0)
+		stacked[mark.port] = row + 1
+		var spot: Vector2 = SPOTS[mark.port] + Vector2(22, -12 + row * 16)
+		draw_circle(spot, 5.0, mark.colour)
+		draw_string(font, spot + Vector2(9, 5), mark.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, mark.colour)
+	var ship := ship_at()
+	draw_colored_polygon(PackedVector2Array([ship + Vector2(0, -11), ship + Vector2(9, 8), ship + Vector2(-9, 8)]), Color.WHITE)
 
 
 func _gui_input(event: InputEvent) -> void:

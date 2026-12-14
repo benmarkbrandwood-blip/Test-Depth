@@ -61,3 +61,4 @@
 | skill-alternate-wording.md | skill | tools/wording/make_wordings.py, game/data/narration.json |
 | game-slice-test-plan.md | plan | docs/plan-vertical-slice.md, game/core/spy_case.gd |
 | plan-g1-screens.md | plan | docs/game-slice-test-plan.md, game/ui/main.gd, game/ui/pages.gd |
+| plan-g2-map.md | plan | game/core/jobs.gd, game/core/money.gd, game/ui/map_view.gd |

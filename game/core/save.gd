@@ -4,7 +4,7 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 6
+const VERSION := 7
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending"]
@@ -70,8 +70,8 @@ static func from_text(text: String, data) -> Dictionary:
 	if not state.get("history") is Array or not state.get("rng") is Dictionary:
 		return _refuse("the save file is damaged")
 	for key in TABLES:
-		var text_field: String = {"job": "id", "voyage": "to"}.get(key, "")
-		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_field):
+		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from"]}.get(key, [])
+		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
 			return _refuse("the save file is damaged: " + key)
 	if not state.get("notes") is Array or not state.notes.all(func(n): return _good_note(n, data)):
 		return _refuse("the save file is damaged: notes")
@@ -87,7 +87,8 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: job")
 	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and data.jobs[state.job.id].has("decision")):
 		return _refuse("the save file is damaged: decision")
-	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch):
+	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch
+			and (not state.voyage.has("from") or (data.ports.has(state.voyage.from) and state.voyage.has("left")))):
 		return _refuse("the save file is damaged: voyage")
 	for key in ["taken", "pay_percent"]:
 		if state[key].keys().any(func(id): return not data.jobs.has(id)):
@@ -161,10 +162,10 @@ static func _good_note(note: Variant, data) -> bool:
 	return not note.has("room") or data.rooms.has(note.room)
 
 
-# Whole numbers all the way down, apart from the one named text field.
-static func _all_numbers(table: Dictionary, except: String) -> bool:
-	return table.keys().all(func(k): return k == except or table[k] is int \
-		or (table[k] is Dictionary and _all_numbers(table[k], "")))
+# Whole numbers all the way down, apart from the named text fields.
+static func _all_numbers(table: Dictionary, except: Array) -> bool:
+	return table.keys().all(func(k): return k in except or table[k] is int \
+		or (table[k] is Dictionary and _all_numbers(table[k], [])))
 
 
 # The first of the trade, debt and ship tables that makes no sense, or "".

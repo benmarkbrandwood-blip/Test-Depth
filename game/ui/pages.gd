@@ -8,6 +8,7 @@ const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
+const Money = preload("res://core/money.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const DeckView = preload("deck_view.gd")
@@ -194,7 +195,7 @@ static func _port(ui, page: Node) -> void:
 	_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
-		_text(page, "In hand: %s, %d crates, due by day %d." % [Words.job(data, game.job.id), entry.crates, game.job.day + entry.days_allowed])
+		_text(page, "In hand: %s, %d crates. %s" % [Words.job(data, game.job.id), entry.crates, due_text(game)])
 	if not game.deciding.is_empty():
 		_choice(ui, page)
 		return
@@ -212,6 +213,9 @@ static func _port(ui, page: Node) -> void:
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
+		if offer.get("faction_job", false):
+			var owner: String = Words.faction(data.ports[offer.from_port].faction)
+			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
 	if game.fault.broken or game.fault.patched:
 		_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"), true)
@@ -220,6 +224,14 @@ static func _port(ui, page: Node) -> void:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
 		if game.port == data.rules.repair_port:
 			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+
+
+# When the job in hand falls due, and when it is lost.
+static func due_text(game) -> String:
+	var due: int = game.job.day + game.data.jobs[game.job.id].days_allowed
+	var left: int = Jobs.last_day(game) - game.day()
+	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game), Words.days(left)]
+	return "Due by day %d, then paid less for each day late; %s." % [due, lost]
 
 
 static func _vacancy(ui, page: Node) -> void:
@@ -345,10 +357,21 @@ static func _map(ui, page: Node) -> void:
 	var view := MapView.new()
 	view.name = "Map"
 	view.data = ui.data
+	view.game = game
 	view.at = game.port
 	view.chosen = ui.port_pick
 	view.picked.connect(func(p): ui.look_at("port_pick", p))
 	page.add_child(view)
+	_course(ui, page)
+	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid.")
+	if not game.job.is_empty():
+		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
+	for who in game.debts:
+		_text(page, "%s: %d cr by day %d, paid at %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, Words.places(ui.data, ui.data.rules.repay_at[who])])
+
+
+static func _course(ui, page: Node) -> void:
+	var game = ui.game
 	var row := _row(page)
 	for place in ui.data.ports:
 		if place != game.port:
@@ -414,13 +437,13 @@ static func _money(ui, page: Node) -> void:
 		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]
 		if game.debts.has(who):
 			row_text = "You owe %s %d cr by day %d." % [Words.shark(who), game.debts[who].owed, game.debts[who].due]
-		_text(page, row_text)
+		_text(page, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
 		if not trading:
 			continue
 		var row := _row(page)
 		if not game.debts.has(who):
 			_chip(ui, row, "Borrow", {"type": "borrow", "shark": who})
-		elif game.cash >= game.debts[who].owed:
+		elif game.cash >= game.debts[who].owed and Money.paid_here(game, who):
 			_chip(ui, row, "Repay: leaves %d cr; cheapest journey %d cr" % [game.cash - game.debts[who].owed, cheapest], {"type": "repay", "shark": who})
 	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
@@ -582,7 +605,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
 	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
 	_text(page, "The ship", true)
-	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). The crew must be paid, and a night on the town when in dock will improve morale.")
+	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
 	_text(page, "The Ship map shows each room and what it records. Notes keeps your own notes on this game.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")

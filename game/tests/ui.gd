@@ -206,6 +206,39 @@ func screens() -> void:
 	check(ui.jottings == "Teller: coin?", "and the first keeps its notes")
 
 
+# The map flags the job and the debts, and carries the ship along.
+func map_marks() -> void:
+	ui.start(6)
+	ui.game.dive_in = 0
+	ui.game.fault["in"] = 0
+	ui.act({"type": "accept", "job": "j01"})
+	ui.act({"type": "borrow", "shark": "vell"})
+	ui.look_at("tab", "Map")
+	await process_frame
+	var view := ui.find_child("Map", true, false) as Control
+	var flagged: Array = view.marks().map(func(m): return "%s:%s" % [m.port, m.text])
+	check(flagged == ["greenreach:job 8d", "haven:Vell 8d", "rafe:Vell 8d", "kilnholm:Vell 8d"] or flagged == ["greenreach:job 8d", "haven:Vell 8d", "kilnholm:Vell 8d", "rafe:Vell 8d"], "dots: %s" % [flagged])
+	check(view.ship_at() == view.SPOTS.haven, "in port")
+	check(_on_screen(ui, "lost after day 9") and _on_screen(ui, "paid at Haven, Rafe or Kilnholm") or _on_screen(ui, "paid at Haven, Kilnholm or Rafe"), "said in words too")
+	ui.act({"type": "travel", "to": "greenreach"})
+	ui.act({"type": "wait", "watches": 2})
+	ui.look_at("tab", "Map")
+	await process_frame
+	view = ui.find_child("Map", true, false) as Control
+	check(view.ship_at().is_equal_approx(view.SPOTS.haven.lerp(view.SPOTS.greenreach, 0.25)), "a quarter of the way: %s" % view.ship_at())
+	ui.game.lay_up(1)
+	ui.game.voyage = {"to": ui.game.port, "arrive": ui.game.watch + 4}
+	check(view.ship_at() == view.SPOTS[ui.game.port], "laid over in port")
+
+	ui.start(6)                                      # nothing is offered for repayment in the wrong place
+	ui.game.dive_in = 0
+	ui.act({"type": "borrow", "shark": "vell"})
+	ui.game.port = "greenreach"
+	ui.look_at("tab", "Money")
+	await process_frame
+	check(chips(ui, []).all(func(c): return c.get_meta("action").type != "repay") and _on_screen(ui, "Takes payment only at"), "not payable here")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -605,6 +638,7 @@ func _run() -> void:
 	await typed_orders()
 	await new_player()
 	await screens()
+	await map_marks()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

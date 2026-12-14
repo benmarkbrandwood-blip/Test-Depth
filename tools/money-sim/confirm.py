@@ -5,6 +5,9 @@ def P(c): return dict(comforts=c,tools=c+500,engine=c+1500)
 PRESET={"easy":dict(wage=60,fuel=.6,moor=.6,pay=1.0,gap=1.0,start=1800,luck=1,upg=1,prices=P(2000)),
         "medium":dict(wage=70,fuel=.7,moor=.7,pay=1.0,gap=1.0,start=1500,luck=0,upg=1,prices=P(2200)),
         "hard":dict(wage=80,fuel=.8,moor=.8,pay=1.0,gap=1.0,start=1200,luck=-1,upg=1,prices=P(2600))}
+# The video game's rules (the paper kit has neither): where each lender is paid, and days late before a job is lost.
+REPAY_AT=dict(Vell=["Haven","Kilnholm","Rafe"],Dace=["Haven","Greenreach","Saltmere"])
+for _p in PRESET.values(): _p.update(repay_at=REPAY_AT,grace=3)
 def point(n): o,c=run(PRESET[n],4000); return n,o,c
 if __name__=="__main__":
     with Pool(3) as p: res=p.map(point,list(PRESET))

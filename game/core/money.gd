@@ -57,9 +57,16 @@ static func borrow(game, who: Variant) -> String:
 	return ""
 
 
+# Each lender takes payment only in certain places. Borrowing and rolling over work anywhere.
+static func paid_here(game, who: String) -> bool:
+	return game.port in game.data.rules.repay_at[who]
+
+
 static func repay(game, who: Variant) -> String:
 	if not game.debts.has(who):
 		return "you owe them nothing"
+	if not paid_here(game, who):
+		return "they are not paid here"
 	var owed: int = game.debts[who].owed
 	if game.cash < owed:
 		return "not enough cash"

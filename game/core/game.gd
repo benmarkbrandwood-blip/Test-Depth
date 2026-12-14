@@ -162,7 +162,7 @@ func _moves() -> Array:
 	for who in data.rules.sharks:
 		if not debts.has(who):
 			out.append({"type": "borrow", "shark": who})
-		elif cash >= debts[who].owed:
+		elif cash >= debts[who].owed and Money.paid_here(self, who):
 			out.append({"type": "repay", "shark": who})
 	if not debts.is_empty() and visit.rolled == 0:
 		out.append({"type": "rollover"})
@@ -204,6 +204,7 @@ func apply(action: Dictionary) -> String:
 				if voyage.has("hunter"):      # the wait is cut short; refusing would warn of the hunter
 					watches = mini(watches, voyage.hunter - watch)
 				watch += watches
+				Jobs.expire(self)       # before any arrival: too late is too late
 				if under_way:
 					if voyage.has("hunter") and watch == voyage.hunter:
 						voyage.erase("hunter")
@@ -245,6 +246,7 @@ func apply(action: Dictionary) -> String:
 	if why != "":
 		events = happened
 		return why
+	Jobs.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)

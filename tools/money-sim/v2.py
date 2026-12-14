@@ -138,7 +138,7 @@ class Game:
         for who in list(s.debt):
             amt=s.debt[who][0]; reserve={"careful":300,"spender":100,"debtor":99999,"gambler":1200}.get(k,400)
             want=R.random()<.3 if k=="random" else s.cash>=amt+reserve
-            if want and s.cash>=amt: s.cash-=amt; del s.debt[who]; s.hit("loan repaid")
+            if want and s.cash>=amt and s.at in s.c.get('repay_at',{}).get(who,[s.at]): s.cash-=amt; del s.debt[who]; s.hit("loan repaid")
         if s.debt and min(v[1] for v in s.debt.values())-s.d<=3:
             owed=sum(v[0] for v in s.debt.values())
             if k in("debtor","gambler") or (k=="sharp" and s.cash<owed) or (k=="random" and R.random()<.2): s.rollover()
@@ -184,7 +184,9 @@ class Game:
                         if k=="loyalist": jp+=200
                     explore=0 if to in s.known else {"trader":200,"sharp":150,"gambler":100}.get(k,60)
                     wt={"trader":1.8,"jobber":0}.get(k,1)
-                    opts.append(((jp+wt*prof+held+explore-cost)/n+R.uniform(-50,50),to,j,lst))
+                    # head for a place where a debt that falls due soon can be paid
+                    pull=sum(v[0]*.25 for w,v in s.debt.items() if v[1]-s.d<=6 and s.cash>=v[0] and to in s.c.get('repay_at',{}).get(w,[]))
+                    opts.append(((jp+wt*prof+held+explore+pull-cost)/n+R.uniform(-50,50),to,j,lst))
             opts.sort(key=lambda o:-o[0]); pick=R.randint(1,min(2,len(opts)-1)) if R.random()<SLIP else 0
             _,to,j,lst=opts[pick]
         s.buy_goods(lst)
@@ -224,7 +226,8 @@ class Game:
         if to=="Rafe" and el is not None and s.die()<3: del s.cargo[el]; s.pay(300); s.hit("cargo seized")
         if j:
             late=max(0,(s.d-old)-j[4]); keep=max(0,1-.1*late)
-            if j[0] in D:
+            if 'grace' in s.c and late>s.c['grace']: s.addst({STAND[j[1]]:-1}); s.hit("job forfeit")
+            elif j[0] in D:
                 opts=D[j[0]][1]; o=max(opts,key=s.value)
                 mode=s.c.get('choice')
                 if mode=='bold': o=max(opts,key=lambda o:(o[2]>0,o[1]))
@@ -269,7 +272,7 @@ class Game:
         while s.d<=END: s.turn()
         s.look(); s.sell_here(final=True)
         for who in list(s.debt):
-            if s.cash>=s.debt[who][0] and s.style!="random": s.cash-=s.debt[who][0]; del s.debt[who]
+            if s.cash>=s.debt[who][0] and s.style!="random" and s.at in s.c.get('repay_at',{}).get(who,[s.at]): s.cash-=s.debt[who][0]; del s.debt[who]
         owe=sum(v[0] for v in s.debt.values()); stock=int(sum(n*c for n,c in s.cargo.values()))
         s.morale=max(0,min(5,s.morale))
         return dict(net=s.cash+stock-owe,borrowed=s.borrowed,morale=s.morale,

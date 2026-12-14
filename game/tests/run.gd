@@ -57,6 +57,8 @@ func _init() -> void:
 		test_risk_and_choice_pay()
 		test_market()
 		test_sharks()
+		test_forfeit()
+		test_repay_places()
 		test_wound_and_choice()
 		test_notes()
 		test_trust_and_records()
@@ -167,7 +169,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 6", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 7", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -181,10 +183,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v6.json")
-	check(Save.to_text(game) == golden, "saving matches the version 6 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v7.json")
+	check(Save.to_text(game) == golden, "saving matches the version 7 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 6 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 7 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -694,19 +696,19 @@ func test_sharks() -> void:
 
 	game = fresh()                                  # borrowing from one to pay the other, both orders
 	game.apply({"type": "borrow", "shark": "vell"})
-	sail(game, "greenreach")
+	sail(game, "rafe")
 	game.apply({"type": "borrow", "shark": "dace"})
 	game.apply({"type": "repay", "shark": "vell"})
 	check(game.debts.dace.owed == 1760, "borrow then repay costs the rollover: %d" % game.debts.dace.owed)
 	game = fresh()
 	game.apply({"type": "borrow", "shark": "vell"})
-	sail(game, "greenreach")
+	sail(game, "rafe")
 	game.apply({"type": "repay", "shark": "vell"})
 	game.apply({"type": "borrow", "shark": "dace"})
 	check(game.debts.dace.owed == 1760, "repay then borrow costs it too: %d" % game.debts.dace.owed)
 	game = fresh()
 	game.apply({"type": "borrow", "shark": "vell"})
-	sail(game, "greenreach")
+	sail(game, "rafe")
 	game.apply({"type": "repay", "shark": "vell"})
 	sail(game, "haven")
 	game.apply({"type": "borrow", "shark": "dace"})
@@ -737,6 +739,52 @@ func test_sharks() -> void:
 
 
 # Wounded on arrival while a choice is waiting.
+func test_forfeit() -> void:
+	var grace: int = data.rules.job_grace_days
+	for id in ["j01", "j05"]:                       # an ordinary job, and one for a faction itself
+		var from: String = data.jobs[id].from_port
+		var faction: String = data.ports[from].faction
+		var cost: int = 2 if id == "j05" else 1
+		var game = fresh()
+		game.port = from
+		check(game.apply({"type": "accept", "job": id}) == "", "take " + id)
+		var last: int = game.job.day + data.jobs[id].days_allowed + grace
+		game.apply({"type": "wait", "watches": (last - 1) * 4 - game.watch + 3})
+		check(game.day() == last and not game.job.is_empty() and game.standing[faction] == 0, "still in hand on the last day")
+		game.apply({"type": "wait", "watches": 1})
+		check(game.job.is_empty() and game.standing[faction] == -cost and game.events.any(func(e): return e.kind == "forfeited"), "%s lost the morning after: %d" % [id, game.standing[faction]])
+		check(Market.space(game) == data.rules.hold_crates, "and its crates with it")
+		check(Jobs.offers(game).is_empty() == (cost == 2), "a faction lost shuts its door")
+
+	var late = fresh()                              # arriving too late pays nothing and asks nothing
+	late.apply({"type": "accept", "job": "j02"})
+	late.apply({"type": "wait", "watches": (1 + data.jobs.j02.days_allowed + grace - 1) * 4 - late.watch})
+	var cash: int = late.cash
+	sail(late, "kilnholm")
+	check(late.job.is_empty() and late.deciding.is_empty() and late.cash < cash, "no pay, no choice")
+
+	var shut = fresh()                              # Kilnholm closed: repairs and repayment still work
+	shut.standing.consortium = -2
+	shut.fault = {"broken": true, "patched": false, "in": 0}
+	shut.apply({"type": "borrow", "shark": "vell"})
+	sail(shut, "kilnholm")
+	check(shut.apply({"type": "repair"}) == "" and shut.apply({"type": "repay", "shark": "vell"}) == "", "no dead end")
+
+
+func test_repay_places() -> void:
+	for who in data.rules.sharks:
+		for place in data.ports:
+			var game = fresh()
+			game.apply({"type": "borrow", "shark": who})
+			game.port = place
+			var here: bool = place in data.rules.repay_at[who]
+			check(game.legal_actions().has({"type": "repay", "shark": who}) == here, "%s offered at %s: %s" % [who, place, here])
+			check((game.apply({"type": "repay", "shark": who}) == "") == here, "%s paid at %s: %s" % [who, place, here])
+	var lone = fresh()                              # borrowing and rolling over work anywhere
+	lone.port = "sanctum"
+	check(lone.apply({"type": "borrow", "shark": "dace"}) == "" and lone.apply({"type": "rollover"}) == "", "anywhere")
+
+
 func test_wound_and_choice() -> void:
 	var found := 0
 	for s in 600:
