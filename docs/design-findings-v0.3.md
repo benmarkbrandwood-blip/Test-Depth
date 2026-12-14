@@ -251,3 +251,12 @@ I recommend keeping "thousands" as the long-term architecture and growing throug
 | F7 | Mercenary: a named seventh or eighth crew member hired in Act I or Sandbox? | Hired in Sandbox; a recurring face |
 | F8 | After the true ending, does a free sandbox continue? | Yes |
 | F9 | The Harmonic needs how many "chord" worlds (a count to design the campaign)? | 7 |
+
+## Operator notes (2026-12-14)
+- **This is a star ship.** It has submarine likenesses (subspace, surfacing, silent running), but there is no shore: only planets, space stations, relics and other ships. Game text avoids sea words.
+- **The full game opens at the station:** the experimental ship production station in an asteroid field is attacked and destroyed with every sister ship. Command sends the Captain to blend in and find out about the enemy controlling the other space nations, and says a spy may be aboard. The slice tells this as text on its opening screen; the playable opening (primer: Yard Night, the Event, the Escape, the Note) is not built.
+- **Finding the spy is one section of the whole game**, its first stage.
+- A wrong accusation does not end the game.
+- Narration rewording by the model is to be tested, and put into the game if it passes (`plan-f10-rewording.md`).
+- Typed orders wait for a press (or Enter), and the model may take up to 5 seconds.
+- **Sea words still in the design docs**, to replace when that content is built: Boat Bay, "the one boat left", slips, Halden Straits, convoy, "yard" (say station). Kept in the game on purpose: dive, surface, silent running, watch, Keel, hold, the title Test Depth, and the faction names Free Ports and Tidal Reach.

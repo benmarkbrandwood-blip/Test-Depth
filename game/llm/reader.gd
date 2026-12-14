@@ -8,7 +8,7 @@ const Market = preload("res://core/market.gd")
 const Verdict = preload("res://core/verdict.gd")
 
 const VERBS := {
-	"travel": "fly, sail or set course to a port",
+	"travel": "fly or set course to a destination",
 	"wait": "let time pass, rest, wait",
 	"accept": "take a job or contract",
 	"choose": "pick an option in a choice that is waiting",
@@ -39,7 +39,7 @@ const ORDERS := {
 	"drift": "move away slowly, creep off",
 	"vent": "release heat, cool the ship",
 }
-# Without examples the model answers in its own words ("sail") instead of the list's.
+# Without examples the model answers in its own words ("fly") instead of the list's.
 const EXAMPLES := [["take us to Haven", "travel"], ["sit here a while", "wait"], ["that job will do", "accept"],
 	["number two", "choose"], ["we could use some water", "buy"], ["shift those crates of parts", "sell"],
 	["Vell can lend us some", "borrow"], ["square things with Dace", "repay"], ["one lender for all we owe", "rollover"],

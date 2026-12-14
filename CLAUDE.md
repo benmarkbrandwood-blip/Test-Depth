@@ -23,7 +23,7 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 ## 3. Architecture
 
-Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Data is JSON in `game/data/`, read directly (SQLite deferred). Code is in `game/core/`. The local model (`qwen3:4b-instruct` via Ollama) only picks an order word in the slice; none of its text is shown. Rewording (below, "the model only rewords") is not built and is open for the operator. Live check, not in the tests: `game/tests/llm_live.gd`. See `docs/design-draft-tech-and-budget.md`.
+Engine: Godot 4.8 + GDScript with a UI-free headless core (trial passed). The model picks only the action in an order; code finds the target. Data is JSON in `game/data/`, read directly (SQLite deferred). Code is in `game/core/`. The local model (`qwen3:4b-instruct` via Ollama) only picks an order word in the slice; none of its text is shown. Narration has other wordings written by the model ahead of time and checked by hand (`game/data/narration.json`); live rewording was rejected on test (`docs/plan-f10-rewording.md`). Live check, not in the tests: `game/tests/llm_live.gd`. See `docs/design-draft-tech-and-budget.md`.
 
 ## 4. Build and Development Workflow
 

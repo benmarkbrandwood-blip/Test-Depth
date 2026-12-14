@@ -78,7 +78,7 @@ static func patch(game) -> String:
 
 static func repair(game) -> String:
 	if game.port != game.data.rules.repair_port:
-		return "this port cannot do it"
+		return "no one here can do that"
 	if not (game.fault.broken or game.fault.patched):
 		return "nothing needs repair"
 	game.fault = {"broken": 0, "patched": 0, "in": 0}

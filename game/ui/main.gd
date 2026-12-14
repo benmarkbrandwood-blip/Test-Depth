@@ -11,13 +11,13 @@ const Verdict = preload("res://core/verdict.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 
-const TABS := ["Port", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log", "Help"]
+const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log", "Help"]
 const SLOTS := 3
 
 var data = GameData.new()
 var game = null
 var save_dir := "user://"
-var tab := "Port"
+var tab := "Dock"
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var room_pick := "control"
@@ -29,6 +29,7 @@ var _shown := ""              # the tab last drawn, to keep its scroll place
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
+var intro := false            # the opening story is up
 var _asked := 0               # a reply is stale once this moves on
 
 
@@ -56,11 +57,12 @@ func _ready() -> void:
 
 func start(seed_number: int) -> void:
 	_forget()
+	intro = false
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
 	_note_play("new game")
-	tab = "Port"
+	tab = "Dock"
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
 	refresh()
 
@@ -73,7 +75,9 @@ func act(action: Dictionary) -> void:
 	if why != "":
 		message = "Not possible: %s." % why
 	else:
-		var lines: Array = game.events.map(func(e): return Words.event(data, e))
+		var lines: Array = []
+		for i in game.events.size():
+			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
 		for note in game.notes.slice(notes):
 			lines.append(Words.note(data, note))
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
@@ -82,7 +86,7 @@ func act(action: Dictionary) -> void:
 		_note_play(action.type + ("" if game.ending.is_empty() else ": " + game.ending.outcome))
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
-			tab = "Port"
+			tab = "Dock"
 		if action.type == "travel":
 			port_pick = ""
 	refresh()
@@ -105,9 +109,10 @@ func load_slot(slot: int) -> void:
 	else:
 		_forget()
 		game = loaded.game
+		intro = false
 		model.warm(Reader.practice(game))
 		_note_play("loaded slot %d" % slot)
-		tab = "Port"
+		tab = "Dock"
 		watch_pick = -1
 		message = "Slot %d loaded." % slot
 	refresh()
@@ -194,6 +199,9 @@ func refresh() -> void:
 	margin.add_child(rows)
 	if game == null:
 		Pages.start(self, rows)
+		return
+	if intro:
+		Pages.opening(self, rows)
 		return
 	if not game.ending.is_empty():
 		Pages.ending(self, rows)

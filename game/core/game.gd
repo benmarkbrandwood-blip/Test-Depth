@@ -187,7 +187,7 @@ func apply(action: Dictionary) -> String:
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
 	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order"]:
-		return "the ship is under way"
+		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
 	events = []

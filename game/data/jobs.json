@@ -127,7 +127,7 @@
   "pay": 800,
   "crates": 2,
   "decision": {
-   "situation": "A drifting boat from the farm world. Two survivors; one is a wanted union organiser. The crew dislike the risk of carrying them openly.",
+   "situation": "A drifting shuttle from the farm world. Two survivors; one is a wanted union organiser. The crew dislike the risk of carrying them openly.",
    "options": [
     {
      "text": "Deliver both, as asked",
@@ -145,7 +145,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hand the organiser to the port for the bounty",
+     "text": "Hand the organiser to the local authorities for the bounty",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -159,7 +159,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Put the organiser ashore secretly first. On a fail the Guild hears of it",
+     "text": "Get the organiser off the ship secretly first. On a fail the Guild hears of it",
      "pay": 1040,
      "roll_needed": 3,
      "fail_cost": 0,

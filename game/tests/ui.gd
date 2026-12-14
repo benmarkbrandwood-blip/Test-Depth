@@ -55,11 +55,84 @@ func offered() -> Array:
 	return chips(box, []) if box != null else []
 
 
+# Every word now on screen. This is a star ship: nothing should speak of the sea.
+const SEA := "\\b(shore|ashore|offshore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|bosun|drydock|moor\\w*|anchor\\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy)\\b"
+var sea := RegEx.create_from_string(SEA)
+var at_sea := {}
+
+
+func scan(node: Node) -> void:
+	if (node is Label or node is Button or node is RichTextLabel) and sea.search(node.text.to_lower().replace("free ports", "")) != null:       # a faction's name
+		at_sea[node.text] = true
+	for child in node.get_children():
+		scan(child)
+
+
+func other_wordings() -> void:
+	var Words = load("res://ui/words.gd")
+	var samples := [{"kind": "arrived", "at": "rafe"}, {"kind": "decision"}, {"kind": "paid", "amount": 731, "late": 0}, {"kind": "paid", "amount": 731, "late": 4},
+		{"kind": "bought", "good": "water", "crates": 7, "cost": 913}, {"kind": "sold", "good": "parts", "crates": 7, "got": 913},
+		{"kind": "borrowed", "shark": "vell", "got": 913}, {"kind": "repaid", "shark": "dace", "cost": 913}, {"kind": "rolled_over", "shark": "dace", "owed": 913},
+		{"kind": "overdue", "shark": "vell", "owed": 913, "taken": 7}, {"kind": "seized", "goods": ["elixir", "stimulants"], "fine": 913},
+		{"kind": "assassin", "wounded": true}, {"kind": "assassin", "wounded": false}, {"kind": "recycler_failed"}, {"kind": "patched"}, {"kind": "repaired"},
+		{"kind": "treat"}, {"kind": "treat_missed"}, {"kind": "accident"}, {"kind": "accused", "person": "teller"}, {"kind": "handed_over", "person": "teller"},
+		{"kind": "released", "person": "teller"}, {"kind": "left", "person": "teller"}, {"kind": "hired", "post": "rauth", "candidate": "krol"},
+		{"kind": "hunter"}, {"kind": "swept", "search": 7, "heat": 4}, {"kind": "silence", "search": 7, "heat": 4},
+		{"kind": "dive_over", "outcome": "clean"}, {"kind": "dive_over", "outcome": "costly"}, {"kind": "dive_over", "outcome": "found"}]
+	var digits := RegEx.create_from_string("\\d+")
+	var figures := func(text: String) -> Array:
+		var out: Array = digits.search_all(text).map(func(m): return m.get_string())
+		out.sort()
+		return out
+	var used := {}
+	var told: int = 0
+	for e in samples:
+		var plain: String = Words.event(ui.data, e)
+		var key: String = e.outcome if e.kind == "dive_over" else (("wounded" if e.wounded else "missed") if e.kind == "assassin" else e.kind)
+		used[key] = true
+		for salt in Words.others().get(key, []).size() + 1:
+			var said: String = Words.event(ui.data, e, salt)
+			told += 1
+			check(not said.contains("{") and (salt == 0) == (said == plain), "filled in: " + said)
+			check(figures.call(said) == figures.call(plain), "the same figures: %s / %s" % [said, plain])
+			for name in ["Teller", "Rafe", "Water", "Parts", "Elixir", "Stimulants", "Vell", "Dace", "Krol"]:
+				check(said.contains(name) == plain.contains(name), "the same names: %s / %s" % [said, plain])
+			check(sea.search(said.to_lower()) == null and not said.to_lower().contains("vessel"), "no sea words: " + said)
+	check(Words.others().keys().all(func(k): return used.has(k)), "every wording has been tried: %d of %d" % [used.size(), Words.others().size()])
+	check(told > 60, "wordings: %d" % told)
+
+	ui.start(4)                                    # the Log says what was said (arrival worded anew)
+	ui.game.dive_in = 0
+	var heard: Array = []
+	for action in [{"type": "accept", "job": "j01"}, {"type": "travel", "to": "greenreach"}, {"type": "wait", "watches": 8}]:
+		ui.act(action)
+		heard.append_array(Array(ui.message.split("\n\n")))
+	ui.look_at("tab", "Log")
+	await process_frame
+	var missing: Array = heard.filter(func(line): return line != "" and not line.begins_with("Day ") and not line.begins_with("Something") and not _on_screen(ui.find_child("Page", true, false), line))
+	check(missing.is_empty(), "the Log matches what was told: %s" % [missing])
+	var arrivals := {}                             # the other wording is in fact used
+	for seed_number in [4, 5]:
+		ui.start(seed_number)
+		ui.game.dive_in = 0
+		for action in [{"type": "travel", "to": "greenreach"}, {"type": "wait", "watches": 8}]:
+			ui.act(action)
+		arrivals["We have reached Greenreach." in ui.message] = true
+	check(arrivals.size() == 2, "arrivals are worded both ways")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
 	await process_frame
 	(ui.find_child("New", true, false) as Button).pressed.emit()
+	await process_frame
+	for words in ["asteroid field", "sister ship", "subspace", "Blend in", "spy may be on board"]:
+		check(_on_screen(ui, words), "the story opens the game: " + words)
+	for secret in ["emon", "arasite", "Reset", "Loop"]:
+		check(not _on_screen(ui, secret), "and gives nothing later away: " + secret)
+	check(chips(ui, []).is_empty() and _visible_text(ui, []).is_empty(), "nothing to do but read it, and all of it shows")
+	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
 	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered"), "a new game opens on how to play")
 	ui.look_at("tab", "Board")
@@ -302,7 +375,7 @@ func _run() -> void:
 	stub = Stub.new()                              # no language model is needed here
 	ui.model.free()
 	ui.model = stub
-	ui.save_dir = "user://ui-test"
+	ui.save_dir = "user://ui-test-%d" % OS.get_process_id()     # copies may run at once
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
 	await process_frame
@@ -333,12 +406,14 @@ func _run() -> void:
 			check(twin.apply(action) == "", "apply accepts %s" % [action])
 			chip.pressed.emit()
 			used[action.type] = true
+			scan(ui)                                       # what was just said
 			check(Save.to_text(ui.game) == Save.to_text(twin), "the chip does what apply does: %s" % [action])
 			if step % 9 == 0 and ui.game.ending.is_empty() and ui.game.dive.is_empty():
 				for name in ui.TABS:
 					ui.look_at("tab", name)
 					await process_frame
 					await process_frame
+					scan(ui)
 					var bad := _visible_text(ui, [])
 					check(bad.is_empty(), "%s: all text has a size %s" % [name, bad.slice(0, 3)])
 					check(ui.find_child("Page", true, false).size.y > 300, name + ": the page is tall enough")
@@ -373,6 +448,7 @@ func _run() -> void:
 		var shown: Array = []
 		_labels(ui, shown)
 		check(shown.any(func(t): return "THE CASE IS CLOSED" in t) and shown.any(func(t): return data_name(game.ending.spy) in t), "the end card names the spy")
+		scan(ui)
 		check(chips(ui, []).is_empty(), "nothing left to do")
 		check(_visible_text(ui, []).is_empty(), "the end card's text has a size")
 
@@ -441,6 +517,7 @@ func _run() -> void:
 
 	await typed_orders()
 	await new_player()
+	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
 		sources.append_array(Array(DirAccess.get_files_at(folder)).map(func(f): return folder + f))
@@ -449,6 +526,8 @@ func _run() -> void:
 			var code: String = FileAccess.get_file_as_string(file)
 			var reaches := RegEx.create_from_string("\\.case\\b")       # the only way to it
 			check(reaches.search(code) == null, file + " does not read the spy case")
+
+	check(at_sea.is_empty(), "nothing on screen speaks of the sea: %s" % [at_sea.keys().slice(0, 5)])
 
 	print("%d screen checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)

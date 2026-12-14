@@ -57,3 +57,5 @@
 | plan-f7-dive.md | plan | game/core/dive.gd, game/data/rules.json |
 | plan-f8-llm.md | plan | game/llm/reader.gd, game/llm/model.gd, game/tests/llm_live.gd |
 | plan-f9-polish.md | plan | game/ui/pages.gd, game/ui/main.gd |
+| plan-f10-rewording.md | plan | docs/design-findings-v0.3.md |
+| ../.claude/skills/alternate-wording/SKILL.md | skill | tools/wording/make_wordings.py, game/data/narration.json |

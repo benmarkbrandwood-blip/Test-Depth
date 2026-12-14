@@ -151,12 +151,59 @@ static func candidate(data, post: String, id: String) -> Dictionary:
 	return {}
 
 
-static func event(data, e: Dictionary) -> String:
+# Other wordings of the narration: written by the local model, each one read and kept by hand.
+static var _others: Dictionary = {}
+
+
+static func others() -> Dictionary:
+	if _others.is_empty():
+		_others = JSON.parse_string(FileAccess.get_file_as_string("res://data/narration.json"))
+	return _others
+
+
+# What an event says. With a salt, one of its wordings; the same salt always gives the same one,
+# so the Log repeats what was shown. The choice never depends on the game's dice or its case.
+static func event(data, e: Dictionary, salt: int = -1) -> String:
+	var key: String = e.kind
+	if e.kind == "assassin":
+		key = "wounded" if e.wounded else "missed"
+	elif e.kind == "dive_over":
+		key = e.outcome
+	var more: Array = others().get(key, [])
+	var pick: int = salt % (more.size() + 1) if salt >= 0 else 0
+	if pick == 0:
+		return _plain(data, e)
+	return more[pick - 1].format(_parts(data, e))
+
+
+# The named pieces an event's wordings are built from.
+static func _parts(data, e: Dictionary) -> Dictionary:
+	var out := {}
+	for name in e:
+		out[name] = str(e[name])
+	if e.has("at"):
+		out.at = port(data, e.at)
+	if e.has("good"):
+		out.good = good(data, e.good)
+	if e.has("goods"):
+		out.goods = ", ".join(e.goods.map(func(g): return good(data, g)))
+	if e.has("shark"):
+		out.shark = shark(e.shark)
+	if e.has("person"):
+		out.person = crew(data, e.person)
+	if e.has("candidate"):
+		out.name = candidate(data, e.post, e.candidate).name
+	if e.kind == "paid":
+		out.late = " (%d days late)" % e.late if e.late > 0 else ""
+	return out
+
+
+static func _plain(data, e: Dictionary) -> String:
 	match e.kind:
 		"accepted":
 			return "Job taken: %s." % job(data, e.job)
 		"departed":
-			return "Under way to %s: %d days, %d cr." % [port(data, e.to), e.days, e.cost]
+			return "En route to %s: %d days, %d cr." % [port(data, e.to), e.days, e.cost]
 		"arrived":
 			return "Arrived at %s." % port(data, e.at)
 		"decision":
@@ -180,7 +227,7 @@ static func event(data, e: Dictionary) -> String:
 		"overdue":
 			return "Late payment to %s: you now owe %d cr, and a collector takes %d crates." % [shark(e.shark), e.owed, e.taken]
 		"assassin":
-			return "An assassin finds you. You are wounded, and laid up." if e.wounded else "An assassin misses you. The crew are shaken."
+			return "An assassin finds you. You are wounded, and cannot travel for a while." if e.wounded else "An assassin misses you. The crew are shaken."
 		"recycler_failed":
 			return "The water recycler has failed."
 		"seized":
@@ -206,7 +253,7 @@ static func event(data, e: Dictionary) -> String:
 		"left":
 			return "%s was not the spy, and will not serve under you again: they leave the ship." % crew(data, e.person)
 		"fled":
-			return "%s has slipped ashore and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
+			return "%s has slipped off the ship and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
 		"hunter":

@@ -1,9 +1,9 @@
 [
  {"id": "rauth", "candidates": [
   {"id": "haro", "name": "Leutnant Ines Haro", "about": "Sent by Command: young, by the book. Writes reports on the Captain."},
-  {"id": "krol", "name": "Matthis Krol", "about": "A retired bosun found on a station. Knows every trick. Drinks."}]},
+  {"id": "krol", "name": "Matthis Krol", "about": "A retired crew chief found on a station. Knows every trick. Drinks."}]},
  {"id": "teller", "candidates": [
-  {"id": "bakker", "name": "Joris Bakker", "about": "A drydock hand who has never seen a drive like this. Forged a certificate."},
+  {"id": "bakker", "name": "Joris Bakker", "about": "A shipyard hand who has never seen a drive like this. Forged a certificate."},
   {"id": "castell", "name": "Ume Castell", "about": "A Foundry drive designer, brilliant and proud. Wants the drive's secrets for the Foundry."}]},
  {"id": "kovac", "candidates": [
   {"id": "anand", "name": "Sefa Anand", "about": "A Free Ports lane pilot. Owes the Syndicates a run."},
