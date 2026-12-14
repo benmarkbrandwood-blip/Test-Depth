@@ -60,7 +60,9 @@ static func start(ui, box: Node) -> void:
 	seed_box.text = ui.seed_text
 	seed_box.text_changed.connect(func(t): ui.seed_text = t)
 	row.add_child(seed_box)
-	_button(row, "New game", func(): ui.start(int(ui.seed_text) if ui.seed_text.is_valid_int() else randi())).name = "New"
+	_button(row, "New game", func():
+		ui.start(int(ui.seed_text) if ui.seed_text.is_valid_int() else randi())
+		ui.look_at("tab", "Help")).name = "New"
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 
@@ -136,6 +138,7 @@ static func build(ui, page: Node) -> void:
 		"Crew": _crew(ui, page)
 		"Board": _board(ui, page)
 		"Log": _log(ui, page)
+		"Help": _help(ui, page)
 
 
 # Says why nothing can be done here now, if so.
@@ -177,8 +180,9 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
 	for offer in offers:
 		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
-		_text(page, "%s: %d days allowed, %d days' travel, %d crates, %s." % [Words.job(data, offer.id), offer.days_allowed,
-			data.days_between(game.port, offer.to_port), offer.crates, pay])
+		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
+		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
+			data.days_between(game.port, offer.to_port), load, pay])
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
 	if game.fault.broken or game.fault.patched:
 		_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"), true)
@@ -317,7 +321,7 @@ static func _market(ui, page: Node) -> void:
 	_text(page, "Free hold: %d crates." % Market.space(game), true)
 	for good in ui.data.goods:
 		var held: int = game.cargo.get(good, 0)
-		var legal: String = "" if ui.data.goods[good].legal == "legal" else "  (%s)" % ui.data.goods[good].legal
+		var legal: String = "" if ui.data.goods[good].legal == "legal" else " (%s)" % ui.data.goods[good].legal
 		var paid: String = ", paid %d" % (game.cargo_cost[good] / held) if held > 0 else ""
 		_text(page, "%s%s: buy %d, sell %d, aboard %d%s" % [Words.good(ui.data, good), legal,
 			Market.price(game, good, "buy"), Market.price(game, good, "sell"), held, paid])
@@ -397,7 +401,7 @@ static func _ship(ui, page: Node) -> void:
 	var room: String = ui.room_pick
 	row = _row(page)
 	_chip(ui, row, "Inspect the %s" % Words.room(data, room), {"type": "inspect", "room": room})
-	_chip(ui, row, "Check the ship's record", {"type": "read_integrity"})
+	_chip(ui, row, "Check records for tampering", {"type": "read_integrity"})
 	_text(page, "Records for the %s" % Words.room(data, room), true)
 	var sensor: bool = room in data.spy_case.door_sensor_rooms
 	var logged: bool = room in data.spy_case.logged_rooms
@@ -471,7 +475,7 @@ static func _board(ui, page: Node) -> void:
 		_text(page, "Charges can be brought from day %d, when these first days are on record in full." % Verdict.first_day(game))
 	for person in ui.data.crew:
 		var support: Array = Strength.support(game.notes, person)
-		var line := "%s: %s" % [Words.crew(ui.data, person), Strength.LEVELS[mini(support.size(), 3)]]
+		var line := "%s: %s" % [Words.crew(ui.data, person), "nothing against them yet" if support.is_empty() else Strength.LEVELS[mini(support.size(), 3)]]
 		if not support.is_empty():
 			line += " (%s)" % "; ".join(support.map(func(k): return Strength.WORDS[k]))
 		if person in game.gone:
@@ -500,6 +504,26 @@ static func _board(ui, page: Node) -> void:
 
 
 # Rebuilt by playing the game's actions again, so it is the same after loading.
+# How to play, for someone who has seen nothing else. Only what every game shares.
+static func _help(ui, page: Node) -> void:
+	var rules: Dictionary = ui.data.rules
+	_text(page, "How to play", true)
+	_text(page, "Someone aboard is working for the enemy. Find out who, charge them, and they are put off the ship. If you have not done it by day %d, they slip ashore, report you, and the ship is taken." % rules.case_deadline_day)
+	_text(page, "The case", true)
+	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")
+	_text(page, "You have %d questions a day. Ask someone where they were or who they saw (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
+	_text(page, "Only watches that are over can be asked about, so there is little to ask on day 1. Waiting passes the time.")
+	_text(page, "The Board keeps everything you have seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you join two things together.")
+	_text(page, "Records can be altered: read what matters early, and check records for tampering (Ship).")
+	_text(page, "What you find, or a record that contradicts someone, can be put to them.")
+	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A treat wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
+	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
+	_text(page, "The ship", true)
+	_text(page, "Meanwhile the ship must pay its way. Take jobs (Port), trade goods (Market) and borrow if you must (Money). The crew expect wages, and now and then a treat.")
+	_text(page, "A hunter may find you. Then give orders until it passes: listening tells you when to hold still.")
+	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
+
+
 static func _log(ui, page: Node) -> void:
 	var again = ui.game.get_script().new(ui.data)
 	again.new_game(ui.game.game_seed)

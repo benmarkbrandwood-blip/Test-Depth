@@ -55,6 +55,34 @@ func offered() -> Array:
 	return chips(box, []) if box != null else []
 
 
+func new_player() -> void:
+	ui.game = null
+	ui.refresh()
+	await process_frame
+	(ui.find_child("New", true, false) as Button).pressed.emit()
+	await process_frame
+	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered"), "a new game opens on how to play")
+	ui.look_at("tab", "Board")
+	await process_frame
+	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")
+	ui.look_at("tab", "Help")
+	await process_frame
+	check(_on_screen(ui, "How to play"), "and it can be opened again")
+	ui.start(5)
+	ui.game.dive_in = 0
+	var log_path: String = ui.save_dir.path_join("playtest.log")
+	DirAccess.remove_absolute(log_path)
+	ui.act({"type": "accept", "job": "j02"})
+	ui.act({"type": "travel", "to": "kilnholm"})
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	check(ui.message.count("Something has happened aboard") <= 1, "told once")
+	ui.act({"type": "decide", "option": 0})
+	ui.act({"type": "search", "person": "teller"})
+	check(not ui.message.contains(".;"), "a tidy list: " + ui.message)
+	var log_text := FileAccess.get_file_as_string(log_path)
+	check(log_text.count("\n") == 5 and log_text.contains("game 5 day 3 search"), "what was done is on record: " + log_text)
+
+
 func typed_orders() -> void:
 	var warmed: int = stub.warmed
 	ui.start(3)
@@ -412,6 +440,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(ui.save_path(1))
 
 	await typed_orders()
+	await new_player()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
 		sources.append_array(Array(DirAccess.get_files_at(folder)).map(func(f): return folder + f))

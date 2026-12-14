@@ -56,3 +56,4 @@
 | plan-f6-accuse.md | plan | game/core/verdict.gd, game/core/strength.gd, game/data/replacements.json |
 | plan-f7-dive.md | plan | game/core/dive.gd, game/data/rules.json |
 | plan-f8-llm.md | plan | game/llm/reader.gd, game/llm/model.gd, game/tests/llm_live.gd |
+| plan-f9-polish.md | plan | game/ui/pages.gd, game/ui/main.gd |

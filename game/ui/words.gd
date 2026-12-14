@@ -73,7 +73,7 @@ static func note(data, n: Dictionary) -> String:
 			var texts: Array = r.map(func(f): return f.text)
 			return "Day %d, the %s: %s" % [n.day, room(data, n.room), "nothing out of place." if texts.is_empty() else " ".join(texts)]
 		"search":
-			var things: Array = r.map(func(f): return f.text + (" (used in the last few days)" if f.get("recent", false) else ""))
+			var things: Array = r.map(func(f): return f.text.trim_suffix(".") + (" (used in the last few days)" if f.get("recent", false) else ""))
 			return "Day %d, %s's locker: %s." % [n.day, crew(data, n.person), "; ".join(things)]
 		"confront":
 			var about: String = {"secret": "what was in the locker", "alibi": "the record against their story"}.get(n.about, "")
@@ -130,7 +130,7 @@ static func action(game, a: Dictionary) -> String:
 		"read_ship":
 			return "%s, %s" % [data.spy_case.ship_records[a.record].name, watch(a.watch)]
 		"read_integrity":
-			return "Check the ship's record"
+			return "Check records for tampering"
 		"inspect":
 			return "Inspect the %s" % room(data, a.room)
 		"search":

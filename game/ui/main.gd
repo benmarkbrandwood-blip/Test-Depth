@@ -7,10 +7,11 @@ const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
 const Words = preload("words.gd")
 const Pages = preload("pages.gd")
+const Verdict = preload("res://core/verdict.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 
-const TABS := ["Port", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log"]
+const TABS := ["Port", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log", "Help"]
 const SLOTS := 3
 
 var data = GameData.new()
@@ -58,6 +59,7 @@ func start(seed_number: int) -> void:
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
+	_note_play("new game")
 	tab = "Port"
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
 	refresh()
@@ -74,6 +76,10 @@ func act(action: Dictionary) -> void:
 		var lines: Array = game.events.map(func(e): return Words.event(data, e))
 		for note in game.notes.slice(notes):
 			lines.append(Words.note(data, note))
+		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
+			if lines[i] in lines.slice(0, i):
+				lines.remove_at(i)
+		_note_play(action.type + ("" if game.ending.is_empty() else ": " + game.ending.outcome))
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
 			tab = "Port"
@@ -100,6 +106,7 @@ func load_slot(slot: int) -> void:
 		_forget()
 		game = loaded.game
 		model.warm(Reader.practice(game))
+		_note_play("loaded slot %d" % slot)
 		tab = "Port"
 		watch_pick = -1
 		message = "Slot %d loaded." % slot
@@ -144,6 +151,19 @@ func say(line: String) -> void:
 		else:
 			message = "Which do you mean?"
 	refresh()
+
+
+func game_first_charge() -> int:
+	return Verdict.first_day(game)
+
+
+# A playtest record beside the saves: when each thing was done. Never part of a save.
+func _note_play(what: String) -> void:
+	var path := save_dir.path_join("playtest.log")
+	var file := FileAccess.open(path, FileAccess.READ_WRITE) if FileAccess.file_exists(path) else FileAccess.open(path, FileAccess.WRITE)
+	if file != null:
+		file.seek_end()
+		file.store_line("%s game %d day %d %s" % [Time.get_datetime_string_from_system(false, true), game.game_seed, game.day(), what])
 
 
 func look_at(what: String, value: Variant) -> void:

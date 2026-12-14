@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="heat" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd77a" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#f08a3c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f08a3c" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+    <clipPath id="above"><rect x="0" y="0" width="256" height="140"/></clipPath>
+    <clipPath id="below"><rect x="0" y="140" width="256" height="116"/></clipPath>
+    <path id="ship" d="M28 140 C52 112 92 104 138 108 L150 82 L178 82 L184 114 C208 120 224 129 234 140 C222 160 186 172 132 172 C84 172 46 160 28 140 Z"/>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#131c33"/>
+    <circle cx="152" cy="108" r="112" fill="url(#heat)"/>
+    <rect y="140" width="256" height="116" fill="#0a1020"/>
+    <use href="#ship" fill="#e9eef7" clip-path="url(#above)"/>
+    <use href="#ship" fill="#3d5a8a" clip-path="url(#below)"/>
+    <rect x="0" y="137" width="256" height="7" fill="#ffc45c"/>
+    <circle cx="164" cy="98" r="7" fill="#131c33"/>
+    <g fill="none" stroke="#3d5a8a" stroke-width="8" stroke-linecap="round">
+      <path d="M62 196 Q128 214 194 196"/>
+      <path d="M90 220 Q128 230 166 220" opacity="0.6"/>
+    </g>
+    <g fill="#e9eef7">
+      <circle cx="48" cy="52" r="4"/><circle cx="92" cy="34" r="2.5"/><circle cx="214" cy="46" r="3"/><circle cx="34" cy="96" r="2.5"/>
+    </g>
+  </g>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="#3d5a8a" stroke-width="4"/>
+</svg>
