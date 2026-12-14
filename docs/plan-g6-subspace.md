@@ -21,3 +21,5 @@ Rows 6, 4, 5 and 23 are built; the pictures (row 11) come last. Full tests pass 
 - No wages or wear on the opening day. A hunter due on an intercept run is met while waiting: one dive.
 - Sun routes: Rafe to Sanctum, and Haven to Kilnholm.
 - The two new typed orders were understood in all 8 phrasings tried.
+
+Row 11, 2026-12-14: built in plain shapes (`game/ui/voyage_view.gd`): ringed planet, rocks, gas cloud, station, and a sun on the two sun routes. To be replaced by drawn art if wanted, once an image tool is connected.

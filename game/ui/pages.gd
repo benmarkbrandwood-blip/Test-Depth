@@ -11,6 +11,7 @@ const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
+const VoyageView = preload("voyage_view.gd")
 const DeckView = preload("deck_view.gd")
 const FinanceView = preload("finance_view.gd")
 
@@ -353,6 +354,22 @@ static func closed(ui, box: Node) -> void:
 	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
 	_text(box, "No further chapter is built yet. Trade and jobs go on.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+
+
+static func departing(ui, box: Node) -> void:
+	var game = ui.game
+	var to: String = game.voyage.to
+	_text(box, "Bound for %s. Arriving %s." % [Words.port(ui.data, to), Words.watch(game.voyage.arrive)], true)
+	var view := VoyageView.new()
+	view.name = "Picture"
+	view.kind = VoyageView.pick(ui.data, game.game_seed, ui.leaving, to)
+	view.clip_contents = true
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(view)
+	if view.kind == "sun":
+		_text(box, "This way passes close to a sun.")
+	_text(box, ui.message)
+	_button(_row(box), "Go on", func(): ui.look_at("leaving", "")).name = "GoOn"
 
 
 static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:

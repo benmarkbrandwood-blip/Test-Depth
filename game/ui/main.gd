@@ -35,6 +35,8 @@ var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
 var intro := false            # the opening story is up
 var card := false             # the chapter's closing card is up
+var pictures := true          # the tests of other things turn them off
+var leaving := ""             # where the ship has just left from: its picture is up
 var _asked := 0               # a reply is stale once this moves on
 
 
@@ -64,6 +66,7 @@ func start(seed_number: int) -> void:
 	_forget()
 	intro = false
 	card = false
+	leaving = ""
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
@@ -81,6 +84,7 @@ func act(action: Dictionary) -> void:
 	_forget()
 	var notes: int = game.notes.size()
 	var day: int = game.day()
+	var from: String = game.port
 	var why: String = game.apply(action)
 	if why != "":
 		message = "Not possible: %s." % why
@@ -110,6 +114,7 @@ func act(action: Dictionary) -> void:
 		if action.type == "travel":
 			port_pick = ""
 			sale_pick = ""
+			leaving = from if pictures else ""
 	refresh()
 
 
@@ -159,6 +164,7 @@ func load_slot(slot: int) -> void:
 		game = loaded.game
 		intro = false
 		card = false
+		leaving = ""
 		model.warm(Reader.practice(game))
 		_read_notes()
 		_note_play("loaded slot %d" % slot)
@@ -282,6 +288,9 @@ func refresh() -> void:
 		return
 	if card:
 		Pages.closed(self, rows)
+		return
+	if leaving != "":
+		Pages.departing(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

@@ -359,6 +359,44 @@ func life() -> void:
 		check(ui.game.watch > watch and ui.message.begins_with(pair[2]) and ui.game.notes.all(func(n): return n.type == "report"), "time passes, and that is all")
 
 
+# A picture on leaving port, a button to go on, and nothing else changed by either.
+func departures() -> void:
+	var View = load("res://ui/voyage_view.gd")
+	var kinds := {}
+	for from in ui.data.ports:
+		for to in ui.data.ports:
+			if from != to:
+				for seed_number in 4:
+					kinds[View.pick(ui.data, seed_number, from, to)] = true
+	check(kinds.size() == View.KINDS.size() + 1, "every picture can come up: %s" % [kinds.keys()])
+	check(View.pick(ui.data, 1, "haven", "kilnholm") == "sun", "a way past a sun shows it")
+	ui.pictures = true
+	for to in ["rafe", "kilnholm"]:
+		ui.start(9)
+		var twin = load("res://core/game.gd").new(ui.data)
+		twin.new_game(9)
+		twin.apply({"type": "travel", "to": to})
+		ui.act({"type": "travel", "to": to})
+		await process_frame
+		await process_frame
+		var view := ui.find_child("Picture", true, false) as Control
+		check(view != null and view.size.x > 600 and view.size.y > 300, "a picture, large")
+		check(_on_screen(ui, "Bound for " + ui.data.ports[to].name) and chips(ui, []).is_empty(), "told where, with nothing else to press")
+		check(_visible_text(ui, []).is_empty(), "readable")
+		scan(ui)
+		var button := ui.find_child("GoOn", true, false) as Button
+		check(button != null, "there is a way on")
+		if button == null:
+			break
+		button.pressed.emit()
+		await process_frame
+		check(ui.find_child("Picture", true, false) == null and ui.find_child("TabMap", true, false) != null, "then the bridge")
+		check(Save.to_text(ui.game) == Save.to_text(twin), "the picture changes nothing")
+		ui.act({"type": "wait", "watches": 1})
+		check(ui.find_child("Picture", true, false) == null, "shown once, on leaving")
+	ui.pictures = false
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -617,6 +655,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
 	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
+	ui.pictures = false                     # and journeys start at once; departures() turns them on
 	await process_frame
 	check(ui.game == null and ui.find_child("New", true, false) != null, "starts at the menu")
 	for person in ui.data.crew.values():          # a failed import is only a plain ERROR line
@@ -783,6 +822,7 @@ func _run() -> void:
 	await finances()
 	await adrift()
 	await life()
+	await departures()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
