@@ -4,7 +4,7 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 10
+const VERSION := 11
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -47,6 +47,7 @@ static func to_text(game) -> String:
 		"verdict": game.verdict,
 		"ending": game.ending,
 		"chapter": game.chapter,
+		"pursuit": game.pursuit,
 		"seen": game.seen,
 		"deadline": game.deadline,
 		"dive": game.dive,
@@ -64,7 +65,7 @@ static func from_text(text: String, data) -> Dictionary:
 	var state: Dictionary = Num.whole(json.data)
 	if state.get("version") != VERSION:
 		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
-	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline", "dive_in"]:
+	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline", "dive_in", "pursuit"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
 	if not data.ports.has(state.get("port")):
@@ -90,7 +91,7 @@ static func from_text(text: String, data) -> Dictionary:
 	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and data.jobs[state.job.id].has("decision")):
 		return _refuse("the save file is damaged: decision")
 	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch
-			and (not state.voyage.has("from") or (data.ports.has(state.voyage.from) and state.voyage.has("left")))):
+			and (not state.voyage.has("from") or ((data.ports.has(state.voyage.from) or state.voyage.from == "wreck") and state.voyage.has("left")))):
 		return _refuse("the save file is damaged: voyage")
 	for key in ["taken", "pay_percent"]:
 		if state[key].keys().any(func(id): return not data.jobs.has(id)):
@@ -107,7 +108,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

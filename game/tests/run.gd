@@ -43,6 +43,7 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
+	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	if failures == 0:
 		test_data()
 		test_rng()
@@ -63,6 +64,9 @@ func _init() -> void:
 		test_forfeit()
 		test_repay_places()
 		test_finances()
+		test_adrift()
+		test_intercept()
+		test_sun_and_pursuit()
 		test_wound_and_choice()
 		test_notes()
 		test_trust_and_records()
@@ -82,9 +86,9 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 6 and data.goods.size() == 10, "6 ports, 10 goods")
-	check(data.jobs.size() == 10, "10 jobs")
+	check(data.jobs.size() == 12, "12 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 5, "5 jobs with a decision")
-	check(data.rooms.size() == 8 and data.crew.size() == 4, "8 rooms, 4 crew")
+	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
 		var cost: int = data.days_between(p[0], p[1]) * (data.rules.wage_per_day + data.ports[p[0]].fuel_per_day) + data.ports[p[1]].mooring
@@ -173,7 +177,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 10", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 11", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -187,10 +191,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v10.json")
-	check(Save.to_text(game) == golden, "saving matches the version 10 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v11.json")
+	check(Save.to_text(game) == golden, "saving matches the version 11 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 10 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 11 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -811,6 +815,94 @@ func test_forfeit() -> void:
 	shut.apply({"type": "borrow", "shark": "vell"})
 	sail(shut, "kilnholm")
 	check(shut.apply({"type": "repair"}) == "" and shut.apply({"type": "repay", "shark": "vell"}) == "", "no dead end")
+
+
+# Out from the wreck: a day with nothing to trade with, then the first dock.
+func test_adrift() -> void:
+	data.rules.start_adrift = true
+	var game = Game.new(data)
+	game.new_game(3)
+	check(game.voyage == {"to": "haven", "arrive": 4, "from": "wreck", "left": 0} and game.seen.is_empty(), "a day out: %s" % [game.voyage])
+	check(game.legal_actions().all(func(a): return a.type == "wait" or a.type in Investigate.KINDS), "nothing but time and the crew")
+	var cash: int = game.cash
+	var fault: int = game.fault["in"]
+	check(game.apply({"type": "ask_home", "person": "teller"}) == "", "the crew can be met")
+	var saved = Save.from_text(Save.to_text(game), data).game
+	check(saved != null and saved.voyage == game.voyage, "saved in space")
+	check(game.apply({"type": "wait", "watches": 4}) == "" and game.voyage.is_empty() and game.port == "haven", "in at Haven")
+	check(game.events.filter(func(e): return e.kind == "arrived").size() == 1 and game.seen.has("haven"), "arrived once, prices seen")
+	check(game.cash == cash and game.fault["in"] == fault, "no wages and no wear on the way in")
+	check(game.apply({"type": "accept", "job": "j01"}) == "", "now there is work")
+	data.rules.start_adrift = false
+
+
+func to_deep(job: String, to: String):
+	var game = fresh()
+	game.port = data.jobs[job].from_port
+	check(game.apply({"type": "accept", "job": job}) == "", "take " + job)
+	game.apply({"type": "travel", "to": to})
+	check(game.voyage.has("deep") and not game.voyage.has("hunter"), "one dive is planned")
+	game.apply({"type": "wait", "watches": game.voyage.deep - game.watch})
+	return game
+
+
+func test_intercept() -> void:
+	var game = to_deep("j20", "rafe")
+	check(game.dive.has_all(["drone", "got"]) and game.dive.drone >= 3 and game.dive.drone <= 7, "waiting: %s" % [game.dive])
+	check(Dive.orders_now(game).has("capture") and not Dive.orders_now(game).has("active"), "capture, and no sun here")
+	var turns: int = game.dive.drone
+	for i in turns:
+		game.apply({"type": "order", "order": "quiet"})
+	check(game.apply({"type": "order", "order": "capture"}) == "" and game.events.any(func(e): return e.kind == "captured"), "caught on its turn")
+	while not game.dive.is_empty():
+		game.apply({"type": "order", "order": "quiet"})
+	check(game.job.get("got") == 1 and game.pursuit == 1 and game.standing.brokers == 0, "report in hand, and noticed")
+	var cash: int = game.cash
+	wait_out(game)
+	check(game.cash == cash + 900 and game.job.is_empty(), "paid on arrival")
+
+	game = to_deep("j20", "rafe")                    # never captured
+	while not game.dive.is_empty():
+		game.apply({"type": "order", "order": "quiet"})
+	check(game.job.is_empty() and game.standing.brokers == -1, "missed: the job is lost")
+
+	game = fresh()                                   # without such a job, no such order
+	game.dive_in = 1
+	sail_part(game, "rafe", 12)
+	check(not Dive.orders_now(game).has("capture") and game.apply({"type": "order", "order": "capture"}) != "", "no drone to catch")
+
+
+func sail_part(game, to: String, watches: int) -> void:
+	game.apply({"type": "travel", "to": to})
+	game.apply({"type": "wait", "watches": watches})
+
+
+func test_sun_and_pursuit() -> void:
+	var game = fresh()
+	game.dive_in = 1
+	sail_part(game, "kilnholm", 8)                   # Haven to Kilnholm passes a sun
+	check(game.dive.get("sun") == 1 and Dive.orders_now(game).has("active"), "near a sun")
+	game.apply({"type": "order", "order": "listen"})
+	check(game.dive.known == 0, "listening learns nothing there")
+	var span: Vector2i = Dive.range_of(game, "active")
+	var was: int = game.dive.search
+	check(game.apply({"type": "order", "order": "active"}) == "" and game.dive.known == 1 and game.pursuit == 1, "searching does, and is noticed")
+	check(game.dive.search >= was + span.x and game.dive.search <= was + span.y, "within what was shown")
+	game.pursuit = 2
+	Dive.pursue(game)
+	check(game.pursuit == 0 and game.dive_in == 1 and game.events.back().kind == "pursued", "enough brings a hunter")
+	for person in data.crew:                         # the array watch is the same whoever the spy is
+		check(person in data.crew, person)
+	var turns: Array = []
+	for t in 8:
+		game.dive.turn = t
+		turns.append(Dive.on_array(game))
+	check(turns.size() == 8 and turns.slice(0, 2) == [turns[0], turns[0]] and Array(turns).reduce(func(a, p): return a + ([] if p in a else [p]), []).size() == 4, "the crew take turns: %s" % [turns])
+	var spy: String = game.case.spy
+	game.case.spy = data.crew.keys().filter(func(p): return p != spy)[0]
+	game.dive.turn = 0
+	check(Dive.on_array(game) == turns[0], "no matter who the spy is")
+	check(not "signals" in data.case_rooms() and data.rooms.has("signals"), "the array room is not part of any case")
 
 
 func test_finances() -> void:
@@ -1484,7 +1576,7 @@ func test_reader() -> void:
 		["the watch log", "ship", {}, {"type": "read_ship", "record": "watch_log", "watch": 3}],
 		["inspect the captain's cabin", "inspect", {}, {"type": "inspect", "room": "captain"}],
 		["inspect it", "inspect", ship_tab, {"type": "inspect", "room": "keel"}],
-		["inspect it", "inspect", {}, 8],
+		["inspect it", "inspect", {}, 9],
 		["has anyone touched the records", "integrity", {}, {"type": "read_integrity"}],
 		["Accuse Rauth!", "accuse", {}, 0],
 		["where was Teller on day 1", "where", {}, 4],

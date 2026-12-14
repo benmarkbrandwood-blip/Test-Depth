@@ -41,7 +41,7 @@ func _build(game_seed: int) -> void:
 		var days: Array = []
 		for w in watches:
 			var usual: String = rules.crew[person].routine[w % PER_DAY]
-			days.append(usual if _roll(1, 100) <= rules.routine_percent else _pick(data.rooms.keys()))
+			days.append(usual if _roll(1, 100) <= rules.routine_percent else _pick(data.case_rooms()))
 		schedule[person] = days
 	var clear := _clear_sets(count)
 	var reporters: Array = crew + ["captain"]
@@ -154,7 +154,7 @@ func _place(watch: int, room: String, clear: Array, early: bool) -> void:
 	for person in clear:
 		schedule[person][watch] = _pick(rules.logged_rooms)
 	# Everyone without an alibi is alone in a room with no record of who is there.
-	var unlogged: Array = data.rooms.keys().filter(func(r): return not r in rules.logged_rooms)
+	var unlogged: Array = data.case_rooms().filter(func(r): return not r in rules.logged_rooms)
 	for person in crew:
 		if person == spy or person in clear:
 			continue

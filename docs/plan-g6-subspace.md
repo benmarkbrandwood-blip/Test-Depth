@@ -15,3 +15,9 @@ Built in this order, so the pictures come last.
 | 11 | A picture of the ship on leaving port, one of several, with a button to go on. Simple vector art; the choice does not use the game's dice |
 
 Save version 11. `tools/money-sim` does not model intercept jobs or pursuit, so they have no balance evidence.
+
+## Results, 2026-12-14
+Rows 6, 4, 5 and 23 are built; the pictures (row 11) come last. Full tests pass and the case for game 2026 is unchanged.
+- No wages or wear on the opening day. A hunter due on an intercept run is met while waiting: one dive.
+- Sun routes: Rafe to Sanctum, and Haven to Kilnholm.
+- The two new typed orders were understood in all 8 phrasings tried.

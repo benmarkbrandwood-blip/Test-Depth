@@ -5,10 +5,45 @@ const Money = preload("money.gd")
 const Jobs = preload("jobs.gd")
 
 
-static func start(game) -> void:
+static func start(game, intercept := false) -> void:
 	var rules: Dictionary = game.data.rules.dive
 	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": game.rng.between("events", 0, rules.cycle - 1), "known": 0}
-	game.events.append({"kind": "hunter"})
+	if near_sun(game.data, game.voyage.get("from", ""), game.voyage.get("to", "")):
+		game.dive["sun"] = 1       # the sun drowns the array: listening learns nothing
+	if intercept:
+		game.dive["drone"] = game.rng.between("events", 3, 7)     # the turn on which the courier passes
+		game.dive["got"] = 0
+		game.events.append({"kind": "deep"})
+	else:
+		game.events.append({"kind": "hunter"})
+
+
+static func near_sun(data, a: String, b: String) -> bool:
+	return data.rules.sun_routes.any(func(pair): return a in pair and b in pair and a != b)
+
+
+# The orders that mean something in this dive.
+static func orders_now(game) -> Array:
+	var orders: Dictionary = game.data.rules.dive.orders
+	return orders.keys().filter(func(name):
+		var only: String = orders[name].get("only", "")
+		return only == "" or only == "sun" and game.dive.has("sun") or only == "intercept" and game.dive.has("drone"))
+
+
+# Who is on the array: the watch cycles among those aboard, two turns each.
+static func on_array(game) -> String:
+	var aboard: Array = game.data.crew.keys().filter(func(p): return not p in game.gone or game.hired.has(p))
+	return aboard[(game.dive.turn / 2 + game.dive.offset + game.game_seed % aboard.size()) % aboard.size()]
+
+
+# The hunters grow more interested; enough of it brings one to the next journey.
+static func pursue(game) -> void:
+	game.pursuit += 1
+	if game.pursuit >= game.data.rules.pursuit_limit:
+		game.pursuit = 0
+		if game.dive_in == 0:
+			game.dive_in = 1
+		game.events.append({"kind": "pursued"})
 
 
 static func sweeping(game) -> bool:
@@ -43,7 +78,7 @@ static func give(game, name: Variant) -> String:
 	if game.dive.is_empty():
 		return "there is no hunter overhead"
 	var rules: Dictionary = game.data.rules.dive
-	if not name is String or not rules.orders.has(name):
+	if not name is String or not name in orders_now(game):
 		return "no such order"
 	var order: Dictionary = rules.orders[name]
 	var swept := sweeping(game)
@@ -52,9 +87,14 @@ static func give(game, name: Variant) -> String:
 	game.dive.search = maxi(0, game.dive.search + gain)
 	game.dive.heat = maxi(0, game.dive.heat + order.heat)
 	game.dive.turn += 1
-	if name == "listen":
+	if name == "active" or (name == "listen" and not game.dive.has("sun")):
 		game.dive.known = 1
 	game.events.append({"kind": "swept" if swept else "silence", "search": game.dive.search, "heat": game.dive.heat})
+	if name == "active":
+		pursue(game)
+	if name == "capture" and game.dive.turn - 1 == game.dive.drone:
+		game.dive.got = 1
+		game.events.append({"kind": "captured"})
 	if game.dive.search >= rules.search_max or game.dive.heat >= rules.heat_max:
 		_finish(game, "found")
 	elif game.dive.turn >= rules.turns:
@@ -65,6 +105,8 @@ static func give(game, name: Variant) -> String:
 # A bad end costs money, spirit and time, never the game.
 static func _finish(game, outcome: String) -> void:
 	var rules: Dictionary = game.data.rules.dive
+	var intercept: bool = game.dive.has("drone")
+	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
 	game.dive = {}
 	game.events.append({"kind": "dive_over", "outcome": outcome})
 	match outcome:
@@ -76,3 +118,12 @@ static func _finish(game, outcome: String) -> void:
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))
 			game.change_morale(-1)
 			game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY
+	if intercept and not game.job.is_empty():
+		if got:
+			game.job["got"] = 1
+			game.events.append({"kind": "report_got"})
+		else:                     # the drone is gone, and the job with it
+			game.change_standing({game.data.ports[game.data.jobs[game.job.id].from_port].faction: -game.data.rules.forfeit_standing})
+			game.job = {}
+			game.events.append({"kind": "intercept_lost"})
+		pursue(game)

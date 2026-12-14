@@ -310,5 +310,7 @@
   "days_allowed": 4,
   "pay": 520,
   "crates": 6
- }
+ },
+ {"id": "j20", "from_port": "haven", "to_port": "rafe", "type": "intercept", "days_allowed": 6, "pay": 900, "crates": 0, "intercept": true},
+ {"id": "j21", "from_port": "kilnholm", "to_port": "saltmere", "type": "intercept", "days_allowed": 7, "pay": 950, "crates": 0, "intercept": true}
 ]

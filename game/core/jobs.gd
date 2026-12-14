@@ -59,10 +59,14 @@ static func travel(game, to: Variant) -> String:
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
 	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}
+	var halfway: int = game.watch + days * game.WATCHES_PER_DAY / 2
 	if game.dive_in > 0:
 		game.dive_in -= 1
 		if game.dive_in == 0:      # halfway there
-			game.voyage["hunter"] = game.watch + days * game.WATCHES_PER_DAY / 2
+			game.voyage["hunter"] = halfway
+	if intercepting(game, to):     # one dive: a hunter due on this run is met while waiting
+		game.voyage.erase("hunter")
+		game.voyage["deep"] = halfway
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
 
@@ -86,11 +90,23 @@ static func expire(game) -> void:
 	game.events.append({"kind": "forfeited", "job": id})
 
 
+static func intercepting(game, to: String) -> bool:
+	if game.job.is_empty() or game.job.has("got"):
+		return false
+	var entry: Dictionary = game.data.jobs[game.job.id]
+	return entry.get("intercept", false) and entry.to_port == to
+
+
 # Runs once, when the clock reaches the arrival watch.
 static func arrive(game) -> void:
 	var data = game.data
 	var to: String = game.voyage.to
+	var adrift: bool = game.voyage.get("from", "") == "wreck"
 	game.voyage = {}
+	if adrift:                   # first docking: nothing has had time to wear or fall due
+		game.events.append({"kind": "arrived", "at": to})
+		Market.look(game)
+		return
 	if to == game.port:          # the end of a chosen delay, not of a journey
 		return
 	game.port = to

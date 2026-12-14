@@ -71,6 +71,8 @@ func start(seed_number: int) -> void:
 	_note_play("new game")
 	tab = "Dock"
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
+	if game.voyage.get("from", "") == "wreck":
+		message += "\n\nThe wrecked station is behind you. %s is a day away: there is time to get to know your crew." % data.ports[game.port].name
 	refresh()
 
 
@@ -98,7 +100,7 @@ func act(action: Dictionary) -> void:
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind == "hunter"):
+		if game.events.any(func(e): return e.kind in ["hunter", "deep"]):
 			tab = "Helm"
 		elif tab == "Helm" and game.dive.is_empty():
 			tab = "Dock"

@@ -47,6 +47,7 @@ var hired: Dictionary = {}        # post -> replacement
 var verdict: String = ""          # how it ended: exposed, removed or arrested
 var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
+var pursuit: int = 0              # the hunters' interest; at the limit another comes
 var seen: Dictionary = {}         # port -> good -> what it paid when the ship was last there
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
@@ -102,6 +103,7 @@ func new_game(new_seed: int) -> void:
 	ending = {}
 	chapter = {}
 	seen = {}
+	pursuit = 0
 	trust = {}
 	for person in data.crew:
 		trust[person] = data.rules.trust_start
@@ -110,7 +112,10 @@ func new_game(new_seed: int) -> void:
 	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
 	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
-	Market.look(self)
+	if data.rules.start_adrift:      # out from the wrecked station: nothing to trade with until Haven
+		voyage = {"to": port, "arrive": data.rules.adrift_watches, "from": "wreck", "left": 0}
+	else:
+		Market.look(self)
 
 
 static func new_visit() -> Dictionary:
@@ -135,7 +140,7 @@ func legal_actions() -> Array:
 	if not ending.is_empty():
 		return []
 	if not dive.is_empty():
-		return data.rules.dive.orders.keys().map(func(o): return {"type": "order", "order": o})
+		return Dive.orders_now(self).map(func(o): return {"type": "order", "order": o})
 	if vacancy != "" and deciding.is_empty():
 		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
 	var out := _moves()
@@ -206,12 +211,16 @@ func apply(action: Dictionary) -> String:
 			else:
 				var before: int = day()
 				var under_way: bool = not voyage.is_empty()
-				if voyage.has("hunter"):      # the wait is cut short; refusing would warn of the hunter
-					watches = mini(watches, voyage.hunter - watch)
+				for stop in ["hunter", "deep"]:      # the wait is cut short; refusing would warn of the hunter
+					if voyage.has(stop):
+						watches = mini(watches, voyage[stop] - watch)
 				watch += watches
 				Jobs.expire(self)       # before any arrival: too late is too late
 				if under_way:
-					if voyage.has("hunter") and watch == voyage.hunter:
+					if voyage.has("deep") and watch == voyage.deep:
+						voyage.erase("deep")
+						Dive.start(self, true)
+					elif voyage.has("hunter") and watch == voyage.hunter:
 						voyage.erase("hunter")
 						Dive.start(self)
 					elif watch == voyage.arrive:

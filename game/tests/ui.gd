@@ -282,6 +282,46 @@ func finances() -> void:
 	check(bars.segments().any(func(d): return d.kind == "seen") and _on_screen(ui, "last saw there"), "seen prices when there is a visit to go by")
 
 
+# A new game begins in space, with nothing to trade with; and an intercept is flown from the helm.
+func adrift() -> void:
+	ui.data.rules.start_adrift = true
+	ui.start(6)
+	await process_frame
+	check(ui.message.contains("wrecked station") and _on_screen(ui, "Out from the wrecked station"), "told where you are")
+	for name in ui.TABS:
+		ui.look_at("tab", name)
+		await process_frame
+		await process_frame
+		check(chips(ui, []).all(func(c): return not c.get_meta("action").type in ["buy", "sell", "borrow", "repay", "rollover", "treat", "accept", "travel"]), name + ": nothing to trade with in space")
+		check(_visible_text(ui, []).is_empty(), name + ": readable")
+		scan(ui)
+	ui.act({"type": "wait", "watches": 4})
+	check(ui.game.voyage.is_empty() and ui.game.port == "haven" and ui.message.contains("Arrived at Haven") or ui.message.contains("reached Haven"), "and then Haven: " + ui.message)
+	ui.look_at("tab", "Market")
+	await process_frame
+	check(not chips(ui, []).filter(func(c): return c.get_meta("action").type == "buy").is_empty(), "the market opens")
+	ui.data.rules.start_adrift = false
+
+	ui.start(6)
+	ui.game.dive_in = 0
+	ui.game.fault["in"] = 0
+	ui.act({"type": "accept", "job": "j20"})
+	ui.look_at("tab", "Map")
+	ui.look_at("port_pick", "rafe")
+	await process_frame
+	check(_on_screen(ui, "goes under to wait for the drone"), "warned before leaving")
+	ui.act({"type": "travel", "to": "rafe"})
+	ui.act({"type": "wait", "watches": 12})
+	await process_frame
+	await process_frame
+	check(ui.tab == "Helm" and _on_screen(ui, "WAITING FOR THE DRONE") and _on_screen(ui, "Emission Array Receiver") and _on_screen(ui, "Capture the drone"), "at the helm, waiting")
+	check(_visible_text(ui, []).is_empty(), "readable")
+	ui.act({"type": "order", "order": "listen"})
+	await process_frame
+	check(_on_screen(ui, "has the hunter's rhythm") and (_on_screen(ui, "The drone passes")), "and listening tells when")
+	scan(ui)
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -295,7 +335,7 @@ func new_player() -> void:
 	check(chips(ui, []).is_empty() and _visible_text(ui, []).is_empty(), "nothing to do but read it, and all of it shows")
 	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
-	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "from the Helm") and _on_screen(ui, "The Ship map shows"), "a new game opens on how to play")
+	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "from the Helm") and _on_screen(ui, "The Ship map shows") and _on_screen(ui, "Emission Array Receiver") and _on_screen(ui, "pursuit"), "a new game opens on how to play")
 	ui.look_at("tab", "Officers' Mess")
 	await process_frame
 	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")
@@ -539,6 +579,7 @@ func _run() -> void:
 	ui.save_dir = "user://ui-test-%d" % OS.get_process_id()     # copies may run at once
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
+	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
 	await process_frame
 	check(ui.game == null and ui.find_child("New", true, false) != null, "starts at the menu")
 	for person in ui.data.crew.values():          # a failed import is only a plain ERROR line
@@ -703,6 +744,7 @@ func _run() -> void:
 	await map_marks()
 	await mess()
 	await finances()
+	await adrift()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

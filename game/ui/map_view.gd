@@ -7,6 +7,7 @@ const Jobs = preload("res://core/jobs.gd")
 
 const SPOTS := {"haven": Vector2(300, 200), "greenreach": Vector2(120, 80), "kilnholm": Vector2(470, 80),
 	"rafe": Vector2(540, 290), "saltmere": Vector2(100, 320), "sanctum": Vector2(330, 370)}
+const WRECK := Vector2(190, 245)
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
 
@@ -36,10 +37,11 @@ func marks() -> Array:
 # Where the ship is drawn: along the way, by the share of the journey gone.
 func ship_at() -> Vector2:
 	var voyage: Dictionary = game.voyage
-	if voyage.is_empty() or not voyage.has("from") or voyage.to == game.port:
+	var adrift: bool = voyage.get("from", "") == "wreck"
+	if voyage.is_empty() or not voyage.has("from") or (voyage.to == game.port and not adrift):
 		return SPOTS[game.port]
 	var share: float = float(game.watch - voyage.left) / float(voyage.arrive - voyage.left)
-	return SPOTS[voyage.from].lerp(SPOTS[voyage.to], clampf(share, 0.0, 1.0))
+	return (WRECK if adrift else SPOTS[voyage.from]).lerp(SPOTS[voyage.to], clampf(share, 0.0, 1.0))
 
 
 func _draw() -> void:
@@ -49,6 +51,14 @@ func _draw() -> void:
 			draw_line(SPOTS[at], SPOTS[p], Color(0.3, 0.35, 0.45), 1.5)
 			draw_string(font, SPOTS[at].lerp(SPOTS[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
+	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
+		var mid: Vector2 = SPOTS[pair[0]].lerp(SPOTS[pair[1]], 0.45)
+		draw_circle(mid, 9.0, Color(1.0, 0.82, 0.25, 0.35))
+		draw_circle(mid, 4.0, Color(1.0, 0.9, 0.4))
+	if game.voyage.get("from", "") == "wreck":
+		draw_line(WRECK + Vector2(-7, -7), WRECK + Vector2(7, 7), Color.ORANGE_RED, 2.0)
+		draw_line(WRECK + Vector2(-7, 7), WRECK + Vector2(7, -7), Color.ORANGE_RED, 2.0)
+		draw_string(font, WRECK + Vector2(-40, 24), "wrecked station", HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var stacked := {}
 	for p in SPOTS:
 		draw_circle(SPOTS[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))

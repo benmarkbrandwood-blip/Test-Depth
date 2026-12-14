@@ -6,5 +6,6 @@
  {"id": "bunks", "name": "Bunks", "holds": "Four curtained bunks and the four crew lockers."},
  {"id": "cargo", "name": "Cargo Hold", "holds": "Stacked crates, the locked armoury cage and the shuttle's cradle."},
  {"id": "rec", "name": "Rec Room", "holds": "A low table, the games case and the card box."},
- {"id": "captain", "name": "Captain's Cabin", "holds": "Your bunk and desk, the ship's log and the safe."}
+ {"id": "captain", "name": "Captain's Cabin", "holds": "Your bunk and desk, the ship's log and the safe."},
+ {"id": "signals", "name": "Signals Room", "array": true, "holds": "The EAR, the Emission Array Receiver: the ship's only sense while under. It hears other ships and catches signals. The crew take turns on it."}
 ]

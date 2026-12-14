@@ -1,6 +1,10 @@
 {
  "start_cash": 1500,
  "start_port": "haven",
+ "start_adrift": true,
+ "adrift_watches": 4,
+ "sun_routes": [["rafe", "sanctum"], ["haven", "kilnholm"]],
+ "pursuit_limit": 3,
  "wage_per_day": 70,
  "hold_crates": 16,
  "start_morale": 4,
@@ -59,7 +63,9 @@
    "quiet":  {"name": "Run quiet",    "heat": 1,  "gap": 0,  "sweep": 1, "spread": 0},
    "listen": {"name": "Listen",       "heat": 1,  "gap": 0,  "sweep": 2, "spread": 0},
    "drift":  {"name": "Drift away",   "heat": 2,  "gap": -1, "sweep": 3, "spread": 1},
-   "vent":   {"name": "Vent heat",    "heat": -4, "gap": 0,  "sweep": 4, "spread": 1}
+   "vent":   {"name": "Vent heat",    "heat": -4, "gap": 0,  "sweep": 4, "spread": 1},
+   "active": {"name": "Active search", "heat": 1, "gap": 1,  "sweep": 3, "spread": 0, "only": "sun"},
+   "capture": {"name": "Capture the drone", "heat": 1, "gap": 2, "sweep": 3, "spread": 0, "only": "intercept"}
   }
  }
 }

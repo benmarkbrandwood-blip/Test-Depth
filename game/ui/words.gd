@@ -282,6 +282,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
 				"costly": "The hunter gives up, but not before shaking something loose.",
 				"found": "You are found, and forced up far from where you wanted to be."}[e.outcome]
+		"deep":
+			return "The ship goes under and waits for the courier drone."
+		"captured":
+			return "The drone's report is caught."
+		"report_got":
+			return "You surface with the report."
+		"intercept_lost":
+			return "The drone is gone, and the job with it."
+		"pursued":
+			return "The hunters have taken an interest. Expect one soon."
 		"chapter":
 			return "Command: the agent is off your ship."
 		"ended":

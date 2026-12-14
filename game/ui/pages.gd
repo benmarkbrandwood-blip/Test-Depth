@@ -88,10 +88,17 @@ static func opening(ui, box: Node) -> void:
 	_button(_row(box), "Take command", func(): ui.look_at("intro", false)).name = "Take"
 
 
+# The first stretch of a new game, between the wreck and the first dock.
+static func adrift(game) -> bool:
+	return game.voyage.get("from", "") == "wreck"
+
+
 static func top_bar(ui, box: Node) -> void:
 	var game = ui.game
 	var where: String = Words.port(ui.data, game.port)
-	if not game.voyage.is_empty():
+	if adrift(game):
+		where = "Out from the wrecked station, reaching %s %s" % [where, Words.watch(game.voyage.arrive)]
+	elif not game.voyage.is_empty():
 		where = ("Held at %s until %s" % [where, Words.watch(game.voyage.arrive)]) if game.voyage.to == game.port \
 			else "To %s, arriving %s" % [Words.port(ui.data, game.voyage.to), Words.watch(game.voyage.arrive)]
 	var owed: int = 0
@@ -104,11 +111,13 @@ static func top_bar(ui, box: Node) -> void:
 		line += "   |   name the spy by day %d" % game.deadline
 	if not game.held.is_empty():
 		line += "   |   %s is confined" % Words.crew(ui.data, game.held.person)
+	if game.pursuit > 0:
+		line += "   |   pursuit %d of %d" % [game.pursuit, ui.data.rules.pursuit_limit]
 	_text(box, line, true).name = "Top"
 	if not game.dive.is_empty():     # shown on every tab while under
 		var rules: Dictionary = ui.data.rules.dive
-		var under := _text(box, "UNDER: the ship is in subspace.   Silent running, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
-			game.dive.turn + 1, rules.turns, game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
+		var under := _text(box, "UNDER: the ship is in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
+			"Waiting for the drone" if game.dive.has("drone") else "Silent running", game.dive.turn + 1, rules.turns, game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
 		under.add_theme_color_override("font_color", Color(0.78, 0.6, 1.0))
 		under.name = "Under"
 
@@ -193,7 +202,10 @@ static func _mind(changes: Dictionary) -> String:
 static func _port(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
-	_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
+	if adrift(game):
+		_text(page, "In open space, out from the wrecked station", true)
+	else:
+		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
 		_text(page, "In hand: %s, %d crates. %s" % [Words.job(data, game.job.id), entry.crates, due_text(game)])
@@ -214,6 +226,8 @@ static func _port(ui, page: Node) -> void:
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
+		if offer.get("intercept", false):
+			_text(page, "Halfway there the ship goes under to wait for a courier drone. Listen to learn when it passes, then capture its report. Miss it, and the job is lost.")
 		if offer.get("faction_job", false):
 			var owner: String = Words.faction(data.ports[offer.from_port].faction)
 			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
@@ -247,13 +261,23 @@ static func _vacancy(ui, page: Node) -> void:
 static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
-	_text(page, "SILENT RUNNING", true)
+	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
+	var post: String = Dive.on_array(game)
+	var who: String = Words.candidate(ui.data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(ui.data, post)
+	_text(page, "On the EAR (Emission Array Receiver, the ship's only sense while under): %s. The crew take turns." % who)
+	if game.dive.has("sun"):
+		_text(page, "A sun is close and drowns the array: listening learns nothing. An active search will, and is heard.")
 	if game.dive.known:
-		_text(page, "You have the hunter's rhythm: " + ("a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."))
+		_text(page, "%s has the hunter's rhythm: %s" % [who, "a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."])
+		if game.dive.has("drone") and not game.dive.got:
+			var turns: int = game.dive.drone - game.dive.turn
+			_text(page, "The drone passes " + ("this turn: capture it now." if turns == 0 else ("in %d turn%s." % [turns, "" if turns == 1 else "s"] if turns > 0 else "no more: it has gone by.")))
 	else:
-		_text(page, "A sweep passes every %d turns. Listen to learn which." % rules.cycle)
+		_text(page, "A sweep passes every %d turns. %s to learn which." % [rules.cycle, "Search" if game.dive.has("sun") else "Listen"])
+	if game.dive.has("drone") and game.dive.got:
+		_text(page, "The report is caught. Stay unfound until the end.")
 	_text(page, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
-	for name in rules.orders:
+	for name in Dive.orders_now(game):
 		var order: Dictionary = rules.orders[name]
 		var span: Vector2i = Dive.range_of(game, name)
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
@@ -415,12 +439,12 @@ static func _map(ui, page: Node) -> void:
 	view.name = "Map"
 	view.data = ui.data
 	view.game = game
-	view.at = game.port
+	view.at = "" if adrift(game) else game.port
 	view.chosen = ui.port_pick
 	view.picked.connect(func(p): ui.look_at("port_pick", p))
 	page.add_child(view)
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid.")
+	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
 	if not game.job.is_empty():
 		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
@@ -441,6 +465,10 @@ static func _course(ui, page: Node) -> void:
 		return
 	var days: int = ui.data.days_between(game.port, to)
 	_text(page, "%s: %d days, %d cr." % [Words.port(ui.data, to), days, _fare(game, to)])
+	if Dive.near_sun(ui.data, game.port, to):
+		_text(page, "This way passes close to a sun: under there, listening learns nothing.")
+	if Jobs.intercepting(game, to):
+		_text(page, "Halfway there the ship goes under to wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
 
 
@@ -722,6 +750,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "The ship", true)
 	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
+	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches and intercept jobs raise the hunters' pursuit, and enough of it brings one after you.")
 	_text(page, "The Ship map shows each room and what it records. Notes keeps your own notes on this game.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 

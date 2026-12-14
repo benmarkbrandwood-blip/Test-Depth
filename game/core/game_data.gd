@@ -46,6 +46,11 @@ func load_from(dir: String) -> bool:
 	return errors.is_empty()
 
 
+# The rooms the spy case is played in. The array room is manned only while under, so no case uses it.
+func case_rooms() -> Array:
+	return rooms.keys().filter(func(r): return not rooms[r].get("array", false))
+
+
 func days_between(a: String, b: String) -> int:
 	return _travel.get("%s>%s" % [a, b], 0)
 
@@ -119,7 +124,7 @@ func _check() -> void:
 	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "risk_bonus", "risk_bonus_days",
 			"buy_good_percent", "sell_good_percent", "buy_poor_percent", "sell_poor_percent", "restock_days",
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
-			"sharks", "repay_at", "job_grace_days", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
+			"sharks", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "job_grace_days", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
 			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):

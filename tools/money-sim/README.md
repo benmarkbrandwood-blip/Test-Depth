@@ -15,3 +15,5 @@ Run from this folder, with Python 3.10 or later and no extra packages:
 | `python3 tune.py` | Scans upgrade prices for each difficulty and checks no job choice dominates |
 
 `trade_data.py` holds ports, goods, jobs, decisions and events (version 1 numbers). `v2.py` applies the version 2 changes and holds the rules and the personalities. The presets are in `confirm.py`.
+
+`game/data/jobs.json` now holds jobs added by hand (the two intercepts) and `rooms.json` hand-written text; `export_f1.py` would overwrite them. The simulator does not model intercept jobs or pursuit.

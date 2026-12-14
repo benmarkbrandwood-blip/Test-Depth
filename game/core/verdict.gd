@@ -43,7 +43,7 @@ static func _leave(game, person: String) -> void:
 # Run after every action. Only here is the truth about the spy consulted.
 static func settle(game) -> void:
 	var rules: Dictionary = game.data.rules
-	if not game.ending.is_empty() or not game.chapter.is_empty() or not (game.voyage.is_empty() or game.voyage.to == game.port):
+	if not game.ending.is_empty() or not game.chapter.is_empty() or not (game.voyage.is_empty() or (game.voyage.to == game.port and game.voyage.get("from", "") != "wreck")):
 		return                      # nobody can be put off the ship at sea
 	var spy: String = game.case.spy
 	if not game.held.is_empty() and game.vacancy == "":

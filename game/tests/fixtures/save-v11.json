@@ -139,6 +139,7 @@
 	],
 	"pay_percent": {},
 	"port": "haven",
+	"pursuit": 0,
 	"rng": {
 		"dice": 4184455950,
 		"events": 1406586260,
@@ -177,7 +178,7 @@
 	},
 	"vacancy": "",
 	"verdict": "",
-	"version": 10,
+	"version": 11,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,
