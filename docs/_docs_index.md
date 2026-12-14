@@ -60,3 +60,4 @@
 | plan-f10-rewording.md | plan | docs/design-findings-v0.3.md |
 | skill-alternate-wording.md | skill | tools/wording/make_wordings.py, game/data/narration.json |
 | game-slice-test-plan.md | plan | docs/plan-vertical-slice.md, game/core/spy_case.gd |
+| plan-g1-screens.md | plan | docs/game-slice-test-plan.md, game/ui/main.gd, game/ui/pages.gd |

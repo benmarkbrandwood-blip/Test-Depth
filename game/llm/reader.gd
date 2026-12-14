@@ -17,7 +17,7 @@ const VERBS := {
 	"borrow": "borrow money, take a loan",
 	"repay": "pay back a lender",
 	"rollover": "have one lender buy up the debts, refinance",
-	"treat": "treat the crew, stand them drinks",
+	"treat": "treat the crew, a night on the town, stand them drinks",
 	"patch": "patch the water recycler cheaply",
 	"repair": "repair the water recycler properly",
 	"accuse": "charge someone as the spy",

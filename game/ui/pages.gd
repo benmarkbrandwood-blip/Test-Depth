@@ -10,6 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
+const DeckView = preload("deck_view.gd")
 
 
 static func _text(box: Node, words: String, heading := false) -> Label:
@@ -102,6 +103,12 @@ static func top_bar(ui, box: Node) -> void:
 	if not game.held.is_empty():
 		line += "   |   %s is confined" % Words.crew(ui.data, game.held.person)
 	_text(box, line, true).name = "Top"
+	if not game.dive.is_empty():     # shown on every tab while under
+		var rules: Dictionary = ui.data.rules.dive
+		var under := _text(box, "UNDER: the ship is in subspace.   Silent running, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
+			game.dive.turn + 1, rules.turns, game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
+		under.add_theme_color_override("font_color", Color(0.78, 0.6, 1.0))
+		under.name = "Under"
 
 
 # The order box, and under it whatever the last order could mean.
@@ -121,7 +128,7 @@ static func orders(ui, box: Node) -> void:
 		ui.say(t))
 	line.focus_entered.connect(func(): ui.model.warm(Reader.practice(ui.game)))
 	box.add_child(line)
-	if ui.typing:
+	if ui.typing and ui.tab != "Notes":
 		line.grab_focus.call_deferred()
 
 
@@ -129,7 +136,8 @@ static func bottom_bar(ui, box: Node) -> void:
 	var game = ui.game
 	orders(ui, box)
 	var row := _row(box)
-	if game.deciding.is_empty() and game.vacancy == "":
+	var under: bool = not game.dive.is_empty()
+	if not under and game.deciding.is_empty() and game.vacancy == "":
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
 		if not game.voyage.is_empty():
@@ -138,7 +146,7 @@ static func bottom_bar(ui, box: Node) -> void:
 		var cost: String = " (%d cr wages)" % ui.data.rules.wage_per_day if game.voyage.is_empty() else ""
 		_chip(ui, row, "Wait until morning" + cost, {"type": "wait", "watches": rest})
 	for slot in range(1, ui.SLOTS + 1):
-		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), not game.deciding.is_empty())
+		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), under or not game.deciding.is_empty())     # not mid-scene
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_button(row, "Main menu", func():
 		ui.game = null
@@ -148,6 +156,9 @@ static func bottom_bar(ui, box: Node) -> void:
 
 static func build(ui, page: Node) -> void:
 	match ui.tab:
+		"Helm": _helm(ui, page)
+		"Notes": _notes(ui, page)
+		"Ship map": _deck(ui, page)
 		"Dock": _port(ui, page)
 		"Map": _map(ui, page)
 		"Market": _market(ui, page)
@@ -219,30 +230,58 @@ static func _vacancy(ui, page: Node) -> void:
 		_chip(ui, _row(page), "Take on %s" % c.name, {"type": "hire", "candidate": c.id})
 
 
-static func dive(ui, box: Node) -> void:
+# The orders for silent running. The figures are in the bar above, on every tab.
+static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
-	_text(box, "SILENT RUNNING", true)
-	_text(box, "Turn %d of %d.   Search %d of %d.   Heat %d of %d." % [game.dive.turn + 1, rules.turns,
-		game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
+	_text(page, "SILENT RUNNING", true)
 	if game.dive.known:
-		_text(box, "You have the hunter's rhythm: " + ("a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."))
+		_text(page, "You have the hunter's rhythm: " + ("a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."))
 	else:
-		_text(box, "A sweep passes every %d turns. Listen to learn which." % rules.cycle)
-	_text(box, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
+		_text(page, "A sweep passes every %d turns. Listen to learn which." % rules.cycle)
+	_text(page, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
 	for name in rules.orders:
 		var order: Dictionary = rules.orders[name]
 		var span: Vector2i = Dive.range_of(game, name)
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
-		_chip(ui, _row(box), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, order.heat],
+		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, order.heat],
 			{"type": "order", "order": name})
-	var told := _text(box, ui.message)
-	told.name = "Told"
-	orders(ui, box)
-	var row := _row(box)
-	for slot in range(1, ui.SLOTS + 1):
-		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), true)     # not mid-scene
-		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+
+
+static func _notes(ui, page: Node) -> void:
+	_text(page, "Your own notes on this game. They are kept as you type.", true)
+	var pad := TextEdit.new()
+	pad.name = "Notes"
+	pad.text = ui.jottings
+	pad.custom_minimum_size.y = 380
+	pad.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	pad.text_changed.connect(func(): ui.jot(pad.text))
+	pad.focus_entered.connect(func(): ui.typing = false)
+	page.add_child(pad)
+
+
+static func _deck(ui, page: Node) -> void:
+	var data = ui.data
+	_text(page, "Deck plan of the Siebenschlaefer. Bow to the left. Choose a room.", true)
+	var deck := DeckView.new()
+	deck.name = "Deck"
+	deck.build(ui)
+	page.add_child(deck)
+	var room: String = ui.deck_pick
+	_text(page, Words.room(data, room), true)
+	_text(page, data.rooms[room].holds)
+	_text(page, "Door sensor: the ship logs each time the door opens, not who went through." if room in data.spy_case.door_sensor_rooms
+		else "No door sensor: nothing records who comes or goes.")
+	if room == "mess":
+		_text(page, "The ration dispenser records who draws a ration.")
+	if room == "bunks":
+		_text(page, "The bunk monitor records who is in a bunk.")
+	var records: Array = data.spy_case.ship_records.values().filter(func(r): return r.room == room).map(func(r): return r.name)
+	if not records.is_empty():
+		_text(page, "Ship records from here: %s." % ", ".join(records))
+	_button(_row(page), "Go to this room's records (Ship)", func():
+		ui.room_pick = room
+		ui.look_at("tab", "Ship"))
 
 
 static func ending(ui, box: Node) -> void:
@@ -341,8 +380,13 @@ static func _market(ui, page: Node) -> void:
 		var held: int = game.cargo.get(good, 0)
 		var legal: String = "" if ui.data.goods[good].legal == "legal" else " (%s)" % ui.data.goods[good].legal
 		var paid: String = ", paid %d" % (game.cargo_cost[good] / held) if held > 0 else ""
-		_text(page, "%s%s: buy %d, sell %d, aboard %d%s" % [Words.good(ui.data, good), legal,
-			Market.price(game, good, "buy"), Market.price(game, good, "sell"), held, paid])
+		var buying: int = Market.price(game, good, "buy")
+		var selling: int = Market.price(game, good, "sell")
+		var usual_buy: int = Market.average(ui.data, good, "buy")
+		var usual_sell: int = Market.average(ui.data, good, "sell")
+		var mark: String = "  —  cheap here" if buying * 100 <= usual_buy * 95 else ("  —  sells well here" if selling * 100 >= usual_sell * 105 else "")
+		_text(page, "%s%s: buy %d, sell %d (usual: %d and %d), aboard %d%s%s" % [Words.good(ui.data, good), legal,
+			buying, selling, usual_buy, usual_sell, held, paid, mark])
 		var row := _row(page)
 		var buy: int = Market.can_buy(game, good)
 		var sell: int = Market.can_sell(game, good)
@@ -382,9 +426,9 @@ static func _money(ui, page: Node) -> void:
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
 		_chip(ui, _row(page), "Roll everything over (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
 	_text(page, "Crew", true)
-	_text(page, "Morale %d of 5. A treat is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
+	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
 	if trading and game.legal_actions().has({"type": "treat"}):
-		_chip(ui, _row(page), "Stand the crew a treat (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
+		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
 	_text(page, "Standing", true)
 	for faction in game.standing:
 		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
@@ -535,11 +579,12 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "The Board keeps everything you have seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you join two things together.")
 	_text(page, "Records can be altered: read what matters early, and check records for tampering (Ship).")
 	_text(page, "What you find, or a record that contradicts someone, can be put to them.")
-	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A treat wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
+	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
 	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
 	_text(page, "The ship", true)
 	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). The crew must be paid, and a night on the town when in dock will improve morale.")
-	_text(page, "A hunter may find you. Then give orders until it passes: listening tells you when to hold still.")
+	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
+	_text(page, "The Ship map shows each room and what it records. Notes keeps your own notes on this game.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 
 

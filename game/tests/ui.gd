@@ -56,7 +56,7 @@ func offered() -> Array:
 
 
 # Every word now on screen. This is a star ship: nothing should speak of the sea.
-const SEA := "\\b(shore|ashore|offshore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|bosun|drydock|moor\\w*|anchor\\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy)\\b"
+const SEA := "\\b(shore|ashore|offshore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|cutter\\w*|bosun|drydock|moor\\w*|anchor\\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy)\\b"
 var sea := RegEx.create_from_string(SEA)
 var at_sea := {}
 
@@ -121,6 +121,91 @@ func other_wordings() -> void:
 	check(arrivals.size() == 2, "arrivals are worded both ways")
 
 
+# During a dive every tab can be read, and only orders act.
+func under_way() -> void:
+	var before: String = Save.to_text(ui.game)
+	var seen: int = 0
+	for name in ui.tabs():
+		ui.look_at("tab", name)
+		await process_frame
+		await process_frame
+		check(ui.find_child("Under", true, false) != null and _on_screen(ui, "UNDER: the ship is in subspace"), name + ": shown as under")
+		check(_visible_text(ui, []).is_empty(), name + ": readable while under")
+		var others: Array = chips(ui, []).filter(func(c): return c.get_meta("action").type != "order")
+		seen += others.size()
+		check(others.all(func(c): return c.disabled), name + ": only orders act")
+		for chip in others:
+			chip.pressed.emit()
+	check(seen > 0 and Save.to_text(ui.game) == before, "nothing changed by looking round: %d buttons" % seen)
+	ui.look_at("tab", "Helm")
+
+
+func screens() -> void:
+	ui.start(6)
+	ui.game.dive_in = 0
+	check(ui.find_child("Under", true, false) == null, "not under in port")
+	ui.act({"type": "travel", "to": "rafe"})
+	check(ui.find_child("Under", true, false) == null, "nor on an ordinary journey")
+
+	ui.start(6)
+	var Market = load("res://core/market.gd")
+	for good in ui.data.goods:                       # the usual price, worked out another way
+		var buys: Array = ui.data.ports.values().map(func(p): return p.buy[good])
+		var sum: int = 0
+		for price in buys:
+			sum += price
+		check(absi(Market.average(ui.data, good, "buy") * buys.size() - sum) * 2 <= buys.size(), "usual price of " + good)
+		check(Market.average(ui.data, good, "sell") <= Market.average(ui.data, good, "buy"), "sells for no more: " + good)
+	ui.look_at("tab", "Market")
+	await process_frame
+	check(_on_screen(ui, "(usual: %d and %d)" % [Market.average(ui.data, "water", "buy"), Market.average(ui.data, "water", "sell")]) and _on_screen(ui, "cheap here"), "the Market says what is usual")
+
+	var plans: Array = []                            # the deck plan: from the data, the same whoever the spy is
+	var spies := {}
+	for seed_number in range(1, 7):
+		ui.start(seed_number)
+		spies[ui.game.case.spy] = true
+		var said: Array = []
+		for room in ui.data.rooms:
+			ui.deck_pick = room
+			ui.look_at("tab", "Ship map")
+			await process_frame
+			await process_frame
+			var button := ui.find_child("Room_" + room, true, false) as Button
+			check(button != null and button.size.x > 100 and ("door sensor" in button.text) == (room in ui.data.spy_case.door_sensor_rooms)
+				and ("logs who" in button.text) == (room in ui.data.spy_case.logged_rooms), "on the plan: " + room)
+			check(_on_screen(ui, ui.data.rooms[room].holds) and _visible_text(ui, []).is_empty(), "what is in it: " + room)
+			check(_on_screen(ui, "Ship records from here") == ui.data.spy_case.ship_records.values().any(func(r): return r.room == room), "its records: " + room)
+			_labels(ui.find_child("Page", true, false), said)
+			scan(ui)
+		plans.append(said)
+	check(spies.size() > 2 and plans.all(func(p): return p == plans[0]), "the plan gives nothing away")
+
+	ui.start(6)                                      # notes: kept by game number, outside the game
+	DirAccess.remove_absolute(ui.notes_path())
+	ui.start(6)
+	var before: String = Save.to_text(ui.game)
+	ui.look_at("tab", "Notes")
+	await process_frame
+	var pad := ui.find_child("Notes", true, false) as TextEdit
+	check(pad != null and pad.text == "" and pad.size.y > 300, "a clean page")
+	pad.grab_focus()
+	pad.insert_text_at_caret("Teller: coin?")
+	await process_frame
+	check(Save.to_text(ui.game) == before, "notes are not part of the game")
+	ui.refresh()                                     # as when an answer arrives
+	await process_frame
+	await process_frame
+	pad = ui.find_child("Notes", true, false) as TextEdit
+	check(pad.text == "Teller: coin?" and pad.has_focus() and pad.get_caret_column() == 13, "a redraw keeps the place")
+	ui.start(7)
+	DirAccess.remove_absolute(ui.notes_path())
+	ui.start(7)
+	check(ui.jottings == "", "another game has its own page")
+	ui.start(6)
+	check(ui.jottings == "Teller: coin?", "and the first keeps its notes")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -134,7 +219,7 @@ func new_player() -> void:
 	check(chips(ui, []).is_empty() and _visible_text(ui, []).is_empty(), "nothing to do but read it, and all of it shows")
 	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
-	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered"), "a new game opens on how to play")
+	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "from the Helm") and _on_screen(ui, "The Ship map shows"), "a new game opens on how to play")
 	ui.look_at("tab", "Board")
 	await process_frame
 	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")
@@ -300,7 +385,7 @@ func find_chip(action: Dictionary) -> Button:
 	for pair in [["person", "person_pick"], ["room", "room_pick"], ["watch", "watch_pick"], ["to", "port_pick"]]:
 		if action.has(pair[0]):
 			ui.set(pair[1], action[pair[0]])
-	for name in ui.TABS:
+	for name in ui.tabs():
 		ui.look_at("tab", name)
 		for chip in chips(ui, []):
 			if chip.get_meta("action") == action:
@@ -458,7 +543,8 @@ func _run() -> void:
 	ui.act({"type": "wait", "watches": 12})
 	await process_frame
 	await process_frame
-	check(chips(ui, []).size() == 4 and _visible_text(ui, []).is_empty(), "four orders, all readable")
+	check(ui.tab == "Helm" and chips(ui, []).size() == 4 and _visible_text(ui, []).is_empty(), "four orders, all readable")
+	await under_way()
 	var saves: Array = []
 	_save_buttons(ui, saves)
 	check(saves.size() == 3 and saves.all(func(b): return b.disabled), "no saving in the middle of a dive")
@@ -472,6 +558,7 @@ func _run() -> void:
 			break
 		button.pressed.emit()
 	check(ui.game.dive.is_empty() and steps_taken == 9, "nine turns, then back to the ship: %d" % steps_taken)
+	check(ui.tab == "Dock" and ui.find_child("Under", true, false) == null and not "Helm" in ui.tabs(), "and the helm is put away")
 
 	ui.start(1)                                   # a choice shows the pay on offer, not the listed pay
 	ui.game.standing.brokers = -1
@@ -517,6 +604,7 @@ func _run() -> void:
 
 	await typed_orders()
 	await new_player()
+	await screens()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
@@ -530,4 +618,7 @@ func _run() -> void:
 	check(at_sea.is_empty(), "nothing on screen speaks of the sea: %s" % [at_sea.keys().slice(0, 5)])
 
 	print("%d screen checks, %d failures" % [checks, failures])
+	for file in DirAccess.get_files_at(ui.save_dir):     # leave nothing in the player's folder
+		DirAccess.remove_absolute(ui.save_dir.path_join(file))
+	DirAccess.remove_absolute(ui.save_dir)
 	quit(1 if failures > 0 else 0)

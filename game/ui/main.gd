@@ -11,7 +11,7 @@ const Verdict = preload("res://core/verdict.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 
-const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Crew", "Board", "Log", "Help"]
+const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Crew", "Board", "Log", "Notes", "Help"]
 const SLOTS := 3
 
 var data = GameData.new()
@@ -21,6 +21,8 @@ var tab := "Dock"
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var room_pick := "control"
+var deck_pick := "control"    # the room shown on the deck plan
+var jottings := ""            # the player's own notes: kept by game number, never part of the game
 var person_pick := "rauth"
 var watch_pick := -1          # -1: the latest
 var board_pick := ""          # "", "reports" or a crew id
@@ -61,6 +63,7 @@ func start(seed_number: int) -> void:
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
+	_read_notes()
 	_note_play("new game")
 	tab = "Dock"
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
@@ -87,9 +90,20 @@ func act(action: Dictionary) -> void:
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
 			tab = "Dock"
+		if game.events.any(func(e): return e.kind == "hunter"):
+			tab = "Helm"
+		elif tab == "Helm" and game.dive.is_empty():
+			tab = "Dock"
 		if action.type == "travel":
 			port_pick = ""
 	refresh()
+
+
+func _orders_only(node: Node) -> void:
+	if node is Button and node.has_meta("action") and node.get_meta("action").type != "order":
+		node.disabled = true
+	for child in node.get_children():
+		_orders_only(child)
 
 
 func save_path(slot: int) -> String:
@@ -111,6 +125,7 @@ func load_slot(slot: int) -> void:
 		game = loaded.game
 		intro = false
 		model.warm(Reader.practice(game))
+		_read_notes()
 		_note_play("loaded slot %d" % slot)
 		tab = "Dock"
 		watch_pick = -1
@@ -162,6 +177,26 @@ func game_first_charge() -> int:
 	return Verdict.first_day(game)
 
 
+# The tabs on offer: the helm only while under.
+func tabs() -> Array:
+	return (["Helm"] if game != null and not game.dive.is_empty() else []) + TABS
+
+
+func notes_path() -> String:
+	return save_dir.path_join("notes-%d.txt" % game.game_seed)
+
+
+func _read_notes() -> void:
+	jottings = FileAccess.get_file_as_string(notes_path()) if FileAccess.file_exists(notes_path()) else ""
+
+
+func jot(text: String) -> void:
+	jottings = text
+	var file := FileAccess.open(notes_path(), FileAccess.WRITE)
+	if file != null:
+		file.store_string(text)
+
+
 # A playtest record beside the saves: when each thing was done. Never part of a save.
 func _note_play(what: String) -> void:
 	var path := save_dir.path_join("playtest.log")
@@ -180,13 +215,17 @@ func refresh() -> void:
 	var page_was := find_child("Page", true, false) as ScrollContainer
 	var place: int = page_was.scroll_vertical if page_was != null and _shown == tab else 0
 	_shown = tab
+	var pad := find_child("Notes", true, false) as TextEdit     # an answer may redraw mid-sentence
+	var caret := Vector2i(-1, -1)
+	if pad != null and pad.has_focus():
+		caret = Vector2i(pad.get_caret_column(), pad.get_caret_line())
 	for child in get_children():
 		if child == model:
 			continue
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()
-	back.color = Color(0.07, 0.09, 0.13)
+	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.07, 0.09, 0.13)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
@@ -206,9 +245,6 @@ func refresh() -> void:
 	if not game.ending.is_empty():
 		Pages.ending(self, rows)
 		return
-	if not game.dive.is_empty():
-		Pages.dive(self, rows)
-		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()
 	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -216,7 +252,7 @@ func refresh() -> void:
 	var tabs := VBoxContainer.new()
 	tabs.custom_minimum_size.x = 100
 	middle.add_child(tabs)
-	for name in TABS:
+	for name in tabs():
 		var button := Button.new()
 		button.text = name
 		button.name = "Tab" + name
@@ -238,6 +274,14 @@ func refresh() -> void:
 	told.custom_minimum_size.x = 330
 	middle.add_child(told)
 	Pages.bottom_bar(self, rows)
+	if not game.dive.is_empty():      # everything can be read; only orders act
+		_orders_only(self)
+	if caret.x >= 0:
+		var again := find_child("Notes", true, false) as TextEdit
+		if again != null:
+			again.set_caret_line(caret.y)
+			again.set_caret_column(caret.x)
+			again.grab_focus.call_deferred()
 	if place > 0:
 		get_tree().process_frame.connect(func():      # once the new page has its height
 			if is_instance_valid(scroll):

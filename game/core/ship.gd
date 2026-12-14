@@ -56,7 +56,7 @@ static func treat(game) -> String:
 	if treat_is_due(game):
 		game.next_treat += rules.treat_every
 	elif game.visit.extra_treat > 0 or game.morale >= 5:
-		return "a treat would do no good now"
+		return "a night on the town would do no good now"
 	else:
 		game.visit.extra_treat = 1
 		game.change_morale(1)

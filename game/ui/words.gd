@@ -106,7 +106,7 @@ static func action(game, a: Dictionary) -> String:
 		"rollover":
 			return "Roll the debts over"
 		"treat":
-			return "Stand the crew a treat"
+			return "Give the crew a night on the town"
 		"patch":
 			return "Patch the recycler"
 		"repair":
@@ -233,9 +233,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"seized":
 			return "Customs seize your %s and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
 		"treat":
-			return "You stand the crew a treat."
+			return "You give the crew a night on the town."
 		"treat_missed":
-			return "The crew expected a treat. Morale falls."
+			return "The crew expected a night on the town. Morale falls."
 		"accident":
 			return "A careless crew: an accident."
 		"patched":

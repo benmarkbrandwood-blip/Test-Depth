@@ -19,6 +19,14 @@ static func _listed(game, good: String, side: String) -> int:
 	return (listed * game.data.rules[key] + 50) / 100
 
 
+# The listed price averaged over every place, under the same cap: what is usual for this good.
+static func average(data, good: String, side: String) -> int:
+	var total := 0
+	for place in data.ports.values():
+		total += mini(place.sell[good], place.buy[good]) if side == "sell" else place.buy[good]
+	return (total * 2 + data.ports.size()) / (data.ports.size() * 2)
+
+
 static func is_open(game) -> bool:
 	return game.standing[game.data.ports[game.port].faction] > -2
 
