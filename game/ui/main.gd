@@ -8,10 +8,11 @@ const Save = preload("res://core/save.gd")
 const Words = preload("words.gd")
 const Pages = preload("pages.gd")
 const Verdict = preload("res://core/verdict.gd")
+const ShipVoice = preload("res://llm/ship_voice.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 
-const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
+const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
 
 var data = GameData.new()
@@ -38,6 +39,9 @@ var card := false             # the chapter's closing card is up
 var pictures := true          # the tests of other things turn them off
 var leaving := ""             # where the ship has just left from: its picture is up
 var _asked := 0               # a reply is stale once this moves on
+var talk: Array = []          # what has passed on the ship's console: not saved, not part of the game
+var draft := ""               # half-typed to the ship: kept across a redraw
+var speaking := false         # keep the cursor in the console box
 
 
 # Buttons that stand out from the dark backdrop.
@@ -67,6 +71,7 @@ func start(seed_number: int) -> void:
 	intro = false
 	card = false
 	leaving = ""
+	_hush()
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
@@ -165,6 +170,7 @@ func load_slot(slot: int) -> void:
 		intro = false
 		card = false
 		leaving = ""
+		_hush()
 		model.warm(Reader.practice(game))
 		_read_notes()
 		_note_play("loaded slot %d" % slot)
@@ -211,6 +217,36 @@ func say(line: String) -> void:
 			message = "Press the button below to do it, or Enter." if proposals[0].type != "accuse" else "Press the button below to do it."
 		else:
 			message = "Which do you mean?"
+	refresh()
+
+
+func _hush() -> void:
+	talk = []
+	draft = ""
+	speaking = false
+
+
+# Something said to the ship. It never acts on the game: it only answers.
+func speak(line: String) -> void:
+	if game == null or line.strip_edges() == "":
+		return
+	draft = ""
+	var said: String = line.strip_edges().left(200)
+	var entry := {"you": said, "ship": ShipVoice.written(game, said)}
+	talk.append(entry)
+	if entry.ship != "" or not game.dive.is_empty():     # under, the model is not asked
+		if entry.ship == "":
+			entry.ship = ShipVoice.fallback(game, said)
+		refresh()
+		return
+	entry.ship = "..."
+	refresh()
+	var mine = game
+	var reply: Variant = await model.chat(ShipVoice.prompt(game, said))
+	if game != mine or game == null:
+		return
+	var fit: String = ShipVoice.checked(game, str(reply)) if reply != null else ""
+	entry.ship = fit if fit != "" else ShipVoice.fallback(game, said)
 	refresh()
 
 

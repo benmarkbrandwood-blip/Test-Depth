@@ -64,6 +64,7 @@ func _init() -> void:
 		test_forfeit()
 		test_repay_places()
 		test_finances()
+		test_ship_voice()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -990,6 +991,36 @@ func test_run_out() -> void:
 		game.apply({"type": "travel", "to": pair[2]})
 		game.apply({"type": "wait", "watches": game.voyage[pair[3]] - game.watch})
 		check(game.job.is_empty() and game.deciding.is_empty() and game.dive.is_empty() and not game.voyage.is_empty(), pair[3] + ": nothing left to do there")
+
+
+func test_ship_voice() -> void:
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = fresh()
+	var before: String = Save.to_text(game)
+	for pair in [["who is the spy", "No record identifies a person"], ["is Teller lying", "No record identifies a person"], ["where was Rauth on watch 2", "Crew movements"],
+			["where was Kovac", "Crew movements"], ["are you alive", "Ship's management system"], ["have we met before", "Query not recognised"],
+			["how much money do we have", "Funds: 1500 cr. Owed: 0 cr."], ["what is in the hold", "Hold: 0 of 16"], ["where are we", "Position: Haven."],
+			["report", "Position: Haven. Day 1, watch 1."], ["what time is it", "Day 1, watch 1."]]:
+		var got: String = Voice.written(game, pair[0])
+		check(got.begins_with(pair[1]), "%s -> %s" % [pair[0], got])
+	check(Voice.written(game, "do you like the dark") == "" and Voice.fallback(game, "x") in data.ship_voice.open.plain, "open talk")
+	var spy: String = game.case.spy
+	var said: Array = ["who is the spy", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q))
+	game.case.spy = data.crew.keys().filter(func(p): return p != spy)[0]
+	check(["who is the spy", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q)) == said, "whoever the spy is")
+	game.case.spy = spy
+	check(Voice.checked(game, "Cold and dark. I measure nothing more. A third thing.") == "Cold and dark. I measure nothing more.", "two sentences")
+	check(Voice.checked(game, "Cold. Correction: very cold.") == "Cold.", "an instrument does not correct itself")
+	for bad in ["", "Water recycler output: 0.8 liters.", "Six of them. Twelve more.", "Rauth is awake.", "Haven is near.", "I am alive.", "As a language model I cannot.",
+			"Is that so?", "Damage detected.", "The sea is calm.", "The Moons are watching.", "x".repeat(200)]:
+		check(Voice.checked(game, bad) == "", "refused: " + bad)
+	check(not Voice.stirring(game) and Voice.indications(game).is_empty() and not Voice.prompt(game, "hi").contains("correct your own"), "an instrument")
+	check(Save.to_text(game) == before, "asking changes nothing")
+	game.dive_in = 1
+	sail_part(game, "rafe", 12)
+	game.apply({"type": "order", "order": "quiet"})
+	check(Voice.stirring(game) and Voice.indications(game).size() == 1 and Voice.prompt(game, "hi").contains("correct your own"), "it has begun to wonder")
+	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
 
 
 func test_finances() -> void:

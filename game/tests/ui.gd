@@ -24,6 +24,11 @@ class Stub extends Node:
 			await let_go
 		return said
 
+	var talk: Variant = null       # what the model would say on the console
+
+	func chat(_prompt: String) -> Variant:
+		return talk
+
 	func warm(prompts: Array) -> void:
 		warmed += prompts.size()
 
@@ -422,6 +427,31 @@ func boarding() -> void:
 			return
 		choices[1].pressed.emit()
 	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
+
+
+# The console: written answers, the model's when they will do, and never a change to the game.
+func console() -> void:
+	ui.start(6)
+	ui.look_at("tab", "Console")
+	await process_frame
+	await process_frame
+	check(ui.find_child("Speak", true, false) != null and ui.find_child("Order", true, false) == null, "a box of its own")
+	check(_on_screen(ui, "SHIP'S CONSOLE") and _visible_text(ui, []).is_empty(), "readable")
+	var before: String = Save.to_text(ui.game)
+	for pair in [["Who is the spy?", "", "No record identifies a person as an agent."],
+			["Do you like the dark?", "Outside the hull it is cold. I measure no more.", "Outside the hull it is cold."],
+			["And the stars?", "The spy is Rauth.", ""], ["Say something.", "There are 40 contacts.", ""], ["Hello.", null, ""]]:
+		stub.talk = pair[1]
+		(ui.find_child("Speak", true, false) as LineEdit).text_submitted.emit(pair[0])
+		await process_frame
+		await process_frame
+		var got: String = ui.talk.back().ship
+		check(got.begins_with(pair[2]) if pair[2] != "" else got in ui.data.ship_voice.open.plain, "%s -> %s" % [pair[0], got])
+		check(_on_screen(ui, "Captain: " + pair[0]) and _on_screen(ui, "Ship: " + got), "on screen")
+		scan(ui)
+	check(Save.to_text(ui.game) == before, "talk changes nothing")
+	ui.start(6)
+	check(ui.talk.is_empty(), "a new game, a fresh console")
 
 
 func new_player() -> void:
@@ -851,6 +881,7 @@ func _run() -> void:
 	await life()
 	await departures()
 	await boarding()
+	await console()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

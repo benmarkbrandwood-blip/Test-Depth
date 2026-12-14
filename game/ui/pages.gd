@@ -12,6 +12,7 @@ const Money = preload("res://core/money.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const VoyageView = preload("voyage_view.gd")
+const ShipVoice = preload("res://llm/ship_voice.gd")
 const DeckView = preload("deck_view.gd")
 const FinanceView = preload("finance_view.gd")
 
@@ -146,7 +147,8 @@ static func orders(ui, box: Node) -> void:
 
 static func bottom_bar(ui, box: Node) -> void:
 	var game = ui.game
-	orders(ui, box)
+	if ui.tab != "Console":      # the console has a box of its own
+		orders(ui, box)
 	var row := _row(box)
 	var under: bool = not game.dive.is_empty()
 	if not under and game.deciding.is_empty() and game.vacancy == "":
@@ -171,6 +173,7 @@ static func build(ui, page: Node) -> void:
 		"Helm": _helm(ui, page)
 		"Notes": _notes(ui, page)
 		"Ship map": _deck(ui, page)
+		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
 		"Map": _map(ui, page)
 		"Market": _market(ui, page)
@@ -302,6 +305,34 @@ static func _routine(ui, page: Node, room: String) -> void:
 	var action := {"type": "wait", "watches": watches}
 	var button := _button(_row(page), "Eat (one watch)" if room == "mess" else "Sleep until morning", ui.live.bind(said, action))
 	button.set_meta("action", action)
+
+
+# The ship's own panel: what its instruments say, and a place to speak to it.
+static func _console(ui, page: Node) -> void:
+	var game = ui.game
+	_text(page, "SHIP'S CONSOLE: Siebenschlaefer, VB-7", true)
+	_text(page, "  ".join(ShipVoice.status(game)))
+	for line in ShipVoice.indications(game):
+		_text(page, line)
+	var line := LineEdit.new()
+	line.name = "Speak"
+	line.placeholder_text = "Speak to the ship"
+	line.max_length = 200
+	line.text = ui.draft
+	line.caret_column = ui.draft.length()
+	line.focus_entered.connect(func(): ui.speaking = true)
+	line.text_changed.connect(func(t: String): ui.draft = t)
+	line.text_submitted.connect(func(t: String):
+		ui.speaking = true
+		ui.speak(t))
+	page.add_child(line)
+	if ui.speaking:
+		line.grab_focus.call_deferred()
+	var recent: Array = ui.talk.slice(-8)
+	recent.reverse()                  # the newest stays in view, under the box
+	for entry in recent:
+		_text(page, "Captain: %s" % entry.you)
+		_text(page, "Ship: %s" % entry.ship, true)
 
 
 static func _notes(ui, page: Node) -> void:
@@ -822,7 +853,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
 	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches and intercept jobs raise the hunters' pursuit, and enough of it brings one after you.")
-	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game.")
+	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game. On the Console you can speak to the ship; it answers, and nothing you say there changes anything.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 
 

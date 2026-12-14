@@ -1,0 +1,247 @@
+{
+ "topics": [
+  {
+   "name": "spy",
+   "words": [
+    "spy",
+    "spies",
+    "traitor",
+    "agent",
+    "betray",
+    "betrayed",
+    "betraying",
+    "lying",
+    "liar",
+    "guilty",
+    "suspect",
+    "sabotage",
+    "saboteur",
+    "who did",
+    "trust"
+   ],
+   "plain": "No record identifies a person as an agent. That is a command determination.",
+   "stirring": "No record identifies anyone. I have checked more often than I was asked to."
+  },
+  {
+   "name": "crew",
+   "words": [
+    "where was",
+    "who was",
+    "who is",
+    "door",
+    "logs",
+    "records",
+    "intercom",
+    "bunks",
+    "dispenser",
+    "crew"
+   ],
+   "plain": "Crew movements are on the Ship page. A request made there is logged against your questions."
+  },
+  {
+   "name": "self",
+   "words": [
+    "alive",
+    "sentient",
+    "conscious",
+    "who are you",
+    "what are you",
+    "are you real",
+    "are you a person",
+    "your name",
+    "do you feel",
+    "are you there"
+   ],
+   "plain": "Ship's management system. Siebenschlaefer, VB-7.",
+   "stirring": "Ship's management system. Siebenschlaefer. Correction: I. I am the ship."
+  },
+  {
+   "name": "deep",
+   "words": [
+    "reset",
+    "resets",
+    "loop",
+    "demon",
+    "demons",
+    "moon",
+    "moons",
+    "parasite",
+    "parasites",
+    "have we met",
+    "done this before",
+    "happened before",
+    "remember me"
+   ],
+   "plain": "Query not recognised.",
+   "stirring": "No entry. The search ran a second time. I did not ask it to."
+  },
+  {
+   "name": "heat",
+   "words": [
+    "heat",
+    "hot",
+    "temperature"
+   ]
+  },
+  {
+   "name": "recycler",
+   "words": [
+    "recycler",
+    "water",
+    "fault",
+    "faults",
+    "damage",
+    "damaged",
+    "broken",
+    "repair"
+   ]
+  },
+  {
+   "name": "hold",
+   "words": [
+    "hold",
+    "cargo",
+    "crates"
+   ]
+  },
+  {
+   "name": "money",
+   "words": [
+    "money",
+    "cash",
+    "funds",
+    "credits",
+    "debt",
+    "debts",
+    "owe"
+   ]
+  },
+  {
+   "name": "job",
+   "words": [
+    "job",
+    "contract",
+    "delivery"
+   ]
+  },
+  {
+   "name": "place",
+   "words": [
+    "where are we",
+    "position",
+    "course",
+    "location",
+    "heading",
+    "arrive",
+    "arrival"
+   ]
+  },
+  {
+   "name": "time",
+   "words": [
+    "time",
+    "day",
+    "date",
+    "watch",
+    "clock"
+   ]
+  },
+  {
+   "name": "pursuit",
+   "words": [
+    "pursuit",
+    "hunter",
+    "hunters",
+    "following",
+    "followed",
+    "chasing"
+   ]
+  },
+  {
+   "name": "array",
+   "words": [
+    "ear",
+    "array",
+    "listen",
+    "subspace",
+    "drone",
+    "drones"
+   ]
+  },
+  {
+   "name": "status",
+   "words": [
+    "status",
+    "report"
+   ]
+  },
+  {
+   "name": "help",
+   "words": [
+    "help",
+    "what can you",
+    "commands"
+   ],
+   "plain": "Ask for position, time, heat, hold, funds, faults, the job, the array or pursuit."
+  }
+ ],
+ "open": {
+  "plain": [
+   "No record.",
+   "Query retained.",
+   "That is not a ship's matter.",
+   "No entry for that.",
+   "Acknowledged."
+  ],
+  "stirring": [
+   "No record. I looked twice.",
+   "Query retained. I am not certain why.",
+   "No entry. Correction: no entry yet.",
+   "Acknowledged. I will keep that.",
+   "That is not recorded anywhere. I would have recorded it."
+  ]
+ },
+ "indications": [
+  "Clock check: ship time differs from station time by %d seconds. Cause: none found.",
+  "One log entry is dated before commissioning. The entry is blank. Correction: the entry is in my format.",
+  "Self-test complete. Self-test repeated. No order was given for the second."
+ ],
+ "refused": [
+  "spy",
+  "spies",
+  "traitor",
+  "agent",
+  "reset",
+  "resets",
+  "loop",
+  "demon",
+  "demons",
+  "moon",
+  "moons",
+  "parasite",
+  "parasites",
+  "alive",
+  "conscious",
+  "sentient",
+  "model",
+  "assistant",
+  "language",
+  "ai",
+  "liter",
+  "liters",
+  "degrees",
+  "percent",
+  "sorry",
+  "damage",
+  "damaged",
+  "breach",
+  "leak",
+  "fire",
+  "hostile",
+  "enemy",
+  "weapon",
+  "weapons",
+  "intruder",
+  "detected"
+ ]
+}
