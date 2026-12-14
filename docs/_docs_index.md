@@ -70,3 +70,4 @@
 | design-image-prompts.md | design | game/art |
 | plan-g8-boarding.md | plan | game/core/boarding.gd, game/data/rules.json |
 | plan-g9-ship.md | plan | game/llm/ship_voice.gd, game/data/ship_voice.json |
+| plan-g10-drones.md | plan | game/core/jobs.gd, game/core/dive.gd |

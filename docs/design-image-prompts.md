@@ -1,6 +1,6 @@
 # Pictures: prompts and how to make them again
 
-Started 2026-12-14, to work out with the operator. No picture has been generated yet. The game draws its journey pictures and ship plan from plain shapes, and its portraits are hand-made SVG files in `game/art/crew/`.
+Started 2026-12-14, to work out with the operator. No picture is in the game yet. The ship's reference picture, chosen 2026-12-15, is `art/ship-1.webp`, made with Z-Image Turbo (Apache 2.0) on a hosted Space; recipe in `game/art/pictures.json`. The game draws its journey pictures and ship plan from plain shapes, and its portraits are hand-made SVG files in `game/art/crew/`.
 
 ## Making a picture reproducible
 
@@ -38,9 +38,9 @@ Prompts describe scenes from this game only: no artists' names, studios, films o
 
 ## The ship, said the same way every time
 
-> a small experimental starship with a long narrow dark hull, pointed bow, a row of small amber windows, two amber engine exhausts at the stern, no wings, no guns
+Operator, 2026-12-15: a ship for 7 to 12 people with 22 rooms (`design-draft-spy-cases.md` §1). **The reference is `art/ship-1.webp`** (operator's choice from seven trials). Where it differs from the earlier wishes, the picture wins.
 
-One fixed description and one reference picture (image-to-image from the best first result) will keep the ship recognisable between pictures.
+> a matte black spaceship about 80 metres long with a long riveted hull like a Second World War submarine, a blunt bow, a tall conning tower amidships with a row of small amber windows on its front and no other windows, a large dish and antenna masts above the tower, a boxy bank of red heatsink vanes behind the tower, three small ion engines with pale blue glow at the stern, no wings, no guns
 
 ## First list
 
@@ -62,4 +62,4 @@ Sizes: journey pictures 1280 by 512. Portraits, if repainted, 512 by 640.
 
 1. Painted (as above) or flat drawn art like the portraits?
 2. Should the portraits be repainted to match, or stay as they are?
-3. Is the ship description right?
+3. Answered 2026-12-15: see the ship description above.

@@ -19,6 +19,8 @@ static func offers(game) -> Array:
 			continue
 		if game.taken.has(entry.id) and game.day() - game.taken[entry.id] < renew:
 			continue
+		if entry.get("intercept", false) and not knows_drones(game):
+			continue
 		if entry.crates > Market.space(game) or (game.fault.broken and entry.type == "rescue"):
 			continue
 		var offer: Dictionary = entry.duplicate(true)
@@ -29,6 +31,11 @@ static func offers(game) -> Array:
 		offer.pay = scaled(entry.pay, offer.scale)
 		out.append(offer)
 	return out
+
+
+# The crew learn of intercepting the first time the ship is under. Read from history, so saves need nothing new.
+static func knows_drones(game) -> bool:
+	return game.history.any(func(a): return a.get("type") == "order")
 
 
 # To the nearest 10.

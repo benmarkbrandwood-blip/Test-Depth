@@ -301,6 +301,8 @@ static func _plain(data, e: Dictionary) -> String:
 				"found": "You are found, and forced up far from where you wanted to be."}[e.outcome]
 		"deep":
 			return "The ship goes under and waits for the courier drone."
+		"drone_heard":
+			return "The array catches something new: a messenger drone, the faster-than-light mail, drops out of subspace, sends, and is gone. No other ship could have heard it from here. Yours could catch what such a drone carries. There may be work in that."
 		"captured":
 			return "The drone's report is caught."
 		"report_got":

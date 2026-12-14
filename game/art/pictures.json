@@ -1,0 +1,18 @@
+[
+ {
+  "file": "docs/art/ship-1.webp",
+  "status": "chosen by the operator, 2026-12-15: the reference for the ship",
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "revision": "not reported by the hosted tool",
+  "seed": 1907,
+  "steps": 8,
+  "shift": 3,
+  "guidance": null,
+  "sampler": null,
+  "width": 2048,
+  "height": 1152,
+  "prompt": "Painted science fiction concept art, full side view of a single matte black starship in deep space, nose pointing to the right. The hull is long, narrow and riveted like a World War II submarine, with a low conning tower amidships, deck rails and welded plates. A very large sensor array of thin antenna masts and a wide lattice dish rises from the hull. At the stern on the left, two ion engines with pale blue glow, and between them a large heatsink: a stack of many tall flat radiator vanes, faintly glowing dull red. Near the front, one small row of amber lit windows, and ahead of the windows the hull tapers to a sharp pointed nose. No wings, no guns. Soft blue-grey nebula behind so the black silhouette reads clearly, thin rim light along the hull edges, the whole ship in frame, no text, no lettering, no logos.",
+  "negative": null,
+  "tool": "Hugging Face Space mcp-tools/Z-Image-Turbo, 2026-12-15"
+ }
+]

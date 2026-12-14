@@ -1,7 +1,7 @@
 # Game slice test plan: after the first playthrough
 
 **Librarian type:** plan
-**Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G7 are built, with simple drawn journey pictures (row 11). Rows 7 (boarding and loot, `plan-g8-boarding.md`) and 14 (the ship's console, `plan-g9-ship.md`) were then asked for and built.
+**Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G7 are built, with simple drawn journey pictures (row 11). Rows 7 (boarding and loot, `plan-g8-boarding.md`) and 14 (the ship's console, `plan-g9-ship.md`) were then asked for and built. The drone discovery (`plan-g10-drones.md`) followed on 2026-12-15.
 
 ## What the first playthrough showed
 The operator's run: about 62 minutes, accused on day 7, spy handed over on day 9, one dive. "On all other things the slice worked well." The case was **too easy**: comparing the mess and bunk records for two incidents was enough. The run was a practice run; check 7 still needs a player who has not seen the game.

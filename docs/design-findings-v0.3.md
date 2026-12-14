@@ -266,4 +266,4 @@ I recommend keeping "thousands" as the long-term architecture and growing throug
 - **Messenger drones are faster-than-light mail.** They drop out of subspace into normal space, send their messages, and drop back.
 - **The ship can intercept them, and nobody else can.** Its hull sits half in subspace, and the EAR (Emission Array Receiver) listens to subspace as well as to real space.
 - **The crew discover this while submerged:** one day they pick up a messenger drone and realise what they can do. Plot plan: a discovery scene early on, before mail can be intercepted on purpose.
-- **Not yet in the game:** the two intercept jobs are offered from the start, with no discovery scene.
+- **Built 2026-12-15** (`plan-g10-drones.md`): the first time the ship is under, the array hears a drone, and only after that are the two intercept jobs offered.

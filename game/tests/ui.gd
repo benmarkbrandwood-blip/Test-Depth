@@ -310,6 +310,7 @@ func adrift() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.fault["in"] = 0
+	ui.game.history.append({"type": "order", "order": "quiet"})     # has been under before
 	ui.act({"type": "accept", "job": "j20"})
 	ui.look_at("tab", "Map")
 	ui.look_at("port_pick", "rafe")

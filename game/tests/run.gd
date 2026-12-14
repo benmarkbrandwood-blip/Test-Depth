@@ -69,6 +69,7 @@ func _init() -> void:
 		test_run_out()
 		test_attack_talk()
 		test_adrift()
+		test_discovery()
 		test_intercept()
 		test_sun_and_pursuit()
 		test_wound_and_choice()
@@ -840,8 +841,37 @@ func test_adrift() -> void:
 	data.rules.start_adrift = false
 
 
-func to_deep(job: String, to: String):
+# The crew have already been under once, so they know of the drones.
+func knowing(game):
+	game.history.append({"type": "order", "order": "quiet"})
+	return game
+
+
+func test_discovery() -> void:
 	var game = fresh()
+	var intercepts := func(g): return Jobs.offers(g).filter(func(o): return o.get("intercept", false)).map(func(o): return o.id)
+	for port in ["haven", "kilnholm"]:
+		game.port = port
+		check(intercepts.call(game).is_empty() and game.apply({"type": "accept", "job": "j20" if port == "haven" else "j21"}) != "", port + ": no drone work yet")
+	game = fresh()
+	game.dive_in = 1
+	sail_part(game, "rafe", 12)
+	var spy: String = game.case.spy
+	game.case.spy = data.crew.keys().filter(func(p): return p != spy)[0]     # no matter who the spy is
+	var told := 0
+	while not game.dive.is_empty():
+		game.apply({"type": "order", "order": "quiet"})
+		told += game.events.filter(func(e): return e.kind == "drone_heard").size()
+	check(told == 1 and Jobs.knows_drones(game), "heard once, under: %d" % told)
+	check(Words.event(data, {"kind": "drone_heard"}).contains("messenger drone"), "and said in words")
+	var saved = Save.from_text(Save.to_text(game), data).game
+	saved.port = "haven"
+	saved.job = {}
+	check(intercepts.call(saved) == ["j20"], "then offered, and after loading")
+
+
+func to_deep(job: String, to: String):
+	var game = knowing(fresh())
 	game.port = data.jobs[job].from_port
 	check(game.apply({"type": "accept", "job": job}) == "", "take " + job)
 	game.apply({"type": "travel", "to": to})
@@ -984,7 +1014,7 @@ func test_boarding() -> void:
 # A job that runs out on the way takes its boarding, or its drone, with it.
 func test_run_out() -> void:
 	for pair in [["j22", "rafe", "haven", "board"], ["j20", "haven", "rafe", "deep"]]:
-		var game = fresh()
+		var game = knowing(fresh())
 		game.port = pair[1]
 		game.apply({"type": "accept", "job": pair[0]})
 		game.job.day = game.day() - data.jobs[pair[0]].days_allowed - data.rules.job_grace_days

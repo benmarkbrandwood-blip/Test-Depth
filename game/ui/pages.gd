@@ -852,7 +852,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "The ship", true)
 	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
-	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches and intercept jobs raise the hunters' pursuit, and enough of it brings one after you.")
+	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches%s raise the hunters' pursuit, and enough of it brings one after you." % (" and intercept jobs" if Jobs.knows_drones(ui.game) else ""))
 	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game. On the Console you can speak to the ship; it answers, and nothing you say there changes anything.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 

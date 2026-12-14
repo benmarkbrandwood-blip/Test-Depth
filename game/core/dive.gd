@@ -81,6 +81,7 @@ static func give(game, name: Variant) -> String:
 	if not name is String or not name in orders_now(game):
 		return "no such order"
 	var order: Dictionary = rules.orders[name]
+	var first: bool = not game.dive.has("drone") and not Jobs.knows_drones(game)     # this order is not in history yet
 	var swept := sweeping(game)
 	var extra: int = game.rng.between("dice", 0, order.spread) if order.spread > 0 else 0
 	var gain := _gain(order, swept, extra)
@@ -90,6 +91,8 @@ static func give(game, name: Variant) -> String:
 	if name == "active" or (name == "listen" and not game.dive.has("sun")):
 		game.dive.known = 1
 	game.events.append({"kind": "swept" if swept else "silence", "search": game.dive.search, "heat": game.dive.heat})
+	if first:
+		game.events.append({"kind": "drone_heard"})
 	if name == "active":
 		pursue(game)
 	if name == "capture" and game.dive.turn - 1 == game.dive.drone:
