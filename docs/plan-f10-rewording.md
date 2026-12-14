@@ -1,7 +1,7 @@
 # Rewording narration with the local model
 
 **Librarian type:** plan
-**Status:** live rewording rejected on test; wordings written ahead by the model are in, accepted by the operator, 2026-12-14. How to make more: the `alternate-wording` skill. Asked for by the operator ("tested and if successful put in").
+**Status:** live rewording rejected on test; wordings written ahead by the model are in, accepted by the operator, 2026-12-14. How to make more: `skill-alternate-wording.md`. Asked for by the operator ("tested and if successful put in").
 
 ## Pass mark (fixed before the first model call)
 1. Every hand-made bad reword is rejected. 2. Measured on 200 narration lines not used for tuning. 3. No invented, changed or lost fact among accepted rewords, read one by one. 4. At least 40% of lines get an accepted reword. 5. Typed orders stay under 5 s.

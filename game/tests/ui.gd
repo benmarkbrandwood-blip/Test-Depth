@@ -134,7 +134,7 @@ func new_player() -> void:
 	check(chips(ui, []).is_empty() and _visible_text(ui, []).is_empty(), "nothing to do but read it, and all of it shows")
 	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
-	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered"), "a new game opens on how to play")
+	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered"), "a new game opens on how to play")
 	ui.look_at("tab", "Board")
 	await process_frame
 	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")

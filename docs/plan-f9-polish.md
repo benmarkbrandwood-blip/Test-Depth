@@ -31,3 +31,6 @@ Watchers do not explain or hint. Do not hand a new player anything from `docs/pl
 - No autosave (play-structure §3 asks for one on reaching port and before a dive).
 - No tutorial scenes or context hints (play-structure §5); the Help tab stands in.
 - Length is unmeasured. An automated player that only investigates solves by day 9; how long a person takes is what the playtest is for.
+
+## Practice run (operator, 2026-12-14)
+From the play record: about 62 minutes, accused day 7, handed over day 9 ("exposed"). Inside 60 to 90 minutes, but the player knew how the game works, so check 7 stays open. Findings and the next round: `game-slice-test-plan.md`.

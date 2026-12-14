@@ -527,7 +527,7 @@ static func _help(ui, page: Node) -> void:
 	var rules: Dictionary = ui.data.rules
 	_text(page, "How to play", true)
 	_button(_row(page), "Read your orders again", func(): ui.look_at("intro", true))
-	_text(page, "Someone aboard is working for the enemy. Find out who, charge them, and they are put off the ship. If you have not done it by day %d, they slip away at your next stop, report you, and the ship is taken." % rules.case_deadline_day)
+	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away.")
 	_text(page, "The case", true)
 	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")
 	_text(page, "You have %d questions a day. Ask someone where they were or who they saw (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
@@ -538,7 +538,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A treat wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
 	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
 	_text(page, "The ship", true)
-	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). The crew expect wages, and now and then a treat.")
+	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders until it passes: listening tells you when to hold still.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 
