@@ -228,7 +228,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
 		if offer.get("intercept", false):
-			_text(page, "Halfway there the ship goes under to wait for a courier drone. Listen to learn when it passes, then capture its report. Miss it, and the job is lost.")
+			_text(page, "Halfway there the ship goes under to wait for a messenger drone, the mail that travels faster than light. Listen to learn when it drops out, then capture its report. Miss it, and the job is lost.")
 		if offer.get("faction_job", false):
 			var owner: String = Words.faction(data.ports[offer.from_port].faction)
 			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)

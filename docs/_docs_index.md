@@ -67,3 +67,4 @@
 | plan-g5-finances.md | plan | game/core/market.gd, game/ui/pages.gd |
 | plan-g6-subspace.md | plan | game/core/dive.gd, game/core/jobs.gd, game/ui/pages.gd |
 | plan-g7-life.md | plan | game/data, game/ui/pages.gd |
+| design-image-prompts.md | design | game/art |

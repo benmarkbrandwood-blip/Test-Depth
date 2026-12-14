@@ -260,3 +260,10 @@ I recommend keeping "thousands" as the long-term architecture and growing throug
 - Narration rewording by the model is to be tested, and put into the game if it passes (`plan-f10-rewording.md`).
 - Typed orders wait for a press (or Enter), and the model may take up to 5 seconds.
 - **Sea words still in the design docs**, to replace when that content is built: Boat Bay, "the one boat left", slips, Halden Straits, convoy, "yard" (say station). Kept in the game on purpose: dive, surface, silent running, watch, Keel, hold, the title Test Depth, and the faction names Free Ports and Tidal Reach.
+
+## Messenger drones (operator, 2026-12-14)
+
+- **Messenger drones are faster-than-light mail.** They drop out of subspace into normal space, send their messages, and drop back.
+- **The ship can intercept them, and nobody else can.** Its hull sits half in subspace, and the EAR (Emission Array Receiver) listens to subspace as well as to real space.
+- **The crew discover this while submerged:** one day they pick up a messenger drone and realise what they can do. Plot plan: a discovery scene early on, before mail can be intercepted on purpose.
+- **Not yet in the game:** the two intercept jobs are offered from the start, with no discovery scene.
