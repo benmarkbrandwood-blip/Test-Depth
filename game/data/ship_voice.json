@@ -23,6 +23,21 @@
    "stirring": "No record identifies anyone. I have checked more often than I was asked to."
   },
   {
+   "name": "escape",
+   "words": [
+    "station",
+    "attack",
+    "attacked",
+    "wreck",
+    "wrecked",
+    "yard",
+    "sister",
+    "sisters"
+   ],
+   "plain": "Records begin at the escape. There is nothing before it.",
+   "stirring": "Records begin at the escape. One entry is older than that. Correction: it cannot be."
+  },
+  {
    "name": "crew",
    "words": [
     "where was",
@@ -242,6 +257,14 @@
   "weapon",
   "weapons",
   "intruder",
-  "detected"
+  "detected",
+  "station",
+  "attack",
+  "attacked",
+  "wreck",
+  "wrecked",
+  "yard",
+  "sister",
+  "sisters"
  ]
 }

@@ -55,6 +55,9 @@ static func written(game, said: String) -> String:
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)
+	for topic in topics:
+		if topic.name == "place" and topic.words.any(func(w): return Reader._has(line, w)):
+			return _text(game, "place")
 	for person in game.data.crew.values():
 		if Array(Reader.plain(person.name).split(" ")).any(func(part): return Reader._has(line, part)):
 			return _text(game, "crew")

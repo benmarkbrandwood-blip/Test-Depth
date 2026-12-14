@@ -1004,10 +1004,14 @@ func test_ship_voice() -> void:
 		var got: String = Voice.written(game, pair[0])
 		check(got.begins_with(pair[1]), "%s -> %s" % [pair[0], got])
 	check(Voice.written(game, "do you like the dark") == "" and Voice.fallback(game, "x") in data.ship_voice.open.plain, "open talk")
+	for q in ["what did you see at the station", "do you miss your sister ships"]:
+		check(Voice.written(game, q).begins_with("Records begin at the escape"), q)
+	check(Voice.written(game, "where are we, is this a station").begins_with("Position:"), "but where we are is still answered")
+	check(Voice.checked(game, "At the station I measure drift.") == "", "the model may not speak of it")
 	var spy: String = game.case.spy
-	var said: Array = ["who is the spy", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q))
+	var said: Array = ["who is the spy", "what happened at the station", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q))
 	game.case.spy = data.crew.keys().filter(func(p): return p != spy)[0]
-	check(["who is the spy", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q)) == said, "whoever the spy is")
+	check(["who is the spy", "what happened at the station", "report", "tell me about Rauth"].map(func(q): return Voice.written(game, q)) == said, "whoever the spy is")
 	game.case.spy = spy
 	check(Voice.checked(game, "Cold and dark. I measure nothing more. A third thing.") == "Cold and dark. I measure nothing more.", "two sentences")
 	check(Voice.checked(game, "Cold. Correction: very cold.") == "Cold.", "an instrument does not correct itself")

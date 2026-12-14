@@ -412,6 +412,12 @@ func boarding() -> void:
 	ui.look_at("tab", "Dock")
 	ui.act({"type": "travel", "to": "haven"})
 	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	stub.reply = "choose"
+	await ui.say("number two")
+	check(ui.proposals == [{"type": "decide", "option": 1}], "a typed choice works aboard: %s" % [ui.proposals])
+	stub.reply = "none"
+	ui._forget()          # take the offered button down again
+	ui.refresh()
 	for i in 3:
 		await process_frame
 		await process_frame

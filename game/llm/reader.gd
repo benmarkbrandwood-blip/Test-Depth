@@ -282,7 +282,7 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 		"choose":
 			if game.deciding.is_empty():
 				return []
-			var count: int = data.jobs[game.job.id].decision.options.size()
+			var count: int = Jobs.scene(game).options.size()
 			var pick := _first_number(said)
 			for name in ORDINALS:
 				if _has(said, name):
