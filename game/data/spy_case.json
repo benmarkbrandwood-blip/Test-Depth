@@ -17,6 +17,7 @@
  ],
  "crew": {
   "rauth": {
+   "attack": "I counted the sister ships going up. I reached five. Whoever did it knew where every one of them sat.",
    "home": "Born in the dockside decks of Haven. My family farm on Greenreach now, and I send them what I can.",
    "routine": [
     "control",
@@ -34,6 +35,7 @@
    "reason": "Rauth's family were held as leverage."
   },
   "teller": {
+   "attack": "They hit the drive bays first. That is not luck. Someone had the plans.",
    "home": "Kilnholm, under the foundry domes. I learned drives before I learned to read well.",
    "routine": [
     "keel",
@@ -51,6 +53,7 @@
    "reason": "Teller believed that sharing the drive would end the war."
   },
   "kovac": {
+   "attack": "The rocks gave us cover for about a minute. I have never flown anything out so fast, and I hope not to again.",
    "home": "Nowhere for long. Chart-runner's child: Rafe, mostly, when the mines were paying.",
    "routine": [
     "chart",
@@ -68,6 +71,7 @@
    "reason": "Kovac had a gambling debt that someone bought."
   },
   "okoye": {
+   "attack": "I still hear the station channel going quiet, one voice at a time. I mean to know who did it.",
    "home": "Saltmere, on the tide platforms, until the Combine took me on.",
    "routine": [
     "cargo",

@@ -28,6 +28,7 @@ const VERBS := {
 	"saw": "ask someone who or what they saw",
 	"about": "ask one crew member about another's habits",
 	"home": "ask a crew member where they come from",
+	"attack": "ask a crew member about the attack on the station",
 	"door": "read a door log",
 	"record": "read the ration dispenser or bunk monitor of a room",
 	"ship": "read the power, heat, intercom or watch log records",
@@ -46,7 +47,7 @@ const ORDERS := {
 }
 # Without examples the model answers in its own words ("fly") instead of the list's.
 const EXAMPLES := [["take us to Haven", "travel"], ["sit here a while", "wait"], ["that job will do", "accept"],
-	["number two", "choose"], ["we could use some water", "buy"], ["shift those crates of parts", "sell"],
+	["number two", "choose"], ["how did the raid look to you", "attack"], ["we could use some water", "buy"], ["shift those crates of parts", "sell"],
 	["Vell can lend us some", "borrow"], ["square things with Dace", "repay"], ["one lender for all we owe", "rollover"],
 	["drinks are on me", "treat"], ["jury rig the recycler", "patch"], ["do the recycler right this time", "repair"],
 	["Okoye is our traitor", "accuse"], ["Krol has the job", "hire"], ["where were you, Rauth, on watch 1", "where"],
@@ -323,6 +324,8 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			return _each(_who(game, said, seen), _watches(game, said, seen), func(p, w): return {"type": "ask_" + word, "person": p, "watch": w})
 		"about":
 			return _about(game, said, seen)
+		"attack":
+			return _who(game, said, seen).map(func(p): return {"type": "ask_attack", "person": p})
 		"home":
 			return _who(game, said, seen).map(func(p): return {"type": "ask_home", "person": p})
 		"search":

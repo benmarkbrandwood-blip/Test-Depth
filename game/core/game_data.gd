@@ -2,12 +2,13 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements"]
+const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements", "life"]
 
 var ports: Dictionary = {}   # id -> port
 var goods: Dictionary = {}
 var jobs: Dictionary = {}
 var rooms: Dictionary = {}
+var life: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
 var spy_case: Dictionary = {}
@@ -37,6 +38,7 @@ func load_from(dir: String) -> bool:
 	crew = _by_id(raw.crew, "crew")
 	rules = raw.rules
 	spy_case = raw.spy_case
+	life = raw.life
 	replacements = _by_id(raw.replacements, "replacements")
 	_travel = {}
 	for leg in raw.travel:

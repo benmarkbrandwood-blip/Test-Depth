@@ -286,6 +286,10 @@ func ask_about(who: String) -> String:
 	return data.spy_case.crew[who].habit
 
 
+func ask_attack(person: String) -> String:
+	return data.spy_case.crew[person].attack
+
+
 func ask_home(person: String) -> String:
 	return data.spy_case.crew[person].home
 

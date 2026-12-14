@@ -1,7 +1,7 @@
 # Game slice test plan: after the first playthrough
 
 **Librarian type:** plan
-**Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G5, and G6 but for the pictures, are built.
+**Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G7 are built, but for the journey pictures (row 11).
 
 ## What the first playthrough showed
 The operator's run: about 62 minutes, accused on day 7, spy handed over on day 9, one dive. "On all other things the slice worked well." The case was **too easy**: comparing the mess and bunk records for two incidents was enough. The run was a practice run; check 7 still needs a player who has not seen the game.

@@ -4,7 +4,7 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 11
+const VERSION := 12
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]

@@ -322,6 +322,43 @@ func adrift() -> void:
 	scan(ui)
 
 
+# Remarks as the days pass, meals and sleep, and nothing in any of it about the spy.
+func life() -> void:
+	var rooms: Array = ui.data.rooms.values().map(func(r): return r.name)
+	for line in ui.data.life.remarks + ui.data.spy_case.crew.values().map(func(c): return c.attack):
+		check(not rooms.any(func(r): return line.contains(r)) and not ui.data.crew.values().any(func(c): return line.contains(c.name.get_slice(" ", c.name.get_slice_count(" ") - 1))), "names no room or person: " + line)
+		check(sea.search(line.to_lower()) == null, "no sea words: " + line)
+	var heard: Array = []
+	var spies := {}
+	for seed_number in [2, 4, 6, 8, 10, 12]:
+		ui.start(seed_number)
+		spies[ui.game.case.spy] = true
+		ui.game.dive_in = 0
+		ui.act({"type": "wait", "watches": 4})
+		heard.append(ui.remark())
+	check(heard.all(func(r): return r != "") and spies.size() > 1, "someone speaks: %s" % [heard.slice(0, 2)])
+	ui.start(2)
+	var spy: String = ui.game.case.spy
+	ui.game.dive_in = 0
+	ui.act({"type": "wait", "watches": 4})
+	var told: String = ui.remark()
+	ui.game.case.spy = ui.data.crew.keys().filter(func(p): return p != spy)[0]
+	check(ui.remark() == told and ui.message.contains(told), "whoever the spy is")
+	for pair in [["mess", "Eat (one watch)", "You eat in the mess."], ["captain", "Sleep until morning", "You turn in and sleep."]]:
+		ui.start(3)
+		ui.game.dive_in = 0
+		ui.deck_pick = pair[0]
+		ui.look_at("tab", "Ship map")
+		await process_frame
+		var watch: int = ui.game.watch
+		var button: Array = chips(ui, []).filter(func(c): return c.text == pair[1])
+		check(button.size() == 1, "on the deck plan: " + pair[1])
+		if button.is_empty():
+			continue
+		button[0].pressed.emit()
+		check(ui.game.watch > watch and ui.message.begins_with(pair[2]) and ui.game.notes.all(func(n): return n.type == "report"), "time passes, and that is all")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -745,6 +782,7 @@ func _run() -> void:
 	await mess()
 	await finances()
 	await adrift()
+	await life()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

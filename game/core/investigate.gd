@@ -2,7 +2,9 @@
 extends RefCounted
 
 const Strength = preload("strength.gd")
-const KINDS := ["read_ship", "ask_where", "ask_saw", "ask_about", "ask_home", "read_door", "read_record", "read_integrity", "inspect", "search", "confront"]
+const KINDS := ["read_ship", "ask_where", "ask_saw", "ask_about", "ask_home", "ask_attack", "read_door", "read_record", "read_integrity", "inspect", "search", "confront"]
+
+const FREE := ["ask_home", "ask_attack"]     # getting to know someone takes none of the questions
 
 
 static func left_today(game) -> int:
@@ -70,6 +72,9 @@ static func examples(game) -> Array:
 	var strangers: Array = talkers.filter(func(p): return not asked_home(game, p))
 	if not strangers.is_empty():       # getting to know someone takes none of the day's questions
 		out.append({"type": "ask_home", "person": strangers[0]})
+	var quiet: Array = talkers.filter(func(p): return not asked(game, "ask_attack", p))
+	if attack_talk(game) and not quiet.is_empty():
+		out.append({"type": "ask_attack", "person": quiet[0]})
 	if left_today(game) <= 0:
 		return out
 	var aboard: Array = game.case.crew.filter(func(p): return not p in game.gone)
@@ -91,17 +96,26 @@ static func examples(game) -> Array:
 	return out
 
 
+static func asked(game, type: String, person: String) -> bool:
+	return game.notes.any(func(n): return n.type == type and n.person == person)
+
+
 static func asked_home(game, person: String) -> bool:
-	return game.notes.any(func(n): return n.type == "ask_home" and n.person == person)
+	return asked(game, "ask_home", person)
+
+
+# The crew will not speak of the attack on the first day.
+static func attack_talk(game) -> bool:
+	return game.day() >= 2
 
 
 static func look(game, action: Dictionary) -> String:
-	if action.type != "ask_home" and left_today(game) <= 0:
+	if not action.type in FREE and left_today(game) <= 0:
 		return "there is no more time for that today"
 	var type: String = action.type
 	var rules: Dictionary = game.data.spy_case
 	var note := {"type": type, "day": game.day()}
-	if type in ["ask_where", "ask_saw", "ask_about", "ask_home", "search", "confront"]:
+	if type in ["ask_where", "ask_saw", "ask_about", "ask_home", "ask_attack", "search", "confront"]:
 		if not action.get("person") in game.case.crew:
 			return "no such person"
 		if action.person in game.gone:
@@ -113,8 +127,10 @@ static func look(game, action: Dictionary) -> String:
 		if not action.get("who") in game.case.crew or action.who == action.person:
 			return "ask them about someone else"
 		note.who = action.who
-	if type == "ask_home" and asked_home(game, action.person):
+	if type in FREE and asked(game, type, action.person):
 		return "they have told you"
+	if type == "ask_attack" and not attack_talk(game):
+		return "it is too soon for them to speak of it"
 	if type in ["read_door", "read_record", "inspect"]:
 		var rooms: Array = game.data.rooms.keys()
 		if type == "read_door":
@@ -143,6 +159,8 @@ static func look(game, action: Dictionary) -> String:
 			note.result = game.case.ask_about(note.who)
 		"ask_home":
 			note.result = game.case.ask_home(note.person)
+		"ask_attack":
+			note.result = game.case.ask_attack(note.person)
 		"read_door":
 			note.result = game.case.door_log(note.room, note.watch, today)
 		"read_ship":
@@ -164,7 +182,7 @@ static func look(game, action: Dictionary) -> String:
 			note.ref = ask.ref
 			note.result = game.case.confront(note.person, note.about, note.ref, today)
 			game.change_trust(note.person, -game.data.rules.trust_confront_cost)
-	if type != "ask_home":
+	if not type in FREE:
 		game.looks = {"day": today, "n": game.data.rules.looks_per_day - left_today(game) + 1}
 	game.notes.append(note)
 	return ""

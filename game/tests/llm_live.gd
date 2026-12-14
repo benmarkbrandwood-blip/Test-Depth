@@ -15,6 +15,7 @@ func _init() -> void:
 func _run() -> void:
 	var data = GameData.new()
 	data.load_from("res://data")
+	data.rules.start_adrift = false      # the dive below is reached from a docked start
 	var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/llm_lines.json"))
 	var model = Model.new()
 	model.keep_alive = "20s"
@@ -35,6 +36,7 @@ func _run() -> void:
 			game.dive_in = 1
 			game.apply({"type": "travel", "to": "rafe"})
 			game.apply({"type": "wait", "watches": 12})
+			assert(not game.dive.is_empty(), "no dive to measure")
 		for row in lines[kind]:
 			began = Time.get_ticks_msec()
 			var reply: Variant = await model.ask(Reader.prompt(game, row[0]))

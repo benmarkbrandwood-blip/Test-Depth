@@ -285,6 +285,20 @@ static func _helm(ui, page: Node) -> void:
 			{"type": "order", "order": name})
 
 
+# The Captain's own day: eating and sleeping pass the time, and are nothing more.
+static func _routine(ui, page: Node, room: String) -> void:
+	var game = ui.game
+	var watches := 1
+	if room == "captain":
+		watches = game.WATCHES_PER_DAY - game.watch_of_day()
+	if not game.voyage.is_empty():
+		watches = mini(watches, game.voyage.arrive - game.watch)
+	var said: String = "You eat in the mess." if room == "mess" else "You turn in and sleep."
+	var action := {"type": "wait", "watches": watches}
+	var button := _button(_row(page), "Eat (one watch)" if room == "mess" else "Sleep until morning", ui.live.bind(said, action))
+	button.set_meta("action", action)
+
+
 static func _notes(ui, page: Node) -> void:
 	_text(page, "Your own notes on this game. They are kept as you type.", true)
 	var pad := TextEdit.new()
@@ -316,6 +330,8 @@ static func _deck(ui, page: Node) -> void:
 	var records: Array = data.spy_case.ship_records.values().filter(func(r): return r.room == room).map(func(r): return r.name)
 	if not records.is_empty():
 		_text(page, "Ship records from here: %s." % ", ".join(records))
+	if room in ["mess", "captain"] and ui.game.dive.is_empty() and ui.game.deciding.is_empty() and ui.game.vacancy == "":
+		_routine(ui, page, room)
 	_button(_row(page), "Go to this room's records (Ship)", func():
 		ui.room_pick = room
 		ui.look_at("tab", "Ship"))
@@ -661,10 +677,12 @@ static func _crew(ui, page: Node) -> void:
 		return
 	var answers: bool = Investigate.will_answer(game, person)
 	for note in game.notes:
-		if note.type == "ask_home" and note.person == person:
+		if note.type in Investigate.FREE and note.person == person:
 			_text(page, Words.note(data, note))
 	if answers and not Investigate.asked_home(game, person):
 		_chip(ui, _row(page), "Where are you from?", {"type": "ask_home", "person": person})
+	if answers and Investigate.attack_talk(game) and not Investigate.asked(game, "ask_attack", person):
+		_chip(ui, _row(page), "What did you make of the attack?", {"type": "ask_attack", "person": person})
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for questions today.")
 		return
@@ -751,7 +769,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
 	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches and intercept jobs raise the hunters' pursuit, and enough of it brings one after you.")
-	_text(page, "The Ship map shows each room and what it records. Notes keeps your own notes on this game.")
+	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game.")
 	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
 
 

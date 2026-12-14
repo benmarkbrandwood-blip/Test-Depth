@@ -68,6 +68,8 @@ static func note(data, n: Dictionary) -> String:
 			return "%s, %s: %s" % [data.spy_case.ship_records[n.record].name, watch(n.watch), r]
 		"ask_about":
 			return "%s says you would know %s by this: %s." % [crew(data, n.person), crew(data, n.who), r]
+		"ask_attack":
+			return "%s, on the attack: \"%s\"" % [crew(data, n.person), r]
 		"ask_home":
 			return "%s, on where they are from: \"%s\"" % [crew(data, n.person), r]
 		"read_door":
@@ -135,6 +137,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Ask %s who they saw, %s" % [crew(data, a.person), watch(a.watch)]
 		"ask_about":
 			return "Ask %s about %s" % [crew(data, a.person), crew(data, a.who)]
+		"ask_attack":
+			return "Ask %s about the attack" % crew(data, a.person)
 		"ask_home":
 			return "Ask %s where they are from" % crew(data, a.person)
 		"read_door":

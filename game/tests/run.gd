@@ -64,6 +64,7 @@ func _init() -> void:
 		test_forfeit()
 		test_repay_places()
 		test_finances()
+		test_attack_talk()
 		test_adrift()
 		test_intercept()
 		test_sun_and_pursuit()
@@ -177,7 +178,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 11", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 12", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -191,10 +192,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v11.json")
-	check(Save.to_text(game) == golden, "saving matches the version 11 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v12.json")
+	check(Save.to_text(game) == golden, "saving matches the version 12 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 11 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 12 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -851,8 +852,10 @@ func test_intercept() -> void:
 	check(game.dive.has_all(["drone", "got"]) and game.dive.drone >= 3 and game.dive.drone <= 7, "waiting: %s" % [game.dive])
 	check(Dive.orders_now(game).has("capture") and not Dive.orders_now(game).has("active"), "capture, and no sun here")
 	var turns: int = game.dive.drone
-	for i in turns:
+	for i in turns - 1:
 		game.apply({"type": "order", "order": "quiet"})
+	game.apply({"type": "order", "order": "capture"})
+	check(game.dive.got == 0 and not game.events.any(func(e): return e.kind == "captured"), "too soon catches nothing")
 	check(game.apply({"type": "order", "order": "capture"}) == "" and game.events.any(func(e): return e.kind == "captured"), "caught on its turn")
 	while not game.dive.is_empty():
 		game.apply({"type": "order", "order": "quiet"})
@@ -903,6 +906,21 @@ func test_sun_and_pursuit() -> void:
 	game.dive.turn = 0
 	check(Dive.on_array(game) == turns[0], "no matter who the spy is")
 	check(not "signals" in data.case_rooms() and data.rooms.has("signals"), "the array room is not part of any case")
+
+
+func test_attack_talk() -> void:
+	var said := {}
+	for s in 8:
+		var game = fresh(s)
+		check(game.apply({"type": "ask_attack", "person": "teller"}) != "", "too soon on day 1")
+		game.apply({"type": "wait", "watches": 4})
+		game.looks = {"day": game.day(), "n": data.rules.looks_per_day}
+		check(game.apply({"type": "ask_attack", "person": "teller"}) == "", "free, with no questions left")
+		check(game.apply({"type": "ask_attack", "person": "teller"}) != "", "once")
+		said[game.notes.back().result] = true
+		var saved = Save.from_text(Save.to_text(game), data).game
+		check(saved != null and saved.notes == game.notes, "and kept")
+	check(said.size() == 1, "the same whoever the spy is")
 
 
 func test_finances() -> void:
@@ -961,7 +979,7 @@ func moves(game) -> Array:
 
 
 func vary(game, action: Dictionary, pick) -> Dictionary:
-	if not action.type in Investigate.KINDS or action.type in ["confront", "ask_home"] or action.type == "search" and pick.between("events", 0, 1) == 0:
+	if not action.type in Investigate.KINDS or action.type in ["confront", "ask_home", "ask_attack"] or action.type == "search" and pick.between("events", 0, 1) == 0:
 		return action
 	var out := action.duplicate()
 	if out.has("person"):
@@ -995,7 +1013,7 @@ func test_notes() -> void:
 	check(game.apply({"type": "inspect", "room": "nowhere"}) != "", "no such room")
 	for n in 5:
 		look(game, {"type": "ask_about", "person": "rauth", "who": "kovac"})
-	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).all(func(a): return a.type == "ask_home"), "five a day, though one may still get to know them")
+	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).all(func(a): return a.type in Investigate.FREE), "five a day, though one may still get to know them")
 	game.apply({"type": "wait", "watches": 4})
 	check(Investigate.left_today(game) == 5 and game.notes.back().type == "report", "a new day: five more, and a report")
 	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 4}) != "", "today is not yet on record")

@@ -80,6 +80,7 @@ func start(seed_number: int) -> void:
 func act(action: Dictionary) -> void:
 	_forget()
 	var notes: int = game.notes.size()
+	var day: int = game.day()
 	var why: String = game.apply(action)
 	if why != "":
 		message = "Not possible: %s." % why
@@ -92,6 +93,8 @@ func act(action: Dictionary) -> void:
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
 			if lines[i] in lines.slice(0, i):
 				lines.remove_at(i)
+		if action.type == "wait" and game.day() > day and game.dive.is_empty() and remark() != "":
+			lines.append(remark())
 		var how: String = "" if game.ending.is_empty() else ": " + game.ending.outcome
 		if game.events.any(func(e): return e.kind == "chapter"):
 			card = true
@@ -115,6 +118,26 @@ func _orders_only(node: Node) -> void:
 		node.disabled = true
 	for child in node.get_children():
 		_orders_only(child)
+
+
+# Eating or sleeping: a wait, told as such.
+func live(said: String, action: Dictionary) -> void:
+	act(action)
+	message = said + "\n\n" + message.trim_prefix("Done.")
+	refresh()
+
+
+# Now and then, as the days go by, someone says something about where they are. It is chosen from the
+# game's number and the day alone: no dice, and nothing to do with the case.
+func remark() -> String:
+	var day: int = game.day()
+	if (day + game.game_seed) % 2 != 0:
+		return ""
+	var aboard: Array = data.crew.keys().filter(func(p): return not p in game.gone or game.hired.has(p))
+	var post: String = aboard[(day * 3 + game.game_seed % aboard.size()) % aboard.size()]
+	var who: String = Words.candidate(data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(data, post)
+	var lines: Array = data.life.remarks
+	return "%s: \"%s\"" % [who, lines[(day / 2 + game.game_seed % lines.size()) % lines.size()]]
 
 
 func save_path(slot: int) -> String:
