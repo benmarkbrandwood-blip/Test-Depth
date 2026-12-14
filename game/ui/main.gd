@@ -105,7 +105,7 @@ func act(action: Dictionary) -> void:
 			how = ": chapter closed, " + game.chapter.outcome
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
-		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
+		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
 		if game.events.any(func(e): return e.kind in ["hunter", "deep"]):
 			tab = "Helm"

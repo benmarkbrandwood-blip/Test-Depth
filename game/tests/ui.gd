@@ -397,6 +397,33 @@ func departures() -> void:
 	ui.pictures = false
 
 
+# The boarding scene on screen: told what each choice costs, and every choice a button.
+func boarding() -> void:
+	ui.start(6)
+	ui.game.port = "rafe"
+	ui.game.fault["in"] = 0
+	ui.game.dive_in = 0
+	ui.act({"type": "accept", "job": "j22"})
+	ui.look_at("tab", "Dock")
+	ui.act({"type": "travel", "to": "haven"})
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	for i in 3:
+		await process_frame
+		await process_frame
+		check(ui.tab == "Dock" and _on_screen(ui, "BOARDING: a Consortium ore carrier"), "the scene is up")
+		check(_visible_text(ui, []).is_empty(), "readable")
+		var bar := ui.find_child("Top", true, false) as Control
+		check(bar != null and bar.get_global_rect().end.x <= 1280.0 and chips(ui, []).all(func(c): return c.get_global_rect().end.x <= 1280.0), "nothing off the side of the screen")
+		check(_on_screen(ui, "Alongside the ship you stopped"), "and says where")
+		scan(ui)
+		var choices: Array = chips(ui, []).filter(func(c): return c.get_meta("action").type == "decide")
+		check(choices.size() == [3, 2, 2][i], "its choices: %d" % choices.size())
+		if choices.is_empty():
+			return
+		choices[1].pressed.emit()
+	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -823,6 +850,7 @@ func _run() -> void:
 	await adrift()
 	await life()
 	await departures()
+	await boarding()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

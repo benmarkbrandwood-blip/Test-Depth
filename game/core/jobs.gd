@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Market = preload("market.gd")
+const Boarding = preload("boarding.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 
@@ -67,6 +68,11 @@ static func travel(game, to: Variant) -> String:
 	if intercepting(game, to):     # one dive: a hunter due on this run is met while waiting
 		game.voyage.erase("hunter")
 		game.voyage["deep"] = halfway
+	if Boarding.due(game, to):     # a hunter due on this run waits for the next
+		if game.voyage.has("hunter"):
+			game.voyage.erase("hunter")
+			game.dive_in = 1
+		game.voyage["board"] = halfway
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
 
@@ -95,6 +101,11 @@ static func intercepting(game, to: String) -> bool:
 		return false
 	var entry: Dictionary = game.data.jobs[game.job.id]
 	return entry.get("intercept", false) and entry.to_port == to
+
+
+# The open choice: at the dock on arrival, or aboard a Snared ship.
+static func scene(game) -> Dictionary:
+	return Boarding.step(game) if game.data.jobs[game.job.id].has("boarding") else game.data.jobs[game.job.id].decision
 
 
 # Runs once, when the clock reaches the arrival watch.
@@ -147,6 +158,8 @@ static func _pay(game, amount: int, late: int) -> void:
 static func decide(game, choice: Variant) -> String:
 	if game.deciding.is_empty():
 		return "there is nothing to decide"
+	if game.data.jobs[game.job.id].has("boarding"):
+		return Boarding.decide(game, choice)
 	var options: Array = game.data.jobs[game.job.id].decision.options
 	if not choice is int or choice < 0 or choice >= options.size():
 		return "no such choice"

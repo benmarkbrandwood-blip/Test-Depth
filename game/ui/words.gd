@@ -1,6 +1,8 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Jobs = preload("res://core/jobs.gd")
+
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace"}
 
 
@@ -110,7 +112,7 @@ static func action(game, a: Dictionary) -> String:
 		"accept":
 			return "Take the job: %s" % job(data, a.job)
 		"decide":
-			return data.jobs[game.job.id].decision.options[a.option].text
+			return Jobs.scene(game).options[a.option].text
 		"buy", "sell":
 			return "%s %d %s" % [a.type.capitalize(), a.crates, good(data, a.good)]
 		"borrow":
@@ -224,6 +226,17 @@ static func _plain(data, e: Dictionary) -> String:
 			return "En route to %s: %d days, %d cr." % [port(data, e.to), e.days, e.cost]
 		"arrived":
 			return "Arrived at %s." % port(data, e.at)
+		"snared":
+			return "The ship jumps across their bow: %s. Their drive is dead." % data.jobs[e.job].boarding.target
+		"let_go":
+			return "You let them go. The job is lost."
+		"boarded":
+			return "Back aboard, with what you came for. You will be paid on arrival."
+		"looted":
+			var lines: Array = []
+			for name in e.goods:
+				lines.append("%d %s" % [e.goods[name], good(data, name)])
+			return "The hold takes %s." % ", ".join(lines) if not lines.is_empty() else "There is no room in the hold for anything more."
 		"decision":
 			return "Before you are paid, there is a choice to make."
 		"paid":

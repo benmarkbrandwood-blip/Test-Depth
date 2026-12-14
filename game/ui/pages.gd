@@ -203,7 +203,9 @@ static func _mind(changes: Dictionary) -> String:
 static func _port(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
-	if adrift(game):
+	if game.deciding.has("step"):
+		_text(page, "Alongside the ship you stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
+	elif adrift(game):
 		_text(page, "In open space, out from the wrecked station", true)
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
@@ -227,6 +229,8 @@ static func _port(ui, page: Node) -> void:
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
+		if offer.has("boarding"):
+			_text(page, "Halfway there, the Navigator jumps across the bow of %s, stopping its drive. No guns: the crew go over, and you choose what is done." % offer.boarding.target)
 		if offer.get("intercept", false):
 			_text(page, "Halfway there the ship goes under to wait for a messenger drone, the mail that travels faster than light. Listen to learn when it drops out, then capture its report. Miss it, and the job is lost.")
 		if offer.get("faction_job", false):
@@ -432,8 +436,40 @@ static func _checklist(ui, page: Node) -> void:
 		row.add_child(label)
 
 
+# Aboard a Snared ship. Each choice says what it costs before it is made.
+static func _boarding(ui, page: Node) -> void:
+	var scene: Dictionary = Jobs.scene(ui.game)
+	_text(page, "BOARDING: %s." % ui.data.jobs[ui.game.job.id].boarding.target, true)
+	_text(page, scene.situation)
+	for i in scene.options.size():
+		var option: Dictionary = scene.options[i]
+		var facts: Array = []
+		if option.has("roll_needed"):
+			facts.append("needs %d or better on a die%s; if not, it takes a day" % [option.roll_needed, " (yours: -1)" if ui.game.morale <= 2 else ""])
+		if option.has("watches"):
+			facts.append("takes a day, and the hunters notice")
+		if option.get("abort", false):
+			facts.append("the job is lost")
+		if option.get("loot", false):
+			facts.append("room in the hold for %d" % maxi(0, Market.space(ui.game)))
+		if option.get("victim", false):
+			facts.append("they will remember it")
+		if option.get("morale", 0) < 0:
+			facts.append("the crew will not like it")
+		if option.get("morale", 0) > 0:
+			facts.append("the crew will approve")
+		if option.get("pursuit", false):
+			facts.append("the hunters notice sooner")
+		_chip(ui, _row(page), option.text, {"type": "decide", "option": i})
+		if not facts.is_empty():      # on its own line, which can wrap: a long button widens the whole screen
+			_text(page, "      " + "; ".join(facts) + ".")
+
+
 static func _choice(ui, page: Node) -> void:
 	var game = ui.game
+	if game.deciding.has("step"):
+		_boarding(ui, page)
+		return
 	var decision: Dictionary = ui.data.jobs[game.job.id].decision
 	_text(page, decision.situation, true)
 	if game.deciding.late > 0:

@@ -9,6 +9,7 @@ const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
 const Verdict = preload("verdict.gd")
+const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 
 const WATCHES_PER_DAY := 4
@@ -153,7 +154,7 @@ func legal_actions() -> Array:
 func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
-		for i in data.jobs[job.id].decision.options.size():
+		for i in Jobs.scene(self).options.size():
 			out.append({"type": "decide", "option": i})
 		return out
 	out.append({"type": "wait", "watches": 1})
@@ -211,15 +212,20 @@ func apply(action: Dictionary) -> String:
 			else:
 				var before: int = day()
 				var under_way: bool = not voyage.is_empty()
-				for stop in ["hunter", "deep"]:      # the wait is cut short; refusing would warn of the hunter
+				for stop in ["hunter", "deep", "board"]:      # the wait is cut short; refusing would warn of the hunter
 					if voyage.has(stop):
 						watches = mini(watches, voyage[stop] - watch)
 				watch += watches
 				Jobs.expire(self)       # before any arrival: too late is too late
 				if under_way:
-					if voyage.has("deep") and watch == voyage.deep:
+					if voyage.has("board") and watch == voyage.board:
+						voyage.erase("board")
+						if Boarding.due(self, voyage.to):      # the job may have run out this very watch
+							Boarding.start(self)
+					elif voyage.has("deep") and watch == voyage.deep:
 						voyage.erase("deep")
-						Dive.start(self, true)
+						if Jobs.intercepting(self, voyage.to):
+							Dive.start(self, true)
 					elif voyage.has("hunter") and watch == voyage.hunter:
 						voyage.erase("hunter")
 						Dive.start(self)

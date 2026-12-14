@@ -68,3 +68,4 @@
 | plan-g6-subspace.md | plan | game/core/dive.gd, game/core/jobs.gd, game/ui/pages.gd |
 | plan-g7-life.md | plan | game/data, game/ui/pages.gd |
 | design-image-prompts.md | design | game/art |
+| plan-g8-boarding.md | plan | game/core/boarding.gd, game/data/rules.json |

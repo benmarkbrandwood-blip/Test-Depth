@@ -312,5 +312,7 @@
   "crates": 6
  },
  {"id": "j20", "from_port": "haven", "to_port": "rafe", "type": "intercept", "days_allowed": 6, "pay": 900, "crates": 0, "intercept": true},
- {"id": "j21", "from_port": "kilnholm", "to_port": "saltmere", "type": "intercept", "days_allowed": 7, "pay": 950, "crates": 0, "intercept": true}
+ {"id": "j21", "from_port": "kilnholm", "to_port": "saltmere", "type": "intercept", "days_allowed": 7, "pay": 950, "crates": 0, "intercept": true},
+ {"id": "j22", "from_port": "rafe", "to_port": "haven", "type": "snare", "days_allowed": 8, "pay": 600, "crates": 0, "boarding": {"target": "a Consortium ore carrier with a ledger the Union wants", "victim": "consortium", "hold": {"alloys": 6, "parts": 4}}},
+ {"id": "j23", "from_port": "saltmere", "to_port": "rafe", "type": "snare", "days_allowed": 8, "pay": 650, "crates": 0, "boarding": {"target": "a Guild courier with a sealed case the Syndicates want", "victim": "guild", "hold": {"medicine": 4, "water": 6}}}
 ]

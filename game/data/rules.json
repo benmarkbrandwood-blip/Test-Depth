@@ -1,6 +1,7 @@
 {
  "start_cash": 1500,
  "start_port": "haven",
+ "boarding": {"steps": [{"situation": "The Navigator has jumped across their bow and their drive is dead. The lock is shut. How do you get in?", "options": [{"text": "Talk them into opening", "roll_needed": 4, "fail_watches": 4}, {"text": "Cut through the lock", "watches": 4}, {"text": "Let them go", "abort": true}]}, {"situation": "You are aboard. Their crew wait in the forward cabin, unhurt. What do you take?", "options": [{"text": "Only what you came for"}, {"text": "What you came for, and fill your hold", "loot": true, "victim": true, "morale": -1}]}, {"situation": "Time to go. How do you leave them?", "options": [{"text": "With air and a working beacon", "pursuit": true, "morale": 1}, {"text": "Silent: take the beacon too", "victim": true, "morale": -1}]}]},
  "start_adrift": true,
  "adrift_watches": 4,
  "sun_routes": [["rafe", "sanctum"], ["haven", "kilnholm"]],

@@ -64,6 +64,8 @@ func _init() -> void:
 		test_forfeit()
 		test_repay_places()
 		test_finances()
+		test_boarding()
+		test_run_out()
 		test_attack_talk()
 		test_adrift()
 		test_intercept()
@@ -87,7 +89,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 6 and data.goods.size() == 10, "6 ports, 10 goods")
-	check(data.jobs.size() == 12, "12 jobs")
+	check(data.jobs.size() == 14, "14 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 5, "5 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -921,6 +923,73 @@ func test_attack_talk() -> void:
 		var saved = Save.from_text(Save.to_text(game), data).game
 		check(saved != null and saved.notes == game.notes, "and kept")
 	check(said.size() == 1, "the same whoever the spy is")
+
+
+func to_boarding(crates := 0):
+	var game = fresh()
+	game.port = "rafe"
+	check(game.apply({"type": "accept", "job": "j22"}) == "", "take the Snare job")
+	if crates > 0:
+		game.cargo = {"water": crates}
+		game.cargo_cost = {"water": 100}
+	game.dive_in = 1
+	game.apply({"type": "travel", "to": "haven"})
+	check(game.voyage.has("board") and not game.voyage.has("hunter") and game.dive_in == 1, "the hunter waits for the next journey")
+	game.apply({"type": "wait", "watches": game.voyage.arrive - game.watch})
+	return game
+
+
+func decide(game, option: int) -> void:
+	check(game.apply({"type": "decide", "option": option}) == "", "choice %d" % option)
+
+
+func test_boarding() -> void:
+	var game = to_boarding(12)
+	check(game.deciding.get("step") == 0 and not game.voyage.is_empty(), "stopped halfway, at the lock")
+	check(game.legal_actions().filter(func(a): return a.type == "decide").size() == 3 and game.apply({"type": "wait", "watches": 1}) != "", "a choice is waiting")
+	var saved = Save.from_text(Save.to_text(game), data).game
+	check(saved != null and saved.deciding == game.deciding and saved.voyage == game.voyage, "kept mid-scene")
+	var arrive: int = game.voyage.arrive
+	var cash: int = game.cash
+	var morale: int = game.morale
+	decide(game, 1)                                  # cut through
+	check(game.voyage.arrive == arrive + 4 and game.cash == cash - data.rules.wage_per_day and game.pursuit == 1, "a day and notice")
+	decide(game, 1)                                  # fill the hold
+	check(game.cargo.get("alloys") == 4 and not game.cargo.has("parts") and Market.space(game) == 0, "no more than the hold takes: %s" % [game.cargo])
+	check(game.cargo_cost.alloys == 0 and game.standing.consortium == -1 and game.morale == morale - 1, "taken, and remembered")
+	decide(game, 0)                                  # air and a beacon
+	check(game.deciding.is_empty() and game.job.get("got") == 1 and game.pursuit == 2 and game.morale == morale, "done")
+	cash = game.cash
+	wait_out(game)
+	check(game.port == "haven" and game.cash == cash + 600 and game.job.is_empty(), "paid on arrival")
+
+	game = to_boarding()                             # let them go
+	decide(game, 2)
+	check(game.job.is_empty() and game.deciding.is_empty() and game.standing.union == -1 and game.cargo.is_empty(), "nothing taken, job lost")
+	wait_out(game)
+	check(game.port == "haven", "and on to Haven")
+
+	var talked := {}
+	for s in 12:
+		game = to_boarding()
+		game.rng.setup(s)
+		arrive = game.voyage.arrive
+		decide(game, 0)
+		talked[game.voyage.arrive - arrive] = true
+		check(game.deciding.step == 1, "in, one way or another")
+	check(talked.has(0) and talked.has(4), "talking sometimes works: %s" % [talked.keys()])
+
+
+# A job that runs out on the way takes its boarding, or its drone, with it.
+func test_run_out() -> void:
+	for pair in [["j22", "rafe", "haven", "board"], ["j20", "haven", "rafe", "deep"]]:
+		var game = fresh()
+		game.port = pair[1]
+		game.apply({"type": "accept", "job": pair[0]})
+		game.job.day = game.day() - data.jobs[pair[0]].days_allowed - data.rules.job_grace_days
+		game.apply({"type": "travel", "to": pair[2]})
+		game.apply({"type": "wait", "watches": game.voyage[pair[3]] - game.watch})
+		check(game.job.is_empty() and game.deciding.is_empty() and game.dive.is_empty() and not game.voyage.is_empty(), pair[3] + ": nothing left to do there")
 
 
 func test_finances() -> void:
