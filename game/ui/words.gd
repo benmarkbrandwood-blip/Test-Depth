@@ -62,11 +62,14 @@ static func note(data, n: Dictionary) -> String:
 			return "%s says they were in the %s on %s." % [crew(data, n.person), room(data, r), watch(n.watch)]
 		"ask_saw":
 			var heard: String = " They also heard %s." % r.heard if r.heard != "" else ""
-			return "%s says they saw %s on %s.%s" % [crew(data, n.person), _names(data, r.seen), watch(n.watch), heard]
+			var passed: String = "" if r.passage.is_empty() else " They passed %s in the central passage." % _names(data, r.passage)
+			return "%s says they saw %s on %s.%s%s" % [crew(data, n.person), _names(data, r.seen), watch(n.watch), heard, passed]
 		"read_ship":
 			return "%s, %s: %s" % [data.spy_case.ship_records[n.record].name, watch(n.watch), r]
 		"ask_about":
-			return "%s, when waiting: %s." % [crew(data, n.person), r]
+			return "%s says you would know %s by this: %s." % [crew(data, n.person), crew(data, n.who), r]
+		"ask_home":
+			return "%s, on where they are from: \"%s\"" % [crew(data, n.person), r]
 		"read_door":
 			var what: String = "the record does not agree with itself" if r.mismatch else "the door opened %d times" % r.openings
 			return "Door log, %s, %s: %s." % [room(data, n.room), watch(n.watch), what]
@@ -131,7 +134,9 @@ static func action(game, a: Dictionary) -> String:
 		"ask_saw":
 			return "Ask %s who they saw, %s" % [crew(data, a.person), watch(a.watch)]
 		"ask_about":
-			return "Ask %s about their habits" % crew(data, a.person)
+			return "Ask %s about %s" % [crew(data, a.person), crew(data, a.who)]
+		"ask_home":
+			return "Ask %s where they are from" % crew(data, a.person)
 		"read_door":
 			return "Door log, %s, %s" % [room(data, a.room), watch(a.watch)]
 		"read_record":
@@ -254,7 +259,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"repaired":
 			return "The recycler is repaired."
 		"report":
-			return "Something has happened aboard: see the evidence board."
+			return "Something has happened aboard: see the Officers' Mess."
 		"accused":
 			return "You charge %s. They are confined until you can put them off the ship." % crew(data, e.person)
 		"handed_over":
@@ -277,6 +282,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
 				"costly": "The hunter gives up, but not before shaking something loose.",
 				"found": "You are found, and forced up far from where you wanted to be."}[e.outcome]
+		"chapter":
+			return "Command: the agent is off your ship."
 		"ended":
 			return "The case is closed."
 	return ""

@@ -12,7 +12,7 @@ static func first_day(game) -> int:
 
 # Who the player's notes are strong enough to accuse now.
 static func accusable(game) -> Array:
-	if game.day() < first_day(game) or not game.held.is_empty() or not game.deciding.is_empty():
+	if game.day() < first_day(game) or game.verdict != "" or not game.held.is_empty() or not game.deciding.is_empty():
 		return []
 	return game.data.crew.keys().filter(func(p): return not p in game.gone and not p in game.accused and Strength.level(game.notes, p) >= 2)
 
@@ -43,7 +43,7 @@ static func _leave(game, person: String) -> void:
 # Run after every action. Only here is the truth about the spy consulted.
 static func settle(game) -> void:
 	var rules: Dictionary = game.data.rules
-	if not game.ending.is_empty() or not (game.voyage.is_empty() or game.voyage.to == game.port):
+	if not game.ending.is_empty() or not game.chapter.is_empty() or not (game.voyage.is_empty() or game.voyage.to == game.port):
 		return                      # nobody can be put off the ship at sea
 	var spy: String = game.case.spy
 	if not game.held.is_empty() and game.vacancy == "":
@@ -72,6 +72,11 @@ static func settle(game) -> void:
 		var owed := 0
 		for debt in game.debts.values():
 			owed += debt.owed
-		game.ending = {"outcome": game.verdict, "spy": spy, "day": game.day(), "reason": game.data.spy_case.crew[spy].reason,
+		var told := {"outcome": game.verdict, "spy": spy, "day": game.day(), "reason": game.data.spy_case.crew[spy].reason,
 			"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash, "owed": owed, "morale": game.morale}
-		game.events.append({"kind": "ended"})
+		if game.verdict == "arrested":
+			game.ending = told
+			game.events.append({"kind": "ended"})
+		else:
+			game.chapter = told
+			game.events.append({"kind": "chapter"})

@@ -11,7 +11,7 @@ const Verdict = preload("res://core/verdict.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 
-const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Crew", "Board", "Log", "Notes", "Help"]
+const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
 
 var data = GameData.new()
@@ -26,12 +26,14 @@ var jottings := ""            # the player's own notes: kept by game number, nev
 var person_pick := "rauth"
 var watch_pick := -1          # -1: the latest
 var board_pick := ""          # "", "reports" or a crew id
+var plot_pick := "spy"
 var seed_text := ""
 var _shown := ""              # the tab last drawn, to keep its scroll place
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
 var intro := false            # the opening story is up
+var card := false             # the chapter's closing card is up
 var _asked := 0               # a reply is stale once this moves on
 
 
@@ -60,6 +62,7 @@ func _ready() -> void:
 func start(seed_number: int) -> void:
 	_forget()
 	intro = false
+	card = false
 	game = Game.new(data)
 	game.new_game(seed_number)
 	model.warm(Reader.practice(game))
@@ -86,7 +89,11 @@ func act(action: Dictionary) -> void:
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
 			if lines[i] in lines.slice(0, i):
 				lines.remove_at(i)
-		_note_play(action.type + ("" if game.ending.is_empty() else ": " + game.ending.outcome))
+		var how: String = "" if game.ending.is_empty() else ": " + game.ending.outcome
+		if game.events.any(func(e): return e.kind == "chapter"):
+			card = true
+			how = ": chapter closed, " + game.chapter.outcome
+		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind == "decision") or game.vacancy != "":
 			tab = "Dock"
@@ -124,6 +131,7 @@ func load_slot(slot: int) -> void:
 		_forget()
 		game = loaded.game
 		intro = false
+		card = false
 		model.warm(Reader.practice(game))
 		_read_notes()
 		_note_play("loaded slot %d" % slot)
@@ -161,7 +169,7 @@ func say(line: String) -> void:
 		var word: String = Reader.verb(game, str(reply))
 		proposals = Reader.actions(game, word, line, seen)
 		if proposals.is_empty() and word == "accuse":
-			message = "No such charge can be brought yet: see the Board."
+			message = "No such charge can be brought yet: see the Officers' Mess."
 		elif proposals.is_empty() and word != "none":
 			message = "There is nothing of that kind to do just now."
 		elif proposals.is_empty():
@@ -244,6 +252,9 @@ func refresh() -> void:
 		return
 	if not game.ending.is_empty():
 		Pages.ending(self, rows)
+		return
+	if card:
+		Pages.closed(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

@@ -239,6 +239,26 @@ func map_marks() -> void:
 	check(chips(ui, []).all(func(c): return c.get_meta("action").type != "repay") and _on_screen(ui, "Takes payment only at"), "not payable here")
 
 
+# The list of what can be done is ticked from the notes, the same whoever the spy is.
+func mess() -> void:
+	var lists: Array = []
+	var spies := {}
+	for seed_number in range(1, 7):
+		ui.start(seed_number)
+		spies[ui.game.case.spy] = true
+		ui.act({"type": "ask_home", "person": "rauth"})
+		ui.act({"type": "ask_about", "person": "rauth", "who": "kovac"})
+		ui.act({"type": "search", "person": "teller"})
+		ui.look_at("tab", "Officers' Mess")
+		await process_frame
+		await process_frame
+		var said: Array = []
+		_labels(ui.find_child("Page", true, false), said)
+		lists.append(said.filter(func(t): return t.begins_with("[")))
+		check(_on_screen(ui, "Get to know the crew: 1 of 4") and _on_screen(ui, "1 of 4 described") and _on_screen(ui, "Search lockers: 1 of 4") and _visible_text(ui, []).is_empty(), "ticked from the notes: %s" % [lists[-1]])
+	check(spies.size() > 2 and lists.all(func(l): return l == lists[0] and l.size() == 9), "the list gives nothing away")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -253,7 +273,7 @@ func new_player() -> void:
 	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
 	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "from the Helm") and _on_screen(ui, "The Ship map shows"), "a new game opens on how to play")
-	ui.look_at("tab", "Board")
+	ui.look_at("tab", "Officers' Mess")
 	await process_frame
 	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")
 	ui.look_at("tab", "Help")
@@ -525,6 +545,10 @@ func _run() -> void:
 			chip.pressed.emit()
 			used[action.type] = true
 			scan(ui)                                       # what was just said
+			var after: String = Save.to_text(ui.game)
+			if ui.card:                                    # a chapter has closed: read it and carry on
+				ui.look_at("card", false)
+				check(Save.to_text(ui.game) == after, "carrying on changes nothing")
 			check(Save.to_text(ui.game) == Save.to_text(twin), "the chip does what apply does: %s" % [action])
 			if step % 9 == 0 and ui.game.ending.is_empty() and ui.game.dive.is_empty():
 				for name in ui.TABS:
@@ -543,7 +567,7 @@ func _run() -> void:
 		ui.start(seed_number)
 		var game = ui.game
 		var steps := 0
-		while game.ending.is_empty() and steps < 400:
+		while game.ending.is_empty() and game.chapter.is_empty() and steps < 400:
 			steps += 1
 			var legal: Array = game.legal_actions()
 			var action: Dictionary = legal[0]
@@ -560,15 +584,26 @@ func _run() -> void:
 			if chip == null:
 				break
 			chip.pressed.emit()
-		check(not game.ending.is_empty(), "game %d ends" % seed_number)
+		var told: Dictionary = game.chapter if game.ending.is_empty() else game.ending
+		check(not told.is_empty(), "game %d ends or closes the chapter" % seed_number)
 		await process_frame
 		await process_frame
 		var shown: Array = []
 		_labels(ui, shown)
-		check(shown.any(func(t): return "THE CASE IS CLOSED" in t) and shown.any(func(t): return data_name(game.ending.spy) in t), "the end card names the spy")
+		var title: String = "CHAPTER CLOSED" if game.ending.is_empty() else "THE CASE IS CLOSED"
+		check(shown.any(func(t): return title in t) and shown.any(func(t): return data_name(told.spy) in t), "the card names the spy")
 		scan(ui)
-		check(chips(ui, []).is_empty(), "nothing left to do")
-		check(_visible_text(ui, []).is_empty(), "the end card's text has a size")
+		check(chips(ui, []).is_empty(), "nothing to do but read it")
+		check(_visible_text(ui, []).is_empty(), "the card's text has a size")
+		if game.ending.is_empty():
+			(ui.find_child("CarryOn", true, false) as Button).pressed.emit()
+			await process_frame
+			ui.look_at("tab", "Officers' Mess")
+			await process_frame
+			check(chips(ui, []).all(func(c): return c.get_meta("action").type != "accuse") and _on_screen(ui, "Closed on day"), "the chapter stays closed")
+			var day: int = game.day()
+			ui.act({"type": "wait", "watches": 4})
+			check(game.day() > day or not game.dive.is_empty(), "and the game goes on")
 
 	ui.start(1)                                   # the dive's screen
 	ui.game.dive_in = 1
@@ -639,6 +674,7 @@ func _run() -> void:
 	await new_player()
 	await screens()
 	await map_marks()
+	await mess()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

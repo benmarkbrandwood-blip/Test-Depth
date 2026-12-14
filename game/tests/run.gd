@@ -49,6 +49,7 @@ func _init() -> void:
 		test_golden_save()
 		test_spy_case()
 		test_checker()
+		test_harder_case()
 		test_golden_case()
 		test_travel_and_jobs()
 		test_random_games()
@@ -169,7 +170,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 7", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 9", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -183,10 +184,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v7.json")
-	check(Save.to_text(game) == golden, "saving matches the version 7 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v9.json")
+	check(Save.to_text(game) == golden, "saving matches the version 9 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 7 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 9 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -286,7 +287,7 @@ func test_golden_case() -> void:
 
 
 static func case_summary(made) -> Dictionary:
-	return {"spy": made.spy, "item": made.used_item, "heard": made.heard,
+	return {"spy": made.spy, "item": made.used_item, "heard": made.heard, "twist": made.twist, "passage": made.passage,
 		"incidents": made.incidents.map(func(e): return {"room": e.room, "watch": e.watch, "report": e.report, "claim": made.claims[e.watch]})}
 
 
@@ -417,7 +418,9 @@ func test_random_games() -> void:
 				broken["morale or standing out of range"] = s
 			if game.debts.values().any(func(d): return d.owed <= 0):
 				broken["a debt of nothing"] = s
-		ended += int(not game.ending.is_empty())
+		ended += int(not game.ending.is_empty() or not game.chapter.is_empty())
+		if not game.chapter.is_empty():
+			outcomes[game.chapter.outcome] = true
 		if not game.ending.is_empty():
 			outcomes[game.ending.outcome] = true
 			check(game.legal_actions().is_empty() and game.apply({"type": "wait", "watches": 1}) == "the story is over", "nothing after the end")
@@ -434,10 +437,46 @@ func test_random_games() -> void:
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
 	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
 	check(reached.size() >= 13 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
-	check(ended == 1200 and outcomes.has("arrested"), "every game reaches an ending: %d, %s" % [ended, outcomes.keys()])
+	check(ended == 1200 and outcomes.has("arrested"), "every game reaches an ending or closes the chapter: %d, %s" % [ended, outcomes.keys()])
 	for kind in ["hunter", "dive_over", "report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
 			"recycler_failed", "seized", "patched", "repaired"]:
 		check(happened.has(kind), "random games reach: " + kind)
+
+
+# The harder case: comparing the mess and bunk records alone no longer settles it.
+func test_harder_case() -> void:
+	var twisted := 0
+	var by_records := 0
+	var seen_in := {}       # on quiet watches: how often the spy is the one passed, or the one who sees
+	var passed_spy := 0
+	var seer_spy := 0
+	var total := 0
+	for s in 10000:
+		var made = SpyCase.generate(data, s)
+		twisted += int(made.twist)
+		var open: Array = made.crew.duplicate()      # a player who only strikes out whoever a record names
+		for e in made.incidents:
+			for room in data.spy_case.logged_rooms:
+				for p in made.room_record(room, e.watch, 30):
+					open.erase(p)
+		by_records += int(open == [made.spy])
+		for key in made.passage:
+			var bits: PackedStringArray = key.split(":")
+			if not made.incidents.any(func(e): return int(bits[1]) in e.window):
+				total += 1
+				passed_spy += int(made.passage[key] == made.spy)
+				seer_spy += int(bits[0] == made.spy)
+		if made.twist:
+			var sightings: Array = []
+			for e in made.incidents.slice(2):
+				for p in made.crew:
+					sightings.append({"person": p, "watch": e.watch, "result": made.ask_saw(p, e.watch, 30)})
+				check(Strength.passed(sightings, made.spy, e.watch), "the spy was passed on the way (%d)" % s)
+	check(twisted > 4700 and twisted < 5300, "about half the games are the harder ones: %d" % twisted)
+	check(by_records <= 6000, "records alone settle at most 6 in 10: %d of 10000" % by_records)
+	check(absf(passed_spy / float(total) - 0.25) < 0.02 and absf(seer_spy / float(total) - 0.25) < 0.02,
+		"quiet sightings show everyone alike: spy passed %.3f, seeing %.3f" % [passed_spy / float(total), seer_spy / float(total)])
+	print("harder case: %d twisted, records alone solve %d of 10000" % [twisted, by_records])
 
 
 func test_voyage() -> void:
@@ -809,12 +848,15 @@ func moves(game) -> Array:
 
 
 func vary(game, action: Dictionary, pick) -> Dictionary:
-	if not action.type in Investigate.KINDS or action.type == "confront" or action.type == "search" and pick.between("events", 0, 1) == 0:
+	if not action.type in Investigate.KINDS or action.type in ["confront", "ask_home"] or action.type == "search" and pick.between("events", 0, 1) == 0:
 		return action
 	var out := action.duplicate()
 	if out.has("person"):
 		var people: Array = game.case.crew.filter(func(p): return not p in game.gone and (Investigate.will_answer(game, p) or not out.type.begins_with("ask_")))
 		out.person = people[pick.between("events", 0, people.size() - 1)]
+	if out.has("who"):
+		var others: Array = game.case.crew.filter(func(p): return p != out.person)
+		out.who = others[pick.between("events", 0, others.size() - 1)]
 	if out.has("record"):
 		out.record = data.spy_case.ship_records.keys()[pick.between("events", 0, data.spy_case.ship_records.size() - 1)]
 	if out.has("watch"):
@@ -839,8 +881,8 @@ func test_notes() -> void:
 	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) != "", "nothing past on day 1")
 	check(game.apply({"type": "inspect", "room": "nowhere"}) != "", "no such room")
 	for n in 5:
-		look(game, {"type": "ask_about", "person": "kovac"})
-	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).is_empty(), "five a day")
+		look(game, {"type": "ask_about", "person": "rauth", "who": "kovac"})
+	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).all(func(a): return a.type == "ask_home"), "five a day, though one may still get to know them")
 	game.apply({"type": "wait", "watches": 4})
 	check(Investigate.left_today(game) == 5 and game.notes.back().type == "report", "a new day: five more, and a report")
 	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 4}) != "", "today is not yet on record")
@@ -861,7 +903,12 @@ func test_notes() -> void:
 		if said in data.spy_case.logged_rooms:
 			var there: Array = look(g, {"type": "read_record", "room": said, "watch": w})
 			var ask := {"type": "confront", "person": spy, "about": "alibi", "ref": 2}
-			if not spy in there and ask in Investigate.confrontations(g):
+			if spy in there:        # the harder case: the record is true, and someone passed them
+				g.looks = {"day": 0, "n": 0}
+				for p in data.crew:
+					look(g, {"type": "ask_saw", "person": p, "watch": w})
+				g.looks = {"day": 0, "n": 0}
+			if ask in Investigate.confrontations(g):
 				alibis += 1
 				check(look(g, ask) == "I must have the watch wrong.", "caught out, the spy slips")
 		g.apply({"type": "wait", "watches": 4})
@@ -1040,7 +1087,9 @@ func learn_all(seed_number: int, today: int):
 		free.call({"type": "inspect", "room": room})
 	for p in data.crew:
 		free.call({"type": "search", "person": p})
-		free.call({"type": "ask_about", "person": p})
+		free.call({"type": "ask_home", "person": p})
+		for other in data.crew:
+			free.call({"type": "ask_about", "person": p, "who": other})
 	for ask in Investigate.confrontations(game):
 		free.call(ask)
 	return game
@@ -1101,8 +1150,9 @@ func test_verdict() -> void:
 		var saved = Save.from_text(Save.to_text(game), data).game
 		check(saved != null and saved.vacancy == spy and saved.gone == game.gone, "saved part way through")
 		game.apply(game.legal_actions()[0])
-		check(game.ending.outcome == "exposed" and game.ending.spy == spy and game.ending.wrong == [twin], "the end card")
-		check(Save.from_text(Save.to_text(game), data).game.ending == game.ending, "and it is kept")
+		check(game.chapter.outcome == "exposed" and game.chapter.spy == spy and game.chapter.wrong == [twin] and game.ending.is_empty(), "the chapter closes")
+		check(Verdict.accusable(game).is_empty() and game.apply({"type": "wait", "watches": 1}) == "", "and the game goes on, with no more charges")
+		check(Save.from_text(Save.to_text(game), data).game.chapter == game.chapter, "and it is kept")
 	check(outcomes.left > 60 and outcomes.released > 60, "a wrong charge loses them about half the time: %s" % [outcomes])
 
 	var game = fresh(2)                              # at sea the accused waits for port
@@ -1154,6 +1204,10 @@ func detective(game) -> Dictionary:
 					wants.append({"type": "read_door", "room": r.result.room, "watch": w})
 				if w > last or game.notes.any(func(n): return n.type == "read_door" and n.watch == w and n.room == r.result.room and n.result.openings == 0 and not n.result.mismatch):
 					continue
+				# A careful player asks who was about on the watch that was used: a record alone proves little.
+				if game.notes.any(func(n): return n.type == "read_door" and n.watch == w and n.room == r.result.room):
+					for p in data.crew:
+						wants.append({"type": "ask_saw", "person": p, "watch": w})
 				for p in data.crew:
 					wants.append({"type": "ask_where", "person": p, "watch": w})
 		for n in game.notes:
@@ -1169,7 +1223,11 @@ func detective(game) -> Dictionary:
 						wants.append({"type": "ask_saw", "person": p, "watch": w})
 		if game.notes.any(func(n): return n.type == "ask_saw" and n.result.heard != ""):
 			for p in data.crew:
-				wants.append({"type": "ask_about", "person": p})
+				if game.notes.any(func(n): return n.type == "ask_about" and n.who == p):
+					continue
+				for speaker in data.crew:
+					if speaker != p:
+						wants.append({"type": "ask_about", "person": speaker, "who": p})
 		for want in wants:
 			if has.call(want) or want.has("person") and (want.person in game.gone or want.type.begins_with("ask_") and game.trust[want.person] <= 0):
 				continue
@@ -1184,16 +1242,16 @@ func test_detective() -> void:
 	for s in 300:
 		var game = full_game(s)
 		var steps := 0
-		while game.ending.is_empty() and steps < 400:
+		while game.ending.is_empty() and game.chapter.is_empty() and steps < 400:
 			steps += 1
 			var action: Dictionary = game.legal_actions()[0] if game.vacancy != "" or not game.dive.is_empty() else detective(game)
 			var why: String = game.apply(action)
 			if why != "":
 				check(false, "the detective's step is refused: %s %s" % [why, action])
 				break
-		if game.ending.get("outcome", "") in ["exposed", "removed"]:
+		if game.chapter.get("outcome", "") in ["exposed", "removed"]:
 			right += 1
-			days.append(game.ending.day)
+			days.append(game.chapter.day)
 		wrong += game.wrong.size()
 	days.sort()
 	check(right >= 285, "found within the deadline in %d of 300" % right)
@@ -1213,12 +1271,14 @@ func test_strength_kinds() -> void:
 	var said := {"type": "ask_where", "day": 2, "person": "kovac", "watch": 1, "result": "mess"}
 	var there := {"type": "read_record", "day": 2, "room": "mess", "watch": 1, "result": ["kovac"]}
 	var absent := {"type": "read_record", "day": 2, "room": "mess", "watch": 1, "result": []}
-	var seen := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 1, "result": {"seen": ["kovac"], "heard": ""}}
-	var own := {"type": "ask_saw", "day": 2, "person": "kovac", "watch": 1, "result": {"seen": ["kovac"], "heard": ""}}
+	var seen := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 1, "result": {"seen": ["kovac"], "heard": "", "passage": []}}
+	var own := {"type": "ask_saw", "day": 2, "person": "kovac", "watch": 1, "result": {"seen": ["kovac"], "heard": "", "passage": []}}
 	var clue := {"type": "inspect", "day": 2, "room": "keel", "result": [{"incident": 0, "trace": "polish", "text": ""}]}
 	var locker := {"type": "search", "day": 2, "person": "kovac", "result": [{"item": "polish", "text": ""}]}
-	var heard := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 2, "result": {"seen": [], "heard": "a tune"}}
-	var habit := {"type": "ask_about", "day": 2, "person": "kovac", "result": "a tune"}
+	var heard := {"type": "ask_saw", "day": 2, "person": "rauth", "watch": 2, "result": {"seen": [], "heard": "a tune", "passage": []}}
+	var passing := {"type": "ask_saw", "day": 4, "person": "rauth", "watch": 1, "result": {"seen": [], "heard": "", "passage": ["kovac"]}}
+	var passing_quiet := {"type": "ask_saw", "day": 4, "person": "rauth", "watch": 9, "result": {"seen": [], "heard": "", "passage": ["kovac"]}}
+	var habit := {"type": "ask_about", "day": 2, "person": "rauth", "who": "kovac", "result": "a tune"}
 	var slip := {"type": "confront", "day": 2, "person": "kovac", "about": "alibi", "ref": 2, "result": SpyCase.SLIP_ALIBI}
 	var firm := {"type": "confront", "day": 2, "person": "kovac", "about": "alibi", "ref": 2, "result": "I told you where I was."}
 	for wanted in [
@@ -1234,6 +1294,9 @@ func test_strength_kinds() -> void:
 			[[habit], [], "a habit nobody heard"],
 			[[slip], ["slip"], "a slip"],
 			[[firm], [], "holding firm"],
+			[[report, passing], ["sighted"], "passed in the passage during an incident"],
+			[[report, said, there, passing], ["sighted"], "a record does not cover them then, and it counts once"],
+			[[report, passing_quiet], [], "passed on a watch no report covers"],
 			]:
 		check(Strength.support(wanted[0], "kovac") == wanted[1], "%s: %s" % [wanted[2], Strength.support(wanted[0], "kovac")])
 	check(Strength.level([report, said, clue, locker, heard, habit, slip], "kovac") == 3, "Conclusive is the top")
@@ -1388,7 +1451,8 @@ func test_reader() -> void:
 		["take the job to Greenreach", "accept", {}, {"type": "accept", "job": "j01"}],
 		["where was Teller on day 1 watch 2?", "where", {}, {"type": "ask_where", "person": "teller", "watch": 1}],
 		["ask the navigator who they saw", "saw", {}, {"type": "ask_saw", "person": "kovac", "watch": 3}],
-		["Teller's habits", "about", {}, {"type": "ask_about", "person": "teller"}],
+		["ask Rauth about Teller", "about", {}, {"type": "ask_about", "person": "rauth", "who": "teller"}],
+		["Teller, tell me about Kovac", "about", {}, {"type": "ask_about", "person": "teller", "who": "kovac"}],
 		["search Okoye's locker", "search", {}, {"type": "search", "person": "okoye"}],
 		["search the locker", "search", crew_tab, {"type": "search", "person": "kovac"}],
 		["search the locker", "search", {}, 4],

@@ -1,6 +1,8 @@
 # Checks a case is fair using only what a player can observe. Returns "" or the first broken rule.
 extends RefCounted
 
+const Strength = preload("strength.gd")
+
 const LATE := 30   # a day after everything has happened
 
 
@@ -28,16 +30,20 @@ static func check(made) -> String:
 		for room in made.data.spy_case.logged_rooms:
 			for p in made.room_record(room, watch, LATE):
 				cleared[p] = true
+		var sightings: Array = _sightings(made, watch, LATE)
 		for p in everyone:
 			for other in made.ask_saw(p, watch, LATE).seen:
 				cleared[other] = true
+		for p in everyone:          # someone passed in the passage is not accounted for by any record
+			if Strength.passed(sightings, p, watch):
+				cleared.erase(p)
 		open.append(everyone.filter(func(p): return not cleared.has(p)))
 		if not made.spy in open[i]:
 			return "incident %d: the spy has an alibi" % i
 		# The spy's story: nothing disproves it for the first two, something does for the last two.
 		var said: String = made.ask_where(made.spy, watch, LATE)
 		var logged: bool = said in made.data.spy_case.logged_rooms
-		var disproved: bool = logged and not made.spy in made.room_record(said, watch, LATE)
+		var disproved: bool = (logged and not made.spy in made.room_record(said, watch, LATE)) or Strength.passed(sightings, made.spy, watch)
 		for p in everyone:
 			if p != made.spy and made.ask_where(p, watch, LATE) == said and not made.spy in made.ask_saw(p, watch, LATE).seen:
 				disproved = true
@@ -95,6 +101,9 @@ static func check_early(made) -> String:
 				for p in made.crew:
 					for other in made.ask_saw(p, w, today).seen:
 						cleared[other] = true
+				for p in made.crew:
+					if Strength.passed(_sightings(made, w, today), p, w):
+						cleared.erase(p)
 			suspects = suspects.filter(func(p): return not cleared.has(p))
 			for found in made.inspect(e.room, today):
 				if found.has("trace"):
@@ -127,6 +136,11 @@ static func check_early(made) -> String:
 					if made.ask_saw(p, w, today).get("heard", "") != "":
 						return "the spy is identified too early (day %d, a habit overheard)" % today
 	return ""
+
+
+# Everyone's answer about one watch, in the shape of the notes that would record it.
+static func _sightings(made, watch: int, today: int) -> Array:
+	return made.crew.map(func(p): return {"person": p, "watch": watch, "result": made.ask_saw(p, watch, today)})
 
 
 static func _meet(open: Array, which: Array) -> Array:

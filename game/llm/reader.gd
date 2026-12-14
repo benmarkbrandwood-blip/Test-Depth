@@ -25,7 +25,8 @@ const VERBS := {
 	"hire": "take on a replacement crew member",
 	"where": "ask someone where they were",
 	"saw": "ask someone who or what they saw",
-	"about": "ask someone about themselves or their habits",
+	"about": "ask one crew member about another's habits",
+	"home": "ask a crew member where they come from",
 	"door": "read a door log",
 	"record": "read the ration dispenser or bunk monitor of a room",
 	"ship": "read the power, heat, intercom or watch log records",
@@ -198,6 +199,33 @@ static func _who(game, line: String, seen: Dictionary) -> Array:
 	return game.data.crew.keys().filter(func(p): return not p in game.gone)
 
 
+# "Teller, tell me about Kovac": the first named is asked, the second is asked about.
+static func _about(game, said: String, seen: Dictionary) -> Array:
+	var crew: Array = game.data.crew.keys()
+	var named: Array = _in_order(game.data, said)
+	if named.is_empty():
+		return []
+	var subject: String = named[-1]
+	var speakers: Array = [named[0]] if named.size() > 1 else []
+	if speakers.is_empty():
+		speakers = [seen.person] if seen.get("tab") == "Crew" and seen.get("person") != subject \
+			else crew.filter(func(p): return p != subject and not p in game.gone)
+	return speakers.map(func(p): return {"type": "ask_about", "person": p, "who": subject})
+
+
+# The people named, in the order the line names them.
+static func _in_order(data, line: String) -> Array:
+	var found: Array = _people(data, line)
+	var at := func(id: String) -> int:
+		var first: int = line.length()
+		for i in range(1, line.length() + 1):
+			if id in _people(data, line.left(i)):
+				return i
+		return first
+	found.sort_custom(func(a, b): return at.call(a) < at.call(b))
+	return found
+
+
 static func _where(game, line: String, seen: Dictionary, allowed: Array) -> Array:
 	var named := _rooms(game.data, line)
 	if not named.is_empty():
@@ -285,7 +313,9 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 		"where", "saw":
 			return _each(_who(game, said, seen), _watches(game, said, seen), func(p, w): return {"type": "ask_" + word, "person": p, "watch": w})
 		"about":
-			return _who(game, said, seen).map(func(p): return {"type": "ask_about", "person": p})
+			return _about(game, said, seen)
+		"home":
+			return _who(game, said, seen).map(func(p): return {"type": "ask_home", "person": p})
 		"search":
 			return _who(game, said, seen).map(func(p): return {"type": "search", "person": p})
 		"door", "record":

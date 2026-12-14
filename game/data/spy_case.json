@@ -1,6 +1,8 @@
 {
  "incidents": 4,
  "routine_percent": 80,
+ "false_alibi_percent": 50,
+ "passage_decoys": 3,
  "logged_rooms": [
   "mess",
   "bunks"
@@ -15,6 +17,7 @@
  ],
  "crew": {
   "rauth": {
+   "home": "Born in the dockside decks of Haven. My family farm on Greenreach now, and I send them what I can.",
    "routine": [
     "control",
     "control",
@@ -31,6 +34,7 @@
    "reason": "Rauth's family were held as leverage."
   },
   "teller": {
+   "home": "Kilnholm, under the foundry domes. I learned drives before I learned to read well.",
    "routine": [
     "keel",
     "keel",
@@ -47,6 +51,7 @@
    "reason": "Teller believed that sharing the drive would end the war."
   },
   "kovac": {
+   "home": "Nowhere for long. Chart-runner's child: Rafe, mostly, when the mines were paying.",
    "routine": [
     "chart",
     "mess",
@@ -63,6 +68,7 @@
    "reason": "Kovac had a gambling debt that someone bought."
   },
   "okoye": {
+   "home": "Saltmere, on the tide platforms, until the Combine took me on.",
    "routine": [
     "cargo",
     "mess",

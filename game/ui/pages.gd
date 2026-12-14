@@ -166,7 +166,7 @@ static func build(ui, page: Node) -> void:
 		"Money": _money(ui, page)
 		"Ship": _ship(ui, page)
 		"Crew": _crew(ui, page)
-		"Board": _board(ui, page)
+		"Officers' Mess": _mess(ui, page)
 		"Log": _log(ui, page)
 		"Help": _help(ui, page)
 
@@ -297,10 +297,27 @@ static func _deck(ui, page: Node) -> void:
 
 
 static func ending(ui, box: Node) -> void:
+	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
+	_text(box, "Here it ends, in a cell.", true)
+	var row := _row(box)
+	_button(row, "Main menu", func():
+		ui.game = null
+		ui.message = "Choose a new game or load a saved one."
+		ui.refresh())
+
+
+# The spy is off the ship. The chapter closes; the game does not.
+static func closed(ui, box: Node) -> void:
+	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
+	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
+	_text(box, "No further chapter is built yet. Trade and jobs go on.")
+	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+
+
+static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var data = ui.data
-	var end: Dictionary = ui.game.ending
 	var who: String = data.crew[end.spy].name
-	_text(box, "THE CASE IS CLOSED", true)
+	_text(box, title, true)
 	_text(box, {"exposed": "You set it out from three directions. %s does not deny it, and is put off the ship." % who,
 		"removed": "%s denies it to the last. You put them off the ship all the same, and you were right." % who,
 		"arrested": "%s slipped off the ship before you could name them, and reported it. It is taken, and you and your crew are arrested." % who}[end.outcome])
@@ -310,12 +327,51 @@ static func ending(ui, box: Node) -> void:
 	for post in end.hired:
 		_text(box, "New %s: %s." % [data.crew[post].role, Words.candidate(data, post, end.hired[post]).name])
 	_text(box, "Day %d. %d cr in hand, %d cr owed, morale %d of 5." % [end.day, end.cash, end.owed, end.morale])
-	_text(box, "Here it ends, in a cell." if end.outcome == "arrested" else "Here Act I ends. The war goes on.", true)
-	var row := _row(box)
-	_button(row, "Main menu", func():
-		ui.game = null
-		ui.message = "Choose a new game or load a saved one."
-		ui.refresh())
+
+
+# The plots, one tab each. A plot's tab appears when its thread of jobs begins: only the spy so far.
+static func _mess(ui, page: Node) -> void:
+	_pick(ui, _row(page), "The spy", "plot_pick", "spy")
+	if not ui.game.chapter.is_empty():
+		_text(page, "Closed on day %d." % ui.game.chapter.day, true)
+	else:
+		_checklist(ui, page)
+	_board(ui, page)
+
+
+# What can be done about the spy, ticked from the player's own notes and nothing else.
+static func _checklist(ui, page: Node) -> void:
+	var game = ui.game
+	var crew: int = ui.data.crew.size()
+	var seen := {}
+	var asked := {}
+	for note in game.notes:
+		var key: String = note.type
+		var whom: Variant = note.get("who", note.get("person", note.get("room", note.get("record", note.get("watch", 0)))))
+		seen.get_or_add(key, {})[whom] = true
+	for note in game.notes.filter(func(n): return n.type == "report"):
+		asked[note.result.room] = true
+	var count := func(type: String) -> int: return seen.get(type, {}).size()
+	var looked: int = asked.keys().filter(func(r): return seen.get("inspect", {}).has(r)).size()
+	var items: Array = [
+		["Get to know the crew: %d of %d" % [count.call("ask_home"), crew], count.call("ask_home") >= crew, "Crew"],
+		["Ask what gives each of them away: %d of %d described" % [count.call("ask_about"), crew], count.call("ask_about") >= crew, "Crew"],
+		["Inspect where things happened: %d of %d rooms" % [looked, asked.size()], not asked.is_empty() and looked == asked.size(), "Ship"],
+		["Read door logs and records", count.call("read_door") > 0 and count.call("read_record") > 0, "Ship"],
+		["Check the records for tampering", count.call("read_integrity") > 0, "Ship"],
+		["Ask where they were", count.call("ask_where") > 0, "Crew"],
+		["Ask who they saw, and who passed", count.call("ask_saw") > 0, "Crew"],
+		["Search lockers: %d of %d" % [count.call("search"), crew], count.call("search") >= crew, "Crew"],
+		["Put what you have found to someone", count.call("confront") > 0, "Crew"],
+	]
+	_text(page, "What you can do", true)
+	for item in items:
+		var row := HBoxContainer.new()
+		page.add_child(row)
+		_button(row, "Go", ui.look_at.bind("tab", item[2]))
+		var label := Label.new()
+		label.text = ("[done]  " if item[1] else "[    ]  ") + item[0]
+		row.add_child(label)
 
 
 static func _choice(ui, page: Node) -> void:
@@ -526,13 +582,22 @@ static func _crew(ui, page: Node) -> void:
 	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
 	if person in game.gone:
 		return
+	var answers: bool = Investigate.will_answer(game, person)
+	for note in game.notes:
+		if note.type == "ask_home" and note.person == person:
+			_text(page, Words.note(data, note))
+	if answers and not Investigate.asked_home(game, person):
+		_chip(ui, _row(page), "Where are you from?", {"type": "ask_home", "person": person})
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for questions today.")
 		return
-	row = _row(page)
-	var answers: bool = Investigate.will_answer(game, person)
 	if answers:
-		_chip(ui, row, "Ask about their habits", {"type": "ask_about", "person": person})
+		_text(page, "Ask about another of the crew:")
+		row = _row(page)
+		for other in data.crew:
+			if other != person:
+				_chip(ui, row, "What gives %s away?" % Words.crew(data, other), {"type": "ask_about", "person": person, "who": other})
+	row = _row(page)
 	_chip(ui, row, "Search their locker", {"type": "search", "person": person})
 	for ask in Investigate.confrontations(game):
 		if ask.person != person:
@@ -580,7 +645,7 @@ static func _board(ui, page: Node) -> void:
 	for note in ui.game.notes:
 		if ui.board_pick == "reports" and note.type != "report":
 			continue
-		if ui.board_pick != "" and ui.board_pick != "reports" and note.get("person") != ui.board_pick:
+		if ui.board_pick != "" and ui.board_pick != "reports" and note.get("person") != ui.board_pick and note.get("who") != ui.board_pick:
 			continue
 		_text(page, Words.note(ui.data, note))
 		shown += 1
@@ -594,12 +659,13 @@ static func _help(ui, page: Node) -> void:
 	var rules: Dictionary = ui.data.rules
 	_text(page, "How to play", true)
 	_button(_row(page), "Read your orders again", func(): ui.look_at("intro", true))
-	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away.")
+	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away. Once they are off the ship, that chapter closes and trade goes on.")
 	_text(page, "The case", true)
 	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")
-	_text(page, "You have %d questions a day. Ask someone where they were or who they saw (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
+	_text(page, "You have %d questions a day. Ask someone where they were, who they saw, or what gives a crewmate away (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
 	_text(page, "Only watches that are over can be asked about, so there is little to ask on day 1. Waiting passes the time.")
-	_text(page, "The Board keeps everything you have seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you join two things together.")
+	_text(page, "The Officers' Mess keeps a list of what you can do, everything you have seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you join two things together.")
+	_text(page, "Walking between rooms takes far less than a watch: a record shows someone was there, not that they stayed. Ask who was seen in the passage.")
 	_text(page, "Records can be altered: read what matters early, and check records for tampering (Ship).")
 	_text(page, "What you find, or a record that contradicts someone, can be put to them.")
 	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])

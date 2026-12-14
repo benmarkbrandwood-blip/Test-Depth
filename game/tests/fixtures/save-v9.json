@@ -5,6 +5,7 @@
 	"cargo": {},
 	"cargo_cost": {},
 	"cash": 590,
+	"chapter": {},
 	"deadline": 20,
 	"debts": {},
 	"deciding": {},
@@ -162,7 +163,7 @@
 	},
 	"vacancy": "",
 	"verdict": "",
-	"version": 7,
+	"version": 9,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,

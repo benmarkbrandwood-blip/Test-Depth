@@ -47,6 +47,7 @@ var hired: Dictionary = {}        # post -> replacement
 var verdict: String = ""          # how it ended: exposed, removed or arrested
 var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
+var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
 var events: Array = []            # what the last action caused, for the screens; not saved
@@ -98,6 +99,7 @@ func new_game(new_seed: int) -> void:
 	verdict = ""
 	deadline = data.rules.case_deadline_day
 	ending = {}
+	chapter = {}
 	trust = {}
 	for person in data.crew:
 		trust[person] = data.rules.trust_start

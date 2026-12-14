@@ -29,5 +29,11 @@
 		}
 	],
 	"item": "sealant",
-	"spy": "kovac"
+	"passage": {
+		"kovac:16": "rauth",
+		"rauth:0": "okoye",
+		"rauth:11": "kovac"
+	},
+	"spy": "kovac",
+	"twist": false
 }

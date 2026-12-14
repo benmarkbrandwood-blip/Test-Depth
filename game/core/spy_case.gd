@@ -16,6 +16,9 @@ var claims: Dictionary = {}     # watch -> room the spy says they were in
 var incidents: Array = []       # {watch, room, window:[first,last], report_day, report, scene, reporter}
 var heard: Dictionary = {}      # "crew:watch" -> habit overheard
 var used_item: String = ""      # which of the spy's two items left the traces
+var twist := false              # at the last two incidents the spy slipped into a logged room first
+var visits: Dictionary = {}     # watch -> the logged room the spy also passed through
+var passage: Dictionary = {}    # "crew:watch" -> who they passed in the central passage
 var _rng = Rng.new()
 
 
@@ -62,6 +65,43 @@ func _build(game_seed: int) -> void:
 	# One innocent with an alibi for the third incident overhears the spy's habit.
 	var third: int = incidents[2].watch
 	heard["%s:%d" % [_pick(clear[2]), third]] = rules.crew[spy].habit
+	_add_passage(game_seed)
+
+
+# The harder case, and the comings and goings in the passage. A stream of its own, so that who the spy
+# is and what happened do not depend on it.
+func _add_passage(game_seed: int) -> void:
+	var rules: Dictionary = data.spy_case
+	var side = Rng.new()
+	side.setup(game_seed & Rng.MASK, "passage-")
+	var pick := func(list: Array): return list[side.between("spy", 0, list.size() - 1)]
+	twist = side.between("spy", 1, 100) <= rules.false_alibi_percent
+	if twist:
+		# The spy was really there for part of the watch: the record is true, and backs their story.
+		# Only someone who passed them on the way can show that they did not stay.
+		var witnesses: Array = crew.filter(func(p): return p != spy)
+		for i in [2, 3]:
+			var watch: int = incidents[i].watch
+			var room: String = pick.call(rules.logged_rooms)
+			var other: String = rules.logged_rooms.filter(func(r): return r != room)[0]
+			for person in witnesses:
+				if schedule[person][watch] == room:
+					schedule[person][watch] = other
+			visits[watch] = room
+			claims[watch] = room
+			passage["%s:%d" % [pick.call(witnesses), watch]] = spy
+	# Anyone may be seen, by anyone, on a watch no report will ever cover: so a sighting alone is nothing.
+	var quiet: Array = range(schedule[spy].size()).filter(func(w): return not incidents.any(func(e): return w in e.window))
+	for k in rules.passage_decoys:
+		var watch: int = pick.call(quiet)
+		var seer: String = pick.call(crew)
+		passage["%s:%d" % [seer, watch]] = pick.call(crew.filter(func(p): return p != seer))
+
+
+# Whom they passed on that watch.
+func _passed(person: String, watch: int) -> Array:
+	var key := "%s:%d" % [person, watch]
+	return [passage[key]] if passage.has(key) else []
 
 
 # Who can be shown to be elsewhere at each incident. Drawn until the fairness rules hold.
@@ -182,7 +222,7 @@ func _present(room: String, watch: int) -> Array:
 func room_record(room: String, watch: int, today: int) -> Variant:
 	if not _past(watch, today) or not room in data.spy_case.logged_rooms:
 		return null
-	return _present(room, watch)
+	return crew.filter(func(p): return schedule[p][watch] == room or (p == spy and visits.get(watch, "") == room))
 
 
 func integrity(today: int) -> Dictionary:
@@ -220,14 +260,14 @@ func ask_where(person: String, watch: int, today: int) -> String:
 	return schedule[person][watch]
 
 
-# {"seen": [crew ids], "heard": habit or ""}
+# {"seen": [crew ids], "heard": habit or "", "passage": [crew ids]}
 func ask_saw(person: String, watch: int, today: int) -> Dictionary:
 	if not _past(watch, today):
 		return {}
 	var seen: Array = []
 	if not (person == spy and claims.has(watch)):
 		seen = _present(schedule[person][watch], watch).filter(func(p): return p != person)
-	return {"seen": seen, "heard": heard.get("%s:%d" % [person, watch], "")}
+	return {"seen": seen, "heard": heard.get("%s:%d" % [person, watch], ""), "passage": _passed(person, watch)}
 
 
 # A ship record for one watch. It shows what happened, never who was where.
@@ -240,9 +280,14 @@ func ship_record(record: String, watch: int, today: int) -> String:
 	return entry.quiet[watch * 7 % entry.quiet.size()]
 
 
-# What a person says about each habit, so an overheard one can be matched.
-func ask_about(person: String) -> String:
-	return data.spy_case.crew[person].habit
+# What anyone says of another's habits, so an overheard one can be matched. Nobody lies about this:
+# three others could be asked, and the odd one out would be named on the first day.
+func ask_about(who: String) -> String:
+	return data.spy_case.crew[who].habit
+
+
+func ask_home(person: String) -> String:
+	return data.spy_case.crew[person].home
 
 
 # Whether the clue has been left anywhere the player could have found it by `today`.

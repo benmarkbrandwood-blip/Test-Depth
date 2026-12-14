@@ -4,10 +4,10 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 7
+const VERSION := 9
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive"]
-const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending"]
+const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
 
 
 static func to_text(game) -> String:
@@ -46,6 +46,7 @@ static func to_text(game) -> String:
 		"hired": game.hired,
 		"verdict": game.verdict,
 		"ending": game.ending,
+		"chapter": game.chapter,
 		"deadline": game.deadline,
 		"dive": game.dive,
 		"dive_in": game.dive_in,
@@ -141,8 +142,9 @@ static func _bad_story(state: Dictionary, data) -> String:
 		return "verdict"
 	if not state.get("held") is Dictionary or not (state.held.is_empty() or state.held.has_all(["person", "level"]) and data.crew.has(state.held.person)):
 		return "held"
-	if not state.get("ending") is Dictionary or not (state.ending.is_empty() or state.ending.has_all(["outcome", "spy", "day", "reason", "wrong", "hired", "cash", "owed", "morale"])):
-		return "ending"
+	for key in ["ending", "chapter"]:
+		if not state.get(key) is Dictionary or not (state[key].is_empty() or state[key].has_all(["outcome", "spy", "day", "reason", "wrong", "hired", "cash", "owed", "morale"])):
+			return key
 	if state.trust.keys().any(func(p): return not data.crew.has(p)) or state.trust.size() != data.crew.size():
 		return "trust"
 	if not state.dive.is_empty() and not (state.dive.has_all(["turn", "search", "heat", "offset", "known"]) and state.voyage.has("arrive")):
@@ -156,6 +158,8 @@ static func _good_note(note: Variant, data) -> bool:
 	if not (note.get("type") == "report" and note.get("incident") is int or note.get("type") in Game.Investigate.KINDS):
 		return false
 	if note.has("person") and not data.crew.has(note.person):
+		return false
+	if note.get("type") == "ask_about" and not data.crew.has(note.get("who")):
 		return false
 	if note.has("record") and not data.spy_case.ship_records.has(note.record):
 		return false
