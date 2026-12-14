@@ -96,6 +96,7 @@ static func arrive(game) -> void:
 	game.port = to
 	game.visit = game.new_visit()
 	game.events.append({"kind": "arrived", "at": to})
+	Market.look(game)
 	Ship.inspect_and_wear(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]

@@ -27,6 +27,16 @@ static func average(data, good: String, side: String) -> int:
 	return (total * 2 + data.ports.size()) / (data.ports.size() * 2)
 
 
+# The Captain remembers what each place paid.
+static func look(game) -> void:
+	if not is_open(game):
+		return
+	var prices := {}
+	for good in game.data.goods:
+		prices[good] = price(game, good, "sell")
+	game.seen[game.port] = prices
+
+
 static func is_open(game) -> bool:
 	return game.standing[game.data.ports[game.port].faction] > -2
 

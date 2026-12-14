@@ -27,6 +27,7 @@ var person_pick := "rauth"
 var watch_pick := -1          # -1: the latest
 var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
+var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
 var _shown := ""              # the tab last drawn, to keep its scroll place
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
@@ -103,6 +104,7 @@ func act(action: Dictionary) -> void:
 			tab = "Dock"
 		if action.type == "travel":
 			port_pick = ""
+			sale_pick = ""
 	refresh()
 
 

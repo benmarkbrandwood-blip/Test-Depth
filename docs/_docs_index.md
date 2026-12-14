@@ -65,3 +65,5 @@
 | plan-g3-case.md | plan | game/core/spy_case.gd, game/core/case_check.gd, game/core/strength.gd |
 | plan-g4-mess.md | plan | game/core/verdict.gd, game/ui/pages.gd |
 | plan-g5-finances.md | plan | game/core/market.gd, game/ui/pages.gd |
+| plan-g6-subspace.md | plan | game/core/dive.gd, game/core/jobs.gd, game/ui/pages.gd |
+| plan-g7-life.md | plan | game/data, game/ui/pages.gd |

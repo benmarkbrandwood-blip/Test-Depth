@@ -1,6 +1,8 @@
 # Test runner. Use tests/run.sh, which also catches script errors and hangs.
 extends SceneTree
 
+const Money = preload("res://core/money.gd")
+
 const GameData = preload("res://core/game_data.gd")
 const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
@@ -60,6 +62,7 @@ func _init() -> void:
 		test_sharks()
 		test_forfeit()
 		test_repay_places()
+		test_finances()
 		test_wound_and_choice()
 		test_notes()
 		test_trust_and_records()
@@ -170,7 +173,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 9", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 10", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -184,10 +187,10 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v9.json")
-	check(Save.to_text(game) == golden, "saving matches the version 9 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v10.json")
+	check(Save.to_text(game) == golden, "saving matches the version 10 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 9 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 10 file loads and saves unchanged")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -808,6 +811,24 @@ func test_forfeit() -> void:
 	shut.apply({"type": "borrow", "shark": "vell"})
 	sail(shut, "kilnholm")
 	check(shut.apply({"type": "repair"}) == "" and shut.apply({"type": "repay", "shark": "vell"}) == "", "no dead end")
+
+
+func test_finances() -> void:
+	var game = fresh()
+	check(game.seen.keys() == ["haven"], "the first place is seen")
+	game.apply({"type": "buy", "good": "water", "crates": 3})
+	game.apply({"type": "borrow", "shark": "vell"})
+	game.apply({"type": "accept", "job": "j01"})
+	var here: Dictionary = Money.picture(game, "haven")
+	var away: Dictionary = Money.picture(game, "greenreach")
+	check(here.have.map(func(p): return [p.kind, p.amount]) == [["cash", game.cash], ["job", 520], ["seen", 3 * game.seen.haven.water]], "what you have: %s" % [here.have])
+	check(away.have.back().kind == "usual" and away.have.back().amount == 3 * Market.average(data, "water", "sell"), "never there: the usual price")
+	check(here.owe.map(func(p): return [p.kind, p.amount]) == [["debt", 1300], ["late", 330]], "what you owe: %s" % [here.owe])
+	sail(game, "greenreach")
+	check(game.seen.greenreach.water == Market.price(game, "water", "sell"), "arriving, you see the prices")
+	check(Money.picture(game, "greenreach").have.any(func(p): return p.kind == "seen"), "and remember them")
+	var saved = Save.from_text(Save.to_text(game), data).game
+	check(saved != null and saved.seen == game.seen, "and they are saved")
 
 
 func test_repay_places() -> void:

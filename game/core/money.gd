@@ -95,6 +95,33 @@ static func rollover(game) -> String:
 	return ""
 
 
+# What the Captain has and owes, part by part, if the goods aboard were sold at `place`.
+# Returns {"have": [...], "owe": [...]} of {"kind", "label", "amount"}. Nothing here is a promise.
+static func picture(game, place: String) -> Dictionary:
+	var have: Array = [{"kind": "cash", "label": "Cash in hand", "amount": game.cash}]
+	if not game.job.is_empty():
+		have.append({"kind": "job", "label": "Pay due for the job in hand (less if late)", "amount": game.job.pay})
+	var known := 0
+	var guessed := 0
+	for good in game.cargo:
+		if game.seen.get(place, {}).has(good):
+			known += game.cargo[good] * game.seen[place][good]
+		else:
+			guessed += game.cargo[good] * Market.average(game.data, good, "sell")
+	if known > 0:
+		have.append({"kind": "seen", "label": "Goods aboard, at the prices you last saw there", "amount": known})
+	if guessed > 0:
+		have.append({"kind": "usual", "label": "Goods aboard, at the usual price (not seen there)", "amount": guessed})
+	var owe: Array = []
+	var late := 0
+	for who in game.debts:
+		owe.append({"kind": "debt", "lender": who, "label": "Owed, interest included", "amount": game.debts[who].owed})
+		late += _part(game.debts[who].owed, game.data.rules.late_percent) - game.debts[who].owed
+	if late > 0:
+		owe.append({"kind": "late", "label": "More if paid late", "amount": late})
+	return {"have": have, "owe": owe}
+
+
 # A late debt grows, and a collector helps himself from the hold.
 static func overdue(game) -> void:
 	var rules: Dictionary = game.data.rules

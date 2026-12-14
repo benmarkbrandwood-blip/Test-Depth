@@ -12,6 +12,7 @@ const Money = preload("res://core/money.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const DeckView = preload("deck_view.gd")
+const FinanceView = preload("finance_view.gd")
 
 
 static func _text(box: Node, words: String, heading := false) -> Label:
@@ -479,10 +480,58 @@ static func _market(ui, page: Node) -> void:
 			_chip(ui, row, "Sell %d" % sell, {"type": "sell", "good": good, "crates": sell})
 
 
+# Where the goods would be sold: chosen on the page, else where the ship is going, else the job's place, else here.
+static func sale_place(ui) -> String:
+	var game = ui.game
+	if ui.sale_pick != "":
+		return ui.sale_pick
+	if not game.voyage.is_empty() and game.voyage.to != game.port:
+		return game.voyage.to
+	return ui.data.jobs[game.job.id].to_port if not game.job.is_empty() else game.port
+
+
+static func _finances(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var place: String = sale_place(ui)
+	var picture: Dictionary = Money.picture(game, place)
+	_text(page, "Finances, if your goods sold at %s" % Words.port(data, place), true)
+	var row := _row(page)
+	for port in data.ports:
+		_button(row, Words.port(data, port), ui.look_at.bind("sale_pick", port), port == place)
+	var bars := FinanceView.new()
+	bars.name = "Finances"
+	bars.picture = picture
+	page.add_child(bars)
+	for side in ["have", "owe"]:
+		var total: int = 0
+		for part in picture[side]:
+			total += part.amount
+		_text(page, "%s: %d cr" % ["You have" if side == "have" else "You owe", total])
+		for part in picture[side]:
+			var line := HBoxContainer.new()
+			page.add_child(line)
+			var swatch := ColorRect.new()
+			swatch.color = FinanceView.COLOURS[part.kind]
+			swatch.custom_minimum_size = Vector2(14, 14)
+			swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			line.add_child(swatch)
+			var label := Label.new()
+			var words: String = "Owed to %s, interest included" % Words.shark(part.lender) if part.has("lender") else part.label
+			label.text = "%s: %d cr" % [words, part.amount]
+			line.add_child(label)
+	var paid: int = 0
+	for good in game.cargo:
+		paid += game.cargo_cost[good]
+	if paid > 0:
+		_text(page, "You paid %d cr for the goods aboard." % paid)
+
+
 static func _money(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	var rules: Dictionary = data.rules
+	_finances(ui, page)
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:

@@ -4,9 +4,9 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 9
+const VERSION := 10
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
 
 
@@ -47,6 +47,7 @@ static func to_text(game) -> String:
 		"verdict": game.verdict,
 		"ending": game.ending,
 		"chapter": game.chapter,
+		"seen": game.seen,
 		"deadline": game.deadline,
 		"dive": game.dive,
 		"dive_in": game.dive_in,
@@ -184,6 +185,9 @@ static func _bad_trade(state: Dictionary, data) -> String:
 		return "visit"
 	if not state.fault.has_all(["broken", "patched", "in"]):
 		return "fault"
+	for place in state.seen:
+		if not data.ports.has(place) or not state.seen[place] is Dictionary or state.seen[place].keys().any(func(g): return not data.goods.has(g)):
+			return "seen"
 	for key in state.bought_day:
 		if not state.bought_n.has(key):
 			return "bought"

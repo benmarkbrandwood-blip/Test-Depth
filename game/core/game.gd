@@ -47,6 +47,7 @@ var hired: Dictionary = {}        # post -> replacement
 var verdict: String = ""          # how it ended: exposed, removed or arrested
 var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
+var seen: Dictionary = {}         # port -> good -> what it paid when the ship was last there
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
@@ -100,6 +101,7 @@ func new_game(new_seed: int) -> void:
 	deadline = data.rules.case_deadline_day
 	ending = {}
 	chapter = {}
+	seen = {}
 	trust = {}
 	for person in data.crew:
 		trust[person] = data.rules.trust_start
@@ -108,6 +110,7 @@ func new_game(new_seed: int) -> void:
 	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
 	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
 	case = SpyCase.generate(data, game_seed)
+	Market.look(self)
 
 
 static func new_visit() -> Dictionary:

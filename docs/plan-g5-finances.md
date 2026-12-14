@@ -17,3 +17,6 @@ Row 21, at the top of the Money tab. Two bars on one scale, each part also liste
 - The destination is where the ship is going, else where the job goes, else chosen on the page.
 - The game remembers the sell prices seen at each place visited (save version 10). A remembered price is what was seen, not a promise.
 - No rule changes.
+
+## Results, 2026-12-14
+Built. Full tests pass. My reading of "money in stock as gold": gold is what the goods would fetch at prices you have seen; what you paid for them is stated in words, so profit shows.

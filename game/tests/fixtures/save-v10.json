@@ -146,6 +146,20 @@
 		"spy": 1471576953
 	},
 	"seed": 2026,
+	"seen": {
+		"haven": {
+			"alloys": 53,
+			"coolant": 79,
+			"electronics": 158,
+			"elixir": 141,
+			"luxuries": 246,
+			"medicine": 114,
+			"parts": 97,
+			"staples": 9,
+			"stimulants": 132,
+			"water": 7
+		}
+	},
 	"standing": {
 		"brokers": 0,
 		"choir": 0,
@@ -163,7 +177,7 @@
 	},
 	"vacancy": "",
 	"verdict": "",
-	"version": 9,
+	"version": 10,
 	"visit": {
 		"borrowed": {},
 		"extra_treat": 0,

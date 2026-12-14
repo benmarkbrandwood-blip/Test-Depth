@@ -259,6 +259,29 @@ func mess() -> void:
 	check(spies.size() > 2 and lists.all(func(l): return l == lists[0] and l.size() == 9), "the list gives nothing away")
 
 
+# The two bars are in proportion, and every part is also said in words.
+func finances() -> void:
+	ui.start(6)
+	ui.game.dive_in = 0
+	ui.game.fault["in"] = 0
+	ui.act({"type": "buy", "good": "water", "crates": 8})
+	ui.act({"type": "borrow", "shark": "vell"})
+	ui.act({"type": "accept", "job": "j01"})
+	ui.look_at("tab", "Money")
+	await process_frame
+	await process_frame
+	var bars := ui.find_child("Finances", true, false) as Control
+	var drawn: Array = bars.segments()
+	check(drawn.map(func(d): return d.kind) == ["cash", "job", "usual", "debt", "late"], "parts: %s" % [drawn.map(func(d): return d.kind)])
+	check(absf((drawn[0].rect.size.x + 2) / (drawn[1].rect.size.x + 2) - ui.game.cash / 520.0) < 0.01, "in proportion")
+	check(_on_screen(ui, "if your goods sold at Greenreach") and _on_screen(ui, "Cash in hand: %d cr" % ui.game.cash) and _on_screen(ui, "not seen there") and _on_screen(ui, "Owed to Mother Vell, interest included: 1300 cr") and _on_screen(ui, "You paid 64 cr for the goods aboard"), "and in words")
+	check(_visible_text(ui, []).is_empty(), "readable")
+	ui.look_at("sale_pick", "haven")
+	await process_frame
+	bars = ui.find_child("Finances", true, false) as Control
+	check(bars.segments().any(func(d): return d.kind == "seen") and _on_screen(ui, "last saw there"), "seen prices when there is a visit to go by")
+
+
 func new_player() -> void:
 	ui.game = null
 	ui.refresh()
@@ -596,7 +619,11 @@ func _run() -> void:
 		check(chips(ui, []).is_empty(), "nothing to do but read it")
 		check(_visible_text(ui, []).is_empty(), "the card's text has a size")
 		if game.ending.is_empty():
-			(ui.find_child("CarryOn", true, false) as Button).pressed.emit()
+			var carry := ui.find_child("CarryOn", true, false) as Button
+			check(carry != null, "there is a way on from the card")
+			if carry == null:      # fail here, rather than hang waiting on what never comes
+				continue
+			carry.pressed.emit()
 			await process_frame
 			ui.look_at("tab", "Officers' Mess")
 			await process_frame
@@ -675,6 +702,7 @@ func _run() -> void:
 	await screens()
 	await map_marks()
 	await mess()
+	await finances()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case
