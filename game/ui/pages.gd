@@ -15,6 +15,7 @@ const VoyageView = preload("voyage_view.gd")
 const ShipVoice = preload("res://llm/ship_voice.gd")
 const DeckView = preload("deck_view.gd")
 const FinanceView = preload("finance_view.gd")
+const SceneView = preload("scene_view.gd")
 
 
 static func _text(box: Node, words: String, heading := false) -> Label:
@@ -55,8 +56,47 @@ static func _pick(ui, box: Node, words: String, what: String, value: Variant) ->
 	return _button(box, words, ui.look_at.bind(what, value), ui.get(what) == value)
 
 
+# The pictures are made by tools/pictures/to_game.py from images/.
+static func art(name: String) -> Texture2D:
+	return load("res://art/pic/%s.webp" % name)
+
+
+static func _picture(box: Node, name: String, height := 260, width := 0) -> TextureRect:
+	var view := TextureRect.new()
+	view.texture = art(name)
+	view.set_meta("art", name)
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.custom_minimum_size = Vector2(width, height)
+	if width == 0:
+		view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(view)
+	return view
+
+
+# A room with the crew in it: who is shown is for the caller to know from the game's state.
+static func _scene(box: Node, room: String, people: Array, height := 260) -> void:
+	var view := SceneView.new()
+	view.name = "Scene"
+	view.back = art("rooms/" + room)
+	view.set_meta("art", "rooms/" + room)
+	view.set_meta("people", people)
+	view.people = people.map(func(p): return art("cutout/" + p))
+	view.custom_minimum_size.y = height
+	view.clip_contents = true
+	box.add_child(view)
+
+
+# Who holds a post now: the one hired, the one who started, or nobody.
+static func _holder(game, post: String) -> String:
+	if game.hired.has(post):
+		return game.hired[post]
+	return "" if post in game.gone else post
+
+
 static func start(ui, box: Node) -> void:
 	_text(box, "TEST DEPTH", true)
+	_picture(box, "ship", 300)
 	_text(box, ui.message)
 	var row := _row(box)
 	var seed_box := LineEdit.new()
@@ -85,6 +125,7 @@ const STORY := [
 
 static func opening(ui, box: Node) -> void:
 	_text(box, "TEST DEPTH", true)
+	_picture(box, "places/wreck", 260)
 	for part in STORY:
 		_text(box, part)
 	_button(_row(box), "Take command", func(): ui.look_at("intro", false)).name = "Take"
@@ -215,6 +256,7 @@ static func _port(ui, page: Node) -> void:
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
 		_text(page, "In hand: %s, %d crates. %s" % [Words.job(data, game.job.id), entry.crates, due_text(game)])
+	_dock_picture(ui, page)
 	if not game.deciding.is_empty():
 		_choice(ui, page)
 		return
@@ -241,12 +283,31 @@ static func _port(ui, page: Node) -> void:
 			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
 	if game.fault.broken or game.fault.patched:
+		_picture(page, "events/recycler-broken" if game.fault.broken else "events/recycler-patched", 200)
 		_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"), true)
 		var row := _row(page)
 		if game.fault.broken:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
 		if game.port == data.rules.repair_port:
 			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+
+
+# Where the ship is, as seen from outside.
+static func _dock_picture(ui, page: Node) -> void:
+	var game = ui.game
+	if game.deciding.has("step"):
+		_picture(page, "things/ore-carrier" if game.job.id == "j22" else "things/courier")
+	elif adrift(game):
+		_picture(page, "ship-at/wreck")
+	elif not game.dive.is_empty():
+		_picture(page, "voyage/subspace")
+	elif not game.voyage.is_empty() and game.voyage.to != game.port:
+		_picture(page, "voyage/" + VoyageView.pick(ui.data, game.game_seed, game.voyage.get("from", game.port), game.voyage.to))
+	else:
+		var row := HBoxContainer.new()
+		page.add_child(row)
+		_picture(row, "ship-at/" + game.port, 220)
+		_picture(row, "places/dock", 220)
 
 
 # When the job in hand falls due, and when it is lost.
@@ -261,7 +322,10 @@ static func _vacancy(ui, page: Node) -> void:
 	var post: String = ui.game.vacancy
 	_text(page, "The %s's post is empty. Choose who fills it." % ui.data.crew[post].role, true)
 	for c in ui.data.replacements[post].candidates:
-		_text(page, "%s. %s" % [c.name, c.about])
+		var line := HBoxContainer.new()
+		page.add_child(line)
+		_picture(line, "face/" + c.id, 150, 100)
+		_text(line, "%s. %s" % [c.name, c.about])
 		_chip(ui, _row(page), "Take on %s" % c.name, {"type": "hire", "candidate": c.id})
 
 
@@ -272,6 +336,11 @@ static func _helm(ui, page: Node) -> void:
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
 	var post: String = Dive.on_array(game)
 	var who: String = Words.candidate(ui.data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(ui.data, post)
+	var row := HBoxContainer.new()
+	page.add_child(row)
+	_picture(row, "things/drone" if game.dive.has("drone") else "things/hunter", 200)
+	_scene(row, "signals", [_holder(game, post)], 200)
+	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text(page, "On the EAR (Emission Array Receiver, the ship's only sense while under): %s. The crew take turns." % who)
 	if game.dive.has("sun"):
 		_text(page, "A sun is close and drowns the array: listening learns nothing. An active search will, and is heard.")
@@ -371,10 +440,12 @@ static func _deck(ui, page: Node) -> void:
 	_button(_row(page), "Go to this room's records (Ship)", func():
 		ui.room_pick = room
 		ui.look_at("tab", "Ship"))
+	_scene(page, room, [], 220)     # last: what the room records matters more than its look
 
 
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
+	_picture(box, "places/brig", 220)
 	_text(box, "Here it ends, in a cell.", true)
 	var row := _row(box)
 	_button(row, "Main menu", func():
@@ -425,6 +496,9 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 # The plots, one tab each. A plot's tab appears when its thread of jobs begins: only the spy so far.
 static func _mess(ui, page: Node) -> void:
 	_pick(ui, _row(page), "The spy", "plot_pick", "spy")
+	var confined: String = "" if ui.game.held.is_empty() else ui.game.held.person
+	var aboard: Array = ui.data.crew.keys().filter(func(post): return post != confined).map(func(post): return _holder(ui.game, post))
+	_scene(page, "mess", aboard.filter(func(p): return p != ""))
 	if not ui.game.chapter.is_empty():
 		_text(page, "Closed on day %d." % ui.game.chapter.day, true)
 	else:
@@ -580,6 +654,7 @@ static func _market(ui, page: Node) -> void:
 	var game = ui.game
 	if _busy(ui, page):
 		return
+	_picture(page, "places/market", 220)
 	if not Market.is_open(game):
 		_text(page, "No one here will trade with you.")
 		return
@@ -670,7 +745,10 @@ static func _money(ui, page: Node) -> void:
 		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]
 		if game.debts.has(who):
 			row_text = "You owe %s %d cr by day %d." % [Words.shark(who), game.debts[who].owed, game.debts[who].due]
-		_text(page, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
+		var line := HBoxContainer.new()
+		page.add_child(line)
+		_picture(line, "face/" + who, 120, 80)
+		_text(line, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
 		if not trading:
 			continue
 		var row := _row(page)
@@ -713,8 +791,10 @@ static func _ship(ui, page: Node) -> void:
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)
+	_found_in(ui, page, ui.room_pick)
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for looking into things today.")
+		_scene(page, ui.room_pick, [], 200)
 		return
 	var room: String = ui.room_pick
 	row = _row(page)
@@ -725,6 +805,7 @@ static func _ship(ui, page: Node) -> void:
 	var logged: bool = room in data.spy_case.logged_rooms
 	var watch := _watch_picker(ui, page)
 	if watch < 0:
+		_scene(page, room, [], 200)
 		return
 	row = _row(page)
 	for record in data.spy_case.ship_records:
@@ -734,6 +815,46 @@ static func _ship(ui, page: Node) -> void:
 		_chip(ui, row, "Read the door log", {"type": "read_door", "room": room, "watch": watch})
 	if logged:
 		_chip(ui, row, "Read the %s" % ("ration dispenser" if room == "mess" else "bunk monitor"), {"type": "read_record", "room": room, "watch": watch})
+	_scene(page, room, [], 200)
+
+
+# The pictures for what the player's own inspections of this room have found.
+static func _found_in(ui, page: Node, room: String) -> void:
+	var names: Array = []
+	for note in ui.game.notes.filter(func(n): return n.type == "inspect" and n.room == room):
+		for found in note.result:
+			var name: String = "evidence/trace-" + found.trace if found.has("trace") else incident_picture(ui, found.incident)
+			if name != "" and not name in names:
+				names.append(name)
+	_shelf(page, names)
+
+
+# Matched by the wording of the morning's report, which the player has in their notes.
+static func incident_picture(ui, incident: int) -> String:
+	for note in ui.game.notes.filter(func(n): return n.type == "report" and n.incident == incident):
+		for story in ui.data.spy_case.incident_pool:
+			if story.report == note.result.text:
+				return "events/" + story.picture
+	return ""
+
+
+static func _shelf(page: Node, names: Array) -> void:
+	if names.is_empty():
+		return
+	var row := _row(page)
+	row.name = "Found"
+	for name in names:
+		_picture(row, name, 150, 266)
+
+
+# Where this person is to be found: at their post, or confined.
+static func _at_post(ui, page: Node, person: String) -> void:
+	var holder: String = _holder(ui.game, person)
+	if not ui.game.held.is_empty() and ui.game.held.person == person:
+		_picture(page, "places/brig", 200)
+	elif holder != "":
+		var post_room: String = {"rauth": "control", "teller": "keel", "kovac": "chart", "okoye": "cargo"}[person]
+		_scene(page, post_room, [holder])
 
 
 static func _crew(ui, page: Node) -> void:
@@ -745,12 +866,8 @@ static func _crew(ui, page: Node) -> void:
 	var person: String = ui.person_pick
 	var head := HBoxContainer.new()
 	page.add_child(head)
-	var face := TextureRect.new()
-	face.texture = load("res://art/" + data.crew[person].portrait)
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.custom_minimum_size = Vector2(150, 210)
-	head.add_child(face)
+	var holder: String = _holder(game, person)
+	_picture(head, "face/" + (holder if holder != "" else person), 210, 150)
 	var mood: String = ["Will not speak to you.", "Barely civil.", "Wary.", "Speaks freely."][game.trust[person]]
 	if person in game.gone:
 		mood = "No longer aboard."
@@ -758,6 +875,7 @@ static func _crew(ui, page: Node) -> void:
 			mood += " %s holds the post." % Words.candidate(data, person, game.hired[person]).name
 	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
 	if person in game.gone:
+		_at_post(ui, page, person)
 		return
 	var answers: bool = Investigate.will_answer(game, person)
 	for note in game.notes:
@@ -769,6 +887,7 @@ static func _crew(ui, page: Node) -> void:
 		_chip(ui, _row(page), "What did you make of the attack?", {"type": "ask_attack", "person": person})
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for questions today.")
+		_at_post(ui, page, person)
 		return
 	if answers:
 		_text(page, "Ask about another of the crew:")
@@ -776,6 +895,14 @@ static func _crew(ui, page: Node) -> void:
 		for other in data.crew:
 			if other != person:
 				_chip(ui, row, "What gives %s away?" % Words.crew(data, other), {"type": "ask_about", "person": person, "who": other})
+	var searches: Array = game.notes.filter(func(n): return n.type == "search" and n.person == person)
+	var shown: Array = ["lockers/closed"]
+	if not searches.is_empty():
+		shown = ["lockers/" + person]
+		for found in searches[-1].result:
+			if found.item != "secret":
+				shown.append("evidence/item-" + found.item)
+	_shelf(page, shown)
 	row = _row(page)
 	_chip(ui, row, "Search their locker", {"type": "search", "person": person})
 	for ask in Investigate.confrontations(game):
@@ -786,13 +913,16 @@ static func _crew(ui, page: Node) -> void:
 			what = data.spy_case.trace_items[ask.ref].clue
 		_chip(ui, row, "Confront: %s" % what, ask)
 	if not answers:
+		_at_post(ui, page, person)
 		return
 	var watch := _watch_picker(ui, page)
 	if watch < 0:
+		_at_post(ui, page, person)
 		return
 	row = _row(page)
 	_chip(ui, row, "Where were you?", {"type": "ask_where", "person": person, "watch": watch})
 	_chip(ui, row, "Who did you see?", {"type": "ask_saw", "person": person, "watch": watch})
+	_at_post(ui, page, person)
 
 
 # The notes, and nothing else.

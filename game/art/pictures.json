@@ -1,6 +1,6 @@
 [
  {
-  "file": "docs/art/ship-1.webp",
+  "file": "images/ship/right.webp",
   "status": "chosen by the operator, 2026-12-15: the reference for the ship",
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "revision": "not reported by the hosted tool",
@@ -14,5 +14,2225 @@
   "prompt": "Painted science fiction concept art, full side view of a single matte black starship in deep space, nose pointing to the right. The hull is long, narrow and riveted like a World War II submarine, with a low conning tower amidships, deck rails and welded plates. A very large sensor array of thin antenna masts and a wide lattice dish rises from the hull. At the stern on the left, two ion engines with pale blue glow, and between them a large heatsink: a stack of many tall flat radiator vanes, faintly glowing dull red. Near the front, one small row of amber lit windows, and ahead of the windows the hull tapers to a sharp pointed nose. No wings, no guns. Soft blue-grey nebula behind so the black silhouette reads clearly, thin rim light along the hull edges, the whole ship in frame, no text, no lettering, no logos.",
   "negative": null,
   "tool": "Hugging Face Space mcp-tools/Z-Image-Turbo, 2026-12-15"
+ },
+ {
+  "file": "images/ship/top.webp",
+  "seed": 1907,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "rotate_deg": 0,
+   "move_forward": 0
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/rear.webp",
+  "seed": 1907,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/front.webp",
+  "seed": 1907,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/bottom.webp",
+  "seed": 1907,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/left.webp",
+  "seed": 1907,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/front.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Full-body character reference of a Germanic naval first officer about 55 years old, a man with swept-back grey hair, a trimmed grey moustache, stern upright bearing, a dark navy-blue buttoned fleet uniform with one thin gold bar on the chest, dark trousers, black boots. Standing straight facing the camera, arms slightly away from the body, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, painted concept art, muted colours, no weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/rauth/face.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/front.webp",
+  "camera": {
+   "move_forward": 10
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/right.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/front.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/left.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/rear.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/top.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/front.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rauth/bottom.webp",
+  "seed": 501,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rauth/front.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/front.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a chief engineer about 35 years old, a woman with dark brown hair tied back, round welding goggles pushed up on the forehead, a small grease smudge on one cheek, a mustard-ochre canvas work jacket over dark overalls, sturdy work boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/teller/face.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/front.webp",
+  "camera": {
+   "move_forward": 10
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/right.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/front.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/left.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/top.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/front.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/bottom.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/front.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/teller/rear.webp",
+  "seed": 502,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/teller/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/front.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Full-body character reference of a starship navigator about 30 years old, a man with tousled black hair and dark stubble, a wry half smile, a worn dark green jacket with a small round gold pin on the chest, dark grey trousers, scuffed brown boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, painted concept art, muted colours, no weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/kovac/right.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/front.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/left.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/top.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/front.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/bottom.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/front.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/rear.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/kovac/face.webp",
+  "seed": 503,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/kovac/front.webp",
+  "camera": {
+   "move_forward": 5,
+   "then": {
+    "move_forward": 10
+   }
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/front.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a ship's sergeant about 40 years old, a Black man with very short hair and a full trimmed black beard, broad shoulders, calm watchful expression, a plain charcoal-grey long-sleeved uniform tunic with three sergeant stripes on the sleeve, hanging loose over dark trousers, black boots. Standing straight facing the camera, arms slightly away from the body, empty open hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/okoye/face.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/front.webp",
+  "camera": {
+   "move_forward": 5,
+   "then": {
+    "move_forward": 10
+   }
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/right.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/front.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/left.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/rear.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/top.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/front.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/okoye/bottom.webp",
+  "seed": 504,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/okoye/front.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/places/haven.webp",
+  "seed": 601,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a large free trading port station in deep space, a great spoked ring with docking arms, many small warm amber windows and cargo lighters, seen from some distance, placed on the right half of the frame, open starfield on the left, muted deep blue and slate with amber lights, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/greenreach.webp",
+  "seed": 602,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a green fertile farm planet seen from orbit, patchwork fields, rivers and white clouds, the globe filling the lower right of the frame, open starfield above and to the left, soft sunlight, muted colours, no spacecraft, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/kilnholm.webp",
+  "seed": 603,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a dark rust-brown industrial foundry planet seen from orbit, glowing orange furnaces and domed cities on its night side, smoky atmosphere, the globe filling the lower right of the frame, open starfield above and to the left, muted colours, no spacecraft, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/rafe.webp",
+  "seed": 614,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, deep black space, a single huge cratered asteroid floating in the vacuum with a mining station bolted onto its side, drill gantries, ore conveyors and floodlights, placed on the right half of the frame, stars all around above and below, no ground, no horizon, no sky, no planet surface, muted grey and amber, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/saltmere.webp",
+  "seed": 605,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a blue ocean planet seen from orbit, long shining tidal flats, scattered tiny platform cities and storm swirls, the globe filling the lower right of the frame, open starfield above and to the left, muted colours, no spacecraft, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/sanctum.webp",
+  "seed": 606,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a silent stone monastery with tall arched windows and small candle-warm lights, built into a pale ice moon in deep space, a cold distant sun, placed on the right half of the frame, open starfield on the left, muted blue-white and amber, no text, no religious symbols from Earth.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/wreck.webp",
+  "seed": 617,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, deep black space, a broken orbital shipyard drifting in the vacuum, snapped girders, torn empty docking cradles, tumbling hull fragments and a few dim orange fires inside the wreckage, placed on the right half of the frame, dark asteroids and stars all around, no ground, no horizon, no sky, no people, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/control.webp",
+  "seed": 711,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the control room of a starship built like a Second World War submarine, black and gunmetal steel, pipes, valves and rivets, warm amber lamps. A command console with round dials and a thick closed log book, a small plain empty black slate board, a wall intercom speaker grille and a guarded key switch. No people. Absolutely no writing anywhere, blank surfaces.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/chart.webp",
+  "seed": 702,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small chart room on a starship built like a Second World War submarine, black and gunmetal steel, pipes and rivets, a lit chart table covered in paper route charts, a chart console with round screens, a hooded sensor cover on the wall, warm amber lamp. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/keel.webp",
+  "seed": 703,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the drive core compartment of a starship built like a Second World War submarine, black and gunmetal steel, a long armoured drive cylinder glowing faint blue along the centre, heavy pipes, heat and power gauges, small metal spares drawers, a sealed sensor housing, deep shadows and amber lamps. No people, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/mess.webp",
+  "seed": 714,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a cramped mess room on a starship built like a Second World War submarine, black and gunmetal steel, pipes and rivets, a metal meal dispenser, two narrow tables with fixed benches and tin mugs, a plain cork duty board on the wall with a few blank coloured tokens pinned to it, warm amber light. No people. Absolutely no writing anywhere.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/bunks.webp",
+  "seed": 705,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a narrow bunk room on a starship built like a Second World War submarine, black and gunmetal steel, four curtained bunks in two stacks, four closed metal lockers, dim warm reading lamps. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/cargo.webp",
+  "seed": 716,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior view inside a small enclosed cargo compartment with curved black riveted steel walls on both sides and a low ceiling with pipes, stacked plain crates under rope netting, a padlocked steel mesh cage in one corner, at the far end a tiny stubby shuttle pod resting in a metal cradle, amber work lamps. No people, no weapons, absolutely no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/rec.webp",
+  "seed": 707,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small recreation room on a starship built like a Second World War submarine, black and gunmetal steel, a low table, a wooden games case and a box of playing cards, worn cushioned benches, a warm shaded lamp. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/captain.webp",
+  "seed": 708,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a captain's small cabin on a starship built like a Second World War submarine, black and gunmetal steel with a little dark wood, a made bunk, a narrow desk with a leather-bound log book and a desk lamp, a small round-doored safe in the wall. No people, no photographs, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/signals.webp",
+  "seed": 709,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the signals room of a starship built like a Second World War submarine, black and gunmetal steel, a listening station with heavy headphones on a hook, a wall of round dials, tuning wheels and a circular green-glowing scope showing faint rippling lines, one empty swivel chair, dim light. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/haro/front.webp",
+  "seed": 801,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a young woman lieutenant about 28 years old, neat black hair in a tight bun, upright and precise, a crisp dark navy uniform with two thin silver bars on the chest, dark trousers, polished shoes. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to shoes in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/krol/front.webp",
+  "seed": 802,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a retired crew chief about 62 years old, a heavyset man with cropped white hair and white stubble, weathered ruddy face, a faded olive canvas coat over a knitted sweater, work trousers, old boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/bakker/front.webp",
+  "seed": 803,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a young shipyard hand about 24 years old, a thin man with sandy messy hair and a nervous half smile, a too-large blue-grey boiler suit with rolled sleeves, work boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/castell/front.webp",
+  "seed": 804,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a drive designer about 45 years old, a proud woman with sharp features and short silver-streaked dark hair, thin rectangular glasses, a long well-cut rust-brown coat over black clothes, black boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/anand/front.webp",
+  "seed": 805,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a lane pilot about 35 years old, a South Asian woman with a long dark braid, quick sharp eyes, a worn tan leather flight jacket with a soft scarf, dark trousers, boots. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/varga/front.webp",
+  "seed": 806,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of an old fleet navigator about 58 years old, a tall thin man, bald with a short grey beard, round spectacles, a buttoned slate-blue fleet cardigan jacket, pressed grey trousers, black shoes. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to shoes in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/brun/front.webp",
+  "seed": 807,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a former station marshal about 48 years old, a strong woman with a cropped iron-red hair and a pale scar through one eyebrow, a long dark brown duster coat over plain dark clothes, boots. Standing straight facing the camera, arms slightly away from the body, empty open hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/rennick/front.webp",
+  "seed": 808,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a dock enforcer about 33 years old, a very large muscular man with a shaved head, a broken nose and light stubble, a sleeveless dark quilted vest over a black long-sleeved shirt, heavy canvas trousers, big boots. Standing straight facing the camera, arms slightly away from the body, empty open hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-working.webp",
+  "seed": 901,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a water recycling plant, two upright filter tanks, copper pipes, glass sight tubes full of clear water, pressure gauges all calm, a small green lamp lit, warm amber light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-broken.webp",
+  "seed": 902,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a broken water recycling plant, two upright filter tanks, a burst copper pipe spraying water, brown murky water in the glass sight tubes, a flooded deck with puddles, steam, a red warning lamp lit. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-patched.webp",
+  "seed": 903,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a makeshift patched water recycling plant, two upright filter tanks, a cracked copper pipe wrapped in cloth tape and metal hose clamps, slow drips into a tin bucket, cloudy water in the glass sight tubes, an amber lamp lit. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/control-order-slate.webp",
+  "seed": 931,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic extreme close-up of an old black slate surface inside a wooden frame, smeared with broad cloudy wipe marks of white chalk dust, only a few short plain straight chalk tally strokes in one corner, a stub of chalk and a dusty rag on the ledge, warm amber lamp. Completely free of letters and numbers.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/control-override-key.webp",
+  "seed": 912,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a submarine-style control console, black and gunmetal steel with round dials: a heavy security override key left turned sideways in its lock, its guard cover flipped open, a small red lamp glowing above it, warm amber light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/chart-route-moved.webp",
+  "seed": 913,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a paper star route chart pinned on a chart table in a submarine-like starship: an old route line half rubbed out and a new fresh line drawn beside it, brass dividers and a ruler knocked askew, warm amber lamp. No people, no readable writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/chart-door-sensor.webp",
+  "seed": 944,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up: a loose square grey metal cover dangling tilted at a steep angle from one remaining screw, swung down away from an open empty box in a dark riveted steel wall, the open box shows coloured wires and a small glass sensor lens inside, amber lamp light. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/keel-heat-sensor.webp",
+  "seed": 915,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up in a drive compartment of a submarine-like starship: a small armoured heat sensor housing bolted to a pipe, its screws freshly scratched bright and one screw sitting slightly proud, a round temperature gauge beside it, faint blue glow from the drive, dark steel. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/keel-cartridge-gone.webp",
+  "seed": 916,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a grey metal spare parts drawer cabinet in a submarine-like starship, one drawer pulled open and out of order, a row of fitted slots holding small metal charge cartridges with one slot empty, loose parts jumbled, warm amber lamp. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cargo-beacon.webp",
+  "seed": 917,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up in a cargo hold of a submarine-like starship: a wooden freight crate whose lid has been resealed roughly with a fresh lumpy seal and crooked nails, a tiny blinking red light visible through a gap between the boards, other plain crates behind, amber work lamp. No people, no writing, no labels.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cargo-armoury-cage.webp",
+  "seed": 938,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of the latch of a padlocked wire mesh gate on a small equipment locker cage in a cargo hold: the steel hasp slightly bent, bright fresh scratches around the padlock, behind the mesh a dark empty wall rack, stacked wooden crates to one side, amber work lamp. No people, no weapons, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/rec-games-case.webp",
+  "seed": 919,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a low table in a small rec room of a submarine-like starship: a wooden games case emptied out, board game pieces and dice hastily repacked wrongly, the lining of the case lifted at one corner showing a tiny thin data wafer, warm shaded lamp. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/rec-card-box.webp",
+  "seed": 940,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a worn plain brown leather playing card box with no printing, pushed aside on a grey metal table leaving a clean rectangle in the dust, face-down cards with a plain dark red pattern spilling out, one small folded blank slip of paper tucked among them, warm shaded lamp. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/captain-safe.webp",
+  "seed": 921,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a small round-doored wall safe in a captain's cabin of a submarine-like starship: the combination dial with plain tick marks left turned away from its red index mark, door closed, a faint fingermark on the steel, warm desk lamp light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/captain-log-read.webp",
+  "seed": 922,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a narrow dark wood desk in a captain's cabin of a submarine-like starship: a leather log book lying open at the middle with its ribbon bookmark trailing from a different page, chair pushed back, a desk lamp, pages with soft illegible handwriting. No people.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/lockers/closed.webp",
+  "seed": 951,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a bunk room on a submarine-like starship: a row of four tall narrow grey steel crew lockers side by side, all closed, each with vent slots and a small latch, dented and scratched, warm amber lamp, black riveted steel around. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/lockers/rauth.webp",
+  "seed": 952,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic view into one open narrow grey steel crew locker on a submarine-like starship: a neatly folded dark dress uniform with silver buttons on a shelf, and a small framed photograph of a family standing in a green field propped beside it, plain toiletries bag, warm amber lamp. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/lockers/teller.webp",
+  "seed": 953,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic view into one open narrow grey steel crew locker on a submarine-like starship: work clothes on hooks, and on the shelf, half unwrapped from an oily cloth, a single squat metal data cartridge the size of a paperback book with brass contacts, warm amber lamp. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/lockers/kovac.webp",
+  "seed": 954,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic view into one open narrow grey steel crew locker on a submarine-like starship: a worn jacket on a hook, and on the shelf a tiny black data chip lying beside a torn folded paper note, a few old coins, warm amber lamp. No readable writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/lockers/okoye.webp",
+  "seed": 955,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic view into one open narrow grey steel crew locker on a submarine-like starship: on the shelf a string of dark wooden prayer beads, a round stiff card printed with a ring of moon phases and dots, and a small plain holstered pistol half hidden under a folded cloth, warm amber lamp. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/item-polish.webp",
+  "seed": 961,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic studio still life on a dark gunmetal steel table: a small round flat tin of black boot polish, lid off beside it, a stained soft brush. Warm side light, close-up, no lettering, blank unlabelled tin.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/item-sealant.webp",
+  "seed": 962,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic studio still life on a dark gunmetal steel table: a small squeezed metal tube of blue thread sealant, its cap off, a bead of bright blue paste at the nozzle, a threaded bolt beside it. Warm side light, close-up, no lettering, blank unlabelled tube.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/item-graphite.webp",
+  "seed": 963,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic studio still life on a dark gunmetal steel table: a soft graphite chart pencil with a blunt shiny lead point, a few pencil shavings and a small grey smudge. Warm side light, close-up, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/item-solvent.webp",
+  "seed": 964,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic studio still life on a dark gunmetal steel table: a small squat brown glass bottle of cleaning solvent with a metal cap, a stained cotton cloth patch and a thin cleaning brush. Warm side light, close-up, no lettering, blank unlabelled bottle.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/trace-polish.webp",
+  "seed": 965,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic macro close-up of a grey painted steel panel edge with one greasy smear of glossy black boot polish dragged across it, a partial fingerprint in the smear, warm torch light. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/trace-sealant.webp",
+  "seed": 966,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic macro close-up of a grey painted steel panel with a loose screw, scattered with small bright blue flecks of dried thread sealant around the screw hole, warm torch light. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/trace-graphite.webp",
+  "seed": 978,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic macro photograph of a pale grey painted metal wall with a single dirty thumb smear of dark silvery-grey metallic powder, soft edged and faint, warm torch light from the side, shallow depth of field. Only the bare wall and the smear.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/evidence/trace-solvent.webp",
+  "seed": 968,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic macro close-up of a grey painted steel drawer edge with a faint oily yellowish wet trace of solvent catching the light, a single stray cotton thread stuck in it, warm torch light. No writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/krol/face.webp",
+  "seed": 902,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 902,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/face.webp",
+  "seed": 903,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 903,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/face.webp",
+  "seed": 904,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 904,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/face.webp",
+  "seed": 905,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 905,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/face.webp",
+  "seed": 906,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 906,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/face.webp",
+  "seed": 908,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/front.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 908,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/right.webp",
+  "seed": 911,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 911,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/krol/right.webp",
+  "seed": 912,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 912,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/right.webp",
+  "seed": 913,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 913,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/right.webp",
+  "seed": 914,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 914,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/right.webp",
+  "seed": 915,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 915,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/right.webp",
+  "seed": 916,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 916,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/right.webp",
+  "seed": 918,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 918,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/half.webp",
+  "seed": 901,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "move_forward": 5,
+   "seed": 901,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/face.webp",
+  "seed": 901,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/half.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 901,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/half.webp",
+  "seed": 917,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/front.webp",
+  "camera": {
+   "move_forward": 5,
+   "seed": 917,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/face.webp",
+  "seed": 917,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/half.webp",
+  "camera": {
+   "move_forward": 10,
+   "seed": 917,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/right.webp",
+  "seed": 917,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/front.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 917,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/places/saltmere-station.webp",
+  "seed": 1103,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a harbour orbital space station like a floating pier city, long quays, round water tanks and fishing-fleet style cargo barges moored along it, blue-green lamps, above a blue ocean planet, the station on the right half of the frame, open space on the left, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock.webp",
+  "seed": 1104,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of an industrial space station dock, a huge hangar bay of dirty steel girders and catwalks, cargo cranes, stacked containers, fuel hoses, steam, amber floodlights, a few dockworkers in coveralls at a distance, a large open bay door showing stars. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market.webp",
+  "seed": 1105,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a crowded trading market inside a space station, stalls under canvas awnings with sacks of grain, crates of machine parts, water drums and medicine chests, traders bargaining, hanging warm lamps, steel girders overhead. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/vell.webp",
+  "seed": 1106,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic portrait, head and shoulders, of a moneylender in a space port: a heavy soft-faced man about 55 with slicked thinning hair, a friendly smile with cold eyes, rings on his fingers, a plum velvet jacket, seated in a dim back office lit by a brass lamp. No text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/dace.webp",
+  "seed": 1107,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic portrait, head and shoulders, of a moneylender in a space port: a lean sharp woman about 45 with short bleached hair, thin lips, a high-collared charcoal coat, seated at a steel counter in a dim booth lit by a blue lamp. No text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/drone.webp",
+  "seed": 1108,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small unmanned messenger drone in deep space: a compact dull brass and steel capsule with a short stubby engine, a few antenna spines and one blinking white beacon, streaking past with a faint blue wake, stars around, centred in frame, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/ore-carrier.webp",
+  "seed": 1109,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a big slow ore carrier spaceship in deep space, a long boxy rust-orange hull of open ore bins heaped with rock, a small bridge block at the back, work lights, side view, stars, no weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/courier.webp",
+  "seed": 1110,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small sleek white and bronze courier spaceship with a single large engine and a narrow cockpit, in deep space, side view, stars, no weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/hunter.webp",
+  "seed": 1111,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a sinister grey-white hunter spaceship seen through a murky violet haze, long blade-like sensor booms spread like feelers, a single pale searchlight cone sweeping, no markings, no weapons visible, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/subspace.webp",
+  "seed": 1112,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic abstract science fiction background of subspace: a deep violet and black void with slow rippling rings and faint filaments of light, like looking up from under dark water, no objects, no ships, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/sun.webp",
+  "seed": 1113,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic space scene, a huge blazing orange sun filling the right edge of the frame with solar flares, black space and faint stars on the left, no ships, no planets, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/nebula.webp",
+  "seed": 1114,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic deep space scene, a soft wide violet and teal nebula on the right half, black space with stars on the left, no ships, no planets, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/rocks.webp",
+  "seed": 1115,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic deep space scene, a drifting field of dark tumbling asteroids mostly on the right half and along the bottom, black space with stars, cold side light, no ships, no planets, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/brig.webp",
+  "seed": 1116,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small brig cell on a submarine-like starship, a barred steel door seen from outside, a narrow bare bunk inside, one harsh overhead lamp, black riveted steel, empty, no people, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/haro/left.webp",
+  "source": "images/crew/haro/right.webp",
+  "tool": "ImageMagick -flop (mirrored; the drawn left view grew a badge)"
+ },
+ {
+  "file": "images/crew/krol/left.webp",
+  "seed": 922,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 922,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/left.webp",
+  "seed": 923,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 923,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/left.webp",
+  "seed": 924,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 924,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/left.webp",
+  "seed": 925,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 925,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/left.webp",
+  "seed": 926,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 926,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/left.webp",
+  "seed": 927,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 927,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/left.webp",
+  "seed": 928,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/front.webp",
+  "camera": {
+   "rotate_deg": -90,
+   "seed": 928,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/rear.webp",
+  "seed": 931,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 931,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/krol/rear.webp",
+  "seed": 932,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 932,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/rear.webp",
+  "seed": 933,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 933,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/rear.webp",
+  "seed": 934,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 934,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/rear.webp",
+  "seed": 935,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 935,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/rear.webp",
+  "seed": 936,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 936,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/rear.webp",
+  "seed": 937,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 937,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/rear.webp",
+  "seed": 938,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/right.webp",
+  "camera": {
+   "rotate_deg": 90,
+   "seed": 938,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/top.webp",
+  "seed": 941,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 941,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/krol/top.webp",
+  "seed": 942,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 942,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/top.webp",
+  "seed": 943,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 943,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/top.webp",
+  "seed": 944,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 944,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/top.webp",
+  "seed": 945,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 945,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/top.webp",
+  "seed": 946,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 946,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/top.webp",
+  "seed": 947,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 947,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/top.webp",
+  "seed": 948,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/front.webp",
+  "camera": {
+   "vertical_tilt": -1,
+   "seed": 948,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/bottom.webp",
+  "seed": 951,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 951,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/krol/bottom.webp",
+  "seed": 952,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/krol/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 952,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/bakker/bottom.webp",
+  "seed": 953,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/bakker/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 953,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/castell/bottom.webp",
+  "seed": 954,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/castell/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 954,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/anand/bottom.webp",
+  "seed": 955,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/anand/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 955,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/varga/bottom.webp",
+  "seed": 956,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/varga/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 956,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/brun/bottom.webp",
+  "seed": 957,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/brun/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 957,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/rennick/bottom.webp",
+  "seed": 958,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/rennick/front.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "seed": 958,
+   "randomize_seed": false,
+   "width": 832,
+   "height": 1248
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/cutouts/anand.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/anand/front.webp"
+ },
+ {
+  "file": "images/cutouts/bakker.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/bakker/front.webp"
+ },
+ {
+  "file": "images/cutouts/brun.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/brun/front.webp"
+ },
+ {
+  "file": "images/cutouts/castell.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/castell/front.webp"
+ },
+ {
+  "file": "images/cutouts/haro.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/haro/front.webp"
+ },
+ {
+  "file": "images/cutouts/kovac.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/kovac/front.webp"
+ },
+ {
+  "file": "images/cutouts/krol.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/krol/front.webp"
+ },
+ {
+  "file": "images/cutouts/okoye.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/okoye/front.webp"
+ },
+ {
+  "file": "images/cutouts/rauth.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/rauth/front.webp"
+ },
+ {
+  "file": "images/cutouts/rennick.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/rennick/front.webp"
+ },
+ {
+  "file": "images/cutouts/teller.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/teller/front.webp"
+ },
+ {
+  "file": "images/cutouts/varga.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/crew/varga/front.webp"
+ },
+ {
+  "file": "images/ship/cutout-front.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/ship/front.webp"
+ },
+ {
+  "file": "images/ship/cutout-rear.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/ship/rear.webp"
+ },
+ {
+  "file": "images/ship/cutout-right.png",
+  "tool": "not-lain/background-removal (BiRefNet, MIT)",
+  "source": "images/ship/right.webp"
+ },
+ {
+  "file": "images/places/greenreach-station.webp",
+  "seed": 1121,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, an orbital farming space station floating in the vacuum of deep space: a large rotating wheel with glass greenhouse domes full of green crops, attached grain silo tanks and short docking spokes, a distant small green planet far below in the background, black starry sky all around the station, the station on the right half of the frame, open black space on the left. No ground under it, no horizon fields, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/kilnholm-station.webp",
+  "seed": 1122,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a heavy industrial foundry orbital space station floating weightless in the vacuum of deep space: black girders, furnace modules glowing orange, venting stacks pointing in several directions, cranes and docking gantries, no flat base, a distant small rust-brown planet far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. No ground, no shadow on a surface, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship-at/haven.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 640,
+  "left": 60,
+  "top": 400,
+  "brightness": 95
+ },
+ {
+  "file": "images/ship-at/greenreach.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 540,
+  "left": 30,
+  "top": 40,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/kilnholm.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/kilnholm-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 520,
+  "left": 10,
+  "top": 80,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/rafe.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/rafe.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 290,
+  "left": 70,
+  "top": 330,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/saltmere.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/saltmere-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 520,
+  "left": 20,
+  "top": 20,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/sanctum.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/sanctum.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 640,
+  "left": 20,
+  "top": 150,
+  "brightness": 105
+ },
+ {
+  "file": "images/ship-at/wreck.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/wreck.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 230,
+  "left": 50,
+  "top": 440,
+  "brightness": 85
+ },
+ {
+  "file": "images/voyage/planet.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 40,
+  "top": 130,
+  "brightness": 95
+ },
+ {
+  "file": "images/voyage/station.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 80,
+  "top": 260,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/rocks.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/rocks.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 260,
+  "top": 250,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/nebula.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/nebula.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 800,
+  "left": 80,
+  "top": 260,
+  "brightness": 100
+ },
+ {
+  "file": "images/voyage/sun.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/sun.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 60,
+  "top": 280,
+  "brightness": 75
+ },
+ {
+  "file": "images/voyage/subspace.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/subspace.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 620,
+  "left": 450,
+  "top": 300,
+  "brightness": 60
  }
 ]

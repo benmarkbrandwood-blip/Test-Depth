@@ -1,0 +1,73 @@
+# Making pictures for the game
+
+**Librarian type:** skill
+
+## What one day allows
+
+- **Hugging Face PRO: 40 minutes of hosted graphics-card time a day**, resetting 24 hours after the first use (Hugging Face's ZeroGPU documentation, read 2026-12-15). Past that it can spend prepaid credits at $1 per 10 minutes: **never spend credits without asking the operator.**
+- There is also a limit on the number of runs.
+- Measured on 2026-12-14/15: **at least 123 new pictures, 88 turned views and 29 background removals (240 runs) in one day, and no limit was hit.** The real ceiling is higher and not known. Plan on about 200 runs a day.
+- At the same rate, a new person with all seven views and a cut-out is 8 or 9 runs, so about 20 people a day; a room, place or event is 1 run, more if redrawn (roughly one in six needed it).
+
+## Tools and licences (the game may be sold)
+
+| Job | Tool | Model, licence |
+|---|---|---|
+| A new picture from words | `mcp__hf-mcp-server__gr1_z_image_turbo_generate`, 8 steps, shift 3, `random_seed` false | Z-Image Turbo, Apache 2.0 |
+| The same thing from another side | `dynamic_space`, `mcp-tools/Qwen-Image-Edit-Angles`, `randomize_seed` false | Qwen-Image-Edit-2509 + dx8152 angles add-on, Apache 2.0 |
+
+**Do not use** FLUX.1 Kontext dev or FLUX.1 Krea dev (non-commercial), though the same list offers them. Check the licence of any other model first.
+
+The recipe reproduces: ship 1 redrawn from its prompt and seed was identical pixel for pixel (same service, 2026-12-15).
+
+## Reference views first
+
+Every person and every thing that will appear again gets six views, people also a face close-up, **before** any scene uses it.
+
+1. Make the first picture from words. Person: full body, front, plain grey background, 832x1248.
+2. Give the tool's **Image URL** of that picture to the angle tool. The address is temporary: do all the edits in the same session. If it has expired, make the first picture again from its recipe.
+3. Views: `rotate_deg` 90 or -90 for the sides (a second turn from a side gives the rear), `vertical_tilt` -1 for top and 1 for bottom, `move_forward` 10 for the face.
+4. Look at them. If the face or shape changes, redo with another seed, or say so.
+
+Limits: turns are 45 or 90 degrees at a time; top and bottom are steep high and low angles, not true plan views; unseen sides are invented.
+
+## Filing (straight after each picture, not at the end)
+
+```
+tools/pictures/record.py new  images/<folder>/<name>.webp <saved name ending> <seed> "<prompt>"
+tools/pictures/record.py edit images/<folder>/<name>.webp <saved name ending> <seed> images/<source>.webp '{"rotate_deg":90}'
+```
+
+`--dry-run` shows what it would do. Recipes are in `game/art/pictures.json`.
+
+```
+images/ship/{right,front,left,rear,top,bottom}.webp      right.webp is the master (ship 1)
+images/crew/<id>/{front,left,right,rear,top,bottom,face}.webp
+images/places/<port>.webp        the world or station itself
+images/ship-at/<port>.webp       the ship there
+images/rooms/<id>.webp
+images/voyage/<kind>.webp        the ship against a backdrop, shown on departure
+images/{backdrops,events,lockers,evidence,people,things,cutouts}/
+images/sheets/*.jpg              contact sheets for review
+```
+
+`images/crew-*.svg` and any screenshots there are the operator's: leave them. Commit the folders above by name, never all of `images/`.
+
+## What a picture may show
+
+- **Evidence in the spy case** (`spy_case.json`: `secret_item`, `trace_items`) appears only in *reveal* pictures (`lockers/`, `evidence/`, `events/`), which the game shows only when the player's own notes say the same thing. It must not appear in a person, room or place picture: no family photograph for Rauth, second log cartridge for Teller, datachip or note for Kovac, prayer beads, cipher card or sidearm for Okoye.
+- Nothing may hint at who the spy is. No weapons on people.
+- No artists, films, studios or other people's designs in a prompt. No lettering.
+- Reuse the fixed description word for word.
+
+## Putting pictures together, and into the game
+
+- People: ask for a "Realistic cinematic studio photograph"; without it the model may draw a flat illustration. If a face close-up crops badly, `move_forward` 5, then 10 on the result.
+- Cut-outs: `dynamic_space`, `not-lain/background-removal` (BiRefNet, MIT), `{"image": <URL>}`; of the two PNGs returned, the **second** is transparent. Save to `images/cutouts/<id>.png`.
+- The ship over a place or backdrop: edit the `SHOTS` table in `tools/pictures/ship_at.py` and run it.
+- Crew in rooms is laid together by the game itself (`game/ui/scene_view.gd`).
+- Into the game: `tools/pictures/to_game.py` copies what the game shows, made smaller, into `game/art/pic/`. A new kind of picture also needs a line there and in the screen code (`game/ui/pages.gd`); see `docs/plan-g11-pictures.md`.
+
+## Fixed descriptions
+
+Full prompts are in `game/art/pictures.json`. Change a person or place there and here together. The looks of the replacement candidates are a first choice, not canon.

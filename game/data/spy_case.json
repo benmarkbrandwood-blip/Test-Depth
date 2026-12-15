@@ -93,62 +93,74 @@
   {
    "room": "control",
    "report": "the surfacing order has been altered",
-   "scene": "The order slate has been wiped and rewritten."
+   "scene": "The order slate has been wiped and rewritten.",
+   "picture": "control-order-slate"
   },
   {
    "room": "control",
    "report": "the security override has been used",
-   "scene": "The override key has been left turned."
+   "scene": "The override key has been left turned.",
+   "picture": "control-override-key"
   },
   {
    "room": "chart",
    "report": "someone has moved the plotted route",
-   "scene": "The paper chart still carries the old lane."
+   "scene": "The paper chart still carries the old lane.",
+   "picture": "chart-route-moved"
   },
   {
    "room": "chart",
    "report": "a door sensor has been disabled",
-   "scene": "The sensor cover is loose."
+   "scene": "The sensor cover is loose.",
+   "picture": "chart-door-sensor"
   },
   {
    "room": "keel",
    "report": "the drive heat sensor has been re-set",
-   "scene": "The sensor housing screws have been re-seated."
+   "scene": "The sensor housing screws have been re-seated.",
+   "picture": "keel-heat-sensor"
   },
   {
    "room": "keel",
    "report": "a charge cartridge is gone from the drive spares",
-   "scene": "A spares drawer is out of order."
+   "scene": "A spares drawer is out of order.",
+   "picture": "keel-cartridge-gone"
   },
   {
    "room": "cargo",
    "report": "a beacon is hidden in the outbound freight",
-   "scene": "A crate has a new, rough seal."
+   "scene": "A crate has a new, rough seal.",
+   "picture": "cargo-beacon"
   },
   {
    "room": "cargo",
    "report": "a weapon is missing from the armoury cage",
-   "scene": "The cage latch has been forced gently."
+   "scene": "The cage latch has been forced gently.",
+   "picture": "cargo-armoury-cage"
   },
   {
    "room": "rec",
    "report": "a data wafer is hidden among the games",
-   "scene": "The games case has been emptied and repacked."
+   "scene": "The games case has been emptied and repacked.",
+   "picture": "rec-games-case"
   },
   {
    "room": "rec",
    "report": "a note has been left in the card box",
-   "scene": "The card box has been moved."
+   "scene": "The card box has been moved.",
+   "picture": "rec-card-box"
   },
   {
    "room": "captain",
    "report": "the order safe has been opened",
-   "scene": "The safe dial has been left off its mark."
+   "scene": "The safe dial has been left off its mark.",
+   "picture": "captain-safe"
   },
   {
    "room": "captain",
    "report": "the Captain's personal log has been read",
-   "scene": "The log is open at the wrong page."
+   "scene": "The log is open at the wrong page.",
+   "picture": "captain-log-read"
   }
  ],
  "trace_items": {

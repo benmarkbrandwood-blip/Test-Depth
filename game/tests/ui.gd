@@ -365,6 +365,78 @@ func life() -> void:
 		check(ui.game.watch > watch and ui.message.begins_with(pair[2]) and ui.game.notes.all(func(n): return n.type == "report"), "time passes, and that is all")
 
 
+# The names of the pictures on screen, and of the people drawn in the scenes.
+func _art(node: Node, out: Array) -> Array:
+	if node.is_queued_for_deletion():
+		return out
+	if node.has_meta("art"):
+		out.append(node.get_meta("art"))
+		out.append_array(node.get_meta("people", []).map(func(p): return "cutout/" + p))
+	for child in node.get_children():
+		_art(child, out)
+	return out
+
+
+# Every picture the screens can ask for is there, and none tells what the player has not found.
+func pictures() -> void:
+	var names: Array = ["ship", "places/dock", "places/market", "places/brig", "places/wreck", "things/drone", "things/hunter",
+		"things/ore-carrier", "things/courier", "events/recycler-broken", "events/recycler-patched", "lockers/closed",
+		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck"]
+	names.append_array(load("res://ui/voyage_view.gd").KINDS.map(func(k): return "voyage/" + k))
+	names.append_array(ui.data.ports.keys().map(func(p): return "ship-at/" + p))
+	names.append_array(ui.data.rooms.keys().map(func(r): return "rooms/" + r))
+	names.append_array(ui.data.spy_case.incident_pool.map(func(i): return "events/" + i.picture))
+	for item in ui.data.spy_case.trace_items:
+		names.append_array(["evidence/item-" + item, "evidence/trace-" + item])
+	var people: Array = ui.data.crew.keys()
+	for post in ui.data.crew:
+		names.append("lockers/" + post)
+		people.append_array(ui.data.replacements[post].candidates.map(func(c): return c.id))
+	for person in people:
+		names.append_array(["face/" + person, "cutout/" + person])
+	for name in names:
+		check(load("res://art/pic/%s.webp" % name) is Texture2D, "picture loads: " + name)
+
+	ui.start(5)
+	for i in 3:
+		ui.act({"type": "wait", "watches": 6})
+	var room: String = ui.game.notes.filter(func(n): return n.type == "report")[0].result.room
+	ui.room_pick = room
+	ui.look_at("tab", "Ship")
+	await process_frame
+	var seen: Array = _art(ui, [])
+	check("rooms/" + room in seen, "the room is shown")
+	check(seen.all(func(n): return not n.begins_with("events/") and not n.begins_with("evidence/") and not n.begins_with("cutout/")),
+		"nothing found yet, and nobody drawn: %s" % [seen])
+	ui.act({"type": "inspect", "room": room})
+	await process_frame
+	check(_art(ui, []).any(func(n): return n.begins_with("events/")), "the inspection shows what it found")
+	scan(ui)
+
+	ui.person_pick = "teller"
+	ui.look_at("tab", "Crew")
+	await process_frame
+	seen = _art(ui, [])
+	check("face/teller" in seen and "cutout/teller" in seen and "rooms/keel" in seen and "lockers/closed" in seen, "face, post and shut locker: %s" % [seen])
+	check(seen.all(func(n): return not n.begins_with("evidence/")), "no locker contents before a search")
+	ui.act({"type": "search", "person": "teller"})
+	await process_frame
+	seen = _art(ui, [])
+	for item in ui.data.spy_case.crew.teller["items"]:
+		check("evidence/item-" + item in seen, "the search shows " + item)
+	check("lockers/teller" in seen, "and the open locker")
+
+	ui.look_at("tab", "Officers' Mess")
+	await process_frame
+	check(_art(ui, []).filter(func(n): return n.begins_with("cutout/")).size() == ui.data.crew.size(), "everyone is in the mess")
+	ui.game.gone.append("kovac")
+	ui.game.hired.kovac = "varga"
+	ui.look_at("tab", "Officers' Mess")
+	await process_frame
+	seen = _art(ui, [])
+	check("cutout/varga" in seen and not "cutout/kovac" in seen, "the one hired stands in their place")
+
+
 # A picture on leaving port, a button to go on, and nothing else changed by either.
 func departures() -> void:
 	var View = load("res://ui/voyage_view.gd")
@@ -886,6 +958,7 @@ func _run() -> void:
 	await finances()
 	await adrift()
 	await life()
+	await pictures()
 	await departures()
 	await boarding()
 	await console()

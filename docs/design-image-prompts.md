@@ -1,6 +1,6 @@
 # Pictures: prompts and how to make them again
 
-Started 2026-12-14, to work out with the operator. No picture is in the game yet. The ship's reference picture, chosen 2026-12-15, is `art/ship-1.webp`, made with Z-Image Turbo (Apache 2.0) on a hosted Space; recipe in `game/art/pictures.json`. The game draws its journey pictures and ship plan from plain shapes, and its portraits are hand-made SVG files in `game/art/crew/`.
+**How to add pictures now: `skill-images.md`** (this file is the earlier thinking). Started 2026-12-14, to work out with the operator. No picture is in the game yet. The ship's reference picture, chosen 2026-12-15, is `images/ship/right.webp`, made with Z-Image Turbo (Apache 2.0) on a hosted Space; recipe in `game/art/pictures.json`. The game draws its journey pictures and ship plan from plain shapes, and its portraits are hand-made SVG files in `game/art/crew/`.
 
 ## Making a picture reproducible
 
@@ -38,9 +38,17 @@ Prompts describe scenes from this game only: no artists' names, studios, films o
 
 ## The ship, said the same way every time
 
-Operator, 2026-12-15: a ship for 7 to 12 people with 22 rooms (`design-draft-spy-cases.md` §1). **The reference is `art/ship-1.webp`** (operator's choice from seven trials). Where it differs from the earlier wishes, the picture wins.
+Operator, 2026-12-15: a ship for 7 to 12 people with 22 rooms (`design-draft-spy-cases.md` §1). **The reference is `images/ship/right.webp`** (operator's choice from seven trials). Where it differs from the earlier wishes, the picture wins.
 
 > a matte black spaceship about 80 metres long with a long riveted hull like a Second World War submarine, a blunt bow, a tall conning tower amidships with a row of small amber windows on its front and no other windows, a large dish and antenna masts above the tower, a boxy bank of red heatsink vanes behind the tower, three small ion engines with pale blue glow at the stern, no wings, no guns
+
+## More views of the same ship (checked 2026-12-15, not yet tried)
+
+An image-editing model takes `images/ship/right.webp` as input and redraws it. All Apache 2.0: Qwen-Image-Edit 2509/2511 with a camera-angle add-on (`dx8152` or `fal` multiple-angles), and FLUX.2 klein 4B (edits and takes several reference pictures; about 13 GB as published, so 8 GB needs a compressed version, untested). Avoid FLUX.1 Kontext dev (non-commercial). Hosted tries stopped on the free allowance.
+
+1. Views, on a plain background: above, below, side, front, behind close, behind far.
+2. The operator picks; kept views become references too. Unseen sides are invented by the model, so check each against the others.
+3. Scenes: cut the ship out of a kept view and set it on a separate backdrop (planet, star field, other ships). The ship then stays identical; an editing pass can match the light.
 
 ## First list
 
