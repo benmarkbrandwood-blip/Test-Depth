@@ -53,3 +53,13 @@ Saltmere station, Sanctum and the rec room were redrawn once the picture service
 (seeds 1123-1125) and the composites rebuilt. The rec room now shows the box closed, with a few
 loose cards on the table (harmless; not a clue).
 The market (seed 1131, blank awnings and crates) and the courier (seed 1132, now a capsule ship, not a jet) were also redrawn.
+
+## Second round of fixes (2026-12-15)
+
+- Haro redrawn in a plain teal work coverall, no badges or bars (seed 1141); all seven views redone, left view is the right view mirrored (safe now there are no badges); cut-out redone.
+- Ore carrier redrawn as a lattice-frame hauler with engines, not a sea freighter (seed 1152).
+- Route-moved chart has no lettering (1143); armoury cage is visibly forced, padlock cut and on the floor (1154); heat sensor has no gauge (1155, cropped).
+- Sanctum is now a waystation, a spacecraft with a bell-shaped tower and no church (1146). Saltmere and Sanctum composites re-placed so the ship clears the station.
+- Ship top view is now a true plan view (tilting the master once more, seed 1171). Bottom is still a worm's-eye view from the nose.
+- Old SVG portraits in `game/art/crew/` removed.
+- Not fixed: unseen sides are still invented by the model; the photographic style of the people, rooms and places (the ship master is painted) would need all ~180 pictures redone from scratch, about a day of runs, and the crew views would change.

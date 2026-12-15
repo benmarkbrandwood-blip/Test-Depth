@@ -16,21 +16,6 @@
   "tool": "Hugging Face Space mcp-tools/Z-Image-Turbo, 2026-12-15"
  },
  {
-  "file": "images/ship/top.webp",
-  "seed": 1907,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/right.webp",
-  "camera": {
-   "vertical_tilt": -1,
-   "rotate_deg": 0,
-   "move_forward": 0
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/ship/rear.webp",
   "seed": 1907,
   "width": 1344,
@@ -599,17 +584,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/crew/haro/front.webp",
-  "seed": 801,
-  "width": 832,
-  "height": 1248,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Realistic cinematic studio photograph, full-body character reference of a young woman lieutenant about 28 years old, neat black hair in a tight bun, upright and precise, a crisp dark navy uniform with two thin silver bars on the chest, dark trousers, polished shoes. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to shoes in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/crew/krol/front.webp",
   "seed": 802,
   "width": 832,
@@ -742,17 +716,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/chart-route-moved.webp",
-  "seed": 913,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a paper star route chart pinned on a chart table in a submarine-like starship: an old route line half rubbed out and a new fresh line drawn beside it, brass dividers and a ruler knocked askew, warm amber lamp. No people, no readable writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/chart-door-sensor.webp",
   "seed": 944,
   "width": 1536,
@@ -761,17 +724,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic close-up: a loose square grey metal cover dangling tilted at a steep angle from one remaining screw, swung down away from an open empty box in a dark riveted steel wall, the open box shows coloured wires and a small glass sensor lens inside, amber lamp light. No writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/keel-heat-sensor.webp",
-  "seed": 915,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up in a drive compartment of a submarine-like starship: a small armoured heat sensor housing bolted to a pipe, its screws freshly scratched bright and one screw sitting slightly proud, a round temperature gauge beside it, faint blue glow from the drive, dark steel. No people, no writing.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -794,17 +746,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic close-up in a cargo hold of a submarine-like starship: a wooden freight crate whose lid has been resealed roughly with a fresh lumpy seal and crooked nails, a tiny blinking red light visible through a gap between the boards, other plain crates behind, amber work lamp. No people, no writing, no labels.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/cargo-armoury-cage.webp",
-  "seed": 938,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of the latch of a padlocked wire mesh gate on a small equipment locker cage in a cargo hold: the steel hasp slightly bent, bright fresh scratches around the padlock, behind the mesh a dark empty wall rack, stacked wooden crates to one side, amber work lamp. No people, no weapons, no writing.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -1097,23 +1038,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/crew/haro/right.webp",
-  "seed": 911,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/front.webp",
-  "camera": {
-   "rotate_deg": 90,
-   "seed": 911,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/crew/krol/right.webp",
   "seed": 912,
   "width": 832,
@@ -1216,40 +1140,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/crew/haro/half.webp",
-  "seed": 901,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/front.webp",
-  "camera": {
-   "move_forward": 5,
-   "seed": 901,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/crew/haro/face.webp",
-  "seed": 901,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/half.webp",
-  "camera": {
-   "move_forward": 10,
-   "seed": 901,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/crew/brun/half.webp",
   "seed": 917,
   "width": 832,
@@ -1345,17 +1235,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/things/ore-carrier.webp",
-  "seed": 1109,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction, a big slow ore carrier spaceship in deep space, a long boxy rust-orange hull of open ore bins heaped with rock, a small bridge block at the back, work lights, side view, stars, no weapons, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/things/hunter.webp",
   "seed": 1111,
   "width": 1536,
@@ -1420,11 +1299,6 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a small brig cell on a submarine-like starship, a barred steel door seen from outside, a narrow bare bunk inside, one harsh overhead lamp, black riveted steel, empty, no people, no text.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/crew/haro/left.webp",
-  "source": "images/crew/haro/right.webp",
-  "tool": "ImageMagick -flop (mirrored; the drawn left view grew a badge)"
  },
  {
   "file": "images/crew/krol/left.webp",
@@ -1539,23 +1413,6 @@
   "camera": {
    "rotate_deg": -90,
    "seed": 928,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/crew/haro/rear.webp",
-  "seed": 931,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/right.webp",
-  "camera": {
-   "rotate_deg": 90,
-   "seed": 931,
    "randomize_seed": false,
    "width": 832,
    "height": 1248
@@ -1682,23 +1539,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/crew/haro/top.webp",
-  "seed": 941,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/front.webp",
-  "camera": {
-   "vertical_tilt": -1,
-   "seed": 941,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/crew/krol/top.webp",
   "seed": 942,
   "width": 832,
@@ -1811,23 +1651,6 @@
   "camera": {
    "vertical_tilt": -1,
    "seed": 948,
-   "randomize_seed": false,
-   "width": 832,
-   "height": 1248
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/crew/haro/bottom.webp",
-  "seed": 951,
-  "width": 832,
-  "height": 1248,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/crew/haro/front.webp",
-  "camera": {
-   "vertical_tilt": 1,
-   "seed": 951,
    "randomize_seed": false,
    "width": 832,
    "height": 1248
@@ -2062,17 +1885,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/sanctum.webp",
-  "seed": 1124,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a monastery orbital space station floating in the vacuum of deep space: an old pale stone cloister and bell tower with tall arched windows glowing warm, built on a free-floating metal platform with docking spokes and solar sails, a large pale moon far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. No ground, no planet surface, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/rooms/rec.webp",
   "seed": 1125,
   "width": 1536,
@@ -2104,6 +1916,170 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a small blunt bronze and grey space courier ship shaped like a fat hexagonal capsule with a large engine bell at the rear, two stubby solar panels and a round forward window, in deep space, side view, stars, no wings, no jet-aircraft shape, no weapons, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/haro/front.webp",
+  "seed": 1141,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full-body character reference of a young woman about 28 years old, neat black hair in a tight bun, upright and precise, a plain dark teal one-piece work coverall with a high collar, a wide grey webbing belt with pouches, grey fingerless gloves, sturdy grey boots, no badges, no insignia, no bars, no stripes. Standing straight facing the camera, arms slightly away from the body, empty hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/haro/right.webp",
+  "seed": 1161,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/top.webp",
+  "seed": 1163,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/bottom.webp",
+  "seed": 1164,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/half.webp",
+  "seed": 1165,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/front.webp",
+  "camera": {
+   "move_forward": 5
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/rear.webp",
+  "seed": 1166,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/face.webp",
+  "seed": 1167,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/crew/haro/half.webp",
+  "camera": {
+   "move_forward": 10
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/crew/haro/left.webp",
+  "width": 832,
+  "height": 1248,
+  "source": "images/crew/haro/right.webp",
+  "tool": "ImageMagick -flop (mirrored right view; Haro now wears no badges, so mirroring is safe)"
+ },
+ {
+  "file": "images/things/ore-carrier.webp",
+  "seed": 1152,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a huge ore hauler spacecraft in deep space seen from the side: a long open steel lattice frame with big square rock-filled cargo cradles strapped along it, a cluster of round fuel tanks, three large engine nozzles at the back end, a small cylindrical crew pod at the front end, entirely a space machine, no ship hull, no deck, no mast, no funnel, work lights, stars, no weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/chart-route-moved.webp",
+  "seed": 1143,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a plain star route chart pinned on a chart table in a submarine-like starship: a blank cream paper sheet with only a few thin pencil curves and small dots, one old line half rubbed out and a new fresh line drawn beside it, brass dividers and a ruler knocked askew, warm amber lamp. No people, no letters, no numbers, no writing, no labels.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cargo-armoury-cage.webp",
+  "seed": 1154,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a wire mesh equipment cage in a cargo hold that has been broken into: the mesh gate hangs open, bent away from its frame, the cut padlock lying on the floor beside it, bright fresh pry-bar gouges around the torn latch, inside a dark empty wall rack, stacked wooden crates to one side, amber work lamp. No people, no weapons, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/keel-heat-sensor.webp",
+  "seed": 1155,
+  "width": 1535,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up in a drive compartment of a submarine-like starship: a small square armoured steel sensor box bolted to a bare pipe, four screws freshly scratched bright and one screw sitting slightly proud, faint blue glow from the drive, plain bare dark steel bulkhead all around, nothing else on the wall. No dials, no gauges, no meters, no panels, no lens, no people, no writing. (Cropped from the original frame to remove a gauge at the edge.)",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/sanctum.webp",
+  "seed": 1146,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a remote orbital waystation floating in the vacuum of deep space: austere pale sandstone-coloured hull modules with tall narrow lit windows, one slender bell-shaped tower module, a quiet ring corridor, docking spokes and large solar sails, a large pale moon far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. A spacecraft structure only: no church, no cross, no ground, no planet surface, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/top.webp",
+  "seed": 1171,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
   "file": "images/ship-at/haven.webp",
@@ -2150,9 +2126,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/saltmere-station.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 520,
-  "left": 20,
-  "top": 20,
+  "width": 400,
+  "left": 40,
+  "top": 10,
   "brightness": 100
  },
  {
@@ -2160,9 +2136,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/sanctum.webp",
   "ship": "images/ship/cutout-rear.png",
-  "width": 640,
-  "left": 20,
-  "top": 150,
+  "width": 420,
+  "left": 950,
+  "top": 60,
   "brightness": 105
  },
  {

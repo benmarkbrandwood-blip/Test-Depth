@@ -1,6 +1,6 @@
 # Pictures: prompts and how to make them again
 
-**How to add pictures now: `skill-images.md`** (this file is the earlier thinking). Started 2026-12-14, to work out with the operator. No picture is in the game yet. The ship's reference picture, chosen 2026-12-15, is `images/ship/right.webp`, made with Z-Image Turbo (Apache 2.0) on a hosted Space; recipe in `game/art/pictures.json`. The game draws its journey pictures and ship plan from plain shapes, and its portraits are hand-made SVG files in `game/art/crew/`.
+**How to add pictures now: `skill-images.md`** (this file is the earlier thinking). Started 2026-12-14, to work out with the operator. No picture is in the game yet. The ship's reference picture, chosen 2026-12-15, is `images/ship/right.webp`, made with Z-Image Turbo (Apache 2.0) on a hosted Space; recipe in `game/art/pictures.json`. The game draws its journey pictures and ship plan from plain shapes, and its old hand-made portraits (`game/art/crew/`) were removed in G11, replaced by pictures.
 
 ## Making a picture reproducible
 
