@@ -1,73 +1,5 @@
 [
  {
-  "file": "images/ship/right.webp",
-  "status": "chosen by the operator, 2026-12-15: the reference for the ship",
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "revision": "not reported by the hosted tool",
-  "seed": 1907,
-  "steps": 8,
-  "shift": 3,
-  "guidance": null,
-  "sampler": null,
-  "width": 2048,
-  "height": 1152,
-  "prompt": "Painted science fiction concept art, full side view of a single matte black starship in deep space, nose pointing to the right. The hull is long, narrow and riveted like a World War II submarine, with a low conning tower amidships, deck rails and welded plates. A very large sensor array of thin antenna masts and a wide lattice dish rises from the hull. At the stern on the left, two ion engines with pale blue glow, and between them a large heatsink: a stack of many tall flat radiator vanes, faintly glowing dull red. Near the front, one small row of amber lit windows, and ahead of the windows the hull tapers to a sharp pointed nose. No wings, no guns. Soft blue-grey nebula behind so the black silhouette reads clearly, thin rim light along the hull edges, the whole ship in frame, no text, no lettering, no logos.",
-  "negative": null,
-  "tool": "Hugging Face Space mcp-tools/Z-Image-Turbo, 2026-12-15"
- },
- {
-  "file": "images/ship/rear.webp",
-  "seed": 1907,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/right.webp",
-  "camera": {
-   "rotate_deg": 90
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/ship/front.webp",
-  "seed": 1907,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/right.webp",
-  "camera": {
-   "rotate_deg": -90
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/ship/bottom.webp",
-  "seed": 1907,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/right.webp",
-  "camera": {
-   "vertical_tilt": 1
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
-  "file": "images/ship/left.webp",
-  "seed": 1907,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/front.webp",
-  "camera": {
-   "rotate_deg": -90
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/crew/rauth/front.webp",
   "seed": 501,
   "width": 832,
@@ -515,17 +447,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior of a small chart room on a starship built like a Second World War submarine, black and gunmetal steel, pipes and rivets, a lit chart table covered in paper route charts, a chart console with round screens, a hooded sensor cover on the wall, warm amber lamp. No people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/keel.webp",
-  "seed": 703,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of the drive core compartment of a starship built like a Second World War submarine, black and gunmetal steel, a long armoured drive cylinder glowing faint blue along the centre, heavy pipes, heat and power gauges, small metal spares drawers, a sealed sensor housing, deep shadows and amber lamps. No people, no text.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2069,8 +1990,46 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
+  "file": "images/ship/right.webp",
+  "seed": 1907,
+  "width": 2048,
+  "height": 1152,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, full side view of a single matte black starship in deep space, nose pointing to the right. The hull is long, narrow and riveted like a World War II submarine, with a low conning tower amidships, deck rails and welded plates. A very large sensor array of thin antenna masts and a wide lattice dish rises from the hull. At the stern on the left, two ion engines with pale blue glow, and between them a large heatsink: a stack of many tall flat radiator vanes, faintly glowing dull red. Near the front, one small row of amber lit windows, and ahead of the windows the hull tapers to a sharp pointed nose. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "status": "photographic redo 2026-12-16 at the operator's request; the painted first version (same seed, 'Painted science fiction concept art' prompt) is in git history"
+ },
+ {
+  "file": "images/ship/front.webp",
+  "seed": 1231,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/rear.webp",
+  "seed": 1232,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
   "file": "images/ship/top.webp",
-  "seed": 1171,
+  "seed": 1233,
   "width": 1344,
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
@@ -2080,6 +2039,48 @@
    "vertical_tilt": -1
   },
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/bottom.webp",
+  "seed": 1234,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/left.webp",
+  "width": 2048,
+  "height": 1152,
+  "source": "images/ship/right.webp",
+  "tool": "ImageMagick -flop of the right view (the turned left view grew lettering)"
+ },
+ {
+  "file": "images/rooms/keel.webp",
+  "seed": 1201,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the warp drive compartment of a starship built like a Second World War submarine, black and gunmetal riveted steel: in the centre a tall vertical transparent drive tube running from floor to ceiling, glowing blue-white from inside with stacked glowing rings and a bright pulsing light core, cool blue light spilling over a steel catwalk with railings, heavy pipes, amber lamps in deep shadow, small metal spares drawers on one wall. No torpedo, no horizontal cylinder, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/galaxy.webp",
+  "seed": 1221,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic astrophotograph of a whole spiral galaxy seen at a slight angle, glowing golden core and blue-white spiral arms with dark dust lanes, thousands of fine stars scattered across a deep black sky, a few distant smaller galaxies, no planets, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
   "file": "images/ship-at/haven.webp",

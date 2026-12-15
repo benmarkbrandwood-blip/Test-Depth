@@ -15,10 +15,12 @@ var data
 var game
 var at := ""
 var chosen := ""
+var back: Texture2D     # the galaxy behind the map; kept here or it would show white
 
 
 func _init() -> void:
 	custom_minimum_size = Vector2(620, 420)
+	back = load("res://art/pic/backdrops/galaxy.webp")
 
 
 # What to flag: {port, text, colour}. The job where it is going; each debt wherever it can be paid.
@@ -46,6 +48,9 @@ func ship_at() -> Vector2:
 
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
+	var fit: float = maxf(size.x / back.get_width(), size.y / back.get_height())     # fill the box, cropping the edges
+	var crop := size / fit
+	draw_texture_rect_region(back, Rect2(Vector2.ZERO, size), Rect2((back.get_size() - crop) / 2.0, crop), Color(0.75, 0.75, 0.8))
 	for p in SPOTS:
 		if p != at and at != "":
 			draw_line(SPOTS[at], SPOTS[p], Color(0.3, 0.35, 0.45), 1.5)

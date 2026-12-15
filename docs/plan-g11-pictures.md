@@ -63,3 +63,9 @@ The market (seed 1131, blank awnings and crates) and the courier (seed 1132, now
 - Ship top view is now a true plan view (tilting the master once more, seed 1171). Bottom is still a worm's-eye view from the nose.
 - Old SVG portraits in `game/art/crew/` removed.
 - Not fixed: unseen sides are still invented by the model; the photographic style of the people, rooms and places (the ship master is painted) would need all ~180 pictures redone from scratch, about a day of runs, and the crew views would change.
+
+## Third round (2026-12-16)
+
+- Ship redrawn with photographic wording ("Hyper realistic photograph, ultra detailed ... black starry space"), same seed 1907; views, cut-outs and every ship-at/voyage picture rebuilt. The painted first version is in git history (commit e552389). Left view is the right view mirrored (the turned one grew lettering). Small flaw: a short spike at the bow, which the prompt said no guns to.
+- Keel room redrawn around a tall vertical warp-drive tube with glowing rings, no horizontal cylinder that read as a torpedo (seed 1201). Wording was our own; reference ideas came from a web search on warp-core room designs.
+- Map page now has a spiral galaxy behind it (`backdrops/galaxy`, seed 1221), drawn in `game/ui/map_view.gd`.

@@ -10,6 +10,7 @@ wanted = {"ship": ("images/ship/right.webp", WIDE)}
 for folder in ["ship-at", "voyage", "rooms", "events", "lockers", "evidence", "things"]:
     for path in sorted(glob.glob("images/%s/*.webp" % folder, root_dir=ROOT)):
         wanted["%s/%s" % (folder, os.path.basename(path)[:-5])] = (path, WIDE)
+wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 for name in ["dock", "market", "brig", "wreck"]:
     wanted["places/" + name] = ("images/places/%s.webp" % name, WIDE)
 for person in CREW:
