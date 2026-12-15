@@ -47,14 +47,9 @@ No game rules, save format or dice. Incident pictures are matched by the report'
 `game/tests/run.sh`, plus in `tests/ui.gd`: every picture the screens can ask for loads; nothing
 about an incident or a locker shows before its note; departing still changes nothing.
 
-## Still to redraw (2026-12-15: the picture service was timing out)
+## Redrawn (2026-12-15)
 
-Z-Image Turbo, 1536x864, then `tools/pictures/ship_at.py`, `tools/pictures/to_game.py`, tests.
-
-- `places/saltmere-station` (seed 1123). Now a harbour on a sea, not a station. Prompt: a water
-  trading orbital station floating in vacuum, round white water tanks, blue-green habitat rings,
-  docking arms, a small blue planet far off; no sea, no boats, no ground.
-- `places/sanctum` (seed 1124). Now a chapel on a moon. Prompt: a monastery orbital station, stone
-  cloister and bell tower on a free-floating metal platform, a pale moon far off; no ground.
-- `rooms/rec` (seed 1125). The games box stands open, which could read as a clue. Prompt: the same
-  room with one closed games box, lid shut, no cards.
+Saltmere station, Sanctum and the rec room were redrawn once the picture service came back
+(seeds 1123-1125) and the composites rebuilt. The rec room now shows the box closed, with a few
+loose cards on the table (harmless; not a clue).
+The market (seed 1131, blank awnings and crates) and the courier (seed 1132, now a capsule ship, not a jet) were also redrawn.

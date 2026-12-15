@@ -500,17 +500,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/sanctum.webp",
-  "seed": 606,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a silent stone monastery with tall arched windows and small candle-warm lights, built into a pale ice moon in deep space, a cold distant sun, placed on the right half of the frame, open starfield on the left, muted blue-white and amber, no text, no religious symbols from Earth.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/wreck.webp",
   "seed": 617,
   "width": 1536,
@@ -585,17 +574,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior view inside a small enclosed cargo compartment with curved black riveted steel walls on both sides and a low ceiling with pipes, stacked plain crates under rope netting, a padlocked steel mesh cage in one corner, at the far end a tiny stubby shuttle pod resting in a metal cradle, amber work lamps. No people, no weapons, absolutely no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/rec.webp",
-  "seed": 707,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a small recreation room on a starship built like a Second World War submarine, black and gunmetal steel, a low table, a wooden games case and a box of playing cards, worn cushioned benches, a warm shaded lamp. No people, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -1323,17 +1301,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/places/saltmere-station.webp",
-  "seed": 1103,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a harbour orbital space station like a floating pier city, long quays, round water tanks and fishing-fleet style cargo barges moored along it, blue-green lamps, above a blue ocean planet, the station on the right half of the frame, open space on the left, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/dock.webp",
   "seed": 1104,
   "width": 1536,
@@ -1342,17 +1309,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior of an industrial space station dock, a huge hangar bay of dirty steel girders and catwalks, cargo cranes, stacked containers, fuel hoses, steam, amber floodlights, a few dockworkers in coveralls at a distance, a large open bay door showing stars. No text, no lettering, no signs.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/market.webp",
-  "seed": 1105,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic scene of a crowded trading market inside a space station, stalls under canvas awnings with sacks of grain, crates of machine parts, water drums and medicine chests, traders bargaining, hanging warm lamps, steel girders overhead. No text, no lettering, no signs.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -1397,17 +1353,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a big slow ore carrier spaceship in deep space, a long boxy rust-orange hull of open ore bins heaped with rock, a small bridge block at the back, work lights, side view, stars, no weapons, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/things/courier.webp",
-  "seed": 1110,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction, a small sleek white and bronze courier spaceship with a single large engine and a narrow cockpit, in deep space, side view, stars, no weapons, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2103,6 +2048,61 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a heavy industrial foundry orbital space station floating weightless in the vacuum of deep space: black girders, furnace modules glowing orange, venting stacks pointing in several directions, cranes and docking gantries, no flat base, a distant small rust-brown planet far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. No ground, no shadow on a surface, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/saltmere-station.webp",
+  "seed": 1123,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a water trading orbital space station floating in the vacuum of deep space: a cluster of huge round white water tanks and blue-green lit habitat rings joined by tubes, long docking arms with cargo pods clamped to them, a distant small blue ocean planet far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. No sea, no water surface, no boats, no ground, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/sanctum.webp",
+  "seed": 1124,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a monastery orbital space station floating in the vacuum of deep space: an old pale stone cloister and bell tower with tall arched windows glowing warm, built on a free-floating metal platform with docking spokes and solar sails, a large pale moon far away in the background, black starry sky all around and underneath the station, the station on the right half of the frame, open black space on the left. No ground, no planet surface, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/rec.webp",
+  "seed": 1125,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small recreation room on a submarine-like starship: worn brown leather bench seats around a small steel table under a warm hanging lamp, one closed wooden games box with its lid shut neatly in the middle of the table, two steel mugs, black riveted steel walls, tidy, empty, no people, no cards, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market.webp",
+  "seed": 1131,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a crowded trading market inside a space station, stalls under plain blank canvas awnings with sacks of grain, crates of machine parts, water drums and medicine chests, traders bargaining, hanging warm lamps, steel girders overhead. Everything plain and unmarked: blank canvas, blank crates, blank barrels. No text, no lettering, no signs, no banners, no posters, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/courier.webp",
+  "seed": 1132,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small blunt bronze and grey space courier ship shaped like a fat hexagonal capsule with a large engine bell at the rear, two stubby solar panels and a round forward window, in deep space, side view, stars, no wings, no jet-aircraft shape, no weapons, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
