@@ -76,5 +76,6 @@
 | Spaceship Game Music Plan (Commercial Release).md | skill | (always) |
 | design-systems-expansion.md | plan | game/data/ports.json, game/data/jobs.json, design-factions.md |
 | plan-g13-credits.md | plan | game/ui/pages.gd, game/data/credits.json |
+| plan-g14-autosave.md | plan | game/ui/main.gd, game/ui/pages.gd, game/core/save.gd |
 | plan-g12-music.md | plan | game/ui/music.gd, music/to_game.py, game/audio/ |
 | skill-music.md | skill | music/generate.py, music/postprocess.py, music/prompts.yaml |

@@ -509,6 +509,35 @@ func boarding() -> void:
 
 
 # The credits name every model the game was made with, and show the Stability AI line and the licence texts.
+# The game keeps its own rests: the newest five, one per place and day.
+func autosave() -> void:
+	for n in range(1, ui.AUTOSAVES + 2):       # earlier tests have made some
+		DirAccess.remove_absolute(ui.auto_path(n))
+	ui.start(4242)
+	check(FileAccess.file_exists(ui.auto_path(1)), "a new game is autosaved")
+	var first: String = Save.to_text(ui.game)
+	check(FileAccess.get_file_as_string(ui.auto_path(1)) == first, "the autosave is the game as it stands")
+	var day: int = ui.game.day()
+	ui.act({"type": "wait", "watches": 1})
+	if ui.game.day() == day:      # a game may begin late in a day
+		check(not FileAccess.file_exists(ui.auto_path(2)), "the same place and day overwrites the newest")
+	for i in 3:
+		ui.act({"type": "wait", "watches": ui.game.WATCHES_PER_DAY})
+	check(FileAccess.file_exists(ui.auto_path(2)), "a new day keeps the one before")
+	check(FileAccess.get_file_as_string(ui.auto_path(1)) == Save.to_text(ui.game) or not ui.game.dive.is_empty() or not ui.game.deciding.is_empty() or not ui.game.ending.is_empty(), "the newest autosave is the latest rest")
+	for i in 12:
+		ui.act({"type": "wait", "watches": ui.game.WATCHES_PER_DAY})
+	check(not FileAccess.file_exists(ui.auto_path(ui.AUTOSAVES + 1)), "no more than five are kept")
+	if FileAccess.file_exists(ui.auto_path(2)):
+		var older: String = FileAccess.get_file_as_string(ui.auto_path(2))
+		ui.load_auto(2)
+		check(Save.to_text(ui.game) == older, "an autosave loads back as it was")
+	ui.look_at("tab", "Dock")
+	ui.game = null
+	ui.refresh()
+	check(ui.find_children("*", "Button", true, false).any(func(b): return b.text == "Continue" and not b.disabled), "the first page offers Continue")
+
+
 func credits() -> void:
 	ui.game = null
 	ui.credits = true
@@ -1015,6 +1044,7 @@ func _run() -> void:
 	check(Save.to_text(ui.game) == before, "a saved game comes back")
 	DirAccess.remove_absolute(ui.save_path(1))
 
+	autosave()
 	await typed_orders()
 	await new_player()
 	await screens()

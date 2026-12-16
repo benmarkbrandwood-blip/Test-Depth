@@ -15,6 +15,7 @@ const Music = preload("music.gd")
 
 const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
+const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
 var data = GameData.new()
 var game = null
@@ -31,6 +32,7 @@ var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
+var _auto_key := ""           # where and when the newest autosave was made
 var _shown := ""              # the tab last drawn, to keep its scroll place
 var sound = Music.new()       # the background music: reads the screen, never changes the game
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
@@ -86,6 +88,8 @@ func start(seed_number: int) -> void:
 	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
 	if game.voyage.get("from", "") == "wreck":
 		message += "\n\nThe wrecked station is behind you. %s is a day away: there is time to get to know your crew." % data.ports[game.port].name
+	_auto_key = ""
+	_autosave()
 	refresh()
 
 
@@ -126,6 +130,7 @@ func act(action: Dictionary) -> void:
 			port_pick = ""
 			sale_pick = ""
 			leaving = from if pictures else ""
+		_autosave()
 	refresh()
 
 
@@ -166,8 +171,39 @@ func save_slot(slot: int) -> void:
 	refresh()
 
 
+func auto_path(n: int) -> String:
+	return save_dir.path_join("autosave-%d.json" % n)
+
+
+# At rest (not under a hunter, not in a scene, game not over), keep the game on disk. One file per
+# place and day; another click in the same place and day overwrites the newest, so five files reach back five days.
+func _autosave() -> void:
+	if game == null or not game.ending.is_empty() or not game.dive.is_empty() or not game.deciding.is_empty():
+		return
+	var key := _rest_key()
+	if key != _auto_key:
+		DirAccess.remove_absolute(auto_path(AUTOSAVES))
+		for n in range(AUTOSAVES, 1, -1):
+			if FileAccess.file_exists(auto_path(n - 1)):
+				DirAccess.rename_absolute(auto_path(n - 1), auto_path(n))
+	if Save.write(game, auto_path(1)) == "":
+		_auto_key = key
+
+
+func _rest_key() -> String:
+	return "%d:%s:%d:%s" % [game.game_seed, game.port, game.day(), game.voyage.get("to", "")]
+
+
+func load_auto(n: int) -> void:
+	_load_file(auto_path(n), "Autosave %d" % n)
+
+
 func load_slot(slot: int) -> void:
-	var loaded: Dictionary = Save.read(save_path(slot), data)
+	_load_file(save_path(slot), "Slot %d" % slot)
+
+
+func _load_file(path: String, label: String) -> void:
+	var loaded: Dictionary = Save.read(path, data)
 	if loaded.game == null:
 		message = loaded.error
 	else:
@@ -179,10 +215,11 @@ func load_slot(slot: int) -> void:
 		_hush()
 		model.warm(Reader.practice(game))
 		_read_notes()
-		_note_play("loaded slot %d" % slot)
+		_note_play("loaded " + label)
+		_auto_key = _rest_key()      # what was just read is already on disk
 		tab = "Dock"
 		watch_pick = -1
-		message = "Slot %d loaded." % slot
+		message = "%s loaded." % label
 	refresh()
 
 

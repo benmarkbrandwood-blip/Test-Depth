@@ -28,7 +28,7 @@ Write down, or let the watcher write:
 Watchers do not explain or hint. Do not hand a new player anything from `docs/playtest/` marked SPOILERS or FACILITATOR.
 
 ## Not done
-- No autosave (play-structure §3 asks for one on reaching port and before a dive).
+- ~~No autosave~~: built in G14 (`plan-g14-autosave.md`).
 - No tutorial scenes or context hints (play-structure §5); the Help tab stands in.
 - Length is unmeasured. An automated player that only investigates solves by day 9; how long a person takes is what the playtest is for.
 

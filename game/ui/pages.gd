@@ -121,6 +121,9 @@ static func start(ui, box: Node) -> void:
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_music(ui, row)
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
+	var auto := _row(box)         # the last five rests, kept by the game itself
+	for n in range(1, ui.AUTOSAVES + 1):
+		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
 
 
 # The credits: everything in game/data/credits.json, the Stability AI line first, and the licence texts on request.
