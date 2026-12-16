@@ -223,17 +223,17 @@ func map_marks() -> void:
 	var view := ui.find_child("Map", true, false) as Control
 	var flagged: Array = view.marks().map(func(m): return "%s:%s" % [m.port, m.text])
 	check(flagged == ["greenreach:job 8d", "haven:Vell 8d", "rafe:Vell 8d", "kilnholm:Vell 8d"] or flagged == ["greenreach:job 8d", "haven:Vell 8d", "kilnholm:Vell 8d", "rafe:Vell 8d"], "dots: %s" % [flagged])
-	check(view.ship_at() == view.SPOTS.haven, "in port")
+	check(view.ship_at() == view.data.spots.haven, "in port")
 	check(_on_screen(ui, "lost after day 9") and _on_screen(ui, "paid at Haven, Rafe or Kilnholm") or _on_screen(ui, "paid at Haven, Kilnholm or Rafe"), "said in words too")
 	ui.act({"type": "travel", "to": "greenreach"})
 	ui.act({"type": "wait", "watches": 2})
 	ui.look_at("tab", "Map")
 	await process_frame
 	view = ui.find_child("Map", true, false) as Control
-	check(view.ship_at().is_equal_approx(view.SPOTS.haven.lerp(view.SPOTS.greenreach, 0.25)), "a quarter of the way: %s" % view.ship_at())
+	check(view.ship_at().is_equal_approx(view.data.spots.haven.lerp(view.data.spots.greenreach, 0.25)), "a quarter of the way: %s" % view.ship_at())
 	ui.game.lay_up(1)
 	ui.game.voyage = {"to": ui.game.port, "arrive": ui.game.watch + 4}
-	check(view.ship_at() == view.SPOTS[ui.game.port], "laid over in port")
+	check(view.ship_at() == view.data.spots[ui.game.port], "laid over in port")
 
 	ui.start(6)                                      # nothing is offered for repayment in the wrong place
 	ui.game.dive_in = 0
@@ -1030,7 +1030,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	var view: Control = ui.find_child("Map", true, false)
-	await click(view.get_global_position() + view.SPOTS["rafe"])
+	await click(view.get_global_position() + view.data.spots["rafe"])
 	check(ui.port_pick == "rafe", "clicking the map picks a port")
 	await process_frame
 	var go: Button = chips(ui, []).filter(func(c): return c.get_meta("action").type == "travel")[0]

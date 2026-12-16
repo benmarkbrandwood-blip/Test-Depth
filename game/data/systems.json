@@ -1,0 +1,11 @@
+[
+ {
+  "id": "grenzstern",
+  "name": "Grenzstern",
+  "meaning": "Border Star",
+  "sovereign": "Free Ports (treaty)",
+  "ports": ["haven", "greenreach", "kilnholm", "rafe", "saltmere", "sanctum"],
+  "wreck": [190, 245],
+  "spots": {"haven": [300, 200], "greenreach": [120, 80], "kilnholm": [470, 80], "rafe": [540, 290], "saltmere": [100, 320], "sanctum": [330, 370]}
+ }
+]

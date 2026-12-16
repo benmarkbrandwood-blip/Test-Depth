@@ -5,9 +5,6 @@ signal picked(port: String)
 
 const Jobs = preload("res://core/jobs.gd")
 
-const SPOTS := {"haven": Vector2(300, 200), "greenreach": Vector2(120, 80), "kilnholm": Vector2(470, 80),
-	"rafe": Vector2(540, 290), "saltmere": Vector2(100, 320), "sanctum": Vector2(330, 370)}
-const WRECK := Vector2(190, 245)
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
 
@@ -41,9 +38,9 @@ func ship_at() -> Vector2:
 	var voyage: Dictionary = game.voyage
 	var adrift: bool = voyage.get("from", "") == "wreck"
 	if voyage.is_empty() or not voyage.has("from") or (voyage.to == game.port and not adrift):
-		return SPOTS[game.port]
+		return data.spots[game.port]
 	var share: float = float(game.watch - voyage.left) / float(voyage.arrive - voyage.left)
-	return (WRECK if adrift else SPOTS[voyage.from]).lerp(SPOTS[voyage.to], clampf(share, 0.0, 1.0))
+	return (data.wreck if adrift else data.spots[voyage.from]).lerp(data.spots[voyage.to], clampf(share, 0.0, 1.0))
 
 
 func _draw() -> void:
@@ -51,27 +48,27 @@ func _draw() -> void:
 	var fit: float = maxf(size.x / back.get_width(), size.y / back.get_height())     # fill the box, cropping the edges
 	var crop := size / fit
 	draw_texture_rect_region(back, Rect2(Vector2.ZERO, size), Rect2((back.get_size() - crop) / 2.0, crop), Color(0.75, 0.75, 0.8))
-	for p in SPOTS:
+	for p in data.spots:
 		if p != at and at != "":
-			draw_line(SPOTS[at], SPOTS[p], Color(0.3, 0.35, 0.45), 1.5)
-			draw_string(font, SPOTS[at].lerp(SPOTS[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
+			draw_line(data.spots[at], data.spots[p], Color(0.3, 0.35, 0.45), 1.5)
+			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
 	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
-		var mid: Vector2 = SPOTS[pair[0]].lerp(SPOTS[pair[1]], 0.45)
+		var mid: Vector2 = data.spots[pair[0]].lerp(data.spots[pair[1]], 0.45)
 		draw_circle(mid, 9.0, Color(1.0, 0.82, 0.25, 0.35))
 		draw_circle(mid, 4.0, Color(1.0, 0.9, 0.4))
 	if game.voyage.get("from", "") == "wreck":
-		draw_line(WRECK + Vector2(-7, -7), WRECK + Vector2(7, 7), Color.ORANGE_RED, 2.0)
-		draw_line(WRECK + Vector2(-7, 7), WRECK + Vector2(7, -7), Color.ORANGE_RED, 2.0)
-		draw_string(font, WRECK + Vector2(-40, 24), "wrecked station", HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
+		draw_line(data.wreck + Vector2(-7, -7), data.wreck + Vector2(7, 7), Color.ORANGE_RED, 2.0)
+		draw_line(data.wreck + Vector2(-7, 7), data.wreck + Vector2(7, -7), Color.ORANGE_RED, 2.0)
+		draw_string(font, data.wreck + Vector2(-40, 24), "wrecked station", HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var stacked := {}
-	for p in SPOTS:
-		draw_circle(SPOTS[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
-		draw_string(font, SPOTS[p] + Vector2(-36, 34), data.ports[p].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
+	for p in data.spots:
+		draw_circle(data.spots[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
+		draw_string(font, data.spots[p] + Vector2(-36, 34), data.ports[p].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
 	for mark in marks():
 		var row: int = stacked.get(mark.port, 0)
 		stacked[mark.port] = row + 1
-		var spot: Vector2 = SPOTS[mark.port] + Vector2(22, -12 + row * 16)
+		var spot: Vector2 = data.spots[mark.port] + Vector2(22, -12 + row * 16)
 		draw_circle(spot, 5.0, mark.colour)
 		draw_string(font, spot + Vector2(9, 5), mark.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, mark.colour)
 	var ship := ship_at()
@@ -80,6 +77,6 @@ func _draw() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		for p in SPOTS:
-			if event.position.distance_to(SPOTS[p]) <= 20.0:
+		for p in data.spots:
+			if event.position.distance_to(data.spots[p]) <= 20.0:
 				picked.emit(p)

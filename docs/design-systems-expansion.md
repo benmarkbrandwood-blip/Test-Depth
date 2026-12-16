@@ -1,11 +1,11 @@
 # Systems, jobs and the wider world: the expansion plan
 
 **Librarian type:** plan
-**Status:** FINAL DRAFT for the operator, 2026-12-17 (the original plan and the review suggestions folded into one file). **Planning only: no code, no art, nothing built.** Contains plot spoilers (it uses the faction and Moon secrets).
+**Status:** DESIGN ACCEPTED by the operator, 2026-12-17, with the changes marked below. The building plan, with its own to-do lists, is `plan-g15-expansion.md`. This file is the design reference. **Planning only: no code, no art, nothing built.** Contains plot spoilers (it uses the faction and Moon secrets).
 **Sources:** the operator's `random thoughts.txt` (quoted as [N] = notes), `game-primer.md`, `design-factions.md`, `design-draft-economy-careers.md`, `design-draft-spy-cases.md` (rooms), `Test Depth  Galaxy Generation and Nations (v0.2).md` ("doc 04"), `Test Depth  Economy, Jobs and Money (v0.2).md` ("doc 03"), `design-findings-v0.3.md` (wins on any conflict), `playtest/d8-ship-map.svg`, and the game's own data in `game/data/`.
-**Markers:** **[N]** the operator's own idea, from the notes. **[CANON]** already decided in an earlier doc. **[PROPOSED]** my suggestion, for you to accept, change or drop. **[OPEN]** a question only you can settle (all collected in section 14). **[SUGGESTED]** an idea added on review from comparable games, for you to adopt, try or drop (section 16 and short pointers in the sections it affects).
+**Markers:** **[Accepted]** the operator accepted it (2026-12-17). **[declined]** / **[Declined]** the operator rejected it; kept for the record. **[N]** the operator's own idea, from the notes. **[CANON]** already decided in an earlier doc. **[PROPOSED]** my suggestion, for you to accept, change or drop. **[OPEN]** a question only you can settle (all collected in section 14). **[SUGGESTED]** an idea added on review from comparable games, for you to adopt, try or drop (section 16 and short pointers in the sections it affects).
 
-**How this file is organised (2026-12-17):** sections 1 to 15 are the plan. Section 16 holds the **[SUGGESTED]** ideas from comparable games, numbered **R1 to R19** (R for research idea; the systems keep S0 to S12). Short pointers in the sections they affect lead to section 16. Nothing marked **[SUGGESTED]** is accepted until the operator says so, and none of it changes the storyline, the canon or the slice. Where a suggestion collides with a **[CANON]** point, the canon wins.
+**How this file is organised (2026-12-17):** sections 1 to 15 are the plan. Section 16 holds the **[SUGGESTED]** ideas from comparable games, numbered **R1 to R19** (R for research idea; the systems keep S0 to S12). Short pointers in the sections they affect lead to section 16. The operator has gone through the markers: **[Accepted]** items are decided, and the two declined ideas are the one-bulk-body rule (4.3, G1) and R7 (tips and a contraband contact). None of it changes the storyline, the canon or the slice. Where a suggestion collides with a **[CANON]** point, the canon wins.
 
 **Credits:** the game now has a credits screen (G13, `plan-g13-credits.md`; list in `game/data/credits.json`). Any new model, font or tool the expansion brings in must be added there.
 
@@ -29,7 +29,7 @@ The notes hold five different things. Each now has a home.
 
 | # | The notes say | Earlier decision | Proposed fix |
 |---|---|---|---|
-| X1 | A gas giant means no asteroid belt | Real planetary systems usually pair a giant with a belt (see section 4.3) | Keep your rule as a game rule and give it an in-story reason: the giant migrated and scattered the belt. Sources in 4.3 |
+| X1 | A gas giant means no asteroid belt | Real planetary systems usually pair a giant with a belt (see section 4.3) | **Decided (operator): real systems win.** Giants and belts can sit in one system |
 | X2 | "Only one ship upgrade allowed at a time", and "two potential pod installations" (medical plus cargo) | One rule or the other | One bay at the start, a second bay later (section 9.1). [OPEN] O3 |
 | X3 | Piracy: "destroy their warp drive, board and take ship" | **[CANON]** no ship battles; force shields stop weapons; you disable a drive by collapsing subspace in front of the ship (the Snare), then board | Same result, canon method. Nothing is "destroyed": the drive is disabled. The game already does this (`game/core/boarding.gd`) |
 | X4 | Sword fights with personal shields | **[CANON]** shields make guns useless | These fit well: shields stop projectiles, so people fight with blades. Say so in the fiction (section 10, M6) |
@@ -38,7 +38,7 @@ The notes hold five different things. Each now has a home.
 | X7 | The slice has four crew; the full game has seven | **[CANON]** | Section 2.2 gives all seven |
 | X8 | "Haldmark at the edge" | The six slice ports are all non-Haldmark | Consistent: the slice system is a neutral crossroads on Haldmark's border (section 8.1) |
 
-> **[SUGGESTED] X9, found on review:** the minigames in section 11 (M1, M3, M5, M6) overlap scene templates already defined in `design-draft-play-structure.md` sections 8.2b, 8.2c, 8.3 and 8.4. Proposed fix: R16 in section 16.3.
+> **[Accepted] X9, found on review:** the minigames in section 11 (M1, M3, M5, M6) overlap scene templates already defined in `design-draft-play-structure.md` sections 8.2b, 8.2c, 8.3 and 8.4. Proposed fix: R16 in section 16.3.
 
 
 ---
@@ -78,7 +78,7 @@ The slice uses the first four. Names are the game's own (`design-draft-*`, `game
 | + | Jessa Reck | Mercenary | Added later | Hired force | Assassin and piracy work; strongest fighter |
 
 (The slice's four are Rauth, Teller, Kovac, Okoye.) The Captain is the eighth person aboard and is the player.
-**[OPEN] O9:** fights and boardings need a headcount. Seven crew plus Reck plus the Captain is nine. How many can fight in the sword minigame?
+**[Accepted] O9:** fights and boardings need a headcount. Seven crew plus Reck plus the Captain is nine. How many can fight in the sword minigame? **Decided (operator): it depends on the size of the ship being boarded.** A freighter or transport allows everyone; a pinnace or sloop allows a limit (a small crew size per hull class, set in `game/data` when M6 is built).
 
 ### 2.3 The ship's rooms: one list
 Three docs give three counts. They are all true at different stages; the plan is to keep them as stages of one ship.
@@ -89,7 +89,7 @@ Three docs give three counts. They are all true at different stages; the plan is
 | The game today (`game/data/rooms.json`) | 9 | Control, Chart, Keel, Mess, Bunks, Cargo Hold, Rec Room, Captain's Cabin, Signals Room (the EAR) |
 | `design-draft-spy-cases.md` §1 | 22 | The 13 of the Design Bible plus Rec Room, Captain's Cabin, Head, Brig, Sensor Room, Hygiene, Water Recycling, Life Support, Fuel Pods |
 
-**[PROPOSED] canonical plan.** The seven rooms on your deck plan are the **core ship** (the ship you start with, and the setting for the spy case). The game's extra two (Rec Room, Signals Room) are in. The 22-room list is the **full ship**: the rest of the rooms arrive as **pods** (section 9), because most of them are exactly the rooms a career needs.
+**[Accepted] canonical plan.** The seven rooms on your deck plan are the **core ship** (the ship you start with, and the setting for the spy case). The game's extra two (Rec Room, Signals Room) are in. The 22-room list is the **full ship**: the rest of the rooms arrive as **pods** (section 9), because most of them are exactly the rooms a career needs. **Decided (operator, 2026-12-17): the ship must become modular, and its outside pictures must be redone so it looks less like a submarine.** The full design is in `plan-g15-expansion.md` stage E1 (side pods; the Lung smaller than the tower; modern rooms with holograms).
 
 | Stage | Rooms |
 |---|---|
@@ -116,7 +116,7 @@ The Officers' Cabin on the paper plan becomes Rauth's cabin, with the Captain's 
 
 The existing slice map is the **System** level. The expansion adds the two levels above it. Nothing about the system map needs to change except that one of its places can be a **lane head** (3.4).
 
-### 3.2 First growth step **[PROPOSED]**
+### 3.2 First growth step **[Accepted]**
 The primer's target for the first playable slice is about 40 systems; doc 04's prototype is 300 to 400 and its release target is thousands. For planning the world, start smaller: **13 systems** (the slice system plus 12 neighbours, section 8.2), about 60 locations. It is enough to test every rule in section 4, every faction border, and every job family, and it can be hand-checked.
 
 ### 3.3 Shapes of a system **[N, extended]**
@@ -131,16 +131,16 @@ You said some systems are "a day away vertically, several days horizontally". **
 | **Dark** | No sun or a dying one (Deepfolk) | Short hops; the ship cools very fast and any light is a beacon | Silent Running and spy-work |
 | **Scatter** | Wrecks and fields with no orbit order | Odd, unequal distances | Pirate and salvage frontier |
 
-**Rule for days [PROPOSED]:** days between two places = 1 + the number of orbit bands between them (horizontal) + 1 if a sun lies between (heat cost as now) + a faction-control delay (a checkpoint adds a day for inspection). Places on the same body or moon group are 1 day apart. The slice's 2 to 4 days fits this.
+**Rule for days [Accepted]:** days between two places = 1 + the number of orbit bands between them (horizontal) + 1 if a sun lies between (heat cost as now) + a faction-control delay (a checkpoint adds a day for inspection). Places on the same body or moon group are 1 day apart. The slice's 2 to 4 days fits this.
 
 ### 3.4 Lanes between systems **[N, extended]**
-"Solar systems will link from inner planet / station." **[PROPOSED]:** each system has one to four **lane heads**: places that carry a gate or a lane dock. A lane runs from a head in one system to a head in the next, and takes 3 to 10 days (doc 04 §4.4 gives lane properties: length, heat per day, stability, age). Which place is the head decides where traffic, customs and the faction presence concentrate. Leaving the slice system, the head is probably **Haven** (the Free Ports hub), plus a Haldmark-ward head at the border.
+"Solar systems will link from inner planet / station." **[Accepted]:** each system has one to four **lane heads**: places that carry a gate or a lane dock. A lane runs from a head in one system to a head in the next, and takes 3 to 10 days (doc 04 §4.4 gives lane properties: length, heat per day, stability, age). Which place is the head decides where traffic, customs and the faction presence concentrate. Leaving the slice system, the head is probably **Haven** (the Free Ports hub), plus a Haldmark-ward head at the border.
 
 ---
 
 ## 4. Rules for building a system
 
-**The method [PROPOSED]:** a system is built from **tags**. Each location has a type (section 5). Types carry tags. Rules say which tags may share a system, which require another, and which push each other up. Rules come with a *reason*, so a rule can be audited and, if the reason fails, dropped.
+**The method [Accepted]:** a system is built from **tags**. Each location has a type (section 5). Types carry tags. Rules say which tags may share a system, which require another, and which push each other up. Rules come with a *reason*, so a rule can be audited and, if the reason fails, dropped.
 
 ### 4.1 System variables
 | Variable | Values | Effect |
@@ -156,7 +156,7 @@ You said some systems are "a day away vertically, several days horizontally". **
 | Lane heads | 1 to 4 | Where it joins the map |
 | Hooks | 0 to 3 story tags | Rumours, relic secrets, anchors |
 
-> **[SUGGESTED] R1 to R3:** the Hooks line above has no format yet. Section 16.3 proposes world tags with five prompt lists (R1), a short numeric profile per location (R2), and port quality and hazard numbers (R3).
+> **[Accepted] R1 to R3:** the Hooks line above has no format yet. Section 16.3 proposes world tags with five prompt lists (R1), a short numeric profile per location (R2), and port quality and hazard numbers (R3).
 
 
 ### 4.2 Bands, as common sense
@@ -169,20 +169,25 @@ Planetary scientists use two lines. The **habitable zone** is where liquid water
 | Cold (the frost line and beyond) | Ice moons, gas giants, belts, cold stations | Farms, open oceans |
 | Far (outer dark) | Comets, derelicts, monasteries, listening posts, relic tombs | Dense cities |
 
-### 4.3 The gas-giant and belt rule (clash X1)
-**Your rule [N]:** "if there's a gas giant, there won't be an asteroid."
-**What the science says:** in our own system the belt sits near the frost line and is usually explained as what is left when a giant (Jupiter) stops a planet forming just inside its orbit ([belts and life, arXiv](https://arxiv.org/pdf/1211.0023)). So real systems tend to *have both*. But the same work says a giant that moves inwards **scatters** its belt, and a 2022 study found systems with a habitable planet often lack a giant near the frost line, so lack a stable belt ([M-dwarf belts, arXiv](https://arxiv.org/pdf/2209.02860)). That gives an honest in-story reason for your rule:
+### 4.3 Giants and belts: real systems win (clash X1, decided)
 
-> **Rule G1 [PROPOSED]: a system has at most one "bulk extraction" body: gas giant, or main belt, or ice-moon field.** If a giant exists, it migrated and scattered the belt; if a belt exists, any giant is too far out to be on the lane map. A system with both is a **flagged anomaly** (a story anchor, such as a destroyed planet whose wreckage ringed a giant), at most one in a cluster.
+**Decision (operator, 2026-12-17):** the note "if there's a gas giant, there won't be an asteroid" and the rule G1 built on it are **declined**. Systems are made from real planetary-system data, not from that rule. A system may have a gas giant, a belt, both, or neither.
 
-### 4.4 The full rule table **[PROPOSED]**
+**Why it is safe:** in our own system the belt sits near the frost line and is usually explained as what is left when a giant (Jupiter) stops a planet forming just inside its orbit ([belts and life, arXiv](https://arxiv.org/pdf/1211.0023)), so real systems tend to have both. A giant that moved inwards can scatter its belt, and systems with a habitable planet often lack a giant near the frost line ([M-dwarf belts, arXiv](https://arxiv.org/pdf/2209.02860)); those are real cases the generator can use as flavour, not as a law.
+
+**What replaces it:**
+- The generator takes its body mix, spacing and bands from real system data: our own system's pattern and published exoplanet systems. **[TODO E2]** pick the data sources and write down which numbers are used, with links, in `tools/world/`.
+- Rule A2 (4.4) now says "follow real-system patterns", softly.
+- A gas giant keeps the fuel role (L10, gas platform); a belt keeps the ore role (L12). Both in one system is allowed and makes that system a richer, busier place.
+
+### 4.4 The full rule table **[Accepted]**
 "Reason" is the in-story or common-sense cause. "Strength" is **Hard** (never broken) or **Soft** (break it for flavour, but rarely, and mark it).
 
 **A. Physical and layout rules**
 | # | Rule | Reason | Strength |
 |---|---|---|---|
 | A1 | Bodies sit in the band that fits them (4.2) | Heat and ice | Hard |
-| A2 | One bulk-extraction body per system (G1 above) | Migration scatters belts | Hard (anomaly allowed) |
+| A2 | Body mix follows real planetary-system patterns; giants and belts may share a system (4.3) | Real systems often have both | Soft |
 | A3 | Moons only orbit giants or large worlds; stations orbit populated or mined bodies | Gravity, and stations need a customer | Hard |
 | A4 | A green, living world must be in the temperate band | Liquid water | Hard |
 | A5 | A system has 3 to 9 locations and at least one lane head | Map size | Hard |
@@ -221,11 +226,11 @@ Planetary scientists use two lines. The **habitable zone** is where liquid water
 | D2 | Wrecks appear near contested lanes and at the yard | Doc 04 §4 | Soft |
 | D3 | At most one story hook per system, except anchors | Pace | Soft |
 
-> **[SUGGESTED] R4 and R6:** the Hard rows of this table can double as the generator's deal-breaker list, with a sameness check and one signature per system (R4). Trade and war states can be timed state machines (R6). See section 16.3.
+> **[Accepted] R4 and R6:** the Hard rows of this table can double as the generator's deal-breaker list, with a sameness check and one signature per system (R4). Trade and war states can be timed state machines (R6). See section 16.3.
 
 
-### 4.5 Seeds and resets **[PROPOSED]**
-**[CANON]** a Reset returns the world to the yard attack, with details re-rolled and anchors fixed. For this expansion: **geography** (which systems, lanes, bodies) is fixed per game number; **politics, events, prices, who the spy is, who the liaison is and where parasite hosts sit** re-roll each Loop. That keeps a place recognisable from one Loop to the next, which the player's knowledge needs, while the war and the cast still change. **[OPEN] O5.**
+### 4.5 Seeds and resets **[Accepted]**
+**[CANON]** a Reset returns the world to the yard attack, with details re-rolled and anchors fixed. For this expansion: **geography** (which systems, lanes, bodies) is fixed per game number; **politics, events, prices, who the spy is, who the liaison is and where parasite hosts sit** re-roll each Loop. That keeps a place recognisable from one Loop to the next, which the player's knowledge needs, while the war and the cast still change. **[Accepted] O5.**
 
 ---
 
@@ -259,7 +264,7 @@ Each type has what it makes, what it needs, who normally holds it, what venues i
 | L22 | **Fuel and waystation** | Any | Fuel, shelter | Supplies | Anyone | Small dock | Quiet surfacing, rumours |
 | L23 | **Wrecked yard / Moon anchor** | Special | Story | n/a | n/a | Special scenes | Plot |
 
-> **[SUGGESTED] R1, R2:** the Jobs column and the types above could be computed from tags and a short numeric profile, so the rules in 4.4 become testable checks. See section 16.3.
+> **[Accepted] R1, R2:** the Jobs column and the types above could be computed from tags and a short numeric profile, so the rules in 4.4 become testable checks. See section 16.3.
 
 
 ---
@@ -302,7 +307,7 @@ The rule: **a place pays most for what its own nature makes impossible.**
 - A monastery: rare materials dear.
 - A frontier outpost: everything dear, but it saturates after one big delivery (doc 03).
 
-> **[SUGGESTED] R2:** the "dear where" rules above could be a lookup keyed on a location's profile and tags rather than prose. See section 16.3.
+> **[Accepted] R2:** the "dear where" rules above could be a lookup keyed on a location's profile and tags rather than prose. See section 16.3.
 
 
 ### 6.4 The chain, with the four loops you described **[N]**
@@ -317,23 +322,23 @@ Prices follow doc 03's formula (archetype modifier, scarcity, tech gap, tariff, 
 
 Each loop crosses at least two sovereigns so tariffs and standing matter, as the factions doc says.
 
-### 6.5 The supply check **[PROPOSED]**
+### 6.5 The supply check **[Accepted]**
 Every build checks that every good has a producer within about six lane hops of every market (doc 04 §9), and that no good is always best (the Oolite lesson noted in doc 03). A *bulk* good stays cheap and low-margin; a *valuable* good needs capital and carries risk.
 
-> **[SUGGESTED] R5, R7, R8:** supply and demand as small numbers with reach (R5), tips and a black-market contact (R7), and acceptance tests so no single good or route dominates (R8). See section 16.3.
+> **[Accepted] R5, R7, R8:** supply and demand as small numbers with reach (R5), tips and a black-market contact (R7), and acceptance tests so no single good or route dominates (R8). See section 16.3. **R7 was declined.**
 
 
 ---
 
 ## 7. Who controls what
 
-### 7.1 Three layers **[PROPOSED]**
+### 7.1 Three layers **[Accepted]**
 1. **Sovereign:** the power that owns the system (law, tariffs, fleet).
 2. **Operator:** the faction that runs a location's market or yard (Agriculture Guild, Miners' Union, Foundry Consortium, brokers). It can differ from the sovereign.
 3. **Presence:** overlays inside it (the Combine, Syndicates, Cold Choir shrines, Salvage Fleets). A system lists which are present and how strong (0 to 3).
 Plus a **security** number (0 to 5) and a **contested** flag (two powers claim it; war events and blockade jobs).
 
-### 7.2 Relations between the powers (settles a gap in `design-factions.md` §7) **[PROPOSED]**
+### 7.2 Relations between the powers (settles a gap in `design-factions.md` §7) **[Accepted]**
 A = allied, F = friendly, N = neutral, W = wary, H = hostile. The player's side first.
 
 | | Haldmark | Arc Concord | Free Ports | Meridian | Verdant | Foundry | Tidal | Dustborn | Deepfolk | Frontier | Choir |
@@ -355,18 +360,18 @@ Reading: the Arc Concord is at open war with Haldmark. The Free Ports are friend
 ### 7.3 Standing and jobs **[CANON, extended]**
 The slice already tracks standing with six trade factions and uses it for job pay and access (`design-draft-economy-careers.md` §3.6). The expansion keeps the same mechanism, adds the other powers as **bloc standing** (-5 to +5, doc 04 §11), and adds **access rules**: hostile standing closes a faction's boards and markets; a Haldmark-ward lane head asks for no papers; an Arc Concord gate does, unless you have a cover cargo.
 
-> **[SUGGESTED] R13:** Standing and Notoriety as two separate counters per trade faction, access tiers, and an optional Haldmark commission. See section 16.3.
+> **[Accepted] R13:** Standing and Notoriety as two separate counters per trade faction, access tiers, and an optional Haldmark commission. See section 16.3.
 
 
 ---
 
 ## 8. Where the slice sits, and the first thirteen systems
 
-### 8.1 The slice system, in the world **[PROPOSED]**
+### 8.1 The slice system, in the world **[Accepted]**
 - It is a **neutral crossroads on Haldmark's border**, a treaty system the Free Ports League keeps open, where six peoples trade and none rules: a Free Ports hub, a Verdant farm world, a Foundry world, a Dustborn-style mining station, a Tidal habitat, a Choir waystation. That is why six factions are in one system.
 - Its asteroid field is where the secret yard hid (the wreck on the map). The yard was Haldmark's, in a belt near a border treaty system: a good place to hide a yard.
 - Haldmark has **no port** in it, and so the Command liaison reaches the Captain through Mandate jobs, not a base.
-- It follows the rule G1: it has a belt (Rafe) and no giant on the map.
+- Its mix is one belt (Rafe) and no giant on the lane map. That is the slice's choice, not a rule (4.3).
 **Name [N, decided 2026-12-17]:** the slice system is **Grenzstern** (Border Star). The game data has no system name yet; add it when the map levels are built.
 
 ### 8.2 Twelve neighbours (working names)
@@ -394,7 +399,7 @@ Why this layout makes political sense: Haldmark is on one side (S1, S2). The Arc
 
 ## 9. Ship pods and careers
 
-### 9.1 Bays **[PROPOSED]**
+### 9.1 Bays **[Accepted]**
 The ship has **one expansion bay at the start**, and a **second bay is unlocked later** (by Renown 3 in a career, or by buying a yard conversion). This reconciles your notes: "only one ship upgrade at a time" holds at the start; "two potential pod installations" holds later. **[OPEN] O3.**
 - A pod uses a bay. A bay can be swapped at a yard (Foundry, Haldmark) for money and days. A Reset wipes pods (complete Reset, **[CANON]**).
 - Your example: a **medibay uses a bay**, so a ship with a medibay in its only bay has **no extra cargo pod** [N].
@@ -438,32 +443,32 @@ The main plot needs a short list of things the player must be able to do **[PROP
 | G4 | Reach the closed Moon relays | A blockade run or relic knowledge | Smuggler, Explorer |
 | G5 | Keep the ship under long enough (Hearth power) | Moon trust | Anyone |
 
-**No single pod clears every gate, so every career must change pods or take help.** Three ways to help **[PROPOSED]**: (a) swap the bay at a yard; (b) the second bay; (c) **Command lends a pod** for a Mandate job (Mandate jobs "ignore careers", **[CANON]**), so a pure trader can still finish, at the cost of Command's strings. Whether pure Trader or Courier should be able to finish **[OPEN] O4**.
+**No single pod clears every gate, so every career must change pods or take help.** Three ways to help **[PROPOSED]**: (a) swap the bay at a yard, or **[Accepted]** find an **abandoned asteroid station**, claim it and use it as storage (or be told where it is by Haldmark Command, which is how the rest then makes sense); (b) the second bay; (c) **Command lends a pod** for a Mandate job (Mandate jobs "ignore careers", **[CANON]**), so a pure trader can still finish, at the cost of Command's strings. Whether pure Trader or Courier should be able to finish **[OPEN] O4**.
 
-> **[SUGGESTED] R10, R14:** treat gates G1 to G5 as storylets with requirements (R10), and treat careers as bonuses, not locks (R14). See section 16.3.
+> **[Accepted] R10, R14:** treat gates G1 to G5 as storylets with requirements (R10), and treat careers as bonuses, not locks (R14). See section 16.3.
 
 
 ### 9.5 Renown without pay **[N]**
-"Save lives of slaves from slave trader. No money, just renown." **[PROPOSED]** a *Renown job* pays in standing and access: the Free-the-slaves job raises Transporter Renown and standing with the Free Ports, Verdant and the Choir and lowers it with the Syndicates and the Combine. It costs fuel and risks the ship, so the game must make sure the player is not forced into losing money on it.
+"Save lives of slaves from slave trader. No money, just renown." **[Accepted]** a *Renown job* pays in standing and access: the Free-the-slaves job raises Transporter Renown and standing with the Free Ports, Verdant and the Choir and lowers it with the Syndicates and the Combine. It costs fuel and risks the ship, so the game must make sure the player is not forced into losing money on it.
 
-> **[SUGGESTED] R13:** separate Renown and Notoriety counters, and a "dark arrival" on Silent Running to reach a black market when markets are closed, give this section's renown-without-pay answer more depth. See section 16.3.
+> **[Accepted] R13:** separate Renown and Notoriety counters, and a "dark arrival" on Silent Running to reach a black market when markets are closed, give this section's renown-without-pay answer more depth. See section 16.3.
 
 
 ### 9.6 The Haldmark handler **[N]**
-Your cafe scene: the Captain and a Haldmark officer, conspiratorial, an envelope pushed across a table. **[PROPOSED]**
+Your cafe scene: the Captain and a Haldmark officer, conspiratorial, an envelope pushed across a table. **[Accepted]**
 - A **handler relationship** with one liaison (the game's Liaison Orla Brandt, **[CANON suggested]**) develops through chat; each meeting can open a paid job (take out satellites, smuggle weapons or tech for the war effort).
 - Handler jobs run in a **cafe on a Free Port or Haldmark station** (S1, S2, S12) and always carry a decision.
 - Money from the handler is a safety net for control work: "need to earn enough money not to go broke doing control jobs" [N]. Give handler jobs a floor payment that covers fuel.
 - A liaison may be a parasite host in some Loops (**[CANON]**): the handler meetings are also where that risk lives.
 
-> **[SUGGESTED] R7, R13:** the handler's floor payment is supported by early-cash evidence from other games (R7), and an optional Haldmark commission would supply it as a state (R13). See section 16.3.
+> **[Accepted] R7, R13:** the handler's floor payment is supported by early-cash evidence from other games (R7), and an optional Haldmark commission would supply it as a state (R13). See section 16.3. **R7 was declined.**
 
 
 ---
 
 ## 10. Job families
 
-### 10.1 The atoms and the fractal **[PROPOSED]**
+### 10.1 The atoms and the fractal **[Accepted]**
 Your note: "reproduce job and trade types, remove from some systems and add in others". To do that, build every job from a few **atoms** plus a **site**:
 
 | Atom | Meaning |
@@ -489,7 +494,7 @@ Only the numbers (pay, risk, deadline, headline) change. A system's **job set** 
 ### 10.2 The triggers
 Every job starts from one of five causes: **an imbalance** (a good dear in one place, cheap in another), **a hazard** (a crash, a famine, a blockade), **a conflict** (two factions), **a secret** (someone wants it hidden) or **a handler** (Command or a patron). This keeps jobs tied to the world, as doc 03 §5.6 says of world events.
 
-> **[SUGGESTED] R9, R10:** one seeded job director could draw all five triggers (R9), and each job and gate could be a storylet record with requirements and callbacks to the Ship Log (R10). See section 16.3.
+> **[Accepted] R9, R10:** one seeded job director could draw all five triggers (R9), and each job and gate could be a storylet record with requirements and callbacks to the Ship Log (R10). See section 16.3.
 
 
 ### 10.3 The catalogue **[N, organised]**
@@ -532,7 +537,7 @@ Your listed ideas, assigned to a career, an atom, a pod and a site. "Min" is a n
 | J33 | **Unlisted jobs from gossip** [N] | Any | Varies | Varies | Nightlife | Varies | high | Heard only after a night out (10.4) |
 | J34 | Ambassador favours | Any | Varies | Varies | Embassies | Decision | mid | Standing |
 
-> **[SUGGESTED] R11, R12, R15:** write each decision moment as a template with named roles (R11), show one special option per crew member present (R12), and add a heat and fuel profile column to this catalogue (R15). See section 16.3.
+> **[Accepted] R11, R12, R15:** write each decision moment as a template with named roles (R11), show one special option per crew member present (R12), and add a heat and fuel profile column to this catalogue (R15). See section 16.3.
 
 
 ### 10.4 Night on the town **[N, planned]**
@@ -540,7 +545,7 @@ When the crew take a night in a city or station, the game rolls on what they hea
 - Crew who come along change the odds (Marsh raises morale; Okoye lowers the ambush chance; Reck finds work faster).
 - If an ambush comes, it becomes a **fight minigame (M6)**.
 
-> **[SUGGESTED] R7, R9:** a night out is also where the player finds a black-market contact (R7), and where the job director rolls its incidents (R9). See section 16.3.
+> **[Accepted] R7, R9:** a night out is also where the player finds a black-market contact (R7), and where the job director rolls its incidents (R9). See section 16.3. **R7 was declined.**
 
 
 ---
@@ -558,9 +563,9 @@ All of them follow the existing rule **[CANON]**: always skippable with a costly
 | M6 | **Blade fight and boarding** | Each side has swords and personal shields. Given the terrain, the player sets crew positions and vectors; when close the fighters swing; points for holding high ground; good fighters swing faster; the other side loses points per swing | Placing crew, setting vectors | Win by points; a crew number below full still fights | Terrain images; **cost in bays**: a medibay uses the only bay (cheaper injury repair) |
 | M7 | **Decryption** | Break a message; a stronger core shortens it | Puzzle or timing | Data gained; may alarm the sender | Core pod (P6) |
 
-Notes: M6 doubles as ship boarding [N] (boarding is already in the game as decisions; the minigame makes it richer). M6 supports the canon: shields stop guns, so it is blades. **[OPEN] O9** (how many fight).
+Notes: M6 doubles as ship boarding [N] (boarding is already in the game as decisions; the minigame makes it richer). M6 supports the canon: shields stop guns, so it is blades. **[Accepted] O9** (how many fight).
 
-> **[SUGGESTED] R16 to R19:** fold the minigames into the existing scene engine (R16); plan, preview and commit for M6 (R17); changing inspection rules for M5 (R18); elimination cards and a console puzzle for M2 and M7 (R19). See section 16.3.
+> **[Accepted] R16 to R19:** fold the minigames into the existing scene engine (R16); plan, preview and commit for M6 (R17); changing inspection rules for M5 (R18); elimination cards and a console puzzle for M2 and M7 (R19). See section 16.3.
 
 
 ---
@@ -577,7 +582,7 @@ The world has to serve the plot without forcing it **[PROPOSED]**. Needs:
 
 Once the systems and owners in section 8 are agreed, the main plot (the order of those needs) can be laid over them, as you planned.
 
-> **[SUGGESTED] Plot guard:** every suggestion in section 16 must be checked against these needs before it is adopted. Section 16.4 lists ideas from other games that were left out to protect them.
+> **[Accepted] Plot guard:** every suggestion in section 16 must be checked against these needs before it is adopted. Section 16.4 lists ideas from other games that were left out to protect them.
 
 
 ---
@@ -603,11 +608,11 @@ Once the systems and owners in section 8 are agreed, the main plot (the order of
 | O2 | Is 13 systems the right first step? | Yes, then grow |
 | O3 | One bay at the start and a second later, or two from the start? | One, then a second bay at Renown 3 (9.1) |
 | O4 | Can a pure Trader or Courier finish the game? | Yes, through Command-lent pods on Mandate jobs (9.4) |
-| O5 | Does geography stay fixed per game number, with politics re-rolling each Loop? | Yes (4.5) |
+| O5 | Does geography stay fixed per game number, with politics re-rolling each Loop? | **Decided: yes.** There is no reason to change the map between Resets (4.5) |
 | O6 | Which careers are added beyond the seven (a Prospector/Miner)? | Keep seven; mining sits under Trader/Explorer |
-| O7 | Do you want G1 treated as a hard rule or a soft one? | Hard, with one flagged anomaly per cluster |
+| O7 | ~~Treat the one-bulk-body rule as hard or soft?~~ | **Decided: the rule is declined; real system data wins (4.3)** |
 | O8 | Multi-system route planning in one command? | Later; not in the first expansion |
-| O9 | How many people fight in a boarding or sword fight? | Up to the Captain and four, chosen before |
+| O9 | How many people fight in a boarding or sword fight? | **Decided: set by the size of the boarded ship** (all aboard for a freighter or transport; a limit for a pinnace or sloop) |
 | O10 | Slave-rescue, assassination and piracy: what content line is acceptable? | Keep consequences visible; no graphic content (the tone is "16+") |
 | O11 | Does the Combine have non-enemy work? | Yes: commercial jobs on neutral systems, with inspection |
 | O12 | Does the war front move during play (blockade after a point)? | Yes, as in doc 04 §5.4 and your earlier notes |
@@ -741,16 +746,16 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
 | L4 Garden world (empty) | Garden with population zero (no Traveller equivalent; keep it as your own category) |
 
 - **Do not copy numbers.** The Traveller page I read did not include the price-modifier tables, so derive Test Depth's from your own section 6.3.
-- **Gas giants:** in Traveller a system lacks a gas giant only on a 2d6 roll of 10 or more (about one in six), because giants are fuel sources ([Traveller SRD](https://www.traveller-srd.com/core-rules/world-creation/)). Your rule G1 deliberately goes the other way; that is fine, but L10 (gas platform) should keep the fuel role Traveller gives giants.
+- **Gas giants:** in Traveller a system lacks a gas giant only on a 2d6 roll of 10 or more (about one in six), because giants are fuel sources ([Traveller SRD](https://www.traveller-srd.com/core-rules/world-creation/)). With rule G1 declined (4.3), Test Depth can follow the same pattern: giants are common and L10 (gas platform) keeps the fuel role.
 - **Cost:** M. **Canon risk:** none (4.4 stays as the rules; the profile is how they are tested). **Filter:** F4. **Recommend:** Try, as part of step 3 of section 15.
 
-**R3. Port quality, hazard and zones as plain numbers [SUGGESTED]**
+**R3. Port quality, hazard and zones as plain numbers [Accepted]**
 - **Port quality.** Traveller rates starports from A (best) to E, with X for none; the class changes supplier-finding odds (+6 for class A, +4 for B, +2 for C) ([Traveller SRD, trade](https://www.traveller-srd.com/core-rules/trade/)). Add **Port quality 0 to 5** to 4.1, separate from Security: it sets repair and upgrade availability (a bay swap needs 4 or more), fuel quality, mooring price and how quickly a contact can be found (R7).
 - **Hazard.** In Starsector a planet's hazard rating directly multiplies monthly upkeep costs ([Starsector wiki](https://starsector.fandom.com/wiki/Colony)). One **Hazard multiplier** per location (hot and far bands high, temperate low) would scale mooring, repair and fuel costs, and fit your existing heat bands (4.2).
 - **Bases and zones.** Traveller marks worlds with Naval, Scout, Research, Consulate and Pirate bases, and with Amber (be careful) or Red (travel forbidden) zones ([Traveller SRD](https://www.traveller-srd.com/core-rules/world-creation/)). Your types already cover most bases (L9, L22, L13, L17). The Consulate is a useful model for the ambassador favours (J34). Amber and Red could be a cheap way to flag quarantine, blockade and closed-relay systems on the map.
 - **Cost:** S. **Canon risk:** none. **Filter:** F1 (hazard ties into heat). **Recommend:** Adopt port quality and hazard; Try zones.
 
-**R4. Generator guardrails: signatures, deal-breakers and a sameness check [SUGGESTED]**
+**R4. Generator guardrails: signatures, deal-breakers and a sameness check [Accepted]**
 - **The risk:** Kate Compton calls it the "10,000 bowls of oatmeal" problem: a generator can make huge numbers of mathematically different results that a player sees as the same. She separates content that merely feels unlike the last item from content that is memorable, notes that not everything needs to be memorable, advises listing desirable properties and **deal-breakers**, and points out that tile-based methods work because the tiles are pre-authored ([Compton](https://www.galaxykate.com/buildagenerator-kcompton.pdf)).
 - **Why it matters here:** geography is fixed per game number (4.5), so players will learn the 13 systems. Each needs to be recognisable, and knowledge of them is progression (F5).
 - **Suggestion:**
@@ -761,20 +766,21 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
 
 #### B. Economy (section 6)
 
-**R5. Supply and demand as small numbers with reach [SUGGESTED]**
+**R5. Supply and demand as small numbers with reach [Accepted]**
 - **What Starsector does (2017 developer post):** supply and demand sit on an abstract scale topping out around 10; a source meets demand up to its supply value without being used up; shipping capacity limits each transaction; markets supply each other when the distance is within their combined reach; unmet demand means higher prices and surplus means lower; waystations extend reach; the calculation settles quickly ([Fractal Softworks](https://fractalsoftworks.com/2017/09/19/economy-outposts/)).
 - **Suggestion:** give each location a supply and a demand number (0 to 10) per good, taken from the make-and-need tables in 5 and 6.2. Lane heads carry a reach in days. Price is the doc 03 formula plus a term for unmet demand or surplus. The supply check in 6.5 becomes the same calculation.
 - **Benefits:** the player can be told why a price is high ("demand 6, local supply 1, nearest supplier two jumps away"); blockade and strike jobs have visible weak points to attack; L22 waystations map directly to Starsector's waystations; the headless simulation stays fast.
 - **Caution:** the post dates from 2017 and the game has changed since; take the shape, not the numbers. **Cost:** M. **Canon risk:** none. **Recommend:** Try inside the 6.5 simulation before committing.
 
-**R6. Trade and war states as timed state machines [SUGGESTED]**
+**R6. Trade and war states as timed state machines [Accepted]**
 - **What Elite Dangerous does:** economic states (Boom, Bust, Investment, Famine, Outbreak, Drought, Infrastructure Failure) and security states (Civil Liberty, Civil Unrest, Lockdown, Pirate Attack and others) change the missions on offer and market behaviour. States can be pending, active or recovering, with their own triggers, durations, priorities and cooldowns, applied at a daily update ([Elite Dangerous Field Manual](https://edfieldmanual.com/wiki/Background_Simulation)).
 - **Suggestion:** define every state in 4.1's Trade state list (peace, famine, strike, blockade, plague, war surge, harvest) as one record: trigger, duration in days, recovery period, cooldown, job set changes, price changes and a news headline. Run them at the game's day tick. Seed them per Loop so they re-roll with politics, as 4.5 already says.
 - **War as a timed state.** In Starsector, wars last six months to a year, and a commissioned player's standing with the other side returns to its earlier value minus 20 afterwards ([Starsector wiki](https://starsector.fandom.com/wiki/Factions)). Treat the front (C7, O12) the same way: contested systems have a start and an end, and the canon blockade event overrides the timer.
 - **Do not copy** Elite's shared, multiplayer scale: there the whole player community moves faction influence. Here the player is one ship, so a delivery should change one market's state a little, never a faction's fate.
 - **Cost:** M. **Canon risk:** none. **Filter:** F5. **Recommend:** Adopt.
 
-**R7. Finding suppliers, tips and a black-market contact [SUGGESTED]**
+**R7. Finding suppliers, tips and a black-market contact [Declined]**
+- **Declined by the operator, 2026-12-17.** No tips system and no black-market contact. Contraband is not gated behind a found contact; the nightlife and informant uses stay as in 10.4 without it. The early-cash question for pure Traders is handled by the handler's floor payment (9.6) alone. The evidence below is kept for the record.
 - **What other games do:** in Traveller, finding an ordinary supplier takes 1 to 6 days and the starport class modifies the roll; a black-market supplier needs a different skill (Streetwise); repeated searches in a month are penalised ([Traveller SRD, trade](https://www.traveller-srd.com/core-rules/trade/)). Sunless Skies ports offer **Bargains** and **Prospects**, and the review notes that trading is how a new player affords the fuel and supplies for story quests, and that the game does not allow bargaining en masse ([TechRaptor](https://techraptor.net/gaming/reviews/sunless-skies-review-hello-again-delicious-friend)). In Space Rangers 2, news, trader tips and officials help find opportunities, and a profitable route can stop paying as supply and demand move ([RPG Codex](https://rpgcodex.net/content.php?id=126)).
 - **Suggestion:**
   1. A **Tip** is a small card: good, from, to, expiry day, source (crew member, handler, bar, news) and reliability. A market lets the player act on only a few per visit.
@@ -782,7 +788,7 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
   3. This supports the handler's **floor payment** (9.6): the economy simulation in `design-draft-economy-careers.md` found jobs-only players in debt in 16% of runs, and Sunless Skies shows the same early cash squeeze.
 - **Cost:** S to M. **Canon risk:** none. **Filter:** F2 (the crew member who supplied the tip), F3. **Recommend:** Adopt.
 
-**R8. Acceptance tests for the economy [SUGGESTED]**
+**R8. Acceptance tests for the economy [Accepted]**
 - **What went wrong in Oolite:** in the vanilla trade model a few goods dominate profits; community proposals try to vary both price and availability to cut "milk runs"; one proposed model let prices drift towards zero while quantities stayed fixed ([Elite Wiki: Economics](https://wiki.alioth.net/index.php/Economics)). The same page argues that basic food is mostly made locally, so traded food is really specialty or luxury food, which matches your split of staples and fresh produce (6.1).
 - **Suggestion:** turn the "no good is always best" line in 6.5 into automatic tests for the headless simulation. All numbers are **placeholders**:
   - No good is the best pick on more than about 25% of days.
@@ -794,7 +800,7 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
 
 #### C. Jobs, careers and pacing (sections 9 and 10)
 
-**R9. A job director that paces trouble [SUGGESTED]**
+**R9. A job director that paces trouble [Accepted]**
 - **What RimWorld does:** an event director chooses incidents from a weighted pool and paces them. In one analysis of its code, three presets differ mainly in timing: a 10.6-day cycle with 1 or 2 major threats, a 16-day cycle with exactly one major threat in 8 "on" days followed by 8 quiet days, and a random roll with a mean gap of 1.35 days that forces a major threat after 13 quiet days. The threat budget comes from the colony's wealth and population, is eased by a starting factor (0.7 for the first 10 days, rising to 1.0 by day 40) and by an adaptation factor that falls after colonists are downed. The pool also contains positive incidents ([Game Design Lab analysis](https://teemo.dev/game-design/rimworld/systems/the-ai-storyteller/)). Numbers may differ by game version.
 - **Suggestion for Test Depth:** the job board, the night-on-the-town rolls (10.4), debt collectors, assassins, inspections and ship faults are all the same kind of thing: incidents. Let one seeded director draw them.
   - **Budget** from ship wealth (cargo and pods), debt, crew condition and the Pursuit or Attention meter.
@@ -804,9 +810,9 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
   - **Mandatory beats** from the plot stay outside the director (play-structure doc, section 6).
   - **Determinism:** output must stay a function of seed, Loop and day, as the tech doc requires.
 - **Placeholder presets to playtest:** Steady (fixed cycle), Wild (random with a forced trouble after N quiet days). Offer a choice only if playtests show players want one.
-- **Cost:** M. **Canon risk:** low. **Filter:** F1, F5. **Recommend:** Adopt.
+- **Cost:** M. **Canon risk:** low. **Filter:** F1, F5. **Recommend:** Adopt. **Operator note:** there should be more ship events than the water recycler: a micro-meteoroid can strike the array, the warp engine can develop harmonics, and so on. They go in the director's pool as faults tied to the ship's parts (plan-g15 stage E5).
 
-**R10. Jobs and gates as storylets with qualities, plus callbacks [SUGGESTED]**
+**R10. Jobs and gates as storylets with qualities, plus callbacks [Accepted]**
 - **What Fallen London does:** a storylet is a short piece of text with choices and outcomes, unlocked when the player's **qualities** (numbers for skills, items and story progress) meet its requirements. An "accuse the murderer" storylet can stay locked until the player holds three clues in any order. Content can be added later with limited effect on the rest, and special **callback** branches appear when the player holds something from an earlier story. The pitfalls are an overwhelming list when too much is available, and manual bookkeeping for long arcs ([Emily Short](https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/)).
 - **Why it fits:** your gates G1 to G5 (9.4), career Renown, standing, installed pods, crew present and Ship Log entries are all qualities already. A job is a storylet.
 - **Suggestion:**
@@ -816,19 +822,19 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
   4. Keep the list of core qualities short, about a dozen (my estimate), or the bookkeeping grows faster than the content.
 - **Cost:** M. **Canon risk:** none. **Filter:** F5, F4. **Recommend:** Adopt.
 
-**R11. Cast crew into roles, and budget the writing [SUGGESTED]**
+**R11. Cast crew into roles, and budget the writing [Accepted]**
 - **What Wildermyth does:** when a situation calls for a story, the game searches a database of hand-written events that fit, then picks one at random. Events have roles (Party, Hero, Foe, Volunteer, Hook and so on). Branching events are awkward, so most stories centre on one choice, and the wiki suggests counts per event type, for example 12 to 20 scouting events per game ([Wildermyth wiki](https://www.wildermyth.com/wiki/Event_Types)).
 - **What FTL learned:** its early build had 7 events, and the developers found that even about 15,000 words was not enough text, so they hired a writer ([FTL postmortem](https://gameindustrylibrary.com/documents/ftl-faster-than-light-postmortem-designing-without-a-pitch)).
 - **Suggestion:** write each career's decision moment (the table in `design-draft-economy-careers.md` section 3.3) as a template with named roles (Lead, Witness, Mark, Liaison, Rival), cast from whoever is aboard and wherever the ship is. Keep one choice per template and the three outcome tiers (Clean, Costly, Bad) of the scene engine. For scale: 7 careers with 4 moments each is 28 templates before variants (my example). Count the real total after step 6 of section 15 and check it against the writing budget in the tech doc.
 - **Cost:** L. **Canon risk:** none. **Filter:** F2, F4. **Recommend:** Adopt.
 
-**R12. Crew-gated options on every decision [SUGGESTED]**
+**R12. Crew-gated options on every decision [Accepted]**
 - **What other games do:** in Star Traders: Frontiers crew talents change how shipboard events resolve: a skilled doctor reduces losses from a virus, reliable engineers prevent fires ([Rock Paper Shotgun](https://www.rockpapershotgun.com/star-traders-frontiers-review)).
 - **Suggestion:** each decision moment may show one special option per crew member present, as a chip carrying the crew member's name (for example Vass, Okoye). If that person is absent or injured, the option is hidden, or shown greyed with a hint ("Vass would know"). The crew then matter in play, not only on the roster.
 - **Spy rule:** an option offered by the spy leaves a trace under the case rules (play-structure 9.2); it is never a scripted betrayal, which the Design Bible already warns against.
 - **Cost:** S. **Canon risk:** none. **Filter:** F2, F3. **Recommend:** Adopt.
 
-**R13. Renown and Notoriety, dark arrival, and an optional commission [SUGGESTED]**
+**R13. Renown and Notoriety, dark arrival, and an optional commission [Accepted]**
 - **What New Vegas does:** each faction tracks **Fame** and **Infamy** separately; they combine into labels (for example a high-fame, high-infamy player is a "Wild Child" and not simply liked or hated). Actions are worth 1, 2, 4, 7 or 12 points, points cannot be removed but only offset, and thresholds differ by faction. Reputation changes access, prices, hostility and whether companions stay; a disguise can mask reputation with the major factions ([Fallout wiki](https://fallout.wiki/wiki/Fallout:_New_Vegas_Reputation)).
 - **What Starsector does:** standing runs in tiers from Vengeful (-75) to Cooperative (75). At Inhospitable (-25) a faction's markets will not let you dock, but you can still reach the black market by sneaking in with the transponder off. A **commission** gives a stipend, access to military markets and a standing bounty, and makes the faction's enemies hostile up to a cap; resigning partly restores the damage ([Starsector wiki](https://starsector.fandom.com/wiki/Factions)).
 - **Suggestions:**
@@ -838,12 +844,12 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
   4. **Optional Haldmark commission** (a state, not a new system): a Mandate stipend and yard access in exchange for capped hostility with the Arc Concord, reverting when the front moves. It would supply the floor payment of 9.6 and part of the renown-without-pay answer to X5. Mandate jobs still ignore careers.
 - **Cost:** M. **Canon risk:** low (the commission is optional). **Filter:** F1, F5. **Recommend:** Adopt 1 and 2; Try 3 and 4.
 
-**R14. Careers as soft specialisations [SUGGESTED]**
+**R14. Careers as soft specialisations [Accepted]**
 - **What other games do:** in Star Traders: Frontiers a captain's specialisation makes activities easier but does not prevent other careers ([Rock Paper Shotgun](https://www.rockpapershotgun.com/star-traders-frontiers-review)). Space Rangers 2 offers 5 starting classes (Fighter, Mercenary, Merchant, Corsair, Pirate) that shape starting ship, money and relations with other races; quest results can shift relations between races, sometimes unexpectedly ([RPG Codex](https://rpgcodex.net/content.php?id=126)).
 - **Suggestion:** when answering O4 and O6, treat the seven careers as bonuses (board weighting, pay, access) and not as locks. Plot gating then comes only from pods, crew and knowledge (9.4), which is what the table already says. Let a job outcome ripple to a second faction not named in the brief, but only where the crew warning rule (3.6) can announce it first.
 - **Cost:** S. **Canon risk:** none. **Filter:** F2. **Recommend:** Adopt.
 
-**R15. A heat and fuel profile for every job [SUGGESTED, original idea]**
+**R15. A heat and fuel profile for every job [Accepted, original idea]**
 - **The gap:** the job catalogue (10.3) lists career, atom, pod, minigame, pay and consequence, but not what each job costs in **heat**, the game's clock. Sunless Skies makes every trip spend Fuel, Supplies, Terror and Hull ([TechRaptor](https://techraptor.net/gaming/reviews/sunless-skies-review-hello-again-delicious-friend)); the Test Depth equivalent is heat, fuel and gas, morale and hull.
 - **Suggestion:** add columns to 10.3: days under, surfacing needed (and the site quality required), flare risk, and what a hunter or the Ship Mind can read afterwards. For example, J16 (tracking a ship while under) is long under with low flare, J17 (satellite sabotage) is a short, loud flare, J15 (decryption) is a power draw. This makes a Trader's run feel different from a Spy's run even when both are "haul and fetch".
 - **Lesson to carry over:** the same review notes that Terror is easy to manage at low levels but much harder to bring down once it is high. Check that no Test Depth meter (heat, morale, Pursuit) can spiral with no recovery route, which fits the soft-failure rule in the play-structure doc.
@@ -851,22 +857,22 @@ Each suggestion below lists its score (for example F1, F2, F5). An idea that sco
 
 #### D. Minigames (section 11)
 
-**R16. Fold the minigames into the existing scene engine [SUGGESTED, original idea]**
+**R16. Fold the minigames into the existing scene engine [Accepted, original idea]**
 - **The overlap:** `design-draft-play-structure.md` sections 7 and 8 already define one scene engine (ticks, stations, meters, orders, outcome tiers, always pausable, odds as bands) with templates for Silent Running, the Strike, the Snare, the Jump Dance, the Fix and the Boarding. In this document M1 (tracking and surfacing) overlaps the Jump Dance and Snare; M3 (wreck rescue and raid) overlaps the Fix and the Boarding; M5 (inspection) overlaps the Stand-off; M6 (blade fight) overlaps the Boarding party ("fought by decisions, never by a shooting screen"). I count this as clash **X9**.
 - **Suggestion:** build M1, M3, M5 and M6 as new presets of the existing templates. Only M2 (Shadowing), M4 (Planetfall) and M7 (Decryption) need new designs. Settle one question: M1 and M4 describe "holding a marker in a frame", which is real-time input, while the scene engine is turn-based and pausable. Either make them tick-based or mark them as the only real-time exceptions, each with a skip.
 - **Cost:** saves M to L. **Canon risk:** none; it enforces the skippable rule. **Recommend:** Adopt.
 
-**R17. M6: plan, preview, commit [SUGGESTED]**
+**R17. M6: plan, preview, commit [Accepted]**
 - **What Frozen Synapse does:** players plan orders for each unit (waypoints, facing, stance, speed) at their leisure, can simulate the projected outcome, then commit; all sides resolve together in about 5 simulated seconds, deterministically, and the player can review the result ([Wikipedia](https://en.wikipedia.org/wiki/Frozen_Synapse)).
 - **Suggestion:** M6 already has crew placement and vectors. Add a **preview** against the opponent's current positions, then commit, then resolve into a short text log and a simple top-down diagram (no animation needed). The preview band is the odds band, which keeps the "odds shown as bands" rule honest and keeps results reproducible from the seed. Keep the headcount small, as the O9 recommendation of the Captain plus four does.
 - **Cost:** M. **Canon risk:** none (shields stop guns, so it is blades). **Filter:** F2. **Recommend:** Try.
 
-**R18. M5: inspection with changing rules [SUGGESTED]**
+**R18. M5: inspection with changing rules [Accepted]**
 - **What Papers, Please does:** the day loop is checking documents against the rules, stamping, and being paid per correct decision and fined for errors; the rules change as days pass (new entry tickets on Day 3, identity supplements on Day 13), so a routine task keeps demanding attention and carries moral weight ([Game Studies](https://www.gamestudies.org/1701/articles/morrissette/index.html)).
 - **Suggestion:** each border or customs lane head posts one or two current rules, driven by its state (R6): for example "medicine needs a Verdant seal this week". The player checks the manifest and papers against them; a mistake costs a fine, and a mercy option (hide a refugee, let a minor fault pass) costs standing or Exposure. Skippable at a guaranteed cost, as the canon requires.
 - **Cost:** M. **Canon risk:** none; keep it non-graphic (16+). **Filter:** F1, F3. **Recommend:** Try.
 
-**R19. M2 and M7: elimination cards and console puzzles [SUGGESTED]**
+**R19. M2 and M7: elimination cards and console puzzles [Accepted]**
 - **What Star Traders does:** spying and planetary exploration use a card minigame in which outcome cards are removed one by one until one remains, and crew talents improve the odds ([Rock Paper Shotgun](https://www.rockpapershotgun.com/star-traders-frontiers-review)). Hacknet is a terminal-based hacking game ([Steam](https://store.steampowered.com/app/365450/Hacknet/)).
 - **Suggestion:** use an **elimination deck** as one cheap template for Shadowing (M2), decryption (M7) and tomb survey (J10). It works with a still image and text, takes seconds, uses crew talents, and shows odds as bands by counting good and bad cards. As a second option for M7, make decryption a console puzzle (find the pattern in an intercepted transmission), since the game already has a console on every page.
 - **Cost:** S to M. **Canon risk:** none. **Filter:** F2, F3. **Recommend:** Try.
@@ -894,7 +900,7 @@ These are common in the games above and would cut against what is unique about T
 | O15 | One fixed job-director pacing for Loop 1, or selectable presets (R9)? | One fixed pacing; add presets only if playtests ask for them |
 | O16 | Split Standing and Notoriety for all six trade factions (R13)? | Yes |
 | O17 | Haldmark commission as an optional state (R13)? | Decide after O4; try it as a playtest scenario |
-| O18 | Contraband bought only through a found contact (R7)? | Yes: nightlife or a pirate hold supplies the contact |
+| O18 | ~~Contraband bought only through a found contact (R7)?~~ | **Declined with R7** |
 | O19 | Merge M1, M3, M5, M6 into the scene engine, and settle the real-time question (R16)? | Yes; make the two "hold in frame" minigames tick-based or mark them as skippable exceptions |
 | O20 | How many decision templates does the writing budget allow (R11)? | Count after step 6; do not decide before |
 

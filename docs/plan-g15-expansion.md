@@ -1,0 +1,184 @@
+# G15: the expansion plan (Grenzstern, more systems, the modular ship)
+
+**Librarian type:** plan
+**Status:** written 2026-12-17. Stage E0 is built (tests below). E1 is started (written spec; no pictures made). Everything else waits.
+**Design reference:** `design-systems-expansion.md` (the accepted design; this file is how to build it, in order). Follows `staged_implementation.md` (prototype, dry run, test, copy, release; one stage at a time, sign-off between).
+
+## Rules for the whole plan
+
+1. **No change to how the game plays before the playtest.** Stages marked **DATA** or **SPEC** change no play and add no saved fields. Stages marked **AFTER PLAYTEST** change play and wait for the operator's go-ahead.
+2. **One stage at a time**, each with its own tests; the full suite must pass before the next starts.
+3. **Pictures cost the operator's Hugging Face credits.** Nothing is generated without a yes (counts are given in E1).
+4. **Credits stay complete** (`game/data/credits.json`): any new model or tool is added in the same change.
+5. **Canon wins** (`design-findings-v0.3.md`): no ship battles, shields stop guns, Resets re-roll politics and not the map, the game owns the facts.
+6. Decisions already made by the operator (2026-12-17): the slice system is **Grenzstern**; the one-bulk-body rule is **declined** (real system data wins); R7 (tips and a contraband contact) is **declined**; the map does **not** change between Resets (O5); boarding headcount depends on the boarded ship's size (O9); the ship becomes modular and looks less like a submarine; more ship faults than the recycler; an abandoned asteroid station can be claimed as storage.
+
+## Stage table
+
+| Stage | What | Kind | Gate | State |
+|---|---|---|---|---|
+| E0 | Grenzstern as data (`systems.json`, map spots from data) | DATA | none | **built** |
+| E1 | The modular ship: written spec, picture plan, room text | SPEC, then pictures | pictures need a yes | **spec written** |
+| E2 | World builder and validator in `tools/world/` (real system data) | TOOL, no game code | none | to do |
+| E3 | Grenzstern's other data moved out of code (travel, rules names) | DATA | after E0 | to do |
+| E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | **after playtest** | waiting |
+| E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | **after playtest** | waiting |
+| E6 | Systems S2 to S12 as data, from the builder | DATA | after E4 | waiting |
+| E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
+| E8 | Jobs as storylets; crew-gated options; heat and fuel columns | PLAY | after E5 | waiting |
+| E9 | Minigames folded into the scene engine; boarding limit by hull | PLAY | after E8 | waiting |
+| E10 | Pictures for each system (tiered) | ART | needs a yes per run | waiting |
+
+---
+
+## E0: Grenzstern as data (built, 2026-12-17)
+
+**Why:** the slice system's name and its map positions were constants in code (`map_view.gd` `SPOTS` and `WRECK`). More systems need them as data. This moves them with no change to play.
+
+**Done:**
+- [x] `game/data/systems.json`: id `grenzstern`, name "Grenzstern", meaning "Border Star", sovereign, its six ports, the wreck's map place, each port's map place.
+- [x] `core/game_data.gd` loads it; `home_system()`; `spots` and `wreck` read from it; checks: every port is in exactly one system, every map spot is one of its ports, and every port has a spot.
+- [x] `ui/map_view.gd` reads `data.spots` and `data.wreck` (the constants are gone).
+- [x] Tests: `tests/run.gd` (the system is Grenzstern, every port has a place, two bad-data cases are refused); `tests/ui.gd` uses `view.data.spots`.
+- Not saved, not in the save file (no version bump). Player-facing text is unchanged: the game does not yet say "Grenzstern" on screen.
+
+**To do later (E3):**
+- [ ] Move the leg times (`travel.json`) and the names in `rules.json` (`start_port`, `sun_routes`, `repay_at`, the repair port) under the system they belong to, so a second system can have its own.
+- [ ] Show "Grenzstern" on the map page and in the credits-style first page once a second system exists (a one-system label is noise).
+
+---
+
+## E1: the modular ship
+
+### The operator's asks
+1. The ship must be **modular**: a core hull with **side pods** (maybe other mounts), so pods change what the ship looks like and what it can do.
+2. Redo the outside pictures so it **looks less like a submarine**.
+3. The **Lung** (heat radiator and vent) must be **smaller than the tower**.
+4. **Modernise the rooms**: the Chart Room gets a **holographic 3D map**; the **Officers' Mess** gets a **holographic computer screen**; "things like that" elsewhere.
+
+**Confirmed by the operator (2026-12-17):** a holographic map in the map room (the Chart Room, `images/rooms/chart.webp`) and a holographic **computer screen** in the Officers' Mess (the tab, `plan-g4-mess.md`; its room is the Mess, `images/rooms/mess.webp`).
+
+### Written ship spec (for review; nothing drawn yet)
+
+**Core hull (the ship you start with, the seven core rooms):**
+- A long **faceted spine hull**, not a round riveted tube: flat panels, a broad dorsal plate, a recessed keel channel carrying the drive. No deck rails, no wooden deck, no Second World War look.
+- The **tower** stays as the ship's recognisable top feature (the Control Room's windows), but is **lower and blockier**, a command spar and not a periscope tower, with the dish and masts (the EAR) kept on or beside it.
+- The **Lung** is a compact **radiator block** (folded heat fins that open when venting), **clearly lower and smaller than the tower**, set beside it on the dorsal plate. When the ship surfaces to vent, the fins show open (a second picture state).
+- **Engines** at the stern: keep the small pale-blue ion engines. The drive tube in the keel stays (G11).
+- **Matte dark hull, amber windows, red accents** stay, so the ship is still the same ship.
+
+**Side pods (the modular part):**
+- **Hardpoints**: one on each side of the hull amidships, port and starboard, plus a ventral and a dorsal mount reserved for later. The ship starts with **one pod bay in use** and gets **the second later** (design section 9.1).
+- A **pod** is a boxy module that clamps to a hardpoint. Pod kinds follow the design (P1 to P10: cargo, medical, lab, decryption, antenna, skimmer, berths, and so on). Each has its own silhouette and one colour tag so the player can tell them apart at a glance.
+- The ship's picture is **built from layers**: the core hull picture, a pod cut-out on each used hardpoint, and the radiator open or shut. This uses the cut-out method already in use (`images/ship/cutout-*.png`), so a pod is drawn once and placed many times.
+- **Why layers:** with nine or more pod types and two bays, drawing every combination would be dozens of pictures. Layers need one picture per pod per view.
+
+**Rooms, modernised (text first, then pictures):**
+
+| Room | Change |
+|---|---|
+| Chart Room | A **holographic 3D map** over a table: a projected lane map with the ship's place and the lanes; replaces the paper lane charts and the chart table. |
+| Officers' Mess | A **holographic computer screen** (a floating display the officers work at) for the duty roster and the plot files, instead of the wall roster. |
+| Control Room | Flat holographic panels and the same console; the intercom stays. |
+| Signals Room | A holographic waterfall of the EAR's signals. |
+| Keel | A cleaner drive core readout; keep the heat sensor and the drive-log cartridges (they are clues). |
+| Other rooms | Small touches only (lights, wall screens). No change to what clues are in them. |
+
+**Clue safety (check before changing any room text):** `game/data/rooms.json` lists physical things in each room ("the paper lane charts", "the chart table", "the duty roster on the wall"). Searched `spy_case.json`, `narration.json`, `life.json`, `ship_voice.json` and the tests on 2026-12-17: only `rooms.json` itself uses these words. So the room text can change freely. **If a clue or test starts using such an object, change both together.**
+
+### Pictures this would redo (count, for a yes or no)
+
+| Group | Files now | Needed |
+|---|---|---|
+| Ship master and views (top, bottom, front, left, right, rear) | 6 | 6 (core hull, shown with pods optional) |
+| Ship cut-outs (front, right, rear) | 3 | 3 |
+| Pod cut-outs (new): up to 10 pod kinds × side view | 0 | about 10, more if front and rear views are wanted |
+| Radiator open state (new) | 0 | 1 to 3 |
+| Ship at each port (`images/ship-at/`) | 7 | 7 (rebuilt by compositing, no new model run if the cut-outs are good) |
+| Voyage and departing pictures that show the ship | composites of cut-outs and 6 backdrops | rebuilt by compositing |
+| Rooms: Chart Room, Officers' Mess (the Mess), Control, Signals | 4 of 9 | 4 (the other 5 optional) |
+| Events pictures that show the ship (to check which of 15) | up to 15 | to be counted |
+
+So the real model work is about **6 ship views + about 10 pods + the radiator + 4 rooms, around 20 to 25 new pictures**, then compositing for the rest. That is a larger run than any so far, so it is split in two (see to-do). **Nothing is run until the operator says yes.**
+
+### To do (E1)
+- [x] Write this spec and the picture count.
+- [x] Mark `design-image-prompts.md` as superseded for the ship (a note, not a rewrite).
+- [ ] **Operator:** review the spec: tower and Lung shapes, pod look, which other rooms get holograms, yes or no to starting pictures.
+- [ ] Write the new ship prompt (no submarine words: no "conning tower", "riveted", "submarine"; use "faceted", "command spar", "radiator block") and one test picture; check against the Lung-smaller-than-tower rule. **Needs a yes.**
+- [ ] If approved: make the six views and three cut-outs, then the pods, then composite the ship-at and voyage pictures. **Needs a yes for each run; ask with the count.**
+- [ ] Change `rooms.json` text for the Chart Room and the Mess ("holographic map", "holographic screen") with the new pictures; the ship-voice and narration text that mentions "chart table" or "paper" (none found today).
+- [ ] The deck plan and the Ship map tab (`playtest/d8-ship-map.svg`, the in-game deck plan) show where pods attach. **AFTER PLAYTEST** (changes the page).
+- [ ] The game does not use pods until E5; until then the ship picture is the core hull only.
+
+---
+
+## E2: world builder and validator (`tools/world/`)
+
+Modelled on `tools/money-sim/`: a design tool, not game code.
+
+**Why:** the design has 13 systems with rules that can be checked (design 4.4, 6.5, R4 and R8). Writing them by hand invites mistakes; a tool can build, check and report.
+
+**To do:**
+- [ ] Choose and record the **real system data** the builder follows: our own system's layout and a published list of exoplanet systems (design 4.3). Write down which numbers are used, with links. Check each licence (data from NASA's Exoplanet Archive is public; record it in `music/LICENSES.md`-style notes under `tools/world/`).
+- [ ] The location catalogue (L1 to L23) as data: what each makes, needs and who holds it.
+- [ ] A validator that reads the systems and reports every Hard rule (design 4.4) it breaks, the supply check (every good has a producer within about six hops of every market), the sameness check (R4; the thresholds are placeholders), and the economy acceptance tests (R8).
+- [ ] Output a readable report, as `money-sim` does.
+- [ ] A dry run on Grenzstern (E0 data) first: it should pass, since the slice is the reference.
+
+---
+
+## E3: Grenzstern's remaining constants as data
+
+See E0 "To do later". Same rule: no change to play, same number of checks.
+
+---
+
+## E4: Halden Gate by hand, rerun the money simulation (AFTER PLAYTEST)
+
+- [ ] Add the second system by hand (design section 8, S1 Halden Gate: Haldmark, a fortress and yard, Mandate jobs, refugees).
+- [ ] Add its lane to Grenzstern and the first "system" level on the map (design section 13: cluster, system, location).
+- [ ] Rerun `tools/money-sim` with two systems; check the early-cash result (jobs-only players were in debt in 16% of runs).
+- [ ] New credits lines if anything new is used.
+
+---
+
+## E5: pods, bays, the asteroid store, ship faults (AFTER PLAYTEST)
+
+- [ ] **Bays and pods** as game rules (design 9.1, 9.2): one bay at the start, a second later; the cargo pod first; Command may lend a pod on a Mandate job.
+- [ ] **Abandoned asteroid station** (operator, 2026-12-17): the crew can find an abandoned station, claim it and use it as storage; or Haldmark Command can tell the Captain where it is. Needs a map place, a claim job, and storage rules (what is stored, what a Reset does: it is wiped like everything else).
+- [ ] **Ship faults** (operator, 2026-12-17): more than the water recycler. First set: a micro-meteoroid strike on the array, harmonics in the warp engine, a radiator fin stuck (the Lung), a pod coupling fault. Each is a record: trigger, which room or part, what the crew can see, a cheap fix and a costly fix, and what it does to heat. They go in the job director's pool (design R9).
+- [ ] **Job director** (design R9): one seeded director for incidents, with a gentle start in Loop 1.
+- [ ] A new save version, with a test that old saves still load or are refused with a clear message.
+
+---
+
+## E6 to E10 (waiting; each gets its own short plan when it starts)
+
+- **E6:** systems S2 to S12 as data, built by the E2 tool, then hand-checked. Each system gets one hand-written signature (R4).
+- **E7:** Standing and Notoriety as two counters per trade faction, dark arrival on Silent Running, trade and war states as timed records, the supply check running in play.
+- **E8:** jobs and gates as storylet records; crew-gated options (one chip per crew member present); a heat and fuel profile for every job.
+- **E9:** the minigames M1, M3, M5, M6 as presets of the scene engine; M2 and M7 as elimination or console puzzles; **boarding headcount set by the boarded ship's size** (all aboard for a freighter or transport, a limit for a pinnace or sloop; a small table in data).
+- **E10:** pictures per system, tiered (hero picture, location pictures, job pictures); plus the picture to-do list in `plan-g11-pictures.md`.
+
+---
+
+## Needs the operator
+
+Questions from design section 14 still open. The operator answered O1, O5, O7 and O9 directly; the "Accepted" marks cover the sections they sit in, but these were not answered one by one, so they are listed rather than assumed:
+
+| # | Question | My recommendation (not yet confirmed) |
+|---|---|---|
+| O2 | Is 13 systems the right first step? | Yes, then grow |
+| O3 | One bay at the start, a second later? | One, then a second at Renown 3 |
+| O4 | Can a pure Trader or Courier finish? | Yes, through Command-lent pods |
+| O6 | Careers beyond the seven? | Keep seven |
+| O8 | Multi-system route planning in one command? | Later |
+| O10 | Content line for slave-rescue, assassination, piracy | Consequences visible, nothing graphic (16+) |
+| O11 | Does the Combine have non-enemy work? | Yes |
+| O12 | Does the war front move during play? | Yes |
+| O13 to O17, O19, O20 | Tags and profile; one tag per location; fixed pacing; split counters; commission; fold minigames; template count | See design 16.5 |
+
+(O18 was declined with R7.)
+
+**Also needs the operator:** review the ship spec (E1); say yes or no to starting the ship pictures; the Stability AI registration and the developer name in `credits.json` (from G13).

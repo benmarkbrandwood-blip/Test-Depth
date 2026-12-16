@@ -2,9 +2,12 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements", "life", "ship_voice"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements", "life", "ship_voice"]
 
+var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
+var spots: Dictionary = {}   # port id -> Vector2: where it is drawn on the system map
+var wreck := Vector2.ZERO    # the wrecked station, on the start system's map
 var goods: Dictionary = {}
 var jobs: Dictionary = {}
 var rooms: Dictionary = {}
@@ -32,6 +35,7 @@ func load_from(dir: String) -> bool:
 			raw[file_name] = Num.whole(json.data)
 	if not errors.is_empty():
 		return false
+	systems = _by_id(raw.systems, "systems")
 	ports = _by_id(raw.ports, "ports")
 	goods = _by_id(raw.goods, "goods")
 	jobs = _by_id(raw.jobs, "jobs")
@@ -47,7 +51,21 @@ func load_from(dir: String) -> bool:
 		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
 		_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
 	_check()
+	_read_map()
 	return errors.is_empty()
+
+
+# The first system is where the game starts (Grenzstern); its map is the one drawn.
+func home_system() -> Dictionary:
+	return systems.values()[0]
+
+
+func _read_map() -> void:
+	var home: Dictionary = home_system()
+	spots = {}
+	for port in home.spots:
+		spots[port] = Vector2(home.spots[port][0], home.spots[port][1])
+	wreck = Vector2(home.wreck[0], home.wreck[1])
 
 
 # The rooms the spy case is played in. The array room is manned only while under, so no case uses it.
@@ -69,6 +87,26 @@ func _by_id(list: Array, what: String) -> Dictionary:
 
 
 func _check() -> void:
+	var placed: Array = []
+	for system in systems.values():
+		for key in ["name", "meaning", "ports", "spots", "wreck"]:
+			if not system.has(key):
+				errors.append("system %s: missing %s" % [system.id, key])
+				return
+		for port in system.ports:
+			if not ports.has(port):
+				errors.append("system %s: unknown port %s" % [system.id, port])
+			if not system.spots.has(port):
+				errors.append("system %s: port %s has no place on the map" % [system.id, port])
+			if port in placed:
+				errors.append("port %s is in two systems" % port)
+			placed.append(port)
+		for port in system.spots:
+			if not port in system.ports:
+				errors.append("system %s: a map spot for %s, which is not its port" % [system.id, port])
+	for port in ports:
+		if not port in placed:
+			errors.append("port %s is in no system" % port)
 	for a in ports:
 		for b in ports:
 			if a != b and days_between(a, b) <= 0:

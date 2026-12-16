@@ -71,3 +71,6 @@ Sizes: journey pictures 1280 by 512. Portraits, if repainted, 512 by 640.
 1. Painted (as above) or flat drawn art like the portraits?
 2. Should the portraits be repainted to match, or stay as they are?
 3. Answered 2026-12-15: see the ship description above.
+
+---
+**Superseded in part, 2026-12-17:** the ship described above (a submarine-like hull, a tall conning tower, a bank of heatsink vanes) is to be redesigned as a modular ship that looks less like a submarine. See `plan-g15-expansion.md` stage E1. `images/ship/right.webp` stays the reference until the new ship master is made and approved.

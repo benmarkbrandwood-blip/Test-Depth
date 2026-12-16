@@ -27,3 +27,6 @@ game/.godot/
 # Music pipeline
 .venv-music/
 music/raw/
+
+# Tracks are kept in game/audio/; music/out/ is the duplicate work folder
+music/out/

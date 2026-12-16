@@ -102,7 +102,7 @@ func test_data() -> void:
 		for good in data.goods:
 			margin += data.ports[p[1]].sell[good] - data.ports[p[0]].buy[good]
 		check(margin == expected.trade_margin[route], "prices " + route)
-	for broken in [["jobs.json", "\"union\"", "\"unoin\"", "unknown faction"], ["jobs.json", "\"from_port\": \"sanctum\"", "\"from_port\": \"haven\"", "offers no job"]]:
+	for broken in [["jobs.json", "\"union\"", "\"unoin\"", "unknown faction"], ["jobs.json", "\"from_port\": \"sanctum\"", "\"from_port\": \"haven\"", "offers no job"], ["systems.json", "\"sanctum\": [330, 370]", "\"sanctum\": [330, 370], \"ghost\": [1, 1]", "not its port"]]:
 		var dir := OS.get_temp_dir().path_join("test-depth-data-%d" % OS.get_process_id())
 		DirAccess.make_dir_recursive_absolute(dir)
 		for file_name in GameData.FILES:
@@ -116,6 +116,8 @@ func test_data() -> void:
 		for file_name in GameData.FILES:
 			DirAccess.remove_absolute(dir.path_join(file_name + ".json"))
 		DirAccess.remove_absolute(dir)
+	check(data.home_system().name == "Grenzstern" and data.home_system().meaning == "Border Star", "the start system is Grenzstern")
+	check(data.spots.size() == data.ports.size() and data.spots.haven == Vector2(300, 200), "every port has a place on the map")
 	var bad = GameData.new()
 	check(not bad.load_from("res://nowhere") and not bad.errors.is_empty(), "missing data is reported")
 
