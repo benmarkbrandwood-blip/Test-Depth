@@ -2211,5 +2211,114 @@
   "left": 450,
   "top": 300,
   "brightness": 60
+ },
+ {
+  "file": "images/ship/new-hull-tests/a-cargo-pod.webp",
+  "seed": 2601,
+  "width": 2048,
+  "height": 1152,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, full side view of a single matte dark grey modular starship in deep space, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. Beside the command spar on the upper hull sits a compact radiator block, clearly shorter and smaller than the command spar, made of folded thin fins with a faint dull red glow. At the stern on the left, two small ion engines with pale blue glow. On the side of the hull amidships a clamp mount holds a boxy cargo module with a pale orange stripe, showing the ship is built from attachable modules. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/b-bare-clamps.webp",
+  "seed": 2602,
+  "width": 2048,
+  "height": 1152,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, full side view of a single matte dark grey modular starship in deep space, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. Beside the command spar on the upper hull sits a compact radiator block, clearly shorter and smaller than the command spar, made of folded thin fins with a faint dull red glow. At the stern on the left, two small ion engines with pale blue glow. The hull sides are bare, with empty rectangular docking clamps amidships where modules can be attached. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "seed": 2602,
+  "width": 2048,
+  "height": 1152,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship in deep space, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/d-lung-rear-2603.webp",
+  "seed": 2603,
+  "width": 2048,
+  "height": 1152,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship in deep space, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/front-3q.webp",
+  "seed": 2631,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/rear-3q.webp",
+  "seed": 2632,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/top.webp",
+  "seed": 2633,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/bottom.webp",
+  "seed": 2634,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/rear.webp",
+  "seed": 2635,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/rear-3q.webp",
+  "camera": {
+   "rotate_deg": 90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  }
 ]
