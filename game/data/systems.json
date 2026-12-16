@@ -6,6 +6,27 @@
   "sovereign": "Free Ports (treaty)",
   "ports": ["haven", "greenreach", "kilnholm", "rafe", "saltmere", "sanctum"],
   "wreck": [190, 245],
-  "spots": {"haven": [300, 200], "greenreach": [120, 80], "kilnholm": [470, 80], "rafe": [540, 290], "saltmere": [100, 320], "sanctum": [330, 370]}
+  "spots": {"haven": [300, 200], "greenreach": [120, 80], "kilnholm": [470, 80], "rafe": [540, 290], "saltmere": [100, 320], "sanctum": [330, 370]},
+  "start_port": "haven",
+  "repair_port": "kilnholm",
+  "sun_routes": [["rafe", "sanctum"], ["haven", "kilnholm"]],
+  "repay_at": {"vell": ["haven", "kilnholm", "rafe"], "dace": ["haven", "greenreach", "saltmere"]},
+  "legs": [
+   ["haven", "greenreach", 2],
+   ["haven", "kilnholm", 2],
+   ["haven", "rafe", 3],
+   ["haven", "saltmere", 3],
+   ["haven", "sanctum", 4],
+   ["greenreach", "kilnholm", 3],
+   ["greenreach", "rafe", 4],
+   ["greenreach", "saltmere", 2],
+   ["greenreach", "sanctum", 3],
+   ["kilnholm", "rafe", 2],
+   ["kilnholm", "saltmere", 4],
+   ["kilnholm", "sanctum", 3],
+   ["rafe", "saltmere", 3],
+   ["rafe", "sanctum", 2],
+   ["saltmere", "sanctum", 2]
+  ]
  }
 ]

@@ -142,18 +142,18 @@ Modelled on `tools/money-sim/`: a design tool, not game code.
 **Why:** the design has 13 systems with rules that can be checked (design 4.4, 6.5, R4 and R8). Writing them by hand invites mistakes; a tool can build, check and report.
 
 **To do:**
-- [ ] Choose and record the **real system data** the builder follows: our own system's layout and a published list of exoplanet systems (design 4.3). Write down which numbers are used, with links. Check each licence (data from NASA's Exoplanet Archive is public; record it in `music/LICENSES.md`-style notes under `tools/world/`).
-- [ ] The location catalogue (L1 to L23) as data: what each makes, needs and who holds it.
+- [x] (sources recorded in `tools/world/sources.md`; choosing the actual systems to follow needs the operator) Choose and record the **real system data** the builder follows: our own system's layout and a published list of exoplanet systems (design 4.3). Write down which numbers are used, with links. Check each licence (data from NASA's Exoplanet Archive is public; record it in `music/LICENSES.md`-style notes under `tools/world/`).
+- [x] (`tools/world/locations.json`, checked by the validator) The location catalogue (L1 to L23) as data: what each makes, needs and who holds it.
 - [x] (first version built) `tools/world/validate.py`: a read-only validator; see `tools/world/README.md`. First run on Grenzstern: no HARD failures; notes on stimulants (no clearly cheap producer), staples, water and coolant (never the best trade), and static prices.
-- [ ] A validator that reads the systems and reports every Hard rule (design 4.4) it breaks, the supply check (every good has a producer within about six hops of every market), the sameness check (R4; the thresholds are placeholders), and the economy acceptance tests (R8).
-- [ ] Output a readable report, as `money-sim` does.
-- [ ] A dry run on Grenzstern (E0 data) first: it should pass, since the slice is the reference.
+- [x] (built so far: membership, size, travel graph, supply, catalogue, best-good-per-route, sameness skipped with one system; the time-based economy tests wait for moving prices) A validator that reads the systems and reports every Hard rule (design 4.4) it breaks, the supply check (every good has a producer within about six hops of every market), the sameness check (R4; the thresholds are placeholders), and the economy acceptance tests (R8).
+- [x] (printed report) Output a readable report, as `money-sim` does.
+- [x] A dry run on Grenzstern (E0 data) first: passes, 0 hard failures, 6 notes.
 
 ---
 
 ## E3: Grenzstern's remaining constants as data
 
-See E0 "To do later". Same rule: no change to play, same number of checks.
+**Built 2026-12-17.** The home system's `start_port`, `repair_port`, `sun_routes`, `repay_at` and its travel `legs` now live in `game/data/systems.json`; `game_data.gd` (`_read_home`) shows them to the rest of the code as they were (in `rules` and the travel times), so play is unchanged. They are removed from `rules.json`, and `travel.json` is no longer read (left in place; it can be deleted on the operator's word). Not done: showing "Grenzstern" on the map page once a second system exists (waits for E4).
 
 ---
 

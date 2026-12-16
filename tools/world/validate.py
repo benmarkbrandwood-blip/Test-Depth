@@ -9,6 +9,8 @@ Checks so far (design-systems-expansion.md 4.4, 6.5, R4, R8):
   HARD  every pair of ports in a system has a travel time, the same both ways (travel graph complete)
   HARD  every good has a producer within 6 hops of every port (6.5). A producer is a port 15% or more under the median
         buy price; if none is, the cheapest port stands in and a SOFT note says so
+  HARD  the location catalogue (tools/world/locations.json) is L1 to L23 with every field filled
+  HARD  sameness (R4): no two systems share both a tag set and a job set (skipped with one system)
   SOFT  no good is the best trade on more than 25% of routes (R8, placeholder number)
   SOFT  every good is the best trade on at least one route (R8)
   SOFT  the best good changes along the days (not testable until prices move; reported as 'static')
@@ -25,7 +27,8 @@ def load(name):
         return json.load(f)
 
 
-systems, ports, goods, travel = load("systems"), {p["id"]: p for p in load("ports")}, [g["id"] for g in load("goods")], load("travel")
+systems, ports, goods = load("systems"), {p["id"]: p for p in load("ports")}, [g["id"] for g in load("goods")]
+travel = [leg for s in systems for leg in s["legs"]]   # the legs are kept under each system (E3)
 hard, soft = [], []
 
 # A5 and membership
@@ -87,6 +90,30 @@ for g in goods:
     if best[g] == 0:
         soft.append("good %s is never the best trade on any route" % g)
 soft.append("prices are static in the data, so 'the best route changes every 10 days' cannot be tested yet")
+
+# the location catalogue (L1 to L23, kept in tools/world/locations.json)
+FIELDS = ["id", "type", "band", "makes", "needs", "held_by", "venues", "jobs"]
+catalogue = json.load(open(os.path.join(os.path.dirname(__file__), "locations.json")))
+if [c["id"] for c in catalogue] != ["L%d" % n for n in range(1, 24)]:
+    hard.append("the location catalogue must be L1 to L23 in order")
+for c in catalogue:
+    for field in FIELDS:
+        if not c.get(field):
+            hard.append("location %s has no %s" % (c.get("id", "?"), field))
+
+# R4 sameness check: placeholder until systems carry tags; with one system there is nothing to compare
+if len(systems) < 2:
+    soft.append("sameness check (R4) needs two or more systems; skipped")
+else:
+    seen = {}
+    for s in systems:
+        key = (tuple(sorted(s.get("tags", []))), tuple(sorted(s.get("jobs", []))))
+        if not key[0] and not key[1]:
+            soft.append("system %s has no tags or job set; sameness check cannot judge it" % s["id"])
+        elif key in seen:
+            hard.append("systems %s and %s share both a job set and a tag set (R4)" % (seen[key], s["id"]))
+        else:
+            seen[key] = s["id"]
 
 print("systems: %s; ports: %d; goods: %d; routes: %d" % (", ".join(s["name"] for s in systems), len(ports), len(goods), len(routes)))
 print("producers:", {g: producers[g] for g in goods})

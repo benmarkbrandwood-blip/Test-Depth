@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "travel", "rules", "spy_case", "replacements", "life", "ship_voice"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -47,9 +47,7 @@ func load_from(dir: String) -> bool:
 	ship_voice = raw.ship_voice
 	replacements = _by_id(raw.replacements, "replacements")
 	_travel = {}
-	for leg in raw.travel:
-		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
-		_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
+	_read_home(systems.values()[0])
 	_check()
 	_read_map()
 	return errors.is_empty()
@@ -58,6 +56,19 @@ func load_from(dir: String) -> bool:
 # The first system is where the game starts (Grenzstern); its map is the one drawn.
 func home_system() -> Dictionary:
 	return systems.values()[0]
+
+
+# What belongs to a system (its start, its legs, the sun routes, where debts are paid, where the ship is repaired)
+# is kept under the system and shown to the rest of the code as it was, in rules and the travel times.
+func _read_home(home: Dictionary) -> void:
+	for key in ["start_port", "repair_port", "sun_routes", "repay_at"]:
+		if home.has(key):
+			rules[key] = home[key]
+		else:
+			errors.append("system %s: missing %s" % [home.get("id", "?"), key])
+	for leg in home.get("legs", []):
+		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
+		_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
 
 
 func _read_map() -> void:
