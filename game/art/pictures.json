@@ -2283,19 +2283,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/ship/new-hull-tests/top.webp",
-  "seed": 2633,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
-  "camera": {
-   "vertical_tilt": -1
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/ship/new-hull-tests/bottom.webp",
   "seed": 2634,
   "width": 1344,
@@ -2320,5 +2307,185 @@
    "rotate_deg": 90
   },
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/top.webp",
+  "seed": 2641,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "vertical_tilt": -1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/left-3q.webp",
+  "seed": 2643,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/front-3q.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p1-cargo.webp",
+  "seed": 2711,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a long ribbed cargo container module with a pale orange stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p2-medibay.webp",
+  "seed": 2712,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a medical bay module with rounded corners, a few small round windows and a green stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p3-lab.webp",
+  "seed": 2713,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a science laboratory module with a row of windows, a small sample airlock, a short robotic arm and a blue stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p4-brig.webp",
+  "seed": 2714,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a heavy secure holding module with thick armour, only narrow slit windows and a dark red stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p5-antenna.webp",
+  "seed": 2715,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a scanning antenna module carrying a tall folded lattice antenna array and a small dish, with a yellow stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p6-decryption.webp",
+  "seed": 2716,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a compact computing module with many cooling fins, a row of small purple lights and a purple stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p7-mining.webp",
+  "seed": 2717,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a mining module with a folded boom arm carrying a laser head, a containment cradle and a dark yellow stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p8-void-liner.webp",
+  "seed": 2718,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one looks like an ordinary plain cargo box but slightly deeper, with a brown stripe and no markings.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p9-skimmer.webp",
+  "seed": 2719,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a gas skimmer module with a long forward intake scoop, two round gas tanks and a rust red stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p10-berths.webp",
+  "seed": 2720,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a passenger berth module with a long row of many small round windows and a teal stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/new/chart.webp",
+  "seed": 2801,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small chart room on a modern starship, matte dark grey faceted panels, clean cable runs, warm amber lamps. In the centre a round table projecting a glowing blue-white holographic three-dimensional star map hovering above it, with fine lane lines and small markers; a wall console with flat holographic panels. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/new/mess.webp",
+  "seed": 2802,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of an officers' mess room on a modern starship, matte dark grey faceted panels, warm amber lamps, a metal meal dispenser, two narrow tables with fixed benches. On the wall a large floating holographic computer screen glowing soft blue with blank panels and abstract shapes. No people, absolutely no writing anywhere, blank surfaces.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/new/control.webp",
+  "seed": 2805,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the control room of a modern starship, matte dark grey faceted panels, warm amber lamps. A wide command console topped by a floating holographic display glowing soft blue, a thick closed log book on the console, a small plain empty black glass slate panel set flush in the wall, a wall intercom speaker grille and a guarded key switch under a clear cover. No people. Absolutely no writing anywhere, blank surfaces.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/new/signals.webp",
+  "seed": 2804,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the signals room of a modern starship, matte dark grey faceted panels, dim light, a listening station with headphones on a hook, a floating holographic waterfall display of faint rippling green signal lines, one empty swivel chair. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
