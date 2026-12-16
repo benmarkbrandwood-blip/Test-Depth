@@ -1,8 +1,8 @@
 [
  {"id": "control", "name": "Control Room", "holds": "The command console with its watch log, the order slate, the override key and the intercom."},
- {"id": "chart", "name": "Chart Room", "holds": "The chart table, the paper lane charts, the chart console and the sensor cover."},
+ {"id": "chart", "name": "Chart Room", "holds": "The holographic map table that projects the lanes in three dimensions, the chart console and the sensor cover."},
  {"id": "keel", "name": "Keel", "holds": "The drive core, its heat sensor and power gauges, the sensor housing, the drive-log cartridges and the spares drawers."},
- {"id": "mess", "name": "Mess", "holds": "The meal dispenser, the tables and the duty roster on the wall."},
+ {"id": "mess", "name": "Mess", "holds": "The meal dispenser, the tables and the holographic computer screen that shows the duty roster."},
  {"id": "bunks", "name": "Bunks", "holds": "Four curtained bunks and the four crew lockers."},
  {"id": "cargo", "name": "Cargo Hold", "holds": "Stacked crates, the locked armoury cage and the shuttle's cradle."},
  {"id": "rec", "name": "Rec Room", "holds": "A low table, the games case and the card box."},

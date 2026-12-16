@@ -1,7 +1,7 @@
 # G15: the expansion plan (Grenzstern, more systems, the modular ship)
 
 **Librarian type:** plan
-**Status:** written 2026-12-17. Stage E0 is built (tests below). E1 is started (written spec; no pictures made). Everything else waits.
+**Status:** written 2026-12-17. E0 built. E1: the new ship and four modern rooms are **in the game** (see E1 "Wired into the slice"); the pods, heat versions and old-look leftovers are still to do. E2 started (validator). Everything else waits.
 **Design reference:** `design-systems-expansion.md` (the accepted design; this file is how to build it, in order). Follows `staged_implementation.md` (prototype, dry run, test, copy, release; one stage at a time, sign-off between).
 
 ## Rules for the whole plan
@@ -100,6 +100,14 @@
 | Events pictures that show the ship (to check which of 15) | up to 15 | to be counted |
 
 So the real model work is about **6 ship views + about 10 pods + the radiator + 4 rooms, around 20 to 25 new pictures**, then compositing for the rest. That is a larger run than any so far, so it is split in two (see to-do). **Nothing is run until the operator says yes.**
+
+### Wired into the slice (2026-12-17)
+- **Ship:** the new hull replaced `images/ship/{right,front,rear,left,top,bottom}.webp` and the three cut-outs (`cutout-right|front|rear.png`); `tools/pictures/ship_at.py` re-laid the ship over the six ports, the wreck and the six voyage backdrops (placements unchanged, checked on a contact sheet); `tools/pictures/to_game.py` copied the smaller versions into `game/art/pic/`. The first page, the dock and the departure pictures show the new ship. The first test pictures stay in `images/ship/new-hull-tests/` as the record (the earlier ship is in git history).
+- **Rooms:** Chart Room, Officers' Mess (the Mess), Control Room and Signals Room pictures replaced; `game/data/rooms.json` text now says "holographic map table" and "holographic computer screen" (no clue or test used the old words).
+- **Not wired:** pods (they are a play feature, E5), the radiator heat versions (nothing in the game shows ship heat on the ship picture yet), the other views.
+
+### Old-look leftovers (not redone; each needs a go-ahead)
+Still in the earlier submarine style: the six other room pictures (bunks, cargo, keel, rec room, captain's cabin, and the brig place picture) and the evidence and event close-ups that name a "submarine-like" interior: recycler (working, broken, patched), control override key, keel cartridge gone, keel heat sensor, cargo beacon, rec games case, captain's safe, captain's log read, chart route moved (a paper chart pinned on a chart table: the clue needs a hologram version that shows the same fact, so check `spy_case.json` first). About 20 pictures. They are close-ups of fittings, so they sit less badly beside the new rooms than the ship does, but the metal and round dials will look dated.
 
 ### To do (E1)
 - [x] Write this spec and the picture count.

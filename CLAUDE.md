@@ -58,7 +58,7 @@ Tests: `game/tests/run.sh` (headless, Godot 4.8 in `~/Applications/godot-4.8/`, 
 
 ## 8. Working Conventions
 
-- Do not commit unless asked.
+- **Commits (operator, 2026-12-17):** commit after each finished piece of work once the tests pass, without asking. Add files by name (never `git add -A`, never `images/` as a whole), never include the operator's own files, never push, reset or force anything. Commit messages end with the attribution line. Still ask before deleting files or doing anything large that is hard to undo. The permission to run `git add` and `git commit` without a prompt is in `.claude/settings.json`.
 - Dry-run before the first write to any file or database.
 - Keep diffs small.
 - Supersede, don't rewrite, older design docs; record rejected ideas with the mechanism in a sibling doc.

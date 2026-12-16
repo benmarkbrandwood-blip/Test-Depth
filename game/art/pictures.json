@@ -429,80 +429,51 @@
  },
  {
   "file": "images/rooms/control.webp",
-  "seed": 711,
+  "seed": 2805,
   "width": 1536,
   "height": 864,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Cinematic realistic interior of the control room of a starship built like a Second World War submarine, black and gunmetal steel, pipes, valves and rivets, warm amber lamps. A command console with round dials and a thick closed log book, a small plain empty black slate board, a wall intercom speaker grille and a guarded key switch. No people. Absolutely no writing anywhere, blank surfaces.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+  "prompt": "Cinematic realistic interior of the control room of a modern starship, matte dark grey faceted panels, warm amber lamps. A wide command console topped by a floating holographic display glowing soft blue, a thick closed log book on the console, a small plain empty black glass slate panel set flush in the wall, a wall intercom speaker grille and a guarded key switch under a clear cover. No people. Absolutely no writing anywhere, blank surfaces.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "status": "promoted 2026-12-17 from images/rooms/new/control.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/rooms/chart.webp",
-  "seed": 702,
+  "seed": 2801,
   "width": 1536,
   "height": 864,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Cinematic realistic interior of a small chart room on a starship built like a Second World War submarine, black and gunmetal steel, pipes and rivets, a lit chart table covered in paper route charts, a chart console with round screens, a hooded sensor cover on the wall, warm amber lamp. No people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+  "prompt": "Cinematic realistic interior of a small chart room on a modern starship, matte dark grey faceted panels, clean cable runs, warm amber lamps. In the centre a round table projecting a glowing blue-white holographic three-dimensional star map hovering above it, with fine lane lines and small markers; a wall console with flat holographic panels. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "status": "promoted 2026-12-17 from images/rooms/new/chart.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/rooms/mess.webp",
-  "seed": 714,
+  "seed": 2802,
   "width": 1536,
   "height": 864,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Cinematic realistic interior of a cramped mess room on a starship built like a Second World War submarine, black and gunmetal steel, pipes and rivets, a metal meal dispenser, two narrow tables with fixed benches and tin mugs, a plain cork duty board on the wall with a few blank coloured tokens pinned to it, warm amber light. No people. Absolutely no writing anywhere.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/bunks.webp",
-  "seed": 705,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a narrow bunk room on a starship built like a Second World War submarine, black and gunmetal steel, four curtained bunks in two stacks, four closed metal lockers, dim warm reading lamps. No people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/cargo.webp",
-  "seed": 716,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior view inside a small enclosed cargo compartment with curved black riveted steel walls on both sides and a low ceiling with pipes, stacked plain crates under rope netting, a padlocked steel mesh cage in one corner, at the far end a tiny stubby shuttle pod resting in a metal cradle, amber work lamps. No people, no weapons, absolutely no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/captain.webp",
-  "seed": 708,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a captain's small cabin on a starship built like a Second World War submarine, black and gunmetal steel with a little dark wood, a made bunk, a narrow desk with a leather-bound log book and a desk lamp, a small round-doored safe in the wall. No people, no photographs, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+  "prompt": "Cinematic realistic interior of an officers' mess room on a modern starship, matte dark grey faceted panels, warm amber lamps, a metal meal dispenser, two narrow tables with fixed benches. On the wall a large floating holographic computer screen glowing soft blue with blank panels and abstract shapes. No people, absolutely no writing anywhere, blank surfaces.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "status": "promoted 2026-12-17 from images/rooms/new/mess.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/rooms/signals.webp",
-  "seed": 709,
+  "seed": 2804,
   "width": 1536,
   "height": 864,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Cinematic realistic interior of the signals room of a starship built like a Second World War submarine, black and gunmetal steel, a listening station with heavy headphones on a hook, a wall of round dials, tuning wheels and a circular green-glowing scope showing faint rippling lines, one empty swivel chair, dim light. No people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+  "prompt": "Cinematic realistic interior of the signals room of a modern starship, matte dark grey faceted panels, dim light, a listening station with headphones on a hook, a floating holographic waterfall display of faint rippling green signal lines, one empty swivel chair. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "status": "promoted 2026-12-17 from images/rooms/new/signals.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/crew/krol/front.webp",
@@ -579,39 +550,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Realistic cinematic studio photograph, full-body character reference of a dock enforcer about 33 years old, a very large muscular man with a shaved head, a broken nose and light stubble, a sleeveless dark quilted vest over a black long-sleeved shirt, heavy canvas trousers, big boots. Standing straight facing the camera, arms slightly away from the body, empty open hands, whole figure from head to boots in frame, plain flat mid-grey background, even soft studio light, muted colours, no text.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/recycler-working.webp",
-  "seed": 901,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a water recycling plant, two upright filter tanks, copper pipes, glass sight tubes full of clear water, pressure gauges all calm, a small green lamp lit, warm amber light. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/recycler-broken.webp",
-  "seed": 902,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a broken water recycling plant, two upright filter tanks, a burst copper pipe spraying water, brown murky water in the glass sight tubes, a flooded deck with puddles, steam, a red warning lamp lit. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/recycler-patched.webp",
-  "seed": 903,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior detail on a starship built like a Second World War submarine, black and gunmetal riveted steel: a makeshift patched water recycling plant, two upright filter tanks, a cracked copper pipe wrapped in cloth tape and metal hose clamps, slow drips into a tin bucket, cloudy water in the glass sight tubes, an amber lamp lit. No people, no writing.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -1211,17 +1149,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/brig.webp",
-  "seed": 1116,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a small brig cell on a submarine-like starship, a barred steel door seen from outside, a narrow bare bunk inside, one harsh overhead lamp, black riveted steel, empty, no people, no text.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/crew/krol/left.webp",
   "seed": 922,
   "width": 832,
@@ -1806,17 +1733,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/rooms/rec.webp",
-  "seed": 1125,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a small recreation room on a submarine-like starship: worn brown leather bench seats around a small steel table under a warm hanging lamp, one closed wooden games box with its lid shut neatly in the middle of the table, two steel mugs, black riveted steel walls, tidy, empty, no people, no cards, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/market.webp",
   "seed": 1131,
   "width": 1536,
@@ -1991,19 +1907,19 @@
  },
  {
   "file": "images/ship/right.webp",
-  "seed": 1907,
+  "seed": 2602,
   "width": 2048,
   "height": 1152,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Hyper realistic photograph, ultra detailed, full side view of a single matte black starship in deep space, nose pointing to the right. The hull is long, narrow and riveted like a World War II submarine, with a low conning tower amidships, deck rails and welded plates. A very large sensor array of thin antenna masts and a wide lattice dish rises from the hull. At the stern on the left, two ion engines with pale blue glow, and between them a large heatsink: a stack of many tall flat radiator vanes, faintly glowing dull red. Near the front, one small row of amber lit windows, and ahead of the windows the hull tapers to a sharp pointed nose. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship in deep space, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. No wings, no guns. Black starry space behind, a thin sunlit rim along the hull edges, real photographic detail, the whole ship in frame, no text, no lettering, no logos.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
-  "status": "photographic redo 2026-12-16 at the operator's request; the painted first version (same seed, 'Painted science fiction concept art' prompt) is in git history"
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/c-lung-rear-2602.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/ship/front.webp",
-  "seed": 1231,
+  "seed": 2631,
   "width": 1344,
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
@@ -2012,11 +1928,12 @@
   "camera": {
    "rotate_deg": -90
   },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit",
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/front-3q.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/ship/rear.webp",
-  "seed": 1232,
+  "seed": 2632,
   "width": 1344,
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
@@ -2025,11 +1942,12 @@
   "camera": {
    "rotate_deg": 90
   },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit",
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/rear-3q.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/ship/top.webp",
-  "seed": 1233,
+  "seed": 2641,
   "width": 1344,
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
@@ -2038,38 +1956,37 @@
   "camera": {
    "vertical_tilt": -1
   },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit",
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/top.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/ship/bottom.webp",
-  "seed": 1234,
+  "seed": 2652,
   "width": 1344,
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
   "source": "images/ship/right.webp",
   "camera": {
-   "vertical_tilt": 1
+   "vertical_tilt": 1,
+   "num_inference_steps": 8
   },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit",
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/bottom.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/ship/left.webp",
-  "width": 2048,
-  "height": 1152,
-  "source": "images/ship/right.webp",
-  "tool": "ImageMagick -flop of the right view (the turned left view grew lettering)"
- },
- {
-  "file": "images/rooms/keel.webp",
-  "seed": 1201,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of the warp drive compartment of a starship built like a Second World War submarine, black and gunmetal riveted steel: in the centre a tall vertical transparent drive tube running from floor to ceiling, glowing blue-white from inside with stacked glowing rings and a bright pulsing light core, cool blue light spilling over a steel catwalk with railings, heavy pipes, amber lamps in deep shadow, small metal spares drawers on one wall. No torpedo, no horizontal cylinder, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+  "seed": 2643,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/front.webp",
+  "camera": {
+   "rotate_deg": -90
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit",
+  "status": "promoted 2026-12-17 from images/ship/new-hull-tests/left-3q.webp (modular hull / modern rooms); the earlier picture is in git history"
  },
  {
   "file": "images/backdrops/galaxy.webp",
@@ -2081,136 +1998,6 @@
   "shift": 3,
   "prompt": "Hyper realistic astrophotograph of a whole spiral galaxy seen at a slight angle, glowing golden core and blue-white spiral arms with dark dust lanes, thousands of fine stars scattered across a deep black sky, a few distant smaller galaxies, no planets, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/ship-at/haven.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/haven.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 640,
-  "left": 60,
-  "top": 400,
-  "brightness": 95
- },
- {
-  "file": "images/ship-at/greenreach.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/greenreach-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 540,
-  "left": 30,
-  "top": 40,
-  "brightness": 100
- },
- {
-  "file": "images/ship-at/kilnholm.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/kilnholm-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 520,
-  "left": 10,
-  "top": 80,
-  "brightness": 90
- },
- {
-  "file": "images/ship-at/rafe.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/rafe.webp",
-  "ship": "images/ship/cutout-front.png",
-  "width": 290,
-  "left": 70,
-  "top": 330,
-  "brightness": 90
- },
- {
-  "file": "images/ship-at/saltmere.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/saltmere-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 400,
-  "left": 40,
-  "top": 10,
-  "brightness": 100
- },
- {
-  "file": "images/ship-at/sanctum.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/sanctum.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 420,
-  "left": 950,
-  "top": 60,
-  "brightness": 105
- },
- {
-  "file": "images/ship-at/wreck.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/wreck.webp",
-  "ship": "images/ship/cutout-front.png",
-  "width": 230,
-  "left": 50,
-  "top": 440,
-  "brightness": 85
- },
- {
-  "file": "images/voyage/planet.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/greenreach.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 700,
-  "left": 40,
-  "top": 130,
-  "brightness": 95
- },
- {
-  "file": "images/voyage/station.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/haven.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 700,
-  "left": 80,
-  "top": 260,
-  "brightness": 90
- },
- {
-  "file": "images/voyage/rocks.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/rocks.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 760,
-  "left": 260,
-  "top": 250,
-  "brightness": 90
- },
- {
-  "file": "images/voyage/nebula.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/nebula.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 800,
-  "left": 80,
-  "top": 260,
-  "brightness": 100
- },
- {
-  "file": "images/voyage/sun.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/sun.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 760,
-  "left": 60,
-  "top": 280,
-  "brightness": 75
- },
- {
-  "file": "images/voyage/subspace.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/subspace.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 620,
-  "left": 450,
-  "top": 300,
-  "brightness": 60
  },
  {
   "file": "images/ship/new-hull-tests/a-cargo-pod.webp",
@@ -2263,7 +2050,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "source": "images/ship/right.webp",
   "camera": {
    "rotate_deg": -90
   },
@@ -2276,7 +2063,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "source": "images/ship/right.webp",
   "camera": {
    "rotate_deg": 90
   },
@@ -2289,7 +2076,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/rear-3q.webp",
+  "source": "images/ship/rear.webp",
   "camera": {
    "rotate_deg": 90
   },
@@ -2302,7 +2089,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "source": "images/ship/right.webp",
   "camera": {
    "vertical_tilt": -1
   },
@@ -2315,7 +2102,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/front-3q.webp",
+  "source": "images/ship/front.webp",
   "camera": {
    "rotate_deg": -90
   },
@@ -2482,7 +2269,7 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "source": "images/ship/right.webp",
   "camera": {
    "vertical_tilt": 1,
    "num_inference_steps": 8
@@ -2496,10 +2283,239 @@
   "height": 768,
   "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
   "steps": 4,
-  "source": "images/ship/new-hull-tests/left-3q.webp",
+  "source": "images/ship/left.webp",
   "camera": {
    "vertical_tilt": 1
   },
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship-at/haven.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 640,
+  "left": 60,
+  "top": 400,
+  "brightness": 95
+ },
+ {
+  "file": "images/ship-at/greenreach.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 540,
+  "left": 30,
+  "top": 40,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/kilnholm.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/kilnholm-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 520,
+  "left": 10,
+  "top": 80,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/rafe.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/rafe.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 290,
+  "left": 70,
+  "top": 330,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/saltmere.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/saltmere-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 400,
+  "left": 40,
+  "top": 10,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/sanctum.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/sanctum.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 420,
+  "left": 950,
+  "top": 60,
+  "brightness": 105
+ },
+ {
+  "file": "images/ship-at/wreck.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/wreck.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 230,
+  "left": 50,
+  "top": 440,
+  "brightness": 85
+ },
+ {
+  "file": "images/voyage/planet.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 40,
+  "top": 130,
+  "brightness": 95
+ },
+ {
+  "file": "images/voyage/station.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 80,
+  "top": 260,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/rocks.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/rocks.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 260,
+  "top": 250,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/nebula.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/nebula.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 800,
+  "left": 80,
+  "top": 260,
+  "brightness": 100
+ },
+ {
+  "file": "images/voyage/sun.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/sun.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 60,
+  "top": 280,
+  "brightness": 75
+ },
+ {
+  "file": "images/voyage/subspace.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/subspace.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 620,
+  "left": 450,
+  "top": 300,
+  "brightness": 60
+ },
+ {
+  "file": "images/rooms/bunks.webp",
+  "seed": 705,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a narrow bunk room on a modern starship, matte dark grey faceted panels, clean cable runs, four curtained bunks in two stacks, four closed metal lockers, dim warm reading lamps. No people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/cargo.webp",
+  "seed": 716,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior view inside a small enclosed cargo compartment on a modern starship with matte dark grey faceted armoured walls on both sides and a low ceiling with cable trays, stacked plain crates under cargo netting, a padlocked steel mesh cage in one corner, at the far end a tiny stubby shuttle pod resting in a clamp cradle, amber work lamps. No people, no weapons, absolutely no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/captain.webp",
+  "seed": 708,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a captain's small cabin on a modern starship, matte dark grey faceted panels with a little dark wood trim, a made bunk, a narrow desk with a leather-bound log book and a desk lamp, a small round-doored safe in the wall. No people, no photographs, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/keel.webp",
+  "seed": 1201,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the warp drive compartment of a modern starship, matte dark grey faceted armoured panels: in the centre a tall vertical transparent drive tube running from floor to ceiling, glowing blue-white from inside with stacked glowing rings and a bright pulsing light core, cool blue light spilling over a metal catwalk with railings, cable bundles, amber lamps in deep shadow, small metal spares drawers on one wall. No torpedo, no horizontal cylinder, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/brig.webp",
+  "seed": 1116,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small brig cell on a modern starship, a barred steel door seen from outside, a narrow bare bunk inside, one harsh overhead lamp, matte dark grey faceted panels, empty, no people, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-working.webp",
+  "seed": 901,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a modern starship, matte dark grey faceted panels: a water recycling plant, two upright filter tanks, copper pipes, glass sight tubes full of clear water, pressure gauges all calm, a small green lamp lit, warm amber light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-broken.webp",
+  "seed": 902,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a modern starship, matte dark grey faceted panels: a broken water recycling plant, two upright filter tanks, a burst copper pipe spraying water, brown murky water in the glass sight tubes, a flooded deck with puddles, steam, a red warning lamp lit. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/recycler-patched.webp",
+  "seed": 903,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior detail on a modern starship, matte dark grey faceted panels: a makeshift patched water recycling plant, two upright filter tanks, a cracked copper pipe wrapped in cloth tape and metal hose clamps, slow drips into a tin bucket, cloudy water in the glass sight tubes, an amber lamp lit. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/rec.webp",
+  "seed": 1125,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small recreation room on a modern starship: worn brown leather bench seats around a small table under a warm hanging lamp, one closed wooden games box with its lid shut neatly in the middle of the table, two steel mugs, matte dark grey faceted panel walls, tidy, empty, no people, no cards, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
