@@ -15,3 +15,6 @@ The operator decided (2026-12-17) that systems are made from **real planetary-sy
 ## Still to do
 - [ ] Pick the systems to follow (for the 12 systems after Grenzstern). Needs the operator's taste: for each, a real system with the wanted mix (design section 8).
 - [ ] When the first one is used, add the archive acknowledgement to `game/data/credits.json` (a test checks the credits list; see `docs/plan-g13-credits.md`).
+
+## Proposed systems (2026-12-17, awaiting the operator's veto)
+`real_systems.json` lists the twelve proposals with the real system each follows and why; `system_art.py` draws them (SVG per system in `art/`, and `art/sheet.png`). The planet distances and counts are **from memory and approximate**; check each against the archive before a system is built. Moon counts for Ashfall and the 'belt' at Choir's Vigil are invented.
