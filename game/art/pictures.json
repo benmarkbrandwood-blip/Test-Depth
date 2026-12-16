@@ -2283,19 +2283,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/ship/new-hull-tests/bottom.webp",
-  "seed": 2634,
-  "width": 1344,
-  "height": 768,
-  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
-  "steps": 4,
-  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
-  "camera": {
-   "vertical_tilt": 1
-  },
-  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
- },
- {
   "file": "images/ship/new-hull-tests/rear.webp",
   "seed": 2635,
   "width": 1344,
@@ -2487,5 +2474,32 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of the signals room of a modern starship, matte dark grey faceted panels, dim light, a listening station with headphones on a hook, a floating holographic waterfall display of faint rippling green signal lines, one empty swivel chair. No people, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/bottom.webp",
+  "seed": 2652,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/c-lung-rear-2602.webp",
+  "camera": {
+   "vertical_tilt": 1,
+   "num_inference_steps": 8
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/ship/new-hull-tests/bottom-3q.webp",
+  "seed": 2653,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/new-hull-tests/left-3q.webp",
+  "camera": {
+   "vertical_tilt": 1
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  }
 ]
