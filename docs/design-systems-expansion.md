@@ -605,17 +605,17 @@ Once the systems and owners in section 8 are agreed, the main plot (the order of
 | # | Question | My recommendation |
 |---|---|---|
 | O1 | ~~What is the slice system called?~~ | **Decided: Grenzstern** (Border Star) |
-| O2 | Is 13 systems the right first step? | Yes, then grow |
-| O3 | One bay at the start and a second later, or two from the start? | One, then a second bay at Renown 3 (9.1) |
-| O4 | Can a pure Trader or Courier finish the game? | Yes, through Command-lent pods on Mandate jobs (9.4) |
+| O2 | Is 13 systems the right first step? | Yes, then grow **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O3 | One bay at the start and a second later, or two from the start? | One, then a second bay at Renown 3 (9.1) **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O4 | Can a pure Trader or Courier finish the game? | Yes, through Command-lent pods on Mandate jobs (9.4) **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O5 | Does geography stay fixed per game number, with politics re-rolling each Loop? | **Decided: yes.** There is no reason to change the map between Resets (4.5) |
-| O6 | Which careers are added beyond the seven (a Prospector/Miner)? | Keep seven; mining sits under Trader/Explorer |
+| O6 | Which careers are added beyond the seven (a Prospector/Miner)? | Keep seven; mining sits under Trader/Explorer **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O7 | ~~Treat the one-bulk-body rule as hard or soft?~~ | **Decided: the rule is declined; real system data wins (4.3)** |
-| O8 | Multi-system route planning in one command? | Later; not in the first expansion |
+| O8 | Multi-system route planning in one command? | Later; not in the first expansion **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O9 | How many people fight in a boarding or sword fight? | **Decided: set by the size of the boarded ship** (all aboard for a freighter or transport; a limit for a pinnace or sloop) |
-| O10 | Slave-rescue, assassination and piracy: what content line is acceptable? | Keep consequences visible; no graphic content (the tone is "16+") |
-| O11 | Does the Combine have non-enemy work? | Yes: commercial jobs on neutral systems, with inspection |
-| O12 | Does the war front move during play (blockade after a point)? | Yes, as in doc 04 §5.4 and your earlier notes |
+| O10 | Slave-rescue, assassination and piracy: what content line is acceptable? | Keep consequences visible; no graphic content (the tone is "16+") **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O11 | Does the Combine have non-enemy work? | Yes: commercial jobs on neutral systems, with inspection **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O12 | Does the war front move during play (blockade after a point)? | Yes, as in doc 04 §5.4 and your earlier notes **[Decided 2026-12-17: the operator accepted this recommendation]** |
 
 > **[SUGGESTED]** Section 16.5 adds questions O13 to O20, raised by the suggestions. The original O1 to O12 above are unchanged.
 
@@ -895,14 +895,14 @@ These are common in the games above and would cut against what is unique about T
 
 | # | Question | My recommendation |
 |---|---|---|
-| O13 | Profile numbers for every location (R2), or tags only (R1)? | Tags first; add the small profile when the location catalogue is written as data (step 3) |
-| O14 | One tag per location with D3 limiting story-bearing hooks to one per system? | Yes |
-| O15 | One fixed job-director pacing for Loop 1, or selectable presets (R9)? | One fixed pacing; add presets only if playtests ask for them |
-| O16 | Split Standing and Notoriety for all six trade factions (R13)? | Yes |
-| O17 | Haldmark commission as an optional state (R13)? | Decide after O4; try it as a playtest scenario |
+| O13 | Profile numbers for every location (R2), or tags only (R1)? | Tags first; add the small profile when the location catalogue is written as data (step 3) **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O14 | One tag per location with D3 limiting story-bearing hooks to one per system? | Yes **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O15 | One fixed job-director pacing for Loop 1, or selectable presets (R9)? | One fixed pacing; add presets only if playtests ask for them **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O16 | Split Standing and Notoriety for all six trade factions (R13)? | Yes **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O17 | Haldmark commission as an optional state (R13)? | Decide after O4; try it as a playtest scenario **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O18 | ~~Contraband bought only through a found contact (R7)?~~ | **Declined with R7** |
-| O19 | Merge M1, M3, M5, M6 into the scene engine, and settle the real-time question (R16)? | Yes; make the two "hold in frame" minigames tick-based or mark them as skippable exceptions |
-| O20 | How many decision templates does the writing budget allow (R11)? | Count after step 6; do not decide before |
+| O19 | Merge M1, M3, M5, M6 into the scene engine, and settle the real-time question (R16)? | Yes; make the two "hold in frame" minigames tick-based or mark them as skippable exceptions **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O20 | How many decision templates does the writing budget allow (R11)? | Count after step 6; do not decide before **[Decided 2026-12-17: the operator accepted this recommendation]** |
 
 ### 16.6 Where the suggestions slot into section 15
 

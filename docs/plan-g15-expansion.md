@@ -188,20 +188,31 @@ Modelled on `tools/money-sim/`: a design tool, not game code.
 
 ## Needs the operator
 
-Questions from design section 14 still open. The operator answered O1, O5, O7 and O9 directly; the "Accepted" marks cover the sections they sit in, but these were not answered one by one, so they are listed rather than assumed:
+**Decided 2026-12-17 (operator: "follow your recommendations").** The questions in design sections 14 and 16.5 that were open are settled by taking the recommendation in each row; the design doc rows are marked. In short:
 
-| # | Question | My recommendation (not yet confirmed) |
-|---|---|---|
-| O2 | Is 13 systems the right first step? | Yes, then grow |
-| O3 | One bay at the start, a second later? | One, then a second at Renown 3 |
-| O4 | Can a pure Trader or Courier finish? | Yes, through Command-lent pods |
-| O6 | Careers beyond the seven? | Keep seven |
-| O8 | Multi-system route planning in one command? | Later |
-| O10 | Content line for slave-rescue, assassination, piracy | Consequences visible, nothing graphic (16+) |
-| O11 | Does the Combine have non-enemy work? | Yes |
-| O12 | Does the war front move during play? | Yes |
-| O13 to O17, O19, O20 | Tags and profile; one tag per location; fixed pacing; split counters; commission; fold minigames; template count | See design 16.5 |
+| # | Decision |
+|---|---|
+| O2 | 13 systems first, then grow |
+| O3 | One bay at the start, a second at Renown 3 |
+| O4 | A pure Trader or Courier can finish, through Command-lent pods |
+| O6 | Keep the seven careers |
+| O8 | Multi-system route planning later, not in the first expansion |
+| O10 | Slave rescue, assassination and piracy: consequences visible, nothing graphic (16+) |
+| O11 | The Combine has non-enemy work (commercial jobs on neutral systems, with inspection) |
+| O12 | The war front moves during play |
+| O13 | Tags first; add the small profile when the catalogue is data |
+| O14 | One tag per location; one story-bearing hook per system |
+| O15 | One fixed job pacing for Loop 1; presets only if playtests ask |
+| O16 | Standing and Notoriety split for all six trade factions |
+| O17 | Haldmark commission tried as a playtest scenario, after O4 |
+| O19 | Merge the minigames into the scene engine; the two "hold in frame" ones tick-based or marked skippable |
+| O20 | Count templates after step 6; not decided before |
 
-(O18 was declined with R7.)
+(O18 was declined with R7. O1, O5, O7 and O9 were decided earlier.)
 
-**Also needs the operator:** review the ship spec (E1); say yes or no to starting the ship pictures; the Stability AI registration and the developer name in `credits.json` (from G13).
+**Also decided on the same rule:**
+- **The ship look:** the master `c-lung-rear-2602` and the pod set stand as the approved look (already in the game).
+- **Heat versions of the other ship views:** not needed yet. Nothing in the game shows ship heat on the ship picture (heat is a number and a meter), so they would sit unused. The tool (`tools/pictures/ship_heat.py`) and the master's three versions are kept; when a screen shows the ship heating up, add polygons for the views it uses.
+- **Grenzstern's economy trial (R8 failing in `price_sim.py`):** no change to prices now; judge it from your playtest (do cheap goods ever get bought?), then adjust.
+
+**Still the operator's own:** the Stability AI registration and the developer name in `credits.json` (G13); auditioning the music.
