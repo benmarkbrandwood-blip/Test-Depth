@@ -564,17 +564,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/control-override-key.webp",
-  "seed": 912,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a submarine-style control console, black and gunmetal steel with round dials: a heavy security override key left turned sideways in its lock, its guard cover flipped open, a small red lamp glowing above it, warm amber light. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/chart-door-sensor.webp",
   "seed": 944,
   "width": 1536,
@@ -586,39 +575,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/keel-cartridge-gone.webp",
-  "seed": 916,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a grey metal spare parts drawer cabinet in a submarine-like starship, one drawer pulled open and out of order, a row of fitted slots holding small metal charge cartridges with one slot empty, loose parts jumbled, warm amber lamp. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/cargo-beacon.webp",
-  "seed": 917,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up in a cargo hold of a submarine-like starship: a wooden freight crate whose lid has been resealed roughly with a fresh lumpy seal and crooked nails, a tiny blinking red light visible through a gap between the boards, other plain crates behind, amber work lamp. No people, no writing, no labels.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/rec-games-case.webp",
-  "seed": 919,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a low table in a small rec room of a submarine-like starship: a wooden games case emptied out, board game pieces and dice hastily repacked wrongly, the lining of the case lifted at one corner showing a tiny thin data wafer, warm shaded lamp. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/rec-card-box.webp",
   "seed": 940,
   "width": 1536,
@@ -627,28 +583,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic close-up of a worn plain brown leather playing card box with no printing, pushed aside on a grey metal table leaving a clean rectangle in the dust, face-down cards with a plain dark red pattern spilling out, one small folded blank slip of paper tucked among them, warm shaded lamp. No writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/captain-safe.webp",
-  "seed": 921,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a small round-doored wall safe in a captain's cabin of a submarine-like starship: the combination dial with plain tick marks left turned away from its red index mark, door closed, a faint fingermark on the steel, warm desk lamp light. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/captain-log-read.webp",
-  "seed": 922,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a narrow dark wood desk in a captain's cabin of a submarine-like starship: a leather log book lying open at the middle with its ribbon bookmark trailing from a different page, chair pushed back, a desk lamp, pages with soft illegible handwriting. No people.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -1862,17 +1796,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/chart-route-moved.webp",
-  "seed": 1143,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up of a plain star route chart pinned on a chart table in a submarine-like starship: a blank cream paper sheet with only a few thin pencil curves and small dots, one old line half rubbed out and a new fresh line drawn beside it, brass dividers and a ruler knocked askew, warm amber lamp. No people, no letters, no numbers, no writing, no labels.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/cargo-armoury-cage.webp",
   "seed": 1154,
   "width": 1536,
@@ -1881,17 +1804,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic close-up of a wire mesh equipment cage in a cargo hold that has been broken into: the mesh gate hangs open, bent away from its frame, the cut padlock lying on the floor beside it, bright fresh pry-bar gouges around the torn latch, inside a dark empty wall rack, stacked wooden crates to one side, amber work lamp. No people, no weapons, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/keel-heat-sensor.webp",
-  "seed": 1155,
-  "width": 1535,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic close-up in a drive compartment of a submarine-like starship: a small square armoured steel sensor box bolted to a bare pipe, four screws freshly scratched bright and one screw sitting slightly proud, faint blue glow from the drive, plain bare dark steel bulkhead all around, nothing else on the wall. No dials, no gauges, no meters, no panels, no lens, no people, no writing. (Cropped from the original frame to remove a gauge at the edge.)",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2516,6 +2428,94 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior of a small recreation room on a modern starship: worn brown leather bench seats around a small table under a warm hanging lamp, one closed wooden games box with its lid shut neatly in the middle of the table, two steel mugs, matte dark grey faceted panel walls, tidy, empty, no people, no cards, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/control-override-key.webp",
+  "seed": 912,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a modern starship control console, matte dark grey faceted panels with backlit touch screens: a heavy security override key left turned sideways in its lock, its guard cover flipped open, a small red lamp glowing above it, warm amber light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/keel-cartridge-gone.webp",
+  "seed": 916,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a grey metal spare parts drawer cabinet in a modern starship, one drawer pulled open and out of order, a row of fitted slots holding small metal charge cartridges with one slot empty, loose parts jumbled, warm amber lamp. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cargo-beacon.webp",
+  "seed": 917,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up in a cargo hold of a modern starship: a plain freight crate whose lid has been resealed roughly with a fresh lumpy seal and crooked fasteners, a tiny blinking red light visible through a gap between the panels, other plain crates behind, amber work lamp. No people, no writing, no labels.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/rec-games-case.webp",
+  "seed": 919,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a low table in a small rec room of a modern starship: a wooden games case emptied out, board game pieces and dice hastily repacked wrongly, the lining of the case lifted at one corner showing a tiny thin data wafer, warm shaded lamp. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/captain-safe.webp",
+  "seed": 921,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a small round-doored wall safe in a captain's cabin of a modern starship: the combination dial with plain tick marks left turned away from its red index mark, door closed, a faint fingermark on the steel, warm desk lamp light. No people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/captain-log-read.webp",
+  "seed": 922,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a narrow dark desk in a captain's cabin of a modern starship: a leather log book lying open at the middle with its ribbon bookmark trailing from a different page, chair pushed back, a desk lamp, pages with soft illegible handwriting. No people.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/keel-heat-sensor.webp",
+  "seed": 1155,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up in a drive compartment of a modern starship: a small square armoured steel sensor box bolted to a bare pipe, four screws freshly scratched bright and one screw sitting slightly proud, faint blue glow from the drive, plain bare dark steel bulkhead all around, nothing else on the wall. No dials, no gauges, no meters, no panels, no lens, no people, no writing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/chart-route-moved.webp",
+  "seed": 1143,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic close-up of a holographic star route map floating above a chart table in a modern starship: a faint blue three-dimensional hologram with a few thin glowing curved lanes and small dots, one old dim line half faded and a new bright line drawn beside it, a stylus and a small console knocked askew, dark room, no people, no letters, no numbers, no writing, no labels.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

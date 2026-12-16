@@ -105,7 +105,7 @@
   {
    "room": "chart",
    "report": "someone has moved the plotted route",
-   "scene": "The paper chart still carries the old lane.",
+   "scene": "The holographic map still shows the old lane.",
    "picture": "chart-route-moved"
   },
   {
