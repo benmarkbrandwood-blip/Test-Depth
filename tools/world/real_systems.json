@@ -15,7 +15,7 @@
   "bodies": [["rocky", 0.034], ["rocky", 0.043], ["rocky", 0.078], ["rocky", 0.11], ["earth", 0.43]],
   "why": "Four small hot worlds and, at the cool edge of the habitable band, an Earth-sized garden: a farm world with research stations on the inner rocks."},
  {"id": "S6", "game": "Gloam", "real": "Barnard's Star", "star": "M", "lum": 0.0034, "stars": 1, "shape": "Dark",
-  "bodies": [["rocky", 0.023], ["rocky", 0.032], ["rocky", 0.043], ["rocky", 0.056]],
+  "bodies": [["rocky", 0.0188], ["rocky", 0.0229], ["rocky", 0.0274], ["rocky", 0.038]],
   "why": "A dim, old red dwarf with a few small planets crowding close in: little light, so the Deepfolk live underground."},
  {"id": "S7", "game": "Ashfall", "real": "47 Ursae Majoris", "star": "G", "lum": 1.5, "stars": 1, "shape": "Stack",
   "bodies": [["giant", 2.1, 4], ["giant", 3.6, 3], ["giant", 11.6, 5]],
@@ -30,9 +30,9 @@
   "bodies": [["giant", 2.7], ["giant", 9.9], ["debris", 15.0], ["debris", 30.0]],
   "why": "A young bright star in a vast disc of rubble with two giants stirring it: wrecks, hiding places and no one in charge."},
  {"id": "S11", "game": "Choir's Vigil", "real": "Epsilon Eridani", "star": "K", "lum": 0.34, "stars": 1, "shape": "Ray (far)",
-  "bodies": [["belt", 3.0], ["giant", 3.5], ["belt", 20.0]],
-  "why": "A young orange star, an inner belt, one giant and a far icy belt: a quiet, cold, watchful place for a monastery and a listening post."},
+  "bodies": [["belt", 3.0], ["giant", 3.5], ["belt", 14.0], ["belt", 65.0]],
+  "why": "A young orange star, an inner belt, one giant and two far icy belts: a quiet, cold, watchful place for a monastery and a listening post."},
  {"id": "S12", "game": "Lantern", "real": "Teegarden's Star", "star": "M", "lum": 0.00073, "stars": 1, "shape": "Stack",
-  "bodies": [["earth", 0.025], ["earth", 0.044], ["rocky", 0.088]],
+  "bodies": [["earth", 0.025], ["earth", 0.044], ["rocky", 0.079]],
   "why": "A tiny dim red star with two Earth-sized worlds in the habitable band: a small bright lantern of lights in the dark, for a big free hub."}
 ]

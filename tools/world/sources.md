@@ -18,3 +18,12 @@ The operator decided (2026-12-17) that systems are made from **real planetary-sy
 
 ## Proposed systems (2026-12-17, awaiting the operator's veto)
 `real_systems.json` lists the twelve proposals with the real system each follows and why; `system_art.py` draws them (SVG per system in `art/`, and `art/sheet.png`). The planet distances and counts are **from memory and approximate**; check each against the archive before a system is built. Moon counts for Ashfall and the 'belt' at Choir's Vigil are invented.
+
+### Checked against published values (2026-12-17, by web search)
+- **Kepler-16**: planet at 0.705 AU from the binary's centre; the two stars 0.22 AU apart (discovery paper, arXiv 1109.3432). Checked.
+- **Barnard's Star**: four planets, all inside about 0.05 AU (Basant and others, 2025; NASA Exoplanet Archive). b 0.0229 AU, c 0.0274 AU as published; d and e are **worked out from their published periods** (2.34 and 6.74 days) and are approximate. My first guess was wrong and has been replaced.
+- **Teegarden's Star**: b 0.025, c 0.044, d about 0.079 AU (Dreizler and others, 2024). Checked.
+- **47 Ursae Majoris**: b 2.1, c 3.5 to 3.8, d 11.6 to 12 AU (catalogue values; d is poorly known). Checked.
+- **Epsilon Eridani**: planet b about 3.5 AU; inner belt about 3 AU; resolved belts at 12 to 16 and 54 to 68 AU (my first guess of 20 AU was wrong and has been replaced by belts at 14 and 65). Checked. Planet b has no confirmed direct detection.
+- **Kepler-186**: b 0.034 to 0.038, e 0.11, f 0.432 AU. c and d from memory. Mostly checked.
+- **Not yet checked** (from memory): TRAPPIST-1, 55 Cancri, Kepler-22, Alpha Centauri, Beta Pictoris, and the solar system (well known).

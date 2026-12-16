@@ -10,8 +10,8 @@ import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 systems = json.load(open(os.path.join(HERE, "real_systems.json")))
 W, H = 640, 230
-X0, SPAN = 120, 490          # axis starts here; 0.008 AU to 50 AU over SPAN pixels
-LO, HI = math.log10(0.008), math.log10(50)
+X0, SPAN = 120, 490          # axis starts here; 0.008 AU to 100 AU over SPAN pixels
+LO, HI = math.log10(0.008), math.log10(100)
 STAR = {"M": "#e8553b", "K": "#ff9e3d", "G": "#ffd94a", "A": "#cfe2ff"}
 KIND = {"rocky": ("#b9a58a", 5), "lava": ("#ff6a2b", 6), "earth": ("#3fa7d6", 7), "ocean": ("#2f6fd0", 8),
         "giant": ("#e0a060", 14), "ice": ("#8fd3e8", 10), "belt": ("#9a9a9a", 2), "debris": ("#8a8a8a", 2)}
