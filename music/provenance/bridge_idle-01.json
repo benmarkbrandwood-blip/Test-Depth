@@ -1,0 +1,13 @@
+{
+ "file": "raw/bridge_idle/01.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "calm warm drone with slow evolving pads, faint metallic ticking, quiet submarine-like stillness, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 1001,
+ "steps": 100,
+ "seconds": 47,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T18:12:20",
+ "human_editing": "none yet"
+}

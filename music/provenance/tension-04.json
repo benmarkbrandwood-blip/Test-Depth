@@ -1,0 +1,13 @@
+{
+ "file": "raw/tension/04.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "slow heartbeat-like low thump, thin high tremolo strings of synthesiser, unsettling, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 5004,
+ "steps": 100,
+ "seconds": 47,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T18:43:05",
+ "human_editing": "none yet"
+}

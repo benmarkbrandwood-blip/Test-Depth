@@ -1,0 +1,13 @@
+{
+ "file": "raw/crew_bed/04.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "minimal ambient texture, barely-there pads, steady and unobtrusive, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 7004,
+ "steps": 100,
+ "seconds": 47,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T19:01:29",
+ "human_editing": "none yet"
+}

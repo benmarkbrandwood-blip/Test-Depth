@@ -1,0 +1,13 @@
+{
+ "file": "raw/stalk/08.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "urgent dark pulse accelerating slowly, deep drone, rising pitched swell, ready to strike, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 8008,
+ "steps": 100,
+ "seconds": 36,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T19:29:02",
+ "human_editing": "none yet"
+}

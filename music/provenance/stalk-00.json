@@ -1,0 +1,13 @@
+{
+ "file": "raw/stalk/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "slow predatory dark ambient, low pulsing bass like a sonar sweep, tight rising tension, hunting in silence, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 8000,
+ "steps": 100,
+ "seconds": 47,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T18:09:15",
+ "human_editing": "none yet"
+}

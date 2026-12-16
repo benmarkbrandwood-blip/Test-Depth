@@ -1,0 +1,13 @@
+{
+ "file": "raw/warp_map/02.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "slow plucked synth notes echoing in a huge empty space, soft airy pad, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 2002,
+ "steps": 100,
+ "seconds": 47,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T18:20:24",
+ "human_editing": "none yet"
+}

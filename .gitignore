@@ -23,3 +23,7 @@ secrets*
 
 # Godot cache
 game/.godot/
+
+# Music pipeline
+.venv-music/
+music/raw/

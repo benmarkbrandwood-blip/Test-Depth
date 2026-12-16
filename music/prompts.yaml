@@ -1,0 +1,53 @@
+# State -> prompt variants and how long the finished track should be. Sound words only: no artist, band or song names.
+# Key and tempo are shared so tracks sit together when they crossfade.
+common: "instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm"
+negative: "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping"
+clip_seconds: 47          # the longest this model makes in one go
+usable_seconds: 36        # about this much of each clip is steady; the model fades the ends to silence, so they are trimmed
+crossfade_seconds: 4
+tracks:
+  bridge_idle:            # ship and crew pages: calm, roomy
+    minutes: 4
+    prompts:
+      - "slow ambient sci-fi, soft analogue synth pads, distant machine hum, gentle and spacious"
+      - "calm warm drone with slow evolving pads, faint metallic ticking, quiet submarine-like stillness"
+      - "soft sustained strings of synthesiser, deep sub bass, very slow movement, spacious"
+  warp_map:               # map page: vast, thoughtful
+    minutes: 4
+    prompts:
+      - "ethereal drone, slow sparse arpeggio of glassy bells, deep space, long reverb"
+      - "vast shimmering pad, a few slow high notes far apart, cold and wide"
+      - "slow plucked synth notes echoing in a huge empty space, soft airy pad"
+  warp_travel:            # on a voyage: rising, moving
+    minutes: 4
+    prompts:
+      - "pulsing low synth, slowly building shimmer, cinematic, steady forward motion"
+      - "rhythmic soft synth pulse with rising airy texture, travelling through space"
+      - "deep throbbing bass note, bright shifting overtones above, slow swell"
+  dive:                   # Silent Running: hiding, nearly silent
+    minutes: 4
+    prompts:
+      - "very quiet dark ambient, deep underwater-like drone, slow sonar-like single soft pings, hushed"
+      - "barely audible low hum, distant creaking metal, held breath, tense and still"
+  tension:                # hunters, accusation: uneasy
+    minutes: 3
+    prompts:
+      - "dissonant pads, sparse low pulse, dark ambient, uneasy"
+      - "slow heartbeat-like low thump, thin high tremolo strings of synthesiser, unsettling"
+      - "dark brooding drone with sudden quiet swells, minor seconds, suspense"
+  docking:                # in port: warm, relieved
+    minutes: 3
+    prompts:
+      - "gentle synth chords, soft bell tones, hopeful warm ambient"
+      - "warm slow pad, soft glockenspiel notes, calm arrival, peaceful"
+  stalk:                  # hidden in subspace, tracking a ship before surfacing in front of it to snare and board
+    minutes: 5
+    prompts:
+      - "slow predatory dark ambient, low pulsing bass like a sonar sweep, tight rising tension, hunting in silence"
+      - "driving low synth ostinato, muted and steady, building suspense, thin metallic tension strings, cinematic stalking"
+      - "urgent dark pulse accelerating slowly, deep drone, rising pitched swell, ready to strike"
+  crew_bed:               # questioning crew: very quiet, steady
+    minutes: 3
+    prompts:
+      - "minimal ambient texture, barely-there pads, steady and unobtrusive"
+      - "extremely soft low drone, faint airy shimmer, nothing changes quickly"

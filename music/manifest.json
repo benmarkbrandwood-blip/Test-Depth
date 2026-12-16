@@ -1,0 +1,142 @@
+{
+ "bridge_idle": {
+  "file": "out/bridge_idle.ogg",
+  "seconds": 244.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -18
+ },
+ "warp_map": {
+  "file": "out/warp_map.ogg",
+  "seconds": 217.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -18
+ },
+ "warp_travel": {
+  "file": "out/warp_travel.ogg",
+  "seconds": 235.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -18
+ },
+ "dive": {
+  "file": "out/dive.ogg",
+  "seconds": 253.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -22
+ },
+ "tension": {
+  "file": "out/tension.ogg",
+  "seconds": 194.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "docking": {
+  "file": "out/docking.ogg",
+  "seconds": 179.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "stalk": {
+  "file": "out/stalk.ogg",
+  "seconds": 297.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav",
+   "08.wav",
+   "09.wav"
+  ],
+  "lufs": -18
+ },
+ "crew_bed": {
+  "file": "out/crew_bed.ogg",
+  "seconds": 168.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -22
+ }
+}

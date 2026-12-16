@@ -73,3 +73,5 @@
 | plan-g10-drones.md | plan | game/core/jobs.gd, game/core/dive.gd |
 | plan-g11-pictures.md | plan | game/ui/pages.gd, game/ui/scene_view.gd, tools/pictures/to_game.py |
 | skill-images.md | skill | tools/pictures/, game/art/pictures.json |
+| Spaceship Game Music Plan (Commercial Release).md | skill | (always) |
+| skill-music.md | skill | music/generate.py, music/postprocess.py, music/prompts.yaml |
