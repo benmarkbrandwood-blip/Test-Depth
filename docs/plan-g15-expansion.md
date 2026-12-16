@@ -211,8 +211,8 @@ Modelled on `tools/money-sim/`: a design tool, not game code.
 (O18 was declined with R7. O1, O5, O7 and O9 were decided earlier.)
 
 **Also decided on the same rule:**
-- **The ship look:** the master `c-lung-rear-2602` and the pod set stand as the approved look (already in the game).
+- **The ship look:** the master `c-lung-rear-2602` and the pod set stand as the approved look (already in the game). **Confirmed by the operator in person, 2026-12-17.**
 - **Heat versions of the other ship views:** not needed yet. Nothing in the game shows ship heat on the ship picture (heat is a number and a meter), so they would sit unused. The tool (`tools/pictures/ship_heat.py`) and the master's three versions are kept; when a screen shows the ship heating up, add polygons for the views it uses.
-- **Grenzstern's economy trial (R8 failing in `price_sim.py`):** no change to prices now; judge it from your playtest (do cheap goods ever get bought?), then adjust.
+- **Grenzstern's economy trial (R8 failing in `price_sim.py`):** no change to prices now. **Confirmed by the operator, 2026-12-17: no fix needed at the moment.** Revisit only if the playtest shows cheap goods are never bought.
 
 **Still the operator's own:** the Stability AI registration and the developer name in `credits.json` (G13); auditioning the music.
