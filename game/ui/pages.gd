@@ -35,6 +35,14 @@ static func _row(box: Node) -> HFlowContainer:
 	return row
 
 
+# The music switch: on the first page and in the top bar.
+static func _music(ui, box: Node) -> void:
+	_button(box, "Music: on" if ui.sound.on else "Music: off", func():
+		ui.sound.set_on(not ui.sound.on)
+		ui.sound.follow(ui)
+		ui.refresh()).name = "MusicSwitch"
+
+
 static func _button(box: Node, words: String, pressed: Callable, off := false) -> Button:
 	var button := Button.new()
 	button.text = words
@@ -111,6 +119,7 @@ static func start(ui, box: Node) -> void:
 		ui.look_at("intro", true)).name = "New"
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+	_music(ui, row)
 
 
 # What the Captain is told at the outset, and no more: Command keeps the rest to itself.
@@ -157,6 +166,7 @@ static func top_bar(ui, box: Node) -> void:
 	if game.pursuit > 0:
 		line += "   |   pursuit %d of %d" % [game.pursuit, ui.data.rules.pursuit_limit]
 	_text(box, line, true).name = "Top"
+	_music(ui, _row(box))
 	if not game.dive.is_empty():     # shown on every tab while under
 		var rules: Dictionary = ui.data.rules.dive
 		var under := _text(box, "UNDER: the ship is in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [

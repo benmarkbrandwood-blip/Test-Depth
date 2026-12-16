@@ -24,12 +24,14 @@ jobs = []
 for state, t in cfg["tracks"].items():
     if args.state and state != args.state:
         continue
-    count = 1 if args.smoke else -(-(t["minutes"] * 60 - fade) // (clip - fade))   # clips needed, each overlapping by one fade
+    stinger = t.get("kind") == "stinger"
+    count = 1 if (args.smoke or stinger) else -(-(t["minutes"] * 60 - fade) // (clip - fade))   # clips needed, each overlapping by one fade
+    seed0 = SEED0.get(state, 100000 + 1000 * list(cfg["tracks"]).index(state))   # new tracks: a seed range by position (only append to the list)
     for n in range(int(count)):
-        jobs.append((state, n, t["prompts"][n % len(t["prompts"])], SEED0[state] + n))
+        jobs.append((state, n, t["prompts"][n % len(t["prompts"])], seed0 + n, float(t.get("seconds", clip)), t.get("kind") == "stinger"))
 print("%d clips" % len(jobs))
 if args.dry_run:
-    for j in jobs: print(j)
+    for j in jobs: print(j[:4])
     sys.exit()
 
 import torch, soundfile as sf
@@ -38,15 +40,15 @@ pipe = StableAudioPipeline.from_pretrained(MODEL, torch_dtype=torch.float16)
 revision = getattr(pipe, "_commit_hash", None) or "see model download log"
 pipe = pipe.to("cuda")
 rate = pipe.vae.sampling_rate
-for state, n, prompt, seed in jobs:
+for state, n, prompt, seed, secs, stinger in jobs:
     out = os.path.join(ROOT, "raw", state, "%02d.wav" % n)
     if os.path.exists(out):
         continue
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    text = "%s, %s" % (prompt, cfg["common"])
+    text = "%s, %s" % (prompt, "instrumental, no vocals, no speech" if stinger else cfg["common"])
     for attempt in (1, 2):
         try:
-            audio = pipe(text, negative_prompt=cfg["negative"], num_inference_steps=STEPS, audio_end_in_s=float(clip),
+            audio = pipe(text, negative_prompt=cfg["negative"], num_inference_steps=STEPS, audio_end_in_s=secs,
                          generator=torch.Generator("cuda").manual_seed(seed)).audios
             break
         except torch.cuda.OutOfMemoryError:
@@ -54,7 +56,7 @@ for state, n, prompt, seed in jobs:
             if attempt == 2: raise
     sf.write(out, audio[0].T.float().cpu().numpy(), rate)
     json.dump({"file": "raw/%s/%02d.wav" % (state, n), "model": MODEL, "revision": revision, "prompt": text,
-               "negative_prompt": cfg["negative"], "seed": seed, "steps": STEPS, "seconds": clip, "sample_rate": rate,
+               "negative_prompt": cfg["negative"], "seed": seed, "steps": STEPS, "seconds": secs, "sample_rate": rate,
                "generated": datetime.datetime.now().isoformat(timespec="seconds"), "human_editing": "none yet"},
               open(os.path.join(ROOT, "provenance", "%s-%02d.json" % (state, n)), "w"), indent=1)
     print("made", out, flush=True)

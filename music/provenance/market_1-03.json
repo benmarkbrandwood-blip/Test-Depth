@@ -1,0 +1,13 @@
+{
+ "file": "raw/market_1/03.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "playful soft arpeggios, warm bass, a little busy and cheerful, trading floor feeling, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 116003,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T21:10:40",
+ "human_editing": "none yet"
+}

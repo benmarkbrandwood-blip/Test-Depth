@@ -11,6 +11,7 @@ const Verdict = preload("res://core/verdict.gd")
 const ShipVoice = preload("res://llm/ship_voice.gd")
 const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
+const Music = preload("music.gd")
 
 const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
@@ -31,6 +32,7 @@ var plot_pick := "spy"
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
 var _shown := ""              # the tab last drawn, to keep its scroll place
+var sound = Music.new()       # the background music: reads the screen, never changes the game
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
@@ -61,6 +63,7 @@ static func _look() -> Theme:
 func _ready() -> void:
 	theme = _look()
 	add_child(model)
+	add_child(sound)
 	if not data.load_from("res://data"):
 		message = "The game data is damaged:\n" + "\n".join(data.errors)
 	refresh()
@@ -95,6 +98,7 @@ func act(action: Dictionary) -> void:
 		message = "Not possible: %s." % why
 	else:
 		var lines: Array = []
+		sound.react(game.events)
 		for i in game.events.size():
 			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
 		for note in game.notes.slice(notes):
@@ -292,12 +296,13 @@ func refresh() -> void:
 	var page_was := find_child("Page", true, false) as ScrollContainer
 	var place: int = page_was.scroll_vertical if page_was != null and _shown == tab else 0
 	_shown = tab
+	sound.follow(self)
 	var pad := find_child("Notes", true, false) as TextEdit     # an answer may redraw mid-sentence
 	var caret := Vector2i(-1, -1)
 	if pad != null and pad.has_focus():
 		caret = Vector2i(pad.get_caret_column(), pad.get_caret_line())
 	for child in get_children():
-		if child == model:
+		if child == model or child == sound:
 			continue
 		remove_child(child)
 		child.queue_free()

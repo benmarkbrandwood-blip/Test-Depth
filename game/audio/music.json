@@ -1,0 +1,86 @@
+{
+ "bridge_idle": [
+  "bridge_idle",
+  "bridge_idle_b"
+ ],
+ "warp_map": [
+  "warp_map",
+  "warp_map_b"
+ ],
+ "warp_travel": [
+  "warp_travel",
+  "warp_travel_b"
+ ],
+ "dive": [
+  "dive",
+  "dive_b"
+ ],
+ "tension": [
+  "tension",
+  "tension_b"
+ ],
+ "docking": [
+  "docking",
+  "docking_b"
+ ],
+ "stalk": [
+  "stalk",
+  "stalk_b"
+ ],
+ "crew_bed": [
+  "crew_bed",
+  "crew_bed_b"
+ ],
+ "market": [
+  "market_1",
+  "market_2"
+ ],
+ "jobs": [
+  "jobs_1",
+  "jobs_2"
+ ],
+ "damage": [
+  "damage_1",
+  "damage_2"
+ ],
+ "risk": [
+  "risk_1",
+  "risk_2"
+ ],
+ "title": [
+  "title_1",
+  "title_2"
+ ],
+ "sting_victory": [
+  "sting_victory_1",
+  "sting_victory_2"
+ ],
+ "sting_game_over": [
+  "sting_game_over_1",
+  "sting_game_over_2"
+ ],
+ "sting_objective_solved": [
+  "sting_objective_solved_1",
+  "sting_objective_solved_2"
+ ],
+ "sting_ambush_emerge": [
+  "sting_ambush_emerge_1",
+  "sting_ambush_emerge_2"
+ ],
+ "sting_defeat": [
+  "sting_defeat_1",
+  "sting_defeat_2"
+ ],
+ "sting_discover": [
+  "sting_discover_1",
+  "sting_discover_2"
+ ],
+ "sting_alert": [
+  "sting_alert_1",
+  "sting_alert_2"
+ ],
+ "sting_objective_progress": [
+  "sting_objective_progress_1",
+  "sting_objective_progress_2"
+ ]
+}

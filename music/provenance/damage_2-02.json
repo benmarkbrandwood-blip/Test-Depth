@@ -1,0 +1,13 @@
+{
+ "file": "raw/damage_2/02.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "dark worried drone with slow heavy pulses, sparks and metal groans, struggling to keep going, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 121002,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T21:45:14",
+ "human_editing": "none yet"
+}

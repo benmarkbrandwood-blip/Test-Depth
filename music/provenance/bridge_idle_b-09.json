@@ -1,0 +1,13 @@
+{
+ "file": "raw/bridge_idle_b/09.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "gentle low piano-like synth notes far apart over a quiet hum, thoughtful, steady, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 108009,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T22:39:38",
+ "human_editing": "none yet"
+}

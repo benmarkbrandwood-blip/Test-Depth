@@ -1,0 +1,13 @@
+{
+ "file": "raw/dive_b/04.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "almost silent deep drone, slow creaks of a hull under pressure, tiny distant tones, held breath, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 111004,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T20:23:55",
+ "human_editing": "none yet"
+}

@@ -138,5 +138,493 @@
    "05.wav"
   ],
   "lufs": -22
+ },
+ "bridge_idle_b": {
+  "file": "out/bridge_idle_b.ogg",
+  "seconds": 204.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav",
+   "08.wav",
+   "09.wav"
+  ],
+  "lufs": -18
+ },
+ "warp_map_b": {
+  "file": "out/warp_map_b.ogg",
+  "seconds": 203.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav",
+   "08.wav",
+   "09.wav"
+  ],
+  "lufs": -18
+ },
+ "warp_travel_b": {
+  "file": "out/warp_travel_b.ogg",
+  "seconds": 209.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav",
+   "08.wav",
+   "09.wav"
+  ],
+  "lufs": -18
+ },
+ "dive_b": {
+  "file": "out/dive_b.ogg",
+  "seconds": 202.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -22
+ },
+ "tension_b": {
+  "file": "out/tension_b.ogg",
+  "seconds": 190.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -18
+ },
+ "docking_b": {
+  "file": "out/docking_b.ogg",
+  "seconds": 204.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -18
+ },
+ "stalk_b": {
+  "file": "out/stalk_b.ogg",
+  "seconds": 205.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav",
+   "08.wav",
+   "09.wav"
+  ],
+  "lufs": -18
+ },
+ "crew_bed_b": {
+  "file": "out/crew_bed_b.ogg",
+  "seconds": 191.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav",
+   "06.wav",
+   "07.wav"
+  ],
+  "lufs": -22
+ },
+ "market_1": {
+  "file": "out/market_1.ogg",
+  "seconds": 146.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "market_2": {
+  "file": "out/market_2.ogg",
+  "seconds": 135.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "jobs_1": {
+  "file": "out/jobs_1.ogg",
+  "seconds": 145.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "jobs_2": {
+  "file": "out/jobs_2.ogg",
+  "seconds": 150.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "damage_1": {
+  "file": "out/damage_1.ogg",
+  "seconds": 137.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "damage_2": {
+  "file": "out/damage_2.ogg",
+  "seconds": 136.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "risk_1": {
+  "file": "out/risk_1.ogg",
+  "seconds": 144.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "risk_2": {
+  "file": "out/risk_2.ogg",
+  "seconds": 150.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "title_1": {
+  "file": "out/title_1.ogg",
+  "seconds": 128.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "title_2": {
+  "file": "out/title_2.ogg",
+  "seconds": 134.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "sting_victory_1": {
+  "file": "out/sting_victory_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_victory_2": {
+  "file": "out/sting_victory_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_game_over_1": {
+  "file": "out/sting_game_over_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_game_over_2": {
+  "file": "out/sting_game_over_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_objective_solved_1": {
+  "file": "out/sting_objective_solved_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_objective_solved_2": {
+  "file": "out/sting_objective_solved_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_ambush_emerge_1": {
+  "file": "out/sting_ambush_emerge_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_ambush_emerge_2": {
+  "file": "out/sting_ambush_emerge_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_defeat_1": {
+  "file": "out/sting_defeat_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_defeat_2": {
+  "file": "out/sting_defeat_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_discover_1": {
+  "file": "out/sting_discover_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_discover_2": {
+  "file": "out/sting_discover_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_alert_1": {
+  "file": "out/sting_alert_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_alert_2": {
+  "file": "out/sting_alert_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_objective_progress_1": {
+  "file": "out/sting_objective_progress_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_objective_progress_2": {
+  "file": "out/sting_objective_progress_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
  }
 }

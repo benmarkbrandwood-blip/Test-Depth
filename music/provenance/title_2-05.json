@@ -1,0 +1,13 @@
+{
+ "file": "raw/title_2/05.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "deep expansive drone with warm rising chords, mysterious, calm before a story, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 125005,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T22:17:13",
+ "human_editing": "none yet"
+}

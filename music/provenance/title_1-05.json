@@ -1,0 +1,13 @@
+{
+ "file": "raw/title_1/05.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "grand patient ambient opening, wide pads, a few bold slow notes, sense of adventure and secrets, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 124005,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T22:09:59",
+ "human_editing": "none yet"
+}

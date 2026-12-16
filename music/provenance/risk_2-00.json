@@ -1,0 +1,13 @@
+{
+ "file": "raw/risk_2/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "pressing urgent low ostinato, thin cold tension, running out of time and money, dark ambient, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 123000,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T21:57:07",
+ "human_editing": "none yet"
+}

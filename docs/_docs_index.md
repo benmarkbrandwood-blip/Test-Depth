@@ -74,4 +74,5 @@
 | plan-g11-pictures.md | plan | game/ui/pages.gd, game/ui/scene_view.gd, tools/pictures/to_game.py |
 | skill-images.md | skill | tools/pictures/, game/art/pictures.json |
 | Spaceship Game Music Plan (Commercial Release).md | skill | (always) |
+| plan-g12-music.md | plan | game/ui/music.gd, music/to_game.py, game/audio/ |
 | skill-music.md | skill | music/generate.py, music/postprocess.py, music/prompts.yaml |

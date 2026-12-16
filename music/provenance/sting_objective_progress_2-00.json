@@ -1,0 +1,13 @@
+{
+ "file": "raw/sting_objective_progress_2/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "soft positive chime sequence, gentle lift, a step closer, instrumental, no vocals, no speech",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 141000,
+ "steps": 100,
+ "seconds": 20.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T22:35:49",
+ "human_editing": "none yet"
+}

@@ -51,3 +51,213 @@ tracks:
     prompts:
       - "minimal ambient texture, barely-there pads, steady and unobtrusive"
       - "extremely soft low drone, faint airy shimmer, nothing changes quickly"
+
+  # ---- second tracks for each existing state (4 min each) ----
+  bridge_idle_b:
+    state: bridge_idle
+    minutes: 5
+    prompts:
+      - "soft evolving drone, slow breathing pad, faint distant radio-like crackle, lonely and calm, warm low strings of synthesiser"
+      - "gentle low piano-like synth notes far apart over a quiet hum, thoughtful, steady"
+  warp_map_b:
+    state: warp_map
+    minutes: 5
+    prompts:
+      - "wide cold pad, slow descending glassy tones, like looking at a star chart, patient, spacious"
+      - "airy choir-like synth texture without words, slow pulses of light, long reverb, distant"
+  warp_travel_b:
+    state: warp_travel
+    minutes: 5
+    prompts:
+      - "steady forward drive, layered synth arpeggio slowly speeding up, bright and hopeful, endless distance"
+      - "low engine drone with slow rising strings of synthesiser, travelling, determination"
+  dive_b:
+    state: dive
+    minutes: 4
+    prompts:
+      - "almost silent deep drone, slow creaks of a hull under pressure, tiny distant tones, held breath"
+      - "dark underwater-like ambience, faint slow heartbeat, rare soft metallic pings, hushed"
+  tension_b:
+    state: tension
+    minutes: 4
+    prompts:
+      - "suspicious low strings of synthesiser, slow creeping pulse, quiet dread, dark ambient"
+      - "dissonant held notes that slowly drift apart, faint ticking clock, unease, accusation"
+  docking_b:
+    state: docking
+    minutes: 4
+    prompts:
+      - "warm bustling-station ambience feeling, gentle plucked synth, soft pads, welcome, safe harbour"
+      - "relaxed calm chords with soft marimba-like tones, quiet relief, slow"
+  stalk_b:
+    state: stalk
+    minutes: 5
+    prompts:
+      - "silent hunter in the dark, slow low pulse like sonar, thin tense high strings of synthesiser, patience before the strike"
+      - "tight slow pulse that speeds up bit by bit, deep drone, cold metallic shimmer, closing in on a target"
+  crew_bed_b:
+    state: crew_bed
+    minutes: 4
+    prompts:
+      - "very quiet warm texture, soft slow pad, gentle air, patient and calm, almost nothing happens"
+      - "quiet low hum with faint distant bell tones, calm, thoughtful, unobtrusive"
+
+  # ---- new states, two tracks each (3 min each) ----
+  market_1:
+    state: market
+    minutes: 3
+    prompts:
+      - "lively but gentle sci-fi market ambience, plucked synth pattern, soft bustling feel, light and curious, no drums"
+      - "playful soft arpeggios, warm bass, a little busy and cheerful, trading floor feeling"
+  market_2:
+    state: market
+    minutes: 3
+    prompts:
+      - "warm bazaar-like mood in space, soft bells and plucks, relaxed groove without drums, friendly"
+      - "light shimmering pad with small bright notes tumbling slowly, hustle in the distance"
+  jobs_1:
+    state: jobs
+    minutes: 3
+    prompts:
+      - "focused calm working music, steady soft pulse, clean synth tones, practical and purposeful"
+      - "quiet determined ostinato, gentle pads, planning, a task ahead"
+  jobs_2:
+    state: jobs
+    minutes: 3
+    prompts:
+      - "neutral thoughtful ambient, slow measured notes, clear and tidy, office of a space port"
+      - "calm steady bass with soft glassy chimes, thinking and choosing"
+  damage_1:
+    state: damage
+    minutes: 3
+    prompts:
+      - "alarmed low pulse, creaking metal, slow warning tones, damaged ship, urgent but controlled"
+      - "grinding low drone, flickering electrical textures, distant alarms, tense repair"
+  damage_2:
+    state: damage
+    minutes: 3
+    prompts:
+      - "dark worried drone with slow heavy pulses, sparks and metal groans, struggling to keep going"
+      - "anxious rising swells, low rumble, short broken notes, emergency"
+  risk_1:
+    state: risk
+    minutes: 3
+    prompts:
+      - "ominous slow pulse, creeping low strings of synthesiser, a threat in the shadows, debt hanging over you"
+      - "quiet menacing drone, a single cold note repeating, walls closing in, dread"
+  risk_2:
+    state: risk
+    minutes: 3
+    prompts:
+      - "pressing urgent low ostinato, thin cold tension, running out of time and money, dark ambient"
+      - "heavy slow heartbeat, dissonant shimmer, a hidden danger drawing near"
+  title_1:
+    state: title
+    minutes: 3
+    prompts:
+      - "epic slow cinematic space theme without drums, rising pads, deep low strings of synthesiser, mysterious, a ship hidden in the dark"
+      - "grand patient ambient opening, wide pads, a few bold slow notes, sense of adventure and secrets"
+  title_2:
+    state: title
+    minutes: 3
+    prompts:
+      - "lonely majestic space ambience, slow swelling strings of synthesiser, quiet bells, wonder and unease"
+      - "deep expansive drone with warm rising chords, mysterious, calm before a story"
+
+  # ---- short sounds, 20 seconds, two of each ----
+  sting_victory_1:
+    state: sting_victory
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "triumphant uplifting fanfare of synth brass and strings, bright major feel, ends on a strong held chord"
+  sting_victory_2:
+    state: sting_victory
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "warm heroic rising chords with shimmering bells, a mission won, resolves gloriously"
+  sting_game_over_1:
+    state: sting_game_over
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "slow sinking low tones, hollow and final, a long fading dark chord, all is lost"
+  sting_game_over_2:
+    state: sting_game_over
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "dark descending synth notes, cold silence at the end, the end of a run"
+  sting_objective_solved_1:
+    state: sting_objective_solved
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "bright clear rising chime motif, satisfying resolution, a puzzle fits, gentle lift"
+  sting_objective_solved_2:
+    state: sting_objective_solved
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "warm bell arpeggio rising to a calm major chord, answer found"
+  sting_ambush_emerge_1:
+    state: sting_ambush_emerge
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "sudden powerful low hit then a rising whoosh and a sharp dramatic chord, a ship bursts out of hiding"
+  sting_ambush_emerge_2:
+    state: sting_ambush_emerge
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "loud ominous swell exploding into a dark burst, surprise attack, tension release"
+  sting_defeat_1:
+    state: sting_defeat
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "sad slow falling melody of strings of synthesiser, a setback, sombre but not final"
+  sting_defeat_2:
+    state: sting_defeat
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "heavy low chords and a drooping fading tone, a loss, bitter"
+  sting_discover_1:
+    state: sting_discover
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "curious sparkling rising tones, a hidden find, gentle wonder, soft bell and shimmer"
+  sting_discover_2:
+    state: sting_discover
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "quiet mysterious shimmer then a bright reveal chord, salvage found, discovery"
+  sting_alert_1:
+    state: sting_alert
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "urgent repeating warning tones, sharp synth pulses, something is wrong, tense"
+  sting_alert_2:
+    state: sting_alert
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "short rising alarm-like synth pattern, danger approaching, quick and clear"
+  sting_objective_progress_1:
+    state: sting_objective_progress
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "small bright confirming notes, two quick rising tones, steady forward step, light"
+  sting_objective_progress_2:
+    state: sting_objective_progress
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "soft positive chime sequence, gentle lift, a step closer"

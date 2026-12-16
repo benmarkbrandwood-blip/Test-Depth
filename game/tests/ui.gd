@@ -508,6 +508,42 @@ func boarding() -> void:
 	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
 
 
+# The music follows the screen and the story, and changes nothing in the game.
+func music() -> void:
+	const Music = preload("res://ui/music.gd")
+	ui.game = null
+	check(Music.mood_for(ui) == "title", "the first page has the title music")
+	ui.start(6)
+	ui.intro = false
+	ui.tab = "Map"
+	check(Music.mood_for(ui) == "warp_map", "the map has the map music")
+	ui.tab = "Market"
+	check(Music.mood_for(ui) == "market", "the market has the market music")
+	ui.tab = "Crew"
+	check(Music.mood_for(ui) == "crew_bed", "the crew pages are quiet")
+	ui.tab = "Ship"
+	check(Music.mood_for(ui) == "bridge_idle", "the ship page has the ship music")
+	ui.game.fault["broken"] = true
+	check(Music.mood_for(ui) == "damage", "a broken recycler changes the ship page music")
+	ui.game.fault["broken"] = false
+	ui.game.cash = 0
+	ui.tab = "Dock"
+	check(Music.mood_for(ui) == "risk", "no money at the dock is a risk")
+	ui.game.cash = 5000
+	ui.game.dive = {"turn": 0}
+	check(Music.mood_for(ui) == "dive", "under: the hushed music")
+	ui.game.dive = {}
+	ui.game.deciding = {"late": 0, "step": 0}
+	check(Music.mood_for(ui) == "tension", "alongside a snared ship")
+	ui.game.deciding = {}
+	ui.sound.plan = {"sting_alert": ["sting_alert_1"], "alert": ["alert_1"]}
+	var saved := Save.to_text(ui.game)
+	ui.sound.react([{"kind": "hunter"}])
+	ui.sound.follow(ui)
+	check(Save.to_text(ui.game) == saved, "the music reads the game and never changes it")
+	ui.sound.plan = {}
+
+
 # The console: written answers, the model's when they will do, and never a change to the game.
 func console() -> void:
 	ui.start(6)
@@ -961,6 +997,7 @@ func _run() -> void:
 	await pictures()
 	await departures()
 	await boarding()
+	music()
 	await console()
 	await other_wordings()
 	var sources: Array = []

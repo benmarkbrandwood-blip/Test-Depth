@@ -54,6 +54,7 @@ Tests: `game/tests/run.sh` (headless, Godot 4.8 in `~/Applications/godot-4.8/`, 
 | All numbers (prices, spy counts, VRAM, latency) are unverified placeholders | Nothing benchmarked or playtested | Open until D8 / spike |
 | v0.2 docs contain superseded rules (warmth, Truths T1–T6, sister ship survivors, persistence, correspondent player, torpedoes) | Contradictions with findings | Superseded by findings v0.3; originals left intact |
 | To confirm: Command knows the truth but gives the Captain the ordinary-terms brief; mercenary as fifth crew outside the slice | `design-draft-narrative.md` §9, findings R3.7 | Accepted at design sign-off |
+| Credits screen not built | Licences need showing when the game is finished: Stability AI wording and notice (`music/CREDITS.md`), plus every other model and font | Open until the game is finished |
 
 ## 8. Working Conventions
 

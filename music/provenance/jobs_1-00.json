@@ -1,0 +1,13 @@
+{
+ "file": "raw/jobs_1/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "focused calm working music, steady soft pulse, clean synth tones, practical and purposeful, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 118000,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-16T21:21:16",
+ "human_editing": "none yet"
+}
