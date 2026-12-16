@@ -1,0 +1,101 @@
+{
+ "title": "TEST DEPTH",
+ "by": "Made by the developers",
+ "sections": [
+  {
+   "heading": "Made with AI",
+   "lines": [
+    "This game was designed, written, drawn and scored with the help of artificial intelligence. People chose, directed, checked and edited all of it.",
+    "Design, story, code and tools: written with Claude, an AI assistant made by Anthropic (Claude Code).",
+    "Pictures and the sounds were made with open models, listed below, hosted by Hugging Face."
+   ]
+  },
+  {
+   "heading": "Music and sounds",
+   "powered": "Powered by Stability AI",
+   "lines": [
+    "Music and short sounds were generated offline with Stable Audio Open 1.0 (Stability AI), then joined, looped and mixed by the developers.",
+    "Stable Audio Open 1.0 is licensed under the Stability AI Community License. Copyright (c) Stability AI Ltd. All Rights Reserved."
+   ],
+   "models": [
+    {
+     "id": "stabilityai/stable-audio-open-1.0",
+     "name": "Stable Audio Open 1.0",
+     "by": "Stability AI",
+     "licence": "Stability AI Community License"
+    }
+   ]
+  },
+  {
+   "heading": "Pictures",
+   "lines": [
+    "Every picture was made with the models below, run on Hugging Face Spaces, and chosen and corrected by the developers."
+   ],
+   "models": [
+    {
+     "id": "Tongyi-MAI/Z-Image-Turbo",
+     "name": "Z-Image Turbo",
+     "by": "Tongyi-MAI (Alibaba)",
+     "licence": "Apache License 2.0"
+    },
+    {
+     "id": "Qwen/Qwen-Image-Edit-2509",
+     "name": "Qwen-Image-Edit-2509",
+     "by": "Qwen (Alibaba)",
+     "licence": "Apache License 2.0"
+    },
+    {
+     "id": "dx8152/Qwen-Edit-2509-Multiple-angles",
+     "name": "Multiple-angles add-on",
+     "by": "dx8152",
+     "licence": "Apache License 2.0"
+    },
+    {
+     "id": "ZhengPeng7/BiRefNet-V2-DIS5K",
+     "name": "BiRefNet (cut-outs)",
+     "by": "Peng Zheng and others",
+     "licence": "MIT License"
+    }
+   ]
+  },
+  {
+   "heading": "Words on the ship's console",
+   "lines": [
+    "Typed orders and the ship's small talk run on a model on your own machine, through Ollama. The game's own code decides every fact; the model only picks an order and, on the console, wording that passes checks."
+   ],
+   "models": [
+    {
+     "id": "Qwen/Qwen3-4B-Instruct-2507",
+     "name": "Qwen3 4B Instruct",
+     "by": "Qwen (Alibaba)",
+     "licence": "Apache License 2.0"
+    },
+    {
+     "id": "ollama/ollama",
+     "name": "Ollama",
+     "by": "Ollama",
+     "licence": "MIT License"
+    }
+   ]
+  },
+  {
+   "heading": "Engine",
+   "lines": [
+    "Made with the Godot Engine, free software under the MIT licence. Its full copyright and licence texts are under \"Engine licence\" below."
+   ]
+  },
+  {
+   "heading": "Tools used to make the game",
+   "lines": [
+    "Hugging Face (hosting for the models above), Python, PyTorch and Diffusers (music), ffmpeg (audio files), pyloudnorm (loudness). None of these is part of the game you run."
+   ]
+  },
+  {
+   "heading": "Thanks",
+   "lines": [
+    "To the open-source and open-model communities, whose work made a small team's game possible."
+   ]
+  }
+ ],
+ "notice": "This Stability AI Model is licensed under the Stability AI Community License, Copyright (c) Stability AI Ltd. All Rights Reserved"
+}

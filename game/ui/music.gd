@@ -10,7 +10,7 @@ const Boarding = preload("res://core/boarding.gd")
 # What happened -> which short sound. Several events at once play the first one listed.
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",
 	"assassin": "alert", "overdue": "alert", "looted": "discover", "handed_over": "objective_progress", "repaid": "objective_progress",
-	"captured": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat"}
+	"captured": "objective_solved", "seized": "defeat", "forfeited": "defeat", "released": "defeat"}
 
 var on := true                      # the player's switch; kept in user://music.cfg
 var volume_db := -6.0
@@ -68,7 +68,7 @@ func set_on(value: bool) -> void:
 # Which mood the screen calls for. Pure: it reads the game and the tab and changes nothing.
 static func mood_for(ui) -> String:
 	var game = ui.game
-	if game == null or ui.intro:
+	if ui.credits or game == null or ui.intro:
 		return "title"
 	if not game.ending.is_empty():
 		return "title"

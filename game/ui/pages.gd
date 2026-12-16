@@ -120,6 +120,48 @@ static func start(ui, box: Node) -> void:
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_music(ui, row)
+	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
+
+
+# The credits: everything in game/data/credits.json, the Stability AI line first, and the licence texts on request.
+static func credits(ui, box: Node) -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
+	var top := _row(box)
+	_button(top, "Back", func():
+		ui.legal = ""
+		ui.look_at("credits", false)).name = "CreditsBack"
+	var scroll := ScrollContainer.new()
+	scroll.name = "Page"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(page)
+	_text(page, data.title, true)
+	_text(page, data.by)
+	for section in data.sections:
+		_text(page, "\n" + section.heading, true)
+		if section.has("powered"):
+			var powered := _text(page, section.powered)
+			powered.name = "Powered"
+			powered.add_theme_font_size_override("font_size", 22)
+		for line in section.lines:
+			_text(page, line)
+		for model in section.get("models", []):
+			_text(page, "%s: %s, %s. %s (%s)" % [model.name, model.by, model.licence, model.id, "huggingface.co/" + model.id if not model.id.begins_with("ollama") else "ollama.com"])
+	_text(page, "\nLicence texts", true)
+	_text(page, data.notice)
+	var row := _row(page)
+	_button(row, "Stability AI licence", func(): ui.look_at("legal", "res://legal/stability-ai-community-license.md")).name = "LegalStability"
+	_button(row, "Engine licence", func(): ui.look_at("legal", "engine")).name = "LegalEngine"
+	if ui.legal != "":
+		var words: String = ""
+		if ui.legal == "engine":
+			words = Engine.get_license_text() + "\n\n" + JSON.stringify(Engine.get_copyright_info(), "  ")
+		elif FileAccess.file_exists(ui.legal):
+			words = FileAccess.get_file_as_string(ui.legal)
+		_text(page, words)
 
 
 # What the Captain is told at the outset, and no more: Command keeps the rest to itself.
@@ -213,6 +255,7 @@ static func bottom_bar(ui, box: Node) -> void:
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), under or not game.deciding.is_empty())     # not mid-scene
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Main menu", func():
 		ui.game = null
 		ui.message = "Choose a new game or load a saved one."

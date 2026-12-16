@@ -69,3 +69,17 @@ The market (seed 1131, blank awnings and crates) and the courier (seed 1132, now
 - Ship redrawn with photographic wording ("Hyper realistic photograph, ultra detailed ... black starry space"), same seed 1907; views, cut-outs and every ship-at/voyage picture rebuilt. The painted first version is in git history (commit e552389). Left view is the right view mirrored (the turned one grew lettering). Small flaw: a short spike at the bow, which the prompt said no guns to.
 - Keel room redrawn around a tall vertical warp-drive tube with glowing rings, no horizontal cylinder that read as a torpedo (seed 1201). Wording was our own; reference ideas came from a web search on warp-core room designs.
 - Map page now has a spiral galaxy behind it (`backdrops/galaxy`, seed 1221), drawn in `game/ui/map_view.gd`.
+
+## Still to make (to-do, 2026-12-17; nothing here is made yet)
+Found by checking `game/art/pic/` against the pages and events, and from the operator's notes (`random thoughts.txt`). Making them needs a go-ahead before any run (see `docs/skill-images.md`).
+
+| Need | Why | State |
+|---|---|---|
+| **Crew Vass (medic), Lindqvist (signals), Marsh (cook) and the mercenary Reck**: front view, turned views, face and cut-out, as the first four have | The full crew is seven plus Reck (`design-systems-expansion.md` §2.2); `images/` has only old drawn placeholders (`crew-vass.svg` and so on) for them | Missing |
+| Old `images/crew-*.svg` placeholders | Replaced by the above | Remove once the new crew exist |
+| **The Snare: subspace collapsing in front of a ship** | The boarding job's best moment has no picture | Missing |
+| **Message drone** as a thing in flight (the intercept jobs) | `things/drone` is shown while waiting; the intercept itself and the capture have no picture | Check `things/drone` first; may need a second view |
+| **Boarding**: the cutter docked to the stopped ship; the loot | The boarding page has no picture | Missing |
+| **Customs inspection** and **the assassin's attempt** | Events with only text | Missing |
+| Replacement crew (Haro, Krol, Bakker, Castell, Anand, Varga, Brun, Rennick) | Faces exist; no full views | Fine for now: they show as faces only |
+| Night-out venues, cafe with the Haldmark officer, per-place markets | For the expansion; wait for `design-systems-expansion.md` to settle | Not yet |

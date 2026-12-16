@@ -1,0 +1,4 @@
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
+
+The background music was generated offline with Stable Audio Open 1.0, then joined, looped and mixed by the developers. Powered by Stability AI.
+The licence text is in music/licenses/stable-audio-open-1.0-LICENSE.md.

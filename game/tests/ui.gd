@@ -508,6 +508,35 @@ func boarding() -> void:
 	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
 
 
+# The credits name every model the game was made with, and show the Stability AI line and the licence texts.
+func credits() -> void:
+	ui.game = null
+	ui.credits = true
+	ui.refresh()
+	await process_frame
+	var powered := ui.find_child("Powered", true, false) as Label
+	check(powered != null and powered.text == "Powered by Stability AI", "the credits say Powered by Stability AI")
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
+	var ids: Array = []
+	for section in data.sections:
+		for model in section.get("models", []):
+			ids.append(model.id)
+	for entry in JSON.parse_string(FileAccess.get_file_as_string("res://art/pictures.json")):
+		var model: String = entry.get("model", "")
+		check(model == "" or ids.any(func(id): return model.contains(id.get_slice("/", 1).get_slice("-2509", 0))), "a picture model is in the credits: " + model)
+	check("stabilityai/stable-audio-open-1.0" in ids, "the music model is in the credits")
+	check(FileAccess.file_exists("res://legal/NOTICE.txt") and FileAccess.file_exists("res://legal/stability-ai-community-license.md"), "the licence files ship with the game")
+	check(_on_screen(ui, "Z-Image Turbo") and _on_screen(ui, "Anthropic"), "the credits name the picture model and Claude")
+	ui.legal = "engine"
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "MIT") or _on_screen(ui, "Copyright"), "the engine licence shows")
+	ui.legal = ""
+	ui.credits = false
+	ui.refresh()
+	check(ui.find_child("Credits", true, false) != null, "the first page has a Credits button")
+
+
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
@@ -998,6 +1027,7 @@ func _run() -> void:
 	await departures()
 	await boarding()
 	music()
+	await credits()
 	await console()
 	await other_wordings()
 	var sources: Array = []

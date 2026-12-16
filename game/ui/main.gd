@@ -37,6 +37,8 @@ var model = Model.new()       # anything with ask(prompt) and warm(); tests put 
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
 var intro := false            # the opening story is up
+var credits := false          # the credits are up
+var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
 var pictures := true          # the tests of other things turn them off
 var leaving := ""             # where the ship has just left from: its picture is up
@@ -318,6 +320,9 @@ func refresh() -> void:
 	add_child(margin)
 	var rows := VBoxContainer.new()
 	margin.add_child(rows)
+	if credits:
+		Pages.credits(self, rows)
+		return
 	if game == null:
 		Pages.start(self, rows)
 		return

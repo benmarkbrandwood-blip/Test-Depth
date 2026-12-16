@@ -14,7 +14,7 @@ How the background music is made, so it can be redone or extended. The rules com
 
 - Clips up to **47 seconds**, stereo, 44.1 kHz, from words. Good for ambient and drones; weak at melody and structure. A track is several clips joined, so keep prompts steady (same key and tempo in `common`).
 - Runs on the 8 GB card in half precision (about 5 GB while working). Stop other GPU jobs and take the lock: `flock -x ~/.cache/llm-gpu.lock ...`.
-- Time per clip is measured in the plan note `docs/plan-music.md`.
+- Time per clip is measured in the plan note `docs/plan-g12-music.md`.
 
 ## Steps
 
