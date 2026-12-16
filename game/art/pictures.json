@@ -2354,17 +2354,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/rooms/captain.webp",
-  "seed": 708,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a captain's small cabin on a modern starship, matte dark grey faceted panels with a little dark wood trim, a made bunk, a narrow desk with a leather-bound log book and a desk lamp, a small round-doored safe in the wall. No people, no photographs, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/rooms/keel.webp",
   "seed": 1201,
   "width": 1536,
@@ -2417,17 +2406,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior detail on a modern starship, matte dark grey faceted panels: a makeshift patched water recycling plant, two upright filter tanks, a cracked copper pipe wrapped in cloth tape and metal hose clamps, slow drips into a tin bucket, cloudy water in the glass sight tubes, an amber lamp lit. No people, no writing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/rooms/rec.webp",
-  "seed": 1125,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a small recreation room on a modern starship: worn brown leather bench seats around a small table under a warm hanging lamp, one closed wooden games box with its lid shut neatly in the middle of the table, two steel mugs, matte dark grey faceted panel walls, tidy, empty, no people, no cards, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2516,6 +2494,28 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic close-up of a holographic star route map floating above a chart table in a modern starship: a faint blue three-dimensional hologram with a few thin glowing curved lanes and small dots, one old dim line half faded and a new bright line drawn beside it, a stylus and a small console knocked askew, dark room, no people, no letters, no numbers, no writing, no labels.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/rec.webp",
+  "seed": 1126,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small recreation lounge on a modern high-tech starship: curved pale composite bench seats with soft grey upholstery around a low sleek table with an inset glowing blue holographic game board, clean white and dark grey faceted panels with recessed LED strip lighting, two matte metal mugs, one closed slim games case on the table, tidy, empty, no people, no cards, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/rooms/captain.webp",
+  "seed": 709,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a captain's small cabin on a modern high-tech starship: clean matte grey faceted wall panels with recessed LED strip lighting, a made bunk with plain grey bedding, a slim built-in desk with a holographic display glowing softly and a closed leather-bound log book, a compact round-doored wall safe, a small viewport showing stars. No people, no photographs, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

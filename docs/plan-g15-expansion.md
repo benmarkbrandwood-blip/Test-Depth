@@ -153,7 +153,7 @@ Modelled on `tools/money-sim/`: a design tool, not game code.
 
 ## E3: Grenzstern's remaining constants as data
 
-**Built 2026-12-17.** The home system's `start_port`, `repair_port`, `sun_routes`, `repay_at` and its travel `legs` now live in `game/data/systems.json`; `game_data.gd` (`_read_home`) shows them to the rest of the code as they were (in `rules` and the travel times), so play is unchanged. They are removed from `rules.json`, and `travel.json` is no longer read (left in place; it can be deleted on the operator's word). Not done: showing "Grenzstern" on the map page once a second system exists (waits for E4).
+**Built 2026-12-17.** The home system's `start_port`, `repair_port`, `sun_routes`, `repay_at` and its travel `legs` now live in `game/data/systems.json`; `game_data.gd` (`_read_home`) shows them to the rest of the code as they were (in `rules` and the travel times), so play is unchanged. They are removed from `rules.json`, and `travel.json` is no longer read and was deleted on the operator's word (it is in git history). Not done: showing "Grenzstern" on the map page once a second system exists (waits for E4).
 
 ---
 

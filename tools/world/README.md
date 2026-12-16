@@ -8,4 +8,6 @@ First run on Grenzstern (2026-12-17): no HARD failures. Notes: stimulants has no
 
 Other files: `locations.json` is the location catalogue L1 to L23 (from design section 5; the validator checks it is complete); `sources.md` records the real-system data the builder follows and its acknowledgement duty.
 
-Still to build (E2): the choice of real systems to follow (needs the operator), the economy tests over time (R8; needs moving prices), and a builder that proposes new systems.
+- `price_sim.py`: a moving-price trial (a design tool; the game's prices stay fixed). Prices wobble and are pulled back toward their listed value; it runs the R8 acceptance tests over 365 days. First run on Grenzstern (2026-12-17): **R8 fails**. Per crate and day of travel, luxuries (42% of days), elixir (33%) and electronics (22%) win; staples, water, alloys, medicine and coolant are never the best deal. Cheap goods earn less per crate, and the hold is only 16 crates, so this is expected; whether it is a fault depends on early cash and the elixir's inspection risk, which the trial does not model. The numbers (wobble 0.04, pull 0.10) are placeholders.
+
+Still to build (E2): the choice of real systems to follow (needs the operator), the economy tests including cash limits and the elixir's risk, and a builder that proposes new systems.
