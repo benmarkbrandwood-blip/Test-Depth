@@ -1,0 +1,31 @@
+# G18: pictures for everything (plan)
+
+Asked for by the operator (2026-12-17): "making images for all the locations, jobs, events (ship etc), including botanicals". This is the working list for stage E10 of `docs/plan-g15-expansion.md`. How a picture is made and filed is in `docs/skill-images.md`. Nothing here changes the game's rules.
+
+## 1. Rules for every picture
+- Z-Image Turbo, 1536 by 864, a fixed seed, recipe filed straight away with `tools/pictures/record.py`. No lettering, no people hinting at the spy, no weapons on people, no named designs.
+- **Nothing that looks like the sea** (a first Kettle drew a ship with a funnel and was redone): prompts say "no boats, no sea, no ships with a keel or funnel" for stations and moons. The test that checks screens for sea words does not see pictures, so look.
+- Places show the **ship laid over them** (`tools/pictures/ship_at.py`), in the same style as the six first ports.
+
+## 2. The list and where it stands (2026-12-17)
+| Group | Needed | Made | Still to make |
+|---|---|---|---|
+| **Places** (one per port, `images/places/<id>.webp` and `ship-at/<id>`) | 52 | 18 (6 first ports, the wreck, and 12 new: Kettle, Tollhouse, Citadel, Harrow, Pall, Slag, Brinehall, Crossing, Gutter, Cantor, Beacon, Bulwark) | 34: Slipway and Respite, and 32 of the new places. A place with no picture of its own shows the Haven dock |
+| **System hero** (one wide picture of each system's star and bodies, for the lane splash and a future galaxy page) | 13 | 0 | 13; the SVG sketches in `tools/world/art/` are the layout guide |
+| **Job pictures** (the 17 jobs with a decision: shown when the choice appears) | 17 | 0 (the old six use the dock) | 17 |
+| **Ship faults** (omen and broken, per fault: recycler done) | 3 | 0 | array, harmonics, fin: 3 |
+| **Relay station** (own picture; the wreck stands in) | 1 | 0 | 1 |
+| **Events** (cuffed done; accident, boarding, snare, hunter exist) | 4 to 6 | 1 | new lanes: a long crossing, a dark arrival (E7), the lanes-open splash |
+| **Botanicals** (garden worlds, biosamples, rare plants: needs the biosample goods, E-later) | about 8 | 0 | wait until the goods exist; 4 plants, a lab bench, a garden-world landing site, a camp |
+| **Pods** (ten pods) | 10 | 10 | none |
+
+About 80 pictures in all, at 1 run each (a redo one in six): two days at the 200-runs-a-day rate measured before. The ship composites are free (ImageMagick on this machine).
+
+## 3. Order
+1. Places for the systems the player meets first: Halden Gate (Slipway, Respite), Lantern, Brine, Meridian Cross, Vossen's Gap (the others of each system next).
+2. The rest of the places.
+3. Job pictures, then fault pictures, then system heroes.
+4. Botanicals when the goods are in.
+
+## 4. Checks
+`tests/ui.gd` loads every picture a screen can ask for; adding a place picture needs a line in `tools/pictures/ship_at.py` (its position of the ship) and a run of `tools/pictures/to_game.py`, then `godot --headless --path game --import`.

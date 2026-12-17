@@ -27,7 +27,7 @@
 | E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
 | E8 | Jobs as storylets; crew-gated options; heat and fuel columns | PLAY | after E5 | waiting |
 | E9 | Minigames folded into the scene engine; boarding limit by hull | PLAY | after E8 | waiting |
-| E10 | Pictures for each system (tiered) | ART | needs a yes per run | waiting |
+| E10 | Pictures for each system (tiered) | ART | needs a yes per run | **started 2026-12-17** (12 places done; list in `plan-g18-pictures-all.md`) |
 
 ---
 
