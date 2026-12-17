@@ -61,3 +61,17 @@ Four rare plants (one picture each, on a plain lab bench, no lettering), a sampl
 | B3 | Screens, order words, Ship page lab view | to do |
 | B4 | The `botanist` bot and the balance run, recorded here | to do |
 | B5 | The eight pictures | to do |
+
+## Operator direction, 2026-12-17: an expedition recipe for many careers
+
+Said while B3 was being tested. It changes the shape of the build from "a Collect button" to "a planetside visit".
+
+- **Not a market buy.** Samples are found, never bought. A garden world gets a **Planetside** option on its menu (B3 gave only a Gather chip; B3b replaces it).
+- **Explore and pick.** Planetside, the player explores and is shown several finds. **The player may not know what a find is worth**; they pick some and take them. Value shows only when they sell (or when a lab test or a buyer's quote tells them). So knowledge is a skill the player builds across a game, and a bad pick is a lesson, not a block.
+- **Value rises with distance.** The richest worlds are at the **fringe of star systems** (far from the lane and the buyers), so a long trip is the risk and the reward.
+- **One recipe, many careers.** The same shape serves:
+  - **Relic and tech hunting:** asteroid belts and unsettled worlds; go planetside, retrieve relics and technology, sell to collectors, yards and research places.
+  - **Assassin or bounty hunter:** planetside or on a station, looking for or following people. It can start with **following a ship in subspace** (the tracking minigame M1, jobs J16 and J26 in `design-systems-expansion.md`).
+  - Other careers along the same lines.
+- **Recipe:** *site* (a place that can be visited, with a danger level and a distance value) → *survey* (a few finds or leads, hidden value) → *pick* (the player chooses, with limited hold or time) → *outcome* (a roll and maybe a hazard, as in the 17 decision jobs) → *buyer* (who pays, and a quote that teaches value).
+- **Build consequence:** write the recipe once (`core/expedition.gd` and `data/expeditions.json`, a site type, finds, hazards, buyers) and make botanicals its first user. Relics, bounty and tracking then add data and a few rules, not new systems. Settle this before B3b.

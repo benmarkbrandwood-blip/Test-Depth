@@ -10,6 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
+const Botany = preload("res://core/botany.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
 const Stations = preload("res://core/stations.gd")
@@ -939,6 +940,27 @@ static func _market(ui, page: Node) -> void:
 			_chip(ui, row, "Sell 1", {"type": "sell", "good": good, "crates": 1})
 		if sell > 1:
 			_chip(ui, row, "Sell %d" % sell, {"type": "sell", "good": good, "crates": sell})
+	_samples(ui, page)
+
+
+# Plant samples (docs/plan-g19-botanicals.md): gathered on a garden world, tested in the lab, sold to places that cannot grow them.
+static func _samples(ui, page: Node) -> void:
+	var game = ui.game
+	var here: Dictionary = Botany.buyer(game)
+	var garden: bool = ui.data.ports[game.port].kind == "garden world"
+	if game.samples.raw + game.samples.tested == 0 and here.is_empty() and not (garden and Pods.has(game, "lab")):
+		return
+	_text(page, "Plant samples", true)
+	_text(page, "Aboard: %d raw, %d tested (each takes a crate of the hold)." % [game.samples.raw, game.samples.tested])
+	if not here.is_empty():
+		_text(page, "This place buys samples: %d cr a crate raw, %d tested; %d crates of each a visit." % [here.raw, here.tested, ui.data.botany.buyer_cap])
+	if garden:
+		var why: String = Botany.why_not_collect(game)
+		_text(page, "Nobody farms this world; the plants are free to take." if why == "" else "Gathering: %s." % why)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type in ["collect", "test_samples", "sell_samples"]:
+			_chip(ui, row, Words.action(game, a), a)
 
 
 # Where the goods would be sold: chosen on the page, else where the ship is going, else the job's place, else here.

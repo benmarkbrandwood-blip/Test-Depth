@@ -335,6 +335,20 @@ func adrift() -> void:
 	check(not chips(ui, []).filter(func(c): return c.get_meta("action").type == "buy").is_empty(), "the market opens")
 	ui.data.rules.start_adrift = false
 
+	ui.start(8)                                    # plant samples: gather on a garden world, test them, offered on the Market tab
+	ui.game.dive_in = 0
+	ui.game.pods.append("lab")
+	ui.game.port = "verge"
+	ui.look_at("tab", "Market")
+	await process_frame
+	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "collect"), "a garden world offers gathering")
+	ui.act({"type": "collect"})
+	ui.look_at("tab", "Market")
+	await process_frame
+	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_samples"), "and then testing")
+	var plain_words = load("res://ui/words.gd")
+	check(plain_words.action(ui.game, {"type": "test_samples"}).contains("lab") and plain_words.action(ui.game, {"type": "collect"}).contains("Gather"), "in plain words")
+
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.faults.recycler["in"] = 0

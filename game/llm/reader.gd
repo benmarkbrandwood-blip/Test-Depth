@@ -24,6 +24,9 @@ const VERBS := {
 	"treat": "treat the crew, a night on the town, stand them drinks",
 	"patch": "patch a broken part of the ship cheaply, such as the water recycler",
 	"repair": "repair a broken part of the ship properly, such as the water recycler",
+	"collect": "gather plant samples on a garden world",
+	"test_samples": "test the plant samples in the laboratory",
+	"sell_samples": "sell plant samples to a research station or a yard",
 	"fit": "have the shipyard fit a pod, such as a cargo extension or a brig",
 	"unfit": "have the shipyard take a pod off the ship",
 	"accuse": "charge someone as the spy",
@@ -322,6 +325,10 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			var ok := func(id): return (Pods.can_fit(game, id) if word == "fit" else Pods.can_unfit(game, id)) == ""
 			var pool: Array = named if not named.is_empty() else data.pods.keys().filter(func(id): return data.pods[id].offered)
 			return pool.filter(ok).map(func(id): return {"type": word, "pod": id})
+		"collect", "test_samples":
+			return [{"type": word}]
+		"sell_samples":
+			return [{"type": word, "which": "tested"}, {"type": word, "which": "raw"}]
 		"integrity":
 			return [{"type": "read_integrity"}]
 		"accuse":

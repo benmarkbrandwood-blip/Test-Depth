@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Jobs = preload("res://core/jobs.gd")
+const Botany = preload("res://core/botany.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace"}
 
@@ -133,6 +134,13 @@ static func action(game, a: Dictionary) -> String:
 			return "Take out %d %s" % [a.crates, good(data, a.good)]
 		"leave":
 			return "Leave the station"
+		"collect":
+			return "Gather plant samples (%d day, a little risk)" % data.botany.collect_days
+		"test_samples":
+			return "Test the samples in the lab (%d days)" % data.botany.test_days
+		"sell_samples":
+			var n: int = Botany.can_sell(game, a.which)
+			return "Sell %d crates of %s samples (%d cr)" % [n, a.which, n * Botany.buyer(game)[a.which]]
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
 		"unfit":
