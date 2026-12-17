@@ -21,7 +21,7 @@
 | E1 | The modular ship: written spec, picture plan, room text | SPEC, then pictures | pictures need a yes | **spec written** |
 | E2 | World builder and validator in `tools/world/` (real system data) | TOOL, no game code | none | to do |
 | E3 | Grenzstern's other data moved out of code (travel, rules names) | DATA | after E0 | to do |
-| E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | after playtest (done) | **in progress** |
+| E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | after playtest (done) | **built 2026-12-17** |
 | E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | **after playtest** | waiting |
 | E6 | Systems S2 to S12 as data, from the builder | DATA | after E4 | waiting |
 | E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
@@ -169,7 +169,7 @@ Started 2026-12-17, after the operator's playtest and go-ahead.
 - [x] **E4a. Many systems in the loader (built 2026-12-17; tests pass, golden saves unchanged).** Legs and lanes read from every system; the pair check is per system; travel is offered only along legs. Grenzstern-only data: the golden saves and replays must come out byte-identical.
 - [x] **E4b. Halden Gate data (built 2026-12-17; tests pass).** Bulwark (fortress), Slipway (yard), Respite (refugee habitat) with legs of 1 to 2 days, prices, three jobs among them, faction `haldmark`; save version 13 reads version 12 saves (Haldmark standing added as 0); the usual-price average is per system; places with no picture use the Haven dock picture. **No lane yet, so the system cannot be reached in play; the lane and its jobs come with E4c.** The validator shows hard failures only because of that (no producer reachable); it must pass once the lane is in. Original description: Three ports with prices for all ten goods, jobs from each, faction `haldmark` (save version 13, and the operator's own `save-1.json` must still load). The market's "usual price" average must be per system, and no loop over ports may draw from the random generator for ports outside the ship's system, or every old game changes. Dry-run the validator on a scratch copy first.
 - [x] **E4c. The system level on the map (built 2026-12-17; tests pass, validator 0 hard failures).** The lane Haven to Bulwark (3 days) is in; two lane jobs (j30, j31); the Map page names the system and draws only its places, with a dashed lane stub off the lane head that can be clicked to set course; on the lane the ship leaves the map edge. Original text: A map for the system the ship is in, with the lane head marked and a way to cross it. Ports with no picture use a stated fallback until E10.
-- [ ] **E4d. Rerun `tools/money-sim` with two systems** (jobs-only players were in debt in 16% of runs).
+- [x] **E4d. Early cash with two systems (done 2026-12-17, with a new `tools/world/jobs_sim.py`; see its entry in `tools/world/README.md`).** The old `tools/money-sim` is paper-kit code with the six ports built in, and rewriting it would overwrite game data, so a small jobs-only trial reads the real data instead. It cannot reproduce the old debt rate (no accidents or costs), so the early-cash risk is still judged by play. It did correct the lane jobs' pay. Original text: **Rerun `tools/money-sim` with two systems** (jobs-only players were in debt in 16% of runs).
 - [ ] New credits lines if anything new is used.
 
 ---
