@@ -12,7 +12,7 @@ const Verdict = preload("verdict.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
-const Botany = preload("botany.gd")
+const Expedition = preload("expedition.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const Stations = preload("stations.gd")
@@ -41,8 +41,10 @@ var bought_n: Dictionary = {}     # "port:good" -> crates bought since it last r
 var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
 var pods: Array = []              # pods fitted in the bays, by id
-var samples: Dictionary = {"raw": 0, "tested": 0}   # plant samples in the hold, by state
-var collected: Dictionary = {}    # garden world -> the day it was last gathered
+var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, tested}
+var surveyed: Dictionary = {}     # site -> the day it was last searched
+var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
+var known: Dictionary = {}        # item -> what the Captain has learned it is worth (poor, fair, fine, rare)
 var loaned: Array = []            # the pods among them that Haldmark Command gave
 var faults: Dictionary = {}       # ship faults: id -> {broken, patched, in} ("in": journeys until it fails or fails again)
 var next_treat: int = 0           # day the crew next expect one
@@ -107,8 +109,10 @@ func new_game(new_seed: int) -> void:
 	debts = {}
 	pods = []
 	loaned = []
-	samples = {"raw": 0, "tested": 0}
-	collected = {}
+	finds = {}
+	surveyed = {}
+	expedition = {}
+	known = {}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -170,6 +174,13 @@ func watch_of_day() -> int:
 func legal_actions() -> Array:
 	if not ending.is_empty():
 		return []
+	if not expedition.is_empty():
+		var picks: Array = []
+		for i in expedition.finds.size():
+			if expedition.left > 0 and Market.space(self) > 0:
+				picks.append({"type": "take", "find": i})
+		picks.append({"type": "finish"})
+		return picks
 	if not dive.is_empty():
 		return Dive.orders_now(self).map(func(o): return {"type": "order", "order": o})
 	if vacancy != "" and deciding.is_empty():
@@ -241,13 +252,14 @@ func _moves() -> Array:
 	for id in pods:
 		if Pods.can_unfit(self, id) == "":
 			out.append({"type": "unfit", "pod": id})
-	if Botany.why_not_collect(self) == "":
-		out.append({"type": "collect"})
-	if Botany.why_not_test(self) == "":
-		out.append({"type": "test_samples"})
-	for which in ["raw", "tested"]:
-		if Botany.can_sell(self, which) > 0:
-			out.append({"type": "sell_samples", "which": which})
+	if Expedition.why_not_survey(self) == "":
+		out.append({"type": "survey"})
+	if Expedition.why_not_test(self) == "":
+		out.append({"type": "test_finds"})
+	for id in finds:
+		for which in ["raw", "tested"]:
+			if Expedition.can_sell(self, id, which) > 0:
+				out.append({"type": "sell_finds", "item": id, "which": which})
 	for id in data.faults:
 		if faults[id].broken:
 			out.append({"type": "patch", "fault": id})
@@ -269,6 +281,8 @@ func apply(action: Dictionary) -> String:
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
+	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
+		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
 	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order"]:
@@ -339,12 +353,16 @@ func apply(action: Dictionary) -> String:
 			why = Pods.fit(self, action.get("pod"))
 		"unfit":
 			why = Pods.unfit(self, action.get("pod"))
-		"collect":
-			why = Botany.collect(self)
-		"test_samples":
-			why = Botany.test(self)
-		"sell_samples":
-			why = Botany.sell(self, action.get("which"))
+		"survey":
+			why = Expedition.survey(self)
+		"take":
+			why = Expedition.take(self, action.get("find"))
+		"finish":
+			why = Expedition.finish(self)
+		"test_finds":
+			why = Expedition.test(self)
+		"sell_finds":
+			why = Expedition.sell(self, action.get("item"), action.get("which"))
 		"patch":
 			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":

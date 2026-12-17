@@ -10,7 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
-const Botany = preload("res://core/botany.gd")
+const Expedition = preload("res://core/expedition.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
 const Stations = preload("res://core/stations.gd")
@@ -943,23 +943,28 @@ static func _market(ui, page: Node) -> void:
 	_samples(ui, page)
 
 
-# Plant samples (docs/plan-g19-botanicals.md): gathered on a garden world, tested in the lab, sold to places that cannot grow them.
+# Expeditions (docs/plan-g19-botanicals.md): explore a site, pick finds without knowing their worth, test them, sell them to places that cannot find them.
 static func _samples(ui, page: Node) -> void:
 	var game = ui.game
-	var here: Dictionary = Botany.buyer(game)
-	var garden: bool = ui.data.ports[game.port].kind == "garden world"
-	if game.samples.raw + game.samples.tested == 0 and here.is_empty() and not (garden and Pods.has(game, "lab")):
+	var kind: String = Expedition.kind_of(game)
+	if game.finds.is_empty() and game.expedition.is_empty() and kind == "" and not Expedition.buys_here(game):
 		return
-	_text(page, "Plant samples", true)
-	_text(page, "Aboard: %d raw, %d tested (each takes a crate of the hold)." % [game.samples.raw, game.samples.tested])
-	if not here.is_empty():
-		_text(page, "This place buys samples: %d cr a crate raw, %d tested; %d crates of each a visit." % [here.raw, here.tested, ui.data.botany.buyer_cap])
-	if garden:
-		var why: String = Botany.why_not_collect(game)
-		_text(page, "Nobody farms this world; the plants are free to take." if why == "" else "Gathering: %s." % why)
+	_text(page, "Finds", true)
+	if not game.expedition.is_empty():
+		_text(page, "The landing party is out. %d more may be taken, and each takes a crate of the hold. Nobody can say what they are worth until they are tested or sold." % game.expedition.left)
+	else:
+		var held: PackedStringArray = []
+		for id in game.finds:
+			held.append("%d %s%s" % [game.finds[id].raw + game.finds[id].tested, Expedition.item(ui.data, id).name.to_lower(), " (%s)" % game.known[id] if game.known.has(id) else ""])
+		_text(page, "Aboard: %s." % (", ".join(held) if not held.is_empty() else "nothing"))
+		if kind != "":
+			var why: String = Expedition.why_not_survey(game)
+			_text(page, "Nobody farms this world; whatever grows here is free to take." if why == "" else "Exploring: %s." % why)
+		if Expedition.buys_here(game):
+			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["collect", "test_samples", "sell_samples"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Jobs = preload("res://core/jobs.gd")
-const Botany = preload("res://core/botany.gd")
+const Expedition = preload("res://core/expedition.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace"}
 
@@ -143,13 +143,20 @@ static func action(game, a: Dictionary) -> String:
 			return "Take out %d %s" % [a.crates, good(data, a.good)]
 		"leave":
 			return "Leave the station"
-		"collect":
-			return "Gather plant samples (%d day, a little risk)" % data.botany.collect_days
-		"test_samples":
-			return "Test the samples in the lab (%d days)" % data.botany.test_days
-		"sell_samples":
-			var n: int = Botany.can_sell(game, a.which)
-			return "Sell %d crates of %s samples (%d cr)" % [n, a.which, n * Botany.buyer(game)[a.which]]
+		"survey":
+			return "Go planetside and explore (%d day)" % data.expeditions.survey_days
+		"take":
+			var id: String = game.expedition.finds[a.find]
+			var entry: Dictionary = Expedition.item(data, id)
+			var learned: String = " (you rate it %s)" % game.known[id] if game.known.has(id) else ""
+			return "Take the %s: %s%s" % [entry.name.to_lower(), entry.text, learned]
+		"finish":
+			return "Return to the ship"
+		"test_finds":
+			return "Test the finds in the lab (%d days; it shows what they are worth)" % data.expeditions.test_days
+		"sell_finds":
+			var n: int = Expedition.can_sell(game, a.item, a.which)
+			return "Sell %d %s %s (%d cr)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which)]
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
 		"unfit":

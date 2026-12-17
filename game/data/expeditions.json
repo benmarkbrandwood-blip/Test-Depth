@@ -1,0 +1,116 @@
+{
+ "regrow_days": 6,
+ "survey_days": 1,
+ "test_days": 2,
+ "survey_finds": 4,
+ "picks_max": 3,
+ "buyer_cap": 6,
+ "tiers": [
+  [
+   90,
+   "poor"
+  ],
+  [
+   150,
+   "fair"
+  ],
+  [
+   220,
+   "fine"
+  ],
+  [
+   9999,
+   "rare"
+  ]
+ ],
+ "kinds": {
+  "botanical": {
+   "site": "garden world",
+   "pod": "lab",
+   "noun": "plant sample",
+   "richness": {
+    "verge": 10,
+    "canopy": 40
+   },
+   "items": [
+    {
+     "id": "mosswort",
+     "name": "Mosswort",
+     "text": "a grey-green moss that grows on bare stone",
+     "value": 70,
+     "danger": 0
+    },
+    {
+     "id": "silverfern",
+     "name": "Silverfern",
+     "text": "a fern with silver spines",
+     "value": 100,
+     "danger": 0
+    },
+    {
+     "id": "glowcap",
+     "name": "Glowcap",
+     "text": "a fungus that glows faintly in the dark",
+     "value": 135,
+     "danger": 1
+    },
+    {
+     "id": "bloodvine",
+     "name": "Bloodvine",
+     "text": "a red climbing vine, sticky to the touch",
+     "value": 180,
+     "danger": 2
+    },
+    {
+     "id": "stillbloom",
+     "name": "Stillbloom",
+     "text": "a single pale flower that never moves, even in wind",
+     "value": 270,
+     "danger": 1
+    }
+   ],
+   "buyers": {
+    "research station": {
+     "raw": 130,
+     "tested": 250
+    },
+    "marine laboratory": {
+     "raw": 140,
+     "tested": 270
+    },
+    "capital city": {
+     "raw": 150,
+     "tested": 290
+    },
+    "embassy city": {
+     "raw": 150,
+     "tested": 290
+    },
+    "foundry works": {
+     "raw": 120,
+     "tested": 240
+    },
+    "Foundry world": {
+     "raw": 120,
+     "tested": 240
+    },
+    "Haldmark naval yard": {
+     "raw": 140,
+     "tested": 280
+    },
+    "Haldmark deep yard": {
+     "raw": 140,
+     "tested": 280
+    },
+    "Free Ports hub": {
+     "raw": 110,
+     "tested": 220
+    },
+    "pleasure city": {
+     "raw": 130,
+     "tested": 260
+    }
+   }
+  }
+ }
+}

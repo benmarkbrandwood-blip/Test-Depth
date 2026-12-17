@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 16
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none)
+const VERSION := 17
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -41,8 +41,10 @@ static func to_text(game) -> String:
 		"stations": game.stations,
 		"at": game.at,
 		"pods": game.pods,
-		"samples": game.samples,
-		"collected": game.collected,
+		"finds": game.finds,
+		"surveyed": game.surveyed,
+		"expedition": game.expedition,
+		"known": game.known,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
@@ -109,12 +111,16 @@ static func from_text(text: String, data) -> Dictionary:
 		state["pods"] = []
 	if state.version < 16:
 		state["notoriety"] = {}      # filled in below, once the game knows its factions
-	if state.version < 15:
-		state["samples"] = {"raw": 0, "tested": 0}
-		state["collected"] = {}
-	if not (state.get("samples") is Dictionary and state.samples.get("raw") is int and state.samples.get("tested") is int and state.samples.raw >= 0 and state.samples.tested >= 0 and state.get("collected") is Dictionary \
-			and state.collected.keys().all(func(p): return data.ports.has(p) and state.collected[p] is int)):
-		return _refuse("the save file is damaged: samples")
+	if state.version < 17:
+		var old: Dictionary = state.get("samples", {"raw": 0, "tested": 0})
+		state["finds"] = {}
+		if old.raw + old.tested > 0:
+			state.finds["silverfern"] = {"raw": old.raw, "tested": old.tested}
+		state["surveyed"] = state.get("collected", {})
+		state["expedition"] = {}
+		state["known"] = {}
+	if not _good_finds(state, data):
+		return _refuse("the save file is damaged: finds")
 	if not state.has("loaned"):
 		state["loaned"] = []
 	if not state.get("pods") is Array or not state.pods.all(func(p): return p is String and data.pods.has(p)) or state.pods.size() != _unique(state.pods).size():
@@ -161,7 +167,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "samples", "collected", "notoriety"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "notoriety"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -205,6 +211,20 @@ static func _bad_story(state: Dictionary, data) -> String:
 	if not state.dive.is_empty() and not (state.dive.has_all(["turn", "search", "heat", "offset", "known"]) and state.voyage.has("arrive")):
 		return "dive"
 	return ""
+
+
+static func _good_finds(state: Dictionary, data) -> bool:
+	var ids: Array = []
+	for kind in data.expeditions.kinds.values():
+		ids.append_array(kind["items"].map(func(e): return e.id))
+	if not state.get("finds") is Dictionary or not state.finds.keys().all(func(id): return id in ids and state.finds[id] is Dictionary and state.finds[id].get("raw") is int and state.finds[id].get("tested") is int and state.finds[id].raw >= 0 and state.finds[id].tested >= 0):
+		return false
+	if not state.get("surveyed") is Dictionary or not state.surveyed.keys().all(func(p): return data.ports.has(p) and state.surveyed[p] is int):
+		return false
+	if not state.get("known") is Dictionary or not state.known.keys().all(func(id): return id in ids and state.known[id] is String):
+		return false
+	var out = state.get("expedition")
+	return out is Dictionary and (out.is_empty() or (out.get("finds") is Array and out.finds.all(func(id): return id in ids) and out.get("left") is int and out.get("kind") is String and data.expeditions.kinds.has(out.kind)))
 
 
 static func _good_note(note: Variant, data) -> bool:

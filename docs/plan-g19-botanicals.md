@@ -58,7 +58,7 @@ Four rare plants (one picture each, on a plain lab bench, no lettering), a sampl
 |---|---|---|
 | B1 | Data: `botany.json` (not goods: no market lists samples), two garden worlds Verge and Canopy in Terrace (faction guild, a camp market, jobs, pictures), buyers by place kind, lab pod at Kilnholm for 1100 | built 2026-12-17 |
 | B2 | `botany.gd`: collect, test, sell; save version 15; tests | built 2026-12-17 |
-| B3 | Screens, order words, Ship page lab view | to do |
+| B3 and B3b | Screens, order words; the expedition recipe (planetside, picks, hidden worth) | built 2026-12-17 |
 | B4 | The `botanist` bot and the balance run, recorded here | to do |
 | B5 | The eight pictures | to do |
 
@@ -75,3 +75,15 @@ Said while B3 was being tested. It changes the shape of the build from "a Collec
   - Other careers along the same lines.
 - **Recipe:** *site* (a place that can be visited, with a danger level and a distance value) → *survey* (a few finds or leads, hidden value) → *pick* (the player chooses, with limited hold or time) → *outcome* (a roll and maybe a hazard, as in the 17 decision jobs) → *buyer* (who pays, and a quote that teaches value).
 - **Build consequence:** write the recipe once (`core/expedition.gd` and `data/expeditions.json`, a site type, finds, hazards, buyers) and make botanicals its first user. Relics, bounty and tracking then add data and a few rules, not new systems. Settle this before B3b.
+
+## B3b built (2026-12-17): the expedition recipe
+
+`core/expedition.gd` and `data/expeditions.json` replace `botany.gd` and `botany.json`. A **kind** in the data names its site type, the pod it needs, its items (sorted poor to rare, each with a worth and a danger), richness by site, and its buyers. Botanical is the first kind.
+
+- **Planetside** (`survey`): one day; four finds are laid out (richer sites, such as Canopy, turn up better ones). Up to three may be **taken** (`take`), limited by the hold; `finish` comes back. While the party is out, only those actions work.
+- **Value is hidden.** The player sees a name and a description. A dangerous find may spoil in the taking (morale -1, find lost).
+- **The lab test** (`test_finds`, 2 days) turns raw finds into tested ones and shows what each is worth (poor, fair, fine, rare). **Selling** (`sell_finds`, by item, raw or tested) also teaches it. Buyers pay more for tested finds; 6 crates of each a visit.
+- Save version 17: `finds`, `surveyed`, `expedition`, `known`. Older saves load; their two plant counts become silverfern.
+- **To add a kind** (relics, trophies): a record in `expeditions.json` with its site type, pod, items and buyers, and a pod in `pods.json`. No new code until a kind needs a new rule.
+
+Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five plants, the lab bench, the planetside survey, and the landing site).

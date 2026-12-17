@@ -1,0 +1,186 @@
+# The expedition recipe (docs/plan-g19-botanicals.md): a site, a survey of finds with hidden value, the player's picks, a hazard roll,
+# a test that teaches value, and buyers. Botanicals are its first kind; relics and tracking add kinds as data.
+# Finds are not goods: no market lists them. They ride in the hold, a crate each, raw or tested.
+extends RefCounted
+
+const Market = preload("market.gd")
+const Money = preload("money.gd")
+const Pods = preload("pods.gd")
+const Jobs = preload("jobs.gd")
+
+
+# The kind of expedition this place offers, or "".
+static func kind_of(game) -> String:
+	var site: String = game.data.ports[game.port].kind
+	for id in game.data.expeditions.kinds:
+		if game.data.expeditions.kinds[id].site == site:
+			return id
+	return ""
+
+
+static func item(data, id: String) -> Dictionary:
+	for kind in data.expeditions.kinds.values():
+		for entry in kind["items"]:
+			if entry.id == id:
+				return entry
+	return {}
+
+
+static func kind_of_item(data, id: String) -> String:
+	for kind_id in data.expeditions.kinds:
+		for entry in data.expeditions.kinds[kind_id]["items"]:
+			if entry.id == id:
+				return kind_id
+	return ""
+
+
+static func count(game, which := "") -> int:
+	var n := 0
+	for id in game.finds:
+		for state in ["raw", "tested"]:
+			if which in ["", state]:
+				n += game.finds[id][state]
+	return n
+
+
+# What the Captain has learned a find is worth: poor, fair, fine or rare. Nothing until it is tested or sold.
+static func tier(data, id: String) -> String:
+	var value: int = item(data, id).value
+	for pair in data.expeditions.tiers:
+		if value < pair[0]:
+			return pair[1]
+	return "rare"
+
+
+static func why_not_survey(game) -> String:
+	var kind := kind_of(game)
+	if kind == "":
+		return "there is nothing to explore here"
+	var pod: String = game.data.expeditions.kinds[kind].pod
+	if not Pods.has(game, pod):
+		return "the ship has no %s fitted" % game.data.pods[pod].name.to_lower()
+	if not game.expedition.is_empty():
+		return "the landing party is already out"
+	if Market.space(game) < 1:
+		return "the hold is full"
+	var since: int = game.day() - game.surveyed.get(game.port, -1000)
+	if since < game.data.expeditions.regrow_days:
+		return "the ground was searched %d days ago; it needs %d" % [since, game.data.expeditions.regrow_days]
+	return ""
+
+
+# Goes planetside: a day passes, and a few finds are laid out for the Captain to choose from. Richer sites turn up better ones.
+static func survey(game) -> String:
+	var why := why_not_survey(game)
+	if why != "":
+		return why
+	var rules: Dictionary = game.data.expeditions
+	var kind: String = kind_of(game)
+	var items: Array = rules.kinds[kind]["items"]
+	var rich: int = rules.kinds[kind].richness.get(game.port, 0)
+	var found: Array = []
+	for i in rules.survey_finds:
+		var step: int = game.rng.between("dice", 0, 3)
+		if game.rng.between("dice", 1, 100) <= rich:
+			step += 1
+		found.append(items[mini(step, items.size() - 1)].id)
+	_days(game, rules.survey_days)
+	game.surveyed[game.port] = game.day()
+	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
+	game.events.append({"kind": "surveyed", "count": found.size()})
+	return ""
+
+
+static func take(game, index: Variant) -> String:
+	var out: Dictionary = game.expedition
+	if out.is_empty() or not index is int or index < 0 or index >= out.finds.size() or out.left < 1 or Market.space(game) < 1:
+		return "that cannot be taken now"
+	var id: String = out.finds[index]
+	out.finds.remove_at(index)
+	out.left -= 1
+	var spoiled: bool = item(game.data, id).danger > 0 and game.rng.between("dice", 1, 6) <= item(game.data, id).danger
+	if spoiled:
+		game.change_morale(-1)
+	else:
+		var have: Dictionary = game.finds.get(id, {"raw": 0, "tested": 0})
+		have.raw += 1
+		game.finds[id] = have
+	game.events.append({"kind": "took", "item": id, "lost": spoiled})
+	if out.left < 1 or out.finds.is_empty() or Market.space(game) < 1:
+		game.expedition = {}
+	return ""
+
+
+static func finish(game) -> String:
+	if game.expedition.is_empty():
+		return "no landing party is out"
+	game.expedition = {}
+	return ""
+
+
+# Raw finds whose lab is fitted.
+static func testable(game) -> Array:
+	return game.finds.keys().filter(func(id): return game.finds[id].raw > 0 and Pods.has(game, game.data.expeditions.kinds[kind_of_item(game.data, id)].pod))
+
+
+static func why_not_test(game) -> String:
+	if not game.expedition.is_empty():
+		return "the landing party is still out"
+	if testable(game).is_empty():
+		return "there is nothing raw to test, or no lab to test it in"
+	return ""
+
+
+# Testing turns raw finds into tested ones, and tells the Captain what each is worth.
+static func test(game) -> String:
+	var why := why_not_test(game)
+	if why != "":
+		return why
+	var ids: Array = testable(game)
+	_days(game, game.data.expeditions.test_days)
+	for id in ids:
+		game.finds[id].tested += game.finds[id].raw
+		game.finds[id].raw = 0
+		game.known[id] = tier(game.data, id)
+	game.events.append({"kind": "tested", "count": ids.size()})
+	return ""
+
+
+# What this place pays per crate of one find, raw or tested; 0 when it does not buy that kind.
+static func price(game, id: String, which: String) -> int:
+	var kind: String = kind_of_item(game.data, id)
+	var buys: Dictionary = game.data.expeditions.kinds[kind].buyers.get(game.data.ports[game.port].kind, {})
+	return buys.get(which, 0) * item(game.data, id).value / 100
+
+
+static func buys_here(game) -> bool:
+	return game.data.expeditions.kinds.values().any(func(k): return k.buyers.has(game.data.ports[game.port].kind))
+
+
+static func can_sell(game, id: String, which: String) -> int:
+	if not game.finds.has(id) or price(game, id, which) < 1 or not Market.is_open(game) or not game.expedition.is_empty():
+		return 0
+	return maxi(0, mini(game.data.expeditions.buyer_cap - game.visit.sold.get("find_" + which, 0), game.finds[id][which]))
+
+
+static func sell(game, id: Variant, which: Variant) -> String:
+	if not id is String or not which in ["raw", "tested"] or can_sell(game, id, which) < 1:
+		return "nobody here wants those now"
+	var n := can_sell(game, id, which)
+	var got: int = n * price(game, id, which)
+	game.cash += got
+	game.finds[id][which] -= n
+	if game.finds[id].raw + game.finds[id].tested == 0:
+		game.finds.erase(id)
+	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
+	game.known[id] = tier(game.data, id)
+	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got})
+	return ""
+
+
+# Time passes in port: the watches, and the crew's wages for the days that turn over.
+static func _days(game, days: int) -> void:
+	var before: int = game.day()
+	game.watch += days * game.WATCHES_PER_DAY
+	Jobs.expire(game)
+	Money.pay(game, (game.day() - before) * game.data.rules.wage_per_day)

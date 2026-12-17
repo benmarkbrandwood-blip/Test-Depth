@@ -17,7 +17,7 @@ const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
-const Botany = preload("res://core/botany.gd")
+const Expedition = preload("res://core/expedition.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -199,7 +199,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 16", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 17", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -213,14 +213,16 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v16.json")
-	check(Save.to_text(game) == golden, "saving matches the version 16 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json")
+	check(Save.to_text(game) == golden, "saving matches the version 17 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 16 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 17 file loads and saves unchanged")
+	var v16: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v16.json"), data)     # before finds
+	check(v16.game != null and v16.game.finds.is_empty() and Save.to_text(v16.game) == golden, "a version 16 save still loads, with no finds")
 	var v15: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json"), data)     # before notoriety
 	check(v15.game != null and v15.game.notoriety.values().all(func(n): return n == 0) and Save.to_text(v15.game) == golden, "a version 15 save still loads, with a clean name")
 	var v14: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json"), data)     # before plant samples
-	check(v14.game != null and v14.game.samples == {"raw": 0, "tested": 0} and Save.to_text(v14.game) == golden, "a version 14 save still loads, with no samples")
+	check(v14.game != null and v14.game.finds.is_empty() and Save.to_text(v14.game) == golden, "a version 14 save still loads, with no finds")
 	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
 	v13.game.director = loaded.game.director.duplicate()      # an older save starts the director from the day it loads, with its stream unspent
 	v13.game.rng.states["director"] = loaded.game.rng.states["director"]
@@ -1017,40 +1019,65 @@ func test_botany() -> void:
 	check(data.ports.verge.kind == "garden world" and data.ports.canopy.kind == "garden world", "two garden worlds in Terrace")
 	check(data.days_between("verge", "seedvault") == 1 and data.days_between("cinder", "canopy") == 4, "they are on the Terrace map")
 	game.port = "verge"
-	check(game.apply({"type": "collect"}) != "", "no laboratory: nothing to gather")
+	check(game.apply({"type": "survey"}) != "", "no laboratory: nothing to explore")
 	game.cash = 9000
 	game.pods.append("lab")
 	game.port = "haven"
-	check(game.apply({"type": "collect"}) != "", "nothing to gather at Haven")
+	check(game.apply({"type": "survey"}) != "", "nothing to explore at Haven")
 	game.port = "verge"
-	check(game.legal_actions().any(func(a): return a.type == "collect"), "the bot may collect at a garden world")
+	check(game.legal_actions().any(func(a): return a.type == "survey"), "the bot may go planetside at a garden world")
 	var cash: int = game.cash
 	var day: int = game.day()
-	check(game.apply({"type": "collect"}) == "", "gathered")
-	var raw: int = game.samples.raw
-	check(raw >= 1 and raw <= data.botany.yield_high and Market.used(game) == raw, "a few crates of samples ride in the hold: %d" % raw)
+	check(game.apply({"type": "survey"}) == "", "planetside")
 	check(game.day() == day + 1 and game.cash == cash - data.rules.wage_per_day, "a day's wages")
-	check(game.apply({"type": "collect"}) != "", "the same ground cannot be picked again at once")
-	check(game.apply({"type": "test_samples"}) == "" and game.samples.tested == raw and game.samples.raw == 0, "tested")
-	check(game.day() == day + 3, "the lab takes two days")
-	check(game.apply({"type": "sell_samples", "which": "tested"}) != "", "a garden world camp does not buy them")
+	check(game.expedition.finds.size() == data.expeditions.survey_finds and game.expedition.left == data.expeditions.picks_max, "four finds laid out, three may be taken")
+	check(game.legal_actions().all(func(a): return a.type in ["take", "finish"]), "only picks, while the party is out")
+	check(game.apply({"type": "buy", "good": "staples", "crates": 1}) != "", "nothing else can be done meanwhile")
+	var first: String = game.expedition.finds[0]
+	var spoiled := false
+	for i in 3:
+		var before: int = Expedition.count(game)
+		check(game.apply({"type": "take", "find": 0}) == "", "took one")
+		spoiled = spoiled or Expedition.count(game) == before
+	check(game.expedition.is_empty(), "three picks and the party is back")
+	check(Expedition.count(game) + (1 if spoiled else 0) >= 2 and Market.used(game) == Expedition.count(game), "the finds ride in the hold, a crate each: %d" % Expedition.count(game))
+	check(game.apply({"type": "survey"}) != "", "the same ground cannot be searched again at once")
+	check(game.known.is_empty(), "nothing is known of their worth yet")
+	game.finds = {"silverfern": {"raw": 3, "tested": 0}, "glowcap": {"raw": 1, "tested": 0}}
+	check(game.apply({"type": "test_finds"}) == "" and game.finds.silverfern.tested == 3 and game.finds.silverfern.raw == 0, "tested")
+	check(game.known.silverfern == "fair" and game.known.glowcap == "fair" or game.known.glowcap == "fine", "and the Captain learns what they are worth: %s" % [game.known])
+	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "tested"}) != "", "a garden world camp does not buy them")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
-	check(loaded.game != null and loaded.game.samples == game.samples and loaded.game.collected == game.collected, "samples and picked ground are saved")
+	check(loaded.game != null and loaded.game.finds == game.finds and loaded.game.surveyed == game.surveyed and loaded.game.known == game.known, "finds, searched ground and what is known are saved")
 	game.port = "seedvault"
 	game.visit = game.new_visit()
-	check(data.botany.buyers.has(data.ports.seedvault.kind) and game.legal_actions().any(func(a): return a.type == "sell_samples" and a.which == "tested"), "a research station buys them")
+	check(game.legal_actions().any(func(a): return a.type == "sell_finds" and a.item == "silverfern" and a.which == "tested"), "a research station buys them")
 	cash = game.cash
-	check(game.apply({"type": "sell_samples", "which": "tested"}) == "" and game.cash == cash + mini(raw, data.botany.buyer_cap) * data.botany.buyers.get(data.ports.seedvault.kind).tested, "sold at the tested price")
-	game.samples.raw = 20
-	check(Botany.can_sell(game, "raw") <= data.botany.buyer_cap, "a buyer takes only so many crates a visit")
-	var seen := {}
-	for seed_number in 40:
+	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "tested"}) == "" and game.cash == cash + 3 * Expedition.price(game, "silverfern", "tested"), "sold at the tested price")
+	check(Expedition.price(game, "glowcap", "tested") > Expedition.price(game, "silverfern", "tested"), "a rarer find pays more")
+	game.finds = {"mosswort": {"raw": 20, "tested": 0}}
+	check(Expedition.can_sell(game, "mosswort", "raw") <= data.expeditions.buyer_cap, "a buyer takes only so many crates a visit")
+	var rich := {}
+	var poor := {}
+	for seed_number in 60:
 		var g = fresh(seed_number + 1)
 		g.pods.append("lab")
 		g.port = "canopy"
-		g.apply({"type": "collect"})
-		seen[g.samples.raw] = true
-	check(seen.size() >= 2 and seen.keys().all(func(n): return n >= 1 and n <= data.botany.yield_high), "the yield varies from one game to the next: %s" % [seen.keys()])
+		g.apply({"type": "survey"})
+		for id in g.expedition.finds:
+			rich[id] = rich.get(id, 0) + 1
+		var h = fresh(seed_number + 1)
+		h.pods.append("lab")
+		h.port = "verge"
+		h.apply({"type": "survey"})
+		for id in h.expedition.finds:
+			poor[id] = poor.get(id, 0) + 1
+	check(rich.size() >= 3 and rich.get("stillbloom", 0) > poor.get("stillbloom", 0), "richer ground turns up the rare find more often: %s against %s" % [rich.get("stillbloom", 0), poor.get("stillbloom", 0)])
+	var left = fresh()
+	left.pods.append("lab")
+	left.port = "canopy"
+	left.apply({"type": "survey"})
+	check(left.apply({"type": "finish"}) == "" and left.expedition.is_empty() and Expedition.count(left) == 0, "the party can come back with nothing")
 
 
 func test_pods() -> void:

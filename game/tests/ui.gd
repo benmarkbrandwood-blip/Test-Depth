@@ -341,13 +341,18 @@ func adrift() -> void:
 	ui.game.port = "verge"
 	ui.look_at("tab", "Market")
 	await process_frame
-	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "collect"), "a garden world offers gathering")
-	ui.act({"type": "collect"})
+	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "survey"), "a garden world offers a visit planetside")
+	ui.act({"type": "survey"})
 	ui.look_at("tab", "Market")
 	await process_frame
-	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_samples"), "and then testing")
+	check(chips(ui, []).filter(func(c): return c.get_meta("action").type == "take").size() == 4 and not chips(ui, []).filter(func(c): return c.get_meta("action").type == "finish").is_empty(), "four finds to choose from, and a way back")
 	var plain_words = load("res://ui/words.gd")
-	check(plain_words.action(ui.game, {"type": "test_samples"}).contains("lab") and plain_words.action(ui.game, {"type": "collect"}).contains("Gather"), "in plain words")
+	check(plain_words.action(ui.game, {"type": "take", "find": 0}).begins_with("Take the ") and plain_words.action(ui.game, {"type": "survey"}).contains("planetside"), "in plain words")
+	ui.act({"type": "finish"})
+	ui.game.finds = {"silverfern": {"raw": 1, "tested": 0}}
+	ui.look_at("tab", "Market")
+	await process_frame
+	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_finds"), "and then testing")
 
 	ui.start(6)
 	ui.game.dive_in = 0
