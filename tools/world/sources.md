@@ -26,4 +26,5 @@ The operator decided (2026-12-17) that systems are made from **real planetary-sy
 - **47 Ursae Majoris**: b 2.1, c 3.5 to 3.8, d 11.6 to 12 AU (catalogue values; d is poorly known). Checked.
 - **Epsilon Eridani**: planet b about 3.5 AU; inner belt about 3 AU; resolved belts at 12 to 16 and 54 to 68 AU (my first guess of 20 AU was wrong and has been replaced by belts at 14 and 65). Checked. Planet b has no confirmed direct detection.
 - **Kepler-186**: b 0.034 to 0.038, e 0.11, f 0.432 AU. c and d from memory. Mostly checked.
-- **Not yet checked** (from memory): TRAPPIST-1, 55 Cancri, Kepler-22, Alpha Centauri, Beta Pictoris, and the solar system (well known).
+- **TRAPPIST-1 checked 2026-12-17** (Gillon et al. 2017 and the Open Exoplanet Catalogue): b 0.0115, c 0.0158, d 0.0223, e 0.0293, f 0.0385, g 0.0469, h 0.0619 AU. The proposal rounded these to 0.011 to 0.062; it agrees.
+- **Not yet checked** (from memory): 55 Cancri, Kepler-22, Alpha Centauri, Beta Pictoris, and the solar system (well known).

@@ -28,5 +28,16 @@
    ["rafe", "sanctum", 2],
    ["saltmere", "sanctum", 2]
   ]
+ },
+ {
+  "id": "halden_gate",
+  "name": "Halden Gate",
+  "meaning": "Haldmark's gate",
+  "sovereign": "Haldmark",
+  "real": "TRAPPIST-1",
+  "ports": ["bulwark", "slipway", "respite"],
+  "wreck": [0, 0],
+  "spots": {"bulwark": [300, 120], "slipway": [200, 260], "respite": [420, 260]},
+  "legs": [["bulwark", "slipway", 1], ["bulwark", "respite", 2], ["slipway", "respite", 1]]
  }
 ]

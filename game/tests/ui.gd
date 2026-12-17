@@ -155,7 +155,7 @@ func screens() -> void:
 	ui.start(6)
 	var Market = load("res://core/market.gd")
 	for good in ui.data.goods:                       # the usual price, worked out another way
-		var buys: Array = ui.data.ports.values().map(func(p): return p.buy[good])
+		var buys: Array = ui.data.home_system().ports.map(func(p): return ui.data.ports[p].buy[good])
 		var sum: int = 0
 		for price in buys:
 			sum += price
@@ -383,7 +383,7 @@ func pictures() -> void:
 		"things/ore-carrier", "things/courier", "events/recycler-broken", "events/recycler-patched", "lockers/closed",
 		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck"]
 	names.append_array(load("res://ui/voyage_view.gd").KINDS.map(func(k): return "voyage/" + k))
-	names.append_array(ui.data.ports.keys().map(func(p): return "ship-at/" + p))
+	names.append_array(ui.data.home_system().ports.map(func(p): return "ship-at/" + p))     # other systems use the fallback until E10
 	names.append_array(ui.data.rooms.keys().map(func(r): return "rooms/" + r))
 	names.append_array(ui.data.spy_case.incident_pool.map(func(i): return "events/" + i.picture))
 	for item in ui.data.spy_case.trace_items:

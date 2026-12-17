@@ -4,7 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 12
+const VERSION := 13
+const OLDEST := 12      # a version 12 save has no Haldmark standing; it is added as 0
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -63,8 +64,8 @@ static func from_text(text: String, data) -> Dictionary:
 	if json.parse(text) != OK or not json.data is Dictionary:
 		return _refuse("the save file is damaged")
 	var state: Dictionary = Num.whole(json.data)
-	if state.get("version") != VERSION:
-		return _refuse("this save is version %s; this game reads version %d" % [state.get("version"), VERSION])
+	if not state.get("version") in [OLDEST, VERSION]:
+		return _refuse("this save is version %s; this game reads versions %d and %d" % [state.get("version"), OLDEST, VERSION])
 	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline", "dive_in", "pursuit"]:
 		if not state.get(key) is int:
 			return _refuse("the save file is damaged: " + key)
@@ -99,6 +100,10 @@ static func from_text(text: String, data) -> Dictionary:
 			return _refuse("the save file is damaged: " + key)
 	var game = Game.new(data)
 	game.new_game(state.seed)
+	if state.version == OLDEST and state.standing is Dictionary:
+		for faction in game.standing:
+			if not state.standing.has(faction) and faction == "haldmark":
+				state.standing[faction] = 0
 	if state.standing.keys().any(func(f): return not game.standing.has(f)) or state.standing.size() != game.standing.size():
 		return _refuse("the save file is damaged: standing")
 	for stream in game.rng.STREAMS:

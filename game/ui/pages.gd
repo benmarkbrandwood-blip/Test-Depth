@@ -65,7 +65,10 @@ static func _pick(ui, box: Node, words: String, what: String, value: Variant) ->
 
 
 # The pictures are made by tools/pictures/to_game.py from images/.
+# A place with no picture of its own yet shows the Free Ports dock (pictures per system are stage E10).
 static func art(name: String) -> Texture2D:
+	if name.begins_with("ship-at/") and not ResourceLoader.exists("res://art/pic/%s.webp" % name):
+		name = "ship-at/haven"
 	return load("res://art/pic/%s.webp" % name)
 
 
@@ -770,8 +773,8 @@ static func _market(ui, page: Node) -> void:
 		var paid: String = ", paid %d" % (game.cargo_cost[good] / held) if held > 0 else ""
 		var buying: int = Market.price(game, good, "buy")
 		var selling: int = Market.price(game, good, "sell")
-		var usual_buy: int = Market.average(ui.data, good, "buy")
-		var usual_sell: int = Market.average(ui.data, good, "sell")
+		var usual_buy: int = Market.average(ui.data, good, "buy", ui.data.system_of(ui.game.port))
+		var usual_sell: int = Market.average(ui.data, good, "sell", ui.data.system_of(ui.game.port))
 		var mark: String = "  —  cheap here" if buying * 100 <= usual_buy * 95 else ("  —  sells well here" if selling * 100 >= usual_sell * 105 else "")
 		_text(page, "%s%s: buy %d, sell %d (usual: %d and %d), aboard %d%s%s" % [Words.good(ui.data, good), legal,
 			buying, selling, usual_buy, usual_sell, held, paid, mark])

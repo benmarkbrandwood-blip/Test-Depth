@@ -107,7 +107,7 @@ static func picture(game, place: String) -> Dictionary:
 		if game.seen.get(place, {}).has(good):
 			known += game.cargo[good] * game.seen[place][good]
 		else:
-			guessed += game.cargo[good] * Market.average(game.data, good, "sell")
+			guessed += game.cargo[good] * Market.average(game.data, good, "sell", game.data.system_of(place))
 	if known > 0:
 		have.append({"kind": "seen", "label": "Goods aboard, at the prices you last saw there", "amount": known})
 	if guessed > 0:

@@ -190,5 +190,101 @@
    "stimulants": 158,
    "elixir": 141
   }
+ },
+ {
+  "id": "bulwark",
+  "name": "Bulwark",
+  "kind": "Haldmark fortress",
+  "faction": "haldmark",
+  "fuel_per_day": 30,
+  "mooring": 98,
+  "buy": {
+   "staples": 11,
+   "water": 9,
+   "alloys": 70,
+   "parts": 120,
+   "medicine": 150,
+   "electronics": 190,
+   "coolant": 80,
+   "luxuries": 300,
+   "stimulants": 130,
+   "elixir": 210
+  },
+  "sell": {
+   "staples": 10,
+   "water": 8,
+   "alloys": 62,
+   "parts": 106,
+   "medicine": 132,
+   "electronics": 167,
+   "coolant": 70,
+   "luxuries": 264,
+   "stimulants": 114,
+   "elixir": 185
+  }
+ },
+ {
+  "id": "slipway",
+  "name": "Slipway",
+  "kind": "Haldmark naval yard",
+  "faction": "haldmark",
+  "fuel_per_day": 22,
+  "mooring": 70,
+  "buy": {
+   "staples": 13,
+   "water": 10,
+   "alloys": 44,
+   "parts": 70,
+   "medicine": 135,
+   "electronics": 140,
+   "coolant": 64,
+   "luxuries": 310,
+   "stimulants": 160,
+   "elixir": 200
+  },
+  "sell": {
+   "staples": 11,
+   "water": 9,
+   "alloys": 39,
+   "parts": 62,
+   "medicine": 119,
+   "electronics": 123,
+   "coolant": 56,
+   "luxuries": 273,
+   "stimulants": 141,
+   "elixir": 176
+  }
+ },
+ {
+  "id": "respite",
+  "name": "Respite",
+  "kind": "refugee habitat",
+  "faction": "haldmark",
+  "fuel_per_day": 26,
+  "mooring": 42,
+  "buy": {
+   "staples": 18,
+   "water": 14,
+   "alloys": 88,
+   "parts": 150,
+   "medicine": 210,
+   "electronics": 230,
+   "coolant": 100,
+   "luxuries": 250,
+   "stimulants": 140,
+   "elixir": 180
+  },
+  "sell": {
+   "staples": 15,
+   "water": 12,
+   "alloys": 74,
+   "parts": 126,
+   "medicine": 176,
+   "electronics": 193,
+   "coolant": 84,
+   "luxuries": 210,
+   "stimulants": 118,
+   "elixir": 151
+  }
  }
 ]

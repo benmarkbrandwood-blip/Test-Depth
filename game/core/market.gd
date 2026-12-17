@@ -19,12 +19,15 @@ static func _listed(game, good: String, side: String) -> int:
 	return (listed * game.data.rules[key] + 50) / 100
 
 
-# The listed price averaged over every place, under the same cap: what is usual for this good.
-static func average(data, good: String, side: String) -> int:
+# The listed price averaged over the places of one system (the first, unless one is named), under the same cap:
+# what is usual for this good there.
+static func average(data, good: String, side: String, system := "") -> int:
+	var places: Array = (data.systems[system] if system != "" else data.home_system()).ports
 	var total := 0
-	for place in data.ports.values():
+	for id in places:
+		var place: Dictionary = data.ports[id]
 		total += mini(place.sell[good], place.buy[good]) if side == "sell" else place.buy[good]
-	return (total * 2 + data.ports.size()) / (data.ports.size() * 2)
+	return (total * 2 + places.size()) / (places.size() * 2)
 
 
 # The Captain remembers what each place paid.
