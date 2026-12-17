@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 15
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none)
+const VERSION := 16
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -22,6 +22,7 @@ static func to_text(game) -> String:
 		"history": game.history,
 		"morale": game.morale,
 		"standing": game.standing,
+		"notoriety": game.notoriety,
 		"job": game.job,
 		"deciding": game.deciding,
 		"voyage": game.voyage,
@@ -106,6 +107,8 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: looks")
 	if state.version < 14:
 		state["pods"] = []
+	if state.version < 16:
+		state["notoriety"] = {}      # filled in below, once the game knows its factions
 	if state.version < 15:
 		state["samples"] = {"raw": 0, "tested": 0}
 		state["collected"] = {}
@@ -141,6 +144,11 @@ static func from_text(text: String, data) -> Dictionary:
 		for faction in game.standing:
 			if not state.standing.has(faction) and faction == "haldmark":
 				state.standing[faction] = 0
+	if state.version < 16:
+		for faction in game.standing:
+			state.notoriety[faction] = 0
+	if not state.get("notoriety") is Dictionary or state.notoriety.keys().any(func(f): return not game.standing.has(f) or not state.notoriety[f] is int or state.notoriety[f] < 0 or state.notoriety[f] > 4) or state.notoriety.size() != game.standing.size():
+		return _refuse("the save file is damaged: notoriety")
 	if state.standing.keys().any(func(f): return not game.standing.has(f)) or state.standing.size() != game.standing.size():
 		return _refuse("the save file is damaged: standing")
 	for stream in game.rng.STREAMS:
@@ -153,7 +161,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "samples", "collected"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "samples", "collected", "notoriety"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

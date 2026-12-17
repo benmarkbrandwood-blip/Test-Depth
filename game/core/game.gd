@@ -26,6 +26,7 @@ var port: String = ""
 var cash: int = 0
 var morale: int = 0
 var standing: Dictionary = {}     # faction -> -2..2
+var notoriety: Dictionary = {}    # faction -> 0..4: bad deeds, which only add up (docs/plan-g15-e7-standing.md)
 var job: Dictionary = {}          # the job in hand: {id, day, pay, scale}; empty if none
 var deciding: Dictionary = {}     # set while an arrival choice is open: {late}
 var voyage: Dictionary = {}       # set while under way: {to, arrive} (the watch of arrival)
@@ -88,6 +89,9 @@ func new_game(new_seed: int) -> void:
 		standing[place.faction] = 0
 	for faction in data.rules.other_factions:
 		standing[faction] = 0
+	notoriety = {}
+	for faction in standing:
+		notoriety[faction] = 0
 	job = {}
 	deciding = {}
 	voyage = {}
@@ -373,9 +377,12 @@ func lay_up(days: int) -> void:
 	voyage = {"to": port, "arrive": from + days * WATCHES_PER_DAY}
 
 
-func change_standing(changes: Dictionary) -> void:
+# A deed is something the Captain chose; a failure (a job lost) is not. Only a bad deed adds notoriety.
+func change_standing(changes: Dictionary, deed := false) -> void:
 	for faction in changes:
 		standing[faction] = clampi(standing[faction] + changes[faction], -2, 2)
+		if deed and changes[faction] < 0:
+			notoriety[faction] = mini(4, notoriety[faction] - changes[faction])
 
 
 func change_trust(person: String, by: int) -> void:

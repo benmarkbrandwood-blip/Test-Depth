@@ -75,6 +75,7 @@ func _init() -> void:
 		test_lanes_closed_and_routes()
 		test_pods()
 		test_botany()
+		test_notoriety()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -198,7 +199,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 15", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 16", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -212,10 +213,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json")
-	check(Save.to_text(game) == golden, "saving matches the version 15 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v16.json")
+	check(Save.to_text(game) == golden, "saving matches the version 16 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 15 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 16 file loads and saves unchanged")
+	var v15: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json"), data)     # before notoriety
+	check(v15.game != null and v15.game.notoriety.values().all(func(n): return n == 0) and Save.to_text(v15.game) == golden, "a version 15 save still loads, with a clean name")
 	var v14: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json"), data)     # before plant samples
 	check(v14.game != null and v14.game.samples == {"raw": 0, "tested": 0} and Save.to_text(v14.game) == golden, "a version 14 save still loads, with no samples")
 	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
@@ -975,6 +978,39 @@ func test_lane() -> void:
 
 
 # A yard fits pods in the bays; the cargo extension grows the hold; a bulkier ship is harder to Snare.
+func test_notoriety() -> void:
+	var game = fresh()
+	check(game.notoriety.keys() == game.standing.keys() and game.notoriety.values().all(func(n): return n == 0), "a clean name to begin with")
+	game.change_standing({"guild": -1})
+	check(game.standing.guild == -1 and game.notoriety.guild == 0, "a lost job lowers standing, not name")
+	game.change_standing({"guild": -1}, true)
+	check(game.notoriety.guild == 1 and game.standing.guild == -2, "a bad deed adds notoriety")
+	game.change_standing({"guild": 1}, true)
+	check(game.notoriety.guild == 1, "a good deed takes nothing away")
+	for i in 6:
+		game.change_standing({"guild": -1}, true)
+	check(game.notoriety.guild == 4, "four at most")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.notoriety == game.notoriety, "notoriety is saved")
+	var words = load("res://ui/words.gd")
+	check(words.repute(1, 3) == "Respected Troublemaker" and words.repute(0, 0) == "Unknown" and words.repute(-1, 1) == "Watched", "labels weigh both")
+	var job: Dictionary = {}
+	for entry in data.jobs.values():
+		if data.ports[entry.from_port].faction == "guild":
+			job = entry
+			break
+	var g2 = fresh()
+	var g3 = fresh()
+	g3.notoriety.guild = data.rules.notoriety_wary
+	g2.port = job.from_port
+	g3.port = job.from_port
+	g2.apply({"type": "accept", "job": job.id})
+	g3.apply({"type": "accept", "job": job.id})
+	var pay2: int = g2.job.get("pay", 0)
+	var pay3: int = g3.job.get("pay", 0)
+	check(pay2 > 0 and absi(pay3 - pay2 * data.rules.low_standing_pay_percent / 100) <= 5, "a wary faction pays less: %d and %d" % [pay2, pay3])
+
+
 func test_botany() -> void:
 	var game = fresh()
 	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}

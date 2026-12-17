@@ -31,7 +31,7 @@ static func offers(game) -> Array:
 		var offer: Dictionary = entry.duplicate(true)
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.
 		var percent: int = game.pay_percent.get(entry.id, 100)
-		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 else 100
+		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 or game.notoriety[data.ports[entry.from_port].faction] >= data.rules.notoriety_wary else 100
 		offer.scale = percent * low
 		offer.pay = scaled(entry.pay, offer.scale)
 		out.append(offer)
@@ -199,12 +199,12 @@ static func decide(game, choice: Variant) -> String:
 		game.events.append({"kind": "rolled", "die": die, "total": total, "needed": option.roll_needed, "passed": passed})
 	if passed:
 		_pay(game, pay, late)
-		game.change_standing(option.standing_pass)
+		game.change_standing(option.standing_pass, true)
 	else:
 		if option.paid_on_fail:
 			_pay(game, pay, late)
 		Money.pay(game, option.fail_cost)
-		game.change_standing(option.standing_fail)
+		game.change_standing(option.standing_fail, true)
 	game.change_morale(option.morale)
 	game.job = {}
 	game.deciding = {}

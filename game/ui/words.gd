@@ -36,6 +36,15 @@ static func faction(id: String) -> String:
 	return id.capitalize()
 
 
+# What a faction makes of the Captain: good deeds and bad deeds are weighed apart.
+static func repute(standing: int, notoriety: int) -> String:
+	if notoriety >= 3:
+		return "Known and distrusted" if standing <= 0 else "Respected Troublemaker"
+	if notoriety >= 1:
+		return "Watched" if standing <= 0 else "Respected, with a few marks"
+	return "Unknown" if standing == 0 else ("Trusted" if standing > 0 else "Out of favour")
+
+
 static func shark(id: String) -> String:
 	return SHARKS.get(id, id.capitalize())
 

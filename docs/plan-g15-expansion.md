@@ -24,7 +24,7 @@
 | E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | after playtest (done) | **built 2026-12-17** |
 | E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | after playtest (done) | **built** 2026-12-17 (E5a to E5f) |
 | E6 | Systems S2 to S12 as data, from the builder | DATA | after E4 | **built 2026-12-17** (`plan-g15-e6-systems.md`) |
-| E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
+| E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | E7a (notoriety) built; E7b to E7d waiting (`plan-g15-e7-standing.md`) |
 | E8 | Jobs as storylets; crew-gated options; heat and fuel columns | PLAY | after E5 | waiting |
 | E9 | Minigames folded into the scene engine; boarding limit by hull | PLAY | after E8 | waiting |
 | E10 | Pictures for each system (tiered) | ART | needs a yes per run | **started 2026-12-17** (12 places done; list in `plan-g18-pictures-all.md`) |

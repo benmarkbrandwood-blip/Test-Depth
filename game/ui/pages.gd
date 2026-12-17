@@ -1022,7 +1022,7 @@ static func _money(ui, page: Node) -> void:
 		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
 	_text(page, "Standing", true)
 	for faction in game.standing:
-		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
+		_text(page, "%s: %+d standing, %d notoriety: %s" % [Words.faction(faction), game.standing[faction], game.notoriety[faction], Words.repute(game.standing[faction], game.notoriety[faction])])
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:

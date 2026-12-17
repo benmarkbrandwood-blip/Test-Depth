@@ -17,6 +17,7 @@
  "job_renew_pay_percents": [90, 100, 110],
  "late_percent_per_day": 10,
  "low_standing_pay_percent": 80,
+ "notoriety_wary": 3,
  "risk_bonus": 1,
  "risk_bonus_days": 5,
  "other_factions": [],

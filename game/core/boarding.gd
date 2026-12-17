@@ -47,7 +47,7 @@ static func decide(game, choice: Variant) -> String:
 	if option.has("morale"):
 		game.change_morale(option.morale)
 	if option.get("victim", false):
-		game.change_standing({entry.boarding.victim: -1})
+		game.change_standing({entry.boarding.victim: -1}, true)
 	if option.get("loot", false):
 		_load(game, entry.boarding.hold)
 	if option.get("abort", false):

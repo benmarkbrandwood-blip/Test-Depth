@@ -107,7 +107,7 @@ static func unfit(game, id: Variant) -> String:
 			game.events.append({"kind": "returned", "pod": id})
 		else:
 			game.cash += refund(game, id)
-			game.change_standing({"haldmark": -game.data.rules.pod_sale_standing})
+			game.change_standing({"haldmark": -game.data.rules.pod_sale_standing}, true)
 			game.events.append({"kind": "sold_lent", "pod": id})
 	else:
 		game.cash += refund(game, id)
