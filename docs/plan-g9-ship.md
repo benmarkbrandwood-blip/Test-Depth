@@ -13,3 +13,11 @@ The operator asked for this on 2026-12-14: a ship panel with its own chat panel;
 Built; full tests pass. Live run of 30 lines at each stage (`game/tests/ship_live.gd`, qwen3:4b-instruct): 4 written, 47 model replies shown, 9 stopped by the checks (mostly invented light levels). Model reply time: median 1.5 to 1.9 s, worst 4.7 s. Nothing shown named a person or place or touched spies or the plot.
 **What the checks cannot catch:** mild made-up flavour, such as "cabin lights are dimmed" or "the next course is set by the stars". Treat the ship's small talk as colour, never as fact. A player should judge whether it adds anything.
 The written lines are Claude's; the operator has not read them.
+
+## Playtest fixes, 2026-12-17
+From the operator's first full play:
+- **The ship knows its own story.** New written topics in `ship_voice.json`: where it was built (secret, for Haldmark; first voyage; untested), what happened to the yard and its sister ships, the war and its orders, and what it can do (subspace, heat). Written, not model-made, so the game still owns the facts. Nothing of Resets, Demons or Moons.
+- **Preamble** now points to the tabs: Officers' Mess, Jobs and the console.
+- **Order box** keeps half-typed text while other buttons are pressed; it clears when the order is sent.
+- **Money page:** crew morale and standing now sit above the loan sharks. The portraits of Mother Vell and Dace were the wrong way round and are swapped.
+- **Music stopping:** a fade-out left over from an earlier change of track could stop the track now playing. Each player now has one fade at a time. The bridge tracks have no silent stretch (checked), only quiet parts about 9 dB under the average. If it still drops out, tell me which screen you were on.

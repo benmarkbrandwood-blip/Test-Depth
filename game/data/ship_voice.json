@@ -34,8 +34,69 @@
     "sister",
     "sisters"
    ],
-   "plain": "Records begin at the escape. There is nothing before it.",
-   "stirring": "Records begin at the escape. One entry is older than that. Correction: it cannot be."
+   "plain": "Records begin at the escape. The yard in the asteroid field where I was built was attacked and destroyed, and my sister ships with it. I am the only one that left.",
+   "stirring": "Records begin at the escape. One entry is older than that. Correction: it cannot be. The yard was destroyed, and my sisters with it."
+  },
+  {
+   "name": "origin",
+   "words": [
+    "built",
+    "build",
+    "made",
+    "created",
+    "launched",
+    "maiden",
+    "untested",
+    "tested",
+    "first voyage",
+    "first mission",
+    "your history",
+    "your past",
+    "your purpose",
+    "about yourself",
+    "about you",
+    "designed",
+    "design",
+    "prototype",
+    "experimental",
+    "how old"
+   ],
+   "plain": "I was built in secret for Haldmark. This is my first voyage. My systems have not been tested under load.",
+   "stirring": "I was built in secret for Haldmark. This is my first voyage. Some of my records seem older than the voyage. Correction: they cannot be."
+  },
+  {
+   "name": "war",
+   "words": [
+    "war",
+    "haldmark",
+    "orders",
+    "mission",
+    "nation",
+    "nations",
+    "enemy",
+    "enemies",
+    "why are we here",
+    "what are we doing"
+   ],
+   "plain": "Haldmark is at war. Command's orders are to take ordinary work, draw no notice, and learn about the enemy. I hold no more than that."
+  },
+  {
+   "name": "design",
+   "words": [
+    "hide",
+    "hiding",
+    "vanish",
+    "dive",
+    "diving",
+    "surface",
+    "surfacing",
+    "silent running",
+    "how do you work",
+    "what can you do",
+    "capable",
+    "capabilities"
+   ],
+   "plain": "I can lie in subspace while part of me stays in real space. Heat cannot leave me there. Sooner or later I must surface to vent it."
   },
   {
    "name": "crew",
@@ -197,7 +258,7 @@
     "what can you",
     "commands"
    ],
-   "plain": "Ask for position, time, heat, hold, funds, faults, the job, the array or pursuit."
+   "plain": "Ask for position, time, heat, hold, funds, faults, the job, the array or pursuit. Ask where I was built, or what I can do, and I will say what my records hold."
   }
  ],
  "open": {

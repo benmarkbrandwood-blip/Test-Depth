@@ -1038,6 +1038,8 @@ func test_ship_voice() -> void:
 	check(Voice.written(game, "do you like the dark") == "" and Voice.fallback(game, "x") in data.ship_voice.open.plain, "open talk")
 	for q in ["what did you see at the station", "do you miss your sister ships"]:
 		check(Voice.written(game, q).begins_with("Records begin at the escape"), q)
+	check(Voice.written(game, "who built you").begins_with("I was built in secret") and Voice.written(game, "what is our mission").begins_with("Haldmark is at war"), "it knows where it came from")
+	check(Voice.written(game, "how do you hide").begins_with("I can lie in subspace"), "and what it can do")
 	check(Voice.written(game, "where are we, is this a station").begins_with("Position:"), "but where we are is still answered")
 	check(Voice.checked(game, "At the station I measure drift.") == "", "the model may not speak of it")
 	var spy: String = game.case.spy

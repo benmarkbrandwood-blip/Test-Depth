@@ -7,6 +7,12 @@ const KINDS := ["read_ship", "ask_where", "ask_saw", "ask_about", "ask_home", "a
 const FREE := ["ask_home", "ask_attack"]     # getting to know someone takes none of the questions
 
 
+# Is there an inquiry running? Only while the spy chapter is open. A later chapter (another spy, a virus
+# aboard) turns the questions back on by making this true again.
+static func open(game) -> bool:
+	return game.chapter.is_empty()
+
+
 static func left_today(game) -> int:
 	var used: int = game.looks.n if game.looks.day == game.day() else 0
 	return game.data.rules.looks_per_day - used
@@ -67,6 +73,8 @@ static func will_answer(game, person: String) -> bool:
 # One example of each kind that is possible now. The screens offer every person, room and watch.
 static func examples(game) -> Array:
 	var out: Array = []
+	if not open(game):
+		return out
 	var rules: Dictionary = game.data.spy_case
 	var talkers: Array = game.case.crew.filter(func(p): return will_answer(game, p))
 	var strangers: Array = talkers.filter(func(p): return not asked_home(game, p))

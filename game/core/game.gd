@@ -189,6 +189,8 @@ func _moves() -> Array:
 # Returns "" on success, otherwise why the action was refused (and nothing changes).
 func apply(action: Dictionary) -> String:
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
+	if looking and not Investigate.open(self):
+		return "there is nothing left to look into"
 	if not ending.is_empty():
 		return "the story is over"
 	if dive.is_empty() == (action.get("type") == "order"):

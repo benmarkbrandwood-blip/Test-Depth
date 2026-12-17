@@ -24,6 +24,7 @@ var _front: AudioStreamPlayer
 var _turn := 0                      # rotates which track of a mood comes next
 var _stings := 0
 var _cache: Dictionary = {}
+var _tweens: Dictionary = {}        # player -> the fade now running on it: only one at a time, or an old fade stops a new track
 
 
 func _ready() -> void:
@@ -58,6 +59,9 @@ func set_on(value: bool) -> void:
 	cfg.set_value("music", "volume_db", volume_db)
 	cfg.save("user://music.cfg")
 	if not on:
+		for p in _tweens.values():
+			if p.is_valid():
+				p.kill()
 		_a.stop()
 		_b.stop()
 		_sting.stop()
@@ -136,11 +140,9 @@ func play(mood: String, salt: int = 0) -> void:
 	_front.stream = stream
 	_front.volume_db = -60.0
 	_front.play(randf() * maxf(0.0, stream.get_length() - 30.0))     # begin part-way in, so no scene always opens the same
-	var tween := create_tween().set_parallel(true)
-	tween.tween_property(_front, "volume_db", volume_db, FADE)
+	_fade(_front, volume_db, FADE)
 	if out.playing:
-		tween.tween_property(out, "volume_db", -60.0, FADE)
-		tween.chain().tween_callback(out.stop)
+		_fade(out, -60.0, FADE, true)
 
 
 # The short sound for what has just happened.
@@ -165,10 +167,26 @@ func sting(name: String) -> void:
 	_sting.volume_db = volume_db + 2.0
 	_sting.play()
 	var bed := _front
-	var tween := create_tween()
+	var tween := _new_tween(bed)
 	tween.tween_property(bed, "volume_db", volume_db + DUCK_DB, 0.4)
 	tween.tween_interval(maxf(0.0, stream.get_length() - 2.0))
 	tween.tween_property(bed, "volume_db", volume_db, 1.5)
+
+
+# A new fade on a player ends any fade it had, so an old one can never stop or mute what plays now.
+func _new_tween(player: AudioStreamPlayer) -> Tween:
+	if _tweens.has(player) and _tweens[player].is_valid():
+		_tweens[player].kill()
+	var tween := create_tween()
+	_tweens[player] = tween
+	return tween
+
+
+func _fade(player: AudioStreamPlayer, to_db: float, seconds: float, then_stop := false) -> void:
+	var tween := _new_tween(player)
+	tween.tween_property(player, "volume_db", to_db, seconds)
+	if then_stop:
+		tween.tween_callback(player.stop)
 
 
 func _stream(path: String, loops: bool) -> AudioStream:

@@ -174,6 +174,7 @@ const STORY := [
 	"The station was attacked. It was destroyed, and every sister ship with it. Yours, the Siebenschlaefer, got away.",
 	"Your orders come from Command. Blend in with ordinary spacefarers: take work, trade, give nobody a reason to look twice. Find out about the enemy that controls the other nations, and how it can be fought.",
 	"One thing more, Captain. Command informs you that a spy may be on board.",
+	"The tabs along the top are your tools. The Officers' Mess lists what can be done about the spy, and what you have done so far. The Jobs tab tracks the job in hand. The ship's console will tell you what the ship knows about itself.",
 ]
 
 
@@ -204,7 +205,9 @@ static func top_bar(ui, box: Node) -> void:
 	var line := "%s   |   %s   |   %d cr   |   morale %d of 5   |   hold %d of %d   |   owed %d   |   questions left %d" % [
 		Words.watch(game.watch).capitalize(), where, game.cash, game.morale,
 		ui.data.rules.hold_crates - Market.space(game), ui.data.rules.hold_crates, owed, Investigate.left_today(game)]
-	if game.verdict == "":
+	if not Investigate.open(game):
+		line = line.replace("   |   questions left %d" % Investigate.left_today(game), "")
+	if game.verdict == "" and Investigate.open(game):
 		line += "   |   name the spy by day %d" % game.deadline
 	if not game.held.is_empty():
 		line += "   |   %s is confined" % Words.crew(ui.data, game.held.person)
@@ -232,6 +235,9 @@ static func orders(ui, box: Node) -> void:
 	line.name = "Order"
 	line.placeholder_text = "Type an order, e.g. ask Teller where they were"
 	line.max_length = 200
+	line.text = ui.order_draft
+	line.caret_column = ui.order_draft.length()
+	line.text_changed.connect(func(t: String): ui.order_draft = t)
 	line.text_submitted.connect(func(t):
 		ui.typing = true
 		ui.say(t))
@@ -834,12 +840,19 @@ static func _money(ui, page: Node) -> void:
 	var data = ui.data
 	var rules: Dictionary = data.rules
 	_finances(ui, page)
+	var trading: bool = not _busy(ui, page)
+	_text(page, "Crew", true)
+	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
+	if trading and game.legal_actions().has({"type": "treat"}):
+		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
+	_text(page, "Standing", true)
+	for faction in game.standing:
+		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:
 		if place != game.port:
 			cheapest = mini(cheapest, _fare(game, place))
-	var trading: bool = not _busy(ui, page)
 	for who in rules.sharks:
 		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]
 		if game.debts.has(who):
@@ -858,13 +871,6 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
 		_chip(ui, _row(page), "Roll everything over (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
-	_text(page, "Crew", true)
-	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
-	if trading and game.legal_actions().has({"type": "treat"}):
-		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
-	_text(page, "Standing", true)
-	for faction in game.standing:
-		_text(page, "%s: %+d" % [Words.faction(faction), game.standing[faction]])
 
 
 static func _watch_picker(ui, page: Node) -> int:
@@ -891,6 +897,9 @@ static func _ship(ui, page: Node) -> void:
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)
 	_found_in(ui, page, ui.room_pick)
+	if not Investigate.open(game):
+		_scene(page, ui.room_pick, [], 200)
+		return
 	if Investigate.left_today(game) <= 0:
 		_text(page, "No more time for looking into things today.")
 		_scene(page, ui.room_pick, [], 200)
@@ -980,6 +989,9 @@ static func _crew(ui, page: Node) -> void:
 	for note in game.notes:
 		if note.type in Investigate.FREE and note.person == person:
 			_text(page, Words.note(data, note))
+	if not Investigate.open(game):       # no inquiry running: nothing to ask or search for
+		_at_post(ui, page, person)
+		return
 	if answers and not Investigate.asked_home(game, person):
 		_chip(ui, _row(page), "Where are you from?", {"type": "ask_home", "person": person})
 	if answers and Investigate.attack_talk(game) and not Investigate.asked(game, "ask_attack", person):

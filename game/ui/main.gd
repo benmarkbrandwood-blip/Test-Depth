@@ -46,6 +46,7 @@ var pictures := true          # the tests of other things turn them off
 var leaving := ""             # where the ship has just left from: its picture is up
 var _asked := 0               # a reply is stale once this moves on
 var talk: Array = []          # what has passed on the ship's console: not saved, not part of the game
+var order_draft := ""         # half-typed order: kept while other buttons are pressed, until it is sent
 var draft := ""               # half-typed to the ship: kept across a redraw
 var speaking := false         # keep the cursor in the console box
 
@@ -237,6 +238,7 @@ func say(line: String) -> void:
 			act(proposals[0])
 		return
 	_forget()
+	order_draft = ""
 	var mine := _asked
 	message = "..."
 	refresh()
@@ -266,6 +268,7 @@ func say(line: String) -> void:
 func _hush() -> void:
 	talk = []
 	draft = ""
+	order_draft = ""
 	speaking = false
 
 
