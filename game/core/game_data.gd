@@ -167,7 +167,7 @@ func _check() -> void:
 		errors.append("faults: the recycler is the first fault")
 	for fault in faults.values():
 		if not fault.has_all(["name", "where", "wear", "start_morale", "text", "effects", "patch", "repair", "events", "picture"]) \
-				or not fault.text.has_all(["started", "patched", "repaired", "sign", "patch_failed"]) or not fault.patch.has_all(["cost", "journeys", "roll"]) or not fault.repair.has("cost"):
+				or not fault.text.has_all(["started", "patched", "repaired", "sign", "patch_failed", "omen"]) or not fault.patch.has_all(["cost", "journeys", "roll"]) or not fault.repair.has("cost"):
 			errors.append("fault %s: missing a field" % fault.id)
 		elif not rooms.has(fault.where):
 			errors.append("fault %s: unknown room %s" % [fault.id, fault.where])

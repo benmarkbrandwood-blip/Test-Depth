@@ -13,6 +13,7 @@ const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Faults = preload("faults.gd")
+const Director = preload("director.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -57,6 +58,7 @@ var seen: Dictionary = {}         # port -> good -> what it paid when the ship w
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
+var director: Dictionary = {}     # the director: {asked (the last day it was asked), omen (a fault about to begin), due, last}
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
@@ -118,6 +120,7 @@ func new_game(new_seed: int) -> void:
 	rng.setup(game_seed)
 	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
 	Faults.start_wear(self)
+	director = Director.blank(day())
 	case = SpyCase.generate(data, game_seed)
 	if data.rules.start_adrift:      # out from the wrecked station: nothing to trade with until Haven
 		voyage = {"to": port, "arrive": data.rules.adrift_watches, "from": "wreck", "left": 0}
@@ -291,6 +294,7 @@ func apply(action: Dictionary) -> String:
 		Money.overdue(self)
 	Verdict.settle(self)
 	Investigate.reports(self)
+	Director.tick(self)
 	history.append(action.duplicate(true))
 	return ""
 

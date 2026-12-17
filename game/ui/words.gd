@@ -284,6 +284,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The recycler is patched. It will not last."
 		"repaired":
 			return "The recycler is repaired."
+		"fault_omen":
+			return data.faults[e.fault].text.omen
 		"fault_started":
 			return data.faults[e.fault].text.started
 		"fault_patched":

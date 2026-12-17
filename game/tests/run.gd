@@ -14,6 +14,7 @@ const Investigate = preload("res://core/investigate.gd")
 const Dive = preload("res://core/dive.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
+const Director = preload("res://core/director.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -71,6 +72,7 @@ func _init() -> void:
 		test_pods()
 		test_lent_pod()
 		test_faults()
+		test_director()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -209,8 +211,12 @@ func test_golden_save() -> void:
 	var loaded: Dictionary = Save.from_text(golden, data)
 	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 14 file loads and saves unchanged")
 	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
+	v13.game.director = loaded.game.director.duplicate()      # an older save starts the director from the day it loads, with its stream unspent
+	v13.game.rng.states["director"] = loaded.game.rng.states["director"]
 	check(v13.game != null and v13.game.pods.is_empty() and Save.to_text(v13.game) == golden, "a version 13 save still loads, with no pods")
 	var old: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v12.json"), data)     # before Haldmark was a faction
+	old.game.director = loaded.game.director.duplicate()
+	old.game.rng.states["director"] = loaded.game.rng.states["director"]
 	check(old.game != null and old.game.standing.haldmark == 0 and Save.to_text(old.game) == golden, "a version 12 save still loads, with no Haldmark standing")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
@@ -334,6 +340,7 @@ func wait_out(game) -> void:
 func fresh(seed_number := 1):
 	var game = full_game(seed_number)
 	game.faults.recycler["in"] = 0
+	game.director.asked = 99999
 	game.next_treat = 9999
 	game.deadline = 9999
 	game.dive_in = 0
@@ -1034,14 +1041,14 @@ func test_faults() -> void:
 	game.dive = {}
 	var cash: int = game.cash
 	check(game.apply({"type": "patch", "fault": "array"}) == "" and game.cash == cash - 150 and game.faults.array.patched == 1 and game.faults.array["in"] == 3, "patched for 150")
-	check(Faults.broken_ids(game).is_empty() and Faults.order_heat(game, "vent", -2) == -2, "a patch ends the effect")
+	check(Faults.broken_ids(game).is_empty() and Faults.order_heat(game, "vent", -2, true) == -2, "a patch ends the effect")
 	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
 	game.apply({"type": "order", "order": "listen"})
 	check(game.dive.known == 1, "and listening works again")
 	game.dive = {}
 	Faults.start(game, "harmonics")
 	Faults.start(game, "fin")
-	check(Faults.order_heat(game, "quiet", 1) == 2 and Faults.order_heat(game, "vent", -2) == -2 + 1 + 1, "harmonics add a step of heat; the fin weakens venting")
+	check(Faults.order_heat(game, "quiet", 1) == 1 and Faults.order_heat(game, "quiet", 1, true) == 2 and Faults.order_heat(game, "vent", -2) == -1, "harmonics add a step of heat on a sweep; the fin weakens venting")
 	cash = game.cash
 	var tries := 0
 	while game.faults.harmonics.broken and tries < 40:      # a retune is a die roll: it can fail, and costs either way
@@ -1063,6 +1070,62 @@ func test_faults() -> void:
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [] , "typed orders name no fault that is not broken")
 	Faults.start(yard, "fin")
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [{"type": "repair", "fault": "fin"}], "typed orders name the fault")
+
+
+# The director lets a fault begin at most once a day, gently, with an omen the day before, never two at once.
+func _director_run(seed_number: int, days: int) -> Dictionary:
+	var g = full_game(seed_number)
+	g.next_treat = 9999
+	g.deadline = 9999
+	g.dive_in = 0
+	g.faults.recycler["in"] = 0
+	var out := {"omens": [], "begun": [], "two": false, "first": Director.first_day(g)}
+	for i in days * 4:
+		if g.apply({"type": "wait", "watches": 1}) != "":
+			break
+		for e in g.events:
+			if e.kind == "fault_omen":
+				out.omens.append([g.day(), e.fault])
+			elif e.kind == "fault_started":
+				out.begun.append([g.day(), e.fault])
+		if Faults.broken_ids(g).size() > 1:
+			out.two = true
+	out["game"] = g
+	return out
+
+
+func test_director() -> void:
+	check(Rng.STREAMS.has("director"), "the director has its own stream")
+	var all_omens := 0
+	for s in 8:
+		var run: Dictionary = _director_run(s, 45)
+		check(run.first >= 6, "seed %d: not before day 6 (first %d)" % [s, run.first])
+		check(not run.two, "seed %d: never two faults at once" % s)
+		all_omens += run.omens.size()
+		for omen in run.omens:
+			check(omen[0] >= run.first, "seed %d: no omen before day %d" % [s, run.first])
+		check(run.begun.size() <= run.omens.size() and run.omens.size() - run.begun.size() <= 1, "seed %d: every fault has its omen first" % s)
+		for i in run.begun.size():
+			check(run.begun[i][1] == run.omens[i][1] and run.begun[i][0] == run.omens[i][0] + 1, "seed %d: it begins the day after its omen" % s)
+			if i > 0:
+				check(run.begun[i][0] - run.begun[i - 1][0] >= 4, "seed %d: faults are spaced out" % s)
+	check(all_omens >= 8, "faults do come (%d omens in 8 games of 45 days)" % all_omens)
+	var one: Dictionary = _director_run(3, 45)
+	var again: Dictionary = _director_run(3, 45)
+	check(one.omens == again.omens and one.begun == again.begun, "the same seed, the same faults")
+	var first: Dictionary = _director_run(3, 4)
+	check(first.omens.is_empty(), "nothing in the first days")
+	var saved: Dictionary = Save.from_text(Save.to_text(one.game), data)
+	check(saved.game != null and saved.game.director == one.game.director, "the director survives a save")
+	var parsed: Dictionary = JSON.parse_string(Save.to_text(one.game))               # a save from before the director
+	parsed.erase("director")
+	parsed.rng.erase("director")
+	var old: Dictionary = Save.from_text(JSON.stringify(parsed), data)
+	check(old.game != null and old.game.director.asked == one.game.day() and old.game.director.omen == "", "an older save starts the director from today")
+	var spy = full_game(1)                                                           # the spy's sabotage comes first
+	check(Director.first_day(spy) > spy.case.incidents[-1].report_day, "not before the last sabotage is reported")
+	spy.chapter = {"outcome": "x", "spy": "rauth", "day": 1, "reason": "", "wrong": 0, "hired": 0, "cash": 0, "owed": 0, "morale": 0}
+	check(Director.first_day(spy) == 6, "once the spy chapter is closed, from day 6")
 
 
 func test_sun_and_pursuit() -> void:
@@ -1758,6 +1821,7 @@ func hunted(seed_number: int):
 	game.dive_in = 1
 	game.next_treat = 9999
 	game.faults.recycler["in"] = 0
+	game.director.asked = 99999
 	game.apply({"type": "travel", "to": "rafe"})
 	game.apply({"type": "wait", "watches": 12})
 	return game

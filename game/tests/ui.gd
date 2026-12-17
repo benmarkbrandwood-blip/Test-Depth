@@ -216,6 +216,7 @@ func map_marks() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
 	ui.act({"type": "accept", "job": "j01"})
 	ui.act({"type": "borrow", "shark": "vell"})
 	ui.look_at("tab", "Map")
@@ -293,6 +294,7 @@ func finances() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
 	ui.act({"type": "buy", "good": "water", "crates": 8})
 	ui.act({"type": "borrow", "shark": "vell"})
 	ui.act({"type": "accept", "job": "j01"})
@@ -334,6 +336,7 @@ func adrift() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
 	ui.game.history.append({"type": "order", "order": "quiet"})     # has been under before
 	ui.act({"type": "accept", "job": "j20"})
 	ui.look_at("tab", "Map")
@@ -505,6 +508,7 @@ func boarding() -> void:
 	ui.start(6)
 	ui.game.port = "rafe"
 	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
 	ui.game.dive_in = 0
 	ui.act({"type": "accept", "job": "j22"})
 	ui.look_at("tab", "Dock")
@@ -1066,6 +1070,7 @@ func _run() -> void:
 	ui.start(1)                                   # a choice shows the pay on offer, not the listed pay
 	ui.game.standing.brokers = -1
 	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
 	ui.game.dive_in = 0
 	ui.act({"type": "accept", "job": "j02"})
 	ui.act({"type": "travel", "to": "kilnholm"})

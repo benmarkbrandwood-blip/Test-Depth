@@ -1,7 +1,8 @@
 # Ship faults. Each is a record in data/faults.json; the state of all of them is game.faults: id -> {broken, patched, in}.
 # A new fault is a new record there. What a fault does while broken is its "effects", read by the few places that ask:
 #   arrival_morale (added to morale on each docking), no_jobs (job types not offered), dive_heat (added to every
-#   Silent Running order's heat), order_heat ({order: extra heat}), array_weak (listening learns nothing).
+#   Silent Running order's heat), sweep_heat (added to it only on a turn when the hunter sweeps), order_heat ({order: extra heat}),
+#   array_weak (listening learns nothing). tools/world/dive_faults.py checks that a dive can still be survived.
 # "wear": journeys until it first fails by itself (0: it only starts when something starts it, such as the director).
 extends RefCounted
 
@@ -37,8 +38,8 @@ static func has_effect(game, key: String) -> bool:
 
 
 # What a Silent Running order adds to the ship's heat now.
-static func order_heat(game, name: String, base: int) -> int:
-	var n: int = base + total(game, "dive_heat")
+static func order_heat(game, name: String, base: int, swept := false) -> int:
+	var n: int = base + total(game, "dive_heat") + (total(game, "sweep_heat") if swept else 0)
 	for id in broken_ids(game):
 		n += int(game.data.faults[id].effects.get("order_heat", {}).get(name, 0))
 	return n

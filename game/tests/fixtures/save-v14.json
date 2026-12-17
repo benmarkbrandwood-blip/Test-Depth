@@ -10,6 +10,12 @@
 	"debts": {},
 	"deciding": {},
 	"delivered": {},
+	"director": {
+		"asked": 14,
+		"due": 0,
+		"last": 0,
+		"omen": ""
+	},
 	"dive": {},
 	"dive_in": 4,
 	"ending": {},
@@ -161,6 +167,7 @@
 	"pursuit": 0,
 	"rng": {
 		"dice": 4184455950,
+		"director": 3074027448,
 		"events": 1406586260,
 		"market": 2658014284,
 		"spy": 1471576953

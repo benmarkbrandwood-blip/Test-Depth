@@ -36,6 +36,8 @@ static func status(game) -> Array:
 	for id in game.data.faults:                       # the recycler is above; any other fault is said only when there is one
 		if id != "recycler" and (game.faults[id].broken or game.faults[id].patched):
 			out.append("%s: %s." % [game.data.faults[id].name, "failed" if game.faults[id].broken else "patched"])
+	if game.director.omen != "":                       # the sign that comes before a fault
+		out.append("Note: %s" % game.data.faults[game.director.omen].text.omen)
 	if game.pursuit > 0:
 		out.append(_fact(game, "pursuit"))
 	return out

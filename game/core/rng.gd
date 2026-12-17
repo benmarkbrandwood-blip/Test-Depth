@@ -2,7 +2,7 @@
 extends RefCounted
 
 const MASK := 0xFFFFFFFF
-const STREAMS: Array[String] = ["spy", "events", "market", "dice"]
+const STREAMS: Array[String] = ["spy", "events", "market", "dice", "director"]
 
 var states: Dictionary = {}
 
