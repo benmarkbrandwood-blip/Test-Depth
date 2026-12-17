@@ -126,6 +126,11 @@ static func action(game, a: Dictionary) -> String:
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
 		"unfit":
+			if a.pod in game.loaned:
+				var name: String = data.pods[a.pod].name.to_lower()
+				if game.port in data.rules.command_return_at:
+					return "Return the %s to Command (Haldmark will think well of you)" % name
+				return "Sell the %s (%d cr, but Haldmark will mind)" % [name, data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 			return "Take off the %s (%d cr back)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 		"patch":
 			return "Patch the recycler"
@@ -281,6 +286,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The recycler is repaired."
 		"fitted":
 			return "The yard fits the %s. The ship is laid up while they work." % data.pods[e.pod].name.to_lower()
+		"lent":
+			return "Haldmark Command fits a %s for the job, free. It is the ship's to keep, but it is Command's pod: hand it back at %s and they will remember it kindly. Sell it elsewhere and they will not." % [data.pods[e.pod].name.to_lower(), " or ".join(data.rules.command_return_at.map(func(p): return port(data, p)))]
+		"returned":
+			return "The %s goes back to Command. Haldmark thinks well of you." % data.pods[e.pod].name.to_lower()
+		"sold_lent":
+			return "The yard buys the %s. It was Command's, and Haldmark will mind." % data.pods[e.pod].name.to_lower()
 		"unfitted":
 			return "The yard takes the %s off and pays you back part of its cost." % data.pods[e.pod].name.to_lower()
 		"report":

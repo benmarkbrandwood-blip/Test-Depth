@@ -349,6 +349,8 @@ static func _port(ui, page: Node) -> void:
 		if offer.get("faction_job", false):
 			var owner: String = Words.faction(data.ports[offer.from_port].faction)
 			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
+		if offer.has("lends"):
+			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
 	if game.fault.broken or game.fault.patched:
 		_picture(page, "events/recycler-broken" if game.fault.broken else "events/recycler-patched", 200)
@@ -375,7 +377,9 @@ static func _shipyard(ui, page: Node) -> void:
 			_chip(ui, _row(page), "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
 		else:
 			_text(page, "Nothing aboard needs the yard's tools.")
-	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards)
+	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards or Pods.is_return_place(game, id))
+	if game.port in data.rules.command_return_at:
+		_text(page, "Command's yard. Pods Command has lent can be handed back here.")
 	if here.is_empty():
 		return
 	_text(page, "Pods", true)
@@ -937,7 +941,7 @@ static func _ship(ui, page: Node) -> void:
 	var data = ui.data
 	_text(page, "The Siebenschlaefer", true)
 	if not game.pods.is_empty():
-		_text(page, "Fitted: %s. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name)), Market.hold(game)])
+		_text(page, "Fitted: %s. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Market.hold(game)])
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)

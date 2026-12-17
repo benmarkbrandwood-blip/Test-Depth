@@ -36,6 +36,7 @@ var bought_n: Dictionary = {}     # "port:good" -> crates bought since it last r
 var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
 var pods: Array = []              # pods fitted in the bays, by id
+var loaned: Array = []            # the pods among them that Haldmark Command gave
 var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": journeys until it fails)
 var next_treat: int = 0           # day the crew next expect one
 var notes: Array = []             # what the Captain has seen and been told
@@ -92,6 +93,7 @@ func new_game(new_seed: int) -> void:
 	bought_n = {}
 	debts = {}
 	pods = []
+	loaned = []
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []

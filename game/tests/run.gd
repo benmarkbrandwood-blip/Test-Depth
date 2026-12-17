@@ -68,6 +68,7 @@ func _init() -> void:
 		test_ship_voice()
 		test_lane()
 		test_pods()
+		test_lent_pod()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -94,7 +95,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 9 and data.goods.size() == 10, "9 ports, 10 goods")
-	check(data.jobs.size() == 19, "19 jobs")
+	check(data.jobs.size() == 20, "20 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 6, "6 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -982,6 +983,39 @@ func test_pods() -> void:
 	check(broke.apply({"type": "fit", "pod": "cargo"}) != "", "no pod without the money")
 	var bad: String = Save.to_text(game).replace("\"pods\": []", "\"pods\": [\"nothing\"]")
 	check(Save.from_text(bad, data).game == null, "a save naming an unknown pod is refused")
+
+
+# Command fits a pod for a Mandate job and lets the ship keep it; handing it back pays in standing, selling it costs.
+func test_lent_pod() -> void:
+	var game = fresh()
+	game.apply({"type": "travel", "to": "bulwark"})
+	wait_out(game)
+	check(game.port == "bulwark" and data.has_yard("bulwark"), "at Command's fortress, which is a place to hand pods back")
+	check(game.legal_actions().any(func(a): return a.type == "accept" and a.job == "j35"), "the big Mandate job is offered, although the hold is too small")
+	var standing: int = game.standing.haldmark
+	check(game.apply({"type": "accept", "job": "j35"}) == "", "taken")
+	check(game.pods == ["cargo"] and game.loaned == ["cargo"] and Market.hold(game) == 24 and game.events.any(func(e): return e.kind == "lent"), "Command fits its cargo pod, free")
+	check(game.apply({"type": "unfit", "pod": "cargo"}) != "", "it cannot be handed back while the job's crates need it")
+	var saved: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(saved.game != null and saved.game.loaned == ["cargo"], "the loan survives a save")
+	game.job = {}                          # as if done
+	var cash: int = game.cash
+	check(game.apply({"type": "unfit", "pod": "cargo"}) == "" and game.loaned.is_empty() and game.pods.is_empty(), "handed back at the fortress")
+	check(game.standing.haldmark == standing + 1 and game.cash == cash - data.rules.wage_per_day, "Haldmark thinks well of it, and there is no refund")
+	var other = fresh()
+	other.apply({"type": "travel", "to": "bulwark"})
+	wait_out(other)
+	other.apply({"type": "accept", "job": "j35"})
+	other.job = {}
+	other.port = "kilnholm"
+	var mood: int = other.standing.haldmark
+	var held: int = other.cash
+	check(other.apply({"type": "unfit", "pod": "cargo"}) == "" and other.standing.haldmark == mood - 1 and other.cash > held - 1000, "sold at Kilnholm: paid, but Haldmark minds")
+	var stocked = fresh()
+	stocked.pods = ["brig"]
+	stocked.apply({"type": "travel", "to": "bulwark"})
+	wait_out(stocked)
+	check(not stocked.legal_actions().any(func(a): return a.type == "accept" and a.job == "j35"), "with the bay taken the job needs more hold than there is")
 
 
 func test_sun_and_pursuit() -> void:

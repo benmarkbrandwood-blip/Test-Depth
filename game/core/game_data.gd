@@ -58,7 +58,7 @@ func load_from(dir: String) -> bool:
 
 # Is there a shipyard here: where the recycler is repaired or a pod is fitted?
 func has_yard(place: String) -> bool:
-	return place == rules.repair_port or pods.values().any(func(p): return p.offered and place in p.yards)
+	return place == rules.repair_port or place in rules.command_return_at or pods.values().any(func(p): return p.offered and place in p.yards)
 
 
 # The first system is where the game starts (Grenzstern); its map is the one drawn.
@@ -182,7 +182,13 @@ func _check() -> void:
 		for key in ["from_port", "to_port"]:
 			if not ports.has(job[key]):
 				errors.append("job %s: unknown port %s" % [job.id, job[key]])
-		if job.crates > rules.hold_crates:
+		var room: int = rules.hold_crates
+		if job.has("lends"):
+			if not pods.has(job.lends) or not job.get("faction_job", false):
+				errors.append("job %s lends an unknown pod, or is not a faction job" % job.id)
+			else:
+				room += pods[job.lends].hold
+		if job.crates > room:
 			errors.append("job %s does not fit the hold" % job.id)
 	var factions: Array = ports.values().map(func(port): return port.faction)
 	factions.append_array(rules.other_factions)

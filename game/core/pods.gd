@@ -69,11 +69,22 @@ static func refund(game, id: String) -> int:
 	return game.data.pods[id].cost * game.data.rules.unfit_refund_percent / 100
 
 
+# Command's pod goes back at one of Command's own places.
+static func is_return_place_after(game) -> bool:
+	return game.port in game.data.rules.command_return_at
+
+
+static func is_return_place(game, id: String) -> bool:
+	return id in game.loaned and game.port in game.data.rules.command_return_at
+
+
 static func can_unfit(game, id: String) -> String:
 	if not id in game.pods:
 		return "that pod is not fitted"
-	if not game.port in game.data.pods[id].yards:
+	if not game.port in game.data.pods[id].yards and not is_return_place(game, id):
 		return "this yard does not take that off"
+	if not game.voyage.is_empty():
+		return "the ship is under way"
 	if Market.used(game) > hold(game) - game.data.pods[id].hold:
 		return "the hold is too full to lose that pod"
 	return ""
@@ -86,13 +97,41 @@ static func unfit(game, id: Variant) -> String:
 	if why != "":
 		return why
 	var pod: Dictionary = game.data.pods[id]
+	var given: bool = id in game.loaned
 	game.pods.erase(id)
-	game.cash += refund(game, id)
+	if given:
+		game.loaned.erase(id)
+		if is_return_place_after(game):
+			game.change_standing({"haldmark": game.data.rules.pod_return_standing})
+			game.events.append({"kind": "returned", "pod": id})
+		else:
+			game.cash += refund(game, id)
+			game.change_standing({"haldmark": -game.data.rules.pod_sale_standing})
+			game.events.append({"kind": "sold_lent", "pod": id})
+	else:
+		game.cash += refund(game, id)
 	Money.pay(game, _unfit_days(pod) * game.data.rules.wage_per_day)
 	game.lay_up(_unfit_days(pod))
-	game.events.append({"kind": "unfitted", "pod": id})
+	if not given:
+		game.events.append({"kind": "unfitted", "pod": id})
 	return ""
 
 
 static func _unfit_days(pod: Dictionary) -> int:
 	return maxi(1, pod.days / 2)
+
+
+# Room a job's lent pod would add, if the pod can be taken aboard: a free bay and not fitted already.
+static func lendable_room(game, entry: Dictionary) -> int:
+	if not entry.has("lends") or entry.lends in game.pods:
+		return 0
+	var pod: Dictionary = game.data.pods[entry.lends]
+	return pod.hold if bays_used(game) + pod.bays <= game.data.rules.bays else 0
+
+
+# Command fits the pod it lends for the job, at once and for nothing. It is the ship's to keep.
+static func lend(game, offer: Dictionary) -> void:
+	if offer.has("lends") and not offer.lends in game.pods and lendable_room(game, offer) > 0:
+		game.pods.append(offer.lends)
+		game.loaned.append(offer.lends)
+		game.events.append({"kind": "lent", "pod": offer.lends})

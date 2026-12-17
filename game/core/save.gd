@@ -37,6 +37,7 @@ static func to_text(game) -> String:
 		"visit": game.visit,
 		"fault": game.fault,
 		"pods": game.pods,
+		"loaned": game.loaned,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
 		"trust": game.trust,
@@ -84,8 +85,12 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: looks")
 	if state.version < VERSION:
 		state["pods"] = []
+	if not state.has("loaned"):
+		state["loaned"] = []
 	if not state.get("pods") is Array or not state.pods.all(func(p): return p is String and data.pods.has(p)) or state.pods.size() != _unique(state.pods).size():
 		return _refuse("the save file is damaged: pods")
+	if not state.loaned is Array or not state.loaned.all(func(p): return p in state.pods):
+		return _refuse("the save file is damaged: loaned pods")
 	var odd := _bad_story(state, data)
 	if odd != "":
 		return _refuse("the save file is damaged: " + odd)
@@ -119,7 +124,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
