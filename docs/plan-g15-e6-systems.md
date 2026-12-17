@@ -18,12 +18,16 @@ A system is **built, not typed in**. A hand-written spec (`tools/world/systems_s
 ## 3. Stages
 | Stage | What | Done |
 |---|---|---|
-| E6a | Spec and builder; a dry run into a scratch copy; validator; hand check | |
-| E6b | Merge into `game/data`; the map shows several lanes from one head; the finance page lists only this system's places; tests; bot run across the lanes | |
-| E6c | Record results; set the picture needs for E10 | |
+| E6a | Spec and builder; a dry run into a scratch copy; validator; hand check | done 2026-12-17 |
+| E6b | Merge into `game/data`; the map shows several lanes from one head; the finance page lists only this system's places; tests; bot run across the lanes | done 2026-12-17 |
+| E6c | Record results; set the picture needs for E10 | results below; picture needs wait for E10 |
 
 ## 4. Not in E6
 Pictures for the new places (the dock picture stands in until E10); standing and notoriety per faction (E7); storylet jobs and gates (E8); minigames (E9); hiding lanes until the player has heard of them (open: all lanes show from the start, which may overwhelm a new player; judge in play).
 
 ## 5. Results
-(none yet)
+**Built 2026-12-17.** 11 systems, 43 places (52 in all), 119 jobs (139 in all, 17 with a decision), 12 lanes: Haven to Halden Gate, Brine (4), Lantern (4), Meridian Cross (5); Greenreach to Terrace (5); Kilnholm to Vossen's Gap (4); Rafe to Ashfall (5), Gloam (6), The Scatter (6); Sanctum to Choir's Vigil (7); and from the new systems Bulwark to Cairn (4) and Tollhouse to Ceder (4). Validator: 0 hard failures. No new factions, no save change (old saves and the operator's saves load as before). All tests pass. The builder is `tools/world/build_systems.py` (run once; `--out DIR` for a dry run); the choices are in `tools/world/systems_spec.py`.
+
+**Bot run on the new world (600 games, sandbox, 90 days):** no stuck game, refused action, negative cash or script error. The careful jobber bot now ends day 90 at a median net worth of about +11,900 (it was +1,700 on the one-system map), because a ship never has to wait for work: every place offers two jobs and every lane has jobs both ways. **This is a big rise in how generous the game is for a good player** (the weak bots are as poor as before). Left as it is for the operator to judge in play; if it is too easy, the cheapest fix is the lane pay (about 160 net a day now) or fewer jobs per place.
+
+**Hand-check notes:** the one-day hops pay 110 net as the builder's floor; signature jobs on one-day legs were cut to about 250 net a day. Port names are single common words (Hush, Hollow, Pall, Tally, Quad...): the ship's small talk is refused if it uses one, which only means the written fallback shows. Places have no pictures of their own (the Haven dock picture stands in); lanes all show from the start.

@@ -80,5 +80,7 @@
 | plan-g15-expansion.md | plan | design-systems-expansion.md, game/data/systems.json, game/core/game_data.gd, game/ui/map_view.gd |
 | plan-g15-e5-pods-faults.md | plan | plan-g15-expansion.md, design-systems-expansion.md, game/core/ship.gd, game/core/market.gd |
 | plan-g16-bot.md | plan | game/tests/bot.gd, game/data/rules.json, game/core/director.gd |
+| plan-g15-e6-systems.md | plan | plan-g15-expansion.md, tools/world/build_systems.py, tools/world/systems_spec.py, game/data/systems.json |
 | plan-g12-music.md | plan | game/ui/music.gd, music/to_game.py, game/audio/ |
 | skill-music.md | skill | music/generate.py, music/postprocess.py, music/prompts.yaml |
+| plan-g15-e6-systems.md | reference | tools/world/build_systems.py, tools/world/validate.py, tools/world/systems_spec.py, tools/world/price_sim.py, tools/world/jobs_sim.py, tools/world/dive_faults.py, music/prompts.yaml, tools/pictures/ship_at.py, tools/pictures/ship_heat.py, tools/pictures/to_game.py, tools/wording/make_wordings.py |
