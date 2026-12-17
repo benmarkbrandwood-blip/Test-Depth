@@ -3342,6 +3342,28 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
+  "file": "images/places/verge.webp",
+  "seed": 2135,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a garden moon: a small green world with no cities, thick forests and wide meadows under a pale sky, a single small lit survey camp of white domes beside a river, quiet and untouched, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/canopy.webp",
+  "seed": 2136,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a jungle moon: a deep green world wrapped in tall dark canopy and low cloud, one small clearing with a lit research camp of grey domes and a landing pad, bright flowers on the forest edge, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
   "file": "images/ship-at/haven.webp",
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/haven.webp",
@@ -3805,6 +3827,26 @@
   "file": "images/ship-at/sill.webp",
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/sill.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 340,
+  "left": 40,
+  "top": 40,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/verge.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/verge.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 340,
+  "left": 40,
+  "top": 40,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/canopy.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/canopy.webp",
   "ship": "images/ship/cutout-right.png",
   "width": 340,
   "left": 40,

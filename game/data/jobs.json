@@ -439,5 +439,11 @@
  {"id": "j155", "from_port": "wick", "to_port": "glimmer", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 4},
  {"id": "j156", "from_port": "gaslight", "to_port": "beacon", "type": "cargo", "days_allowed": 4, "pay": 650, "crates": 1, "decision": {"situation": "A stranger in the bar slides over a sealed envelope. 'For the hub's harbour office. Say nothing of who gave it to you.' He pays well and he looks over his shoulder.", "options": [{"text": "Deliver it to the harbour office", "pay": 650, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Read it first. On a fail the stranger's friends find you", "pay": 850, "roll_needed": 3, "fail_cost": 200, "standing_pass": {"syndicates": 1}, "standing_fail": {"brokers": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Turn it in to the harbour office unopened, with the stranger's description", "pay": 350, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}]}},
  {"id": "j157", "from_port": "haven", "to_port": "beacon", "type": "cargo", "days_allowed": 7, "pay": 1160, "crates": 6},
- {"id": "j158", "from_port": "beacon", "to_port": "haven", "type": "cargo", "days_allowed": 7, "pay": 1150, "crates": 6}
+ {"id": "j158", "from_port": "beacon", "to_port": "haven", "type": "cargo", "days_allowed": 7, "pay": 1150, "crates": 6},
+ {"id": "j159", "from_port": "verge", "to_port": "seedvault", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
+ {"id": "j160", "from_port": "canopy", "to_port": "harrow", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
+ {"id": "j161", "from_port": "seedvault", "to_port": "verge", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
+ {"id": "j162", "from_port": "harrow", "to_port": "canopy", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
+ {"id": "j163", "from_port": "verge", "to_port": "canopy", "type": "cargo", "days_allowed": 5, "pay": 260, "crates": 6},
+ {"id": "j164", "from_port": "canopy", "to_port": "verge", "type": "cargo", "days_allowed": 5, "pay": 260, "crates": 6}
 ]

@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 14
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none)
+const VERSION := 15
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -40,6 +40,8 @@ static func to_text(game) -> String:
 		"stations": game.stations,
 		"at": game.at,
 		"pods": game.pods,
+		"samples": game.samples,
+		"collected": game.collected,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
@@ -102,8 +104,14 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: notes")
 	if not state.looks.has_all(["day", "n"]):
 		return _refuse("the save file is damaged: looks")
-	if state.version < VERSION:
+	if state.version < 14:
 		state["pods"] = []
+	if state.version < 15:
+		state["samples"] = {"raw": 0, "tested": 0}
+		state["collected"] = {}
+	if not (state.get("samples") is Dictionary and state.samples.get("raw") is int and state.samples.get("tested") is int and state.samples.raw >= 0 and state.samples.tested >= 0 and state.get("collected") is Dictionary \
+			and state.collected.keys().all(func(p): return data.ports.has(p) and state.collected[p] is int)):
+		return _refuse("the save file is damaged: samples")
 	if not state.has("loaned"):
 		state["loaned"] = []
 	if not state.get("pods") is Array or not state.pods.all(func(p): return p is String and data.pods.has(p)) or state.pods.size() != _unique(state.pods).size():
@@ -145,7 +153,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "samples", "collected"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

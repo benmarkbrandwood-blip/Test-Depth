@@ -56,8 +56,8 @@ Four rare plants (one picture each, on a plain lab bench, no lettering), a sampl
 
 | Stage | What | State |
 |---|---|---|
-| B1 | Data: two goods, garden worlds, buyers, lab pod, tests for the data | to do |
-| B2 | `botany.gd`: collect and test, with tests and save version 15 | to do |
+| B1 | Data: `botany.json` (not goods: no market lists samples), two garden worlds Verge and Canopy in Terrace (faction guild, a camp market, jobs, pictures), buyers by place kind, lab pod at Kilnholm for 1100 | built 2026-12-17 |
+| B2 | `botany.gd`: collect, test, sell; save version 15; tests | built 2026-12-17 |
 | B3 | Screens, order words, Ship page lab view | to do |
 | B4 | The `botanist` bot and the balance run, recorded here | to do |
 | B5 | The eight pictures | to do |

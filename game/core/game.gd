@@ -12,6 +12,7 @@ const Verdict = preload("verdict.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
+const Botany = preload("botany.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const Stations = preload("stations.gd")
@@ -39,6 +40,8 @@ var bought_n: Dictionary = {}     # "port:good" -> crates bought since it last r
 var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
 var pods: Array = []              # pods fitted in the bays, by id
+var samples: Dictionary = {"raw": 0, "tested": 0}   # plant samples in the hold, by state
+var collected: Dictionary = {}    # garden world -> the day it was last gathered
 var loaned: Array = []            # the pods among them that Haldmark Command gave
 var faults: Dictionary = {}       # ship faults: id -> {broken, patched, in} ("in": journeys until it fails or fails again)
 var next_treat: int = 0           # day the crew next expect one
@@ -100,6 +103,8 @@ func new_game(new_seed: int) -> void:
 	debts = {}
 	pods = []
 	loaned = []
+	samples = {"raw": 0, "tested": 0}
+	collected = {}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -232,6 +237,13 @@ func _moves() -> Array:
 	for id in pods:
 		if Pods.can_unfit(self, id) == "":
 			out.append({"type": "unfit", "pod": id})
+	if Botany.why_not_collect(self) == "":
+		out.append({"type": "collect"})
+	if Botany.why_not_test(self) == "":
+		out.append({"type": "test_samples"})
+	for which in ["raw", "tested"]:
+		if Botany.can_sell(self, which) > 0:
+			out.append({"type": "sell_samples", "which": which})
 	for id in data.faults:
 		if faults[id].broken:
 			out.append({"type": "patch", "fault": id})
@@ -323,6 +335,12 @@ func apply(action: Dictionary) -> String:
 			why = Pods.fit(self, action.get("pod"))
 		"unfit":
 			why = Pods.unfit(self, action.get("pod"))
+		"collect":
+			why = Botany.collect(self)
+		"test_samples":
+			why = Botany.test(self)
+		"sell_samples":
+			why = Botany.sell(self, action.get("which"))
 		"patch":
 			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":

@@ -17,6 +17,7 @@ const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
+const Botany = preload("res://core/botany.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -73,6 +74,7 @@ func _init() -> void:
 		test_lane()
 		test_lanes_closed_and_routes()
 		test_pods()
+		test_botany()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -102,8 +104,8 @@ func _init() -> void:
 
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
-	check(data.ports.size() == 52 and data.goods.size() == 10, "52 ports, 10 goods")
-	check(data.jobs.size() == 139, "139 jobs")
+	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
+	check(data.jobs.size() == 145, "145 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 17, "17 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -196,7 +198,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 14", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 15", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -210,10 +212,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json")
-	check(Save.to_text(game) == golden, "saving matches the version 14 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json")
+	check(Save.to_text(game) == golden, "saving matches the version 15 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 14 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 15 file loads and saves unchanged")
+	var v14: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json"), data)     # before plant samples
+	check(v14.game != null and v14.game.samples == {"raw": 0, "tested": 0} and Save.to_text(v14.game) == golden, "a version 14 save still loads, with no samples")
 	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
 	v13.game.director = loaded.game.director.duplicate()      # an older save starts the director from the day it loads, with its stream unspent
 	v13.game.rng.states["director"] = loaded.game.rng.states["director"]
@@ -971,6 +975,48 @@ func test_lane() -> void:
 
 
 # A yard fits pods in the bays; the cargo extension grows the hold; a bulkier ship is harder to Snare.
+func test_botany() -> void:
+	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	check(data.ports.verge.kind == "garden world" and data.ports.canopy.kind == "garden world", "two garden worlds in Terrace")
+	check(data.days_between("verge", "seedvault") == 1 and data.days_between("cinder", "canopy") == 4, "they are on the Terrace map")
+	game.port = "verge"
+	check(game.apply({"type": "collect"}) != "", "no laboratory: nothing to gather")
+	game.cash = 9000
+	game.pods.append("lab")
+	game.port = "haven"
+	check(game.apply({"type": "collect"}) != "", "nothing to gather at Haven")
+	game.port = "verge"
+	check(game.legal_actions().any(func(a): return a.type == "collect"), "the bot may collect at a garden world")
+	var cash: int = game.cash
+	var day: int = game.day()
+	check(game.apply({"type": "collect"}) == "", "gathered")
+	var raw: int = game.samples.raw
+	check(raw >= 1 and raw <= data.botany.yield_high and Market.used(game) == raw, "a few crates of samples ride in the hold: %d" % raw)
+	check(game.day() == day + 1 and game.cash == cash - data.rules.wage_per_day, "a day's wages")
+	check(game.apply({"type": "collect"}) != "", "the same ground cannot be picked again at once")
+	check(game.apply({"type": "test_samples"}) == "" and game.samples.tested == raw and game.samples.raw == 0, "tested")
+	check(game.day() == day + 3, "the lab takes two days")
+	check(game.apply({"type": "sell_samples", "which": "tested"}) != "", "a garden world camp does not buy them")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.samples == game.samples and loaded.game.collected == game.collected, "samples and picked ground are saved")
+	game.port = "seedvault"
+	game.visit = game.new_visit()
+	check(data.botany.buyers.has(data.ports.seedvault.kind) and game.legal_actions().any(func(a): return a.type == "sell_samples" and a.which == "tested"), "a research station buys them")
+	cash = game.cash
+	check(game.apply({"type": "sell_samples", "which": "tested"}) == "" and game.cash == cash + mini(raw, data.botany.buyer_cap) * data.botany.buyers.get(data.ports.seedvault.kind).tested, "sold at the tested price")
+	game.samples.raw = 20
+	check(Botany.can_sell(game, "raw") <= data.botany.buyer_cap, "a buyer takes only so many crates a visit")
+	var seen := {}
+	for seed_number in 40:
+		var g = fresh(seed_number + 1)
+		g.pods.append("lab")
+		g.port = "canopy"
+		g.apply({"type": "collect"})
+		seen[g.samples.raw] = true
+	check(seen.size() >= 2 and seen.keys().all(func(n): return n >= 1 and n <= data.botany.yield_high), "the yield varies from one game to the next: %s" % [seen.keys()])
+
+
 func test_pods() -> void:
 	var game = fresh()
 	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}

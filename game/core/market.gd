@@ -51,7 +51,7 @@ static func used(game) -> int:
 		n += game.cargo[good]
 	if not game.job.is_empty():
 		n += game.data.jobs[game.job.id].crates
-	return n
+	return n + game.samples.raw + game.samples.tested
 
 
 # The hold's size: the bare ship's, and what any fitted pod adds.

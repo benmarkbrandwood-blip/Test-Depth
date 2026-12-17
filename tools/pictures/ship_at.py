@@ -54,6 +54,8 @@ SHOTS = {
     "ship-at/gaslight": (P % "gaslight", "right", 380, 40, 120, 100),
     "ship-at/dune": (P % "dune", "right", 290, 20, 380, 100),
     "ship-at/sill": (P % "sill", "right", 340, 40, 40, 100),
+    "ship-at/verge": (P % "verge", "right", 340, 40, 40, 100),
+    "ship-at/canopy": (P % "canopy", "right", 340, 40, 40, 100),
     "ship-at/skimmer": (P % "skimmer", "right", 340, 20, 40, 100),
     "ship-at/tinker": (P % "tinker", "right", 330, 40, 60, 100),
     "ship-at/farside": (P % "farside", "right", 300, 20, 40, 100),
