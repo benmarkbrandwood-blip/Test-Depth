@@ -713,7 +713,19 @@ func shipyard() -> void:
 	check(ui.message.contains("The yard fits the cargo extension"), "the fitting is told: " + ui.message)
 	ui.look_at("tab", "Ship")
 	await process_frame
-	check(_on_screen(ui, "Fitted: Cargo extension. Hold 24 crates."), "the Ship page shows it")
+	check(_on_screen(ui, "Fitted: Cargo extension. Bays 1 of 1. Hold 24 crates."), "the Ship page shows it")
+	ui.look_at("tab", "Jobs")
+	await process_frame
+	check(_on_screen(ui, "Fitted: Cargo extension"), "and so does the Jobs tab")
+	ui.game.faults.fin = {"broken": 1, "patched": 0, "in": 0}
+	ui.game.stations.relay.claimed = 1
+	ui.game.stations.relay.stock = {"staples": 3}
+	ui.game.stations.relay.cost = {"staples": 60}
+	ui.look_at("tab", "Ship")
+	await process_frame
+	check(_on_screen(ui, "Radiator fin: Radiator: a fin is stuck") and _on_screen(ui, "Old relay station store: 3 "), "faults and the store are shown too")
+	ui.game.faults.fin = {"broken": 0, "patched": 0, "in": 0}
+	ui.game.stations.relay = {"known": 0, "claimed": 0, "stock": {}, "cost": {}, "traffic": 0, "last": 0}
 	ui.game.pods = ["brig"]
 	ui.game.held = {"person": "teller", "level": 2}
 	ui.look_at("tab", "Crew")

@@ -446,6 +446,31 @@ static func _shipyard(ui, page: Node) -> void:
 			_chip(ui, _row(page), Words.action(game, {"type": kind, "pod": id}), {"type": kind, "pod": id})
 
 
+# What the ship carries and what ails it: pods, faults, any sign of one coming, and the goods in a store.
+static func _ship_state(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var lines: Array = []
+	if not game.pods.is_empty():
+		lines.append("Fitted: %s. Bays %d of %d. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Pods.bays_used(game), data.rules.bays, Market.hold(game)])
+	for id in Faults.active_ids(game):
+		lines.append("%s: %s" % [data.faults[id].name, data.faults[id].text.sign if game.faults[id].broken else "patched, and will fail again."])
+	if game.director.omen != "":
+		lines.append("Engineer's note: %s" % data.faults[game.director.omen].text.omen)
+	for id in data.stations:
+		var state: Dictionary = game.stations[id]
+		if state.claimed == 1:
+			var goods: Array = state.stock.keys().map(func(g): return "%d %s" % [state.stock[g], Words.good(data, g)])
+			lines.append("%s store: %s (%d of %d crates)." % [data.stations[id].name, ", ".join(goods) if not goods.is_empty() else "empty", Stations.stored(game, id), data.stations[id].capacity])
+		elif state.known == 1:
+			lines.append("%s: known, not yet claimed." % data.stations[id].name)
+	if lines.is_empty():
+		return
+	_text(page, "Ship", true)
+	for line in lines:
+		_text(page, line)
+
+
 # The job in hand: where it stands, what comes next, and what is and is not yet earned.
 static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
@@ -453,6 +478,7 @@ static func _jobs(ui, page: Node) -> void:
 	_text(page, "Job in hand", true)
 	if game.job.is_empty():
 		_text(page, "None. The last one is finished or lost. Jobs on offer are on the Dock page when the ship is docked.")
+		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
 	_text(page, "%s%s." % [Words.job(data, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
@@ -486,6 +512,7 @@ static func _jobs(ui, page: Node) -> void:
 	lines.append("The ship is %s." % ("under (Silent Running): the Helm tab is the way out" if under else "on the surface, not hiding"))
 	for line in lines:
 		_text(page, line)
+	_ship_state(ui, page)
 
 
 # Where the ship is, as seen from outside.
@@ -990,8 +1017,7 @@ static func _ship(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	_text(page, "The Siebenschlaefer", true)
-	if not game.pods.is_empty():
-		_text(page, "Fitted: %s. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Market.hold(game)])
+	_ship_state(ui, page)
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)
