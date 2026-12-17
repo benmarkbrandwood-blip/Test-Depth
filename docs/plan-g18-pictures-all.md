@@ -10,7 +10,7 @@ Asked for by the operator (2026-12-17): "making images for all the locations, jo
 ## 2. The list and where it stands (2026-12-17)
 | Group | Needed | Made | Still to make |
 |---|---|---|---|
-| **Places** (one per port, `images/places/<id>.webp` and `ship-at/<id>`) | 52 | 18 (6 first ports, the wreck, and 12 new: Kettle, Tollhouse, Citadel, Harrow, Pall, Slag, Brinehall, Crossing, Gutter, Cantor, Beacon, Bulwark) | 34: Slipway and Respite, and 32 of the new places. A place with no picture of its own shows the Haven dock |
+| **Places** (one per port, `images/places/<id>.webp` and `ship-at/<id>`) | 52 | 52 (all of them; the last 34 were made 2026-12-17 with `tools/pictures/record_places.py` and `places_e10.json`; some were redrawn because the first try showed a sea boat, a white border, or a real-Earth map) | 0 |
 | **System hero** (one wide picture of each system's star and bodies, for the lane splash and a future galaxy page) | 13 | 0 | 13; the SVG sketches in `tools/world/art/` are the layout guide |
 | **Job pictures** (the 17 jobs with a decision: shown when the choice appears) | 17 | 0 (the old six use the dock) | 17 |
 | **Ship faults** (omen and broken, per fault: recycler done) | 3 | 0 | array, harmonics, fin: 3 |
