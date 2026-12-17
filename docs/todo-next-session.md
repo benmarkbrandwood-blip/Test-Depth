@@ -1,0 +1,38 @@
+# To do next session
+
+**Librarian type:** plan
+**Written:** 2026-12-17, at the end of a session. Everything below is committed and pushed up to `59ac2ce`; tests passed.
+
+## Start here
+1. Re-read `CLAUDE.md` and `docs/project-guide.md`. Run `git log -5` and `git status` (only `images/sheets/sys-fix.jpg` should be untracked; it is a stale contact sheet, safe to delete).
+2. Tests: `cd game && tests/run.sh` (5 to 10 minutes; run it in the background and wait for PASSED or FAILED).
+
+## In the operator's order
+1. **E7b: dark arrival.** At Standing -2 a place's market is closed. A ship arriving on Silent Running reaches its black market for a heat and Search cost. Plan: `docs/plan-g15-e7-standing.md`. Needs a save field only if the state must persist.
+2. **E7c: trade and war states** as timed records (closed lane, blockade, price shock), picked by the job director.
+3. **E7d: the supply check** from `tools/world/validate.py` running in play, so a state cannot starve a system.
+4. **Settings page** (`docs/plan-g17-settings.md`): difficulty settings and a "percent of bots that survive 60 days" readout from the bot in `game/tests/bot.gd`.
+
+## Botanicals (G19, `docs/plan-g19-botanicals.md`)
+- **B4:** a botanist style for the bot, then a balance run (600 botanist games against 600 jobber games at day 90; adjust buyer prices, not rules). Record the result in the plan.
+- **B5:** pictures, about 8: five plants, a lab bench, the planetside survey, the landing site. Redo the Verge place picture (it came out as an odd tree-ball). Show the plant pictures on the take chips.
+- Check later: biochemicals as a restricted good (not built); buyers list in `expeditions.json` may need more place kinds.
+
+## Other careers on the same recipe
+- **Relics and tech:** a new kind in `expeditions.json` (asteroid belts, unsettled worlds), plus a pod (scanner or salvage) in `pods.json`.
+- **Kidnapping, tracking, bounty hunter, assassin:** none built. Designed in `design-systems-expansion.md` (J14, J16, J18, J19, J26, L18, M1). Start with following a ship in subspace. Write a short plan first.
+
+## Pictures
+- About 175 of roughly 200 daily runs were used on 2026-12-17; the allowance resets each day. Ask before going over.
+- Brine system picture reads a little like a seascape (an ocean surface with spheres on it). One redo as an orbital view would fix it.
+- Event pictures still missing: a dark arrival (needs E7b), a long crossing.
+- Update `docs/plan-g18-pictures-all.md` counts when pictures are added.
+
+## Operator's own items
+- Stability AI registration, and the developer name in `game/data/credits.json` (a placeholder now).
+- Auditioning the music; adding `game/legal/` to the export filter.
+- Play the real game once: nothing built this session (system pictures, lanes-open splash, garden worlds, planetside visit, notoriety labels) has been seen in the running game, only in tests.
+
+## Housekeeping
+- Add `docs/todo-next-session.md` to `docs/_docs_index.md` if the librarian asks.
+- `CLAUDE.md` section 2 does not yet mention E7a, G19 or save version 17; update it when E7 is finished.
