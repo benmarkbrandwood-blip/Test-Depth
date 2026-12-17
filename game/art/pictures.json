@@ -2202,136 +2202,6 @@
   "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  },
  {
-  "file": "images/ship-at/haven.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/haven.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 640,
-  "left": 60,
-  "top": 400,
-  "brightness": 95
- },
- {
-  "file": "images/ship-at/greenreach.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/greenreach-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 540,
-  "left": 30,
-  "top": 40,
-  "brightness": 100
- },
- {
-  "file": "images/ship-at/kilnholm.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/kilnholm-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 520,
-  "left": 10,
-  "top": 80,
-  "brightness": 90
- },
- {
-  "file": "images/ship-at/rafe.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/rafe.webp",
-  "ship": "images/ship/cutout-front.png",
-  "width": 290,
-  "left": 70,
-  "top": 330,
-  "brightness": 90
- },
- {
-  "file": "images/ship-at/saltmere.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/saltmere-station.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 400,
-  "left": 40,
-  "top": 10,
-  "brightness": 100
- },
- {
-  "file": "images/ship-at/sanctum.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/sanctum.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 420,
-  "left": 950,
-  "top": 60,
-  "brightness": 105
- },
- {
-  "file": "images/ship-at/wreck.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/wreck.webp",
-  "ship": "images/ship/cutout-front.png",
-  "width": 230,
-  "left": 50,
-  "top": 440,
-  "brightness": 85
- },
- {
-  "file": "images/voyage/planet.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/greenreach.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 700,
-  "left": 40,
-  "top": 130,
-  "brightness": 95
- },
- {
-  "file": "images/voyage/station.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/places/haven.webp",
-  "ship": "images/ship/cutout-rear.png",
-  "width": 700,
-  "left": 80,
-  "top": 260,
-  "brightness": 90
- },
- {
-  "file": "images/voyage/rocks.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/rocks.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 760,
-  "left": 260,
-  "top": 250,
-  "brightness": 90
- },
- {
-  "file": "images/voyage/nebula.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/nebula.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 800,
-  "left": 80,
-  "top": 260,
-  "brightness": 100
- },
- {
-  "file": "images/voyage/sun.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/sun.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 760,
-  "left": 60,
-  "top": 280,
-  "brightness": 75
- },
- {
-  "file": "images/voyage/subspace.webp",
-  "tool": "tools/pictures/ship_at.py (ImageMagick)",
-  "background": "images/backdrops/subspace.webp",
-  "ship": "images/ship/cutout-right.png",
-  "width": 620,
-  "left": 450,
-  "top": 300,
-  "brightness": 60
- },
- {
   "file": "images/rooms/bunks.webp",
   "seed": 705,
   "width": 1536,
@@ -2528,5 +2398,387 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of the bunk room of a modern starship, matte dark grey faceted panels, four curtained bunks, one amber lamp. A crew member in a plain dark uniform sits on the edge of a lower bunk, seen from behind and the side, head bowed, face hidden, both wrists held in front of them in bright steel handcuffs joined to a short chain. No weapons, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/kettle.webp",
+  "seed": 2002,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a deep-space shipyard in vacuum: a huge open lattice gantry of steel girders holding the skeletal unfinished frame of a spaceship with exposed ribs and engine bells, floodlights, robot cranes and welding sparks, a distant banded gas giant behind, the yard placed on the right half of the frame, open black starfield on the left, no water, no sea, no horizon, muted grey and olive green with warm work lights, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/tollhouse.webp",
+  "seed": 2003,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a deep-space customs gate station: a huge circular ring gate with inspection pylons and scanner arms, a line of waiting cargo freighters, cold white and pale blue lights, two small distant suns in the dark background, placed on the right half of the frame, open black starfield on the left, no ground, no horizon, no sea, muted steel blue and white, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/citadel.webp",
+  "seed": 2004,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a capital city in orbit: a vast terraced ring station of white towers, green roof parks under glass and wide avenues of light, orbiting a blue and green world, elegant and orderly, placed on the right half of the frame, open black starfield on the left, no sea, muted white, gold and green, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/harrow.webp",
+  "seed": 2005,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a farm world orbital station: a rotating wheel of glass greenhouse domes full of golden grain and green terraces, long docking spokes and silo tanks, a green and gold planet below in the background, the station on the right half of the frame, open black starfield on the left, no ground under it, no horizon fields, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/slag.webp",
+  "seed": 2007,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a grey-brown rocky moon with a mining base and an ore smelter glowing orange, conveyor gantries and landing pads, a huge banded gas giant with faint rings filling the sky behind it, placed on the right half of the frame, open black starfield on the left, no sea, no clouds, muted grey, rust and orange, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/brinehall.webp",
+  "seed": 2008,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, an ocean world habitat station: clusters of sealed blue-lit glass spheres joined by short tubes and docking arms, floating in orbit above a deep blue world covered in cloud and open water, placed on the right half of the frame, open black starfield on the left, muted teal and deep blue with soft white lights, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/pall.webp",
+  "seed": 2009,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a small dim waystation in deep space: a squat ring of dull hull plates with a few dim red and amber lamps, faintly lit by the red glow of a large dim red dwarf star behind it, rust-red light on the hull edges, quiet and watchful, placed on the right half of the frame, open starfield on the left, no ground, no horizon, no sea, deep maroon and charcoal, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/crossing.webp",
+  "seed": 2012,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a bustling free market space station seen from outside: a tall stack of wide rings and platforms covered in colourful lit trading stalls and hanging lamps, several small spacecraft docked at its arms, two small distant suns far away in the dark, placed on the right half of the frame, open black starfield on the left, no people, no boats, no ground, no horizon, no sea, warm gold, magenta and teal lights, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/gutter.webp",
+  "seed": 2013,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a smugglers' hideout carved into a small battered grey moon: hollowed dock caves with a patched spacecraft, welded scrap plates, crooked cranes and a few mismatched coloured lamps, a drifting field of rubble around it, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no ships with a keel or funnel, muted grey, rust and sickly green, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/cantor.webp",
+  "seed": 2014,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a quiet monastery station in the cold dark: a tall slender spire of pale grey hull with a ring of small warm lanterns around its crown, long narrow arched windows, a thin docking arm, faint blue starlight, placed on the right half of the frame, open black starfield on the left, no ground, no horizon, no sea, no people, pale grey, cold blue and a little warm gold, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/beacon.webp",
+  "seed": 2015,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a large free hub station shaped like a tall slim lighthouse tower with a great bright beacon light at the top and wide docking rings stacked below it, many small spacecraft around it, a tiny dim red star far behind, placed on the right half of the frame, open black starfield on the left, no ground, no horizon, no sea, no people, warm white and amber light on deep blue, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bulwark.webp",
+  "seed": 2016,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a fortress space station: a massive grey-green armoured citadel of stacked bastions, gun-free blank armour plates, a wide docking bay lit amber, patrol craft in formation, a tiny dim red star behind it with a close row of small rocky planets, placed on the right half of the frame, open black starfield on the left, no ground, no horizon, no sea, no boats, muted grey-green and amber, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship-at/haven.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 640,
+  "left": 60,
+  "top": 400,
+  "brightness": 95
+ },
+ {
+  "file": "images/ship-at/greenreach.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 540,
+  "left": 30,
+  "top": 40,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/kilnholm.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/kilnholm-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 520,
+  "left": 10,
+  "top": 80,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/rafe.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/rafe.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 290,
+  "left": 70,
+  "top": 330,
+  "brightness": 90
+ },
+ {
+  "file": "images/ship-at/saltmere.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/saltmere-station.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 400,
+  "left": 40,
+  "top": 10,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/sanctum.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/sanctum.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 420,
+  "left": 950,
+  "top": 60,
+  "brightness": 105
+ },
+ {
+  "file": "images/ship-at/wreck.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/wreck.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 230,
+  "left": 50,
+  "top": 440,
+  "brightness": 85
+ },
+ {
+  "file": "images/ship-at/kettle.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/kettle.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 300,
+  "left": 1120,
+  "top": 500,
+  "brightness": 95
+ },
+ {
+  "file": "images/ship-at/tollhouse.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/tollhouse.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 380,
+  "left": 20,
+  "top": 330,
+  "brightness": 95
+ },
+ {
+  "file": "images/ship-at/citadel.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/citadel.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 360,
+  "left": 40,
+  "top": 420,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/harrow.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/harrow.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 380,
+  "left": 20,
+  "top": 380,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/pall.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/pall.webp",
+  "ship": "images/ship/cutout-front.png",
+  "width": 260,
+  "left": 120,
+  "top": 420,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/slag.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/slag.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 380,
+  "left": 40,
+  "top": 440,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/brinehall.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/brinehall.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 400,
+  "left": 40,
+  "top": 440,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/crossing.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/crossing.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 380,
+  "left": 1120,
+  "top": 100,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/gutter.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/gutter.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 400,
+  "left": 40,
+  "top": 420,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/cantor.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/cantor.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 440,
+  "left": 60,
+  "top": 420,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/beacon.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/beacon.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 360,
+  "left": 60,
+  "top": 440,
+  "brightness": 100
+ },
+ {
+  "file": "images/ship-at/bulwark.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/bulwark.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 330,
+  "left": 30,
+  "top": 520,
+  "brightness": 100
+ },
+ {
+  "file": "images/voyage/planet.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/greenreach.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 40,
+  "top": 130,
+  "brightness": 95
+ },
+ {
+  "file": "images/voyage/station.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/places/haven.webp",
+  "ship": "images/ship/cutout-rear.png",
+  "width": 700,
+  "left": 80,
+  "top": 260,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/rocks.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/rocks.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 260,
+  "top": 250,
+  "brightness": 90
+ },
+ {
+  "file": "images/voyage/nebula.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/nebula.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 800,
+  "left": 80,
+  "top": 260,
+  "brightness": 100
+ },
+ {
+  "file": "images/voyage/sun.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/sun.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 760,
+  "left": 60,
+  "top": 280,
+  "brightness": 75
+ },
+ {
+  "file": "images/voyage/subspace.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/subspace.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 620,
+  "left": 450,
+  "top": 300,
+  "brightness": 60
  }
 ]
