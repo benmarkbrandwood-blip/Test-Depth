@@ -405,10 +405,11 @@ func _art(node: Node, out: Array) -> Array:
 func pictures() -> void:
 	var names: Array = ["ship", "places/dock", "places/market", "places/brig", "places/wreck", "things/drone", "things/hunter",
 		"things/ore-carrier", "things/courier", "events/recycler-broken", "events/recycler-patched", "lockers/closed",
-		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck"]
+		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck", "events/cuffed"]
 	names.append_array(load("res://ui/voyage_view.gd").KINDS.map(func(k): return "voyage/" + k))
 	names.append_array(ui.data.home_system().ports.map(func(p): return "ship-at/" + p))     # other systems use the fallback until E10
 	names.append_array(ui.data.rooms.keys().map(func(r): return "rooms/" + r))
+	names.append_array(ui.data.pods.keys().map(func(p): return "pods/" + p))
 	names.append_array(ui.data.spy_case.incident_pool.map(func(i): return "events/" + i.picture))
 	for item in ui.data.spy_case.trace_items:
 		names.append_array(["evidence/item-" + item, "evidence/trace-" + item])
@@ -684,6 +685,42 @@ func new_player() -> void:
 	check(not ui.message.contains(".;"), "a tidy list: " + ui.message)
 	var log_text := FileAccess.get_file_as_string(log_path)
 	check(log_text.count("\n") == 5 and log_text.contains("game 5 day 3 search"), "what was done is on record: " + log_text)
+
+
+# The Shipyard tab is there only where there is a yard; pods are fitted from it.
+func shipyard() -> void:
+	ui.start(5)
+	ui.game.dive_in = 0
+	ui.game.cash = 3000
+	await process_frame
+	check(not "Shipyard" in ui.tabs(), "no yard at Haven, no tab")
+	ui.act({"type": "travel", "to": "kilnholm"})
+	check(not "Shipyard" in ui.tabs(), "and none while under way")
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	if not ui.game.deciding.is_empty():
+		ui.act({"type": "decide", "option": 0})
+	check("Shipyard" in ui.tabs() and ui.tabs()[1] == "Shipyard", "the tab appears at Kilnholm, beside the Dock")
+	ui.look_at("tab", "Shipyard")
+	await process_frame
+	check(_on_screen(ui, "Shipyard at") and _on_screen(ui, "Cargo extension") and _on_screen(ui, "Fit the cargo extension"), "the yard offers the pod")
+	check(_art(ui, []).has("pods/cargo"), "with its picture")
+	ui.act({"type": "fit", "pod": "cargo"})
+	await process_frame
+	check(ui.message.contains("The yard fits the cargo extension"), "the fitting is told: " + ui.message)
+	ui.look_at("tab", "Ship")
+	await process_frame
+	check(_on_screen(ui, "Fitted: Cargo extension. Hold 24 crates."), "the Ship page shows it")
+	ui.game.pods = ["brig"]
+	ui.game.held = {"person": "teller", "level": 2}
+	ui.look_at("tab", "Crew")
+	ui.person_pick = "teller"
+	await process_frame
+	check(_art(ui, []).has("places/brig"), "with a brig fitted the charged are held there")
+	ui.game.pods = []
+	ui.refresh()
+	await process_frame
+	check(_art(ui, []).has("events/cuffed"), "and without one, cuffed in the bunk room")
+	ui.game.held = {}
 
 
 func typed_orders() -> void:
@@ -1078,6 +1115,7 @@ func _run() -> void:
 	await adrift()
 	await life()
 	await pictures()
+	await shipyard()
 	await departures()
 	await boarding()
 	music()

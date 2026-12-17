@@ -286,7 +286,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"report":
 			return "Something has happened aboard: see the Officers' Mess."
 		"accused":
-			return "You charge %s. They are cuffed in the bunk room until you can put them off the ship." % crew(data, e.person)
+			return "You charge %s. They are %s until you can put them off the ship." % [crew(data, e.person), "locked in the brig" if e.get("brig", false) else "cuffed in the bunk room"]
 		"handed_over":
 			return "%s is put off the ship. It was the right one." % crew(data, e.person)
 		"released":

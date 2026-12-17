@@ -214,7 +214,7 @@ static func top_bar(ui, box: Node) -> void:
 	if game.verdict == "" and Investigate.open(game):
 		line += "   |   name the spy by day %d" % game.deadline
 	if not game.held.is_empty():
-		line += "   |   %s is cuffed in the bunk room" % Words.crew(ui.data, game.held.person)
+		line += "   |   %s is %s" % [Words.crew(ui.data, game.held.person), "in the brig" if game.pods.has("brig") else "cuffed in the bunk room"]
 	if game.pursuit > 0:
 		line += "   |   pursuit %d of %d" % [game.pursuit, ui.data.rules.pursuit_limit]
 	_text(box, line, true).name = "Top"
@@ -282,6 +282,7 @@ static func build(ui, page: Node) -> void:
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
+		"Shipyard": _shipyard(ui, page)
 		"Jobs": _jobs(ui, page)
 		"Map": _map(ui, page)
 		"Market": _market(ui, page)
@@ -355,31 +356,40 @@ static func _port(ui, page: Node) -> void:
 		var row := _row(page)
 		if game.fault.broken:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
-		if game.port == data.rules.repair_port:
-			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
-	_yard(ui, page)
+	if data.has_yard(game.port):
+		_text(page, "There is a shipyard here: see the Shipyard tab.")
 
 
-# Where a yard works on the ship: pods are fitted and taken off here.
-static func _yard(ui, page: Node) -> void:
+# Where a yard works on the ship: the recycler is repaired properly, and pods are fitted and taken off.
+static func _shipyard(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
+	_text(page, "Shipyard at %s" % Words.port(data, game.port), true)
+	if _busy(ui, page):
+		return
+	if game.port == data.rules.repair_port:
+		_text(page, "Repairs", true)
+		if game.fault.broken or game.fault.patched:
+			_picture(page, "events/recycler-broken" if game.fault.broken else "events/recycler-patched", 160)
+			_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"))
+			_chip(ui, _row(page), "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+		else:
+			_text(page, "Nothing aboard needs the yard's tools.")
 	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards)
 	if here.is_empty():
 		return
-	_text(page, "Shipyard", true)
-	_text(page, "Bays: %d of %d in use. A pod uses a bay." % [Pods.bays_used(game), data.rules.bays])
+	_text(page, "Pods", true)
+	_text(page, "Bays: %d of %d in use. A pod uses a bay. Hold now %d crates." % [Pods.bays_used(game), data.rules.bays, Market.hold(game)])
 	for id in here:
 		var pod: Dictionary = data.pods[id]
+		_picture(page, "pods/" + id, 150)
 		_text(page, "%s: %s" % [pod.name, pod.text])
-		var row := _row(page)
 		var why: String = Pods.can_unfit(game, id) if id in game.pods else Pods.can_fit(game, id)
 		if why != "":
 			_text(page, ("It cannot come off now: %s." if id in game.pods else "Cannot fit it now: %s.") % why)
-		elif id in game.pods:
-			_chip(ui, row, Words.action(game, {"type": "unfit", "pod": id}), {"type": "unfit", "pod": id})
 		else:
-			_chip(ui, row, Words.action(game, {"type": "fit", "pod": id}), {"type": "fit", "pod": id})
+			var kind: String = "unfit" if id in game.pods else "fit"
+			_chip(ui, _row(page), Words.action(game, {"type": kind, "pod": id}), {"type": kind, "pod": id})
 
 
 # The job in hand: where it stands, what comes next, and what is and is not yet earned.
@@ -577,8 +587,12 @@ static func _deck(ui, page: Node) -> void:
 
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
-	_scene(box, "bunks", [], 220)
-	_text(box, "Here it ends, in the bunk room, in cuffs.", true)
+	if ui.game.pods.has("brig"):
+		_picture(box, "places/brig", 220)
+		_text(box, "Here it ends, in the brig.", true)
+	else:
+		_picture(box, "events/cuffed", 220)
+		_text(box, "Here it ends, in the bunk room, in cuffs.", true)
 	var row := _row(box)
 	_button(row, "Main menu", func():
 		ui.game = null
@@ -990,7 +1004,7 @@ static func _shelf(page: Node, names: Array) -> void:
 static func _at_post(ui, page: Node, person: String) -> void:
 	var holder: String = _holder(ui.game, person)
 	if not ui.game.held.is_empty() and ui.game.held.person == person:
-		_scene(page, "bunks", [person], 200)
+		_picture(page, "places/brig" if ui.game.pods.has("brig") else "events/cuffed", 200)
 	elif holder != "":
 		var post_room: String = {"rauth": "control", "teller": "keel", "kovac": "chart", "okoye": "cargo"}[person]
 		_scene(page, post_room, [holder])

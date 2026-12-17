@@ -2517,5 +2517,16 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a captain's small cabin on a modern high-tech starship: clean matte grey faceted wall panels with recessed LED strip lighting, a made bunk with plain grey bedding, a slim built-in desk with a holographic display glowing softly and a closed leather-bound log book, a compact round-doored wall safe, a small viewport showing stars. No people, no photographs, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cuffed.webp",
+  "seed": 1117,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of the bunk room of a modern starship, matte dark grey faceted panels, four curtained bunks, one amber lamp. A crew member in a plain dark uniform sits on the edge of a lower bunk, seen from behind and the side, head bowed, face hidden, both wrists held in front of them in bright steel handcuffs joined to a short chain. No weapons, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

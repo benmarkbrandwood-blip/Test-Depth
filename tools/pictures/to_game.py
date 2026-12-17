@@ -13,6 +13,9 @@ for folder in ["ship-at", "voyage", "rooms", "events", "lockers", "evidence", "t
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 for name in ["dock", "market", "brig", "wreck"]:
     wanted["places/" + name] = ("images/places/%s.webp" % name, WIDE)
+for pod, file in {"cargo": "p1-cargo", "medibay": "p2-medibay", "lab": "p3-lab", "brig": "p4-brig", "antenna": "p5-antenna", "decryption": "p6-decryption",
+                  "mining": "p7-mining", "void_liner": "p8-void-liner", "skimmer": "p9-skimmer", "berths": "p10-berths"}.items():
+    wanted["pods/" + pod] = ("images/ship/new-hull-tests/pods/%s.webp" % file, WIDE)
 for person in CREW:
     wanted["face/" + person] = ("images/crew/%s/face.webp" % person, "312x468>")
     wanted["cutout/" + person] = ("images/cutouts/%s.png" % person, "400x600>")

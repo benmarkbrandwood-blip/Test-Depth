@@ -6,6 +6,7 @@ const Dive = preload("res://core/dive.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Money = preload("res://core/money.gd")
+const Pods = preload("res://core/pods.gd")
 const Market = preload("res://core/market.gd")
 const Verdict = preload("res://core/verdict.gd")
 
@@ -22,6 +23,8 @@ const VERBS := {
 	"treat": "treat the crew, a night on the town, stand them drinks",
 	"patch": "patch the water recycler cheaply",
 	"repair": "repair the water recycler properly",
+	"fit": "have the shipyard fit a pod, such as a cargo extension or a brig",
+	"unfit": "have the shipyard take a pod off the ship",
 	"accuse": "charge someone as the spy",
 	"hire": "take on a replacement crew member",
 	"where": "ask someone where they were",
@@ -50,7 +53,7 @@ const EXAMPLES := [["take us to Haven", "travel"], ["sit here a while", "wait"],
 	["number two", "choose"], ["how did the raid look to you", "attack"], ["we could use some water", "buy"], ["shift those crates of parts", "sell"],
 	["Vell can lend us some", "borrow"], ["square things with Dace", "repay"], ["one lender for all we owe", "rollover"],
 	["drinks are on me", "treat"], ["jury rig the recycler", "patch"], ["do the recycler right this time", "repair"],
-	["Okoye is our traitor", "accuse"], ["Krol has the job", "hire"], ["where were you, Rauth, on watch 1", "where"],
+	["bolt on the extra hold", "fit"], ["take the brig off again", "unfit"], ["Okoye is our traitor", "accuse"], ["Krol has the job", "hire"], ["where were you, Rauth, on watch 1", "where"],
 	["did you notice anybody", "saw"], ["what sort of person is Rauth", "about"], ["how busy was the chart room door", "door"],
 	["who does the bunk monitor show", "record"], ["bring up the intercom", "ship"], ["has the data been faked", "integrity"],
 	["look in the bunks", "inspect"], ["rummage through Rauth's gear", "search"], ["your alibi does not hold up", "confront"],
@@ -308,6 +311,11 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			return lenders.map(func(s): return {"type": word, "shark": s})
 		"rollover", "treat", "patch", "repair":
 			return [{"type": word}]
+		"fit", "unfit":
+			var named: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and (_has(said, id) or Array(data.pods[id].name.to_lower().split(" ")).any(func(w): return w.length() > 3 and _has(said, w)) or _has(said, "extra hold") and id == "cargo"))
+			var ok := func(id): return (Pods.can_fit(game, id) if word == "fit" else Pods.can_unfit(game, id)) == ""
+			var pool: Array = named if not named.is_empty() else data.pods.keys().filter(func(id): return data.pods[id].offered)
+			return pool.filter(ok).map(func(id): return {"type": word, "pod": id})
 		"integrity":
 			return [{"type": "read_integrity"}]
 		"accuse":

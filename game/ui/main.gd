@@ -302,7 +302,10 @@ func game_first_charge() -> int:
 
 # The tabs on offer: the helm only while under.
 func tabs() -> Array:
-	return (["Helm"] if game != null and not game.dive.is_empty() else []) + TABS
+	var out: Array = TABS.duplicate()
+	if game != null and game.voyage.is_empty() and data.has_yard(game.port):
+		out.insert(1, "Shipyard")        # only where there is a yard
+	return (["Helm"] if game != null and not game.dive.is_empty() else []) + out
 
 
 func notes_path() -> String:
@@ -335,6 +338,8 @@ func look_at(what: String, value: Variant) -> void:
 
 
 func refresh() -> void:
+	if game != null and not tab in tabs():
+		tab = "Dock"
 	var page_was := find_child("Page", true, false) as ScrollContainer
 	var place: int = page_was.scroll_vertical if page_was != null and _shown == tab else 0
 	_shown = tab

@@ -56,6 +56,11 @@ func load_from(dir: String) -> bool:
 	return errors.is_empty()
 
 
+# Is there a shipyard here: where the recycler is repaired or a pod is fitted?
+func has_yard(place: String) -> bool:
+	return place == rules.repair_port or pods.values().any(func(p): return p.offered and place in p.yards)
+
+
 # The first system is where the game starts (Grenzstern); its map is the one drawn.
 func home_system() -> Dictionary:
 	return systems.values()[0]

@@ -102,7 +102,7 @@ static func mood_for(ui) -> String:
 			return "crew_bed"
 		"Ship", "Ship map":
 			return "damage" if broke else "bridge_idle"
-		"Dock":
+		"Dock", "Shipyard":
 			if trouble:
 				return "risk"
 			if not game.held.is_empty():

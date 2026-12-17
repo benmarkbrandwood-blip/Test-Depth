@@ -22,7 +22,7 @@ static func accuse(game, person: Variant) -> String:
 		return "you cannot make that charge stick"
 	game.accused.append(person)
 	game.held = {"person": person, "level": Strength.level(game.notes, person)}
-	game.events.append({"kind": "accused", "person": person})
+	game.events.append({"kind": "accused", "person": person, "brig": game.pods.has("brig")})
 	return ""
 
 

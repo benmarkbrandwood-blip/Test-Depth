@@ -948,6 +948,9 @@ func test_pods() -> void:
 	wait_out(game)
 	check(game.port == "kilnholm", "at Kilnholm")
 	check(game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "cargo"), "the yard offers the cargo pod")
+	check(Reader.actions(game, "fit", "put on an extra hold") == [{"type": "fit", "pod": "cargo"}], "typed orders fit it, by its words")
+	check(Reader.actions(game, "fit", "fit the brig").map(func(a): return a.pod) == ["brig"], "or the brig by name")
+	check(data.has_yard("kilnholm") and not data.has_yard("haven"), "Kilnholm has a yard and Haven has none")
 	check(not game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "medibay"), "and not a pod nobody fits yet")
 	check(game.apply({"type": "fit", "pod": "medibay"}) != "", "a pod not on offer is refused")
 	var cash: int = game.cash
@@ -957,6 +960,8 @@ func test_pods() -> void:
 	check(game.apply({"type": "buy", "good": "staples", "crates": 1}) != "", "the ship is laid up while they work")
 	wait_out(game)
 	check(game.day() == day + 2 and Market.space(game) == 24, "two days later the new room is free")
+	check(Reader.actions(game, "unfit", "take off the cargo pod") == [{"type": "unfit", "pod": "cargo"}], "typed orders take a pod off")
+	check(Reader.actions(game, "fit", "fit the brig") == [], "and a pod cannot be fitted with the bay taken")
 	check(game.apply({"type": "fit", "pod": "cargo"}) != "", "no second one: one bay")
 	check(game.apply({"type": "fit", "pod": "brig"}) != "", "the bay is taken, so the brig waits")
 	check(Pods.snare_penalty(game) == 1, "a bulkier ship is harder to Snare")
