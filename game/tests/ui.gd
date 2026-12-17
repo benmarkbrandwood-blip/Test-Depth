@@ -235,6 +235,14 @@ func map_marks() -> void:
 	ui.game.voyage = {"to": ui.game.port, "arrive": ui.game.watch + 4}
 	check(view.ship_at() == view.data.spots[ui.game.port], "laid over in port")
 
+	ui.start(6)                                      # a job across the lane is flagged on the lane head
+	ui.game.dive_in = 0
+	ui.act({"type": "accept", "job": "j31"})
+	ui.look_at("tab", "Map")
+	await process_frame
+	view = ui.find_child("Map", true, false) as Control
+	check(view.marks().any(func(m): return m.port == "haven" and m.text.ends_with("over the lane")), "the job over the lane is flagged: %s" % [view.marks()])
+
 	ui.start(6)                                      # the other system's map, and the lane between
 	ui.game.port = "bulwark"
 	ui.game.voyage = {}

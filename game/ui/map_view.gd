@@ -31,7 +31,18 @@ func marks() -> Array:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at[who]:
 			out.append({"port": port, "text": "%s %dd" % [who.capitalize(), left], "colour": DEBT})
-	return out.filter(func(m): return data.system_of(m.port) == system())
+	var mine := system()
+	var shown: Array = []
+	for m in out:
+		if data.system_of(m.port) != mine:       # across a lane: flag the lane head that leads there
+			var heads: Array = data.systems[mine].ports.filter(func(p): return data.lanes_from(p).any(func(l): return data.system_of(l.far) == data.system_of(m.port)))
+			if heads.is_empty():
+				continue
+			m = m.duplicate()
+			m.port = heads[0]
+			m.text += " over the lane"
+		shown.append(m)
+	return shown
 
 
 # Which system's map is up: where the ship is, or where it left from if it is on a lane.

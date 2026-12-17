@@ -22,7 +22,7 @@
 | E2 | World builder and validator in `tools/world/` (real system data) | TOOL, no game code | none | to do |
 | E3 | Grenzstern's other data moved out of code (travel, rules names) | DATA | after E0 | to do |
 | E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | after playtest (done) | **built 2026-12-17** |
-| E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | **after playtest** | waiting |
+| E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | after playtest (done) | **plan written, awaiting answers** |
 | E6 | Systems S2 to S12 as data, from the builder | DATA | after E4 | waiting |
 | E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
 | E8 | Jobs as storylets; crew-gated options; heat and fuel columns | PLAY | after E5 | waiting |
@@ -174,7 +174,9 @@ Started 2026-12-17, after the operator's playtest and go-ahead.
 
 ---
 
-## E5: pods, bays, the asteroid store, ship faults (AFTER PLAYTEST)
+## E5: pods, bays, the asteroid store, ship faults
+
+**Plan written 2026-12-17: `docs/plan-g15-e5-pods-faults.md`, awaiting the operator's answers (its section 7).** The list below is the earlier outline.
 
 - [ ] **Bays and pods** as game rules (design 9.1, 9.2): one bay at the start, a second later; the cargo pod first; Command may lend a pod on a Mandate job.
 - [ ] **Abandoned asteroid station** (operator, 2026-12-17): the crew can find an abandoned station, claim it and use it as storage; or Haldmark Command can tell the Captain where it is. Needs a map place, a claim job, and storage rules (what is stored, what a Reset does: it is wiped like everything else).

@@ -1,0 +1,108 @@
+# Plan: E5, pods, bays, the asteroid store and ship faults
+
+Stage E5 of `docs/plan-g15-expansion.md`. Design basis: `docs/design-systems-expansion.md` 9.1 to 9.4 (bays, pods, careers), R9 (job director), the operator's two additions of 2026-12-17 (the abandoned asteroid station; more ship faults). **Status: plan written 2026-12-17, awaiting the operator's answers (section 7). Nothing is built.**
+
+The slice today has one hold of 16 crates, one fault (the water recycler), and trouble that comes from fixed random draws at arrival. E5 gives the ship things to buy and things that break, without yet needing the careers or the story gates.
+
+## 1. What E5 is and is not
+
+**In:** one or two bays, a small set of pods, a yard where they are fitted, a Command loan of a pod, the abandoned asteroid station as storage, a catalogue of ship faults with causes and fixes, and one seeded director that decides when trouble comes.
+
+**Out (later stages):** careers and Renown (E7 and after), gates G1 to G5 and the pods that unlock them (a lab that makes assays, a brig that holds a host), the minigames (E9), and pictures of pods in play (E10; the pod pictures already exist in `images/ship/new-hull-tests/pods/`).
+
+## 2. Build order, one commit each after the tests pass
+
+| Step | What | Save version |
+|---|---|---|
+| **E5a** | Bays and the cargo pod. Data: `pods.json`. The hold's size becomes 16 plus the pods fitted. A yard fits and removes pods for money and days. | 14 |
+| **E5b** | Command lends a pod on a Mandate job (a Haldmark job; the pod must be returned or the loan costs standing). | 14 |
+| **E5c** | Ship faults as records, with the existing recycler turned into the first record, then three more. | 14 or 15 |
+| **E5d** | The job director: one seeded stream that decides when a fault or incident comes, gentle in the first days. | same |
+| **E5e** | The abandoned asteroid station: found or told, claimed, then storage. | same |
+| **E5f** | The Ship page and the Jobs tab show pods, faults and the store. | none |
+
+Each step ends with the whole suite passing, the golden save and case files either unchanged or deliberately replaced, and a check that the operator's own saves still load (version 12 and 13 saves are filled in with an empty bay list, as version 12 was filled in with Haldmark standing).
+
+## 3. Bays and pods (E5a, E5b)
+
+**Rules, from design 9.1:** one bay at the start; a second is unlocked later (by Renown 3 in a career, or a yard conversion; **O3**, decided: the operator accepted the recommendation). A pod uses a bay. A Reset wipes pods.
+
+**Proposed first set, before any career work:** only **P1 Cargo extension** and **P4 Brig** are real in E5a. The others (medibay, lab, antenna, decryption core, mining, void liner, skimmer, berths) are listed in `pods.json` as "not yet fitted by anyone": they exist as data with a name, a bay cost and a picture, but the yard does not offer them until the system that uses them is built. This stops the shop being full of pods that do nothing.
+
+| Pod | Effect in E5 | Cost to fit | Days | The catch |
+|---|---|---|---|---|
+| Cargo extension | +8 crates to the hold (24 in all) | 900 cr | 2 | The Snare roll needs 1 more (a slower, bulkier ship) |
+| Brig | A held crew member or prisoner can be kept off the crew's decks; the spy case's "confine" gets its own room | 700 cr | 2 | Prisoners cost a ration a day |
+
+**Where:** a **yard** fits pods. The slice's Kilnholm is a Foundry world and Slipway (Halden Gate) is the Haldmark yard. Proposal: both fit pods; Slipway is cheaper for a player in good standing with Haldmark, Kilnholm is open to anyone.
+
+**Command's loan (E5b):** on a Haldmark Mandate job, Command may lend a pod for the length of the job. The player may keep it afterwards for a fee, or return it. If they keep it without paying, standing with Haldmark falls. This is the answer to "a pure trader can still finish" (design 9.4(c)).
+
+**Hold space:** `Market.space` and the job's crate check read the hold size from the ship, not from the rules constant. Jobs that need more than the hold are simply not offered.
+
+## 4. Ship faults (E5c)
+
+**One record per fault**, in `game/data/faults.json`:
+
+- `id`, `name`
+- `where`: the room or ship part, so the Ship page can show it
+- `trigger`: what can start it (arrival wear, a heat level, a pod fitted, a strike)
+- `signs`: what the crew can see before it is serious (a line on the console, a record, a picture)
+- `cheap_fix`: cost, days, and what remains (a "patched" state that can fail again)
+- `proper_fix`: cost, days, only at a yard or repair port
+- `heat`: what it does to the hunters' clock while unfixed (none, +1 a watch, hotter radiator)
+
+**First set of four** (operator's list of 2026-12-17):
+
+1. **Water recycler** (exists; becomes the first record unchanged).
+2. **Micro-meteoroid strike on the array.** Hits the Signals Room. While unfixed, passive listening is weaker and intercepts are refused. Cheap fix: tape and a patch for 150 cr; proper fix at a yard.
+3. **Harmonics in the warp engine.** Shows as a hum on the console and a heat record that no longer adds up. Trouble when under: heat rises one step faster. Cheap fix: retune (a die roll by the Engineer); proper fix at a yard.
+4. **Radiator fin stuck (the Lung).** The ship cannot shed heat fast; the surface time needed to vent grows. Cheap fix: free it by hand (a crew risk); proper fix at a yard. The heat picture for the radiator already exists (`ship_heat.py`).
+
+A **pod coupling fault** is held back until pods exist (E5a).
+
+Faults never appear without a sign first, and never in the first three days.
+
+## 5. The job director (E5d)
+
+Design R9. One new random stream, `director`, seeded from the game seed like the others, so a replay repeats. Each day it is asked once; it can start one fault or one incident, never two at once, and never inside a decision.
+
+**Gentle start (O15, decided: one fixed pacing):** no fault in days 1 to 3; at most one fault a week in days 4 to 14; after that, up to one every four days, more likely the longer the ship has been under. Wear at docking (the existing `Ship.inspect_and_wear`) keeps working and feeds the same list.
+
+**Honest limit:** adding a new stream changes the draws only for the new stream; the existing four streams stay as they are, so the golden case and the old save results should not move. The save file gains the `director` state, so the golden save is replaced on purpose.
+
+## 6. The asteroid station (E5c to E5e)
+
+The operator's idea (2026-12-17): the crew can find an abandoned station, claim it and use it as storage, or Command can tell the Captain where it is.
+
+**Proposed rules:**
+
+- **Where:** a place in Grenzstern's asteroid field, a seventh place on the map, drawn but dim until it is known. The wreck of the yard is already in that field, so this is a second, smaller wreck: a Haldmark relay station.
+- **How it is found (two ways, the player gets whichever comes first):**
+  1. **By Command:** a Mandate job from Haldmark, after the first lane crossing, ends with the coordinates.
+  2. **By the crew:** the Signals Room sometimes hears its beacon while the ship is under (a result of the existing array, a small chance, only after day 10).
+- **To claim it:** travel there and spend a day; a die roll with the crew's morale as the modifier; a failure costs a day and a little heat.
+- **What it does:** it **holds up to 12 crates**, free, with no theft at the station. Goods can be put in and taken out whenever the ship is docked there. The station is not a port: no market, no jobs.
+- **What it costs:** nothing to hold, but the player must go there to use it. Its distance from Haven is 2 days.
+- **A Reset wipes it** (everything is wiped).
+- **A danger to weigh:** a store that is free and safe would make trading too easy; that is why it holds 12 crates and sits 2 days out of the way. This is the number most worth playing before we keep it.
+
+## 7. Questions for the operator
+
+Each has my recommendation first. Reply with "go with your answers" or change any of them.
+
+1. **Which pods in E5?** Recommendation: only the cargo extension and the brig (the others wait for the systems that use them).
+2. **Where can pods be fitted?** Recommendation: Kilnholm (anyone) and Slipway (cheaper with Haldmark standing).
+3. **Prices and effects:** cargo pod +8 crates for 900 cr and 2 days, with a harder Snare; brig for 700 cr. Are these the right size? (The hold is 16 now, so 8 more is a 50% rise.)
+4. **Command's loan of a pod:** as described (lent for a Mandate job, kept for a fee, standing falls if kept unpaid). OK?
+5. **The four first faults:** recycler, array strike, engine harmonics, stuck radiator fin. Add or drop any?
+6. **Gentle start of the director:** no faults in days 1 to 3, then at most one a week to day 14. OK?
+7. **The asteroid station:** is 12 free crates, 2 days out of the way, found by Command or by the crew's array, the right shape? Should it be bigger, smaller, or cost something to keep?
+8. **The second bay:** E5 builds the rule (one bay, a second later) but nothing yet unlocks it, because careers are not built. Leave the second bay locked until E7, or give a way to buy it at a yard now?
+
+## 8. Risks
+
+- **Save changes in three steps.** Each step bumps or extends the save; each must keep version 12 and 13 saves loading. A shared fill-in for missing fields keeps this small.
+- **The hold size is read in many places** (`Market.space`, jobs, the Finances page, boarding loot). E5a must find every use; the constant `hold_crates` becomes the hold of the bare ship.
+- **Heat and hunters** are the most delicate numbers in the game. Faults that raise heat change how long a dive lasts. The fault records must carry their heat effects in the open, and the `tools/world` trials should be extended to test them before any fault is turned on.
+- **No pictures are made in E5.** Pod pictures exist; a picture for each new fault is E10. Until then the Ship page uses text and the fallback picture.
