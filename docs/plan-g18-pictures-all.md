@@ -12,9 +12,9 @@ Asked for by the operator (2026-12-17): "making images for all the locations, jo
 |---|---|---|---|
 | **Places** (one per port, `images/places/<id>.webp` and `ship-at/<id>`) | 52 | 52 (all of them; the last 34 were made 2026-12-17 with `tools/pictures/record_places.py` and `places_e10.json`; some were redrawn because the first try showed a sea boat, a white border, or a real-Earth map) | 0 |
 | **System hero** (one wide picture of each system's star and bodies, for the lane splash and a future galaxy page) | 13 | 0 | 13; the SVG sketches in `tools/world/art/` are the layout guide |
-| **Job pictures** (the 17 jobs with a decision: shown when the choice appears) | 17 | 0 (the old six use the dock) | 17 |
-| **Ship faults** (omen and broken, per fault: recycler done) | 3 | 0 | array, harmonics, fin: 3 |
-| **Relay station** (own picture; the wreck stands in) | 1 | 0 | 1 |
+| **Job pictures** (the 17 jobs with a decision: shown when the choice appears) | 17 | 17 (`things/job-<id>`; shown by `pages.gd` when one exists) | 0 |
+| **Ship faults** (omen and broken, per fault: recycler done) | 3 | 3 (array, harmonics, fin: broken and patched, set in `faults.json`) | 0 |
+| **Relay station** (own picture; the wreck stands in) | 1 | 1 (`places/relay`) | 0 |
 | **Events** (cuffed done; accident, boarding, snare, hunter exist) | 4 to 6 | 1 | new lanes: a long crossing, a dark arrival (E7), the lanes-open splash |
 | **Botanicals** (garden worlds, biosamples, rare plants: needs the biosample goods, E-later) | about 8 | 0 | wait until the goods exist; 4 plants, a lab bench, a garden-world landing site, a camp |
 | **Pods** (ten pods) | 10 | 10 | none |

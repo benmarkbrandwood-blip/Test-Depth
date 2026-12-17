@@ -391,7 +391,7 @@ static func _station(ui, page: Node) -> void:
 	var station: Dictionary = data.stations[id]
 	var state: Dictionary = game.stations[id]
 	_text(page, station.name, true)
-	_picture(page, "places/wreck", 220)
+	_picture(page, "places/" + id if ResourceLoader.exists("res://art/pic/places/%s.webp" % id) else "places/wreck", 220)
 	if state.claimed == 0:
 		_text(page, "Dark and cold, its docking ring still sound. Nobody has claimed it. Claiming it is a die roll (a %d or better; a miserable crew rolls worse). Failing costs a day and is seen." % station.claim_roll)
 		_chip(ui, _row(page), Words.action(game, {"type": "claim"}), {"type": "claim"})
@@ -520,7 +520,11 @@ static func _jobs(ui, page: Node) -> void:
 static func _dock_picture(ui, page: Node) -> void:
 	var game = ui.game
 	if game.deciding.has("step"):
-		_picture(page, "things/ore-carrier" if game.job.id == "j22" else "things/courier")
+		var own := "things/job-" + String(game.job.id)
+		if ResourceLoader.exists("res://art/pic/%s.webp" % own):
+			_picture(page, own)
+		else:
+			_picture(page, "things/ore-carrier" if game.job.id == "j22" else "things/courier")
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():

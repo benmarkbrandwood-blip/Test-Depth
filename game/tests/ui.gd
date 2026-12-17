@@ -412,7 +412,13 @@ func pictures() -> void:
 		"things/ore-carrier", "things/courier", "events/recycler-broken", "events/recycler-patched", "lockers/closed",
 		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck", "events/cuffed"]
 	names.append_array(load("res://ui/voyage_view.gd").KINDS.map(func(k): return "voyage/" + k))
-	names.append_array(ui.data.home_system().ports.map(func(p): return "ship-at/" + p))     # other systems use the fallback until E10
+	names.append_array(ui.data.ports.keys().map(func(p): return "ship-at/" + p))
+	for f in ui.data.faults.values():
+		if f.picture.has("broken"):
+			names.append_array([f.picture.broken, f.picture.patched])
+	for id in ui.data.jobs:
+		if ui.data.jobs[id].has("decision"):
+			names.append("things/job-" + id if ResourceLoader.exists("res://art/pic/things/job-%s.webp" % id) else "things/courier")
 	names.append_array(ui.data.rooms.keys().map(func(r): return "rooms/" + r))
 	names.append_array(ui.data.pods.keys().map(func(p): return "pods/" + p))
 	names.append_array(ui.data.spy_case.incident_pool.map(func(i): return "events/" + i.picture))
