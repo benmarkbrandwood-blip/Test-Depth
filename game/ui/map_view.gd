@@ -7,7 +7,9 @@ const Jobs = preload("res://core/jobs.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
-const STUB := Vector2(70, -55)      # where a lane leaves the map, from its head
+const CENTRE := Vector2(310, 210)      # lanes leave the map away from this point
+const REACH := 90.0                   # how far off a lane's stub sits from its head
+const FAN := 0.75                     # the angle between two lanes from one head
 
 var data
 var game
@@ -53,12 +55,27 @@ func system() -> String:
 	return data.system_of(game.port)
 
 
-# The places of this system, and for each lane head a stub off the edge: {far, days} at the stub's end.
-func stubs() -> Dictionary:
-	var out := {}
+# Where the stub of the lane from a head to a far place ends: out from the head, away from the middle of the map,
+# and a head with several lanes fans them out either side.
+func stub_at(head: String, far: String) -> Vector2:
+	var lanes: Array = data.lanes_from(head)
+	var index := 0
+	for i in lanes.size():
+		if lanes[i].far == far:
+			index = i
+	var away: Vector2 = data.spots[head] - CENTRE
+	if away.length() < 40.0:
+		away = Vector2(1.0, -0.6)
+	var spot: Vector2 = data.spots[head] + away.normalized().rotated((index - (lanes.size() - 1) / 2.0) * FAN) * REACH
+	return Vector2(clampf(spot.x, 60.0, 560.0), clampf(spot.y, 30.0, 390.0))
+
+
+# The places of this system, and for each lane from a head a stub off the edge: {head, far, days} at the stub's end.
+func stubs() -> Array:
+	var out: Array = []
 	for p in data.systems[system()].ports:
 		for lane in data.lanes_from(p):
-			out[p] = {"far": lane.far, "days": lane.days, "at": data.spots[p] + STUB}
+			out.append({"head": p, "far": lane.far, "days": lane.days, "at": stub_at(p, lane.far)})
 	return out
 
 
@@ -69,7 +86,7 @@ func ship_at() -> Vector2:
 	if voyage.is_empty() or not voyage.has("from") or (voyage.to == game.port and not adrift):
 		return data.spots[game.port]
 	var share: float = float(game.watch - voyage.left) / float(voyage.arrive - voyage.left)
-	var goal: Vector2 = data.spots[voyage.to] if data.system_of(voyage.to) == system() else data.spots[voyage.from] + STUB     # a lane leaves the map
+	var goal: Vector2 = data.spots[voyage.to] if data.system_of(voyage.to) == system() else stub_at(voyage.from, voyage.to)     # a lane leaves the map
 	return (data.wreck if adrift else data.spots[voyage.from]).lerp(goal, clampf(share, 0.0, 1.0))
 
 
@@ -84,13 +101,15 @@ func _draw() -> void:
 			draw_line(data.spots[at], data.spots[p], Color(0.3, 0.35, 0.45), 1.5)
 			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
-	var stub := stubs()
-	for head in stub:      # a lane: a line off the edge of the map to the far end
+	for stub in stubs():      # a lane: a line off the edge of the map to the far end
 		var tint := Color(0.55, 0.45, 0.8)
-		draw_dashed_line(data.spots[head], stub[head].at, tint, 2.0, 6.0)
-		draw_circle(stub[head].at, 8.0, Color.DEEP_SKY_BLUE if stub[head].far == chosen else tint)
-		draw_string(font, stub[head].at + Vector2(-34, 24), "lane to %s" % data.systems[data.system_of(stub[head].far)].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, tint)
-		draw_string(font, stub[head].at + Vector2(-34, 40), "%s, %d d" % [data.ports[stub[head].far].name, stub[head].days], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, tint)
+		draw_dashed_line(data.spots[stub.head], stub.at, tint, 2.0, 6.0)
+		draw_circle(stub.at, 8.0, Color.DEEP_SKY_BLUE if stub.far == chosen else tint)
+		var left: bool = stub.at.x > 400.0     # on the right of the map, the words go left of the dot so they stay on it
+		var at: Vector2 = stub.at + (Vector2(-164, -3) if left else Vector2(14, -3))
+		var side := HORIZONTAL_ALIGNMENT_RIGHT if left else HORIZONTAL_ALIGNMENT_LEFT
+		draw_string(font, at, "lane to %s" % data.systems[data.system_of(stub.far)].name, side, 150, 13, tint)
+		draw_string(font, at + Vector2(0, 16), "%s, %d d" % [data.ports[stub.far].name, stub.days], side, 150, 13, tint)
 	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
 		if not (pair[0] in here and pair[1] in here):
 			continue
@@ -120,7 +139,6 @@ func _gui_input(event: InputEvent) -> void:
 		for p in data.systems[system()].ports:
 			if event.position.distance_to(data.spots[p]) <= 20.0:
 				picked.emit(p)
-		var stub := stubs()
-		for head in stub:
-			if event.position.distance_to(stub[head].at) <= 20.0:
-				picked.emit(stub[head].far)
+		for stub in stubs():
+			if event.position.distance_to(stub.at) <= 20.0:
+				picked.emit(stub.far)

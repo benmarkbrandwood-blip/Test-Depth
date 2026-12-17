@@ -323,7 +323,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
 		"fitted":
-			return "The yard fits the %s. The ship is laid up while they work." % data.pods[e.pod].name.to_lower()
+			return "The yard fits the %s. The ship stays in the yard while they work." % data.pods[e.pod].name.to_lower()
 		"lent":
 			return "Haldmark Command fits a %s for the job, free. It is the ship's to keep, but it is Command's pod: hand it back at %s and they will remember it kindly. Sell it elsewhere and they will not." % [data.pods[e.pod].name.to_lower(), " or ".join(data.rules.command_return_at.map(func(p): return port(data, p)))]
 		"returned":

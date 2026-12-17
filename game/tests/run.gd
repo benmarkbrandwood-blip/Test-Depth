@@ -100,9 +100,9 @@ func _init() -> void:
 
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
-	check(data.ports.size() == 9 and data.goods.size() == 10, "9 ports, 10 goods")
-	check(data.jobs.size() == 20, "20 jobs")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 6, "6 jobs with a decision")
+	check(data.ports.size() == 52 and data.goods.size() == 10, "52 ports, 10 goods")
+	check(data.jobs.size() == 139, "139 jobs")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 17, "17 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -614,9 +614,9 @@ func test_job_rules() -> void:
 	check(game.standing.guild == 2, "standing stops at 2: %d" % game.standing.guild)
 
 	var text := Save.to_text(game)
-	for bad in [text.replace("\"taken\": {\n\t\t\"j08\"", "\"taken\": {\n\t\t\"j99\""),
-			Save.to_text(fresh()).replace("\"job\": {}", "\"job\": {\"id\": \"j99\", \"day\": 1, \"pay\": 5}")]:
-		check(bad.contains("j99") and Save.from_text(bad, data).game == null, "an unknown job in a save is refused")
+	for bad in [text.replace("\"taken\": {\n\t\t\"j08\"", "\"taken\": {\n\t\t\"j999\""),
+			Save.to_text(fresh()).replace("\"job\": {}", "\"job\": {\"id\": \"j999\", \"day\": 1, \"pay\": 5}")]:
+		check(bad.contains("j999") and Save.from_text(bad, data).game == null, "an unknown job in a save is refused")
 
 
 # A risky roll, taken `days_on` days after the last one.
@@ -2013,7 +2013,7 @@ func test_reader() -> void:
 	var table := [
 		["Set course for Rafe.", "travel", {}, {"type": "travel", "to": "rafe"}],
 		["fly to Sanctum please", "travel", {}, {"type": "travel", "to": "sanctum"}],
-		["take us somewhere", "travel", {}, 6],
+		["take us somewhere", "travel", {}, 9],
 		["buy three crates of water", "buy", {}, {"type": "buy", "good": "water", "crates": 3}],
 		["load up on alloy", "buy", {}, {"type": "buy", "good": "alloys", "crates": 1}],
 		["sell 2 Staples", "sell", {}, {"type": "sell", "good": "staples", "crates": 2}],

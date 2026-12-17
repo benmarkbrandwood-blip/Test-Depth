@@ -929,7 +929,7 @@ static func _finances(ui, page: Node) -> void:
 	var picture: Dictionary = Money.picture(game, place)
 	_text(page, "Finances, if your goods sold at %s" % Words.port(data, place), true)
 	var row := _row(page)
-	for port in data.ports:
+	for port in data.systems[data.system_of(place)].ports:
 		_button(row, Words.port(data, port), ui.look_at.bind("sale_pick", port), port == place)
 	var bars := FinanceView.new()
 	bars.name = "Finances"

@@ -250,7 +250,7 @@ func map_marks() -> void:
 	ui.look_at("tab", "Map")
 	await process_frame
 	view = ui.find_child("Map", true, false) as Control
-	check(view.system() == "halden_gate" and view.ship_at() == view.data.spots.bulwark and view.stubs().has("bulwark") and view.stubs().bulwark.far == "haven", "Halden Gate's map, with its lane")
+	check(view.system() == "halden_gate" and view.ship_at() == view.data.spots.bulwark and view.stubs().any(func(l): return l.head == "bulwark" and l.far == "haven"), "Halden Gate's map, with its lane")
 	check(_on_screen(ui, "Halden Gate (Haldmark's gate)") and ui.find_child("Map", true, false) != null, "named on the page")
 	ui.game.port = "haven"
 	ui.game.voyage = {"to": "bulwark", "from": "haven", "left": ui.game.watch, "arrive": ui.game.watch + 12}
@@ -258,7 +258,7 @@ func map_marks() -> void:
 	ui.look_at("tab", "Map")
 	await process_frame
 	view = ui.find_child("Map", true, false) as Control
-	check(view.system() == "grenzstern" and view.ship_at().is_equal_approx(view.data.spots.haven.lerp(view.data.spots.haven + view.STUB, 0.5)), "on the lane, the ship leaves the edge of the map")
+	check(view.system() == "grenzstern" and view.ship_at().is_equal_approx(view.data.spots.haven.lerp(view.stub_at("haven", "bulwark"), 0.5)), "on the lane, the ship leaves the edge of the map")
 
 	ui.start(6)                                      # nothing is offered for repayment in the wrong place
 	ui.game.dive_in = 0
