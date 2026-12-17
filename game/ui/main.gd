@@ -13,7 +13,7 @@ const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 const Music = preload("music.gd")
 
-const TABS := ["Dock", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
+const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 

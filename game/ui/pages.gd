@@ -272,6 +272,7 @@ static func build(ui, page: Node) -> void:
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
+		"Jobs": _jobs(ui, page)
 		"Map": _map(ui, page)
 		"Market": _market(ui, page)
 		"Money": _money(ui, page)
@@ -346,6 +347,48 @@ static func _port(ui, page: Node) -> void:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
 		if game.port == data.rules.repair_port:
 			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+
+
+# The job in hand: where it stands, what comes next, and what is and is not yet earned.
+static func _jobs(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	_text(page, "Job in hand", true)
+	if game.job.is_empty():
+		_text(page, "None. The last one is finished or lost. Jobs on offer are on the Dock page when the ship is docked.")
+		return
+	var entry: Dictionary = data.jobs[game.job.id]
+	_text(page, "%s%s." % [Words.job(data, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
+	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
+	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") else "%d cr" % game.job.pay
+	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
+	_text(page, "Where things stand", true)
+	var lines: Array = []
+	var under: bool = not game.dive.is_empty()
+	if not game.deciding.is_empty():
+		lines.append("A choice is waiting. Settle it on the Dock page.")
+	elif not game.voyage.is_empty() and game.voyage.to != game.port:
+		lines.append("On the way from %s to %s, due in on day %d watch %d." % [Words.port(data, game.voyage.from), Words.port(data, game.voyage.to), 1 + game.voyage.arrive / 4, game.voyage.arrive % 4 + 1])
+	else:
+		lines.append("Docked at %s." % Words.port(data, game.port))
+	if entry.to_port != game.port or not game.voyage.is_empty():
+		lines.append("The job ends at %s." % Words.port(data, entry.to_port))
+	if entry.has("boarding"):
+		if game.job.has("got"):
+			lines.append("The ship has been boarded. Nothing more to do but deliver.")
+		elif game.deciding.has("step"):
+			lines.append("You are alongside the ship you stopped.")
+		else:
+			lines.append("Halfway there the Navigator jumps across the bow of %s. You choose what is done." % entry.boarding.target)
+	elif entry.get("intercept", false):
+		lines.append("Halfway there the ship goes under to wait for the messenger drone. Miss it and the job is lost." if not game.job.has("got") else "The drone's report is in hand.")
+	elif entry.has("decision"):
+		lines.append("On arrival: %s" % entry.decision.situation)
+	else:
+		lines.append("Deliver it and you are paid on arrival.")
+	lines.append("The ship is %s." % ("under (Silent Running): the Helm tab is the way out" if under else "on the surface, not hiding"))
+	for line in lines:
+		_text(page, line)
 
 
 # Where the ship is, as seen from outside.

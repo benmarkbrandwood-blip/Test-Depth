@@ -100,7 +100,7 @@ static func rollover(game) -> String:
 static func picture(game, place: String) -> Dictionary:
 	var have: Array = [{"kind": "cash", "label": "Cash in hand", "amount": game.cash}]
 	if not game.job.is_empty():
-		have.append({"kind": "job", "label": "Pay due for the job in hand (less if late)", "amount": game.job.pay})
+		have.append({"kind": "job", "label": "Pay promised for the job in hand (not yours until it is done; less if late)", "amount": game.job.pay})
 	var known := 0
 	var guessed := 0
 	for good in game.cargo:

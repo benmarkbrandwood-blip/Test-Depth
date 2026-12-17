@@ -90,6 +90,8 @@ static func mood_for(ui) -> String:
 			return "warp_map"
 		"Market":
 			return "risk" if trouble else "market"
+		"Jobs":
+			return "risk" if trouble else "jobs"
 		"Money":
 			return "risk" if trouble else "jobs"
 		"Crew", "Officers' Mess":
