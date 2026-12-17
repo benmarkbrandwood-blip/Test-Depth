@@ -52,6 +52,7 @@ func play_one(s: int) -> Dictionary:
 	var game = full_game(s)
 	if mode == "sandbox":
 		game.deadline = 9999
+		game.chapter = {"day": 0, "outcome": "sandbox"}      # the lanes are open, as after the spy: the whole map is played
 	if quiet:
 		game.director.asked = 99999
 	if sound:

@@ -152,10 +152,11 @@ static func checked(game, reply: String) -> String:
 	var refused: Array = game.data.ship_voice.refused.duplicate()
 	for person in game.data.crew.values():
 		refused.append_array(Reader.plain(person.name).split(" "))
-	for place in game.data.ports.values():
-		refused.append(Reader.plain(place.name))
 	if refused.any(func(w): return Reader._has(line, w)):
 		return ""
+	for place in game.data.ports.values():       # a place is refused only as a name: "Hollow" is out, "hollow" is a word
+		if RegEx.create_from_string("\\b%s\\b" % place.name).search(out) != null:
+			return ""
 	if RegEx.create_from_string("\\b(sea|seas|harbou?r|sail\\w*|boats?|shore\\w*|anchor\\w*|aground|ashore|voyages?|tide\\w*|waves?)\\b").search(out.to_lower()) != null:
 		return ""
 	return out

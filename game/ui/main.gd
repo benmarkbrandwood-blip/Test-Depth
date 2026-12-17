@@ -23,6 +23,9 @@ var save_dir := "user://"
 var tab := "Dock"
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
+var route_system := ""         # the far system whose places are shown on the course page
+var route: Array = []          # the stops still to sail, after the leg in hand (not saved: a lost route is only replanned)
+var _routing := false
 var room_pick := "control"
 var deck_pick := "control"    # the room shown on the deck plan
 var jottings := ""            # the player's own notes: kept by game number, never part of the game
@@ -95,7 +98,45 @@ func start(seed_number: int) -> void:
 
 
 # Every chip that does something in the game comes here.
+# Sail a planned route: the first leg now, the rest as each stop is reached (act continues it).
+func follow(path: Array) -> void:
+	if path.is_empty():
+		return
+	route = path.slice(1)
+	_routing = true
+	act({"type": "travel", "to": path[0]})
+	_routing = false
+
+
+# Reached a stop on the route with nothing in the way: set off on the next leg. Anything that needs the Captain ends the route.
+func _continue_route() -> void:
+	if route.is_empty() or game == null or not game.voyage.is_empty() or not game.events.any(func(e): return e.kind == "arrived"):
+		return
+	if not game.ending.is_empty() or not game.deciding.is_empty() or game.vacancy != "" or game.at != "" \
+			or game.events.any(func(e): return e.kind in ["decision", "snared", "hunter", "deep", "chapter"]):
+		route = []
+		message += "\n\nThe route is paused: this needs the Captain."
+		return
+	var next: String = route[0]
+	if not game.can_sail(game.port, next):
+		route = []
+		return
+	var fare: int = Pages._fare(game, next)
+	if game.cash < fare:
+		route = []
+		message += "\n\nThe route is stopped at %s: the next leg costs %d cr and the purse holds %d." % [data.ports[game.port].name, fare, game.cash]
+		return
+	route.pop_front()
+	var before: String = message
+	_routing = true
+	act({"type": "travel", "to": next})
+	_routing = false
+	message = before + "\n\n" + message
+
+
 func act(action: Dictionary) -> void:
+	if action.type == "travel" and not _routing:
+		route = []
 	_forget()
 	var notes: int = game.notes.size()
 	var day: int = game.day()
@@ -131,6 +172,13 @@ func act(action: Dictionary) -> void:
 			port_pick = ""
 			sale_pick = ""
 			leaving = from if pictures else ""
+		if action.type == "accept" and game.lanes_open() and not game.job.is_empty() and not game.can_sail(game.port, data.jobs[game.job.id].to_port):
+			port_pick = data.jobs[game.job.id].to_port     # the job is over a lane: show the way on the Map
+			route_system = data.system_of(port_pick)
+			message += "\n\nThe job is not one leg away. The Map plans the route."
+			tab = "Map"
+		if action.type == "wait":
+			_continue_route()
 		_autosave()
 	refresh()
 

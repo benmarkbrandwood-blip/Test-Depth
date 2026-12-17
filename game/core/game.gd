@@ -172,6 +172,16 @@ func legal_actions() -> Array:
 	return out
 
 
+# The lanes between systems open once the spy is off the ship (the first chapter closes). Until then the ship keeps to its own system.
+func lanes_open() -> bool:
+	return not chapter.is_empty()
+
+
+# Is there one journey from a to b that the ship may take now?
+func can_sail(a: String, b: String) -> bool:
+	return data.linked(a, b) and (lanes_open() or data.system_of(a) == data.system_of(b))
+
+
 func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
@@ -198,7 +208,7 @@ func _moves() -> Array:
 		if Stations.can_go(self, id) == "":
 			out.append({"type": "go_station", "station": id})
 	for place in data.ports:
-		if data.linked(port, place):
+		if can_sail(port, place):
 			out.append({"type": "travel", "to": place})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})

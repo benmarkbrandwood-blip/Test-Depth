@@ -242,7 +242,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"accepted":
 			return "Job taken: %s." % job(data, e.job)
 		"departed":
-			return "En route to %s: %d days, %d cr." % [port(data, e.to), e.days, e.cost]
+			return "En route to %s: %d days, %d cr (wages, reactant and docking)." % [port(data, e.to), e.days, e.cost]
 		"arrived":
 			return "Arrived at %s." % port(data, e.at)
 		"snared":

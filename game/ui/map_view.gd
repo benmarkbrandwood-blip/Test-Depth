@@ -73,6 +73,8 @@ func stub_at(head: String, far: String) -> Vector2:
 # The places of this system, and for each lane from a head a stub off the edge: {head, far, days} at the stub's end.
 func stubs() -> Array:
 	var out: Array = []
+	if not game.lanes_open():       # the lanes are not shown until the spy is off the ship
+		return out
 	for p in data.systems[system()].ports:
 		for lane in data.lanes_from(p):
 			out.append({"head": p, "far": lane.far, "days": lane.days, "at": stub_at(p, lane.far)})

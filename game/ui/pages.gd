@@ -10,6 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
+const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
 const Stations = preload("res://core/stations.gd")
 const Investigate = preload("res://core/investigate.gd")
@@ -685,7 +686,8 @@ static func ending(ui, box: Node) -> void:
 static func closed(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
 	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
-	_text(box, "No further chapter is built yet. Trade and jobs go on.")
+	_text(box, "THE LANES ARE OPEN", true)
+	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. No further chapter is built yet. Trade and jobs go on.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 
 
@@ -858,16 +860,36 @@ static func _course(ui, page: Node) -> void:
 	var game = ui.game
 	var row := _row(page)
 	for place in ui.data.ports:
-		if ui.data.linked(game.port, place):
+		if game.can_sail(game.port, place):
 			_pick(ui, row, Words.port(ui.data, place), "port_pick", place)
+	if game.lanes_open():
+		_text(page, "Farther away, over the lanes:")
+		var systems := _row(page)
+		for id in ui.data.systems:
+			if id != ui.data.system_of(game.port):
+				_pick(ui, systems, ui.data.systems[id].name, "route_system", id)
+		if ui.route_system != "" and ui.data.systems.has(ui.route_system):
+			var places := _row(page)
+			for place in ui.data.systems[ui.route_system].ports:
+				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
 	if _busy(ui, page):
 		return
 	var to: String = ui.port_pick
 	if to == "" or to == game.port:
 		_text(page, "Pick a destination.")
 		return
+	_text(page, "Reactant costs %d cr a day here; the tanks are topped up when the ship sets out." % ui.data.ports[game.port].fuel_per_day)
+	if not game.can_sail(game.port, to):
+		var path: Array = Routes.plan(game, to)
+		if path.is_empty():
+			_text(page, "There is no way to %s from here." % Words.port(ui.data, to))
+			return
+		var sum: Dictionary = Routes.summary(game, path)
+		_text(page, "Route to %s: %s. %d days, about %d cr in wages, reactant and docking." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
+		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
+		return
 	var days: int = ui.data.days_between(game.port, to)
-	_text(page, "%s: %d days, %d cr." % [Words.port(ui.data, to), days, _fare(game, to)])
+	_text(page, "%s: %d days, %d cr (wages, reactant and docking)." % [Words.port(ui.data, to), days, _fare(game, to)])
 	if Dive.near_sun(ui.data, game.port, to):
 		_text(page, "This way passes close to a sun: under there, listening learns nothing.")
 	if Jobs.intercepting(game, to):
@@ -975,7 +997,7 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:
-		if data.linked(game.port, place):
+		if game.can_sail(game.port, place):
 			cheapest = mini(cheapest, _fare(game, place))
 	for who in rules.sharks:
 		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]

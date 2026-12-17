@@ -238,6 +238,7 @@ func map_marks() -> void:
 
 	ui.start(6)                                      # a job across the lane is flagged on the lane head
 	ui.game.dive_in = 0
+	ui.game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	ui.act({"type": "accept", "job": "j31"})
 	ui.look_at("tab", "Map")
 	await process_frame
@@ -245,6 +246,7 @@ func map_marks() -> void:
 	check(view.marks().any(func(m): return m.port == "haven" and m.text.ends_with("over the lane")), "the job over the lane is flagged: %s" % [view.marks()])
 
 	ui.start(6)                                      # the other system's map, and the lane between
+	ui.game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	ui.game.port = "bulwark"
 	ui.game.voyage = {}
 	ui.look_at("tab", "Map")

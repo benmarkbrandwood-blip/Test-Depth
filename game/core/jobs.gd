@@ -22,6 +22,8 @@ static func offers(game) -> Array:
 			continue
 		if game.taken.has(entry.id) and game.day() - game.taken[entry.id] < renew:
 			continue
+		if not game.lanes_open() and data.system_of(entry.from_port) != data.system_of(entry.to_port):
+			continue
 		if entry.get("intercept", false) and not knows_drones(game):
 			continue
 		if entry.crates > Market.space(game) + Pods.lendable_room(game, entry) or Faults.blocks_job(game, entry):
@@ -65,7 +67,7 @@ static func accept(game, id: Variant) -> String:
 
 static func travel(game, to: Variant) -> String:
 	var data = game.data
-	if not to is String or not data.ports.has(to) or not data.linked(game.port, to):
+	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to):
 		return "no such journey"
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring

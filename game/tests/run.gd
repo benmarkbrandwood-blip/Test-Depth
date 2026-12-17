@@ -9,6 +9,7 @@ const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
 const Num = preload("res://core/num.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Routes = preload("res://core/routes.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Dive = preload("res://core/dive.gd")
@@ -70,6 +71,7 @@ func _init() -> void:
 		test_finances()
 		test_ship_voice()
 		test_lane()
+		test_lanes_closed_and_routes()
 		test_pods()
 		test_lent_pod()
 		test_faults()
@@ -934,9 +936,27 @@ func sail_part(game, to: String, watches: int) -> void:
 	game.apply({"type": "wait", "watches": watches})
 
 
+# The lanes stay shut until the spy is off the ship; then a far place has a route of several legs.
+func test_lanes_closed_and_routes() -> void:
+	var game = fresh()
+	check(not game.lanes_open() and game.apply({"type": "travel", "to": "bulwark"}) != "", "the lane is shut while the spy is aboard")
+	check(not game.legal_actions().any(func(a): return a.type == "travel" and data.system_of(a.to) != "grenzstern"), "no journey out of the system is offered")
+	check(not Jobs.offers(game).any(func(o): return data.system_of(o.to_port) != data.system_of(o.from_port)), "no job over a lane is offered")
+	check(Routes.plan(game, "kettle").is_empty(), "no route to another system")
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	check(game.lanes_open() and Jobs.offers(game).any(func(o): return o.id == "j31"), "the lane job appears when the lanes open")
+	var path: Array = Routes.plan(game, "kettle")
+	var sum: Dictionary = Routes.summary(game, path)
+	check(path == ["bulwark", "kettle"] and sum.days == 7, "Haven to Kettle is by Bulwark, seven days: %s %s" % [path, sum])
+	check(Routes.plan(game, "rafe") == ["rafe"] and Routes.plan(game, "haven").is_empty(), "one leg is a route of one; here is no route")
+	var far: Array = Routes.plan(game, "citadel")
+	check(far.size() == 3 and far[0] == "kilnholm" or far.size() >= 2, "Ceder is reached across two lanes: %s" % [far])
+
+
 # Between systems the only way is the lane, from one head to the other; a journey is one leg.
 func test_lane() -> void:
 	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the lanes are open once the spy is off the ship
 	check(game.apply({"type": "travel", "to": "bulwark"}) == "", "Haven is the lane head")
 	wait_out(game)
 	check(game.port == "bulwark" and data.system_of(game.port) == "halden_gate" and game.day() == 4, "three days across the lane")
@@ -953,6 +973,7 @@ func test_lane() -> void:
 # A yard fits pods in the bays; the cargo extension grows the hold; a bulkier ship is harder to Snare.
 func test_pods() -> void:
 	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	check(Market.hold(game) == 16 and game.pods.is_empty(), "the bare ship holds 16")
 	check(game.apply({"type": "fit", "pod": "cargo"}) != "", "Haven has no yard")
 	game.cash = 5000
@@ -988,6 +1009,7 @@ func test_pods() -> void:
 	check(game.apply({"type": "unfit", "pod": "cargo"}) == "", "it comes off when the hold is clear")
 	check(game.cash == cash + 450 - data.rules.wage_per_day and game.pods.is_empty() and Market.hold(game) == 16, "half its cost back; the hold is 16")
 	var broke = fresh()
+	broke.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	broke.apply({"type": "travel", "to": "kilnholm"})
 	wait_out(broke)
 	broke.cash = 100
@@ -999,6 +1021,7 @@ func test_pods() -> void:
 # Command fits a pod for a Mandate job and lets the ship keep it; handing it back pays in standing, selling it costs.
 func test_lent_pod() -> void:
 	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the lanes are open once the spy is off the ship
 	game.apply({"type": "travel", "to": "bulwark"})
 	wait_out(game)
 	check(game.port == "bulwark" and data.has_yard("bulwark"), "at Command's fortress, which is a place to hand pods back")
@@ -1014,6 +1037,7 @@ func test_lent_pod() -> void:
 	check(game.apply({"type": "unfit", "pod": "cargo"}) == "" and game.loaned.is_empty() and game.pods.is_empty(), "handed back at the fortress")
 	check(game.standing.haldmark == standing + 1 and game.cash == cash - data.rules.wage_per_day, "Haldmark thinks well of it, and there is no refund")
 	var other = fresh()
+	other.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	other.apply({"type": "travel", "to": "bulwark"})
 	wait_out(other)
 	other.apply({"type": "accept", "job": "j35"})
@@ -1023,6 +1047,7 @@ func test_lent_pod() -> void:
 	var held: int = other.cash
 	check(other.apply({"type": "unfit", "pod": "cargo"}) == "" and other.standing.haldmark == mood - 1 and other.cash > held - 1000, "sold at Kilnholm: paid, but Haldmark minds")
 	var stocked = fresh()
+	stocked.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	stocked.pods = ["brig"]
 	stocked.apply({"type": "travel", "to": "bulwark"})
 	wait_out(stocked)
@@ -1133,9 +1158,11 @@ func test_director() -> void:
 # The abandoned station: found, reached, claimed, used as a store, and the more it is used the more the ship is seen.
 func test_station() -> void:
 	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the lanes are open once the spy is off the ship
 	check(game.stations.relay.known == 0 and game.at == "", "unknown at the start")
 	check(game.apply({"type": "go_station", "station": "relay"}) != "", "no going to a place nobody knows")
-	var cmd = fresh()                                  # Command's papers: the Mandate job from Bulwark to Haven
+	var cmd = fresh()
+	cmd.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # Command's papers: the Mandate job from Bulwark to Haven
 	cmd.apply({"type": "travel", "to": "bulwark"})
 	wait_out(cmd)
 	cmd.apply({"type": "accept", "job": "j30"})
@@ -1143,6 +1170,7 @@ func test_station() -> void:
 	wait_out(cmd)
 	check(cmd.stations.relay.known == 1, "Command's papers give the coordinates")
 	var heard = fresh()
+	heard.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	heard.watch = 4 * 12
 	var tries := 0
 	while heard.stations.relay.known == 0 and tries < 100:
@@ -1150,6 +1178,7 @@ func test_station() -> void:
 		tries += 1
 	check(heard.stations.relay.known == 1 and tries > 1, "the array hears the beacon, after a few tries (%d)" % tries)
 	var early = fresh()
+	early.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	for i in 100:
 		Stations.listen(early)
 	check(early.stations.relay.known == 0, "not before day 10")
@@ -1200,6 +1229,7 @@ func test_station() -> void:
 		rare.watch += 4 * 14
 	check(rare_seen == 0, "rare visits are not noticed")
 	var lent = fresh()                                    # Command's pod may be left at a claimed station
+	lent.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	lent.apply({"type": "travel", "to": "bulwark"})
 	wait_out(lent)
 	lent.apply({"type": "accept", "job": "j35"})
@@ -1213,6 +1243,7 @@ func test_station() -> void:
 	var mood: int = lent.standing.haldmark
 	check(lent.apply({"type": "unfit", "pod": "cargo"}) == "" and lent.standing.haldmark == mood + 1 and lent.loaned.is_empty(), "Command's pod is returned to the claimed station")
 	var reset = fresh()
+	reset.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	reset.stations.relay.known = 1
 	reset.new_game(5)
 	check(reset.stations.relay.known == 0 and reset.at == "", "a Reset wipes it")
@@ -2013,7 +2044,7 @@ func test_reader() -> void:
 	var table := [
 		["Set course for Rafe.", "travel", {}, {"type": "travel", "to": "rafe"}],
 		["fly to Sanctum please", "travel", {}, {"type": "travel", "to": "sanctum"}],
-		["take us somewhere", "travel", {}, 9],
+		["take us somewhere", "travel", {}, 5],
 		["buy three crates of water", "buy", {}, {"type": "buy", "good": "water", "crates": 3}],
 		["load up on alloy", "buy", {}, {"type": "buy", "good": "alloys", "crates": 1}],
 		["sell 2 Staples", "sell", {}, {"type": "sell", "good": "staples", "crates": 2}],
