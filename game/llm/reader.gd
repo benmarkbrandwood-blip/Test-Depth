@@ -255,7 +255,7 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 		"travel":
 			var places: Array = _ports(data, said)
 			if places.is_empty():
-				places = data.ports.keys().filter(func(p): return p != game.port)
+				places = data.ports.keys().filter(func(p): return data.linked(game.port, p))
 			return places.map(func(p): return {"type": "travel", "to": p})
 		"wait":
 			var watches := 1

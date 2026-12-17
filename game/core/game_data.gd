@@ -48,6 +48,7 @@ func load_from(dir: String) -> bool:
 	replacements = _by_id(raw.replacements, "replacements")
 	_travel = {}
 	_read_home(systems.values()[0])
+	_read_legs()
 	_check()
 	_read_map()
 	return errors.is_empty()
@@ -66,9 +67,27 @@ func _read_home(home: Dictionary) -> void:
 			rules[key] = home[key]
 		else:
 			errors.append("system %s: missing %s" % [home.get("id", "?"), key])
-	for leg in home.get("legs", []):
-		_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
-		_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
+
+
+# Every system's legs (any two of its places) and its lanes (from one of its lane heads to a place in another system).
+# A journey is one leg: between systems the only way is a lane.
+func _read_legs() -> void:
+	for system in systems.values():
+		for leg in system.get("legs", []) + system.get("lanes", []):
+			_travel["%s>%s" % [leg[0], leg[1]]] = leg[2]
+			_travel["%s>%s" % [leg[1], leg[0]]] = leg[2]
+
+
+func system_of(port: String) -> String:
+	for system in systems.values():
+		if port in system.ports:
+			return system.id
+	return ""
+
+
+# Is there a single journey between two places?
+func linked(a: String, b: String) -> bool:
+	return a != b and days_between(a, b) > 0
 
 
 func _read_map() -> void:
@@ -118,9 +137,13 @@ func _check() -> void:
 	for port in ports:
 		if not port in placed:
 			errors.append("port %s is in no system" % port)
+	for system in systems.values():
+		for lane in system.get("lanes", []):
+			if lane.size() != 3 or not ports.has(lane[0]) or not ports.has(lane[1]) or system_of(lane[0]) == system_of(lane[1]) or lane[2] < 1:
+				errors.append("system %s: a lane must join two places of different systems, with days" % system.id)
 	for a in ports:
 		for b in ports:
-			if a != b and days_between(a, b) <= 0:
+			if a != b and system_of(a) == system_of(b) and days_between(a, b) <= 0:
 				errors.append("no travel time %s to %s" % [a, b])
 		for table in ["buy", "sell"]:
 			for good in goods:

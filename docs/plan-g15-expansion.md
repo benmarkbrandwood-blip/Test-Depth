@@ -21,7 +21,7 @@
 | E1 | The modular ship: written spec, picture plan, room text | SPEC, then pictures | pictures need a yes | **spec written** |
 | E2 | World builder and validator in `tools/world/` (real system data) | TOOL, no game code | none | to do |
 | E3 | Grenzstern's other data moved out of code (travel, rules names) | DATA | after E0 | to do |
-| E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | **after playtest** | waiting |
+| E4 | Halden Gate by hand, then rerun the money simulator | DATA + TOOL | after playtest (done) | **in progress** |
 | E5 | Pods, bays, the asteroid store; ship faults in a job director | PLAY | **after playtest** | waiting |
 | E6 | Systems S2 to S12 as data, from the builder | DATA | after E4 | waiting |
 | E7 | Standing and Notoriety, trade and war states, supply check | PLAY | after E5 | waiting |
@@ -157,11 +157,19 @@ Modelled on `tools/money-sim/`: a design tool, not game code.
 
 ---
 
-## E4: Halden Gate by hand, rerun the money simulation (AFTER PLAYTEST)
+## E4: Halden Gate by hand, rerun the money simulation
 
-- [ ] Add the second system by hand (design section 8, S1 Halden Gate: Haldmark, a fortress and yard, Mandate jobs, refugees).
-- [ ] Add its lane to Grenzstern and the first "system" level on the map (design section 13: cluster, system, location).
-- [ ] Rerun `tools/money-sim` with two systems; check the early-cash result (jobs-only players were in debt in 16% of runs).
+Started 2026-12-17, after the operator's playtest and go-ahead.
+
+**Travel rule (decided here; follows design 3.4 and the accepted O8 "no route planning across systems yet"):** a journey is one leg. Inside a system any two places are linked, as now. Between systems the only link is the **lane**, from one lane head to the other (Haven to Halden's fortress, 3 days). To go to Halden Gate the player travels to Haven, then takes the lane: two journeys, each with its own cost and chances. The game offers a journey only where a leg exists. A pair with no leg is not an error between systems.
+
+**Halden Gate (S1) is TRAPPIST-1** in the real-system list: seven rocky planets inside 0.062 AU. Three places (design 8.2): a fortress (L19), a yard (L9) and a refugee camp (L21). Sovereign Haldmark, so a new trade faction `haldmark`; jobs there are Mandate jobs. Day counts come from the real orbits, checked against the archive first (`tools/world/sources.md` lists TRAPPIST-1 as from memory).
+
+**Order of work, one commit each after the tests pass:**
+- [x] **E4a. Many systems in the loader (built 2026-12-17; tests pass, golden saves unchanged).** Legs and lanes read from every system; the pair check is per system; travel is offered only along legs. Grenzstern-only data: the golden saves and replays must come out byte-identical.
+- [ ] **E4b. Halden Gate data.** Three ports with prices for all ten goods, jobs from each, faction `haldmark` (save version 13, and the operator's own `save-1.json` must still load). The market's "usual price" average must be per system, and no loop over ports may draw from the random generator for ports outside the ship's system, or every old game changes. Dry-run the validator on a scratch copy first.
+- [ ] **E4c. The system level on the map.** A map for the system the ship is in, with the lane head marked and a way to cross it. Ports with no picture use a stated fallback until E10.
+- [ ] **E4d. Rerun `tools/money-sim` with two systems** (jobs-only players were in debt in 16% of runs).
 - [ ] New credits lines if anything new is used.
 
 ---

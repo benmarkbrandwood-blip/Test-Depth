@@ -734,7 +734,7 @@ static func _course(ui, page: Node) -> void:
 	var game = ui.game
 	var row := _row(page)
 	for place in ui.data.ports:
-		if place != game.port:
+		if ui.data.linked(game.port, place):
 			_pick(ui, row, Words.port(ui.data, place), "port_pick", place)
 	if _busy(ui, page):
 		return
@@ -851,7 +851,7 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:
-		if place != game.port:
+		if data.linked(game.port, place):
 			cheapest = mini(cheapest, _fare(game, place))
 	for who in rules.sharks:
 		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]

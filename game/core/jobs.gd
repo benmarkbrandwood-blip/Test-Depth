@@ -61,7 +61,7 @@ static func accept(game, id: Variant) -> String:
 
 static func travel(game, to: Variant) -> String:
 	var data = game.data
-	if not to is String or not data.ports.has(to) or to == game.port:
+	if not to is String or not data.ports.has(to) or not data.linked(game.port, to):
 		return "no such journey"
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring

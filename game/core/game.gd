@@ -161,7 +161,7 @@ func _moves() -> Array:
 	if not voyage.is_empty():      # under way: nothing but the passing watches, for now
 		return out
 	for place in data.ports:
-		if place != port:
+		if data.linked(port, place):
 			out.append({"type": "travel", "to": place})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})
