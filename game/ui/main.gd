@@ -305,6 +305,8 @@ func tabs() -> Array:
 	var out: Array = TABS.duplicate()
 	if game != null and game.voyage.is_empty() and data.has_yard(game.port):
 		out.insert(1, "Shipyard")        # only where there is a yard
+	if game != null and game.at != "" and game.voyage.is_empty():
+		out.insert(1, "Station")
 	return (["Helm"] if game != null and not game.dive.is_empty() else []) + out
 
 

@@ -15,6 +15,7 @@ const Dive = preload("res://core/dive.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
+const Stations = preload("res://core/stations.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -73,6 +74,7 @@ func _init() -> void:
 		test_lent_pod()
 		test_faults()
 		test_director()
+		test_station()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -1126,6 +1128,94 @@ func test_director() -> void:
 	check(Director.first_day(spy) > spy.case.incidents[-1].report_day, "not before the last sabotage is reported")
 	spy.chapter = {"outcome": "x", "spy": "rauth", "day": 1, "reason": "", "wrong": 0, "hired": 0, "cash": 0, "owed": 0, "morale": 0}
 	check(Director.first_day(spy) == 6, "once the spy chapter is closed, from day 6")
+
+
+# The abandoned station: found, reached, claimed, used as a store, and the more it is used the more the ship is seen.
+func test_station() -> void:
+	var game = fresh()
+	check(game.stations.relay.known == 0 and game.at == "", "unknown at the start")
+	check(game.apply({"type": "go_station", "station": "relay"}) != "", "no going to a place nobody knows")
+	var cmd = fresh()                                  # Command's papers: the Mandate job from Bulwark to Haven
+	cmd.apply({"type": "travel", "to": "bulwark"})
+	wait_out(cmd)
+	cmd.apply({"type": "accept", "job": "j30"})
+	cmd.apply({"type": "travel", "to": "haven"})
+	wait_out(cmd)
+	check(cmd.stations.relay.known == 1, "Command's papers give the coordinates")
+	var heard = fresh()
+	heard.watch = 4 * 12
+	var tries := 0
+	while heard.stations.relay.known == 0 and tries < 100:
+		Stations.listen(heard)
+		tries += 1
+	check(heard.stations.relay.known == 1 and tries > 1, "the array hears the beacon, after a few tries (%d)" % tries)
+	var early = fresh()
+	for i in 100:
+		Stations.listen(early)
+	check(early.stations.relay.known == 0, "not before day 10")
+	game.stations.relay.known = 1
+	game.cargo = {"staples": 5}
+	game.cargo_cost = {"staples": 100}
+	var cash: int = game.cash
+	check(game.apply({"type": "go_station", "station": "relay"}) == "" and game.cash < cash, "it costs to go")
+	check(game.apply({"type": "buy", "good": "water", "crates": 1}) != "", "on the way")
+	wait_out(game)
+	check(game.at == "relay" and game.day() == 3 and game.stations.relay.traffic == 1, "two days out, and a visit counted")
+	check(game.apply({"type": "buy", "good": "water", "crates": 1}) != "" and game.apply({"type": "travel", "to": "rafe"}) != "", "at a station only its own business")
+	check(game.apply({"type": "stash", "good": "staples", "crates": 2}) != "", "not before it is claimed")
+	var rolls := 0
+	while game.stations.relay.claimed == 0 and rolls < 40:
+		check(game.apply({"type": "claim"}) == "", "a claim is tried")
+		wait_out(game)
+		rolls += 1
+	check(game.stations.relay.claimed == 1, "in the end the lock gives")
+	check(game.apply({"type": "stash", "good": "staples", "crates": 3}) == "" and game.cargo.staples == 2 and game.stations.relay.stock.staples == 3, "three crates stored")
+	check(game.stations.relay.cost.staples == 60 and game.cargo_cost.staples == 40, "with their share of the price")
+	check(game.apply({"type": "stash", "good": "staples", "crates": 99}) == "" and Stations.stored(game, "relay") == 5, "no more than the cargo")
+	var saved: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(saved.game != null and saved.game.at == "relay" and saved.game.stations.relay.stock == game.stations.relay.stock, "the store survives a save")
+	check(game.apply({"type": "fetch", "good": "staples", "crates": 4}) == "" and game.cargo.staples == 4 and game.stations.relay.stock.staples == 1, "crates come out again")
+	check(game.apply({"type": "leave"}) == "" and game.at == "", "leave")
+	wait_out(game)
+	check(game.port == "haven" and game.voyage.is_empty() and game.apply({"type": "buy", "good": "water", "crates": 1}) == "", "back at port, trade again")
+	var seen_at: Array = []
+	for visit in 4:                                      # too often as a base: seen
+		game.apply({"type": "go_station", "station": "relay"})
+		wait_out(game)
+		if game.events.any(func(e): return e.kind == "station_seen"):
+			seen_at.append(visit)
+		game.apply({"type": "leave"})
+		wait_out(game)
+	check(seen_at.size() >= 1 and not 0 in seen_at and game.stations.relay.traffic > 2, "visiting often gets the ship seen: %s" % [seen_at])
+	var rare = fresh()                                    # visits spread over weeks are not
+	rare.stations.relay.known = 1
+	var rare_seen := 0
+	for visit in 4:
+		rare.apply({"type": "go_station", "station": "relay"})
+		wait_out(rare)
+		if rare.events.any(func(e): return e.kind == "station_seen"):
+			rare_seen += 1
+		rare.apply({"type": "leave"})
+		wait_out(rare)
+		rare.watch += 4 * 14
+	check(rare_seen == 0, "rare visits are not noticed")
+	var lent = fresh()                                    # Command's pod may be left at a claimed station
+	lent.apply({"type": "travel", "to": "bulwark"})
+	wait_out(lent)
+	lent.apply({"type": "accept", "job": "j35"})
+	lent.job = {}
+	lent.apply({"type": "travel", "to": "haven"})
+	wait_out(lent)
+	lent.stations.relay.known = 1
+	lent.stations.relay.claimed = 1
+	lent.apply({"type": "go_station", "station": "relay"})
+	wait_out(lent)
+	var mood: int = lent.standing.haldmark
+	check(lent.apply({"type": "unfit", "pod": "cargo"}) == "" and lent.standing.haldmark == mood + 1 and lent.loaned.is_empty(), "Command's pod is returned to the claimed station")
+	var reset = fresh()
+	reset.stations.relay.known = 1
+	reset.new_game(5)
+	check(reset.stations.relay.known == 0 and reset.at == "", "a Reset wipes it")
 
 
 func test_sun_and_pursuit() -> void:

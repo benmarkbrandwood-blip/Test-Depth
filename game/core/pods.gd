@@ -4,6 +4,7 @@ extends RefCounted
 
 const Money = preload("money.gd")
 const Market = preload("market.gd")
+const Stations = preload("stations.gd")
 
 
 static func hold(game) -> int:
@@ -71,17 +72,17 @@ static func refund(game, id: String) -> int:
 
 # Command's pod goes back at one of Command's own places.
 static func is_return_place_after(game) -> bool:
-	return game.port in game.data.rules.command_return_at
+	return game.port in game.data.rules.command_return_at and game.at == "" or Stations.takes_pods(game)
 
 
 static func is_return_place(game, id: String) -> bool:
-	return id in game.loaned and game.port in game.data.rules.command_return_at
+	return id in game.loaned and (game.port in game.data.rules.command_return_at and game.at == "" or Stations.takes_pods(game))
 
 
 static func can_unfit(game, id: String) -> String:
 	if not id in game.pods:
 		return "that pod is not fitted"
-	if not game.port in game.data.pods[id].yards and not is_return_place(game, id):
+	if not (game.port in game.data.pods[id].yards and game.at == "") and not is_return_place(game, id):
 		return "this yard does not take that off"
 	if not game.voyage.is_empty():
 		return "the ship is under way"

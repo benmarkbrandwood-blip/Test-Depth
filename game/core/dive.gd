@@ -4,6 +4,7 @@ extends RefCounted
 const Money = preload("money.gd")
 const Jobs = preload("jobs.gd")
 const Faults = preload("faults.gd")
+const Stations = preload("stations.gd")
 
 
 static func start(game, intercept := false) -> void:
@@ -91,6 +92,8 @@ static func give(game, name: Variant) -> String:
 	game.dive.turn += 1
 	if name == "active" or (name == "listen" and not game.dive.has("sun") and not Faults.has_effect(game, "array_weak")):
 		game.dive.known = 1
+		if name == "listen":
+			Stations.listen(game)
 	game.events.append({"kind": "swept" if swept else "silence", "search": game.dive.search, "heat": game.dive.heat})
 	if first:
 		game.events.append({"kind": "drone_heard"})

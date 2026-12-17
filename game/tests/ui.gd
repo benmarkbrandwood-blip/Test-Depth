@@ -727,6 +727,41 @@ func shipyard() -> void:
 	ui.game.held = {}
 
 
+# The abandoned station: a button at Haven once it is known, a Station tab while there, and a way out.
+func station() -> void:
+	ui.start(5)
+	ui.game.dive_in = 0
+	ui.game.director.asked = 99999
+	await process_frame
+	ui.look_at("tab", "Dock")
+	await process_frame
+	check(not _on_screen(ui, "Old relay station"), "unknown, it is not on the Dock page")
+	ui.game.stations.relay.known = 1
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "Old relay station: 2 days out of the way") and _on_screen(ui, "Go to the old relay station"), "known, it is offered at Haven")
+	ui.act({"type": "go_station", "station": "relay"})
+	await process_frame
+	check(_on_screen(ui, "To the old relay station"), "the top bar says where the ship is going")
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	check("Station" in ui.tabs() and ui.game.at == "relay", "the Station tab appears there")
+	ui.look_at("tab", "Station")
+	await process_frame
+	check(_on_screen(ui, "Claim the old relay station") and _on_screen(ui, "Leave the station") and _on_screen(ui, "At the old relay station"), "claim or leave")
+	ui.look_at("tab", "Dock")
+	await process_frame
+	check(_on_screen(ui, "Use the Station tab"), "the Dock page says to use it")
+	ui.game.stations.relay.claimed = 1
+	ui.game.cargo = {"staples": 2}
+	ui.game.cargo_cost = {"staples": 40}
+	ui.look_at("tab", "Station")
+	await process_frame
+	check(_on_screen(ui, "Store 2 ") and _on_screen(ui, "Yours as a store: 0 of 12"), "once claimed, goods can be stored")
+	ui.act({"type": "leave"})
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	check(not "Station" in ui.tabs() and ui.game.port == "haven", "and left again")
+
+
 func typed_orders() -> void:
 	var warmed: int = stub.warmed
 	ui.start(3)
@@ -1121,6 +1156,7 @@ func _run() -> void:
 	await life()
 	await pictures()
 	await shipyard()
+	await station()
 	await departures()
 	await boarding()
 	music()

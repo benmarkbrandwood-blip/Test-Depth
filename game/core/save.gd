@@ -7,8 +7,8 @@ const Num = preload("num.gd")
 const VERSION := 14
 const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director"]
-const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
+const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
 
 
 static func to_text(game) -> String:
@@ -37,6 +37,8 @@ static func to_text(game) -> String:
 		"visit": game.visit,
 		"faults": game.faults,
 		"director": game.director,
+		"stations": game.stations,
+		"at": game.at,
 		"pods": game.pods,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -78,6 +80,14 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged")
 	if state.get("fault") is Dictionary and not state.has("faults"):     # before the fault records: only the recycler
 		state["faults"] = {"recycler": state.fault}
+	if not state.has("stations"):                                      # before the stations: none known
+		state["stations"] = {}
+	if not state.has("at"):
+		state["at"] = ""
+	if state.stations is Dictionary:
+		for id in data.stations:
+			if not state.stations.has(id):
+				state.stations[id] = {"known": 0, "claimed": 0, "stock": {}, "cost": {}, "traffic": 0, "last": 0}
 	if not state.has("director"):                                       # before the director: it starts from today
 		state["director"] = {"asked": 1 + int(state.get("watch", 0)) / 4, "omen": "", "due": 0, "last": 0}
 	if state.get("faults") is Dictionary:
@@ -85,7 +95,7 @@ static func from_text(text: String, data) -> Dictionary:
 			if not state.faults.has(id):
 				state.faults[id] = {"broken": 0, "patched": 0, "in": 0}
 	for key in TABLES:
-		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from"], "director": ["omen"]}.get(key, [])
+		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station"], "director": ["omen"]}.get(key, [])
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
 			return _refuse("the save file is damaged: " + key)
 	if not state.get("notes") is Array or not state.notes.all(func(n): return _good_note(n, data)):
@@ -211,6 +221,9 @@ static func _bad_trade(state: Dictionary, data) -> String:
 			return "debts"
 	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]):
 		return "visit"
+	if not state.at is String or not (state.at == "" or state.stations.has(state.at)) or state.stations.keys().any(func(id): return not data.stations.has(id)) \
+			or state.stations.values().any(func(s): return not s.has_all(["known", "claimed", "stock", "cost", "traffic", "last"]) or s.stock.keys().any(func(g): return not data.goods.has(g) or not s.cost.has(g))):
+		return "stations"
 	if not state.director.has_all(["asked", "omen", "due", "last"]) or not (state.director.omen == "" or data.faults.has(state.director.omen)):
 		return "director"
 	for id in state.faults:

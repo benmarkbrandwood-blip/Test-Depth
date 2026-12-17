@@ -7,6 +7,7 @@ const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
 const Faults = preload("faults.gd")
+const Stations = preload("stations.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -123,7 +124,11 @@ static func arrive(game) -> void:
 	var data = game.data
 	var to: String = game.voyage.to
 	var adrift: bool = game.voyage.get("from", "") == "wreck"
+	var station: String = game.voyage.get("station", "")
 	game.voyage = {}
+	if station != "":            # the way out to a station ends there, not at a port
+		Stations.arrive(game, station)
+		return
 	if adrift:                   # first docking: nothing has had time to wear or fall due
 		game.events.append({"kind": "arrived", "at": to})
 		Market.look(game)
@@ -147,6 +152,8 @@ static func arrive(game) -> void:
 			if game.delivered[entry.from_port] % 2 == 0:
 				game.change_standing({data.ports[entry.from_port].faction: 1})
 			game.job = {}
+			if entry.has("reveals"):
+				Stations.tell(game, entry.reveals, "told")
 	Ship.missed_treats(game)
 	Ship.accident(game)
 	Money.overdue(game)

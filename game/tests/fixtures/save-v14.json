@@ -1,5 +1,6 @@
 {
 	"accused": [],
+	"at": "",
 	"bought_day": {},
 	"bought_n": {},
 	"cargo": {},
@@ -195,6 +196,16 @@
 		"haldmark": 0,
 		"syndicates": 0,
 		"union": 0
+	},
+	"stations": {
+		"relay": {
+			"claimed": 0,
+			"cost": {},
+			"known": 0,
+			"last": 0,
+			"stock": {},
+			"traffic": 0
+		}
 	},
 	"taken": {},
 	"trust": {

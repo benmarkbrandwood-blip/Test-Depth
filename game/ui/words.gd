@@ -123,6 +123,16 @@ static func action(game, a: Dictionary) -> String:
 			return "Roll the debts over"
 		"treat":
 			return "Give the crew a night on the town"
+		"go_station":
+			return "Go to the %s (%d days out)" % [data.stations[a.station].name.to_lower(), data.stations[a.station].days]
+		"claim":
+			return "Claim the %s (a die roll)" % data.stations[game.at].name.to_lower()
+		"stash":
+			return "Store %d %s" % [a.crates, good(data, a.good)]
+		"fetch":
+			return "Take out %d %s" % [a.crates, good(data, a.good)]
+		"leave":
+			return "Leave the station"
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
 		"unfit":
@@ -284,6 +294,24 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The recycler is patched. It will not last."
 		"repaired":
 			return "The recycler is repaired."
+		"station_found":
+			return data.stations[e.station].told if e.how == "told" else data.stations[e.station].heard
+		"departed_station":
+			return "You set course for the %s, %d days out of the way." % [data.stations[e.station].name.to_lower(), e.days]
+		"arrived_station":
+			return data.stations[e.station].arrived
+		"station_seen":
+			return data.stations[e.station].seen
+		"station_claimed":
+			return data.stations[e.station].claimed
+		"station_claim_failed":
+			return data.stations[e.station].claim_failed
+		"stashed":
+			return "%d crates of %s go into the store." % [e.crates, good(data, e.good)]
+		"fetched":
+			return "%d crates of %s come out of the store." % [e.crates, good(data, e.good)]
+		"left_station":
+			return "You leave the %s behind and head back to port." % data.stations[e.station].name.to_lower()
 		"fault_omen":
 			return data.faults[e.fault].text.omen
 		"fault_started":

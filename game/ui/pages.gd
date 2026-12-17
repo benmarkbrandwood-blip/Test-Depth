@@ -11,6 +11,7 @@ const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
+const Stations = preload("res://core/stations.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const VoyageView = preload("voyage_view.gd")
@@ -201,6 +202,12 @@ static func top_bar(ui, box: Node) -> void:
 	var where: String = Words.port(ui.data, game.port)
 	if adrift(game):
 		where = "Out from the wrecked station, reaching %s %s" % [where, Words.watch(game.voyage.arrive)]
+	elif game.at != "" and game.voyage.is_empty():
+		where = "At the %s" % ui.data.stations[game.at].name.to_lower()
+	elif game.voyage.has("station"):
+		where = "To the %s, arriving %s" % [ui.data.stations[game.voyage.station].name.to_lower(), Words.watch(game.voyage.arrive)]
+	elif not game.voyage.is_empty() and game.voyage.has("back"):
+		where = "Back to %s, arriving %s" % [where, Words.watch(game.voyage.arrive)]
 	elif not game.voyage.is_empty():
 		where = ("Held at %s until %s" % [where, Words.watch(game.voyage.arrive)]) if game.voyage.to == game.port \
 			else "To %s, arriving %s" % [Words.port(ui.data, game.voyage.to), Words.watch(game.voyage.arrive)]
@@ -284,6 +291,7 @@ static func build(ui, page: Node) -> void:
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
 		"Shipyard": _shipyard(ui, page)
+		"Station": _station(ui, page)
 		"Jobs": _jobs(ui, page)
 		"Map": _map(ui, page)
 		"Market": _market(ui, page)
@@ -297,7 +305,9 @@ static func build(ui, page: Node) -> void:
 
 # Says why nothing can be done here now, if so.
 static func _busy(ui, page: Node) -> bool:
-	if not ui.game.deciding.is_empty():
+	if ui.game.at != "":
+		_text(page, "The ship is at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
+	elif not ui.game.deciding.is_empty():
 		_text(page, "Settle the choice on the Dock page first.")
 	elif not ui.game.voyage.is_empty():
 		_text(page, "Not possible until the ship has docked and you are on your feet.")
@@ -366,6 +376,35 @@ static func _port(ui, page: Node) -> void:
 			_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
 	if data.has_yard(game.port):
 		_text(page, "There is a shipyard here: see the Shipyard tab.")
+	for id in data.stations:
+		if game.stations[id].known == 1 and game.port == data.stations[id].from and game.voyage.is_empty():
+			_text(page, "%s: %d days out of the way. %s" % [data.stations[id].name, data.stations[id].days, "Yours as a store." if game.stations[id].claimed == 1 else "Not yet claimed."], true)
+			_chip(ui, _row(page), Words.action(game, {"type": "go_station", "station": id}), {"type": "go_station", "station": id})
+
+
+# At an abandoned station: claim it, then use it as a store. It is not a port: no market and no jobs.
+static func _station(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var id: String = game.at
+	var station: Dictionary = data.stations[id]
+	var state: Dictionary = game.stations[id]
+	_text(page, station.name, true)
+	_picture(page, "places/wreck", 220)
+	if state.claimed == 0:
+		_text(page, "Dark and cold, its docking ring still sound. Nobody has claimed it. Claiming it is a die roll (a %d or better; a miserable crew rolls worse). Failing costs a day and is seen." % station.claim_roll)
+		_chip(ui, _row(page), Words.action(game, {"type": "claim"}), {"type": "claim"})
+	else:
+		_text(page, "Yours as a store: %d of %d crates in it. Nothing is stolen here. The more often you come, the more ships learn of it." % [Stations.stored(game, id), station.capacity])
+		for good in game.cargo:
+			_chip(ui, _row(page), Words.action(game, {"type": "stash", "good": good, "crates": game.cargo[good]}), {"type": "stash", "good": good, "crates": game.cargo[good]})
+		for good in state.stock:
+			_chip(ui, _row(page), Words.action(game, {"type": "fetch", "good": good, "crates": state.stock[good]}), {"type": "fetch", "good": good, "crates": state.stock[good]})
+		for pod in game.pods:
+			if Pods.can_unfit(game, pod) == "" and pod in game.loaned:
+				_chip(ui, _row(page), Words.action(game, {"type": "unfit", "pod": pod}), {"type": "unfit", "pod": pod})
+	_text(page, "Seen here lately: %d (more than %d gets you hunted)." % [state.traffic, station.traffic_free])
+	_chip(ui, _row(page), "Leave the station", {"type": "leave"})
 
 
 # Where a yard works on the ship: the recycler is repaired properly, and pods are fitted and taken off.

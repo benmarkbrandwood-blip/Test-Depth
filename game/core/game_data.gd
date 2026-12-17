@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -16,6 +16,7 @@ var ship_voice: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
 var spy_case: Dictionary = {}
+var stations: Dictionary = {}       # id -> abandoned station: found, claimed, used as a store
 var faults: Dictionary = {}         # id -> ship fault: what it does and how it is fixed
 var pods: Dictionary = {}           # id -> pod: what a yard can fit
 var replacements: Dictionary = {}   # crew id -> {candidates}
@@ -45,6 +46,7 @@ func load_from(dir: String) -> bool:
 	crew = _by_id(raw.crew, "crew")
 	pods = _by_id(raw.pods, "pods")
 	faults = _by_id(raw.faults, "faults")
+	stations = _by_id(raw.stations, "stations")
 	rules = raw.rules
 	spy_case = raw.spy_case
 	life = raw.life
@@ -163,6 +165,14 @@ func _check() -> void:
 		for lane in system.get("lanes", []):
 			if lane.size() != 3 or not ports.has(lane[0]) or not ports.has(lane[1]) or system_of(lane[0]) == system_of(lane[1]) or lane[2] < 1:
 				errors.append("system %s: a lane must join two places of different systems, with days" % system.id)
+	for station in stations.values():
+		if not station.has_all(["name", "system", "from", "days", "capacity", "claim_roll", "told", "heard", "arrived", "claimed", "claim_failed", "seen", "traffic_free", "traffic_decay_days"]):
+			errors.append("station %s: missing a field" % station.id)
+		elif not systems.has(station.system) or not ports.has(station.from) or station.days < 1 or station.capacity < 1:
+			errors.append("station %s: unknown system or port, or no days or room" % station.id)
+	for job in jobs.values():
+		if job.has("reveals") and not stations.has(job.reveals):
+			errors.append("job %s reveals an unknown station" % job.id)
 	if not faults.has("recycler"):
 		errors.append("faults: the recycler is the first fault")
 	for fault in faults.values():

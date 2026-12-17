@@ -14,6 +14,7 @@ const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
+const Stations = preload("stations.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -58,6 +59,8 @@ var seen: Dictionary = {}         # port -> good -> what it paid when the ship w
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
+var stations: Dictionary = {}     # abandoned stations: id -> {known, claimed, stock, cost, traffic, last}
+var at: String = ""               # the station the ship is docked at, or ""
 var director: Dictionary = {}     # the director: {asked (the last day it was asked), omen (a fault about to begin), due, last}
 var events: Array = []            # what the last action caused, for the screens; not saved
 var rng = Rng.new()
@@ -121,6 +124,10 @@ func new_game(new_seed: int) -> void:
 	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
 	Faults.start_wear(self)
 	director = Director.blank(day())
+	stations = {}
+	for id in data.stations:
+		stations[id] = Stations.blank()
+	at = ""
 	case = SpyCase.generate(data, game_seed)
 	if data.rules.start_adrift:      # out from the wrecked station: nothing to trade with until Haven
 		voyage = {"to": port, "arrive": data.rules.adrift_watches, "from": "wreck", "left": 0}
@@ -130,6 +137,11 @@ func new_game(new_seed: int) -> void:
 
 static func new_visit() -> Dictionary:
 	return {"sold": {}, "borrowed": {}, "repaid": {}, "extra_treat": 0, "rolled": 0}
+
+
+# The hunters grow more interested; enough of it brings one to the next journey.
+func pursue() -> void:
+	Dive.pursue(self)
 
 
 # A die roll. A miserable crew does everything worse.
@@ -169,6 +181,22 @@ func _moves() -> Array:
 	out.append({"type": "wait", "watches": 1})
 	if not voyage.is_empty():      # under way: nothing but the passing watches, for now
 		return out
+	if at != "":                   # at a station: only its own business
+		out.append({"type": "leave"})
+		if stations[at].claimed == 0:
+			out.append({"type": "claim"})
+		else:
+			for good in cargo:
+				out.append({"type": "stash", "good": good, "crates": 1})
+			for good in stations[at].stock:
+				out.append({"type": "fetch", "good": good, "crates": 1})
+			for id in pods:
+				if Pods.can_unfit(self, id) == "":
+					out.append({"type": "unfit", "pod": id})
+		return out
+	for id in data.stations:
+		if Stations.can_go(self, id) == "":
+			out.append({"type": "go_station", "station": id})
 	for place in data.ports:
 		if data.linked(port, place):
 			out.append({"type": "travel", "to": place})
@@ -215,6 +243,8 @@ func apply(action: Dictionary) -> String:
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
+	if not looking and at != "" and not action.get("type") in Stations.AT:
+		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
 	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order"]:
 		return "the ship is still in transit"
 	var why := ""
@@ -269,6 +299,16 @@ func apply(action: Dictionary) -> String:
 			why = Money.rollover(self)
 		"treat":
 			why = Ship.treat(self)
+		"go_station":
+			why = Stations.go(self, action.get("station"))
+		"claim":
+			why = Stations.claim(self)
+		"stash":
+			why = Stations.stash(self, action.get("good"), action.get("crates"))
+		"fetch":
+			why = Stations.fetch(self, action.get("good"), action.get("crates"))
+		"leave":
+			why = Stations.leave(self)
 		"fit":
 			why = Pods.fit(self, action.get("pod"))
 		"unfit":

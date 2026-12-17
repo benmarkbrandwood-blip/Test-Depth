@@ -1,0 +1,10 @@
+[
+ {"id": "relay", "name": "Old relay station", "system": "grenzstern", "from": "haven", "days": 2, "capacity": 12, "claim_roll": 4,
+  "told": "Command's papers end with a set of coordinates: an old Haldmark relay station, abandoned, two days off the lane out of Haven. Nobody has claimed it.",
+  "heard": "The Signals Room catches a beacon, very faint and very old, from the direction of the asteroid field: a relay station, still sending to nobody.",
+  "arrived": "The old relay station tumbles slowly among the rocks, dark and cold, its docking ring still sound.",
+  "claimed": "The crew cut the lock and restore a little power. The old relay station is yours to use as a store.",
+  "claim_failed": "The lock will not give. A day is lost, and the cutting torch is seen from far off.",
+  "seen": "Ships remember where you went and how often. The hunters' interest grows.",
+  "traffic_free": 2, "traffic_decay_days": 6}
+]
