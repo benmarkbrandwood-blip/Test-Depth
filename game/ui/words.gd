@@ -133,9 +133,9 @@ static func action(game, a: Dictionary) -> String:
 				return "Sell the %s (%d cr, but Haldmark will mind)" % [name, data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 			return "Take off the %s (%d cr back)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 		"patch":
-			return "Patch the recycler"
+			return "Patch the %s (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].patch.cost]
 		"repair":
-			return "Repair the recycler"
+			return "Repair the %s properly (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].repair.cost]
 		"accuse":
 			return "Accuse %s (no going back)" % crew(data, a.person)
 		"hire":
@@ -284,6 +284,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The recycler is patched. It will not last."
 		"repaired":
 			return "The recycler is repaired."
+		"fault_started":
+			return data.faults[e.fault].text.started
+		"fault_patched":
+			return data.faults[e.fault].text.patched
+		"fault_repaired":
+			return data.faults[e.fault].text.repaired
+		"fault_patch_failed":
+			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
 		"fitted":
 			return "The yard fits the %s. The ship is laid up while they work." % data.pods[e.pod].name.to_lower()
 		"lent":

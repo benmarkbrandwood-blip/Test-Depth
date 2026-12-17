@@ -215,7 +215,7 @@ func screens() -> void:
 func map_marks() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
-	ui.game.fault["in"] = 0
+	ui.game.faults.recycler["in"] = 0
 	ui.act({"type": "accept", "job": "j01"})
 	ui.act({"type": "borrow", "shark": "vell"})
 	ui.look_at("tab", "Map")
@@ -292,7 +292,7 @@ func mess() -> void:
 func finances() -> void:
 	ui.start(6)
 	ui.game.dive_in = 0
-	ui.game.fault["in"] = 0
+	ui.game.faults.recycler["in"] = 0
 	ui.act({"type": "buy", "good": "water", "crates": 8})
 	ui.act({"type": "borrow", "shark": "vell"})
 	ui.act({"type": "accept", "job": "j01"})
@@ -333,7 +333,7 @@ func adrift() -> void:
 
 	ui.start(6)
 	ui.game.dive_in = 0
-	ui.game.fault["in"] = 0
+	ui.game.faults.recycler["in"] = 0
 	ui.game.history.append({"type": "order", "order": "quiet"})     # has been under before
 	ui.act({"type": "accept", "job": "j20"})
 	ui.look_at("tab", "Map")
@@ -504,7 +504,7 @@ func departures() -> void:
 func boarding() -> void:
 	ui.start(6)
 	ui.game.port = "rafe"
-	ui.game.fault["in"] = 0
+	ui.game.faults.recycler["in"] = 0
 	ui.game.dive_in = 0
 	ui.act({"type": "accept", "job": "j22"})
 	ui.look_at("tab", "Dock")
@@ -606,9 +606,9 @@ func music() -> void:
 	check(Music.mood_for(ui) == "crew_bed", "the crew pages are quiet")
 	ui.tab = "Ship"
 	check(Music.mood_for(ui) == "bridge_idle", "the ship page has the ship music")
-	ui.game.fault["broken"] = true
+	ui.game.faults.recycler["broken"] = true
 	check(Music.mood_for(ui) == "damage", "a broken recycler changes the ship page music")
-	ui.game.fault["broken"] = false
+	ui.game.faults.recycler["broken"] = false
 	ui.game.cash = 0
 	ui.tab = "Dock"
 	check(Music.mood_for(ui) == "risk", "no money at the dock is a risk")
@@ -1065,7 +1065,7 @@ func _run() -> void:
 
 	ui.start(1)                                   # a choice shows the pay on offer, not the listed pay
 	ui.game.standing.brokers = -1
-	ui.game.fault["in"] = 0
+	ui.game.faults.recycler["in"] = 0
 	ui.game.dive_in = 0
 	ui.act({"type": "accept", "job": "j02"})
 	ui.act({"type": "travel", "to": "kilnholm"})

@@ -10,6 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
+const Faults = preload("res://core/faults.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const VoyageView = preload("voyage_view.gd")
@@ -352,12 +353,17 @@ static func _port(ui, page: Node) -> void:
 		if offer.has("lends"):
 			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
-	if game.fault.broken or game.fault.patched:
-		_picture(page, "events/recycler-broken" if game.fault.broken else "events/recycler-patched", 200)
-		_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"), true)
-		var row := _row(page)
-		if game.fault.broken:
-			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
+	for id in data.faults:
+		var state: Dictionary = game.faults[id]
+		if not (state.broken or state.patched):
+			continue
+		var record: Dictionary = data.faults[id]
+		if record.picture.has("broken"):
+			_picture(page, record.picture.broken if state.broken else record.picture.patched, 200)
+		_text(page, "%s: %s" % [record.name, "BROKEN" if state.broken else "patched, and will fail again"], true)
+		if state.broken:
+			_text(page, record.text.sign)
+			_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
 	if data.has_yard(game.port):
 		_text(page, "There is a shipyard here: see the Shipyard tab.")
 
@@ -371,11 +377,16 @@ static func _shipyard(ui, page: Node) -> void:
 		return
 	if game.port == data.rules.repair_port:
 		_text(page, "Repairs", true)
-		if game.fault.broken or game.fault.patched:
-			_picture(page, "events/recycler-broken" if game.fault.broken else "events/recycler-patched", 160)
-			_text(page, "Water recycler: " + ("BROKEN" if game.fault.broken else "patched, and will fail again"))
-			_chip(ui, _row(page), "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
-		else:
+		var any := false
+		for id in data.faults:
+			var state: Dictionary = game.faults[id]
+			if state.broken or state.patched:
+				any = true
+				if data.faults[id].picture.has("broken"):
+					_picture(page, data.faults[id].picture.broken if state.broken else data.faults[id].picture.patched, 160)
+				_text(page, "%s: %s" % [data.faults[id].name, "BROKEN" if state.broken else "patched, and will fail again"])
+				_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
+		if not any:
 			_text(page, "Nothing aboard needs the yard's tools.")
 	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards or Pods.is_return_place(game, id))
 	if game.port in data.rules.command_return_at:
@@ -504,7 +515,7 @@ static func _helm(ui, page: Node) -> void:
 		var order: Dictionary = rules.orders[name]
 		var span: Vector2i = Dive.range_of(game, name)
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
-		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, order.heat],
+		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, Faults.order_heat(game, name, order.heat)],
 			{"type": "order", "order": name})
 
 

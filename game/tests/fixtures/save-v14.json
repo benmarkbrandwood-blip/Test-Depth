@@ -13,10 +13,27 @@
 	"dive": {},
 	"dive_in": 4,
 	"ending": {},
-	"fault": {
-		"broken": 0,
-		"in": 1,
-		"patched": 0
+	"faults": {
+		"array": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"fin": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"harmonics": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"recycler": {
+			"broken": 0,
+			"in": 1,
+			"patched": 0
+		}
 	},
 	"gone": [],
 	"held": {},

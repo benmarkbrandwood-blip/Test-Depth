@@ -33,6 +33,9 @@ static func _stage(game) -> String:
 # The terse lines at the head of the console.
 static func status(game) -> Array:
 	var out: Array = [_fact(game, "place"), _fact(game, "time"), _fact(game, "recycler"), _fact(game, "hold"), _fact(game, "heat"), _fact(game, "array")]
+	for id in game.data.faults:                       # the recycler is above; any other fault is said only when there is one
+		if id != "recycler" and (game.faults[id].broken or game.faults[id].patched):
+			out.append("%s: %s." % [game.data.faults[id].name, "failed" if game.faults[id].broken else "patched"])
 	if game.pursuit > 0:
 		out.append(_fact(game, "pursuit"))
 	return out
@@ -88,7 +91,7 @@ static func _fact(game, name: String) -> String:
 		"heat":
 			return "Heat %d of %d." % [game.dive.heat, data.rules.dive.heat_max] if not game.dive.is_empty() else "Heat nominal."
 		"recycler":
-			return "Water recycler: %s." % ("failed" if game.fault.broken else ("patched" if game.fault.patched else "working"))
+			return "Water recycler: %s." % ("failed" if game.faults.recycler.broken else ("patched" if game.faults.recycler.patched else "working"))
 		"hold":
 			return "Hold: %d of %d crates used." % [Market.used(game), Market.hold(game)]
 		"money":

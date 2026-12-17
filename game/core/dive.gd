@@ -3,6 +3,7 @@ extends RefCounted
 
 const Money = preload("money.gd")
 const Jobs = preload("jobs.gd")
+const Faults = preload("faults.gd")
 
 
 static func start(game, intercept := false) -> void:
@@ -69,7 +70,7 @@ static func range_of(game, name: String) -> Vector2i:
 static func band(game, name: String) -> String:
 	var rules: Dictionary = game.data.rules.dive
 	var most: int = range_of(game, name).y
-	if most >= 3 or game.dive.search + most >= rules.search_max or game.dive.heat + rules.orders[name].heat >= rules.heat_max:
+	if most >= 3 or game.dive.search + most >= rules.search_max or game.dive.heat + Faults.order_heat(game, name, rules.orders[name].heat) >= rules.heat_max:
 		return "Dangerous"
 	return "Risky" if most >= 1 else "Safe"
 
@@ -86,9 +87,9 @@ static func give(game, name: Variant) -> String:
 	var extra: int = game.rng.between("dice", 0, order.spread) if order.spread > 0 else 0
 	var gain := _gain(order, swept, extra)
 	game.dive.search = maxi(0, game.dive.search + gain)
-	game.dive.heat = maxi(0, game.dive.heat + order.heat)
+	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat))
 	game.dive.turn += 1
-	if name == "active" or (name == "listen" and not game.dive.has("sun")):
+	if name == "active" or (name == "listen" and not game.dive.has("sun") and not Faults.has_effect(game, "array_weak")):
 		game.dive.known = 1
 	game.events.append({"kind": "swept" if swept else "silence", "search": game.dive.search, "heat": game.dive.heat})
 	if first:

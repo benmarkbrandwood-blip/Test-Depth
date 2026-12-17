@@ -7,7 +7,7 @@ const Num = preload("num.gd")
 const VERSION := 14
 const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
-	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
+	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
 
 
@@ -35,7 +35,7 @@ static func to_text(game) -> String:
 		"bought_n": game.bought_n,
 		"debts": game.debts,
 		"visit": game.visit,
-		"fault": game.fault,
+		"faults": game.faults,
 		"pods": game.pods,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -75,6 +75,12 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: port")
 	if not state.get("history") is Array or not state.get("rng") is Dictionary:
 		return _refuse("the save file is damaged")
+	if state.get("fault") is Dictionary and not state.has("faults"):     # before the fault records: only the recycler
+		state["faults"] = {"recycler": state.fault}
+	if state.get("faults") is Dictionary:
+		for id in data.faults:                                         # a fault added since the save was made starts out fine
+			if not state.faults.has(id):
+				state.faults[id] = {"broken": 0, "patched": 0, "in": 0}
 	for key in TABLES:
 		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from"]}.get(key, [])
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
@@ -200,8 +206,9 @@ static func _bad_trade(state: Dictionary, data) -> String:
 			return "debts"
 	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]):
 		return "visit"
-	if not state.fault.has_all(["broken", "patched", "in"]):
-		return "fault"
+	for id in state.faults:
+		if not data.faults.has(id) or not state.faults[id].has_all(["broken", "patched", "in"]):
+			return "fault"
 	for place in state.seen:
 		if not data.ports.has(place) or not state.seen[place] is Dictionary or state.seen[place].keys().any(func(g): return not data.goods.has(g)):
 			return "seen"

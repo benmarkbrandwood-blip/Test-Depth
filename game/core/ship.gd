@@ -1,8 +1,9 @@
-# The crew's morale, the recycler and inspections.
+# The crew's morale and inspections. Ship faults are in faults.gd.
 extends RefCounted
 
 const Money = preload("money.gd")
 const Market = preload("market.gd")
+const Faults = preload("faults.gd")
 
 
 # What happens on the way in, before any job is settled.
@@ -14,15 +15,7 @@ static func inspect_and_wear(game) -> void:
 			_seize(game, hidden, rules.inspection_fine)
 	if game.port == rules.elixir_port and game.cargo.has("elixir") and game.roll() < rules.elixir_hide_roll:
 		_seize(game, ["elixir"], rules.elixir_fine)
-	if game.fault.broken:
-		game.change_morale(-1)
-	elif game.fault["in"] > 0:
-		game.fault["in"] -= 1
-		if game.fault["in"] == 0:
-			game.fault.broken = 1
-			game.fault.patched = 0
-			game.change_morale(-1)
-			game.events.append({"kind": "recycler_failed"})
+	Faults.on_arrival(game)
 
 
 static func _seize(game, goods: Array, fine: int) -> void:
@@ -64,24 +57,4 @@ static func treat(game) -> String:
 	for person in game.trust:
 		game.change_trust(person, 1)
 	game.events.append({"kind": "treat"})
-	return ""
-
-
-static func patch(game) -> String:
-	if not game.fault.broken:
-		return "nothing needs a patch"
-	game.fault = {"broken": 0, "patched": 1, "in": game.data.rules.patch_journeys}
-	Money.pay(game, game.data.rules.patch_cost)
-	game.events.append({"kind": "patched"})
-	return ""
-
-
-static func repair(game) -> String:
-	if game.port != game.data.rules.repair_port:
-		return "no one here can do that"
-	if not (game.fault.broken or game.fault.patched):
-		return "nothing needs repair"
-	game.fault = {"broken": 0, "patched": 0, "in": 0}
-	Money.pay(game, game.data.rules.repair_cost)
-	game.events.append({"kind": "repaired"})
 	return ""

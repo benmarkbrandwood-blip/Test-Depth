@@ -1,0 +1,23 @@
+[
+ {"id": "recycler", "name": "Water recycler", "where": "keel", "wear": 3, "start_morale": -1,
+  "text": {"started": "The water recycler has failed.", "patched": "The recycler is patched. It will not last.", "repaired": "The recycler is repaired.", "sign": "Water recycler: failed.", "patch_failed": "The patch does not take."},
+  "effects": {"arrival_morale": -1, "no_jobs": ["rescue"]},
+  "patch": {"cost": 120, "journeys": 3, "roll": 0}, "repair": {"cost": 400},
+  "events": {"started": "recycler_failed", "patched": "patched", "repaired": "repaired"},
+  "picture": {"broken": "events/recycler-broken", "patched": "events/recycler-patched"}},
+ {"id": "array", "name": "Array strike", "where": "signals", "wear": 0, "start_morale": 0,
+  "text": {"started": "A micro-meteoroid has struck the array. The Signals Room hears less, and cannot catch a drone.", "patched": "The array is taped and patched. It will not last.", "repaired": "The array is repaired.", "sign": "Array: struck by a micro-meteoroid, hearing less.", "patch_failed": "The patch does not take."},
+  "effects": {"array_weak": 1, "no_jobs": ["intercept"]},
+  "patch": {"cost": 150, "journeys": 3, "roll": 0}, "repair": {"cost": 350},
+  "events": {}, "picture": {}},
+ {"id": "harmonics", "name": "Warp harmonics", "where": "keel", "wear": 0, "start_morale": 0,
+  "text": {"started": "A hum has started in the warp engine, and the heat record no longer adds up.", "patched": "The engine is retuned. It will drift again.", "repaired": "The engine's harmonics are put right.", "sign": "Warp engine: harmonic hum; heat runs high.", "patch_failed": "The retune does not hold."},
+  "effects": {"dive_heat": 1},
+  "patch": {"cost": 200, "journeys": 3, "roll": 4}, "repair": {"cost": 500},
+  "events": {}, "picture": {}},
+ {"id": "fin", "name": "Radiator fin", "where": "keel", "wear": 0, "start_morale": 0,
+  "text": {"started": "A radiator fin is stuck. The ship cannot shed heat as fast.", "patched": "The fin is freed by hand. It may jam again.", "repaired": "The radiator fin is replaced.", "sign": "Radiator: a fin is stuck; venting is weaker.", "patch_failed": "The fin will not budge."},
+  "effects": {"order_heat": {"vent": 1}},
+  "patch": {"cost": 100, "journeys": 3, "roll": 3}, "repair": {"cost": 450},
+  "events": {}, "picture": {}}
+]

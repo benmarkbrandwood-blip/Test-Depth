@@ -7,6 +7,7 @@ const Investigate = preload("res://core/investigate.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Money = preload("res://core/money.gd")
 const Pods = preload("res://core/pods.gd")
+const Faults = preload("res://core/faults.gd")
 const Market = preload("res://core/market.gd")
 const Verdict = preload("res://core/verdict.gd")
 
@@ -21,8 +22,8 @@ const VERBS := {
 	"repay": "pay back a lender",
 	"rollover": "have one lender buy up the debts, refinance",
 	"treat": "treat the crew, a night on the town, stand them drinks",
-	"patch": "patch the water recycler cheaply",
-	"repair": "repair the water recycler properly",
+	"patch": "patch a broken part of the ship cheaply, such as the water recycler",
+	"repair": "repair a broken part of the ship properly, such as the water recycler",
 	"fit": "have the shipyard fit a pod, such as a cargo extension or a brig",
 	"unfit": "have the shipyard take a pod off the ship",
 	"accuse": "charge someone as the spy",
@@ -309,8 +310,13 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			if word == "repay":
 				lenders = lenders.filter(func(s): return Money.paid_here(game, s))
 			return lenders.map(func(s): return {"type": word, "shark": s})
-		"rollover", "treat", "patch", "repair":
+		"rollover", "treat":
 			return [{"type": word}]
+		"patch", "repair":
+			var ids: Array = Faults.broken_ids(game) if word == "patch" else Faults.active_ids(game)
+			if game.port != data.rules.repair_port and word == "repair":
+				ids = []
+			return Faults.named(game, said, ids, func(l, w): return _has(l, w)).map(func(id): return {"type": word, "fault": id})
 		"fit", "unfit":
 			var named: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and (_has(said, id) or Array(data.pods[id].name.to_lower().split(" ")).any(func(w): return w.length() > 3 and _has(said, w)) or _has(said, "extra hold") and id == "cargo"))
 			var ok := func(id): return (Pods.can_fit(game, id) if word == "fit" else Pods.can_unfit(game, id)) == ""

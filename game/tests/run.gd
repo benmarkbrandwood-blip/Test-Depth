@@ -13,6 +13,7 @@ const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Dive = preload("res://core/dive.gd")
 const Pods = preload("res://core/pods.gd")
+const Faults = preload("res://core/faults.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -69,6 +70,7 @@ func _init() -> void:
 		test_lane()
 		test_pods()
 		test_lent_pod()
+		test_faults()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -331,7 +333,7 @@ func wait_out(game) -> void:
 # A game with a sound ship and a patient crew, so that one rule can be tested at a time.
 func fresh(seed_number := 1):
 	var game = full_game(seed_number)
-	game.fault["in"] = 0
+	game.faults.recycler["in"] = 0
 	game.next_treat = 9999
 	game.deadline = 9999
 	game.dive_in = 0
@@ -826,7 +828,7 @@ func test_forfeit() -> void:
 
 	var shut = fresh()                              # Kilnholm closed: repairs and repayment still work
 	shut.standing.consortium = -2
-	shut.fault = {"broken": true, "patched": false, "in": 0}
+	shut.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
 	shut.apply({"type": "borrow", "shark": "vell"})
 	sail(shut, "kilnholm")
 	check(shut.apply({"type": "repair"}) == "" and shut.apply({"type": "repay", "shark": "vell"}) == "", "no dead end")
@@ -840,13 +842,13 @@ func test_adrift() -> void:
 	check(game.voyage == {"to": "haven", "arrive": 4, "from": "wreck", "left": 0} and game.seen.is_empty(), "a day out: %s" % [game.voyage])
 	check(game.legal_actions().all(func(a): return a.type == "wait" or a.type in Investigate.KINDS), "nothing but time and the crew")
 	var cash: int = game.cash
-	var fault: int = game.fault["in"]
+	var fault: int = game.faults.recycler["in"]
 	check(game.apply({"type": "ask_home", "person": "teller"}) == "", "the crew can be met")
 	var saved = Save.from_text(Save.to_text(game), data).game
 	check(saved != null and saved.voyage == game.voyage, "saved in space")
 	check(game.apply({"type": "wait", "watches": 4}) == "" and game.voyage.is_empty() and game.port == "haven", "in at Haven")
 	check(game.events.filter(func(e): return e.kind == "arrived").size() == 1 and game.seen.has("haven"), "arrived once, prices seen")
-	check(game.cash == cash and game.fault["in"] == fault, "no wages and no wear on the way in")
+	check(game.cash == cash and game.faults.recycler["in"] == fault, "no wages and no wear on the way in")
 	check(game.apply({"type": "accept", "job": "j01"}) == "", "now there is work")
 	data.rules.start_adrift = false
 
@@ -1016,6 +1018,51 @@ func test_lent_pod() -> void:
 	stocked.apply({"type": "travel", "to": "bulwark"})
 	wait_out(stocked)
 	check(not stocked.legal_actions().any(func(a): return a.type == "accept" and a.job == "j35"), "with the bay taken the job needs more hold than there is")
+
+
+# Faults are records: what each does is read from data. The first four.
+func test_faults() -> void:
+	check(data.faults.keys() == ["recycler", "array", "harmonics", "fin"], "four faults, the recycler first")
+	var game = fresh()
+	check(Faults.broken_ids(game).is_empty() and game.faults.size() == 4, "a sound ship to begin")
+	Faults.start(game, "array")
+	check(Faults.broken_ids(game) == ["array"] and game.events.back() == {"kind": "fault_started", "fault": "array"}, "the array strike starts")
+	check(Faults.blocks_job(game, data.jobs.j20) and not Faults.blocks_job(game, data.jobs.j01), "intercepts are refused, ordinary jobs are not")
+	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+	game.apply({"type": "order", "order": "listen"})
+	check(game.dive.known == 0, "listening learns nothing with the array struck")
+	game.dive = {}
+	var cash: int = game.cash
+	check(game.apply({"type": "patch", "fault": "array"}) == "" and game.cash == cash - 150 and game.faults.array.patched == 1 and game.faults.array["in"] == 3, "patched for 150")
+	check(Faults.broken_ids(game).is_empty() and Faults.order_heat(game, "vent", -2) == -2, "a patch ends the effect")
+	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+	game.apply({"type": "order", "order": "listen"})
+	check(game.dive.known == 1, "and listening works again")
+	game.dive = {}
+	Faults.start(game, "harmonics")
+	Faults.start(game, "fin")
+	check(Faults.order_heat(game, "quiet", 1) == 2 and Faults.order_heat(game, "vent", -2) == -2 + 1 + 1, "harmonics add a step of heat; the fin weakens venting")
+	cash = game.cash
+	var tries := 0
+	while game.faults.harmonics.broken and tries < 40:      # a retune is a die roll: it can fail, and costs either way
+		check(game.apply({"type": "patch", "fault": "harmonics"}) == "", "a retune is tried")
+		tries += 1
+	check(game.cash == cash - 200 * tries and not game.faults.harmonics.broken and tries >= 1, "it costs each time and in the end holds")
+	check(game.legal_actions().filter(func(a): return a.type == "patch").map(func(a): return a.fault) == ["fin"], "only what is broken can be patched")
+	var yard = fresh()
+	Faults.start(yard, "fin")
+	check(yard.apply({"type": "repair", "fault": "fin"}) != "", "no yard at Haven")
+	yard.port = "kilnholm"
+	check(yard.apply({"type": "repair", "fault": "fin"}) == "" and Faults.broken_ids(yard).is_empty(), "repaired at the yard")
+	check(yard.apply({"type": "patch", "fault": "nonsense"}) != "" and yard.apply({"type": "patch"}) != "", "no such fault, or nothing broken, is refused")
+	var parsed: Dictionary = JSON.parse_string(Save.to_text(fresh()))                  # a save from before the fault records
+	parsed["fault"] = parsed.faults.recycler
+	parsed.erase("faults")
+	var old: Dictionary = Save.from_text(JSON.stringify(parsed), data)
+	check(old.game != null and old.game.faults.size() == 4 and old.game.faults.recycler["in"] == parsed.fault["in"] and not old.game.faults.fin.broken, "an older save loads, the new faults sound")
+	check(Reader.actions(yard, "repair", "fix the radiator fin") == [] , "typed orders name no fault that is not broken")
+	Faults.start(yard, "fin")
+	check(Reader.actions(yard, "repair", "fix the radiator fin") == [{"type": "repair", "fault": "fin"}], "typed orders name the fault")
 
 
 func test_sun_and_pursuit() -> void:
@@ -1358,15 +1405,15 @@ func test_ship() -> void:
 		var g = full_game(s)
 		g.next_treat = 9999
 		g.dive_in = 0
-		var when: int = g.fault["in"]
+		var when: int = g.faults.recycler["in"]
 		first[when] = true
 		for n in when:
-			check(g.fault.broken == 0, "not broken early")
+			check(g.faults.recycler.broken == 0, "not broken early")
 			sail(g, ["greenreach", "haven"][n % 2])
-		check(g.fault.broken == 1 and g.morale == 3, "fails on journey %d" % when)
+		check(g.faults.recycler.broken == 1 and g.morale == 3, "fails on journey %d" % when)
 	check(first.size() == 3, "on any of the first three")
 	game = fresh()
-	game.fault = {"broken": 1, "patched": 0, "in": 0}
+	game.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
 	game.port = "greenreach"
 	check(not Jobs.offers(game).any(func(o): return o.id == "j05"), "no passengers while broken")
 	sail(game, "haven")
@@ -1376,14 +1423,14 @@ func test_ship() -> void:
 	check(game.apply({"type": "patch"}) == "" and game.cash == before - 120, "patched for 120")
 	for n in 2:
 		sail(game, ["greenreach", "haven"][n])
-	check(game.fault.broken == 0, "holds two journeys")
+	check(game.faults.recycler.broken == 0, "holds two journeys")
 	sail(game, "kilnholm")
-	check(game.fault.broken == 1, "fails again on the third")
+	check(game.faults.recycler.broken == 1, "fails again on the third")
 	game.cash = 1000
 	check(game.apply({"type": "repair"}) == "" and game.cash == 600, "repaired for 400")
 	for n in 6:
 		sail(game, ["haven", "kilnholm"][n % 2])
-	check(game.fault.broken == 0, "stays repaired")
+	check(game.faults.recycler.broken == 0, "stays repaired")
 
 	game = fresh()                                  # wages while waiting
 	before = game.cash
@@ -1710,7 +1757,7 @@ func hunted(seed_number: int):
 	var game = full_game(seed_number)
 	game.dive_in = 1
 	game.next_treat = 9999
-	game.fault["in"] = 0
+	game.faults.recycler["in"] = 0
 	game.apply({"type": "travel", "to": "rafe"})
 	game.apply({"type": "wait", "watches": 12})
 	return game

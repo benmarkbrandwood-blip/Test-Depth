@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -16,6 +16,7 @@ var ship_voice: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
 var spy_case: Dictionary = {}
+var faults: Dictionary = {}         # id -> ship fault: what it does and how it is fixed
 var pods: Dictionary = {}           # id -> pod: what a yard can fit
 var replacements: Dictionary = {}   # crew id -> {candidates}
 var errors: PackedStringArray = []
@@ -43,6 +44,7 @@ func load_from(dir: String) -> bool:
 	rooms = _by_id(raw.rooms, "rooms")
 	crew = _by_id(raw.crew, "crew")
 	pods = _by_id(raw.pods, "pods")
+	faults = _by_id(raw.faults, "faults")
 	rules = raw.rules
 	spy_case = raw.spy_case
 	life = raw.life
@@ -161,6 +163,14 @@ func _check() -> void:
 		for lane in system.get("lanes", []):
 			if lane.size() != 3 or not ports.has(lane[0]) or not ports.has(lane[1]) or system_of(lane[0]) == system_of(lane[1]) or lane[2] < 1:
 				errors.append("system %s: a lane must join two places of different systems, with days" % system.id)
+	if not faults.has("recycler"):
+		errors.append("faults: the recycler is the first fault")
+	for fault in faults.values():
+		if not fault.has_all(["name", "where", "wear", "start_morale", "text", "effects", "patch", "repair", "events", "picture"]) \
+				or not fault.text.has_all(["started", "patched", "repaired", "sign", "patch_failed"]) or not fault.patch.has_all(["cost", "journeys", "roll"]) or not fault.repair.has("cost"):
+			errors.append("fault %s: missing a field" % fault.id)
+		elif not rooms.has(fault.where):
+			errors.append("fault %s: unknown room %s" % [fault.id, fault.where])
 	for pod in pods.values():
 		if not pod.has_all(["name", "text", "bays", "offered", "yards", "cost", "days", "hold", "snare"]):
 			errors.append("pod %s: missing a field" % pod.id)
@@ -237,7 +247,7 @@ func _check() -> void:
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
 			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "job_grace_days", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
-			"recycler_fails_within", "patch_cost", "patch_journeys", "repair_cost", "repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
+			"repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
 	for who in rules.get("sharks", []):

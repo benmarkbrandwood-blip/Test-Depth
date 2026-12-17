@@ -12,6 +12,7 @@ const Verdict = preload("verdict.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
+const Faults = preload("faults.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -37,7 +38,7 @@ var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
 var pods: Array = []              # pods fitted in the bays, by id
 var loaned: Array = []            # the pods among them that Haldmark Command gave
-var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": journeys until it fails)
+var faults: Dictionary = {}       # ship faults: id -> {broken, patched, in} ("in": journeys until it fails or fails again)
 var next_treat: int = 0           # day the crew next expect one
 var notes: Array = []             # what the Captain has seen and been told
 var looks: Dictionary = {}        # investigating done today: {day, n}
@@ -116,7 +117,7 @@ func new_game(new_seed: int) -> void:
 	dive = {}
 	rng.setup(game_seed)
 	dive_in = rng.between("events", data.rules.dive.first_journey, data.rules.dive.last_journey)
-	fault = {"broken": 0, "patched": 0, "in": rng.between("events", 1, data.rules.recycler_fails_within)}
+	Faults.start_wear(self)
 	case = SpyCase.generate(data, game_seed)
 	if data.rules.start_adrift:      # out from the wrecked station: nothing to trade with until Haven
 		voyage = {"to": port, "arrive": data.rules.adrift_watches, "from": "wreck", "left": 0}
@@ -190,10 +191,11 @@ func _moves() -> Array:
 	for id in pods:
 		if Pods.can_unfit(self, id) == "":
 			out.append({"type": "unfit", "pod": id})
-	if fault.broken:
-		out.append({"type": "patch"})
-	if port == data.rules.repair_port and (fault.broken or fault.patched):
-		out.append({"type": "repair"})
+	for id in data.faults:
+		if faults[id].broken:
+			out.append({"type": "patch", "fault": id})
+		if port == data.rules.repair_port and (faults[id].broken or faults[id].patched):
+			out.append({"type": "repair", "fault": id})
 	return out
 
 
@@ -269,9 +271,9 @@ func apply(action: Dictionary) -> String:
 		"unfit":
 			why = Pods.unfit(self, action.get("pod"))
 		"patch":
-			why = Ship.patch(self)
+			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":
-			why = Ship.repair(self)
+			why = Faults.repair(self, action.get("fault", "recycler"))
 		"accuse":
 			why = Verdict.accuse(self, action.get("person"))
 		"hire":

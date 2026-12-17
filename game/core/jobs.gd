@@ -6,6 +6,7 @@ const Boarding = preload("boarding.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
+const Faults = preload("faults.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -22,7 +23,7 @@ static func offers(game) -> Array:
 			continue
 		if entry.get("intercept", false) and not knows_drones(game):
 			continue
-		if entry.crates > Market.space(game) + Pods.lendable_room(game, entry) or (game.fault.broken and entry.type == "rescue"):
+		if entry.crates > Market.space(game) + Pods.lendable_room(game, entry) or Faults.blocks_job(game, entry):
 			continue
 		var offer: Dictionary = entry.duplicate(true)
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.

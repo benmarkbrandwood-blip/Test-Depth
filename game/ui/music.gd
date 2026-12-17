@@ -84,7 +84,7 @@ static func mood_for(ui) -> String:
 		return "tension"                     # alongside the ship that was stopped
 	if not game.voyage.is_empty() and game.voyage.get("to", "") != game.port:
 		return "stalk" if Boarding.due(game, game.voyage.to) else "warp_travel"
-	var broke: bool = game.fault.get("broken", false)
+	var broke: bool = game.faults.values().any(func(f): return f.broken)
 	var trouble: bool = game.cash <= 0
 	for debt in game.debts.values():
 		if game.cash < debt.owed and debt.due - game.day() <= 3:
