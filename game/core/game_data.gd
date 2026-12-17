@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -16,6 +16,7 @@ var ship_voice: Dictionary = {}
 var crew: Dictionary = {}
 var rules: Dictionary = {}
 var spy_case: Dictionary = {}
+var pods: Dictionary = {}           # id -> pod: what a yard can fit
 var replacements: Dictionary = {}   # crew id -> {candidates}
 var errors: PackedStringArray = []
 var _travel: Dictionary = {}  # "a>b" -> days
@@ -41,6 +42,7 @@ func load_from(dir: String) -> bool:
 	jobs = _by_id(raw.jobs, "jobs")
 	rooms = _by_id(raw.rooms, "rooms")
 	crew = _by_id(raw.crew, "crew")
+	pods = _by_id(raw.pods, "pods")
 	rules = raw.rules
 	spy_case = raw.spy_case
 	life = raw.life
@@ -154,6 +156,15 @@ func _check() -> void:
 		for lane in system.get("lanes", []):
 			if lane.size() != 3 or not ports.has(lane[0]) or not ports.has(lane[1]) or system_of(lane[0]) == system_of(lane[1]) or lane[2] < 1:
 				errors.append("system %s: a lane must join two places of different systems, with days" % system.id)
+	for pod in pods.values():
+		if not pod.has_all(["name", "text", "bays", "offered", "yards", "cost", "days", "hold", "snare"]):
+			errors.append("pod %s: missing a field" % pod.id)
+			continue
+		for yard in pod.yards:
+			if not ports.has(yard):
+				errors.append("pod %s: unknown yard %s" % [pod.id, yard])
+		if pod.offered and (pod.yards.is_empty() or pod.cost < 1 or pod.days < 1 or pod.bays < 1 or pod.bays > rules.bays):
+			errors.append("pod %s is offered but cannot be fitted" % pod.id)
 	for a in ports:
 		for b in ports:
 			if a != b and system_of(a) == system_of(b) and days_between(a, b) <= 0:

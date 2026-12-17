@@ -4,6 +4,7 @@ extends RefCounted
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Dive = preload("dive.gd")
+const Pods = preload("pods.gd")
 
 
 # Is there a ship to take on the way there?
@@ -33,8 +34,9 @@ static func decide(game, choice: Variant) -> String:
 	if option.has("roll_needed"):
 		var die: int = game.rng.between("dice", 1, 6)
 		var total: int = die - (1 if game.morale <= 2 else 0)
-		var passed: bool = total >= option.roll_needed
-		game.events.append({"kind": "rolled", "die": die, "total": total, "needed": option.roll_needed, "passed": passed})
+		var needed: int = option.roll_needed + Pods.snare_penalty(game)
+		var passed: bool = total >= needed
+		game.events.append({"kind": "rolled", "die": die, "total": total, "needed": needed, "passed": passed})
 		if not passed:           # they hold out; it takes the slow way after all
 			watches = option.fail_watches
 	if option.get("pursuit", false) or watches > 0:

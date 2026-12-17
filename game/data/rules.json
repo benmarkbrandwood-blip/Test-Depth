@@ -6,6 +6,8 @@
  "pursuit_limit": 3,
  "wage_per_day": 70,
  "hold_crates": 16,
+ "bays": 1,
+ "unfit_refund_percent": 50,
  "start_morale": 4,
  "job_renew_days": 8,
  "job_renew_pay_percents": [90, 100, 110],

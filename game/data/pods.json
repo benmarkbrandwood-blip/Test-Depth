@@ -1,0 +1,12 @@
+[
+ {"id": "cargo", "name": "Cargo extension", "text": "A bolt-on hold. Eight more crates, but a slower, bulkier ship: it is harder to Snare another.", "bays": 1, "offered": true, "yards": ["kilnholm"], "cost": 900, "days": 2, "hold": 8, "snare": 1},
+ {"id": "brig", "name": "Brig", "text": "A cell off the crew's decks, for a prisoner or anyone who must be kept apart. Nothing in the slice needs one yet.", "bays": 1, "offered": true, "yards": ["kilnholm"], "cost": 700, "days": 2, "hold": 0, "snare": 0},
+ {"id": "medibay", "name": "Medibay", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "lab", "name": "Laboratory", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "antenna", "name": "Antenna array", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "decryption", "name": "Decryption core", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "mining", "name": "Mining rig", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "void_liner", "name": "Void liner", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "skimmer", "name": "Gas skimmer", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0},
+ {"id": "berths", "name": "Berths", "text": "Not yet fitted by anyone.", "bays": 1, "offered": false, "yards": [], "cost": 0, "days": 0, "hold": 0, "snare": 0}
+]

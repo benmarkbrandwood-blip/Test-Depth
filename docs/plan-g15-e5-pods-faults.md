@@ -1,6 +1,6 @@
 # Plan: E5, pods, bays, the asteroid store and ship faults
 
-Stage E5 of `docs/plan-g15-expansion.md`. Design basis: `docs/design-systems-expansion.md` 9.1 to 9.4 (bays, pods, careers), R9 (job director), the operator's two additions of 2026-12-17 (the abandoned asteroid station; more ship faults). **Status: plan written 2026-12-17, awaiting the operator's answers (section 7). Nothing is built.**
+Stage E5 of `docs/plan-g15-expansion.md`. Design basis: `docs/design-systems-expansion.md` 9.1 to 9.4 (bays, pods, careers), R9 (job director), the operator's two additions of 2026-12-17 (the abandoned asteroid station; more ship faults). **Status: the operator answered on 2026-12-17 (section 9); building E5a to E5f in order. E5a built.**
 
 The slice today has one hold of 16 crates, one fault (the water recycler), and trouble that comes from fixed random draws at arrival. E5 gives the ship things to buy and things that break, without yet needing the careers or the story gates.
 
@@ -106,3 +106,18 @@ Each has my recommendation first. Reply with "go with your answers" or change an
 - **The hold size is read in many places** (`Market.space`, jobs, the Finances page, boarding loot). E5a must find every use; the constant `hold_crates` becomes the hold of the bare ship.
 - **Heat and hunters** are the most delicate numbers in the game. Faults that raise heat change how long a dive lasts. The fault records must carry their heat effects in the open, and the `tools/world` trials should be extended to test them before any fault is turned on.
 - **No pictures are made in E5.** Pod pictures exist; a picture for each new fault is E10. Until then the Ship page uses text and the fallback picture.
+
+## 9. The operator's answers (2026-12-17) and what they change
+
+1. **Pods:** cargo and brig only. **Change to the spy case:** nothing says "brig" for the spy any more. A charged crew member is **cuffed in the bunk room** (the confined person is shown in the Bunks scene; the closing screen shows the Bunks; the wording says cuffed in the bunk room). The brig pod is therefore a separate thing, for later prisoners.
+2. **Yard:** Kilnholm only for now. `pods.json` has a `yards` list per pod, so more yards (a fringe world, Slipway, and others) are a data change. More pods may be sold only at fringe worlds later.
+3. **Prices:** as proposed (cargo 900 cr and 2 days, +8 crates, Snare roll needs 1 more; brig 700 cr and 2 days).
+4. **Command's pod loan (E5b):** Command may give a pod outright (it is their ship and navy). Selling it loses Haldmark standing. Command says where it can be returned, or it can go to the storage asteroid.
+5. **Faults:** the four. **The fault code must take new faults as data**: a new fault is a new record in `faults.json` plus, at most, a named effect in one table, with no change to the director.
+6. **Gentle start:** no fault before **day 6**, and none until **the spy's last sabotage** is past, so the player cannot mistake a fault for sabotage.
+7. **Asteroid station:** size not known (12 crates is the starting guess). **Use it too often as a base and attacks grow more frequent**, because ships are located by sightings and rumour (a "traffic" count kept by the director; it decays when the ship stays away).
+8. **Second bay:** locked until E7.
+
+## 10. Results
+
+**E5a, built 2026-12-17.** `pods.json` (10 pods; cargo and brig offered, the rest listed as "not yet fitted by anyone"), `core/pods.gd`, `Market.hold`/`used`/`space`, actions `fit` and `unfit` (a fit lays the ship up its days and pays wages; taking off refunds half and takes half the days), the Shipyard section on the Dock page at Kilnholm, "Fitted: ..." on the Ship page, the Snare roll plus 1 with the cargo pod, the confined person cuffed in the Bunks. Save version 14 (versions 12 and 13 still load, with no pods). Not yet: typed orders for fitting (the reader does not know the word), pictures of pods on the screens (E5f and E10), any effect for the brig.

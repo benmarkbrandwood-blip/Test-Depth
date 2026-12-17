@@ -123,6 +123,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Roll the debts over"
 		"treat":
 			return "Give the crew a night on the town"
+		"fit":
+			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
+		"unfit":
+			return "Take off the %s (%d cr back)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 		"patch":
 			return "Patch the recycler"
 		"repair":
@@ -275,10 +279,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The recycler is patched. It will not last."
 		"repaired":
 			return "The recycler is repaired."
+		"fitted":
+			return "The yard fits the %s. The ship is laid up while they work." % data.pods[e.pod].name.to_lower()
+		"unfitted":
+			return "The yard takes the %s off and pays you back part of its cost." % data.pods[e.pod].name.to_lower()
 		"report":
 			return "Something has happened aboard: see the Officers' Mess."
 		"accused":
-			return "You charge %s. They are confined until you can put them off the ship." % crew(data, e.person)
+			return "You charge %s. They are cuffed in the bunk room until you can put them off the ship." % crew(data, e.person)
 		"handed_over":
 			return "%s is put off the ship. It was the right one." % crew(data, e.person)
 		"released":

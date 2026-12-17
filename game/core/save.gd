@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 13
-const OLDEST := 12      # a version 12 save has no Haldmark standing; it is added as 0
+const VERSION := 14
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "fault", "looks", "trust", "dive", "seen"]
 const PLAIN := ["gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -36,6 +36,7 @@ static func to_text(game) -> String:
 		"debts": game.debts,
 		"visit": game.visit,
 		"fault": game.fault,
+		"pods": game.pods,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
 		"trust": game.trust,
@@ -64,7 +65,7 @@ static func from_text(text: String, data) -> Dictionary:
 	if json.parse(text) != OK or not json.data is Dictionary:
 		return _refuse("the save file is damaged")
 	var state: Dictionary = Num.whole(json.data)
-	if not state.get("version") in [OLDEST, VERSION]:
+	if not state.get("version") is int or state.version < OLDEST or state.version > VERSION:
 		return _refuse("this save is version %s; this game reads versions %d and %d" % [state.get("version"), OLDEST, VERSION])
 	for key in ["seed", "watch", "cash", "morale", "nerve_until", "next_treat", "deadline", "dive_in", "pursuit"]:
 		if not state.get(key) is int:
@@ -81,6 +82,10 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: notes")
 	if not state.looks.has_all(["day", "n"]):
 		return _refuse("the save file is damaged: looks")
+	if state.version < VERSION:
+		state["pods"] = []
+	if not state.get("pods") is Array or not state.pods.all(func(p): return p is String and data.pods.has(p)) or state.pods.size() != _unique(state.pods).size():
+		return _refuse("the save file is damaged: pods")
 	var odd := _bad_story(state, data)
 	if odd != "":
 		return _refuse("the save file is damaged: " + odd)
@@ -114,7 +119,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -199,6 +204,14 @@ static func _bad_trade(state: Dictionary, data) -> String:
 		if not state.bought_n.has(key):
 			return "bought"
 	return ""
+
+
+static func _unique(list: Array) -> Array:
+	var out: Array = []
+	for item in list:
+		if not item in out:
+			out.append(item)
+	return out
 
 
 static func _refuse(why: String) -> Dictionary:

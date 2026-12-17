@@ -12,6 +12,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Dive = preload("res://core/dive.gd")
+const Pods = preload("res://core/pods.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -66,6 +67,7 @@ func _init() -> void:
 		test_finances()
 		test_ship_voice()
 		test_lane()
+		test_pods()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -185,7 +187,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 13", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 14", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -199,10 +201,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json")
-	check(Save.to_text(game) == golden, "saving matches the version 13 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json")
+	check(Save.to_text(game) == golden, "saving matches the version 14 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 13 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 14 file loads and saves unchanged")
+	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
+	check(v13.game != null and v13.game.pods.is_empty() and Save.to_text(v13.game) == golden, "a version 13 save still loads, with no pods")
 	var old: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v12.json"), data)     # before Haldmark was a faction
 	check(old.game != null and old.game.standing.haldmark == 0 and Save.to_text(old.game) == golden, "a version 12 save still loads, with no Haldmark standing")
 	var big = Game.new(data)
@@ -932,6 +936,47 @@ func test_lane() -> void:
 	wait_out(other)
 	check(other.apply({"type": "travel", "to": "bulwark"}) != "", "only Haven has the lane")
 	check(Market.average(data, "staples", "buy", "halden_gate") != Market.average(data, "staples", "buy"), "usual prices are per system")
+
+
+# A yard fits pods in the bays; the cargo extension grows the hold; a bulkier ship is harder to Snare.
+func test_pods() -> void:
+	var game = fresh()
+	check(Market.hold(game) == 16 and game.pods.is_empty(), "the bare ship holds 16")
+	check(game.apply({"type": "fit", "pod": "cargo"}) != "", "Haven has no yard")
+	game.cash = 5000
+	game.apply({"type": "travel", "to": "kilnholm"})
+	wait_out(game)
+	check(game.port == "kilnholm", "at Kilnholm")
+	check(game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "cargo"), "the yard offers the cargo pod")
+	check(not game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "medibay"), "and not a pod nobody fits yet")
+	check(game.apply({"type": "fit", "pod": "medibay"}) != "", "a pod not on offer is refused")
+	var cash: int = game.cash
+	var day: int = game.day()
+	check(game.apply({"type": "fit", "pod": "cargo"}) == "", "the cargo pod is fitted")
+	check(game.cash == cash - 900 - 2 * data.rules.wage_per_day and Market.hold(game) == 24, "900 and two days' wages; the hold is 24")
+	check(game.apply({"type": "buy", "good": "staples", "crates": 1}) != "", "the ship is laid up while they work")
+	wait_out(game)
+	check(game.day() == day + 2 and Market.space(game) == 24, "two days later the new room is free")
+	check(game.apply({"type": "fit", "pod": "cargo"}) != "", "no second one: one bay")
+	check(game.apply({"type": "fit", "pod": "brig"}) != "", "the bay is taken, so the brig waits")
+	check(Pods.snare_penalty(game) == 1, "a bulkier ship is harder to Snare")
+	var saved: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(saved.game != null and saved.game.pods == ["cargo"] and Market.hold(saved.game) == 24, "pods survive a save")
+	game.cargo = {"staples": 20}
+	game.cargo_cost = {"staples": 100}
+	check(game.apply({"type": "unfit", "pod": "cargo"}) != "", "it cannot come off while the hold is fuller than the old size")
+	game.cargo = {}
+	game.cargo_cost = {}
+	cash = game.cash
+	check(game.apply({"type": "unfit", "pod": "cargo"}) == "", "it comes off when the hold is clear")
+	check(game.cash == cash + 450 - data.rules.wage_per_day and game.pods.is_empty() and Market.hold(game) == 16, "half its cost back; the hold is 16")
+	var broke = fresh()
+	broke.apply({"type": "travel", "to": "kilnholm"})
+	wait_out(broke)
+	broke.cash = 100
+	check(broke.apply({"type": "fit", "pod": "cargo"}) != "", "no pod without the money")
+	var bad: String = Save.to_text(game).replace("\"pods\": []", "\"pods\": [\"nothing\"]")
+	check(Save.from_text(bad, data).game == null, "a save naming an unknown pod is refused")
 
 
 func test_sun_and_pursuit() -> void:

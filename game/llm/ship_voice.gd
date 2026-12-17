@@ -90,7 +90,7 @@ static func _fact(game, name: String) -> String:
 		"recycler":
 			return "Water recycler: %s." % ("failed" if game.fault.broken else ("patched" if game.fault.patched else "working"))
 		"hold":
-			return "Hold: %d of %d crates used." % [data.rules.hold_crates - Market.space(game), data.rules.hold_crates]
+			return "Hold: %d of %d crates used." % [Market.used(game), Market.hold(game)]
 		"money":
 			var owed := 0
 			for debt in game.debts.values():

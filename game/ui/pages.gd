@@ -9,6 +9,7 @@ const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
+const Pods = preload("res://core/pods.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
 const VoyageView = preload("voyage_view.gd")
@@ -207,13 +208,13 @@ static func top_bar(ui, box: Node) -> void:
 		owed += debt.owed
 	var line := "%s   |   %s   |   %d cr   |   morale %d of 5   |   hold %d of %d   |   owed %d   |   questions left %d" % [
 		Words.watch(game.watch).capitalize(), where, game.cash, game.morale,
-		ui.data.rules.hold_crates - Market.space(game), ui.data.rules.hold_crates, owed, Investigate.left_today(game)]
+		Market.used(game), Market.hold(game), owed, Investigate.left_today(game)]
 	if not Investigate.open(game):
 		line = line.replace("   |   questions left %d" % Investigate.left_today(game), "")
 	if game.verdict == "" and Investigate.open(game):
 		line += "   |   name the spy by day %d" % game.deadline
 	if not game.held.is_empty():
-		line += "   |   %s is confined" % Words.crew(ui.data, game.held.person)
+		line += "   |   %s is cuffed in the bunk room" % Words.crew(ui.data, game.held.person)
 	if game.pursuit > 0:
 		line += "   |   pursuit %d of %d" % [game.pursuit, ui.data.rules.pursuit_limit]
 	_text(box, line, true).name = "Top"
@@ -356,6 +357,29 @@ static func _port(ui, page: Node) -> void:
 			_chip(ui, row, "Patch it (%d cr)" % data.rules.patch_cost, {"type": "patch"})
 		if game.port == data.rules.repair_port:
 			_chip(ui, row, "Repair it properly (%d cr)" % data.rules.repair_cost, {"type": "repair"})
+	_yard(ui, page)
+
+
+# Where a yard works on the ship: pods are fitted and taken off here.
+static func _yard(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards)
+	if here.is_empty():
+		return
+	_text(page, "Shipyard", true)
+	_text(page, "Bays: %d of %d in use. A pod uses a bay." % [Pods.bays_used(game), data.rules.bays])
+	for id in here:
+		var pod: Dictionary = data.pods[id]
+		_text(page, "%s: %s" % [pod.name, pod.text])
+		var row := _row(page)
+		var why: String = Pods.can_unfit(game, id) if id in game.pods else Pods.can_fit(game, id)
+		if why != "":
+			_text(page, ("It cannot come off now: %s." if id in game.pods else "Cannot fit it now: %s.") % why)
+		elif id in game.pods:
+			_chip(ui, row, Words.action(game, {"type": "unfit", "pod": id}), {"type": "unfit", "pod": id})
+		else:
+			_chip(ui, row, Words.action(game, {"type": "fit", "pod": id}), {"type": "fit", "pod": id})
 
 
 # The job in hand: where it stands, what comes next, and what is and is not yet earned.
@@ -553,8 +577,8 @@ static func _deck(ui, page: Node) -> void:
 
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
-	_picture(box, "places/brig", 220)
-	_text(box, "Here it ends, in a cell.", true)
+	_scene(box, "bunks", [], 220)
+	_text(box, "Here it ends, in the bunk room, in cuffs.", true)
 	var row := _row(box)
 	_button(row, "Main menu", func():
 		ui.game = null
@@ -898,6 +922,8 @@ static func _ship(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	_text(page, "The Siebenschlaefer", true)
+	if not game.pods.is_empty():
+		_text(page, "Fitted: %s. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name)), Market.hold(game)])
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)
@@ -964,7 +990,7 @@ static func _shelf(page: Node, names: Array) -> void:
 static func _at_post(ui, page: Node, person: String) -> void:
 	var holder: String = _holder(ui.game, person)
 	if not ui.game.held.is_empty() and ui.game.held.person == person:
-		_picture(page, "places/brig", 200)
+		_scene(page, "bunks", [person], 200)
 	elif holder != "":
 		var post_room: String = {"rauth": "control", "teller": "keel", "kovac": "chart", "okoye": "cargo"}[person]
 		_scene(page, post_room, [holder])

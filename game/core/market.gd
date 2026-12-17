@@ -44,14 +44,27 @@ static func is_open(game) -> bool:
 	return game.standing[game.data.ports[game.port].faction] > -2
 
 
+# Crates in the hold: the trade cargo and the job's cargo.
+static func used(game) -> int:
+	var n := 0
+	for good in game.cargo:
+		n += game.cargo[good]
+	if not game.job.is_empty():
+		n += game.data.jobs[game.job.id].crates
+	return n
+
+
+# The hold's size: the bare ship's, and what any fitted pod adds.
+static func hold(game) -> int:
+	var size: int = game.data.rules.hold_crates
+	for id in game.pods:
+		size += game.data.pods[id].hold
+	return size
+
+
 # Free crates, after trade cargo and the job's cargo.
 static func space(game) -> int:
-	var used := 0
-	for good in game.cargo:
-		used += game.cargo[good]
-	if not game.job.is_empty():
-		used += game.data.jobs[game.job.id].crates
-	return game.data.rules.hold_crates - used
+	return hold(game) - used(game)
 
 
 # Crates of this good already bought here and not yet restocked.

@@ -11,6 +11,7 @@ const Investigate = preload("investigate.gd")
 const Verdict = preload("verdict.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
+const Pods = preload("pods.gd")
 
 const WATCHES_PER_DAY := 4
 
@@ -34,6 +35,7 @@ var bought_day: Dictionary = {}   # "port:good" -> day last bought
 var bought_n: Dictionary = {}     # "port:good" -> crates bought since it last restocked
 var debts: Dictionary = {}        # shark -> {owed, due}
 var visit: Dictionary = {}        # what has been done since arriving
+var pods: Array = []              # pods fitted in the bays, by id
 var fault: Dictionary = {}        # the recycler: {broken, patched, in} ("in": journeys until it fails)
 var next_treat: int = 0           # day the crew next expect one
 var notes: Array = []             # what the Captain has seen and been told
@@ -89,6 +91,7 @@ func new_game(new_seed: int) -> void:
 	bought_day = {}
 	bought_n = {}
 	debts = {}
+	pods = []
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -179,6 +182,12 @@ func _moves() -> Array:
 		out.append({"type": "rollover"})
 	if cash >= data.rules.treat_cost and (Ship.treat_is_due(self) or (visit.extra_treat == 0 and morale < 5)):
 		out.append({"type": "treat"})
+	for id in data.pods:
+		if Pods.yard_offers(self, id) and Pods.can_fit(self, id) == "":
+			out.append({"type": "fit", "pod": id})
+	for id in pods:
+		if Pods.can_unfit(self, id) == "":
+			out.append({"type": "unfit", "pod": id})
 	if fault.broken:
 		out.append({"type": "patch"})
 	if port == data.rules.repair_port and (fault.broken or fault.patched):
@@ -253,6 +262,10 @@ func apply(action: Dictionary) -> String:
 			why = Money.rollover(self)
 		"treat":
 			why = Ship.treat(self)
+		"fit":
+			why = Pods.fit(self, action.get("pod"))
+		"unfit":
+			why = Pods.unfit(self, action.get("pod"))
 		"patch":
 			why = Ship.patch(self)
 		"repair":
