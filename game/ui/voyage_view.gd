@@ -11,6 +11,9 @@ var back: Texture2D     # kept here: what is drawn holds no hold on it, and it w
 
 
 static func pick(data, game_seed: int, from: String, to: String) -> String:
+	var a: String = data.system_of(from)
+	if a != "" and data.system_of(to) != "" and a != data.system_of(to):
+		return "lane"     # a way between two systems
 	if Dive.near_sun(data, from, to):
 		return "sun"
 	var ports: Array = data.ports.keys()

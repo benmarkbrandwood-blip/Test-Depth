@@ -413,6 +413,8 @@ func pictures() -> void:
 		"face/vell", "face/dace", "voyage/sun", "voyage/subspace", "ship-at/wreck", "events/cuffed"]
 	names.append_array(load("res://ui/voyage_view.gd").KINDS.map(func(k): return "voyage/" + k))
 	names.append_array(ui.data.ports.keys().map(func(p): return "ship-at/" + p))
+	names.append_array(["voyage/lane", "events/lanes-open"])
+	names.append_array(ui.data.systems.keys().map(func(k): return "systems/" + k))
 	for f in ui.data.faults.values():
 		if f.picture.has("broken"):
 			names.append_array([f.picture.broken, f.picture.patched])
@@ -482,7 +484,7 @@ func departures() -> void:
 			if from != to:
 				for seed_number in 4:
 					kinds[View.pick(ui.data, seed_number, from, to)] = true
-	check(kinds.size() == View.KINDS.size() + 1, "every picture can come up: %s" % [kinds.keys()])
+	check(kinds.size() == View.KINDS.size() + 2, "every picture (the sun and the lane are the two besides KINDS) can come up: %s" % [kinds.keys()])
 	check(View.pick(ui.data, 1, "haven", "kilnholm") == "sun", "a way past a sun shows it")
 	ui.pictures = true
 	for to in ["rafe", "kilnholm"]:

@@ -65,6 +65,7 @@ SHOTS = {
     "voyage/rocks": (D % "rocks", "right", 760, 260, 250, 90),
     "voyage/nebula": (D % "nebula", "right", 800, 80, 260, 100),
     "voyage/sun": (D % "sun", "right", 760, 60, 280, 75),
+    "voyage/lane": (D % "lane", "right", 760, 60, 300, 100),
     "voyage/subspace": (D % "subspace", "right", 620, 450, 300, 60),
 }
 

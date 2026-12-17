@@ -690,6 +690,7 @@ static func ending(ui, box: Node) -> void:
 static func closed(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
 	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
+	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
 	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. No further chapter is built yet. Trade and jobs go on.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
@@ -873,6 +874,8 @@ static func _course(ui, page: Node) -> void:
 			if id != ui.data.system_of(game.port):
 				_pick(ui, systems, ui.data.systems[id].name, "route_system", id)
 		if ui.route_system != "" and ui.data.systems.has(ui.route_system):
+			_picture(page, "systems/" + ui.route_system, 180)
+			_text(page, "%s: %s." % [ui.data.systems[ui.route_system].name, ui.data.systems[ui.route_system].sovereign])
 			var places := _row(page)
 			for place in ui.data.systems[ui.route_system].ports:
 				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
