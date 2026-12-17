@@ -93,9 +93,22 @@ func linked(a: String, b: String) -> bool:
 func _read_map() -> void:
 	var home: Dictionary = home_system()
 	spots = {}
-	for port in home.spots:
-		spots[port] = Vector2(home.spots[port][0], home.spots[port][1])
+	for system in systems.values():      # each system's map has its own coordinates; a port is on one map only
+		for port in system.spots:
+			spots[port] = Vector2(system.spots[port][0], system.spots[port][1])
 	wreck = Vector2(home.wreck[0], home.wreck[1])
+
+
+# The lanes that leave a place: [{far: the place at the other end, days}].
+func lanes_from(port: String) -> Array:
+	var out: Array = []
+	for system in systems.values():
+		for lane in system.get("lanes", []):
+			if lane[0] == port:
+				out.append({"far": lane[1], "days": lane[2]})
+			elif lane[1] == port:
+				out.append({"far": lane[0], "days": lane[2]})
+	return out
 
 
 # The rooms the spy case is played in. The array room is manned only while under, so no case uses it.

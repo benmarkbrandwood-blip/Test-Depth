@@ -27,7 +27,8 @@
    ["rafe", "saltmere", 3],
    ["rafe", "sanctum", 2],
    ["saltmere", "sanctum", 2]
-  ]
+  ],
+  "lanes": [["haven", "bulwark", 3]]
  },
  {
   "id": "halden_gate",

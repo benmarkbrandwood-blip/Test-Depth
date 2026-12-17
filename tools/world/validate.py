@@ -28,7 +28,7 @@ def load(name):
 
 
 systems, ports, goods = load("systems"), {p["id"]: p for p in load("ports")}, [g["id"] for g in load("goods")]
-travel = [leg for s in systems for leg in s["legs"]]   # the legs are kept under each system (E3)
+travel = [leg for s in systems for leg in s["legs"] + s.get("lanes", [])]   # legs and lanes are kept under each system (E3, E4a)
 hard, soft = [], []
 
 # A5 and membership

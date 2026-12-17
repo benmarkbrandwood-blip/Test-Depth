@@ -7,6 +7,7 @@ const Jobs = preload("res://core/jobs.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
+const STUB := Vector2(70, -55)      # where a lane leaves the map, from its head
 
 var data
 var game
@@ -30,6 +31,23 @@ func marks() -> Array:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at[who]:
 			out.append({"port": port, "text": "%s %dd" % [who.capitalize(), left], "colour": DEBT})
+	return out.filter(func(m): return data.system_of(m.port) == system())
+
+
+# Which system's map is up: where the ship is, or where it left from if it is on a lane.
+func system() -> String:
+	var voyage: Dictionary = game.voyage
+	if not voyage.is_empty() and voyage.has("from") and voyage.from != "wreck" and data.ports.has(voyage.from):
+		return data.system_of(voyage.from)
+	return data.system_of(game.port)
+
+
+# The places of this system, and for each lane head a stub off the edge: {far, days} at the stub's end.
+func stubs() -> Dictionary:
+	var out := {}
+	for p in data.systems[system()].ports:
+		for lane in data.lanes_from(p):
+			out[p] = {"far": lane.far, "days": lane.days, "at": data.spots[p] + STUB}
 	return out
 
 
@@ -40,7 +58,8 @@ func ship_at() -> Vector2:
 	if voyage.is_empty() or not voyage.has("from") or (voyage.to == game.port and not adrift):
 		return data.spots[game.port]
 	var share: float = float(game.watch - voyage.left) / float(voyage.arrive - voyage.left)
-	return (data.wreck if adrift else data.spots[voyage.from]).lerp(data.spots[voyage.to], clampf(share, 0.0, 1.0))
+	var goal: Vector2 = data.spots[voyage.to] if data.system_of(voyage.to) == system() else data.spots[voyage.from] + STUB     # a lane leaves the map
+	return (data.wreck if adrift else data.spots[voyage.from]).lerp(goal, clampf(share, 0.0, 1.0))
 
 
 func _draw() -> void:
@@ -48,12 +67,22 @@ func _draw() -> void:
 	var fit: float = maxf(size.x / back.get_width(), size.y / back.get_height())     # fill the box, cropping the edges
 	var crop := size / fit
 	draw_texture_rect_region(back, Rect2(Vector2.ZERO, size), Rect2((back.get_size() - crop) / 2.0, crop), Color(0.75, 0.75, 0.8))
-	for p in data.spots:
-		if p != at and at != "":
+	var here: Array = data.systems[system()].ports
+	for p in here:
+		if p != at and at != "" and data.linked(at, p):
 			draw_line(data.spots[at], data.spots[p], Color(0.3, 0.35, 0.45), 1.5)
 			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
+	var stub := stubs()
+	for head in stub:      # a lane: a line off the edge of the map to the far end
+		var tint := Color(0.55, 0.45, 0.8)
+		draw_dashed_line(data.spots[head], stub[head].at, tint, 2.0, 6.0)
+		draw_circle(stub[head].at, 8.0, Color.DEEP_SKY_BLUE if stub[head].far == chosen else tint)
+		draw_string(font, stub[head].at + Vector2(-34, 24), "lane to %s" % data.systems[data.system_of(stub[head].far)].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, tint)
+		draw_string(font, stub[head].at + Vector2(-34, 40), "%s, %d d" % [data.ports[stub[head].far].name, stub[head].days], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, tint)
 	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
+		if not (pair[0] in here and pair[1] in here):
+			continue
 		var mid: Vector2 = data.spots[pair[0]].lerp(data.spots[pair[1]], 0.45)
 		draw_circle(mid, 9.0, Color(1.0, 0.82, 0.25, 0.35))
 		draw_circle(mid, 4.0, Color(1.0, 0.9, 0.4))
@@ -62,7 +91,7 @@ func _draw() -> void:
 		draw_line(data.wreck + Vector2(-7, 7), data.wreck + Vector2(7, -7), Color.ORANGE_RED, 2.0)
 		draw_string(font, data.wreck + Vector2(-40, 24), "wrecked station", HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
 	var stacked := {}
-	for p in data.spots:
+	for p in here:
 		draw_circle(data.spots[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
 		draw_string(font, data.spots[p] + Vector2(-36, 34), data.ports[p].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
 	for mark in marks():
@@ -77,6 +106,10 @@ func _draw() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		for p in data.spots:
+		for p in data.systems[system()].ports:
 			if event.position.distance_to(data.spots[p]) <= 20.0:
 				picked.emit(p)
+		var stub := stubs()
+		for head in stub:
+			if event.position.distance_to(stub[head].at) <= 20.0:
+				picked.emit(stub[head].far)

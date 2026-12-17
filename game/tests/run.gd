@@ -65,6 +65,7 @@ func _init() -> void:
 		test_repay_places()
 		test_finances()
 		test_ship_voice()
+		test_lane()
 		test_boarding()
 		test_run_out()
 		test_attack_talk()
@@ -91,7 +92,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 9 and data.goods.size() == 10, "9 ports, 10 goods")
-	check(data.jobs.size() == 17, "17 jobs")
+	check(data.jobs.size() == 19, "19 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 6, "6 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -117,7 +118,7 @@ func test_data() -> void:
 			DirAccess.remove_absolute(dir.path_join(file_name + ".json"))
 		DirAccess.remove_absolute(dir)
 	check(data.home_system().name == "Grenzstern" and data.home_system().meaning == "Border Star", "the start system is Grenzstern")
-	check(data.spots.size() == data.home_system().ports.size() and data.spots.haven == Vector2(300, 200), "every port has a place on the map")
+	check(data.spots.size() == data.ports.size() and data.spots.haven == Vector2(300, 200), "every port has a place on the map")
 	var bad = GameData.new()
 	check(not bad.load_from("res://nowhere") and not bad.errors.is_empty(), "missing data is reported")
 
@@ -917,6 +918,22 @@ func sail_part(game, to: String, watches: int) -> void:
 	game.apply({"type": "wait", "watches": watches})
 
 
+# Between systems the only way is the lane, from one head to the other; a journey is one leg.
+func test_lane() -> void:
+	var game = fresh()
+	check(game.apply({"type": "travel", "to": "bulwark"}) == "", "Haven is the lane head")
+	wait_out(game)
+	check(game.port == "bulwark" and data.system_of(game.port) == "halden_gate" and game.day() == 4, "three days across the lane")
+	check(game.apply({"type": "travel", "to": "rafe"}) != "", "no leg from the far head to Rafe")
+	check(game.legal_actions().filter(func(a): return a.type == "travel").map(func(a): return a.to).has("haven"), "back by the lane")
+	check(game.legal_actions().filter(func(a): return a.type == "accept").size() >= 2, "Mandate work here")
+	var other = fresh()
+	other.apply({"type": "travel", "to": "greenreach"})
+	wait_out(other)
+	check(other.apply({"type": "travel", "to": "bulwark"}) != "", "only Haven has the lane")
+	check(Market.average(data, "staples", "buy", "halden_gate") != Market.average(data, "staples", "buy"), "usual prices are per system")
+
+
 func test_sun_and_pursuit() -> void:
 	var game = fresh()
 	game.dive_in = 1
@@ -1711,7 +1728,7 @@ func test_reader() -> void:
 	var table := [
 		["Set course for Rafe.", "travel", {}, {"type": "travel", "to": "rafe"}],
 		["fly to Sanctum please", "travel", {}, {"type": "travel", "to": "sanctum"}],
-		["take us somewhere", "travel", {}, 5],
+		["take us somewhere", "travel", {}, 6],
 		["buy three crates of water", "buy", {}, {"type": "buy", "good": "water", "crates": 3}],
 		["load up on alloy", "buy", {}, {"type": "buy", "good": "alloys", "crates": 1}],
 		["sell 2 Staples", "sell", {}, {"type": "sell", "good": "staples", "crates": 2}],

@@ -724,6 +724,8 @@ static func _map(ui, page: Node) -> void:
 	view.at = "" if adrift(game) else game.port
 	view.chosen = ui.port_pick
 	view.picked.connect(func(p): ui.look_at("port_pick", p))
+	var system: Dictionary = ui.data.systems[view.system()]
+	_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
 	page.add_child(view)
 	_course(ui, page)
 	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
