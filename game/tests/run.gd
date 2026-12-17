@@ -1110,8 +1110,8 @@ func test_director() -> void:
 		for i in run.begun.size():
 			check(run.begun[i][1] == run.omens[i][1] and run.begun[i][0] == run.omens[i][0] + 1, "seed %d: it begins the day after its omen" % s)
 			if i > 0:
-				check(run.begun[i][0] - run.begun[i - 1][0] >= 4, "seed %d: faults are spaced out" % s)
-	check(all_omens >= 8, "faults do come (%d omens in 8 games of 45 days)" % all_omens)
+				check(run.begun[i][0] - run.begun[i - 1][0] >= data.rules.director.gap, "seed %d: faults are spaced out" % s)
+	check(all_omens >= 4, "faults do come (%d omens in 8 games of 45 days)" % all_omens)
 	var one: Dictionary = _director_run(3, 45)
 	var again: Dictionary = _director_run(3, 45)
 	check(one.omens == again.omens and one.begun == again.begun, "the same seed, the same faults")

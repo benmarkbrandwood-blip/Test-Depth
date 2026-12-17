@@ -7,7 +7,7 @@
  "wage_per_day": 70,
  "hold_crates": 16,
  "bays": 1,
- "director": {"first_day": 6, "young_until": 14, "young_gap": 7, "young_chance": 35, "gap": 4, "chance": 25, "chance_step": 10, "chance_max": 75, "omen_days": 1},
+ "director": {"first_day": 6, "young_until": 14, "young_gap": 14, "young_chance": 20, "gap": 16, "chance": 15, "chance_step": 5, "chance_max": 50, "omen_days": 1},
  "unfit_refund_percent": 50,
  "command_return_at": ["bulwark", "slipway"],
  "pod_return_standing": 1,

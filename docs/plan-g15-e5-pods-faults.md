@@ -137,3 +137,5 @@ Each has my recommendation first. Reply with "go with your answers" or change an
 **E5f, built 2026-12-17.** The Ship page and the Jobs tab (also when there is no job) show a "Ship" block: pods fitted (and Command's), bays used, hold size, every broken or patched fault with its sign, the omen of a coming fault, and the contents of a claimed store.
 
 **E5 left for later:** the second bay (E7), more pods and yards (a fringe world), the three pods' real effects (brig prisoners, lab, medibay...), pictures for the new faults and the station (E10), typed orders for the station, the station on the Map tab.
+
+**Director tuning after the bot run, 2026-12-17 (supersedes the numbers in E5d above).** The first numbers made faults too costly for the economy (see `docs/plan-g16-bot.md`). Now: from day 6; first window to day 14 with a gap of 14 days and a 20 percent daily chance; after day 14 at least 16 days apart, a 15 percent daily chance, plus 5 for each day past the gap, to a most of 50. About one fault every 20 days.

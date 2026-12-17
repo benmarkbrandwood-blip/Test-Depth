@@ -1,0 +1,368 @@
+# A player bot: plays whole games through apply() in several styles and reports what happens.
+#   godot --headless --path game -s tests/bot.gd -- style=trader mode=sandbox from=1 count=100 days=120
+# Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
+extends "res://tests/run.gd"
+
+
+var style := "trader"
+var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
+var cap_days := 120
+var quiet := false          # no director (no new faults): to see what the faults cost
+var sound := false          # no recycler wear either
+var anomalies: Array = []
+var counts: Dictionary = {}
+var seen_pick := Rng.new()
+
+
+func _init() -> void:
+	data.load_from("res://data")
+	data.rules.start_adrift = false          # begin docked, as the tests do
+	var from := 1
+	var count := 100
+	for arg in OS.get_cmdline_user_args():
+		var kv: PackedStringArray = arg.split("=")
+		match kv[0]:
+			"style": style = kv[1]
+			"mode": mode = kv[1]
+			"quiet": quiet = kv[1] == "1"
+			"set":                              # set=director.gap:12 changes a number in the rules for this run
+				var path: PackedStringArray = kv[1].split(":")[0].split(".")
+				var table: Dictionary = data.rules
+				for i in path.size() - 1:
+					table = table[path[i]]
+				table[path[-1]] = int(kv[1].split(":")[1])
+			"sound": sound = kv[1] == "1"
+			"from": from = int(kv[1])
+			"count": count = int(kv[1])
+			"days": cap_days = int(kv[1])
+	var rows: Array = []
+	for s in range(from, from + count):
+		rows.append(play_one(s))
+	print("BOT ", JSON.stringify(summary(rows)))
+	quit()
+
+
+func note(kind: String, seed_number: int, detail: String) -> void:
+	counts[kind] = counts.get(kind, 0) + 1
+	if anomalies.size() < 40:
+		anomalies.append("%s seed %d (%s): %s" % [kind, seed_number, style, detail])
+
+
+func play_one(s: int) -> Dictionary:
+	var game = full_game(s)
+	if mode == "sandbox":
+		game.deadline = 9999
+	if quiet:
+		game.director.asked = 99999
+	if sound:
+		game.faults.recycler["in"] = 0
+	var pick := Rng.new()
+	pick.setup(s + 7000000)
+	seen_pick = pick
+	var steps := 0
+	var last_day: int = game.day()
+	var since_move := 0
+	var kinds: Dictionary = {}
+	var min_cash: int = game.cash
+	var jobs_done := 0
+	var worth: Dictionary = {}
+	var flow: Dictionary = {}
+	var accepted: Dictionary = {}
+	while game.ending.is_empty() and game.day() <= cap_days and steps < 4000:
+		var legal: Array = game.legal_actions()
+		if legal.is_empty():
+			note("stuck: no legal action", s, "day %d port %s" % [game.day(), game.port])
+			break
+		var action: Dictionary = choose(game, legal, pick)
+		var why: String = game.apply(action)
+		if why != "":
+			note("refused", s, "%s -> %s" % [JSON.stringify(action), why])
+			# the bot's own choice was refused: fall back to the game's own list, to see if that is accepted
+			action = legal[pick.between("events", 0, legal.size() - 1)]
+			why = game.apply(action)
+			if why != "":
+				note("refused legal", s, "%s -> %s" % [JSON.stringify(action), why])
+				break
+		steps += 1
+		for e in game.events:
+			kinds[e.kind] = kinds.get(e.kind, 0) + 1
+			for key in ["amount", "cost", "fine", "got"]:
+				if e.has(key) and e[key] is int:
+					flow[e.kind + "." + key] = flow.get(e.kind + "." + key, 0) + e[key]
+			if e.kind == "accepted":
+				accepted[e.job] = accepted.get(e.job, 0) + 1
+			if e.kind == "paid":
+				jobs_done += 1
+		min_cash = mini(min_cash, game.cash)
+		for mark in [10, 20, 30, 45, 60, 90, 120]:
+			if game.day() >= mark and not worth.has(mark):
+				var owed := 0
+				for d in game.debts.values():
+					owed += d.owed
+				worth[mark] = game.cash - owed
+		if game.cash < 0:
+			note("cash below zero", s, str(game.cash))
+		if Market.space(game) < 0:
+			note("hold overfull", s, "%d" % Market.space(game))
+		if game.day() == last_day:
+			since_move += 1
+			if since_move > 200:
+				note("no time passes", s, "200 actions on day %d (%s)" % [game.day(), JSON.stringify(action)])
+				break
+		else:
+			last_day = game.day()
+			since_move = 0
+		if steps % 60 == 0:
+			var text := Save.to_text(game)
+			var back: Dictionary = Save.from_text(text, data)
+			if back.game == null or Save.to_text(back.game) != text:
+				note("save mismatch", s, back.error)
+	if steps >= 4000:
+		note("step cap", s, "day %d" % game.day())
+	var debt := 0
+	for d in game.debts.values():
+		debt += d.owed
+	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
+		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done,
+		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
+		"station_claimed": game.stations.relay.claimed, "standing": game.standing.duplicate()}
+
+
+# ---- choosing ----------------------------------------------------------------------------------------------------
+
+func has(legal: Array, type: String) -> bool:
+	return legal.any(func(a): return a.type == type)
+
+
+func first_of(legal: Array, type: String) -> Dictionary:
+	for a in legal:
+		if a.type == type:
+			return a
+	return {}
+
+
+func wait_to_arrival(game) -> Dictionary:
+	return {"type": "wait", "watches": maxi(1, game.voyage.arrive - game.watch)}
+
+
+func choose(game, legal: Array, pick) -> Dictionary:
+	if not game.dive.is_empty():
+		return dive_order(game, legal)
+	if game.vacancy != "":
+		return legal[0]
+	if not game.deciding.is_empty():
+		return choose_decision(game, legal, pick)
+	if style == "random":
+		return vary(game, legal[pick.between("events", 0, legal.size() - 1)], pick)
+	if not game.voyage.is_empty():
+		return wait_to_arrival(game)
+	if game.at != "":
+		return at_station(game, legal)
+	var housekeeping: Dictionary = keep_house(game, legal)
+	if not housekeeping.is_empty():
+		return housekeeping
+	if mode == "story":
+		var inquiry: Dictionary = inquire(game, legal, pick)
+		if not inquiry.is_empty():
+			return inquiry
+	match style:
+		"trader": return trade(game, legal, pick)
+		"pod": return pod_run(game, legal, pick)
+		_: return job_run(game, legal, pick)
+
+
+func dive_order(game, legal: Array) -> Dictionary:
+	var names: Array = legal.map(func(a): return a.order)
+	if "capture" in names:
+		return {"type": "order", "order": "capture"}
+	if game.dive.heat >= 6 and "vent" in names:
+		return {"type": "order", "order": "vent"}
+	if "quiet" in names:
+		return {"type": "order", "order": "quiet"}
+	return legal[0]
+
+
+func choose_decision(game, legal: Array, pick) -> Dictionary:
+	var n: int = legal.size()
+	if style == "random":
+		return legal[pick.between("events", 0, n - 1)]
+	return legal[0]          # the plain, lawful first choice
+
+
+func at_station(game, legal: Array) -> Dictionary:
+	if has(legal, "claim"):
+		return first_of(legal, "claim")
+	for good in game.cargo:
+		if style == "pod":
+			return {"type": "stash", "good": good, "crates": game.cargo[good]}
+	if style == "pod" and game.stations.relay.claimed == 1 and game.pods.size() > 0 and Pods.is_return_place(game, "cargo") and Pods.can_unfit(game, "cargo") == "":
+		return {"type": "unfit", "pod": "cargo"}
+	return {"type": "leave"}
+
+
+# Debts, faults, the crew's night out: what any careful captain does in port. A fault is repaired properly at the yard
+# when there is the money for it (a patch fails again within three journeys); patched only when there is not.
+func keep_house(game, legal: Array) -> Dictionary:
+	for a in legal:
+		if a.type == "repay":
+			return a
+	var active: Array = Faults.active_ids(game)
+	if not active.is_empty() and not smart_patch_only():
+		for a in legal:
+			if a.type == "repair" and game.cash >= data.faults[a.fault].repair.cost + 150:
+				return a
+		if game.job.is_empty() and game.cash >= 700 and game.port != data.rules.repair_port:
+			for a in legal:
+				if a.type == "travel" and a.to == data.rules.repair_port:
+					return a
+	for a in legal:
+		if a.type == "patch" and (game.cash < 700 or smart_patch_only()):
+			return a
+	if has(legal, "treat") and game.cash > 600 and (game.day() >= game.next_treat - data.rules.treat_early or game.morale <= 2):
+		return first_of(legal, "treat")
+	return {}
+
+
+func smart_patch_only() -> bool:
+	return style == "random"
+
+
+func inquire(game, legal: Array, pick) -> Dictionary:
+	for person in Verdict.accusable(game):
+		if Strength.level(game.notes, person) >= 3:
+			return {"type": "accuse", "person": person}
+	var options: Array = legal.filter(func(a): return a.type in Investigate.KINDS)
+	if options.is_empty():
+		return {}
+	return vary(game, options[pick.between("events", 0, options.size() - 1)], pick)
+
+
+func sell_all(game, legal: Array) -> Dictionary:
+	for a in legal:
+		if a.type == "sell":
+			var n: int = Market.can_sell(game, a.good)
+			if n > 0 and Market.price(game, a.good, "sell") * game.cargo[a.good] >= game.cargo_cost.get(a.good, 0) * 9 / 10:
+				return {"type": "sell", "good": a.good, "crates": n}
+	return {}
+
+
+func trade(game, legal: Array, pick) -> Dictionary:
+	var sale: Dictionary = sell_all(game, legal)
+	if not sale.is_empty():
+		return sale
+	var best := {"margin": 0}
+	for a in legal:
+		if a.type != "travel":
+			continue
+		for good in data.goods:
+			var n: int = mini(Market.can_buy(game, good), Market.space(game))
+			var margin: int = (mini(data.ports[a.to].sell[good], data.ports[a.to].buy[good]) - Market.price(game, good, "buy")) * n - data.days_between(game.port, a.to) * (data.rules.wage_per_day + data.ports[game.port].fuel_per_day)
+			if n > 0 and margin > best.margin and not data.goods[good].legal != "legal":
+				best = {"margin": margin, "good": good, "n": n, "to": a.to}
+	if best.margin > 0 and game.cargo.is_empty():
+		return {"type": "buy", "good": best.good, "crates": best.n}
+	if not game.cargo.is_empty() and best.margin > 0:
+		return {"type": "travel", "to": best.to}
+	return job_run(game, legal, pick)          # no trade worth the trip: work
+
+
+func job_run(game, legal: Array, pick) -> Dictionary:
+	if not game.job.is_empty():
+		var entry: Dictionary = data.jobs[game.job.id]
+		if game.port == entry.to_port and not game.job.has("got") and not entry.has("boarding") and not entry.get("intercept", false):
+			return {"type": "wait", "watches": 4}       # nothing left to do here; the arrival should have settled it
+		if has(legal, "travel"):
+			var to: String = entry.to_port
+			for a in legal:
+				if a.type == "travel" and a.to == to:
+					return a
+			var trips: Array = legal.filter(func(a): return a.type == "travel")      # no direct leg: the lane head first
+			var heads: Array = trips.filter(func(a): return data.linked(a.to, to))
+			return (heads if not heads.is_empty() else trips)[pick.between("events", 0, (heads if not heads.is_empty() else trips).size() - 1)]
+		return {"type": "wait", "watches": 4}
+	var offers: Array = legal.filter(func(a): return a.type == "accept")
+	if not offers.is_empty():
+		var best: Dictionary = offers[0]
+		var best_rate := -1.0
+		for a in offers:
+			var e: Dictionary = data.jobs[a.job]
+			var rate: float = float(e.pay) / maxf(1.0, float(data.days_between(e.from_port, e.to_port)))
+			if rate > best_rate:
+				best_rate = rate
+				best = a
+		return best
+	var trips2: Array = legal.filter(func(a): return a.type == "travel")
+	if trips2.is_empty():
+		return {"type": "wait", "watches": 4}
+	return trips2[pick.between("events", 0, trips2.size() - 1)]
+
+
+# The 22-crate Command job, the pod it lends, and the relay station.
+func pod_run(game, legal: Array, pick) -> Dictionary:
+	if game.stations.relay.known == 1 and game.stations.relay.traffic < 2 and game.port == "haven" and game.job.is_empty() and has(legal, "go_station") and game.cash > 300:
+		return first_of(legal, "go_station")
+	if game.job.is_empty() and has(legal, "accept"):
+		var big: Array = legal.filter(func(a): return a.type == "accept" and a.job == "j35")
+		if not big.is_empty():
+			return big[0]
+	if game.job.is_empty() and game.pods.has("cargo") and game.loaned.has("cargo") and Pods.can_unfit(game, "cargo") == "" and Pods.is_return_place(game, "cargo"):
+		return {"type": "unfit", "pod": "cargo"}
+	if game.job.is_empty() and not game.port in ["bulwark", "respite", "slipway"]:
+		var to_bulwark: Array = legal.filter(func(a): return a.type == "travel" and a.to == "bulwark")
+		if not to_bulwark.is_empty():
+			return to_bulwark[0]
+	return job_run(game, legal, pick)
+
+
+func summary(rows: Array) -> Dictionary:
+	var out := {"style": style, "mode": mode, "games": rows.size(), "anomalies": counts, "examples": anomalies}
+	var cash: Array = rows.map(func(r): return r.cash)
+	cash.sort()
+	var days: Array = rows.map(func(r): return r.day)
+	days.sort()
+	var steps: Array = rows.map(func(r): return r.steps)
+	steps.sort()
+	var q := func(list: Array, p: float): return list[mini(list.size() - 1, int(list.size() * p))]
+	out["cash"] = {"min": cash[0], "p10": q.call(cash, 0.1), "median": q.call(cash, 0.5), "p90": q.call(cash, 0.9), "max": cash[-1]}
+	out["day"] = {"min": days[0], "median": q.call(days, 0.5), "max": days[-1]}
+	out["steps_median"] = q.call(steps, 0.5)
+	out["ended"] = rows.filter(func(r): return r.ended).size()
+	out["richer_than_start"] = rows.filter(func(r): return r.cash - r.debt > 1500).size()
+	out["in_debt_at_end"] = rows.filter(func(r): return r.debt > 0).size()
+	out["ever_below_300"] = rows.filter(func(r): return r.min_cash < 300).size()
+	var outcomes := {}
+	var kinds := {}
+	var taken := {}
+	for r in rows:
+		outcomes[r.outcome] = outcomes.get(r.outcome, 0) + 1
+		for k in r.kinds:
+			kinds[k] = kinds.get(k, 0) + 1          # games in which it happened at least once
+		for j in r.accepted:
+			taken[j] = taken.get(j, 0) + 1
+	var track := {}
+	for mark in [10, 20, 30, 45, 60, 90, 120]:
+		var vals: Array = rows.filter(func(r): return r.worth.has(mark)).map(func(r): return r.worth[mark])
+		vals.sort()
+		if not vals.is_empty():
+			track[str(mark)] = q.call(vals, 0.5)
+	out["median_net_worth_by_day"] = track
+	var flows := {}
+	for r in rows:
+		for k in r.flow:
+			flows[k] = flows.get(k, 0) + r.flow[k]
+	for k in flows:
+		flows[k] = flows[k] / rows.size()
+	out["mean_flow_per_game"] = flows
+	var per_game := {}
+	for r in rows:
+		for k in r.kinds:
+			per_game[k] = per_game.get(k, 0) + r.kinds[k]
+	for k in per_game:
+		per_game[k] = snappedf(float(per_game[k]) / rows.size(), 0.1)
+	out["mean_events_per_game"] = per_game
+	out["outcomes"] = outcomes
+	out["games_with_event"] = kinds
+	out["games_taking_job"] = taken
+	out["games_with_pod"] = rows.filter(func(r): return not r.pods.is_empty()).size()
+	out["games_claimed_station"] = rows.filter(func(r): return r.station_claimed == 1).size()
+	return out
