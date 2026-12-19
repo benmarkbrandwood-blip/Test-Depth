@@ -181,23 +181,16 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		_: return job_run(game, legal, pick)
 
 
-# Land just behind (else just ahead) of where the hunter is likeliest to come out; hold to read it now and then.
+# Jump where it may destroy or disable the hunter, preferring squares with no risk.
 func duel_move(game, legal: Array, pick) -> Dictionary:
 	if style == "random":
 		return legal[pick.between("events", 0, legal.size() - 1)]
 	if has(legal, "board_hunter"):
 		return first_of(legal, "leave_hunter")
-	var state: Dictionary = game.duel
-	var reach: Array = Duel.distances(game)
-	var n: int = reach[pick.between("events", 0, reach.size() - 1)]
-	var size: int = data.rules.duel.size
-	for step in [n - 1, n + 1]:
-		var cell := [state.it[0] + state.heading[0] * step, state.it[1] + state.heading[1] * step]
-		var index: int = cell[1] * size + cell[0]
-		if Duel.inside(data, cell) and index in Duel.targets(game):
-			return {"type": "jump", "cell": index}
 	var jumps: Array = legal.filter(func(a): return a.type == "jump")
-	return jumps[pick.between("events", 0, jumps.size() - 1)]
+	var good: Array = jumps.filter(func(a): return Duel.outlook(game, a.cell).values().any(func(k): return k in ["destroy", "disable"]))
+	var pool: Array = good if not good.is_empty() else jumps
+	return pool[pick.between("events", 0, pool.size() - 1)]
 
 
 func dive_order(game, legal: Array) -> Dictionary:

@@ -1069,14 +1069,18 @@ func test_duel() -> void:
 	var game = dueling(1)
 	check(game.legal_actions().all(func(a): return a.type in ["jump", "hold", "yield"]), "in a duel there is only the duel")
 	check(game.apply({"type": "wait", "watches": 1}) != "", "no waiting it out")
-	check(game.apply({"type": "jump", "cell": 999}) != "", "no jump off the grid")
+	check(game.apply({"type": "jump", "cell": 999}) != "", "no jump off the scope")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.duel == game.duel, "a duel is saved")
-	game.duel = {"turn": 0, "you": [1, 1], "face": [1, 0], "it": [4, 2], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}
-	check(game.apply({"type": "jump", "cell": 2 * 6 + 1}) == "" and game.duel.is_empty(), "just ahead of it: thrown off")       # it comes out at (2,2) facing west
+	var set_up := {"turn": 0, "you": [0, 0], "face": [1, 0], "it": [3, 1], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}
+	game.duel = set_up.duplicate(true)
+	var ahead: int = Duel.cell_of(game, [0, 1])      # it comes out at (1,1) facing west
+	check(Duel.outlook(game, ahead) == {2: "destroy"}, "the scope knows what the jump will do: %s" % [Duel.outlook(game, ahead)])
+	check(game.apply({"type": "jump", "cell": ahead}) == "" and game.duel.is_empty() and game.events.any(func(e): return e.kind == "duel_destroyed"), "just ahead of it: destroyed")
 	game = dueling(2)
-	game.duel = {"turn": 0, "you": [3, 0], "face": [1, 0], "it": [4, 2], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}     # coming from the side
-	check(game.apply({"type": "jump", "cell": 2 * 6 + 3}) == "" and game.duel.crippled == 1, "just behind it: the drive fails")
+	game.duel = set_up.duplicate(true)
+	game.duel.you = [2, -1]                          # coming from the side
+	check(game.apply({"type": "jump", "cell": Duel.cell_of(game, [2, 1])}) == "" and game.duel.crippled == 1, "just behind it: the drive fails")
 	check(game.legal_actions().map(func(a): return a.type) == ["board_hunter", "leave_hunter"], "board or leave")
 	var cash: int = game.cash
 	check(game.apply({"type": "board_hunter"}) == "" and game.duel.is_empty() and game.cash != cash, "boarded: goods or wounds")
@@ -1092,15 +1096,13 @@ func test_duel() -> void:
 		var guard := 0
 		while not g.duel.is_empty() and not g.duel.crippled and guard < 10:
 			guard += 1
-			var reach: Array = Duel.distances(g)
-			var n: int = reach[pick.between("events", 0, reach.size() - 1)]
-			var cell := [g.duel.it[0] + g.duel.heading[0] * (n - 1), g.duel.it[1] + g.duel.heading[1] * (n - 1)]
-			var index: int = cell[1] * 6 + cell[0]
 			var jumps: Array = Duel.targets(g)
-			g.apply({"type": "jump", "cell": index if Duel.inside(data, cell) and index in jumps else jumps[pick.between("events", 0, jumps.size() - 1)]})
-		var how: String = "won" if not g.duel.is_empty() or g.events.any(func(e): return e.kind == "duel_thrown_them") else ("lost" if g.events.any(func(e): return e.kind == "duel_lost") else "broke off")
+			var best: Array = jumps.filter(func(i): return Duel.outlook(g, i).values().any(func(k): return k in ["destroy", "disable"]))
+			var pool: Array = best if not best.is_empty() else jumps
+			g.apply({"type": "jump", "cell": pool[pick.between("events", 0, pool.size() - 1)]})
+		var how: String = "won" if not g.duel.is_empty() or g.events.any(func(e): return e.kind == "duel_destroyed") else ("lost" if g.events.any(func(e): return e.kind == "duel_lost") else "broke off")
 		tally[how] = tally.get(how, 0) + 1
-	check(tally.get("won", 0) > 150 and tally.get("lost", 0) > 10, "aiming usually wins, and can lose: %s" % [tally])
+	check(tally.get("won", 0) > 150 and tally.get("lost", 0) > 5, "aiming usually wins, and can lose: %s" % [tally])
 	print("duel tally ", tally)
 
 

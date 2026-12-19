@@ -277,7 +277,7 @@ func _load_file(path: String, label: String) -> void:
 		_read_notes()
 		_note_play("loaded " + label)
 		_auto_key = _rest_key()      # what was just read is already on disk
-		tab = "Dock"
+		tab = "Dock" if game.duel.is_empty() and game.dive.is_empty() else "Helm"
 		watch_pick = -1
 		message = "%s loaded." % label
 	refresh()

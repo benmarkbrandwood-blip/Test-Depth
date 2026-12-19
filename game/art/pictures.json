@@ -1619,6 +1619,11 @@
   "source": "images/crew/varga/front.webp"
  },
  {
+  "file": "images/ship/cutout-top.png",
+  "tool": "dark background keyed out on this computer (Pillow)",
+  "source": "images/ship/top.webp"
+ },
+ {
   "file": "images/ship/cutout-front.png",
   "tool": "not-lain/background-removal (BiRefNet, MIT)",
   "source": "images/ship/front.webp"

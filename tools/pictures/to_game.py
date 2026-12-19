@@ -22,6 +22,8 @@ for person in CREW:
 for lender in ["vell", "dace"]:
     wanted["face/" + lender] = ("images/people/%s.webp" % lender, "312x468>")
 
+wanted["cutout/ship-top"] = ("images/ship/cutout-top.png", "400x200>")
+
 missing = [source for source, _ in wanted.values() if not os.path.exists(os.path.join(ROOT, source))]
 if missing:
     sys.exit("missing: " + " ".join(missing))

@@ -1,5 +1,5 @@
-# The jump duel (docs/plan-g20-hunters-and-duel.md, H2): turn-based, no weapons. Both ships jump at once on a small grid.
-# Come out just ahead of the other ship and it is thrown into subspace; just behind, and its drive fails.
+# The jump duel (docs/plan-g20-hunters-and-duel.md, H2): turn-based, no weapons. Both ships jump at once on a grid.
+# Come out just ahead of the other ship and space collapses in front of it, destroying it; just behind, and its drive fails.
 # The array reads which way the hunter will jump, not how far (1 or 2 squares); holding still reads that too.
 extends RefCounted
 
@@ -9,15 +9,35 @@ const DIRS := [[1, 0], [0, 1], [-1, 0], [0, -1]]
 
 
 static func start(game) -> void:
-	var size: int = game.data.rules.duel.size
-	var row: int = game.rng.between("events", 1, size - 2)
-	game.duel = {"turn": 0, "you": [0, row], "face": [1, 0], "it": [size - 2, game.rng.between("events", 1, size - 2)], "its_face": [-1, 0], "heading": [-1, 0], "dist": 0, "crippled": 0}
+	var at: Array = [game.rng.between("events", 2, 3), game.rng.between("events", -2, 2)]     # where the hunter is, from the ship
+	game.duel = {"turn": 0, "you": [0, 0], "face": [1, 0], "it": at, "its_face": [-1, 0], "heading": [-1, 0], "dist": 0, "crippled": 0}
 	_plan(game)
 	game.events.append({"kind": "duel"})
 
 
-static func inside(data, cell: Array) -> bool:
-	return cell[0] >= 0 and cell[1] >= 0 and cell[0] < data.rules.duel.size and cell[1] < data.rules.duel.size
+# The scope is centred on the ship: a square of this many cells a side, numbered row by row.
+static func width(data) -> int:
+	return 2 * data.rules.duel.view + 1
+
+
+static func cell_of(game, at: Array) -> int:
+	var view: int = game.data.rules.duel.view
+	return (at[1] - game.duel.you[1] + view) * width(game.data) + at[0] - game.duel.you[0] + view
+
+
+static func pos_of(game, index: int) -> Array:
+	var view: int = game.data.rules.duel.view
+	return [game.duel.you[0] + index % width(game.data) - view, game.duel.you[1] + index / width(game.data) - view]
+
+
+static func inside(game, at: Array) -> bool:
+	return absi(at[0] - game.duel.you[0]) <= game.data.rules.duel.view and absi(at[1] - game.duel.you[1]) <= game.data.rules.duel.view
+
+
+# The way a ship faces after a jump: the way it went, the longer leg if it turned a corner.
+static func facing(from: Array, to: Array) -> Array:
+	var move: Array = [to[0] - from[0], to[1] - from[1]]
+	return [signi(move[0]), 0] if absi(move[0]) >= absi(move[1]) else [0, signi(move[1])]
 
 
 static func _add(cell: Array, dir: Array, n: int) -> Array:
@@ -36,22 +56,36 @@ static func distances(game) -> Array:
 	var duel: Dictionary = game.duel
 	if duel.dist > 0:
 		return [duel.dist]
-	return [1, 2].filter(func(n): return inside(game.data, _add(duel.it, duel.heading, n)))
+	return [1, 2].filter(func(n): return inside(game, _add(duel.it, duel.heading, n)))
 
 
-# The squares the Captain may jump to: within range, on the grid, not the one the ship is in.
+# The squares the Captain may jump to: within range, not the one the ship is in.
 static func targets(game) -> Array:
-	var size: int = game.data.rules.duel.size
-	var you: Array = game.duel.you
-	return range(size * size).filter(func(i):
-		var far: int = absi(i % size - you[0]) + absi(i / size - you[1])
-		return far > 0 and far <= game.data.rules.duel.range)
+	var view: int = game.data.rules.duel.view
+	var reach: int = game.data.rules.duel.range
+	return range(width(game.data) * width(game.data)).filter(func(i):
+		var far: int = absi(i % width(game.data) - view) + absi(i / width(game.data) - view)
+		return far > 0 and far <= reach)
+
+
+# What a jump to this square would do, for each distance the hunter may jump: "destroy", "disable", "exposed" or "".
+static func outlook(game, index: int) -> Dictionary:
+	var duel: Dictionary = game.duel
+	var to: Array = pos_of(game, index)
+	var face: Array = facing(duel.you, to)
+	var out := {}
+	for n in distances(game):
+		var it: Array = _add(duel.it, duel.heading, n)
+		var ours: String = side(to, it, duel.heading)
+		var theirs: String = side(it, to, face)
+		out[n] = ("destroy" if ours == "front" else "disable") if ours != "" and theirs == "" else ("exposed" if theirs != "" and ours == "" else "")
+	return out
 
 
 # The hunter picks its heading for the turn, mostly toward the ship.
 static func _plan(game) -> void:
 	var duel: Dictionary = game.duel
-	var open: Array = DIRS.filter(func(d): return inside(game.data, _add(duel.it, d, 1)))
+	var open: Array = DIRS.filter(func(d): return inside(game, _add(duel.it, d, 1)))
 	var toward: Array = open.filter(func(d): return (duel.you[0] - duel.it[0]) * d[0] + (duel.you[1] - duel.it[1]) * d[1] > 0)
 	var pool: Array = toward if not toward.is_empty() and game.rng.between("events", 1, 100) <= 60 else open
 	duel.heading = pool[game.rng.between("events", 0, pool.size() - 1)].duplicate()
@@ -72,12 +106,11 @@ static func moves(game) -> Array:
 static func jump(game, cell: Variant) -> String:
 	if game.duel.is_empty() or game.duel.crippled or not cell is int or not cell in targets(game):
 		return "the ship cannot jump there"
-	var size: int = game.data.rules.duel.size
-	var to: Array = [cell % size, cell / size]
-	var move: Array = [to[0] - game.duel.you[0], to[1] - game.duel.you[1]]
-	game.duel.face = [signi(move[0]), 0] if absi(move[0]) >= absi(move[1]) else [0, signi(move[1])]
+	var to: Array = pos_of(game, cell)
+	var open: Array = distances(game)      # as read before the ship moves
+	game.duel.face = facing(game.duel.you, to)
 	game.duel.you = to
-	_resolve(game)
+	_resolve(game, open)
 	return ""
 
 
@@ -85,20 +118,21 @@ static func jump(game, cell: Variant) -> String:
 static func hold(game) -> String:
 	if game.duel.is_empty() or game.duel.crippled or game.duel.dist > 0:
 		return "the ship cannot hold now"
-	_resolve(game)
+	_resolve(game, distances(game))
 	if not game.duel.is_empty() and not game.duel.crippled:
 		var open: Array = distances(game)
 		game.duel.dist = open[game.rng.between("events", 0, open.size() - 1)]
 	return ""
 
 
-static func _resolve(game) -> void:
+static func _resolve(game, open: Array) -> void:
 	var duel: Dictionary = game.duel
 	var rules: Dictionary = game.data.rules.duel
-	var open: Array = distances(game)
 	if game.rng.between("events", 1, 100) <= rules.skill:      # it guesses well: catch the ship if it can, else keep out of reach
-		var catching: Array = open.filter(func(n): return side(duel.you, _add(duel.it, duel.heading, n), duel.heading) != "")
-		var safe: Array = open.filter(func(n): return side(_add(duel.it, duel.heading, n), duel.you, duel.face) == "" and side(duel.you, _add(duel.it, duel.heading, n), duel.heading) == "")
+		var caught := func(n): return side(_add(duel.it, duel.heading, n), duel.you, duel.face) != ""     # it comes out on us
+		var ours := func(n): return side(duel.you, _add(duel.it, duel.heading, n), duel.heading) != ""    # we are on it
+		var catching: Array = open.filter(func(n): return caught.call(n) and not ours.call(n))
+		var safe: Array = open.filter(func(n): return not ours.call(n))
 		open = catching if not catching.is_empty() else (safe if not safe.is_empty() else open)
 	var n: int = open[game.rng.between("events", 0, open.size() - 1)]
 	duel.it = _add(duel.it, duel.heading, n)
@@ -108,7 +142,7 @@ static func _resolve(game) -> void:
 	var theirs: String = side(duel.it, duel.you, duel.face)
 	if ours != "" and theirs == "":
 		if ours == "front":
-			game.events.append({"kind": "duel_thrown_them"})
+			game.events.append({"kind": "duel_destroyed"})
 			game.change_morale(1)
 			game.duel = {}
 		else:
@@ -125,6 +159,8 @@ static func _resolve(game) -> void:
 		game.duel = {}
 		return
 	game.events.append({"kind": "duel_miss"})
+	var view: int = game.data.rules.duel.view           # it keeps up: it never falls off the scope
+	duel.it = [clampi(duel.it[0], duel.you[0] - view, duel.you[0] + view), clampi(duel.it[1], duel.you[1] - view, duel.you[1] + view)]
 	_plan(game)
 
 

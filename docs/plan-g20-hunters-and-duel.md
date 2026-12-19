@@ -38,3 +38,10 @@ Shields stop every weapon, so being found by a hunter has little bite. Today a "
 
 ## H2 as built (2026-12-20)
 `game/core/duel.gd`, numbers in `rules.json` "duel" (placeholders). On a 6 by 6 grid both ships jump at once, up to 3 squares. The array reads the hunter's direction, not its distance (1 or 2); holding still reads both for the next jump. Just ahead of it: thrown off. Just behind: drive out, then board (die roll: loot or wounds) or leave. Caught that way yourself, or choosing not to fight: money, days, thrown to another port, a fault. Six turns without either: it gives up, with minor repairs. It replaces the automatic penalty of H1 when a hunter finds the ship on a leg; intercept waits and station trips are as before. No new pictures or music (H4).
+
+## Operator, after playing H2 (2026-12-20)
+- **Coming out in front of a ship destroys it** (space collapses in its path). This is how wars are fought: ships try to collapse space in front of each other, or to disable and board. It replaces "thrown into random subspace" above and widens the `CLAUDE.md` rule (no weapons still; the jump itself kills).
+- **The duel is shown from the ship:** ship picture in the middle, the hunter as a field disturbance with its direction, distance counted on the grid. Built: `game/ui/duel_scope.gd`; the squares are coloured by what a jump there may do. The play area is now centred on the ship and has no walls.
+- **Later:** there may be more than one hunter at once.
+- **Open:** losing still costs money, days and a fault. Should a hunter coming out in front of us destroy our ship?
+- Fixed 2026-12-20: the hunter's "guess well" rule was inverted in the first build (it helped the player). With it right, aimed play wins about 60 percent, the hunter gives up about 33, and the ship loses about 7 (600 duels, skill 35).

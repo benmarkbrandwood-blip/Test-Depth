@@ -10,6 +10,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
+const DuelScope = preload("res://ui/duel_scope.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Routes = preload("res://core/routes.gd")
@@ -184,44 +185,50 @@ static func _survival(preset: String) -> String:
 	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, hunters hardly ever met, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
-# The jump duel on the Helm: a grid, the two ships, the squares the hunter may come out in, and the squares to jump to.
+# The jump duel on the Helm: the scope (duel_scope.gd) with a button on every square the ship can jump to.
 static func duel(ui, page: Node) -> void:
 	var game = ui.game
 	var state: Dictionary = game.duel
 	_text(page, "THE JUMP DUEL", true)
-	if state.crippled:
-		_text(page, "The hunter's drive is out. It drifts.")
-		var after := _row(page)
-		for a in game.legal_actions():
-			_chip(ui, after, Words.action(game, a), a)
-		return
-	var spots: Array = Duel.distances(game).map(func(n): return [state.it[0] + state.heading[0] * n, state.it[1] + state.heading[1] * n])
-	_text(page, "Both ships jump at once. Come out in the square just AHEAD of the hunter and it is thrown off; just BEHIND, and its drive fails. Do not let it do the same to you; if each catches the other, nothing happens. Your ship comes out facing the way it jumped (the longer way; east or west if both are equal). Turn %d of %d." % [state.turn + 1, ui.data.rules.duel.turns])
-	_text(page, "The array reads its next jump: %s%s. It may come out on a square marked ?." % [_way(state.heading), " %d squares" % state.dist if state.dist > 0 else ", one square or two"])
-	var grid := GridContainer.new()
-	grid.name = "DuelGrid"
-	grid.columns = ui.data.rules.duel.size
-	page.add_child(grid)
-	var targets: Array = Duel.targets(game)
-	for i in ui.data.rules.duel.size * ui.data.rules.duel.size:
-		var cell := [i % int(ui.data.rules.duel.size), i / int(ui.data.rules.duel.size)]
-		var label: String = "%s%d" % ["ABCDEFGH"[cell[0]], cell[1] + 1]
-		if cell == state.you:
-			label = "SHIP " + _way(state.face)
-		elif cell == state.it:
-			label = "HUNTER " + _way(state.its_face)
-		elif cell in spots:
-			label += " ?"
-		var button: Button
-		if i in targets:
-			button = _chip(ui, grid, label, {"type": "jump", "cell": i})
-		else:
-			button = _button(grid, label, func(): pass, true)
-		button.custom_minimum_size = Vector2(96, 44)
-	var row := _row(page)
+	var split := HBoxContainer.new()
+	page.add_child(split)
+	var scope := DuelScope.new()
+	scope.name = "DuelGrid"
+	scope.setup(game, art("cutout/ship-top"))
+	split.add_child(scope)
+	var beside := VBoxContainer.new()
+	beside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	split.add_child(beside)
+	if not state.crippled:
+		_text(beside, "Turn %d of %d. It will jump %s, %s." % [state.turn + 1, ui.data.rules.duel.turns, _way(state.heading), "%d squares" % state.dist if state.dist > 0 else "one square or two"])
+		_text(beside, "Come out right in FRONT of it and space collapses on it. Come out right BEHIND it and its drive fails.")
+		_text(beside, "Green: destroys it. Blue: knocks out its drive. Red: it catches us. A number: only if it jumps that far. Point at a square for details.")
+	else:
+		_text(beside, "The hunter's drive is out. It drifts.")
+	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
+		_text(beside, "No square can win this turn: jump clear, or hold still and read it.")
+	var row := VBoxContainer.new()
+	beside.add_child(row)
 	for a in game.legal_actions():
 		if a.type != "jump":
 			_chip(ui, row, Words.action(game, a), a)
+			continue
+		var looks: Dictionary = Duel.outlook(game, a.cell)
+		var words := PackedStringArray()
+		var told := PackedStringArray()
+		for n in looks:
+			if looks[n] != "":
+				var sure: bool = looks.values().all(func(k): return k == looks[n])
+				words.append({"destroy": "KILL", "disable": "DRIVE", "exposed": "RISK"}[looks[n]] + ("" if sure else " %d" % n))
+				var far: String = "" if looks.size() == 1 else " if it jumps %d" % n
+				told.append({"destroy": "destroys it", "disable": "knocks out its drive", "exposed": "leaves us exposed to it"}[looks[n]] + far)
+		var button := _chip(ui, scope, "\n".join(words), a)
+		button.flat = true
+		button.add_theme_font_size_override("font_size", 12)
+		button.position = DuelScope.square(a.cell, Duel.width(ui.data))
+		button.size = Vector2.ONE * DuelScope.CELL
+		var face: Array = Duel.facing(state.you, Duel.pos_of(game, a.cell))
+		button.tooltip_text = "Jump here. We come out facing %s%s." % [_way(face), ". This " + ", and ".join(told) if not told.is_empty() else ""]
 
 
 static func _way(dir: Array) -> String:

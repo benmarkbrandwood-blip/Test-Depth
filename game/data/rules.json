@@ -11,7 +11,7 @@
   "presets": {"easy": {"pay": 120, "costs": 80, "faults": 60, "cash": 150, "deadline": 150, "loan": 70},
    "normal": {"pay": 100, "costs": 100, "faults": 100, "cash": 100, "deadline": 100, "loan": 100},
    "hard": {"pay": 90, "costs": 120, "faults": 150, "cash": 70, "deadline": 80, "loan": 130}}},
- "duel": {"size": 6, "range": 3, "turns": 6, "skill": 35, "loot": 500, "board_roll": 3},
+ "duel": {"view": 4, "range": 3, "turns": 6, "skill": 35, "loot": 500, "board_roll": 3},
  "states": {"chance": 8, "at_once": 2},
  "director": {"first_day": 6, "young_until": 14, "young_gap": 14, "young_chance": 20, "gap": 16, "chance": 15, "chance_step": 5, "chance_max": 50, "omen_days": 1},
  "unfit_refund_percent": 50,

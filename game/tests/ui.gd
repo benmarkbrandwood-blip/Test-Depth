@@ -83,7 +83,7 @@ func other_wordings() -> void:
 		{"kind": "treat"}, {"kind": "treat_missed"}, {"kind": "accident"}, {"kind": "accused", "person": "teller"}, {"kind": "handed_over", "person": "teller"},
 		{"kind": "released", "person": "teller"}, {"kind": "left", "person": "teller"}, {"kind": "hired", "post": "rauth", "candidate": "krol"},
 		{"kind": "hunter"}, {"kind": "swept", "search": 7, "heat": 4}, {"kind": "silence", "search": 7, "heat": 4},
-		{"kind": "dive_over", "outcome": "clean"}, {"kind": "dive_over", "outcome": "costly"}, {"kind": "dive_over", "outcome": "found"}]
+		{"kind": "dive_over", "outcome": "clean"}, {"kind": "dive_over", "outcome": "costly"}, {"kind": "dive_over", "outcome": "found", "duel": true}]
 	var digits := RegEx.create_from_string("\\d+")
 	var figures := func(text: String) -> Array:
 		var out: Array = digits.search_all(text).map(func(m): return m.get_string())

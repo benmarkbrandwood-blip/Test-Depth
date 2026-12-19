@@ -55,6 +55,12 @@
      "name": "BiRefNet (cut-outs)",
      "by": "Peng Zheng and others",
      "licence": "MIT License"
+    },
+    {
+     "id": "python-pillow/Pillow",
+     "name": "Pillow (picture trimming)",
+     "by": "Jeffrey A. Clark and contributors",
+     "licence": "MIT-CMU License"
     }
    ]
   },

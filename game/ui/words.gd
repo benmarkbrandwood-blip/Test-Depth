@@ -151,8 +151,9 @@ static func action(game, a: Dictionary) -> String:
 		"leave":
 			return "Leave the station"
 		"jump":
-			var size: int = data.rules.duel.size
-			return "Jump to %s%d" % ["ABCDEFGH"[a.cell % size], a.cell / size + 1]
+			var view: int = data.rules.duel.view
+			var wide: int = 2 * view + 1
+			return "Jump %d east, %d south" % [a.cell % wide - view, a.cell / wide - view]
 		"hold":
 			return "Hold still and read its next jump"
 		"yield":
@@ -251,6 +252,8 @@ static func event(data, e: Dictionary, salt: int = -1) -> String:
 	elif e.kind == "dive_over":
 		key = e.outcome
 	var more: Array = others().get(key, [])
+	if e.kind == "dive_over" and key == "found" and not e.get("duel", false):
+		more = []       # no duel follows: the plain line, which says what it cost
 	var pick: int = salt % (more.size() + 1) if salt >= 0 else 0
 	if pick == 0:
 		return _plain(data, e)
@@ -396,12 +399,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The hunter has found the ship and powers its jump drive. It is a duel of jumps."
 		"duel_miss":
 			return "Both ships jump, and neither is caught."
-		"duel_thrown_them":
-			return "We come out right ahead of it. Its jump throws it into subspace and away."
+		"duel_destroyed":
+			return "We come out right in front of it. Space collapses in its path, and the hunter is gone."
 		"duel_crippled":
 			return "We come out right behind it. Its drive fails."
 		"duel_lost":
-			return "It comes out on top of us."
+			return "It comes out on us. The collapse catches the ship, and we are thrown clear, hurt."
 		"duel_broke_off":
 			return "The hunter gives up the chase. Something was shaken loose in all that jumping."
 		"duel_boarded":
