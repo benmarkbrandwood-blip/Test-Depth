@@ -1,0 +1,13 @@
+{
+ "file": "raw/battle_2/01.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "tight snare march with low booming drums, cold rising synth, closing in for the strike, instrumental, cinematic battle music, no vocals, no speech, D minor, 120 bpm",
+ "negative_prompt": "vocals, singing, speech, distortion, low quality, noise, clipping",
+ "seed": 143001,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-20T10:28:00",
+ "human_editing": "none yet"
+}

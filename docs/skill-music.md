@@ -69,6 +69,10 @@ Added a second track for each of the 8 states (3 to 5 minutes), two tracks each 
 - Some tracks came out shorter than asked (the model fades some clips more than others), so four were raised from 4 to 5 `minutes` and got two more clips each. Check the lengths in `manifest.json` after a run.
 - `music/to_game.py` copies the finished files into `game/audio/` and writes `music.json`; then `godot --headless --path game --import` makes the `.import` files. The game's part is described in `docs/plan-g12-music.md`.
 
+## Battle tracks (2026-12-20)
+
+Two 3-minute tracks (`battle_1`, `battle_2`) for the jump duel and boarding, the only ones with drums: a track in `prompts.yaml` may now carry its own `common` and `negative` lines. Not listened to yet.
+
 ## Not done yet
 
 Ducking under speech (the game has no spoken lines). Adaptive layers beyond switching tracks (the plan's Phase 5 in full).

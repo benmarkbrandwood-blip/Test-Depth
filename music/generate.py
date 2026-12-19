@@ -45,10 +45,11 @@ for state, n, prompt, seed, secs, stinger in jobs:
     if os.path.exists(out):
         continue
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    text = "%s, %s" % (prompt, "instrumental, no vocals, no speech" if stinger else cfg["common"])
+    text = "%s, %s" % (prompt, "instrumental, no vocals, no speech" if stinger else cfg["tracks"][state].get("common", cfg["common"]))
+    negative = cfg["tracks"][state].get("negative", cfg["negative"])
     for attempt in (1, 2):
         try:
-            audio = pipe(text, negative_prompt=cfg["negative"], num_inference_steps=STEPS, audio_end_in_s=secs,
+            audio = pipe(text, negative_prompt=negative, num_inference_steps=STEPS, audio_end_in_s=secs,
                          generator=torch.Generator("cuda").manual_seed(seed)).audios
             break
         except torch.cuda.OutOfMemoryError:
@@ -56,7 +57,7 @@ for state, n, prompt, seed, secs, stinger in jobs:
             if attempt == 2: raise
     sf.write(out, audio[0].T.float().cpu().numpy(), rate)
     json.dump({"file": "raw/%s/%02d.wav" % (state, n), "model": MODEL, "revision": revision, "prompt": text,
-               "negative_prompt": cfg["negative"], "seed": seed, "steps": STEPS, "seconds": secs, "sample_rate": rate,
+               "negative_prompt": negative, "seed": seed, "steps": STEPS, "seconds": secs, "sample_rate": rate,
                "generated": datetime.datetime.now().isoformat(timespec="seconds"), "human_editing": "none yet"},
               open(os.path.join(ROOT, "provenance", "%s-%02d.json" % (state, n)), "w"), indent=1)
     print("made", out, flush=True)

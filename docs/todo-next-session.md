@@ -44,3 +44,6 @@
 - `CLAUDE.md` section 2 does not yet mention E7a, G19 or save version 17; update it when E7 is finished.
 
 - 2026-12-20: jump duel (G20 H2) built. Next: play it in the running game; then H3 (subspace hunting) and H4 (battle music, duel pictures).
+
+## Operator's notes of 2026-12-20
+- Money chart, pods on the Ship map, a Bar, injuries and a Medic tab, crew death and new hires, and a botanist who starts without a lab: all in `plan-g21-life-ashore.md`, not built. Suggested order: money chart, ship-map pods, botanist start, bar, brawl, medic, death.

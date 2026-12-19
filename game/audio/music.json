@@ -82,5 +82,9 @@
  "sting_objective_progress": [
   "sting_objective_progress_1",
   "sting_objective_progress_2"
+ ],
+ "battle": [
+  "battle_1",
+  "battle_2"
  ]
 }

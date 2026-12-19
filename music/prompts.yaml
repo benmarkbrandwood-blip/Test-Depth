@@ -261,3 +261,21 @@ tracks:
     seconds: 20
     prompts:
       - "soft positive chime sequence, gentle lift, a step closer"
+  battle_1:               # the jump duel and boarding: the one place with drums
+    state: battle
+    minutes: 3
+    common: "instrumental, cinematic battle music, no vocals, no speech, D minor, 120 bpm"
+    negative: "vocals, singing, speech, distortion, low quality, noise, clipping"
+    prompts:
+      - "driving war drums, pulsing low synth ostinato, urgent brass stabs, space combat, relentless"
+      - "fast taiko percussion, racing synth arpeggio, deep bass hits, high tension, fight for survival"
+      - "pounding drums and dark synth strings, rising danger, sharp accents, heroic and grim"
+  battle_2:
+    state: battle
+    minutes: 3
+    common: "instrumental, cinematic battle music, no vocals, no speech, D minor, 120 bpm"
+    negative: "vocals, singing, speech, distortion, low quality, noise, clipping"
+    prompts:
+      - "hard electronic war rhythm, throbbing sequenced bass, metallic hits, cat and mouse, sharp and tense"
+      - "tight snare march with low booming drums, cold rising synth, closing in for the strike"
+      - "frantic pulse, alarm-like synth motif, heavy percussion, desperate manoeuvring"

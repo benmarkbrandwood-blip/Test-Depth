@@ -626,5 +626,37 @@
    "00.wav"
   ],
   "lufs": -16
+ },
+ "battle_1": {
+  "file": "out/battle_1.ogg",
+  "seconds": 170.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
+ },
+ "battle_2": {
+  "file": "out/battle_2.ogg",
+  "seconds": 166.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav",
+   "04.wav",
+   "05.wav"
+  ],
+  "lufs": -18
  }
 }
