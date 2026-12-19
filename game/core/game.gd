@@ -49,6 +49,7 @@ var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
 var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.gd)
+var lab_deal: Dictionary = {}     # {visits: {place: selling visits}, owed: cr still to pay for a laboratory taken on payments}
 var ledger: Array = []            # [day, cash, owed] at the end of each day something was done, for the money chart
 var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
@@ -154,6 +155,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	duel = {}
 	hunt = {}
 	ledger = []
+	lab_deal = {"visits": {}, "owed": 0}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -307,6 +309,8 @@ func _moves() -> Array:
 			out.append({"type": "unfit", "pod": id})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
+	if Expedition.deal_offered(self):
+		out.append({"type": "lab_deal"})
 	if Expedition.why_not_test(self) == "":
 		out.append({"type": "test_finds"})
 	for id in finds:
@@ -418,6 +422,8 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.finish(self)
 		"test_finds":
 			why = Expedition.test(self)
+		"lab_deal":
+			why = Expedition.take_deal(self)
 		"sell_finds":
 			why = Expedition.sell(self, action.get("item"), action.get("which"))
 		"patch":

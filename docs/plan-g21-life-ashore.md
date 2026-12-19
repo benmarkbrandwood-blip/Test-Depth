@@ -1,7 +1,7 @@
 # G21: Life ashore: money trend, pods on the map, the bar, injuries and the medic, the botanist's start
 
 **Librarian type:** plan
-**Status:** written 2026-12-20 from the operator's notes. A1 (money chart) and A2 (pods on the Ship map) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
+**Status:** written 2026-12-20 from the operator's notes. A1 (money chart), A2 (pods on the Ship map) and A3 (botanist start, results in `plan-g19-botanicals.md`) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
 **Related:** `plan-g19-botanicals.md` (botanist balance), `design-systems-expansion.md` (venues, pod P2 medibay), `plan-g8-boarding.md` (the fight this reuses).
 
 ## What the operator asked (2026-12-20)
@@ -32,3 +32,10 @@ Suggested order: A1, A2, A3 (small and seen at once), then B1, B2, M1, M2.
 1. **Can the Captain die?** If so, is it the end of the Loop (a Reset) or a game over?
 2. **The spy case.** If the spy dies of wounds, is the case closed, lost, or does the evidence still decide it? And may a key suspect die while the case is open? The simplest rule: nobody dies until the spy chapter has closed.
 3. **Who gets hurt** in a brawl or boarding: a random crew member, or those the Captain chose to take along?
+
+**Decided by the operator, 2026-12-20:** the Captain can die (better in a fight than the others, but at risk). Nobody dies while the spy case is open. In a brawl or a boarding, the wound goes to the most hurt of those the Captain took along.
+
+## Also asked (operator, 2026-12-20, not built)
+
+- **A laboratory found, not bought:** while gathering plants on an early job, the landing party may come on a crashed ship with the laboratory pod aboard. Sits well with the planned crash sites and relics.
+- **Pod prices:** lower the laboratory's price, or other pods', where the career they open does not work. Check what a pod debt does to other careers.

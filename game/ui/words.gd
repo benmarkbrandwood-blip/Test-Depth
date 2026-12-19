@@ -152,6 +152,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Leave the station"
 		"hunt":
 			return "Turn and hunt it"
+		"lab_deal":
+			return "Take the laboratory now, and pay from your sales"
 		"sweep":
 			return "Sweep (a sure fix; it may notice)"
 		"listen":
@@ -381,6 +383,18 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.faults[e.fault].text.repaired
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
+		"lab_deal":
+			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
+		"surveyed":
+			return "The landing party lays out what it has found. Choose what to bring back."
+		"took":
+			var found: String = load("res://core/expedition.gd").item(data, e.item).name.to_lower()
+			return ("The %s spoils as it is lifted." if e.lost else "A crate of %s comes aboard.") % found
+		"tested":
+			return "The laboratory has its results."
+		"sold_finds":
+			var sold: String = load("res://core/expedition.gd").item(data, e.item).name.to_lower()
+			return "Sold %d of %s for %d cr.%s" % [e.crates, sold, e.got, " %d cr of it goes to the laboratory." % e.paid if e.get("paid", 0) > 0 else ""]
 		"fitted":
 			return "The yard fits the %s. The ship stays in the yard while they work." % data.pods[e.pod].name.to_lower()
 		"lent":

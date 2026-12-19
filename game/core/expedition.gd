@@ -56,9 +56,6 @@ static func why_not_survey(game) -> String:
 	var kind := kind_of(game)
 	if kind == "":
 		return "there is nothing to explore here"
-	var pod: String = game.data.expeditions.kinds[kind].pod
-	if not Pods.has(game, pod):
-		return "the ship has no %s fitted" % game.data.pods[pod].name.to_lower()
 	if not game.expedition.is_empty():
 		return "the landing party is already out"
 	if Market.space(game) < 1:
@@ -168,13 +165,37 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		return "nobody here wants those now"
 	var n := can_sell(game, id, which)
 	var got: int = n * price(game, id, which)
-	game.cash += got
+	var paid: int = mini(game.lab_deal.owed, got * game.data.expeditions.deal.share / 100)     # toward a pod taken on payments
+	game.lab_deal.owed -= paid
+	game.cash += got - paid
+	if not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold
+		game.visit.sold["find_counted"] = 1
+		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
 	game.finds[id][which] -= n
 	if game.finds[id].raw + game.finds[id].tested == 0:
 		game.finds.erase(id)
 	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
 	game.known[id] = tier(game.data, id)
-	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got})
+	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid})
+	return ""
+
+
+# A buyer the Captain keeps coming back to offers the laboratory now, to be paid from later sales: no interest, no date.
+static func deal_offered(game) -> bool:
+	var pod: Dictionary = game.data.pods.lab
+	return game.voyage.is_empty() and game.at == "" and game.expedition.is_empty() and not Pods.has(game, "lab") \
+		and game.lab_deal.visits.get(game.port, 0) >= game.data.expeditions.deal.visits and Pods.bays_used(game) + pod.bays <= game.data.rules.bays
+
+
+static func take_deal(game) -> String:
+	if not deal_offered(game):
+		return "nobody here offers that"
+	var pod: Dictionary = game.data.pods.lab
+	game.lab_deal.owed = pod.cost
+	Money.pay(game, pod.days * Money.wage(game))
+	game.pods.append("lab")
+	game.lay_up(pod.days)
+	game.events.append({"kind": "lab_deal", "cost": pod.cost, "share": game.data.expeditions.deal.share})
 	return ""
 
 

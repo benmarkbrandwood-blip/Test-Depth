@@ -8,7 +8,6 @@ var style := "trader"
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
 var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
-var bound_for_yard := {}  # games where the botanist has saved enough
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var sound := false          # no recycler wear either
@@ -226,20 +225,10 @@ func toward(game, legal: Array, places: Array) -> Dictionary:
 	return {}
 
 
-# The plant collector: a laboratory, the two garden worlds in turn, the lab, then the places that pay.
+# The plant collector: the two garden worlds in turn and the places that pay, then the laboratory offered on payments.
 func botany_run(game, legal: Array, pick) -> Dictionary:
-	if not game.pods.has("lab"):
-		var key: int = game.get_instance_id()
-		if game.cash >= data.pods.lab.cost + 1100 and game.job.is_empty():
-			bound_for_yard[key] = true           # enough saved, with money to run on: go and fit, taking no more work
-		if bound_for_yard.has(key) and game.cash >= data.pods.lab.cost:
-			for a in legal:
-				if a.type == "fit" and a.pod == "lab":
-					return a
-			var go: Dictionary = toward(game, legal, data.pods.lab.yards)
-			if not go.is_empty():
-				return go
-		return job_run(game, legal, pick)          # earn the price of the laboratory first
+	if has(legal, "lab_deal"):
+		return first_of(legal, "lab_deal")
 	if has(legal, "test_finds") and (Expedition.count(game) >= 6 or data.expeditions.kinds.botanical.buyers.has(data.ports[game.port].kind)):
 		return first_of(legal, "test_finds")
 	for type in ["sell_finds", "survey"]:
@@ -248,6 +237,9 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	var buyers: Array = data.ports.keys().filter(func(p): return data.expeditions.kinds.botanical.buyers.has(data.ports[p].kind))
 	var gardens: Array = ["verge", "canopy"].filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
+	for who in game.debts:       # the lenders are far off: go back once a debt can be cleared, with the fare to spare
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
 	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
 

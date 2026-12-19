@@ -5,6 +5,7 @@
  "survey_finds": 4,
  "picks_max": 3,
  "buyer_cap": 6,
+ "deal": {"visits": 3, "share": 40},
  "tiers": [
   [
    90,

@@ -87,6 +87,7 @@ func _init() -> void:
 		test_states()
 		test_difficulty()
 		test_ledger()
+		test_lab_deal()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -210,7 +211,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 22", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 23", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -224,10 +225,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v22.json")
-	check(Save.to_text(game) == golden, "saving matches the version 22 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v23.json")
+	check(Save.to_text(game) == golden, "saving matches the version 23 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 22 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 23 file loads and saves unchanged")
+	var v22: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v22.json"), data)     # before the payments
+	check(v22.game != null and v22.game.lab_deal.owed == 0 and _no_ledger(Save.to_text(v22.game)) == _no_ledger(golden), "a version 22 save still loads")
 	var v21: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v21.json"), data)     # before the ledger
 	check(v21.game != null and v21.game.ledger.is_empty() and _no_ledger(Save.to_text(v21.game)) == _no_ledger(golden), "a version 21 save still loads")
 	var v20: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v20.json"), data)     # before the hunt
@@ -1302,13 +1305,39 @@ func test_dark_arrival() -> void:
 	check(seen.has(true), "careful orders usually get through: %s" % [seen])
 
 
+func test_lab_deal() -> void:
+	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	game.port = "seedvault"
+	for visit in 3:
+		check(not game.legal_actions().any(func(a): return a.type == "lab_deal"), "no offer before the third selling visit: %d" % visit)
+		game.finds = {"silverfern": {"raw": 2, "tested": 0}, "mosswort": {"raw": 1, "tested": 0}}
+		game.visit = Game.new_visit()
+		game.apply({"type": "sell_finds", "item": "silverfern", "which": "raw"})
+		game.apply({"type": "sell_finds", "item": "mosswort", "which": "raw"})
+		check(game.lab_deal.visits.seedvault == visit + 1, "a visit counts once: %s" % [game.lab_deal])
+	var cash: int = game.cash
+	check(game.legal_actions().any(func(a): return a.type == "lab_deal") and game.apply({"type": "lab_deal"}) == "", "the regular is offered the laboratory")
+	check(game.pods.has("lab") and game.lab_deal.owed == data.pods.lab.cost and cash - game.cash < 200, "fitted now, paid later")
+	check(Pods.can_unfit(game, "lab") == "the laboratory is not paid for", "it cannot be sold while owed")
+	wait_out(game)
+	game.finds = {"silverfern": {"raw": 2, "tested": 0}}
+	game.visit.sold = {}
+	cash = game.cash
+	var got: int = Expedition.price(game, "silverfern", "raw") * 2
+	var share: int = got * data.expeditions.deal.share / 100
+	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "raw"}) == "" and game.cash == cash + got - share and game.lab_deal.owed == data.pods.lab.cost - share, "a share of each sale pays it off")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.lab_deal == game.lab_deal, "the debt on it is saved")
+
+
 func test_botany() -> void:
 	var game = fresh()
 	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	check(data.ports.verge.kind == "garden world" and data.ports.canopy.kind == "garden world", "two garden worlds in Terrace")
 	check(data.days_between("verge", "seedvault") == 1 and data.days_between("cinder", "canopy") == 4, "they are on the Terrace map")
 	game.port = "verge"
-	check(game.apply({"type": "survey"}) != "", "no laboratory: nothing to explore")
+	check(Expedition.why_not_survey(game) == "", "no laboratory is needed to explore")
 	game.cash = 9000
 	game.pods.append("lab")
 	game.port = "haven"

@@ -1149,9 +1149,14 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, "Nobody farms this world; whatever grows here is free to take." if why == "" else "Exploring: %s." % why)
 		if Expedition.buys_here(game):
 			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
+			var visits: int = game.lab_deal.visits.get(game.port, 0)
+			if not game.pods.has("lab") and visits > 0 and visits < ui.data.expeditions.deal.visits:
+				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])
+		if game.lab_deal.owed > 0:
+			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

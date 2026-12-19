@@ -102,3 +102,13 @@ Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five pl
 **Prices alone cannot reach the target** of a little better than the jobber. The garden worlds are many days from the yard and the buyers, the ground needs six days to regrow, and debt from the slow start compounds. The bot is also a plain player: it takes no jobs once the lab is fitted. **No prices were changed.** Choices for the operator: (a) raise buyer prices to about 250% and the number of finds a visit (a rules change); (b) accept botanicals as a side income taken alongside jobs, and measure that instead; (c) cheaper lab and nearer garden worlds.
 
 **Operator, 2026-12-20:** start the career without the lab; the seller offers it on a payment plan after several visits. Planned as stage A3 of `plan-g21-life-ashore.md`.
+
+## The start without a laboratory (G21 A3, built 2026-12-20)
+
+**Built:** no laboratory is needed to gather; raw finds sell at raw prices. After three selling visits to one buyer (a visit counts once, however much is sold), that buyer offers the laboratory, fitted there and then. It is paid as 40% of each later sale of finds, with no interest and no date, and cannot be taken off while anything is owed. Numbers are in `expeditions.json` ("deal"). Save version 23.
+
+**Bot results (botanist only, no jobs, sandbox, median net worth at day 90):** about -54,000 cr; with late penalties switched off about -14,800 cr; the job bot is about +11,900 cr.
+
+**Why:** (1) over 90 days finds sell for about 130 cr a day, while wages, fuel, crew nights out and repairs cost more. (2) The ship borrows automatically when short, the lenders take payment only at Grenzstern ports, and the garden worlds are in Terrace, so the loans grow by a quarter every eight days out of reach. The payment plan removes the cost of the laboratory but neither of these. No prices were changed.
+
+**Choices for the operator:** botany as a second income beside jobs (measure that); much richer finds or larger hauls; lenders that can be paid from anywhere (this would change the repayment places asked for in G2).

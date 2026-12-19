@@ -145,3 +145,7 @@ This scene is also the first tutorial for the console (asking follow-up question
 - The words for the screen avoid the sea (the game's screens are tested for sea words), so the submarine comparison is for these notes and the mood, not necessarily for the script.
 - It should be skippable, and shown from the start page before the first briefing. Pictures and the title music can carry it.
 - Point 5 matches the duel and hunt as built (`plan-g20-hunters-and-duel.md`): the player's ship can hunt from under, others cannot.
+
+## Pacing by success (operator, 2026-12-20)
+
+If a player is doing too well (money, standing, career), the main plot can be brought forward. To be designed with the main plot, once the universe is set up.
