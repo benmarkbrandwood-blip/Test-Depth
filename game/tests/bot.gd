@@ -154,6 +154,10 @@ func wait_to_arrival(game) -> Dictionary:
 
 
 func choose(game, legal: Array, pick) -> Dictionary:
+	if not game.hunt.is_empty():
+		return hunt_move(game, legal, pick)
+	if not game.hunt.is_empty():
+		return hunt_move(game, legal, pick)
 	if not game.duel.is_empty():
 		return duel_move(game, legal, pick)
 	if not game.dive.is_empty():
@@ -179,6 +183,14 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"trader": return trade(game, legal, pick)
 		"pod": return pod_run(game, legal, pick)
 		_: return job_run(game, legal, pick)
+
+
+# Surface where the guess says it wins; else sweep.
+func hunt_move(game, legal: Array, pick) -> Dictionary:
+	if style == "random":
+		return legal[pick.between("events", 0, legal.size() - 1)]
+	var good: Array = legal.filter(func(a): return a.type == "surface" and Hunt.outlook(game, a.cell) != "")
+	return good[pick.between("events", 0, good.size() - 1)] if not good.is_empty() else {"type": "sweep"}
 
 
 # Jump where it may destroy or disable the hunter, preferring squares with no risk.

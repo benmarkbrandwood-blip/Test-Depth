@@ -150,6 +150,20 @@ static func action(game, a: Dictionary) -> String:
 			return "Take out %d %s" % [a.crates, good(data, a.good)]
 		"leave":
 			return "Leave the station"
+		"hunt":
+			return "Turn and hunt it"
+		"sweep":
+			return "Sweep (a sure fix; it may notice)"
+		"listen":
+			return "Listen (its heading only)"
+		"creep":
+			return "Creep " + ["east", "south", "west", "north"][a.way]
+		"surface":
+			var reach: int = data.rules.duel.view
+			var across: int = 2 * reach + 1
+			return "Surface %d east, %d south" % [a.cell % across - reach, a.cell / across - reach]
+		"break_off":
+			return "Break off the hunt"
 		"jump":
 			var view: int = data.rules.duel.view
 			var wide: int = 2 * view + 1
@@ -395,6 +409,20 @@ static func _plain(data, e: Dictionary) -> String:
 			return "News: " + data.states[e.state].headline % data.systems[e.system].name
 		"state_ended":
 			return "News: the %s in %s is over." % [data.states[e.state].name.to_lower(), data.systems[e.system].name]
+		"hunt":
+			return "The ship turns on the hunter. The array draws it in the hologram."
+		"hunt_fix":
+			return "The sweep comes back: there it is."
+		"hunt_heard":
+			return "We lie still and listen. We have its heading."
+		"hunt_crept":
+			return "We creep a square."
+		"hunt_noticed":
+			return "It has felt the sweeps. It turns to fight."
+		"hunt_missed":
+			return "We surface wide of it. It powers its jump drive: a duel of jumps."
+		"hunt_lost":
+			return "The hunter slips away. The strain of the chase shakes something loose."
 		"duel":
 			return "The hunter has found the ship and powers its jump drive. It is a duel of jumps."
 		"duel_miss":

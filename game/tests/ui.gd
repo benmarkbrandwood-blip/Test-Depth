@@ -136,7 +136,7 @@ func under_way() -> void:
 		await process_frame
 		check(ui.find_child("Under", true, false) != null and _on_screen(ui, "UNDER: the ship is in subspace"), name + ": shown as under")
 		check(_visible_text(ui, []).is_empty(), name + ": readable while under")
-		var others: Array = chips(ui, []).filter(func(c): return c.get_meta("action").type != "order")
+		var others: Array = chips(ui, []).filter(func(c): return not c.get_meta("action").type in ["order", "hunt"])
 		seen += others.size()
 		check(others.all(func(c): return c.disabled), name + ": only orders act")
 		for chip in others:
@@ -365,6 +365,18 @@ func adrift() -> void:
 	ui.act({"type": "yield"})
 	await process_frame
 	check(ui.game.duel.is_empty() and ui.tab != "Helm", "and it closes")
+
+	ui.start(4)                                    # the hunt: the hologram, squares to surface on
+	ui.game.dive_in = 0
+	ui.act({"type": "travel", "to": "greenreach"})
+	ui.game.voyage.erase("hunter")
+	load("res://core/dive.gd").start(ui.game)
+	ui.act({"type": "hunt"})
+	await process_frame
+	check(ui.tab == "Helm" and ui.find_child("HuntGrid", true, false) != null and chips(ui, []).any(func(c): return c.get_meta("action").type == "surface"), "the hunt is on the Helm")
+	ui.act({"type": "break_off"})
+	await process_frame
+	check(ui.game.hunt.is_empty() and ui.tab != "Helm", "and it closes")
 
 	ui.game = null                                 # settings: for the next game from the start page, for this one in play
 	ui.look_at("setup", true)
@@ -1173,7 +1185,7 @@ func _run() -> void:
 	ui.act({"type": "wait", "watches": 12})
 	await process_frame
 	await process_frame
-	check(ui.tab == "Helm" and chips(ui, []).size() == 4 and _visible_text(ui, []).is_empty(), "four orders, all readable")
+	check(ui.tab == "Helm" and chips(ui, []).size() == 5 and _visible_text(ui, []).is_empty(), "four orders and the hunt, all readable")
 	await under_way()
 	var saves: Array = []
 	_save_buttons(ui, saves)

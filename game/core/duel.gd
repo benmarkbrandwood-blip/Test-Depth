@@ -15,6 +15,14 @@ static func start(game) -> void:
 	game.events.append({"kind": "duel"})
 
 
+# A duel come to from a hunt: the positions are as they are, and the hunter chooses its jump.
+static func engage(game) -> void:
+	var view: int = game.data.rules.duel.view
+	if game.duel.it == game.duel.you:                # on top of one another: it shies off a square
+		game.duel.it = [game.duel.you[0] + mini(1, view), game.duel.you[1]]
+	_plan(game)
+
+
 # The scope is centred on the ship: a square of this many cells a side, numbered row by row.
 static func width(data) -> int:
 	return 2 * data.rules.duel.view + 1

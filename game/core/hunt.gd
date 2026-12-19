@@ -1,0 +1,170 @@
+# Hunting back in subspace (docs/plan-g20-hunters-and-duel.md, H3). The quarry is not seen: a sweep fixes it but may be
+# noticed, listening tells only its heading. It moves one square a turn and may turn. Surfacing right in front of it
+# destroys it, right behind it disables it; anything else, and it becomes a jump duel from where both ships are.
+extends RefCounted
+
+const Duel = preload("duel.gd")
+const Money = preload("money.gd")
+
+
+# A hunt can be begun from a hunter's dive on a journey (not a drone wait or a station trip).
+static func offered(game) -> bool:
+	return not game.dive.is_empty() and not game.dive.has("drone") and game.voyage.has("to") and not game.voyage.has("station")
+
+
+static func start(game) -> String:
+	if not offered(game):
+		return "there is no hunter to turn on"
+	game.dive = {}
+	game.voyage.erase("dark")
+	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
+	var it: Array = [x, game.rng.between("events", -3, 3)]
+	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
+	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0}
+	game.events.append({"kind": "hunt"})
+	return ""
+
+
+static func moves(game) -> Array:
+	var out: Array = [{"type": "sweep"}, {"type": "listen"}]
+	for i in 4:
+		out.append({"type": "creep", "way": i})
+	for i in targets(game):
+		out.append({"type": "surface", "cell": i})
+	out.append({"type": "break_off"})
+	return out
+
+
+# The scope is the duel's: centred on the ship, the same numbering of squares.
+static func pos_of(game, index: int) -> Array:
+	var view: int = game.data.rules.duel.view
+	var wide: int = Duel.width(game.data)
+	return [game.hunt.you[0] + index % wide - view, game.hunt.you[1] + index / wide - view]
+
+
+static func targets(game) -> Array:
+	var view: int = game.data.rules.duel.view
+	var wide: int = Duel.width(game.data)
+	return range(wide * wide).filter(func(i):
+		var far: int = absi(i % wide - view) + absi(i / wide - view)
+		return far > 0 and far <= game.data.rules.duel.range)
+
+
+# Where the quarry should be when the ship next comes out, going by the last fix and the last heading heard.
+static func estimate(game) -> Array:
+	var hunt: Dictionary = game.hunt
+	var n: int = hunt.turn - hunt.seen_turn + 1
+	return [hunt.seen[0] + hunt.way[0] * n, hunt.seen[1] + hunt.way[1] * n]
+
+
+# What surfacing there would do if the estimate is right: "destroy", "disable" or "".
+static func outlook(game, index: int) -> String:
+	var side: String = Duel.side(pos_of(game, index), estimate(game), game.hunt.way)
+	return {"front": "destroy", "behind": "disable"}.get(side, "")
+
+
+static func _within(game, at: Array) -> Array:
+	var view: int = game.data.rules.duel.view
+	var you: Array = game.hunt.you
+	return [clampi(at[0], you[0] - view, you[0] + view), clampi(at[1], you[1] - view, you[1] + view)]
+
+
+# The quarry's square of movement, after the ship's.
+static func _step(game) -> void:
+	var hunt: Dictionary = game.hunt
+	hunt.turn += 1
+	if game.rng.between("events", 1, 100) <= game.data.rules.hunt.turns_aside:
+		hunt.heading = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
+	var next: Array = [hunt.it[0] + hunt.heading[0], hunt.it[1] + hunt.heading[1]]
+	if _within(game, next) != next:                  # it does not leave the array's reach
+		hunt.heading = [-hunt.heading[0], -hunt.heading[1]]
+		next = [hunt.it[0] + hunt.heading[0], hunt.it[1] + hunt.heading[1]]
+	hunt.it = _within(game, next)
+
+
+static func _after(game) -> void:
+	if game.hunt.is_empty():
+		return
+	if game.hunt.turn >= game.data.rules.hunt.turns:
+		game.events.append({"kind": "hunt_lost"})
+		Money.pay(game, game.data.rules.dive.costly_repairs)
+		game.hunt = {}
+
+
+static func sweep(game) -> String:
+	if game.hunt.is_empty():
+		return "there is nothing to sweep for"
+	_step(game)
+	var hunt: Dictionary = game.hunt
+	hunt.seen = hunt.it.duplicate()
+	hunt.seen_turn = hunt.turn
+	hunt.way = hunt.heading.duplicate()
+	hunt.alert += 1
+	if hunt.alert >= game.data.rules.hunt.alert_max:
+		game.events.append({"kind": "hunt_noticed"})
+		_fight(game, hunt.you, [1, 0])
+		return ""
+	game.events.append({"kind": "hunt_fix"})
+	_after(game)
+	return ""
+
+
+static func listen(game) -> String:
+	if game.hunt.is_empty():
+		return "there is nothing to listen for"
+	_step(game)
+	game.hunt.way = game.hunt.heading.duplicate()
+	game.events.append({"kind": "hunt_heard"})
+	_after(game)
+	return ""
+
+
+static func creep(game, way: Variant) -> String:
+	if game.hunt.is_empty() or not way is int or way < 0 or way > 3:
+		return "the ship cannot creep that way"
+	var dir: Array = Duel.DIRS[way]
+	game.hunt.you = [game.hunt.you[0] + dir[0], game.hunt.you[1] + dir[1]]
+	_step(game)
+	game.hunt.it = _within(game, game.hunt.it)
+	game.events.append({"kind": "hunt_crept"})
+	_after(game)
+	return ""
+
+
+static func surface(game, cell: Variant) -> String:
+	if game.hunt.is_empty() or not cell is int or not cell in targets(game):
+		return "the ship cannot surface there"
+	var to: Array = pos_of(game, cell)
+	var face: Array = Duel.facing(game.hunt.you, to)
+	_step(game)
+	var side: String = Duel.side(to, game.hunt.it, game.hunt.heading)     # it never saw us coming
+	if side == "front":
+		game.events.append({"kind": "duel_destroyed"})
+		game.change_morale(1)
+		game.hunt = {}
+		return ""
+	if side == "behind":
+		game.duel = {"turn": 0, "you": to, "face": face, "it": game.hunt.it, "its_face": game.hunt.heading, "heading": game.hunt.heading, "dist": 0, "crippled": 1}
+		game.events.append({"kind": "duel_crippled"})
+		game.hunt = {}
+		return ""
+	game.events.append({"kind": "hunt_missed"})
+	_fight(game, to, face)
+	return ""
+
+
+static func break_off(game) -> String:
+	if game.hunt.is_empty():
+		return "there is no hunt to break off"
+	game.events.append({"kind": "hunt_lost"})
+	Money.pay(game, game.data.rules.dive.costly_repairs)
+	game.hunt = {}
+	return ""
+
+
+static func _fight(game, you: Array, face: Array) -> void:
+	var view: int = game.data.rules.duel.view           # on the scope as seen from where the ship now is
+	var it: Array = [clampi(game.hunt.it[0], you[0] - view, you[0] + view), clampi(game.hunt.it[1], you[1] - view, you[1] + view)]
+	game.duel = {"turn": 0, "you": you.duplicate(), "face": face.duplicate(), "it": it, "its_face": game.hunt.heading.duplicate(), "heading": game.hunt.heading.duplicate(), "dist": 0, "crippled": 0}
+	game.hunt = {}
+	Duel.engage(game)

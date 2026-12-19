@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 20
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel
+const VERSION := 21
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -48,6 +48,7 @@ static func to_text(game) -> String:
 		"states": game.states,
 		"difficulty": game.difficulty,
 		"duel": game.duel,
+		"hunt": game.hunt,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -137,6 +138,10 @@ static func from_text(text: String, data) -> Dictionary:
 		state["duel"] = {}
 	if not state.get("duel") is Dictionary or not (state.duel.is_empty() or state.duel.has_all(["turn", "you", "face", "it", "its_face", "heading", "dist", "crippled"]) and state.get("voyage", {}).has("to")):
 		return _refuse("the save file is damaged: duel")
+	if state.version < 21:
+		state["hunt"] = {}
+	if not state.get("hunt") is Dictionary or not (state.hunt.is_empty() or state.hunt.has_all(["turn", "you", "it", "heading", "seen", "seen_turn", "way", "alert"]) and state.get("voyage", {}).has("to")):
+		return _refuse("the save file is damaged: hunt")
 	if not _good_finds(state, data):
 		return _refuse("the save file is damaged: finds")
 	if not state.has("loaned"):
@@ -185,7 +190,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "notoriety"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "notoriety"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

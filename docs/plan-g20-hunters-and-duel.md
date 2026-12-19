@@ -45,3 +45,11 @@ Shields stop every weapon, so being found by a hunter has little bite. Today a "
 - **Later:** there may be more than one hunter at once.
 - **Open:** losing still costs money, days and a fault. Should a hunter coming out in front of us destroy our ship?
 - Fixed 2026-12-20: the hunter's "guess well" rule was inverted in the first build (it helped the player). With it right, aimed play wins about 60 percent, the hunter gives up about 33, and the ship loses about 7 (600 duels, skill 35).
+
+## H3 as built (2026-12-20)
+`game/core/hunt.gd`, numbers in `rules.json` "hunt" (placeholders). Choices made without the operator, open to change:
+- **What starts it:** a hunter's dive on a journey offers **Turn and hunt it** beside the orders. Drone waits and station trips do not. Careers (bounty, tracking) can call it later.
+- **What is known:** a free first fix. **Sweep** fixes its place and heading but is felt; the third sweep and it turns to fight. **Listen** gives its heading only. **Creep** moves a square. It moves one square a turn and turns one time in four.
+- **Surfacing** up to 3 squares away, after it has made its move: right in front destroys it, behind leaves it drifting (board or leave), anything else starts the duel from where both are. The scope shows only the guess, never its true place.
+- **Breaking off**, or 8 turns: it slips away and the ship takes minor repairs.
+- A bot that surfaces wherever the guess says wins: destroyed 127, disabled 51, duel 122 of 300.

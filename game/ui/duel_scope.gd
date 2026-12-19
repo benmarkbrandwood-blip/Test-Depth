@@ -3,6 +3,8 @@
 extends Control
 
 const Duel = preload("res://core/duel.gd")
+const Hunt = preload("res://core/hunt.gd")
+const HOLO := Color(0.35, 1.0, 0.85)
 const CELL := 44           # the whole scope fits a 1280 by 720 window
 const COLOURS := {"destroy": Color(0.25, 0.8, 0.35), "disable": Color(0.25, 0.6, 0.95), "exposed": Color(0.95, 0.3, 0.25)}
 const HUNTER := Color(1.0, 0.55, 0.2)
@@ -28,7 +30,8 @@ static func square(index: int, wide: int) -> Vector2:
 
 func _centre(at: Array) -> Vector2:
 	var view: int = game.data.rules.duel.view
-	return Vector2(at[0] - game.duel.you[0] + view + 0.5, at[1] - game.duel.you[1] + view + 0.5) * CELL
+	var you: Array = game.duel.you if game.hunt.is_empty() else game.hunt.you
+	return Vector2(at[0] - you[0] + view + 0.5, at[1] - you[1] + view + 0.5) * CELL
 
 
 func _process(delta: float) -> void:
@@ -37,7 +40,12 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if game == null or game.duel.is_empty():
+	if game == null:
+		return
+	if not game.hunt.is_empty():
+		_hologram()
+		return
+	if game.duel.is_empty():
 		return
 	var wide: int = Duel.width(game.data)
 	var side: float = wide * CELL
@@ -81,3 +89,31 @@ func _disturbance(at: Vector2, colour: Color) -> void:
 		var t: float = fmod(time * 0.7 + ring / 3.0, 1.0)
 		draw_arc(at, 6 + t * CELL * 0.6, 0, TAU, 32, Color(colour, 1.0 - t), 2.0)
 	draw_circle(at, 4, colour)
+
+
+# Only what the array has told: the last fix, the heading last heard, and the guess at where it will be.
+func _hologram() -> void:
+	var wide: int = Duel.width(game.data)
+	var side: float = wide * CELL
+	draw_rect(Rect2(0, 0, side, side), Color(0.01, 0.07, 0.07))
+	for i in Hunt.targets(game):
+		var kind: String = Hunt.outlook(game, i)
+		draw_rect(Rect2(square(i, wide) + Vector2.ONE * 2, Vector2.ONE * (CELL - 4)), Color(COLOURS[kind], 0.34) if kind != "" else Color(HOLO, 0.07))
+	for n in wide + 1:
+		draw_line(Vector2(n * CELL, 0), Vector2(n * CELL, side), Color(HOLO, 0.18))
+		draw_line(Vector2(0, n * CELL), Vector2(side, n * CELL), Color(HOLO, 0.18))
+	var here: Vector2 = _centre(game.hunt.you)
+	for ring in [1, 2, 3, 4]:
+		draw_arc(here, ring * CELL, 0, TAU, 64, Color(HOLO, 0.16), 1.0)
+	var angle: float = fmod(time * 1.6, TAU)                      # the sweep going round
+	for trail in 12:
+		draw_line(here, here + Vector2.from_angle(angle - trail * 0.05) * side / 2, Color(HOLO, 0.4 * (1.0 - trail / 12.0)), 2.0)
+	var long := CELL * 2.3
+	var size: Vector2 = Vector2(long, long * ship.get_height() / ship.get_width())
+	draw_texture_rect(ship, Rect2(here - size / 2, size), false, Color(0.75, 1.0, 0.95))
+	var fix: Vector2 = _centre(game.hunt.seen)
+	var guess: Vector2 = _centre(Hunt.estimate(game))
+	_disturbance(fix, Color(HOLO, 0.8 if game.hunt.turn == game.hunt.seen_turn else 0.45))
+	draw_line(fix, guess, Color(HUNTER, 0.8), 2.0)
+	draw_arc(guess, CELL * 0.33, 0, TAU, 24, HUNTER, 2.0)
+	draw_string(get_theme_default_font(), guess + Vector2(-4, 5), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, HUNTER)

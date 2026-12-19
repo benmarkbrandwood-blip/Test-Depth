@@ -20,6 +20,7 @@ const Stations = preload("res://core/stations.gd")
 const Expedition = preload("res://core/expedition.gd")
 const World = preload("res://core/world.gd")
 const Duel = preload("res://core/duel.gd")
+const Hunt = preload("res://core/hunt.gd")
 const Pages = preload("res://ui/pages.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
@@ -82,6 +83,7 @@ func _init() -> void:
 		test_dark_arrival()
 		test_thrown()
 		test_duel()
+		test_hunt()
 		test_states()
 		test_difficulty()
 		test_lent_pod()
@@ -207,7 +209,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 20", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 21", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -221,10 +223,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v20.json")
-	check(Save.to_text(game) == golden, "saving matches the version 20 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v21.json")
+	check(Save.to_text(game) == golden, "saving matches the version 21 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 20 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 21 file loads and saves unchanged")
+	var v20: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v20.json"), data)     # before the hunt
+	check(v20.game != null and v20.game.hunt.is_empty() and Save.to_text(v20.game) == golden, "a version 20 save still loads")
 	var v19: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v19.json"), data)     # before the duel
 	check(v19.game != null and v19.game.duel.is_empty() and Save.to_text(v19.game) == golden, "a version 19 save still loads")
 	var v18: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json"), data)     # before settings
@@ -358,6 +362,8 @@ func sail(game, to: String) -> String:
 
 # For tests of other things: a hunter's duel is declined, which costs what being found always did.
 func end_duel(game) -> void:
+	if not game.hunt.is_empty():
+		game.apply({"type": "break_off"})
 	if not game.duel.is_empty():
 		game.apply({"type": "leave_hunter" if game.duel.crippled else "yield"})
 
@@ -1104,6 +1110,46 @@ func test_duel() -> void:
 		tally[how] = tally.get(how, 0) + 1
 	check(tally.get("won", 0) > 150 and tally.get("lost", 0) > 5, "aiming usually wins, and can lose: %s" % [tally])
 	print("duel tally ", tally)
+
+
+func hunting(seed_number: int):
+	var game = fresh(seed_number)
+	game.cash = 5000
+	game.apply({"type": "travel", "to": "greenreach"})
+	game.voyage.erase("hunter")
+	Dive.start(game)
+	game.apply({"type": "hunt"})
+	return game
+
+
+func test_hunt() -> void:
+	var game = fresh(1)
+	check(game.apply({"type": "hunt"}) != "", "nothing to hunt on a quiet day")
+	game = hunting(1)
+	check(not game.hunt.is_empty() and game.dive.is_empty(), "from the dive, the ship turns on the hunter")
+	check(game.apply({"type": "wait", "watches": 1}) != "" and game.apply({"type": "order", "order": "quiet"}) != "", "while hunting, only the hunt")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.hunt == game.hunt, "a hunt is saved")
+	check(game.apply({"type": "listen"}) == "" and game.hunt.seen_turn == 0 and game.hunt.turn == 1, "listening gives no new fix")
+	check(game.apply({"type": "sweep"}) == "" and game.hunt.seen == game.hunt.it and game.hunt.alert == 1, "a sweep fixes it, and may be felt")
+	game.apply({"type": "sweep"})
+	game.apply({"type": "sweep"})
+	check(game.hunt.is_empty() and not game.duel.is_empty(), "too many sweeps and it turns to fight")
+	game = hunting(2)
+	var cash: int = game.cash
+	check(game.apply({"type": "break_off"}) == "" and game.hunt.is_empty() and game.duel.is_empty() and game.cash < cash, "breaking off costs repairs")
+	var tally := {}
+	for seed_number in 300:
+		var g = hunting(seed_number + 1)
+		var guard := 0
+		while not g.hunt.is_empty() and guard < 12:
+			guard += 1
+			var good: Array = Hunt.targets(g).filter(func(i): return Hunt.outlook(g, i) != "")
+			g.apply({"type": "surface", "cell": good[0]} if not good.is_empty() else {"type": "sweep"})
+		var how: String = "destroyed" if g.events.any(func(e): return e.kind == "duel_destroyed") else ("disabled" if not g.duel.is_empty() and g.duel.crippled else ("duel" if not g.duel.is_empty() else "lost"))
+		tally[how] = tally.get(how, 0) + 1
+	check(tally.get("destroyed", 0) + tally.get("disabled", 0) > 120 and tally.get("duel", 0) > 30, "a good guess usually pays, and can miss: %s" % [tally])
+	print("hunt tally ", tally)
 
 
 func test_states() -> void:
@@ -2305,7 +2351,7 @@ func give_all(game, choose: Callable) -> String:
 func test_dive() -> void:
 	var game = hunted(1)
 	check(not game.dive.is_empty() and game.day() == 2 and game.port == "haven", "halfway to Rafe, wait cut short: day %d" % game.day())
-	check(game.legal_actions().size() == 4 and game.apply({"type": "wait", "watches": 1}) == "a hunter is overhead", "only orders")
+	check(game.legal_actions().size() == 5 and game.apply({"type": "wait", "watches": 1}) == "a hunter is overhead", "only orders, and turning on it")
 	check(game.apply({"type": "order", "order": "shout"}) != "" and game.apply({"type": "read_integrity"}) != "", "nothing else")
 	check(fresh().apply({"type": "order", "order": "quiet"}) == "there is no hunter overhead", "no orders without a hunter")
 

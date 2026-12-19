@@ -11,6 +11,7 @@ const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
+const Hunt = preload("res://core/hunt.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Routes = preload("res://core/routes.gd")
@@ -231,6 +232,37 @@ static func duel(ui, page: Node) -> void:
 		button.tooltip_text = "Jump here. We come out facing %s%s." % [_way(face), ". This " + ", and ".join(told) if not told.is_empty() else ""]
 
 
+# The hunt on the Helm: the same scope as a hologram, showing only what the array has told; a button on each square to surface on.
+static func hunt(ui, page: Node) -> void:
+	var game = ui.game
+	var state: Dictionary = game.hunt
+	_text(page, "THE HUNT IN SUBSPACE", true)
+	var split := HBoxContainer.new()
+	page.add_child(split)
+	var scope := DuelScope.new()
+	scope.name = "HuntGrid"
+	scope.setup(game, art("cutout/ship-top"))
+	split.add_child(scope)
+	var beside := VBoxContainer.new()
+	beside.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	split.add_child(beside)
+	var age: int = state.turn - state.seen_turn
+	_text(beside, "Turn %d of %d. Last fix %s, heading %s. It has felt %d of %d sweeps." % [state.turn + 1, ui.data.rules.hunt.turns, "just now" if age == 0 else "%d turn%s old" % [age, "" if age == 1 else "s"], _way(state.way), state.alert, ui.data.rules.hunt.alert_max])
+	_text(beside, "Click a square to surface there. Green should destroy it, blue should knock out its drive, IF it is where the hologram guesses. A miss means a duel.")
+	var row := _row(beside)
+	for a in game.legal_actions():
+		if a.type != "surface":
+			_chip(ui, row, Words.action(game, a), a)
+			continue
+		var kind: String = Hunt.outlook(game, a.cell)
+		var button := _chip(ui, scope, {"destroy": "KILL", "disable": "DRIVE", "": ""}[kind], a)
+		button.flat = true
+		button.add_theme_font_size_override("font_size", 12)
+		button.position = DuelScope.square(a.cell, Duel.width(ui.data))
+		button.size = Vector2.ONE * DuelScope.CELL
+		button.tooltip_text = "Surface here." + ("" if kind == "" else " If the guess is right, this %s." % ("destroys it" if kind == "destroy" else "knocks out its drive"))
+
+
 static func _way(dir: Array) -> String:
 	return {"1,0": "east", "-1,0": "west", "0,1": "south", "0,-1": "north"}["%d,%d" % [dir[0], dir[1]]]
 
@@ -367,7 +399,7 @@ static func bottom_bar(ui, box: Node) -> void:
 	if ui.tab != "Console":      # the console has a box of its own
 		orders(ui, box)
 	var row := _row(box)
-	var under: bool = not (game.dive.is_empty() and game.duel.is_empty())
+	var under: bool = not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
 	if not under and game.deciding.is_empty() and game.vacancy == "":
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
@@ -390,7 +422,9 @@ static func bottom_bar(ui, box: Node) -> void:
 static func build(ui, page: Node) -> void:
 	match ui.tab:
 		"Helm":
-			if ui.game.duel.is_empty():
+			if not ui.game.hunt.is_empty():
+				hunt(ui, page)
+			elif ui.game.duel.is_empty():
 				_helm(ui, page)
 			else:
 				duel(ui, page)
@@ -695,6 +729,8 @@ static func _helm(ui, page: Node) -> void:
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
 		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, Faults.order_heat(game, name, order.heat)],
 			{"type": "order", "order": name})
+	if Hunt.offered(game):
+		_chip(ui, _row(page), "Turn and hunt it: find it, then surface in front of it or behind", {"type": "hunt"})
 
 
 # The Captain's own day: eating and sleeping pass the time, and are nothing more.

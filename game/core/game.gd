@@ -17,6 +17,7 @@ const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
 const Duel = preload("duel.gd")
+const Hunt = preload("hunt.gd")
 const Stations = preload("stations.gd")
 
 const WATCHES_PER_DAY := 4
@@ -47,6 +48,7 @@ var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, 
 var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
+var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.gd)
 var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
 var states_day: int = 0           # the last day the states have been run for
@@ -149,6 +151,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	states = {}
 	states_day = 0
 	duel = {}
+	hunt = {}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -210,6 +213,8 @@ func watch_of_day() -> int:
 func legal_actions() -> Array:
 	if not ending.is_empty():
 		return []
+	if not hunt.is_empty():
+		return Hunt.moves(self)
 	if not duel.is_empty():
 		return Duel.moves(self)
 	if not expedition.is_empty():
@@ -220,7 +225,10 @@ func legal_actions() -> Array:
 		picks.append({"type": "finish"})
 		return picks
 	if not dive.is_empty():
-		return Dive.orders_now(self).map(func(o): return {"type": "order", "order": o})
+		var orders: Array = Dive.orders_now(self).map(func(o): return {"type": "order", "order": o})
+		if Hunt.offered(self):
+			orders.append({"type": "hunt"})
+		return orders
 	if vacancy != "" and deciding.is_empty():
 		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
 	var out := _moves()
@@ -317,19 +325,21 @@ func apply(action: Dictionary) -> String:
 		return "there is nothing left to look into"
 	if not ending.is_empty():
 		return "the story is over"
-	if dive.is_empty() == (action.get("type") == "order"):
+	if action.get("type") != "hunt" and dive.is_empty() == (action.get("type") == "order"):
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
 	if vacancy != "" and deciding.is_empty() and action.get("type") != "hire":
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
+	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
+		return "the ship is hunting: see to the hunt"
 	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
 		return "a hunter is on the ship: see to the duel"
 	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter"]:
+	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -417,6 +427,18 @@ func apply(action: Dictionary) -> String:
 			why = Verdict.hire(self, action.get("candidate"))
 		"order":
 			why = Dive.give(self, action.get("order"))
+		"hunt":
+			why = Hunt.start(self)
+		"sweep":
+			why = Hunt.sweep(self)
+		"listen":
+			why = Hunt.listen(self)
+		"creep":
+			why = Hunt.creep(self, action.get("way"))
+		"surface":
+			why = Hunt.surface(self, action.get("cell"))
+		"break_off":
+			why = Hunt.break_off(self)
 		"jump":
 			why = Duel.jump(self, action.get("cell"))
 		"hold":
