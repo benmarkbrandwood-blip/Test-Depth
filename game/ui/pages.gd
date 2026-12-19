@@ -880,6 +880,9 @@ static func _course(ui, page: Node) -> void:
 		if game.can_sail(game.port, place):
 			_pick(ui, row, Words.port(ui.data, place), "port_pick", place)
 	if game.lanes_open():
+		for id in game.states:
+			if game.states[id].id != "":
+				_text(page, "News: " + ui.data.states[game.states[id].id].headline % ui.data.systems[id].name)
 		_text(page, "Farther away, over the lanes:")
 		var systems := _row(page)
 		for id in ui.data.systems:

@@ -12,6 +12,9 @@ static func price(game, good: String, side: String) -> int:
 static func _listed(game, good: String, side: String) -> int:
 	var place: Dictionary = game.data.ports[game.port]
 	var listed: int = place[side][good]
+	var entry: Dictionary = game.states.get(game.data.system_of(game.port), {})      # world.gd
+	if entry.get("id", "") != "":
+		listed = (listed * int(game.data.states[entry.id].prices.get(good, 100)) + 50) / 100
 	var standing: int = game.standing[place.faction]
 	if standing == 0:
 		return listed

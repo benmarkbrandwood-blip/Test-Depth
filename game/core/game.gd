@@ -15,6 +15,7 @@ const Pods = preload("pods.gd")
 const Expedition = preload("expedition.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
+const World = preload("world.gd")
 const Stations = preload("stations.gd")
 
 const WATCHES_PER_DAY := 4
@@ -44,6 +45,8 @@ var pods: Array = []              # pods fitted in the bays, by id
 var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, tested}
 var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
+var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
+var states_day: int = 0           # the last day the states have been run for
 var known: Dictionary = {}        # item -> what the Captain has learned it is worth (poor, fair, fine, rare)
 var loaned: Array = []            # the pods among them that Haldmark Command gave
 var faults: Dictionary = {}       # ship faults: id -> {broken, patched, in} ("in": journeys until it fails or fails again)
@@ -113,6 +116,8 @@ func new_game(new_seed: int) -> void:
 	surveyed = {}
 	expedition = {}
 	known = {}
+	states = {}
+	states_day = 0
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -199,7 +204,9 @@ func lanes_open() -> bool:
 
 # Is there one journey from a to b that the ship may take now?
 func can_sail(a: String, b: String) -> bool:
-	return data.linked(a, b) and (lanes_open() or data.system_of(a) == data.system_of(b))
+	var from: String = data.system_of(a)
+	var to: String = data.system_of(b)
+	return data.linked(a, b) and (from == to or (lanes_open() and not World.blockaded(self, from) and not World.blockaded(self, to)))
 
 
 func _moves() -> Array:
@@ -387,6 +394,7 @@ func apply(action: Dictionary) -> String:
 	Verdict.settle(self)
 	Investigate.reports(self)
 	Director.tick(self)
+	World.tick(self)
 	history.append(action.duplicate(true))
 	return ""
 

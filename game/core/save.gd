@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 17
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern)
+const VERSION := 18
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none)
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -45,6 +45,8 @@ static func to_text(game) -> String:
 		"surveyed": game.surveyed,
 		"expedition": game.expedition,
 		"known": game.known,
+		"states": game.states,
+		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
 		"notes": game.notes,
@@ -119,6 +121,11 @@ static func from_text(text: String, data) -> Dictionary:
 		state["surveyed"] = state.get("collected", {})
 		state["expedition"] = {}
 		state["known"] = {}
+	if state.version < 18:
+		state["states"] = {}
+		state["states_day"] = 0
+	if not (state.get("states_day") is int and state.get("states") is Dictionary and state.states.keys().all(func(k): return data.systems.has(k) and state.states[k] is Dictionary and state.states[k].get("until") is int and state.states[k].get("id") is String and (state.states[k].id == "" or data.states.has(state.states[k].id)))):
+		return _refuse("the save file is damaged: states")
 	if not _good_finds(state, data):
 		return _refuse("the save file is damaged: finds")
 	if not state.has("loaned"):
@@ -158,7 +165,7 @@ static func from_text(text: String, data) -> Dictionary:
 	if state.standing.keys().any(func(f): return not game.standing.has(f)) or state.standing.size() != game.standing.size():
 		return _refuse("the save file is damaged: standing")
 	for stream in game.rng.STREAMS:
-		if stream == "director" and not state.rng.has(stream):          # a save from before the director's own stream
+		if stream in ["director", "world"] and not state.rng.has(stream):          # a save from before the director's own stream
 			state.rng[stream] = game.rng.states[stream]
 		if not state.rng.get(stream) is int:
 			return _refuse("the save file is damaged: random stream " + stream)
@@ -167,7 +174,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "notoriety"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "notoriety"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

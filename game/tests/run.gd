@@ -18,6 +18,7 @@ const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
 const Expedition = preload("res://core/expedition.gd")
+const World = preload("res://core/world.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -78,6 +79,7 @@ func _init() -> void:
 		test_notoriety()
 		test_dark_arrival()
 		test_thrown()
+		test_states()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -201,7 +203,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 17", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 18", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -215,10 +217,13 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json")
-	check(Save.to_text(game) == golden, "saving matches the version 17 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json")
+	check(Save.to_text(game) == golden, "saving matches the version 18 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 17 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 18 file loads and saves unchanged")
+	var v17: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json"), data)     # before states
+	v17.game.rng.states["world"] = loaded.game.rng.states["world"]
+	check(v17.game != null and v17.game.states.is_empty() and Save.to_text(v17.game) == golden, "a version 17 save still loads, with a quiet world")
 	var v16: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v16.json"), data)     # before finds
 	check(v16.game != null and v16.game.finds.is_empty() and Save.to_text(v16.game) == golden, "a version 16 save still loads, with no finds")
 	var v15: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json"), data)     # before notoriety
@@ -1032,6 +1037,39 @@ func test_thrown() -> void:
 	var to: String = game.voyage.to
 	wait_out(game)
 	check(game.port == to, "the ship comes out there")
+
+
+func test_states() -> void:
+	var game = fresh()
+	game.cash = 100000
+	for i in 30:
+		game.apply({"type": "wait", "watches": 4})
+	check(game.states.is_empty(), "nothing stirs before the lanes open")
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	var seen := {}
+	var most := 0
+	var safe := true
+	for i in 500:
+		game.cash = 100000
+		game.apply({"type": "wait", "watches": 4})
+		var running: Array = game.states.keys().filter(func(s): return game.states[s].id != "")
+		most = maxi(most, running.size())
+		for system in running:
+			seen[game.states[system].id] = true
+			if World.blockaded(game, system):
+				safe = safe and system != "grenzstern" and system != data.system_of(game.port)
+	check(seen.size() == data.states.size(), "every state turns up in time: %s" % [seen.keys()])
+	check(most <= data.rules.states.at_once and safe, "two at most, and no blockade of home: %d" % most)
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.states == game.states and loaded.game.states_day == game.states_day, "states are saved")
+	game.states = {}
+	var plain: int = Market.price(game, "staples", "buy")
+	game.states = {"grenzstern": {"id": "famine", "until": 100000}}
+	check(Market.price(game, "staples", "buy") > plain, "a famine makes food dear")
+	game.states = {"cairn": {"id": "blockade", "until": 100000}}
+	var inside: String = data.systems.cairn.lanes[0][1]
+	var outside: String = data.systems.cairn.lanes[0][0]
+	check(not game.can_sail(outside, inside) and game.can_sail(data.systems.cairn.ports[0], data.systems.cairn.ports[1]), "a blockade shuts the lanes, not the ways inside")
 
 
 func wait_out_dive(game) -> void:

@@ -377,6 +377,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s has slipped off the ship and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
+		"state_started":
+			return "News: " + data.states[e.state].headline % data.systems[e.system].name
+		"state_ended":
+			return "News: the %s in %s is over." % [data.states[e.state].name.to_lower(), data.systems[e.system].name]
 		"thrown":
 			return "The hunter jumps in front of the ship and throws it off its course: we are making for %s, not %s." % [port(data, e.to), port(data, e.meant)]
 		"black_market":
