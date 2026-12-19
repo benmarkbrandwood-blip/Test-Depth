@@ -1,7 +1,7 @@
 # G20: What being found costs: hunters, the jump duel, and hunting back
 
 **Librarian type:** plan
-**Status:** written 2026-12-19 from the operator's notes. Design only; nothing built.
+**Status:** written 2026-12-19 from the operator's notes. Operator decided the same day: **turn-based duel first**. H1 is being built.
 
 ## The problem the operator named
 Shields stop every weapon, so being found by a hunter has little bite. Today a "found" dive costs money, two days and morale.
@@ -16,7 +16,9 @@ Shields stop every weapon, so being found by a hunter has little bite. Today a "
 ## How this fits the rules already set
 `CLAUDE.md`: no ship battles, shields negate weapons, the ship action is the Jump Dance and the Wormhole Snare plus boarding. The duel above **is the Jump Dance and the Snare**, with no weapons, so it keeps the rule.
 
-One question to settle: the flight minigame as described is **real time** (steer, press Enter). The scene engine is turn-based and pausable (`design-systems-expansion.md` R16, which raised the same point for M1 and M4). Choices: (a) real time, with a skip and an easy setting; (b) turn-based moves on a small grid, Enter commits the jump. **Recommendation: (b) first**, because it can be tested by the bot and played by anyone; (a) can replace its front end later. The operator has not decided.
+**Decided (operator, 2026-12-19): turn-based first.** Moves on a small grid, Enter commits the jump; testable by the bot and playable by anyone.
+
+**Later: a real-time version** (operator's note: the player steers and presses Enter to jump). It replaces only the front end of the turn-based duel, keeps the same outcomes, and needs a skip and an easy setting. It is the same question R16 raised for M1 and M4.
 
 ## Outcomes of being found (proposed, to confirm)
 | Result | Effect |
@@ -29,7 +31,7 @@ One question to settle: the flight minigame as described is **real time** (steer
 ## Stages
 | Stage | What |
 |---|---|
-| H1 | "Found" throws the ship to a random reachable place and causes one fault. Small, and gives hunters bite at once. |
+| H1 | **Built 2026-12-19.** "Found" throws the ship to another place in the system it was making for, and causes one fault (not on a drone intercept). |
 | H2 | The jump duel (turn-based), offered when found; outcomes above; save state for a duel in progress. |
 | H3 | Hunting in subspace: the sweep hologram, then position and surface (uses M1; also the bounty and tracking careers, see `plan-g19-botanicals.md`). |
 | H4 | Battle music (`docs/skill-music.md`; respect `music/LICENSES.md` and add to `credits.json`), used for the duel and boarding. Hologram and duel pictures. |

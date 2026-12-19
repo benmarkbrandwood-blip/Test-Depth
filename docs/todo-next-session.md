@@ -16,7 +16,7 @@
 ## Operator's notes of 2026-12-19
 - **E7b widened** (`plan-g15-e7-standing.md`): silent run on any leg, crew protest and hunters when there is no reason, no inspection when unseen.
 - **Job-done splash screen:** a card the player closes when a job is delivered (there was no clear notice).
-- **Hunters, the jump duel, hunting in subspace, battle music:** `plan-g20-hunters-and-duel.md`. One decision open: real-time flight or turn-based moves.
+- **Hunters, the jump duel, hunting in subspace, battle music:** `plan-g20-hunters-and-duel.md`. Turn-based first (decided 2026-12-19). **Later: the real-time version** (steer, Enter to jump), as a front end over the turn-based duel.
 - Intercept (message drone) jobs exist: j20 Haven to Rafe, j21 Kilnholm to Saltmere. Snare jobs: j22, j23.
 
 ## Botanicals (G19, `docs/plan-g19-botanicals.md`)

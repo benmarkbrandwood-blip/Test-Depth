@@ -77,6 +77,7 @@ func _init() -> void:
 		test_botany()
 		test_notoriety()
 		test_dark_arrival()
+		test_thrown()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -1012,6 +1013,25 @@ func test_notoriety() -> void:
 	var pay2: int = g2.job.get("pay", 0)
 	var pay3: int = g3.job.get("pay", 0)
 	check(pay2 > 0 and absi(pay3 - pay2 * data.rules.low_standing_pay_percent / 100) <= 5, "a wary faction pays less: %d and %d" % [pay2, pay3])
+
+
+func test_thrown() -> void:
+	var game = fresh()
+	game.cash = 5000
+	game.apply({"type": "travel", "to": "greenreach", "dark": true})
+	while game.dive.is_empty():
+		game.apply({"type": "wait", "watches": 1})
+	game.dive.search = data.rules.dive.search_max - 1      # one sweep from being found
+	var broken: int = Faults.broken_ids(game).size()
+	var guard := 0
+	while not game.dive.is_empty() and guard < 12:
+		guard += 1
+		game.apply({"type": "order", "order": "drift" if Dive.sweeping(game) else "quiet"})
+	check(game.voyage.to != "greenreach" and data.system_of(game.voyage.to) == "grenzstern" and game.voyage.to != "haven", "found: thrown to another place in the system: %s" % game.voyage.to)
+	check(Faults.broken_ids(game).size() == broken + 1, "and something is broken")
+	var to: String = game.voyage.to
+	wait_out(game)
+	check(game.port == to, "the ship comes out there")
 
 
 func wait_out_dive(game) -> void:
@@ -2180,8 +2200,9 @@ func test_dive() -> void:
 				"found":
 					check(g.morale == morale - 1 and g.voyage.arrive == arrive + 8 and g.ending.is_empty(), "found: spirits, delay, not the end")
 					check(g.cash == cash - 400 - 2 * (70 + data.ports.haven.fuel_per_day), "found: 400 cr and two days of wages and fuel (%d)" % (cash - g.cash))
+			var bound: String = g.voyage.to       # a ship that was found comes out somewhere else
 			wait_out(g)
-			check(g.port == "rafe" and g.dive_in == 0, "sails on, once a game")
+			check(g.port == bound and (bound == "rafe" or outcome == "found") and g.dive_in == 0, "sails on, once a game")
 	check(seen.quiet == {"costly": 600}, "all quiet is always costly: %s" % [seen.quiet])
 	check(seen.random.has("found") and seen.sharp.get("clean", 0) > 150, "recklessness is found out and skill pays: %s %s" % [seen.random, seen.sharp])
 

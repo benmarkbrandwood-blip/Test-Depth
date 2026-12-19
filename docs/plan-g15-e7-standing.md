@@ -18,3 +18,14 @@ Not in E7: the optional Haldmark commission (R13 suggestion 4, "Try") and cover 
 - **A button on any direct leg**, not only to closed markets: "Run silent to X".
 - **A reason to run silent:** the market is closed to the ship; a smuggling job is for that place; or elixir or stimulants are aboard. An unseen arrival then trades with **no inspection, seizure or fine**, and may still **attract the hunters** (interest rises).
 - **No reason** (an ordinary open market, nothing to hide): the **crew protest** (morale), and the run **gives the ship away**: a hunter comes on the next journey. The Course page warns of this before the choice.
+
+## E7c design (2026-12-19)
+
+From R6 (trade and war states as timed records).
+
+- **Records** in `data/states.json`: id, name, headline, days (shortest and longest), cooldown, price percent by good, and `closes_lanes` for a blockade. First set: famine, strike, plague, harvest, war surge, blockade.
+- **Only after the lanes open** (the spy chapter has ended), so the first chapter plays as before.
+- **Daily tick**, from its own random stream `world` so other streams do not shift. A system with no state and no cooldown may start one; at most two at once.
+- **Effects:** prices in every market of the system; a blockade also shuts the lanes into the system.
+- **Supply check (this is E7d's guarantee, built with it):** never a blockade on the home system, on the system the ship is in or bound for, or on one whose closing would cut any other system off from home.
+- **Shown** as news when a state starts or ends, and on the Map page. Save version 18 (`states`).

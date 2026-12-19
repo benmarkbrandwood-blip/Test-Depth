@@ -109,6 +109,22 @@ static func give(game, name: Variant) -> String:
 	return ""
 
 
+# Found by a hunter (docs/plan-g20-hunters-and-duel.md, H1): it jumps in front, and the ship comes out somewhere else in
+# the system it was making for, with something broken. Not on the way out to a station.
+static func _thrown(game) -> void:
+	if not game.voyage.has("to") or game.voyage.has("station"):
+		return
+	var to: String = game.voyage.to
+	var places: Array = game.data.systems[game.data.system_of(to)].ports.filter(func(p): return p != to and p != game.port)
+	if not places.is_empty():
+		game.voyage.to = places[game.rng.between("events", 0, places.size() - 1)]
+		game.voyage.erase("dark")
+		game.events.append({"kind": "thrown", "to": game.voyage.to, "meant": to})
+	var sound: Array = game.data.faults.keys().filter(func(id): return game.data.faults[id].wear == 0 and not game.faults[id].broken and not game.faults[id].patched)
+	if not sound.is_empty():
+		Faults.start(game, sound[game.rng.between("events", 0, sound.size() - 1)])
+
+
 # A bad end costs money, spirit and time, never the game.
 static func _finish(game, outcome: String) -> void:
 	var rules: Dictionary = game.data.rules.dive
@@ -116,6 +132,8 @@ static func _finish(game, outcome: String) -> void:
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
 	game.dive = {}
 	game.events.append({"kind": "dive_over", "outcome": outcome})
+	if outcome == "found" and not intercept:
+		_thrown(game)
 	match outcome:
 		"clean":
 			game.change_morale(1)
