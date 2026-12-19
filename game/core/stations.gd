@@ -56,7 +56,7 @@ static func go(game, id: Variant) -> String:
 	if why != "":
 		return why
 	var station: Dictionary = game.data.stations[id]
-	Money.pay(game, station.days * (game.data.rules.wage_per_day + game.data.ports[game.port].fuel_per_day))
+	Money.pay(game, station.days * (Money.wage(game) + Money.fuel(game, game.port)))
 	game.voyage = {"to": game.port, "arrive": game.watch + station.days * game.WATCHES_PER_DAY, "station": id}
 	game.events.append({"kind": "departed_station", "station": id, "days": station.days})
 	return ""

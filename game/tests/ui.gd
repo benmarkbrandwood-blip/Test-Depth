@@ -354,6 +354,24 @@ func adrift() -> void:
 	await process_frame
 	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_finds"), "and then testing")
 
+	ui.game = null                                 # settings: for the next game from the start page, for this one in play
+	ui.look_at("setup", true)
+	await process_frame
+	check(_on_screen(ui, "SETTINGS") and ui.find_child("PresetHard", true, false) != null, "the settings page opens from the start")
+	ui.find_child("PresetHard", true, false).pressed.emit()
+	await process_frame
+	ui.look_at("setup", false)
+	ui.start(3)
+	check(ui.game.difficulty.preset == "hard", "a new game is played at the setting chosen")
+	ui.look_at("setup", true)
+	await process_frame
+	check(ui.find_child("cashMore", true, false).disabled and not ui.find_child("payMore", true, false).disabled, "starting cash is fixed once the game is on")
+	ui.find_child("payMore", true, false).pressed.emit()
+	await process_frame
+	check(ui.game.difficulty.pay == ui.data.rules.difficulty.presets.hard.pay + 10 and ui.game.difficulty.preset == "custom" and _on_screen(ui, "No figure for custom"), "and pay can be changed")
+	ui.look_at("setup", false)
+	ui.chosen = {}
+
 	ui.start(9)                                    # a job delivered is told on its own card
 	var showed: bool = ui.pictures
 	ui.pictures = true

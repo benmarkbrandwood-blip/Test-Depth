@@ -32,7 +32,7 @@ static func offers(game) -> Array:
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.
 		var percent: int = game.pay_percent.get(entry.id, 100)
 		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 or game.notoriety[data.ports[entry.from_port].faction] >= data.rules.notoriety_wary else 100
-		offer.scale = percent * low
+		offer.scale = percent * low * game.difficulty.pay / 100      # exact at 100
 		offer.pay = scaled(entry.pay, offer.scale)
 		out.append(offer)
 	return out
@@ -90,7 +90,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark and not can_run_dark(game, to):
 		return "the ship cannot run silent on this run"
 	var days: int = data.days_between(game.port, to)
-	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
+	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}
 	var halfway: int = game.watch + days * game.WATCHES_PER_DAY / 2
@@ -196,7 +196,7 @@ static func arrive(game) -> void:
 
 
 static func _day_cost(game, place: String) -> int:
-	return game.data.rules.wage_per_day + game.data.ports[place].fuel_per_day
+	return Money.wage(game) + Money.fuel(game, place)
 
 
 static func _pay(game, amount: int, late: int) -> void:

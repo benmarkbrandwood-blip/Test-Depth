@@ -2,6 +2,8 @@
 # Pure reading of the map: it changes nothing. The screens sail the legs one after another.
 extends RefCounted
 
+const Money = preload("money.gd")
+
 
 # The places to sail to, in order, to reach `to` from where the ship is: fewest days first. [] if there is no way.
 static func plan(game, to: String) -> Array:
@@ -42,6 +44,6 @@ static func summary(game, path: Array) -> Dictionary:
 	for place in path:
 		var leg: int = data.days_between(from, place)
 		days += leg
-		cost += leg * (data.rules.wage_per_day + data.ports[from].fuel_per_day) + data.ports[place].mooring
+		cost += leg * (Money.wage(game) + Money.fuel(game, from)) + Money.mooring(game, place)
 		from = place
 	return {"days": days, "cost": cost}

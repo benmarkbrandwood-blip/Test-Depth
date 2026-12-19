@@ -43,7 +43,7 @@ static func decide(game, choice: Variant) -> String:
 		Dive.pursue(game)
 	if watches > 0:              # the journey is that much longer, and the crew are paid for it
 		game.voyage.arrive += watches
-		Money.pay(game, game.data.rules.wage_per_day * watches / game.WATCHES_PER_DAY)
+		Money.pay(game, Money.wage(game) * watches / game.WATCHES_PER_DAY)
 	if option.has("morale"):
 		game.change_morale(option.morale)
 	if option.get("victim", false):

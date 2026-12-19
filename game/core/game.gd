@@ -46,6 +46,7 @@ var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, 
 var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
+var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
 var states_day: int = 0           # the last day the states have been run for
 var known: Dictionary = {}        # item -> what the Captain has learned it is worth (poor, fair, fine, rare)
 var loaned: Array = []            # the pods among them that Haldmark Command gave
@@ -81,12 +82,39 @@ func _init(game_data) -> void:
 	data = game_data
 
 
+# The percents asked for, over Normal; the preset's name is worked out from them.
+func _settings(chosen: Dictionary) -> Dictionary:
+	var rules: Dictionary = data.rules.difficulty
+	var out := {"changed": 0, "preset": "custom"}
+	for key in rules.order:
+		out[key] = clampi(int(chosen.get(key, rules.presets.normal[key])), rules.min, rules.max)
+	for name in rules.presets:
+		if rules.order.all(func(k): return out[k] == rules.presets[name][k]):
+			out.preset = name
+	return out
+
+
+# Changing the settings during a game. Starting cash and the spy deadline were fixed when it began.
+func set_difficulty(chosen: Dictionary) -> void:
+	var next := _settings(chosen)
+	next.cash = difficulty.cash
+	next.deadline = difficulty.deadline
+	if data.rules.difficulty.order.any(func(k): return next[k] != difficulty[k]):
+		next.changed = day()
+		next.preset = "custom"
+		for name in data.rules.difficulty.presets:
+			if data.rules.difficulty.order.all(func(k): return next[k] == data.rules.difficulty.presets[name][k]):
+				next.preset = name
+		difficulty = next
+
+
 # Seeds are cut to 32 bits: a larger number would not survive the trip through a save file.
-func new_game(new_seed: int) -> void:
+func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
+	difficulty = _settings(chosen)
 	game_seed = new_seed & Rng.MASK
 	watch = 0
 	port = data.rules.start_port
-	cash = data.rules.start_cash
+	cash = Money.percent(data.rules.start_cash, difficulty.cash)
 	history = []
 	morale = data.rules.start_morale
 	standing = {}
@@ -129,7 +157,7 @@ func new_game(new_seed: int) -> void:
 	vacancy = ""
 	hired = {}
 	verdict = ""
-	deadline = data.rules.case_deadline_day
+	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
 	chapter = {}
 	seen = {}
@@ -329,7 +357,7 @@ func apply(action: Dictionary) -> String:
 					elif watch == voyage.arrive:
 						Jobs.arrive(self)
 				elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
-					Money.pay(self, (day() - before) * data.rules.wage_per_day)
+					Money.pay(self, (day() - before) * Money.wage(self))
 		"accept":
 			why = Jobs.accept(self, action.get("job"))
 		"travel":

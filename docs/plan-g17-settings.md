@@ -1,6 +1,6 @@
 # G17: a settings page with difficulty (plan only, not built)
 
-**Status:** planned 2026-12-17, from the operator's idea. Waits for the pictures work and a decision on the numbers.
+**Status:** built 2026-12-19. The preset numbers are placeholders for the operator to confirm.
 
 ## 1. The idea
 A Settings page (from the main menu and in play) where the player picks how hard the game is by a few named numbers, and the page says how likely a competent player is to survive: "At these settings, about 72 percent of bot captains are still afloat after 60 days."
@@ -32,3 +32,12 @@ The settings travel with the game: stored in the save (a new save version, with 
 2. The page.
 3. The bot runs per preset and the stored table.
 4. Save version and tests.
+
+## 7. As built (2026-12-19)
+- **Settings** button on the start page (next new game) and in play (this game; noted with the day in the save). Six percents of Normal: job pay, running costs, faults, starting cash, spy deadline, loan interest, each 50 to 200 in steps of 10. Starting cash and the deadline cannot change once a game has begun.
+- **Presets (placeholders):** Easy 120/80/60/150/150/70; Normal all 100; Hard 90/120/150/70/80/130.
+- The figures are on the game (`Game.difficulty`), not written into the loaded rules, so one game cannot alter another. Normal is exact.
+- **Survival figure:** measured with the jobber bot in **sandbox** mode (spy chapter set aside), not story mode: in story mode the bot seldom solves the case and nearly every game ends about day 21, which would read as 0% at any setting. So the deadline setting does not move the figure.
+- Not kept between runs of the program: the chosen setting for the next new game.
+
+**Measured 2026-12-19** (200 games each, day 60, not ended and not owing more than three times starting cash): Easy 100%, Normal 93%, Hard 56%. No anomalies reported.

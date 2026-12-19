@@ -58,7 +58,7 @@ static func fit(game, id: Variant) -> String:
 	if why != "":
 		return why
 	var pod: Dictionary = game.data.pods[id]
-	Money.pay(game, pod.cost + pod.days * game.data.rules.wage_per_day)
+	Money.pay(game, pod.cost + pod.days * Money.wage(game))
 	game.pods.append(id)
 	game.lay_up(pod.days)
 	game.events.append({"kind": "fitted", "pod": id})
@@ -111,7 +111,7 @@ static func unfit(game, id: Variant) -> String:
 			game.events.append({"kind": "sold_lent", "pod": id})
 	else:
 		game.cash += refund(game, id)
-	Money.pay(game, _unfit_days(pod) * game.data.rules.wage_per_day)
+	Money.pay(game, _unfit_days(pod) * Money.wage(game))
 	game.lay_up(_unfit_days(pod))
 	if not given:
 		game.events.append({"kind": "unfitted", "pod": id})

@@ -24,12 +24,34 @@ static func _part(amount: int, percent: int) -> int:
 	return (amount * percent + 500) / 1000 * 10
 
 
+# The difficulty settings are percents (rules.json "difficulty"); at 100 a figure is exactly as written.
+static func percent(value: int, by: int) -> int:
+	return (value * by + 50) / 100
+
+
+static func wage(game) -> int:
+	return percent(game.data.rules.wage_per_day, game.difficulty.costs)
+
+
+static func fuel(game, place: String) -> int:
+	return percent(game.data.ports[place].fuel_per_day, game.difficulty.costs)
+
+
+static func mooring(game, place: String) -> int:
+	return percent(game.data.ports[place].mooring, game.difficulty.costs)
+
+
+static func repayment(game) -> int:
+	var rules: Dictionary = game.data.rules
+	return rules.loan_amount + percent(rules.loan_repay - rules.loan_amount, game.difficulty.loan)
+
+
 static func _lend(game, who: String) -> void:
 	var rules: Dictionary = game.data.rules
 	if game.debts.has(who):          # more on the same terms: the old due date stands
-		game.debts[who].owed += rules.loan_repay
+		game.debts[who].owed += repayment(game)
 	else:
-		game.debts[who] = {"owed": rules.loan_repay, "due": game.day() + rules.loan_days}
+		game.debts[who] = {"owed": repayment(game), "due": game.day() + rules.loan_days}
 	game.cash += rules.loan_amount
 	game.visit.borrowed[who] = 1
 	game.events.append({"kind": "borrowed", "shark": who, "got": rules.loan_amount})

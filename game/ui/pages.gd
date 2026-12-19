@@ -129,9 +129,58 @@ static func start(ui, box: Node) -> void:
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_music(ui, row)
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
+	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	var auto := _row(box)         # the last five rests, kept by the game itself
 	for n in range(1, ui.AUTOSAVES + 1):
 		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
+
+
+const SETTING_NAMES := {"pay": "Job pay", "costs": "Running costs (wages, reactant, docking)", "faults": "How often things break",
+	"cash": "Starting cash (new game only)", "deadline": "Days to name the spy (new game only)", "loan": "Loan interest"}
+
+
+# Difficulty: a preset or each figure by itself. On the start page it sets the next new game; in play, this one.
+static func settings(ui, box: Node) -> void:
+	var rules: Dictionary = ui.data.rules.difficulty
+	var playing: bool = ui.game != null
+	var now: Dictionary = ui.game.difficulty if playing else ui.chosen
+	var put := func(values: Dictionary):
+		if playing:
+			ui.game.set_difficulty(values)
+		else:
+			ui.chosen = values
+		ui.refresh()
+	_button(_row(box), "Back", ui.look_at.bind("setup", false)).name = "SettingsBack"
+	_text(box, "SETTINGS", true)
+	_text(box, "These change this game from now on; the change is noted in the save." if playing else "These are used by the next new game.")
+	var presets := _row(box)
+	for name in rules.presets:
+		var button := _button(presets, name.capitalize(), func(): put.call(rules.presets[name].duplicate()))
+		button.name = "Preset" + name.capitalize()
+	var matched := ""
+	for name in rules.presets:
+		if rules.order.all(func(k): return now.get(k, rules.presets.normal[k]) == rules.presets[name][k]):
+			matched = name
+	for key in rules.order:
+		var value: int = now.get(key, rules.presets.normal[key])
+		var row := _row(box)
+		var fixed: bool = playing and key in ["cash", "deadline"]
+		for step in [-rules.step, rules.step]:
+			var values: Dictionary = {}
+			for k in rules.order:
+				values[k] = now.get(k, rules.presets.normal[k])
+			values[key] = clampi(value + step, rules.min, rules.max)
+			_button(row, "-" if step < 0 else "+", func(): put.call(values), fixed).name = "%s%s" % [key, "Less" if step < 0 else "More"]
+		_text(row, "%s: %d%%" % [SETTING_NAMES[key], value])
+	_text(box, _survival(matched))
+
+
+# What the player bot managed at these settings (data/difficulty_table.json, made with tests/bot.gd).
+static func _survival(preset: String) -> String:
+	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/difficulty_table.json"))
+	if preset == "":
+		return "No figure for custom settings. The figures are for Easy, Normal and Hard."
+	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
 # The credits: everything in game/data/credits.json, the Stability AI line first, and the licence texts on request.
@@ -273,12 +322,13 @@ static func bottom_bar(ui, box: Node) -> void:
 		if not game.voyage.is_empty():
 			rest = mini(rest, game.voyage.arrive - game.watch)
 			_chip(ui, row, "Wait until arrival", {"type": "wait", "watches": game.voyage.arrive - game.watch})
-		var cost: String = " (%d cr wages)" % ui.data.rules.wage_per_day if game.voyage.is_empty() else ""
+		var cost: String = " (%d cr wages)" % Money.wage(game) if game.voyage.is_empty() else ""
 		_chip(ui, row, "Wait until morning" + cost, {"type": "wait", "watches": rest})
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), under or not game.deciding.is_empty())     # not mid-scene
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
+	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	_button(row, "Main menu", func():
 		ui.game = null
 		ui.message = "Choose a new game or load a saved one."
@@ -900,7 +950,7 @@ static func _course(ui, page: Node) -> void:
 	if to == "" or to == game.port:
 		_text(page, "Pick a destination.")
 		return
-	_text(page, "Reactant costs %d cr a day here; the tanks are topped up when the ship sets out." % ui.data.ports[game.port].fuel_per_day)
+	_text(page, "Reactant costs %d cr a day here; the tanks are topped up when the ship sets out." % Money.fuel(game, game.port))
 	if not game.can_sail(game.port, to):
 		var path: Array = Routes.plan(game, to)
 		if path.is_empty():
@@ -927,7 +977,7 @@ static func _course(ui, page: Node) -> void:
 
 
 static func _fare(game, to: String) -> int:
-	return game.data.days_between(game.port, to) * Jobs._day_cost(game, game.port) + game.data.ports[to].mooring
+	return game.data.days_between(game.port, to) * Jobs._day_cost(game, game.port) + Money.mooring(game, to)
 
 
 static func _market(ui, page: Node) -> void:
@@ -1043,7 +1093,7 @@ static func _money(ui, page: Node) -> void:
 	_finances(ui, page)
 	var trading: bool = not _busy(ui, page)
 	_text(page, "Crew", true)
-	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, rules.wage_per_day])
+	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, Money.wage(game)])
 	if trading and game.legal_actions().has({"type": "treat"}):
 		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
 	_text(page, "Standing", true)
@@ -1055,7 +1105,7 @@ static func _money(ui, page: Node) -> void:
 		if game.can_sail(game.port, place):
 			cheapest = mini(cheapest, _fare(game, place))
 	for who in rules.sharks:
-		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, rules.loan_repay, rules.loan_days]
+		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, Money.repayment(game), rules.loan_days]
 		if game.debts.has(who):
 			row_text = "You owe %s %d cr by day %d." % [Words.shark(who), game.debts[who].owed, game.debts[who].due]
 		var line := HBoxContainer.new()

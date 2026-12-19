@@ -47,7 +47,7 @@ static func _ask(game, state: Dictionary) -> void:
 	var chance: int = rules.young_chance
 	if not young:
 		chance = mini(rules.chance_max, rules.chance + rules.chance_step * maxi(0, today - maxi(state.last, rules.young_until) - gap))
-	if game.rng.between("director", 1, 100) > chance:
+	if game.rng.between("director", 1, 100) > chance * game.difficulty.faults / 100:
 		return
 	var sound: Array = game.data.faults.keys().filter(func(id): return game.data.faults[id].wear == 0 and not game.faults[id].broken and not game.faults[id].patched)
 	if sound.is_empty():

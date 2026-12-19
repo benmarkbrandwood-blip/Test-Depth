@@ -183,4 +183,4 @@ static func _days(game, days: int) -> void:
 	var before: int = game.day()
 	game.watch += days * game.WATCHES_PER_DAY
 	Jobs.expire(game)
-	Money.pay(game, (game.day() - before) * game.data.rules.wage_per_day)
+	Money.pay(game, (game.day() - before) * Money.wage(game))

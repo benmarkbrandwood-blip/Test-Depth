@@ -19,6 +19,7 @@ const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
 const Expedition = preload("res://core/expedition.gd")
 const World = preload("res://core/world.gd")
+const Pages = preload("res://ui/pages.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
@@ -80,6 +81,7 @@ func _init() -> void:
 		test_dark_arrival()
 		test_thrown()
 		test_states()
+		test_difficulty()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -203,7 +205,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 18", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 19", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -217,10 +219,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json")
-	check(Save.to_text(game) == golden, "saving matches the version 18 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v19.json")
+	check(Save.to_text(game) == golden, "saving matches the version 19 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 18 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 19 file loads and saves unchanged")
+	var v18: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json"), data)     # before settings
+	check(v18.game != null and v18.game.difficulty.preset == "normal" and Save.to_text(v18.game) == golden, "a version 18 save still loads, at Normal")
 	var v17: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json"), data)     # before states
 	v17.game.rng.states["world"] = loaded.game.rng.states["world"]
 	check(v17.game != null and v17.game.states.is_empty() and Save.to_text(v17.game) == golden, "a version 17 save still loads, with a quiet world")
@@ -1070,6 +1074,35 @@ func test_states() -> void:
 	var inside: String = data.systems.cairn.lanes[0][1]
 	var outside: String = data.systems.cairn.lanes[0][0]
 	check(not game.can_sail(outside, inside) and game.can_sail(data.systems.cairn.ports[0], data.systems.cairn.ports[1]), "a blockade shuts the lanes, not the ways inside")
+
+
+func test_difficulty() -> void:
+	var normal = fresh()
+	var presets: Dictionary = data.rules.difficulty.presets
+	var easy = Game.new(data)
+	easy.new_game(1, presets.easy)
+	var hard = Game.new(data)
+	hard.new_game(1, presets.hard)
+	check(normal.difficulty.preset == "normal" and easy.difficulty.preset == "easy" and hard.difficulty.preset == "hard", "the settings are named")
+	check(easy.cash > normal.cash and hard.cash < normal.cash and easy.deadline > hard.deadline, "starting cash and the deadline")
+	check(Money.wage(easy) < Money.wage(normal) and Money.wage(hard) > Money.wage(normal) and Money.wage(normal) == data.rules.wage_per_day, "running costs, exact at Normal")
+	check(Money.repayment(normal) == data.rules.loan_repay and Money.repayment(hard) > data.rules.loan_repay, "loan interest")
+	easy.faults.recycler["in"] = 0
+	var offer := func(g): return Jobs.offers(g).filter(func(o): return o.id == "j01")[0].pay
+	check(offer.call(easy) > offer.call(normal) and offer.call(hard) < offer.call(normal), "job pay")
+	for g in [easy, hard]:
+		g.faults.recycler["in"] = 0
+		var cash: int = g.cash
+		var fare: int = Pages._fare(g, "greenreach")
+		check(g.apply({"type": "travel", "to": "greenreach"}) == "" and cash - g.cash == fare, "the fare shown is the fare charged: %d" % fare)
+	var changed = fresh()
+	var cash_before: int = changed.cash
+	changed.set_difficulty(presets.hard)
+	check(changed.difficulty.changed == changed.day() and changed.difficulty.costs == presets.hard.costs and changed.difficulty.cash == 100 and changed.cash == cash_before, "changed in play, noted, and the purse left alone")
+	var loaded: Dictionary = Save.from_text(Save.to_text(changed), data)
+	check(loaded.game != null and loaded.game.difficulty == changed.difficulty, "the settings travel with the save")
+	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/difficulty_table.json"))
+	check(presets.keys().all(func(k): return table.presets.has(k)) and table.has_all(["date", "games", "days"]), "a survival figure for every preset")
 
 
 func wait_out_dive(game) -> void:

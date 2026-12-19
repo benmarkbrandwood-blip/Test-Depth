@@ -7,6 +7,7 @@ extends "res://tests/run.gd"
 var style := "trader"
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
 var cap_days := 120
+var preset := "normal"    # the difficulty, set through the game as a player's choice is
 var quiet := false          # no director (no new faults): to see what the faults cost
 var sound := false          # no recycler wear either
 var anomalies: Array = []
@@ -23,6 +24,7 @@ func _init() -> void:
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
 			"style": style = kv[1]
+			"preset": preset = kv[1]
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
 			"set":                              # set=director.gap:12 changes a number in the rules for this run
@@ -50,9 +52,11 @@ func note(kind: String, seed_number: int, detail: String) -> void:
 
 func play_one(s: int) -> Dictionary:
 	var game = full_game(s)
+	if preset != "normal":
+		game.new_game(s, data.rules.difficulty.presets[preset])
 	if mode == "sandbox":
 		game.deadline = 9999
-		game.chapter = {"day": 0, "outcome": "sandbox"}      # the lanes are open, as after the spy: the whole map is played
+		game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the lanes are open, as after the spy: the whole map is played
 	if quiet:
 		game.director.asked = 99999
 	if sound:
@@ -327,6 +331,8 @@ func summary(rows: Array) -> Dictionary:
 	out["cash"] = {"min": cash[0], "p10": q.call(cash, 0.1), "median": q.call(cash, 0.5), "p90": q.call(cash, 0.9), "max": cash[-1]}
 	out["day"] = {"min": days[0], "median": q.call(days, 0.5), "max": days[-1]}
 	out["steps_median"] = q.call(steps, 0.5)
+	var floor_worth: int = -3 * Money.percent(data.rules.start_cash, data.rules.difficulty.presets[preset].cash)
+	out["afloat"] = rows.filter(func(r): return not r.ended and r.worth.has(60) and r.worth[60] >= floor_worth).size()      # at day 60
 	out["ended"] = rows.filter(func(r): return r.ended).size()
 	out["richer_than_start"] = rows.filter(func(r): return r.cash - r.debt > 1500).size()
 	out["in_debt_at_end"] = rows.filter(func(r): return r.debt > 0).size()

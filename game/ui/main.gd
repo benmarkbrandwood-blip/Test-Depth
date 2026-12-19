@@ -43,6 +43,8 @@ var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
+var setup := false            # the settings page is up
+var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
 var done: Dictionary = {}     # the job just delivered: its card is up
@@ -86,7 +88,7 @@ func start(seed_number: int) -> void:
 	leaving = ""
 	_hush()
 	game = Game.new(data)
-	game.new_game(seed_number)
+	game.new_game(seed_number, chosen)
 	model.warm(Reader.practice(game))
 	_read_notes()
 	_note_play("new game")
@@ -426,6 +428,9 @@ func refresh() -> void:
 	margin.add_child(rows)
 	if credits:
 		Pages.credits(self, rows)
+		return
+	if setup:
+		Pages.settings(self, rows)
 		return
 	if game == null:
 		Pages.start(self, rows)

@@ -11,7 +11,7 @@
 1. ~~E7b: dark arrival~~ built 2026-12-19, with the widening and the job-done card below.
 2. ~~E7c trade and war states~~ built 2026-12-19 (only after the lanes open).
 3. ~~E7d supply check~~ built with E7c, as the check on blockades. Next: settings page, then the turn-based jump duel (G20 H2).
-4. **Settings page** (`docs/plan-g17-settings.md`): difficulty settings and a "percent of bots that survive 60 days" readout from the bot in `game/tests/bot.gd`.
+4. ~~Settings page~~ built 2026-12-19; **the operator to confirm the Easy and Hard numbers** (`plan-g17-settings.md`).
 
 ## Operator's notes of 2026-12-19
 - **E7b widened** (`plan-g15-e7-standing.md`): silent run on any leg, crew protest and hunters when there is no reason, no inspection when unseen.
