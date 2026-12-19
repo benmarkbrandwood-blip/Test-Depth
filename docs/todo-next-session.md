@@ -13,6 +13,12 @@
 3. **E7d: the supply check** from `tools/world/validate.py` running in play, so a state cannot starve a system.
 4. **Settings page** (`docs/plan-g17-settings.md`): difficulty settings and a "percent of bots that survive 60 days" readout from the bot in `game/tests/bot.gd`.
 
+## Operator's notes of 2026-12-19
+- **E7b widened** (`plan-g15-e7-standing.md`): silent run on any leg, crew protest and hunters when there is no reason, no inspection when unseen.
+- **Job-done splash screen:** a card the player closes when a job is delivered (there was no clear notice).
+- **Hunters, the jump duel, hunting in subspace, battle music:** `plan-g20-hunters-and-duel.md`. One decision open: real-time flight or turn-based moves.
+- Intercept (message drone) jobs exist: j20 Haven to Rafe, j21 Kilnholm to Saltmere. Snare jobs: j22, j23.
+
 ## Botanicals (G19, `docs/plan-g19-botanicals.md`)
 - **B4:** a botanist style for the bot, then a balance run (600 botanist games against 600 jobber games at day 90; adjust buyer prices, not rules). Record the result in the plan.
 - **B5:** pictures, about 8: five plants, a lab bench, the planetside survey, the landing site. Redo the Verge place picture (it came out as an odd tree-ball). Show the plant pictures on the take chips.
