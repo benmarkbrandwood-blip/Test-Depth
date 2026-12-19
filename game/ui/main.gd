@@ -170,6 +170,8 @@ func act(action: Dictionary) -> void:
 			for e in game.events:
 				if e.kind == "paid":
 					done = {"job": had, "amount": e.amount, "late": e.late}
+		if pictures and game.events.any(func(e): return e.kind in ["duel_destroyed", "duel_lost"]):
+			done = {"duel": "destroyed" if game.events.any(func(e): return e.kind == "duel_destroyed") else "lost"}
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":

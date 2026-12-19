@@ -3987,5 +3987,38 @@
   "left": 450,
   "top": 300,
   "brightness": 60
+ },
+ {
+  "file": "images/events/duel-destroyed.webp",
+  "seed": 4101,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, deep space, a long angular matte dark grey starship far off being crushed as space itself folds in on it: a violent spherical ripple of bent starlight and blue-white light in front of its bow, hull plates buckling and breaking apart into debris, gravitational lensing distorting the stars around it, black sky, cinematic, no text, no lettering, no planets with water, no boats",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/duel-disabled.webp",
+  "seed": 4102,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, deep space, a long angular matte dark grey starship drifting helplessly and tilted, its stern engines dead and dark, a few small sparks and a thin trail of frozen vapour and debris from the aft drive section, one faint red emergency light, cold distant starlight, black sky, cinematic, no text, no lettering, no boats",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/duel-lost.webp",
+  "seed": 4104,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph inside the control room of a cramped military spaceship at the moment of a violent shock: consoles throwing sparks, red emergency lighting, smoke, loose papers and cups flying, a small thick round porthole showing only black space with stars smeared into long streaks, nothing else outside, no people, cinematic, no text, no lettering, no vehicles",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

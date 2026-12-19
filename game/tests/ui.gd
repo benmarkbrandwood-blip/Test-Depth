@@ -366,6 +366,20 @@ func adrift() -> void:
 	await process_frame
 	check(ui.game.duel.is_empty() and ui.tab != "Helm", "and it closes")
 
+	ui.start(4)                                    # a duel's end is shown on a card
+	var had_pictures: bool = ui.pictures
+	ui.pictures = true
+	ui.game.dive_in = 0
+	ui.act({"type": "travel", "to": "greenreach"})
+	ui.game.voyage.erase("hunter")
+	load("res://core/duel.gd").start(ui.game)
+	ui.game.duel = {"turn": 0, "you": [0, 0], "face": [1, 0], "it": [3, 1], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}
+	ui.act({"type": "jump", "cell": load("res://core/duel.gd").cell_of(ui.game, [0, 1])})
+	await process_frame
+	check(_on_screen(ui, "THE HUNTER IS DESTROYED") and ui.find_child("CarryOn", true, false) != null, "the kill is shown")
+	ui.look_at("done", {})
+	ui.pictures = had_pictures
+
 	ui.start(4)                                    # the hunt: the hologram, squares to surface on
 	ui.game.dive_in = 0
 	ui.act({"type": "travel", "to": "greenreach"})
@@ -709,7 +723,14 @@ func music() -> void:
 	check(Music.mood_for(ui) == "dive", "under: the hushed music")
 	ui.game.dive = {}
 	ui.game.deciding = {"late": 0, "step": 0}
-	check(Music.mood_for(ui) == "tension", "alongside a snared ship")
+	check(Music.mood_for(ui) == "battle", "alongside a snared ship: battle music")
+	ui.game.deciding = {}
+	ui.game.duel = {"turn": 0}
+	check(Music.mood_for(ui) == "battle", "and in a duel")
+	ui.game.duel = {}
+	ui.game.hunt = {"turn": 0}
+	check(Music.mood_for(ui) == "stalk", "hunting")
+	ui.game.hunt = {}
 	ui.game.deciding = {}
 	ui.sound.plan = {"sting_alert": ["sting_alert_1"], "alert": ["alert_1"]}
 	var saved := Save.to_text(ui.game)

@@ -206,6 +206,7 @@ static func duel(ui, page: Node) -> void:
 		_text(beside, "Green: destroys it. Blue: knocks out its drive. Red: it catches us. A number: only if it jumps that far. Point at a square for details.")
 	else:
 		_text(beside, "The hunter's drive is out. It drifts.")
+		_picture(beside, "events/duel-disabled", 220)
 	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
 		_text(beside, "No square can win this turn: jump clear, or hold still and read it.")
 	var row := VBoxContainer.new()
@@ -841,6 +842,13 @@ static func closed(ui, box: Node) -> void:
 
 # A job delivered: said on its own card, so it is not lost among the day's news.
 static func job_done(ui, box: Node) -> void:
+	if ui.done.has("duel"):
+		var won: bool = ui.done.duel == "destroyed"
+		_picture(box, "events/duel-" + ui.done.duel, 320)
+		_text(box, "THE HUNTER IS DESTROYED" if won else "WE ARE HIT", true)
+		_text(box, "Space closed on it, and nothing came out." if won else "The collapse caught the ship and threw it clear. There will be repairs to pay for.")
+		_button(_row(box), "Carry on", func(): ui.look_at("done", {})).name = "CarryOn"
+		return
 	var entry: Dictionary = ui.data.jobs[ui.done.job]
 	var own := "things/job-" + String(ui.done.job)
 	_picture(box, own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "things/courier", 260)
