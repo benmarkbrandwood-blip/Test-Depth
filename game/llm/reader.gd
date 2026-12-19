@@ -263,6 +263,8 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			var places: Array = _ports(data, said).filter(func(p): return game.can_sail(game.port, p))     # a journey is one leg
 			if places.is_empty() and _ports(data, said).is_empty():
 				places = data.ports.keys().filter(func(p): return game.can_sail(game.port, p))
+			if _has(said, "silent") or _has(said, "silently") or _has(said, "dark"):
+				return places.map(func(p): return {"type": "travel", "to": p, "dark": true})
 			return places.map(func(p): return {"type": "travel", "to": p})
 		"wait":
 			var watches := 1

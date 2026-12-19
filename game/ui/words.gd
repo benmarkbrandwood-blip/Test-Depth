@@ -115,7 +115,12 @@ static func action(game, a: Dictionary) -> String:
 	match a.type:
 		"travel":
 			if a.get("dark", false):
-				return "Run silent to %s, for its black market" % port(data, a.to)
+				match Jobs.dark_reason(game, a.to):
+					"closed":
+						return "Run silent to %s, for its black market" % port(data, a.to)
+					"":
+						return "Run silent to %s (the crew will object)" % port(data, a.to)
+				return "Run silent to %s, unseen by inspectors" % port(data, a.to)
 			return "Set course for %s" % port(data, a.to)
 		"wait":
 			var until: int = game.watch + a.watches
@@ -373,7 +378,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
 		"black_market":
-			return "Nobody saw the ship come in to %s. Its black market will deal with you this once." % port(data, e.at)
+			return "Nobody saw the ship come in to %s. Nobody inspects it, and the black market will deal with you this once." % port(data, e.at)
+		"crew_protest":
+			return "The crew object: there is nothing to hide at %s, and a ship running silent for no reason draws attention. Hunters will take note." % port(data, e.to)
 		"hunter":
 			return "A hunter is overhead. Silent running."
 		"swept":

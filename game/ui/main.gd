@@ -45,6 +45,7 @@ var intro := false            # the opening story is up
 var credits := false          # the credits are up
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
+var done: Dictionary = {}     # the job just delivered: its card is up
 var pictures := true          # the tests of other things turn them off
 var leaving := ""             # where the ship has just left from: its picture is up
 var _asked := 0               # a reply is stale once this moves on
@@ -81,6 +82,7 @@ func start(seed_number: int) -> void:
 	_forget()
 	intro = false
 	card = false
+	done = {}
 	leaving = ""
 	_hush()
 	game = Game.new(data)
@@ -141,6 +143,8 @@ func act(action: Dictionary) -> void:
 	var notes: int = game.notes.size()
 	var day: int = game.day()
 	var from: String = game.port
+	var had: String = game.job.get("id", "")
+	done = {}
 	var why: String = game.apply(action)
 	if why != "":
 		message = "Not possible: %s." % why
@@ -160,6 +164,10 @@ func act(action: Dictionary) -> void:
 		if game.events.any(func(e): return e.kind == "chapter"):
 			card = true
 			how = ": chapter closed, " + game.chapter.outcome
+		if pictures and had != "":
+			for e in game.events:
+				if e.kind == "paid":
+					done = {"job": had, "amount": e.amount, "late": e.late}
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
@@ -260,6 +268,7 @@ func _load_file(path: String, label: String) -> void:
 		game = loaded.game
 		intro = false
 		card = false
+		done = {}
 		leaving = ""
 		_hush()
 		model.warm(Reader.practice(game))
@@ -429,6 +438,9 @@ func refresh() -> void:
 		return
 	if card:
 		Pages.closed(self, rows)
+		return
+	if not done.is_empty():
+		Pages.job_done(self, rows)
 		return
 	if leaving != "":
 		Pages.departing(self, rows)

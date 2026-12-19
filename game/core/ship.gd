@@ -10,10 +10,10 @@ const Faults = preload("faults.gd")
 static func inspect_and_wear(game) -> void:
 	var rules: Dictionary = game.data.rules
 	var hidden: Array = game.cargo.keys().filter(func(g): return game.data.goods[g].legal != "legal")
-	if not hidden.is_empty() and game.rng.between("events", 1, rules.inspection_one_in) == 1:
+	if not game.visit.has("black") and not hidden.is_empty() and game.rng.between("events", 1, rules.inspection_one_in) == 1:
 		if game.roll() < rules.inspection_hide_roll:
 			_seize(game, hidden, rules.inspection_fine)
-	if game.port == rules.elixir_port and game.cargo.has("elixir") and game.roll() < rules.elixir_hide_roll:
+	if not game.visit.has("black") and game.port == rules.elixir_port and game.cargo.has("elixir") and game.roll() < rules.elixir_hide_roll:
 		_seize(game, ["elixir"], rules.elixir_fine)
 	Faults.on_arrival(game)
 

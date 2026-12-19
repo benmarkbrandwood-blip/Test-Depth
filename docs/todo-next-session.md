@@ -8,7 +8,7 @@
 2. Tests: `cd game && tests/run.sh` (5 to 10 minutes; run it in the background and wait for PASSED or FAILED).
 
 ## In the operator's order
-1. **E7b: dark arrival.** At Standing -2 a place's market is closed. A ship arriving on Silent Running reaches its black market for a heat and Search cost. Plan: `docs/plan-g15-e7-standing.md`. Needs a save field only if the state must persist.
+1. ~~E7b: dark arrival~~ built 2026-12-19, with the widening and the job-done card below.
 2. **E7c: trade and war states** as timed records (closed lane, blockade, price shock), picked by the job director.
 3. **E7d: the supply check** from `tools/world/validate.py` running in play, so a state cannot starve a system.
 4. **Settings page** (`docs/plan-g17-settings.md`): difficulty settings and a "percent of bots that survive 60 days" readout from the bot in `game/tests/bot.gd`.

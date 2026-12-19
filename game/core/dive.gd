@@ -122,7 +122,7 @@ static func _finish(game, outcome: String) -> void:
 		"costly":
 			Money.pay(game, rules.costly_repairs)
 		"found":
-			game.voyage.erase("dark")      # seen coming: no black market this time
+			game.voyage.erase("dark")      # seen coming: no unseen arrival this time
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))
 			game.change_morale(-1)
 			game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY

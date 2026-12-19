@@ -354,6 +354,23 @@ func adrift() -> void:
 	await process_frame
 	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_finds"), "and then testing")
 
+	ui.start(9)                                    # a job delivered is told on its own card
+	var showed: bool = ui.pictures
+	ui.pictures = true
+	ui.game.dive_in = 0
+	ui.game.faults.recycler["in"] = 0
+	ui.game.director.asked = 99999
+	ui.act({"type": "accept", "job": "j01"})
+	ui.act({"type": "travel", "to": "greenreach"})
+	ui.look_at("leaving", "")
+	ui.act({"type": "wait", "watches": 8})
+	await process_frame
+	check(not ui.done.is_empty() and _on_screen(ui, "JOB COMPLETE"), "the delivery has its own card")
+	ui.look_at("done", {})
+	await process_frame
+	check(not _on_screen(ui, "JOB COMPLETE"), "and it closes")
+	ui.pictures = showed
+
 	ui.start(6)
 	ui.game.dive_in = 0
 	ui.game.faults.recycler["in"] = 0

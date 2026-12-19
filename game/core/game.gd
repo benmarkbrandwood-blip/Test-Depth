@@ -230,7 +230,7 @@ func _moves() -> Array:
 	for place in data.ports:
 		if can_sail(port, place):
 			out.append({"type": "travel", "to": place})
-			if Jobs.can_run_dark(self, place):
+			if Jobs.can_run_dark(self, place) and Jobs.dark_reason(self, place) != "":
 				out.append({"type": "travel", "to": place, "dark": true})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})

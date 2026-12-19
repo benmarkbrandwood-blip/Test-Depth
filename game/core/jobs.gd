@@ -65,10 +65,22 @@ static func accept(game, id: Variant) -> String:
 	return "that job is not on offer here"
 
 
-# A place whose market is closed to the Captain can still be reached unseen, for its black market (E7b). The way there is a
-# Silent Running dive. Not on a run that already has a dive or a boarding.
+# The ship can run silent into any place one leg away (E7b). The way there is a Silent Running dive. Not on a run that
+# already has a dive or a boarding.
 static func can_run_dark(game, to: String) -> bool:
-	return game.standing[game.data.ports[to].faction] <= -2 and not intercepting(game, to) and not Boarding.due(game, to)
+	return not intercepting(game, to) and not Boarding.due(game, to)
+
+
+# Why a silent arrival would make sense: "closed" (the market will not deal), "smuggling" (the job is that sort of work),
+# "contraband" (goods an inspector would seize), or "" when there is nothing to hide.
+static func dark_reason(game, to: String) -> String:
+	if game.standing[game.data.ports[to].faction] <= -2:
+		return "closed"
+	if not game.job.is_empty() and game.data.jobs[game.job.id].type == "smuggling" and game.data.jobs[game.job.id].to_port == to:
+		return "smuggling"
+	if game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal"):
+		return "contraband"
+	return ""
 
 
 static func travel(game, to: Variant, dark := false) -> String:
@@ -76,7 +88,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to):
 		return "no such journey"
 	if dark and not can_run_dark(game, to):
-		return "there is no call to run dark there"
+		return "the ship cannot run silent on this run"
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
 	Money.pay(game, cost)
@@ -87,8 +99,13 @@ static func travel(game, to: Variant, dark := false) -> String:
 		if game.dive_in == 0:      # halfway there
 			game.voyage["hunter"] = halfway
 	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
-		game.voyage["dark"] = 1
+		var reason := dark_reason(game, to)
+		game.voyage["dark"] = 1 if reason != "" else 0
 		game.voyage["hunter"] = halfway
+		if reason == "":           # nothing to hide: the crew object, and a ship that hides for no reason is noticed
+			game.change_morale(-1)
+			game.dive_in = 1
+			game.events.append({"kind": "crew_protest", "to": to})
 	if intercepting(game, to):     # one dive: a hunter due on this run is met while waiting
 		game.voyage.erase("hunter")
 		game.voyage["deep"] = halfway
@@ -138,7 +155,7 @@ static func arrive(game) -> void:
 	var to: String = game.voyage.to
 	var adrift: bool = game.voyage.get("from", "") == "wreck"
 	var station: String = game.voyage.get("station", "")
-	var dark: bool = game.voyage.has("dark")
+	var dark: bool = game.voyage.get("dark", 0) == 1
 	game.voyage = {}
 	if station != "":            # the way out to a station ends there, not at a port
 		Stations.arrive(game, station)
@@ -155,6 +172,7 @@ static func arrive(game) -> void:
 	if dark:                       # unseen: the black market deals with the ship for this visit
 		game.visit["black"] = 1
 		game.events.append({"kind": "black_market", "at": to})
+		game.pursue()              # unseen goods and unseen ships still get talked about
 	Market.look(game)
 	Ship.inspect_and_wear(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:

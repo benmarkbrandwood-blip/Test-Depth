@@ -697,6 +697,17 @@ static func closed(ui, box: Node) -> void:
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 
 
+# A job delivered: said on its own card, so it is not lost among the day's news.
+static func job_done(ui, box: Node) -> void:
+	var entry: Dictionary = ui.data.jobs[ui.done.job]
+	var own := "things/job-" + String(ui.done.job)
+	_picture(box, own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "things/courier", 260)
+	_text(box, "JOB COMPLETE", true)
+	_text(box, "%s from %s to %s: delivered." % [String(entry.type).capitalize(), Words.port(ui.data, entry.from_port), Words.port(ui.data, entry.to_port)])
+	_text(box, "Paid %d cr%s." % [ui.done.amount, ", after %d days late" % ui.done.late if ui.done.late > 0 else ""])
+	_button(_row(box), "Carry on", func(): ui.look_at("done", {})).name = "CarryOn"
+
+
 static func departing(ui, box: Node) -> void:
 	var game = ui.game
 	var to: String = game.voyage.to
@@ -904,7 +915,11 @@ static func _course(ui, page: Node) -> void:
 		_text(page, "Halfway there the ship goes under to wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
 	if Jobs.can_run_dark(game, to):
-		_text(page, "%s's market is closed to you. A ship that runs silent can reach its black market: the approach is a dive, and being found on the way loses the chance." % Words.port(ui.data, to))
+		var reason: String = Jobs.dark_reason(game, to)
+		var told := {"closed": "%s's market is closed to you. A ship that runs silent can reach its black market.", "smuggling": "This job is not one to be seen arriving with. A ship that runs silent to %s is not inspected.",
+			"contraband": "There are goods aboard that an inspector would seize. A ship that runs silent to %s is not inspected.",
+			"": "There is nothing to hide at %s. Running silent there would upset the crew and draw hunters."}
+		_text(page, (told[reason] % Words.port(ui.data, to)) + " The approach is a dive; being found on the way loses the chance.")
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
 
 

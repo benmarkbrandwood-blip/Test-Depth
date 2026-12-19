@@ -1014,11 +1014,35 @@ func test_notoriety() -> void:
 	check(pay2 > 0 and absi(pay3 - pay2 * data.rules.low_standing_pay_percent / 100) <= 5, "a wary faction pays less: %d and %d" % [pay2, pay3])
 
 
+func wait_out_dive(game) -> void:
+	var guard := 0
+	while not game.voyage.is_empty() and guard < 200:
+		guard += 1
+		if game.dive.is_empty():
+			game.apply({"type": "wait", "watches": 1})
+		else:
+			game.apply({"type": "order", "order": "quiet" if game.dive.heat < 6 else "vent"})
+
+
 func test_dark_arrival() -> void:
 	var game = fresh()
 	var faction: String = data.ports.greenreach.faction
-	check(not game.legal_actions().any(func(a): return a.has("dark")), "no dark run to a place that will deal openly")
-	check(game.apply({"type": "travel", "to": "greenreach", "dark": true}) != "", "and it is refused")
+	check(not game.legal_actions().any(func(a): return a.has("dark")), "nothing to hide: no dark run is put forward")
+	var idle = fresh()
+	idle.cash = 5000
+	var morale: int = idle.morale
+	check(idle.apply({"type": "travel", "to": "greenreach", "dark": true}) == "", "though the Captain may still do it")
+	check(idle.morale == morale - 1 and idle.dive_in == 1 and idle.voyage.dark == 0, "the crew object, and a hunter will come")
+	wait_out_dive(idle)
+	check(not idle.visit.has("black"), "and no black market comes of it")
+	var sly = fresh()
+	sly.cash = 5000
+	sly.cargo = {"elixir": 2}
+	sly.cargo_cost = {"elixir": 200}
+	check(sly.legal_actions().any(func(a): return a.has("dark")), "contraband aboard is a reason")
+	var smuggler = fresh()
+	smuggler.job = {"id": "j03", "day": 1, "pay": 500, "scale": 100}
+	check(Jobs.dark_reason(smuggler, data.jobs.j03.to_port) == "smuggling", "so is a smuggling job")
 	game.standing[faction] = -2
 	game.cash = 5000
 	check(game.legal_actions().any(func(a): return a.has("dark") and a.to == "greenreach"), "a closed market can be reached dark")
