@@ -5,7 +5,7 @@ The operator asked for this later-chapter item on 2026-12-14.
 - **Two new "Snare" jobs.** On the way to the job's destination the Navigator jumps across the target's bow, its drive stops, and the crew go over. No gunnery.
 - **Three choices, using the screen that arrival choices use:** how to get in (talk, which needs a die roll; cut the lock, which always works and takes a day; or let them go and lose the job), what to take (only what you came for, or fill your hold too), and how to leave them (air and a working beacon, or silent).
 - **Loot never exceeds the free hold.** It costs nothing, so selling it is all gain.
-- **It has a price:** morale, standing with the people robbed, and pursuit. A hunter due on the same journey waits for the next one.
+- **It has a price:** morale, standing with the people robbed, pursuit, and (since E7a) notoriety with them. A hunter due on the same journey waits for the next one.
 - **Not covered:** the money simulator does not model loot or these jobs, so there is no balance evidence.
 
 ## Results, 2026-12-14

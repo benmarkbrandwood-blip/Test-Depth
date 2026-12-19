@@ -1,7 +1,7 @@
 # G19: Botanicals, the biosample career
 
 **Librarian type:** plan
-**Status:** written 2026-12-17, not built. Asked for by the operator on 2026-12-17: "botanicals can be a career; travelling to far off planets and collecting bio samples then selling for $$ to industrial tech type worlds."
+**Status:** built (B1 to B3b, 2026-12-17: the expedition recipe, garden worlds, lab pod, tests and selling). Still to do: B4 the player-bot botanist and balance run, B5 pictures. Written 2026-12-17. Asked for by the operator on 2026-12-17: "botanicals can be a career; travelling to far off planets and collecting bio samples then selling for $$ to industrial tech type worlds."
 **Design reference:** `design-systems-expansion.md` rules B5 and B6, body L4 (garden world), L13 (research station), pod P3 (science lab), job J12 (biosample collection), the bio chain in section 6. This file is how to build it. Follows `staged_implementation.md`: one stage at a time, tests green, commit.
 
 ## What the player does

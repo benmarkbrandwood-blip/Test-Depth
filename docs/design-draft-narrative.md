@@ -115,6 +115,8 @@ Beat: after the Event, the crew are packed into the Mess on the one surviving bo
 | Rauth (First Officer) | "That is why the war is fought at the dock and in the corridor." | Why no ship weapons are used. |
 | Teller (Engineer) | "Our hull sits half out of normal space. The shield field can't grip it. That's why we hide down there." | The ship's partial-subspace hull is the exception. |
 | Kovac (Navigator) | "If I jump us in front of another ship, the lane collapses on their bow. Their warp drive stalls and the shield field coupled to it goes with it. They drift." | **Collapsing subspace in front of a ship disables warp drives** (the Snare). He adds: "And if someone runs, I can read which lane they took off the residue. The same goes for us." |
+
+*(2026-12-20: the operator changed this rule. Coming out right in front of a ship destroys it; behind it disables. Kovac's line above needs rewording when the Escape scene is written; see `plan-g20-hunters-and-duel.md`.)*
 | Teller | "Everything we do down there stays down there, including the heat. That's why we have to come up." | Heat is trapped in subspace. |
 
 This scene is also the first tutorial for the console (asking follow-up questions) and gives the four slice crew their first voice-card moment. (The mercenary joins later and is briefed by the crew.)

@@ -47,6 +47,8 @@ images/places/<port>.webp        the world or station itself
 images/ship-at/<port>.webp       the ship there
 images/rooms/<id>.webp
 images/voyage/<kind>.webp        the ship against a backdrop, shown on departure
+images/systems/<id>.webp         a star system, shown on the Course page
+images/ship/cutout-top.png       the ship from above, for the duel and hunt scopes
 images/{backdrops,events,lockers,evidence,people,things,cutouts}/
 images/sheets/*.jpg              contact sheets for review
 ```
@@ -64,6 +66,7 @@ images/sheets/*.jpg              contact sheets for review
 
 - People: ask for a "Realistic cinematic studio photograph"; without it the model may draw a flat illustration. If a face close-up crops badly, `move_forward` 5, then 10 on the result.
 - Cut-outs: `dynamic_space`, `not-lain/background-removal` (BiRefNet, MIT), `{"image": <URL>}`; of the two PNGs returned, the **second** is transparent. Save to `images/cutouts/<id>.png`.
+- A picture on a plain dark background can also be cut out on this computer by keying out the background with Pillow (`images/ship/cutout-top.png` was made so); no run of the hosted services is used.
 - The ship over a place or backdrop: edit the `SHOTS` table in `tools/pictures/ship_at.py` and run it.
 - Crew in rooms is laid together by the game itself (`game/ui/scene_view.gd`).
 - Into the game: `tools/pictures/to_game.py` copies what the game shows, made smaller, into `game/art/pic/`. A new kind of picture also needs a line there and in the screen code (`game/ui/pages.gd`); see `docs/plan-g11-pictures.md`.
