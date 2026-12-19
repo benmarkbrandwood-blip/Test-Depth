@@ -174,9 +174,9 @@ func act(action: Dictionary) -> void:
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind in ["hunter", "deep"]):
+		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel"]):
 			tab = "Helm"
-		elif tab == "Helm" and game.dive.is_empty():
+		elif tab == "Helm" and game.dive.is_empty() and game.duel.is_empty():
 			tab = "Dock"
 		if action.type == "travel":
 			port_pick = ""
@@ -194,7 +194,7 @@ func act(action: Dictionary) -> void:
 
 
 func _orders_only(node: Node) -> void:
-	if node is Button and node.has_meta("action") and node.get_meta("action").type != "order":
+	if node is Button and node.has_meta("action") and not node.get_meta("action").type in ["order", "jump", "hold", "yield", "board_hunter", "leave_hunter"]:
 		node.disabled = true
 	for child in node.get_children():
 		_orders_only(child)
@@ -237,7 +237,7 @@ func auto_path(n: int) -> String:
 # At rest (not under a hunter, not in a scene, game not over), keep the game on disk. One file per
 # place and day; another click in the same place and day overwrites the newest, so five files reach back five days.
 func _autosave() -> void:
-	if game == null or not game.ending.is_empty() or not game.dive.is_empty() or not game.deciding.is_empty():
+	if game == null or not game.ending.is_empty() or not game.dive.is_empty() or not game.duel.is_empty() or not game.deciding.is_empty():
 		return
 	var key := _rest_key()
 	if key != _auto_key:
@@ -366,7 +366,7 @@ func tabs() -> Array:
 		out.insert(1, "Shipyard")        # only where there is a yard
 	if game != null and game.at != "" and game.voyage.is_empty():
 		out.insert(1, "Station")
-	return (["Helm"] if game != null and not game.dive.is_empty() else []) + out
+	return (["Helm"] if game != null and not (game.dive.is_empty() and game.duel.is_empty()) else []) + out
 
 
 func notes_path() -> String:
@@ -479,7 +479,7 @@ func refresh() -> void:
 	told.custom_minimum_size.x = 330
 	middle.add_child(told)
 	Pages.bottom_bar(self, rows)
-	if not game.dive.is_empty():      # everything can be read; only orders act
+	if not (game.dive.is_empty() and game.duel.is_empty()):      # everything can be read; only orders act
 		_orders_only(self)
 	if caret.x >= 0:
 		var again := find_child("Notes", true, false) as TextEdit

@@ -354,6 +354,18 @@ func adrift() -> void:
 	await process_frame
 	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "test_finds"), "and then testing")
 
+	ui.start(4)                                    # the jump duel: a grid on the Helm
+	ui.game.dive_in = 0
+	ui.act({"type": "travel", "to": "greenreach"})
+	ui.game.voyage.erase("hunter")
+	load("res://core/duel.gd").start(ui.game)
+	ui.look_at("tab", "Helm")
+	await process_frame
+	check(ui.find_child("DuelGrid", true, false) != null and _on_screen(ui, "THE JUMP DUEL") and chips(ui, []).any(func(c): return c.get_meta("action").type == "jump"), "the duel is on the Helm, with squares to jump to")
+	ui.act({"type": "yield"})
+	await process_frame
+	check(ui.game.duel.is_empty() and ui.tab != "Helm", "and it closes")
+
 	ui.game = null                                 # settings: for the next game from the start page, for this one in play
 	ui.look_at("setup", true)
 	await process_frame
@@ -1117,7 +1129,7 @@ func _run() -> void:
 			steps += 1
 			var legal: Array = game.legal_actions()
 			var action: Dictionary = legal[0]
-			if game.vacancy == "" and game.dive.is_empty():
+			if game.vacancy == "" and game.dive.is_empty() and game.duel.is_empty():
 				var charges: Array = legal.filter(func(a): return a.type == "accuse")
 				if not charges.is_empty():
 					action = charges.filter(func(a): return a.person == game.case.spy)[0] if charges.any(func(a): return a.person == game.case.spy) else charges[0]

@@ -23,5 +23,5 @@
  "silence": ["Hull alone ticks; search {search}, heat {heat}.", "Only the hull ticks; search {search}, heat {heat}."],
  "clean": ["The hunter departs, unaware, and the crew exhale.", "The hunter leaves, unaware, and the crew exhale."],
  "costly": ["Your ship is shaken, something has come loose, and the hunter has given up.", "Your ship is shaken, something has come loose, and the hunter has abandoned the hunt."],
- "found": ["You are discovered and compelled to rise far from your intended location."]
+ "found": ["The hunter has you."]
 }

@@ -150,6 +150,17 @@ static func action(game, a: Dictionary) -> String:
 			return "Take out %d %s" % [a.crates, good(data, a.good)]
 		"leave":
 			return "Leave the station"
+		"jump":
+			var size: int = data.rules.duel.size
+			return "Jump to %s%d" % ["ABCDEFGH"[a.cell % size], a.cell / size + 1]
+		"hold":
+			return "Hold still and read its next jump"
+		"yield":
+			return "Do not fight (it costs what losing costs)"
+		"board_hunter":
+			return "Board the disabled ship (a die roll)"
+		"leave_hunter":
+			return "Leave it drifting"
 		"survey":
 			return "Go planetside and explore (%d day)" % data.expeditions.survey_days
 		"take":
@@ -381,6 +392,22 @@ static func _plain(data, e: Dictionary) -> String:
 			return "News: " + data.states[e.state].headline % data.systems[e.system].name
 		"state_ended":
 			return "News: the %s in %s is over." % [data.states[e.state].name.to_lower(), data.systems[e.system].name]
+		"duel":
+			return "The hunter has found the ship and powers its jump drive. It is a duel of jumps."
+		"duel_miss":
+			return "Both ships jump, and neither is caught."
+		"duel_thrown_them":
+			return "We come out right ahead of it. Its jump throws it into subspace and away."
+		"duel_crippled":
+			return "We come out right behind it. Its drive fails."
+		"duel_lost":
+			return "It comes out on top of us."
+		"duel_broke_off":
+			return "The hunter gives up the chase. Something was shaken loose in all that jumping."
+		"duel_boarded":
+			return ("Our party comes back with %d cr in goods and papers." if e.won else "The boarding is beaten back. Treating the wounded costs %d cr.") % e.amount
+		"duel_left":
+			return "We leave it drifting. The crew are pleased with themselves."
 		"thrown":
 			return "The hunter jumps in front of the ship and throws it off its course: we are making for %s, not %s." % [port(data, e.to), port(data, e.meant)]
 		"black_market":
@@ -396,7 +423,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"dive_over":
 			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
 				"costly": "The hunter gives up, but not before shaking something loose.",
-				"found": "You are found, and forced up far from where you wanted to be."}[e.outcome]
+				"found": "You are found."}[e.outcome]
 		"deep":
 			return "The ship goes under and waits for the courier drone."
 		"drone_heard":

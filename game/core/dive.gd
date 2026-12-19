@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Duel = preload("duel.gd")
 const Jobs = preload("jobs.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
@@ -109,22 +110,6 @@ static func give(game, name: Variant) -> String:
 	return ""
 
 
-# Found by a hunter (docs/plan-g20-hunters-and-duel.md, H1): it jumps in front, and the ship comes out somewhere else in
-# the system it was making for, with something broken. Not on the way out to a station.
-static func _thrown(game) -> void:
-	if not game.voyage.has("to") or game.voyage.has("station"):
-		return
-	var to: String = game.voyage.to
-	var places: Array = game.data.systems[game.data.system_of(to)].ports.filter(func(p): return p != to and p != game.port)
-	if not places.is_empty():
-		game.voyage.to = places[game.rng.between("events", 0, places.size() - 1)]
-		game.voyage.erase("dark")
-		game.events.append({"kind": "thrown", "to": game.voyage.to, "meant": to})
-	var sound: Array = game.data.faults.keys().filter(func(id): return game.data.faults[id].wear == 0 and not game.faults[id].broken and not game.faults[id].patched)
-	if not sound.is_empty():
-		Faults.start(game, sound[game.rng.between("events", 0, sound.size() - 1)])
-
-
 # A bad end costs money, spirit and time, never the game.
 static func _finish(game, outcome: String) -> void:
 	var rules: Dictionary = game.data.rules.dive
@@ -132,8 +117,6 @@ static func _finish(game, outcome: String) -> void:
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
 	game.dive = {}
 	game.events.append({"kind": "dive_over", "outcome": outcome})
-	if outcome == "found" and not intercept:
-		_thrown(game)
 	match outcome:
 		"clean":
 			game.change_morale(1)
@@ -141,6 +124,9 @@ static func _finish(game, outcome: String) -> void:
 			Money.pay(game, rules.costly_repairs)
 		"found":
 			game.voyage.erase("dark")      # seen coming: no unseen arrival this time
+			if not intercept and game.voyage.has("to") and not game.voyage.has("station"):
+				Duel.start(game)           # a hunter: the jump duel decides what it costs (duel.gd)
+				return
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))
 			game.change_morale(-1)
 			game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY

@@ -35,3 +35,6 @@ Shields stop every weapon, so being found by a hunter has little bite. Today a "
 | H2 | The jump duel (turn-based), offered when found; outcomes above; save state for a duel in progress. |
 | H3 | Hunting in subspace: the sweep hologram, then position and surface (uses M1; also the bounty and tracking careers, see `plan-g19-botanicals.md`). |
 | H4 | Battle music (`docs/skill-music.md`; respect `music/LICENSES.md` and add to `credits.json`), used for the duel and boarding. Hologram and duel pictures. |
+
+## H2 as built (2026-12-20)
+`game/core/duel.gd`, numbers in `rules.json` "duel" (placeholders). On a 6 by 6 grid both ships jump at once, up to 3 squares. The array reads the hunter's direction, not its distance (1 or 2); holding still reads both for the next jump. Just ahead of it: thrown off. Just behind: drive out, then board (die roll: loot or wounds) or leave. Caught that way yourself, or choosing not to fight: money, days, thrown to another port, a fault. Six turns without either: it gives up, with minor repairs. It replaces the automatic penalty of H1 when a hunter finds the ship on a leg; intercept waits and station trips are as before. No new pictures or music (H4).

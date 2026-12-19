@@ -16,6 +16,7 @@ const Expedition = preload("expedition.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
+const Duel = preload("duel.gd")
 const Stations = preload("stations.gd")
 
 const WATCHES_PER_DAY := 4
@@ -46,6 +47,7 @@ var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, 
 var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
+var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
 var states_day: int = 0           # the last day the states have been run for
 var known: Dictionary = {}        # item -> what the Captain has learned it is worth (poor, fair, fine, rare)
@@ -146,6 +148,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	known = {}
 	states = {}
 	states_day = 0
+	duel = {}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -207,6 +210,8 @@ func watch_of_day() -> int:
 func legal_actions() -> Array:
 	if not ending.is_empty():
 		return []
+	if not duel.is_empty():
+		return Duel.moves(self)
 	if not expedition.is_empty():
 		var picks: Array = []
 		for i in expedition.finds.size():
@@ -318,11 +323,13 @@ func apply(action: Dictionary) -> String:
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
+	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
+		return "a hunter is on the ship: see to the duel"
 	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order"]:
+	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -410,6 +417,16 @@ func apply(action: Dictionary) -> String:
 			why = Verdict.hire(self, action.get("candidate"))
 		"order":
 			why = Dive.give(self, action.get("order"))
+		"jump":
+			why = Duel.jump(self, action.get("cell"))
+		"hold":
+			why = Duel.hold(self)
+		"yield":
+			why = Duel.give_up(self)
+		"board_hunter":
+			why = Duel.board(self)
+		"leave_hunter":
+			why = Duel.leave(self)
 		_:
 			why = Investigate.look(self, action) if looking else "unknown action"
 	if why != "":

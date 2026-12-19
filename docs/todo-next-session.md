@@ -42,3 +42,5 @@
 ## Housekeeping
 - Add `docs/todo-next-session.md` to `docs/_docs_index.md` if the librarian asks.
 - `CLAUDE.md` section 2 does not yet mention E7a, G19 or save version 17; update it when E7 is finished.
+
+- 2026-12-20: jump duel (G20 H2) built. Next: play it in the running game; then H3 (subspace hunting) and H4 (battle music, duel pictures).

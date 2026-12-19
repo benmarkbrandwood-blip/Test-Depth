@@ -9,6 +9,7 @@ const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
+const Duel = preload("res://core/duel.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Routes = preload("res://core/routes.gd")
@@ -183,6 +184,50 @@ static func _survival(preset: String) -> String:
 	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
+# The jump duel on the Helm: a grid, the two ships, the squares the hunter may come out in, and the squares to jump to.
+static func duel(ui, page: Node) -> void:
+	var game = ui.game
+	var state: Dictionary = game.duel
+	_text(page, "THE JUMP DUEL", true)
+	if state.crippled:
+		_text(page, "The hunter's drive is out. It drifts.")
+		var after := _row(page)
+		for a in game.legal_actions():
+			_chip(ui, after, Words.action(game, a), a)
+		return
+	var spots: Array = Duel.distances(game).map(func(n): return [state.it[0] + state.heading[0] * n, state.it[1] + state.heading[1] * n])
+	_text(page, "Both ships jump at once. Come out in the square just AHEAD of the hunter and it is thrown off; just BEHIND, and its drive fails. Do not let it do the same to you; if each catches the other, nothing happens. Turn %d of %d." % [state.turn + 1, ui.data.rules.duel.turns])
+	_text(page, "The array reads its next jump: %s%s. It may come out on a square marked ?." % [_way(state.heading), " %d squares" % state.dist if state.dist > 0 else ", one square or two"])
+	var grid := GridContainer.new()
+	grid.name = "DuelGrid"
+	grid.columns = ui.data.rules.duel.size
+	page.add_child(grid)
+	var targets: Array = Duel.targets(game)
+	for i in ui.data.rules.duel.size * ui.data.rules.duel.size:
+		var cell := [i % int(ui.data.rules.duel.size), i / int(ui.data.rules.duel.size)]
+		var label: String = "%s%d" % ["ABCDEFGH"[cell[0]], cell[1] + 1]
+		if cell == state.you:
+			label = "SHIP " + _way(state.face)
+		elif cell == state.it:
+			label = "HUNTER " + _way(state.its_face)
+		elif cell in spots:
+			label += " ?"
+		var button: Button
+		if i in targets:
+			button = _chip(ui, grid, label, {"type": "jump", "cell": i})
+		else:
+			button = _button(grid, label, func(): pass, true)
+		button.custom_minimum_size = Vector2(96, 44)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type != "jump":
+			_chip(ui, row, Words.action(game, a), a)
+
+
+static func _way(dir: Array) -> String:
+	return {"1,0": "east", "-1,0": "west", "0,1": "south", "0,-1": "north"}["%d,%d" % [dir[0], dir[1]]]
+
+
 # The credits: everything in game/data/credits.json, the Stability AI line first, and the licence texts on request.
 static func credits(ui, box: Node) -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
@@ -315,7 +360,7 @@ static func bottom_bar(ui, box: Node) -> void:
 	if ui.tab != "Console":      # the console has a box of its own
 		orders(ui, box)
 	var row := _row(box)
-	var under: bool = not game.dive.is_empty()
+	var under: bool = not (game.dive.is_empty() and game.duel.is_empty())
 	if not under and game.deciding.is_empty() and game.vacancy == "":
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
@@ -337,7 +382,11 @@ static func bottom_bar(ui, box: Node) -> void:
 
 static func build(ui, page: Node) -> void:
 	match ui.tab:
-		"Helm": _helm(ui, page)
+		"Helm":
+			if ui.game.duel.is_empty():
+				_helm(ui, page)
+			else:
+				duel(ui, page)
 		"Notes": _notes(ui, page)
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)

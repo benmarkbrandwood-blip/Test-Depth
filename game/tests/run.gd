@@ -19,6 +19,7 @@ const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
 const Expedition = preload("res://core/expedition.gd")
 const World = preload("res://core/world.gd")
+const Duel = preload("res://core/duel.gd")
 const Pages = preload("res://ui/pages.gd")
 const Reader = preload("res://llm/reader.gd")
 const Words = preload("res://ui/words.gd")
@@ -80,6 +81,7 @@ func _init() -> void:
 		test_notoriety()
 		test_dark_arrival()
 		test_thrown()
+		test_duel()
 		test_states()
 		test_difficulty()
 		test_lent_pod()
@@ -205,7 +207,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 19", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 20", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -219,10 +221,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v19.json")
-	check(Save.to_text(game) == golden, "saving matches the version 19 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v20.json")
+	check(Save.to_text(game) == golden, "saving matches the version 20 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 19 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 20 file loads and saves unchanged")
+	var v19: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v19.json"), data)     # before the duel
+	check(v19.game != null and v19.game.duel.is_empty() and Save.to_text(v19.game) == golden, "a version 19 save still loads")
 	var v18: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json"), data)     # before settings
 	check(v18.game != null and v18.game.difficulty.preset == "normal" and Save.to_text(v18.game) == golden, "a version 18 save still loads, at Normal")
 	var v17: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json"), data)     # before states
@@ -352,8 +356,15 @@ func sail(game, to: String) -> String:
 	return why
 
 
+# For tests of other things: a hunter's duel is declined, which costs what being found always did.
+func end_duel(game) -> void:
+	if not game.duel.is_empty():
+		game.apply({"type": "leave_hunter" if game.duel.crippled else "yield"})
+
+
 func wait_out(game) -> void:
 	while not game.voyage.is_empty():
+		end_duel(game)
 		var why: String = game.apply({"type": "wait", "watches": 1})
 		if why != "":              # a stuck game must fail a check, not hang the run
 			check(false, "stuck while waiting: " + why)
@@ -1036,11 +1047,61 @@ func test_thrown() -> void:
 	while not game.dive.is_empty() and guard < 12:
 		guard += 1
 		game.apply({"type": "order", "order": "drift" if Dive.sweeping(game) else "quiet"})
+	check(not game.duel.is_empty(), "found: it comes to a duel")
+	check(game.apply({"type": "yield"}) == "", "which may be declined")
 	check(game.voyage.to != "greenreach" and data.system_of(game.voyage.to) == "grenzstern" and game.voyage.to != "haven", "found: thrown to another place in the system: %s" % game.voyage.to)
 	check(Faults.broken_ids(game).size() == broken + 1, "and something is broken")
 	var to: String = game.voyage.to
 	wait_out(game)
 	check(game.port == to, "the ship comes out there")
+
+
+func dueling(seed_number: int):
+	var game = fresh(seed_number)
+	game.cash = 5000
+	game.apply({"type": "travel", "to": "greenreach"})
+	game.voyage["hunter"] = game.watch + 1
+	Duel.start(game)
+	return game
+
+
+func test_duel() -> void:
+	var game = dueling(1)
+	check(game.legal_actions().all(func(a): return a.type in ["jump", "hold", "yield"]), "in a duel there is only the duel")
+	check(game.apply({"type": "wait", "watches": 1}) != "", "no waiting it out")
+	check(game.apply({"type": "jump", "cell": 999}) != "", "no jump off the grid")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.duel == game.duel, "a duel is saved")
+	game.duel = {"turn": 0, "you": [1, 1], "face": [1, 0], "it": [4, 2], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}
+	check(game.apply({"type": "jump", "cell": 2 * 6 + 1}) == "" and game.duel.is_empty(), "just ahead of it: thrown off")       # it comes out at (2,2) facing west
+	game = dueling(2)
+	game.duel = {"turn": 0, "you": [3, 0], "face": [1, 0], "it": [4, 2], "its_face": [-1, 0], "heading": [-1, 0], "dist": 2, "crippled": 0}     # coming from the side
+	check(game.apply({"type": "jump", "cell": 2 * 6 + 3}) == "" and game.duel.crippled == 1, "just behind it: the drive fails")
+	check(game.legal_actions().map(func(a): return a.type) == ["board_hunter", "leave_hunter"], "board or leave")
+	var cash: int = game.cash
+	check(game.apply({"type": "board_hunter"}) == "" and game.duel.is_empty() and game.cash != cash, "boarded: goods or wounds")
+	game = dueling(3)
+	var bound: String = game.voyage.to
+	cash = game.cash
+	check(game.apply({"type": "yield"}) == "" and game.cash < cash and game.voyage.to != bound, "declining costs what losing does")
+	var tally := {}
+	for seed_number in 300:
+		var g = dueling(seed_number + 1)
+		var pick = Rng.new()
+		pick.setup(seed_number + 5)
+		var guard := 0
+		while not g.duel.is_empty() and not g.duel.crippled and guard < 10:
+			guard += 1
+			var reach: Array = Duel.distances(g)
+			var n: int = reach[pick.between("events", 0, reach.size() - 1)]
+			var cell := [g.duel.it[0] + g.duel.heading[0] * (n - 1), g.duel.it[1] + g.duel.heading[1] * (n - 1)]
+			var index: int = cell[1] * 6 + cell[0]
+			var jumps: Array = Duel.targets(g)
+			g.apply({"type": "jump", "cell": index if Duel.inside(data, cell) and index in jumps else jumps[pick.between("events", 0, jumps.size() - 1)]})
+		var how: String = "won" if not g.duel.is_empty() or g.events.any(func(e): return e.kind == "duel_thrown_them") else ("lost" if g.events.any(func(e): return e.kind == "duel_lost") else "broke off")
+		tally[how] = tally.get(how, 0) + 1
+	check(tally.get("won", 0) > 150 and tally.get("lost", 0) > 10, "aiming usually wins, and can lose: %s" % [tally])
+	print("duel tally ", tally)
 
 
 func test_states() -> void:
@@ -1109,6 +1170,7 @@ func wait_out_dive(game) -> void:
 	var guard := 0
 	while not game.voyage.is_empty() and guard < 200:
 		guard += 1
+		end_duel(game)
 		if game.dive.is_empty():
 			game.apply({"type": "wait", "watches": 1})
 		else:
@@ -2234,6 +2296,7 @@ func give_all(game, choose: Callable) -> String:
 			if e.kind == "dive_over":
 				outcome = e.outcome
 				check(shown == "Dangerous" or outcome != "found", "only a dangerous order gets you found")
+	end_duel(game)
 	return outcome
 
 
