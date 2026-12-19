@@ -87,3 +87,18 @@ Said while B3 was being tested. It changes the shape of the build from "a Collec
 - **To add a kind** (relics, trophies): a record in `expeditions.json` with its site type, pod, items and buyers, and a pod in `pods.json`. No new code until a kind needs a new rule.
 
 Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five plants, the lab bench, the planetside survey, and the landing site).
+
+## B4 first results (2026-12-20)
+`tests/bot.gd` now has `style=botanist` (saves for the lab, then garden worlds in turn, lab test, sell) and `worth=NNN` (percent on buyer prices, for trials). 100 games each, sandbox, median net worth:
+
+| Buyer prices | Day 30 | Day 60 | Day 90 |
+|---|---|---|---|
+| 100% (today) | -638 | -5133 | -14363 |
+| 150% | -459 | -3419 | -10431 |
+| 200% | -141 | -2469 | -6033 |
+| 250% | -58 | -1372 | -3741 |
+| Jobber, for comparison | | | +11951 |
+
+**Prices alone cannot reach the target** of a little better than the jobber. The garden worlds are many days from the yard and the buyers, the ground needs six days to regrow, and debt from the slow start compounds. The bot is also a plain player: it takes no jobs once the lab is fitted. **No prices were changed.** Choices for the operator: (a) raise buyer prices to about 250% and the number of finds a visit (a rules change); (b) accept botanicals as a side income taken alongside jobs, and measure that instead; (c) cheaper lab and nearer garden worlds.
+
+**Operator, 2026-12-20:** start the career without the lab; the seller offers it on a payment plan after several visits. Planned as stage A3 of `plan-g21-life-ashore.md`.

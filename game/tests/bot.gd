@@ -8,6 +8,7 @@ var style := "trader"
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
 var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
+var bound_for_yard := {}  # games where the botanist has saved enough
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var sound := false          # no recycler wear either
@@ -25,6 +26,11 @@ func _init() -> void:
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
 			"style": style = kv[1]
+			"worth":          # percent on what buyers pay for finds, to try a balance
+				for kind in data.expeditions.kinds.values():
+					for offer in kind.buyers.values():
+						offer.raw = offer.raw * int(kv[1]) / 100
+						offer.tested = offer.tested * int(kv[1]) / 100
 			"preset": preset = kv[1]
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
@@ -156,14 +162,14 @@ func wait_to_arrival(game) -> Dictionary:
 func choose(game, legal: Array, pick) -> Dictionary:
 	if not game.hunt.is_empty():
 		return hunt_move(game, legal, pick)
-	if not game.hunt.is_empty():
-		return hunt_move(game, legal, pick)
 	if not game.duel.is_empty():
 		return duel_move(game, legal, pick)
 	if not game.dive.is_empty():
 		return dive_order(game, legal)
 	if game.vacancy != "":
 		return legal[0]
+	if not game.expedition.is_empty():
+		return pick_find(game, legal)
 	if not game.deciding.is_empty():
 		return choose_decision(game, legal, pick)
 	if style == "random":
@@ -182,7 +188,68 @@ func choose(game, legal: Array, pick) -> Dictionary:
 	match style:
 		"trader": return trade(game, legal, pick)
 		"pod": return pod_run(game, legal, pick)
+		"botanist": return botany_run(game, legal, pick)
 		_: return job_run(game, legal, pick)
+
+
+# Takes what it has learned is worth most; what it does not know, in the order laid out.
+func pick_find(game, legal: Array) -> Dictionary:
+	var best: Dictionary = first_of(legal, "take")
+	for a in legal:
+		if a.type == "take" and game.known.get(game.expedition.finds[a.find], "") in ["fine", "rare"]:
+			best = a
+			break
+	return best if not best.is_empty() else {"type": "finish"}
+
+
+# The first hop of the shortest way (in days) to the nearest of these places, as a travel action; {} when none is offered.
+func toward(game, legal: Array, places: Array) -> Dictionary:
+	var days := {game.port: 0}
+	var first := {}
+	var open: Array = [game.port]
+	while not open.is_empty():
+		var at: String = open[0]
+		for p in open:
+			if days[p] < days[at]:
+				at = p
+		open.erase(at)
+		if at != game.port and at in places:
+			for a in legal:
+				if a.type == "travel" and a.to == first[at] and not a.get("dark", false):
+					return a
+			return {}
+		for next in data.ports:
+			if next != at and data.linked(at, next) and days[at] + data.days_between(at, next) < days.get(next, 100000):
+				days[next] = days[at] + data.days_between(at, next)
+				first[next] = first.get(at, next)
+				open.append(next)
+	return {}
+
+
+# The plant collector: a laboratory, the two garden worlds in turn, the lab, then the places that pay.
+func botany_run(game, legal: Array, pick) -> Dictionary:
+	if not game.pods.has("lab"):
+		var key: int = game.get_instance_id()
+		if game.cash >= data.pods.lab.cost + 1100 and game.job.is_empty():
+			bound_for_yard[key] = true           # enough saved, with money to run on: go and fit, taking no more work
+		if bound_for_yard.has(key) and game.cash >= data.pods.lab.cost:
+			for a in legal:
+				if a.type == "fit" and a.pod == "lab":
+					return a
+			var go: Dictionary = toward(game, legal, data.pods.lab.yards)
+			if not go.is_empty():
+				return go
+		return job_run(game, legal, pick)          # earn the price of the laboratory first
+	if has(legal, "test_finds") and (Expedition.count(game) >= 6 or data.expeditions.kinds.botanical.buyers.has(data.ports[game.port].kind)):
+		return first_of(legal, "test_finds")
+	for type in ["sell_finds", "survey"]:
+		if has(legal, type):
+			return first_of(legal, type)
+	var buyers: Array = data.ports.keys().filter(func(p): return data.expeditions.kinds.botanical.buyers.has(data.ports[p].kind))
+	var gardens: Array = ["verge", "canopy"].filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
+	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
+	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
 
 
 # Surface where the guess says it wins; else sweep.
@@ -206,7 +273,7 @@ func duel_move(game, legal: Array, pick) -> Dictionary:
 
 
 func dive_order(game, legal: Array) -> Dictionary:
-	var names: Array = legal.map(func(a): return a.order)
+	var names: Array = legal.filter(func(a): return a.type == "order").map(func(a): return a.order)
 	if "capture" in names:
 		return {"type": "order", "order": "capture"}
 	if game.dive.heat >= 6 and "vent" in names:
