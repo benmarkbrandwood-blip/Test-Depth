@@ -423,7 +423,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"dive_over":
 			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
 				"costly": "The hunter gives up, but not before shaking something loose.",
-				"found": "You are found."}[e.outcome]
+				"found": "You are found." if e.get("duel", false) else "You are found, and it costs days and money to get clear."}[e.outcome]
 		"deep":
 			return "The ship goes under and waits for the courier drone."
 		"drone_heard":

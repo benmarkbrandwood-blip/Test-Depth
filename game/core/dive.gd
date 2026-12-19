@@ -116,7 +116,8 @@ static func _finish(game, outcome: String) -> void:
 	var intercept: bool = game.dive.has("drone")
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
 	game.dive = {}
-	game.events.append({"kind": "dive_over", "outcome": outcome})
+	var fight: bool = outcome == "found" and not intercept and game.voyage.has("to") and not game.voyage.has("station")     # a hunter on a leg: a duel
+	game.events.append({"kind": "dive_over", "outcome": outcome, "duel": fight})
 	match outcome:
 		"clean":
 			game.change_morale(1)
@@ -124,7 +125,7 @@ static func _finish(game, outcome: String) -> void:
 			Money.pay(game, rules.costly_repairs)
 		"found":
 			game.voyage.erase("dark")      # seen coming: no unseen arrival this time
-			if not intercept and game.voyage.has("to") and not game.voyage.has("station"):
+			if fight:
 				Duel.start(game)           # a hunter: the jump duel decides what it costs (duel.gd)
 				return
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))

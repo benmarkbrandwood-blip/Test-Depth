@@ -8,6 +8,7 @@ var style := "trader"
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
 var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
+var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var sound := false          # no recycler wear either
 var anomalies: Array = []
@@ -79,6 +80,8 @@ func play_one(s: int) -> Dictionary:
 			note("stuck: no legal action", s, "day %d port %s" % [game.day(), game.port])
 			break
 		var action: Dictionary = choose(game, legal, pick)
+		if action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
+			duel_turns += 1
 		var why: String = game.apply(action)
 		if why != "":
 			note("refused", s, "%s -> %s" % [JSON.stringify(action), why])
@@ -351,6 +354,7 @@ func summary(rows: Array) -> Dictionary:
 	var q := func(list: Array, p: float): return list[mini(list.size() - 1, int(list.size() * p))]
 	out["cash"] = {"min": cash[0], "p10": q.call(cash, 0.1), "median": q.call(cash, 0.5), "p90": q.call(cash, 0.9), "max": cash[-1]}
 	out["day"] = {"min": days[0], "median": q.call(days, 0.5), "max": days[-1]}
+	out["duel_turns"] = duel_turns
 	out["steps_median"] = q.call(steps, 0.5)
 	var floor_worth: int = -3 * Money.percent(data.rules.start_cash, data.rules.difficulty.presets[preset].cash)
 	out["afloat"] = rows.filter(func(r): return not r.ended and r.worth.has(60) and r.worth[60] >= floor_worth).size()      # at day 60

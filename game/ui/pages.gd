@@ -181,7 +181,7 @@ static func _survival(preset: String) -> String:
 	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/difficulty_table.json"))
 	if preset == "":
 		return "No figure for custom settings. The figures are for Easy, Normal and Hard."
-	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
+	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, hunters hardly ever met, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
 # The jump duel on the Helm: a grid, the two ships, the squares the hunter may come out in, and the squares to jump to.
@@ -196,7 +196,7 @@ static func duel(ui, page: Node) -> void:
 			_chip(ui, after, Words.action(game, a), a)
 		return
 	var spots: Array = Duel.distances(game).map(func(n): return [state.it[0] + state.heading[0] * n, state.it[1] + state.heading[1] * n])
-	_text(page, "Both ships jump at once. Come out in the square just AHEAD of the hunter and it is thrown off; just BEHIND, and its drive fails. Do not let it do the same to you; if each catches the other, nothing happens. Turn %d of %d." % [state.turn + 1, ui.data.rules.duel.turns])
+	_text(page, "Both ships jump at once. Come out in the square just AHEAD of the hunter and it is thrown off; just BEHIND, and its drive fails. Do not let it do the same to you; if each catches the other, nothing happens. Your ship comes out facing the way it jumped (the longer way; east or west if both are equal). Turn %d of %d." % [state.turn + 1, ui.data.rules.duel.turns])
 	_text(page, "The array reads its next jump: %s%s. It may come out on a square marked ?." % [_way(state.heading), " %d squares" % state.dist if state.dist > 0 else ", one square or two"])
 	var grid := GridContainer.new()
 	grid.name = "DuelGrid"
