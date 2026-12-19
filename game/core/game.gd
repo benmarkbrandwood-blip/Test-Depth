@@ -230,6 +230,8 @@ func _moves() -> Array:
 	for place in data.ports:
 		if can_sail(port, place):
 			out.append({"type": "travel", "to": place})
+			if Jobs.can_run_dark(self, place):
+				out.append({"type": "travel", "to": place, "dark": true})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})
 	for good in data.goods:          # one crate stands for any number the hold and purse allow
@@ -324,7 +326,7 @@ func apply(action: Dictionary) -> String:
 		"accept":
 			why = Jobs.accept(self, action.get("job"))
 		"travel":
-			why = Jobs.travel(self, action.get("to"))
+			why = Jobs.travel(self, action.get("to"), action.get("dark", false) == true)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
 		"buy":

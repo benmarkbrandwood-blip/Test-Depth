@@ -903,6 +903,9 @@ static func _course(ui, page: Node) -> void:
 	if Jobs.intercepting(game, to):
 		_text(page, "Halfway there the ship goes under to wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
+	if Jobs.can_run_dark(game, to):
+		_text(page, "%s's market is closed to you. A ship that runs silent can reach its black market: the approach is a dive, and being found on the way loses the chance." % Words.port(ui.data, to))
+		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
 
 
 static func _fare(game, to: String) -> int:

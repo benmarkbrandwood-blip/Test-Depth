@@ -41,7 +41,7 @@ static func look(game) -> void:
 
 
 static func is_open(game) -> bool:
-	return game.standing[game.data.ports[game.port].faction] > -2
+	return game.standing[game.data.ports[game.port].faction] > -2 or game.visit.has("black")
 
 
 # Crates in the hold: the trade cargo and the job's cargo.

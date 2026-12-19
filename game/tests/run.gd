@@ -76,6 +76,7 @@ func _init() -> void:
 		test_pods()
 		test_botany()
 		test_notoriety()
+		test_dark_arrival()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -1011,6 +1012,50 @@ func test_notoriety() -> void:
 	var pay2: int = g2.job.get("pay", 0)
 	var pay3: int = g3.job.get("pay", 0)
 	check(pay2 > 0 and absi(pay3 - pay2 * data.rules.low_standing_pay_percent / 100) <= 5, "a wary faction pays less: %d and %d" % [pay2, pay3])
+
+
+func test_dark_arrival() -> void:
+	var game = fresh()
+	var faction: String = data.ports.greenreach.faction
+	check(not game.legal_actions().any(func(a): return a.has("dark")), "no dark run to a place that will deal openly")
+	check(game.apply({"type": "travel", "to": "greenreach", "dark": true}) != "", "and it is refused")
+	game.standing[faction] = -2
+	game.cash = 5000
+	check(game.legal_actions().any(func(a): return a.has("dark") and a.to == "greenreach"), "a closed market can be reached dark")
+	check(game.apply({"type": "travel", "to": "greenreach", "dark": true}) == "", "running silent")
+	check(game.voyage.has("dark") and game.voyage.has("hunter"), "the approach is a dive")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.voyage.has("dark"), "saved on the way")
+	while game.dive.is_empty():
+		game.apply({"type": "wait", "watches": 1})
+	while not game.dive.is_empty():
+		var order := "quiet" if game.dive.heat < data.rules.dive.heat_max - 3 else "vent"
+		game.apply({"type": "order", "order": order})
+	var found: bool = not game.voyage.has("dark")
+	wait_out(game)
+	check(game.port == "greenreach", "there")
+	check(Market.is_open(game) == not found, "the black market deals only if nobody saw: found %s" % found)
+	if not found:
+		check(game.legal_actions().any(func(a): return a.type == "buy"), "and it trades")
+		loaded = Save.from_text(Save.to_text(game), data)
+		check(loaded.game != null and Market.is_open(loaded.game), "the visit is saved")
+		game.apply({"type": "travel", "to": "haven"})
+		wait_out(game)
+		game.apply({"type": "travel", "to": "greenreach"})
+		wait_out(game)
+		check(not Market.is_open(game), "an open arrival finds it closed again")
+	var seen: Dictionary = {}
+	for seed_number in 12:
+		var g = fresh(seed_number + 1)
+		g.cash = 5000
+		g.standing[faction] = -2
+		g.apply({"type": "travel", "to": "greenreach", "dark": true})
+		while g.dive.is_empty():
+			g.apply({"type": "wait", "watches": 1})
+		while not g.dive.is_empty():
+			g.apply({"type": "order", "order": "drift" if g.dive.heat < 6 else "vent"})
+		seen[g.voyage.has("dark")] = true
+	check(seen.has(true), "careful orders usually get through: %s" % [seen])
 
 
 func test_botany() -> void:

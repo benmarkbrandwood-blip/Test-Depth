@@ -114,6 +114,8 @@ static func action(game, a: Dictionary) -> String:
 	var data = game.data
 	match a.type:
 		"travel":
+			if a.get("dark", false):
+				return "Run silent to %s, for its black market" % port(data, a.to)
 			return "Set course for %s" % port(data, a.to)
 		"wait":
 			var until: int = game.watch + a.watches
@@ -370,6 +372,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s has slipped off the ship and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
 		"hired":
 			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
+		"black_market":
+			return "Nobody saw the ship come in to %s. Its black market will deal with you this once." % port(data, e.at)
 		"hunter":
 			return "A hunter is overhead. Silent running."
 		"swept":

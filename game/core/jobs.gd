@@ -65,10 +65,18 @@ static func accept(game, id: Variant) -> String:
 	return "that job is not on offer here"
 
 
-static func travel(game, to: Variant) -> String:
+# A place whose market is closed to the Captain can still be reached unseen, for its black market (E7b). The way there is a
+# Silent Running dive. Not on a run that already has a dive or a boarding.
+static func can_run_dark(game, to: String) -> bool:
+	return game.standing[game.data.ports[to].faction] <= -2 and not intercepting(game, to) and not Boarding.due(game, to)
+
+
+static func travel(game, to: Variant, dark := false) -> String:
 	var data = game.data
 	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to):
 		return "no such journey"
+	if dark and not can_run_dark(game, to):
+		return "there is no call to run dark there"
 	var days: int = data.days_between(game.port, to)
 	var cost: int = days * _day_cost(game, game.port) + data.ports[to].mooring
 	Money.pay(game, cost)
@@ -78,6 +86,9 @@ static func travel(game, to: Variant) -> String:
 		game.dive_in -= 1
 		if game.dive_in == 0:      # halfway there
 			game.voyage["hunter"] = halfway
+	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
+		game.voyage["dark"] = 1
+		game.voyage["hunter"] = halfway
 	if intercepting(game, to):     # one dive: a hunter due on this run is met while waiting
 		game.voyage.erase("hunter")
 		game.voyage["deep"] = halfway
@@ -127,6 +138,7 @@ static func arrive(game) -> void:
 	var to: String = game.voyage.to
 	var adrift: bool = game.voyage.get("from", "") == "wreck"
 	var station: String = game.voyage.get("station", "")
+	var dark: bool = game.voyage.has("dark")
 	game.voyage = {}
 	if station != "":            # the way out to a station ends there, not at a port
 		Stations.arrive(game, station)
@@ -140,6 +152,9 @@ static func arrive(game) -> void:
 	game.port = to
 	game.visit = game.new_visit()
 	game.events.append({"kind": "arrived", "at": to})
+	if dark:                       # unseen: the black market deals with the ship for this visit
+		game.visit["black"] = 1
+		game.events.append({"kind": "black_market", "at": to})
 	Market.look(game)
 	Ship.inspect_and_wear(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
