@@ -125,3 +125,23 @@ This scene is also the first tutorial for the console (asking follow-up question
 **Settled in Round 3b (see findings R3.7):** the brief is (a) with Command holding the truth need-to-know; **a spy exists every Loop**; a Command member can be a secret parasite (re-rolled, revealed late); there are agents, counter-agents and spies around the ship; out-of-fiction conveniences are allowed with a purist toggle; seven chord worlds is accepted for now.
 
 **Still to confirm:** (1) my reconciliation that Command knows the truth but briefs the Captain as (a); (2) whether the mercenary is a fifth crew member outside the four-crew slice (default: yes).
+
+---
+
+## Opening credits: the backstory of the universe (operator, 2026-12-20)
+
+**Not built.** The game's opening needs a backstory, told in the opening credits, before play begins.
+
+**The operator's points, to be covered:**
+1. The shields were made long ago by AI. They let a ship shift into subspace and then jump "blind" to other worlds.
+2. The AI (the Moons) retired from human affairs, and forbid any further machine sentience.
+3. A nefarious group controls human affairs.
+4. Haldmark: its nationalism and readiness for war, and the media campaign against it.
+5. The unique shield technology that allows travel half in subspace. **Other ships can only jump, wholly into subspace and wholly out.** Haldmark is developing the means to **stay under and run silent**, like the submarines of Earth's old oceans, and this is changing how ships duel.
+
+**Keep in mind when it is written:**
+- Say nothing the player should only learn later: not the parasites, not the Demons, not the Resets. The "nefarious group" stays a rumour or a corporate power (the Combine).
+- The text is written and checked by hand; no live model text.
+- The words for the screen avoid the sea (the game's screens are tested for sea words), so the submarine comparison is for these notes and the mood, not necessarily for the script.
+- It should be skippable, and shown from the start page before the first briefing. Pictures and the title music can carry it.
+- Point 5 matches the duel and hunt as built (`plan-g20-hunters-and-duel.md`): the player's ship can hunt from under, others cannot.

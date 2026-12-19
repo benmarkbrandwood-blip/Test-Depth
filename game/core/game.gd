@@ -49,6 +49,7 @@ var surveyed: Dictionary = {}     # site -> the day it was last searched
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
 var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.gd)
+var ledger: Array = []            # [day, cash, owed] at the end of each day something was done, for the money chart
 var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
 var states_day: int = 0           # the last day the states have been run for
@@ -152,6 +153,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	states_day = 0
 	duel = {}
 	hunt = {}
+	ledger = []
 	visit = new_visit()
 	next_treat = data.rules.treat_every
 	notes = []
@@ -185,6 +187,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 		voyage = {"to": port, "arrive": data.rules.adrift_watches, "from": "wreck", "left": 0}
 	else:
 		Market.look(self)
+	note_money()
 
 
 static func new_visit() -> Dictionary:
@@ -463,7 +466,22 @@ func apply(action: Dictionary) -> String:
 	Director.tick(self)
 	World.tick(self)
 	history.append(action.duplicate(true))
+	note_money()
 	return ""
+
+
+# Today's cash and debt; a later action the same day overwrites it. The last 400 days are kept.
+func note_money() -> void:
+	var owed := 0
+	for debt in debts.values():
+		owed += debt.owed
+	var row: Array = [day(), cash, owed]
+	if not ledger.is_empty() and ledger[-1][0] == row[0]:
+		ledger[-1] = row
+	else:
+		ledger.append(row)
+	if ledger.size() > 400:
+		ledger.pop_front()
 
 
 # Days spent in port that must be waited out: a chosen delay, or a wound. They add up.

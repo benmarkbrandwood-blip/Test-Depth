@@ -11,6 +11,7 @@ const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
+const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
@@ -813,6 +814,21 @@ static func _deck(ui, page: Node) -> void:
 		ui.room_pick = room
 		ui.look_at("tab", "Ship"))
 	_scene(page, room, [], 220)     # last: what the room records matters more than its look
+	_pods(ui, page)
+
+
+# The bays, and what is fitted in them.
+static func _pods(ui, page: Node) -> void:
+	var game = ui.game
+	var bays: int = ui.data.rules.bays
+	_text(page, "Pods (%d of %d bays in use)" % [Pods.bays_used(game), bays], true)
+	for id in game.pods:
+		var row := _row(page)
+		if ResourceLoader.exists("res://art/pic/pods/%s.webp" % id):
+			_picture(row, "pods/" + id, 110, 200)
+		_text(row, "%s%s. %s" % [ui.data.pods[id].name, " (lent by Command)" if id in game.loaned else "", ui.data.pods[id].text])
+	if game.pods.is_empty():
+		_text(page, "No pod is fitted. A shipyard can fit one.")
 
 
 static func ending(ui, box: Node) -> void:
@@ -1191,6 +1207,11 @@ static func _money(ui, page: Node) -> void:
 	var data = ui.data
 	var rules: Dictionary = data.rules
 	_finances(ui, page)
+	_text(page, "Day by day", true)
+	var trend := TrendView.new()
+	trend.name = "Trend"
+	trend.setup(game.ledger)
+	page.add_child(trend)
 	var trading: bool = not _busy(ui, page)
 	_text(page, "Crew", true)
 	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, Money.wage(game)])

@@ -1,7 +1,7 @@
 # G21: Life ashore: money trend, pods on the map, the bar, injuries and the medic, the botanist's start
 
 **Librarian type:** plan
-**Status:** written 2026-12-20 from the operator's notes. Nothing here is built. One stage at a time, each with tests, following `staged_implementation.md`.
+**Status:** written 2026-12-20 from the operator's notes. A1 (money chart) and A2 (pods on the Ship map) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
 **Related:** `plan-g19-botanicals.md` (botanist balance), `design-systems-expansion.md` (venues, pod P2 medibay), `plan-g8-boarding.md` (the fight this reuses).
 
 ## What the operator asked (2026-12-20)

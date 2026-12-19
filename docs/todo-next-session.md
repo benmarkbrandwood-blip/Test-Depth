@@ -47,3 +47,4 @@
 
 ## Operator's notes of 2026-12-20
 - Money chart, pods on the Ship map, a Bar, injuries and a Medic tab, crew death and new hires, and a botanist who starts without a lab: all in `plan-g21-life-ashore.md`, not built. Suggested order: money chart, ship-map pods, botanist start, bar, brawl, medic, death.
+- Opening credits with the universe backstory: operator notes at the end of `design-draft-narrative.md`, not built.

@@ -86,6 +86,7 @@ func _init() -> void:
 		test_hunt()
 		test_states()
 		test_difficulty()
+		test_ledger()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -209,7 +210,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 21", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 22", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -223,33 +224,35 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v21.json")
-	check(Save.to_text(game) == golden, "saving matches the version 21 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v22.json")
+	check(Save.to_text(game) == golden, "saving matches the version 22 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 21 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 22 file loads and saves unchanged")
+	var v21: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v21.json"), data)     # before the ledger
+	check(v21.game != null and v21.game.ledger.is_empty() and _no_ledger(Save.to_text(v21.game)) == _no_ledger(golden), "a version 21 save still loads")
 	var v20: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v20.json"), data)     # before the hunt
-	check(v20.game != null and v20.game.hunt.is_empty() and Save.to_text(v20.game) == golden, "a version 20 save still loads")
+	check(v20.game != null and v20.game.hunt.is_empty() and _no_ledger(Save.to_text(v20.game)) == _no_ledger(golden), "a version 20 save still loads")
 	var v19: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v19.json"), data)     # before the duel
-	check(v19.game != null and v19.game.duel.is_empty() and Save.to_text(v19.game) == golden, "a version 19 save still loads")
+	check(v19.game != null and v19.game.duel.is_empty() and _no_ledger(Save.to_text(v19.game)) == _no_ledger(golden), "a version 19 save still loads")
 	var v18: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v18.json"), data)     # before settings
-	check(v18.game != null and v18.game.difficulty.preset == "normal" and Save.to_text(v18.game) == golden, "a version 18 save still loads, at Normal")
+	check(v18.game != null and v18.game.difficulty.preset == "normal" and _no_ledger(Save.to_text(v18.game)) == _no_ledger(golden), "a version 18 save still loads, at Normal")
 	var v17: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v17.json"), data)     # before states
 	v17.game.rng.states["world"] = loaded.game.rng.states["world"]
-	check(v17.game != null and v17.game.states.is_empty() and Save.to_text(v17.game) == golden, "a version 17 save still loads, with a quiet world")
+	check(v17.game != null and v17.game.states.is_empty() and _no_ledger(Save.to_text(v17.game)) == _no_ledger(golden), "a version 17 save still loads, with a quiet world")
 	var v16: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v16.json"), data)     # before finds
-	check(v16.game != null and v16.game.finds.is_empty() and Save.to_text(v16.game) == golden, "a version 16 save still loads, with no finds")
+	check(v16.game != null and v16.game.finds.is_empty() and _no_ledger(Save.to_text(v16.game)) == _no_ledger(golden), "a version 16 save still loads, with no finds")
 	var v15: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v15.json"), data)     # before notoriety
-	check(v15.game != null and v15.game.notoriety.values().all(func(n): return n == 0) and Save.to_text(v15.game) == golden, "a version 15 save still loads, with a clean name")
+	check(v15.game != null and v15.game.notoriety.values().all(func(n): return n == 0) and _no_ledger(Save.to_text(v15.game)) == _no_ledger(golden), "a version 15 save still loads, with a clean name")
 	var v14: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v14.json"), data)     # before plant samples
-	check(v14.game != null and v14.game.finds.is_empty() and Save.to_text(v14.game) == golden, "a version 14 save still loads, with no finds")
+	check(v14.game != null and v14.game.finds.is_empty() and _no_ledger(Save.to_text(v14.game)) == _no_ledger(golden), "a version 14 save still loads, with no finds")
 	var v13: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v13.json"), data)     # before pods
 	v13.game.director = loaded.game.director.duplicate()      # an older save starts the director from the day it loads, with its stream unspent
 	v13.game.rng.states["director"] = loaded.game.rng.states["director"]
-	check(v13.game != null and v13.game.pods.is_empty() and Save.to_text(v13.game) == golden, "a version 13 save still loads, with no pods")
+	check(v13.game != null and v13.game.pods.is_empty() and _no_ledger(Save.to_text(v13.game)) == _no_ledger(golden), "a version 13 save still loads, with no pods")
 	var old: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v12.json"), data)     # before Haldmark was a faction
 	old.game.director = loaded.game.director.duplicate()
 	old.game.rng.states["director"] = loaded.game.rng.states["director"]
-	check(old.game != null and old.game.standing.haldmark == 0 and Save.to_text(old.game) == golden, "a version 12 save still loads, with no Haldmark standing")
+	check(old.game != null and old.game.standing.haldmark == 0 and _no_ledger(Save.to_text(old.game)) == _no_ledger(golden), "a version 12 save still loads, with no Haldmark standing")
 	var big = Game.new(data)
 	big.new_game(9007199254740993)
 	var again: Dictionary = Save.from_text(Save.to_text(big), data)
@@ -1183,6 +1186,22 @@ func test_states() -> void:
 	var inside: String = data.systems.cairn.lanes[0][1]
 	var outside: String = data.systems.cairn.lanes[0][0]
 	check(not game.can_sail(outside, inside) and game.can_sail(data.systems.cairn.ports[0], data.systems.cairn.ports[1]), "a blockade shuts the lanes, not the ways inside")
+
+
+# An older save has no money ledger: compare everything else.
+func _no_ledger(text: String) -> String:
+	var state: Dictionary = JSON.parse_string(text)
+	state.erase("ledger")
+	return JSON.stringify(state)
+
+
+func test_ledger() -> void:
+	var game = fresh()
+	check(game.ledger == [[game.day(), game.cash, 0]], "the ledger opens on the first day")
+	game.apply({"type": "borrow", "shark": "vell"})
+	check(game.ledger.size() == 1 and game.ledger[-1][2] == data.rules.loan_repay and game.ledger[-1][1] == game.cash, "a day is one line, kept up to date")
+	sail(game, "greenreach")
+	check(game.ledger.size() > 1 and game.ledger[-1][0] == game.day() and game.ledger[-1][1] == game.cash, "and each day after adds one")
 
 
 func test_difficulty() -> void:

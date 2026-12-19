@@ -366,6 +366,15 @@ func adrift() -> void:
 	await process_frame
 	check(ui.game.duel.is_empty() and ui.tab != "Helm", "and it closes")
 
+	ui.start(4)                                    # the money chart, and the pods on the deck plan
+	ui.look_at("tab", "Money")
+	await process_frame
+	check(ui.find_child("Trend", true, false) != null, "the money chart is on the Money tab")
+	ui.game.pods.append("cargo")
+	ui.look_at("tab", "Ship map")
+	await process_frame
+	check(_on_screen(ui, "Pods (1 of 1 bays in use)") and _on_screen(ui, ui.data.pods.cargo.name), "the fitted pod is shown under the deck plan")
+
 	ui.start(4)                                    # a duel's end is shown on a card
 	var had_pictures: bool = ui.pictures
 	ui.pictures = true
