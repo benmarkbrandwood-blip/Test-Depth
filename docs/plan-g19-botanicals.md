@@ -126,3 +126,7 @@ Rare plants are bought for whatever they cost by medical, technology and gene-sp
 - Three visits selling to a specialist firm certify the laboratory (`lab_deal.firm`; `certify` in `expeditions.json`).
 - From then on tested **fine** and **rare** plants sell at any open market, at the research station's rate times the specialist premium (`agent` 250). Common and untested plants still need a buyer.
 - Bot, 100 games, sandbox: median net worth about -1,000 cr at day 30, +12,000 at day 60, +26,000 at day 90. The lean first month is unchanged: certification comes after it.
+
+## Since (2026-12-20)
+
+Added: the plant buyers' consortium lends 2,000 against samples, repaid from 40% of plant sales (`expeditions.json` "backing"); Command offers botany as a career with funds or an advance (`plan-g25-career-start.md`).

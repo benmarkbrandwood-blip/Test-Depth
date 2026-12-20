@@ -3,6 +3,7 @@
 # Finds are not goods: no market lists them. They ride in the hold, a crate each, raw or tested.
 extends RefCounted
 
+const Career = preload("career.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
@@ -198,6 +199,8 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		toward = mini(game.lab_deal.get("loan", 0), got * game.data.expeditions.backing.share / 100)
 	if toward > 0:
 		game.lab_deal.loan -= toward
+	if kind_of_item(game.data, id) == "botanical":
+		toward += Career.repay(game, "botany", got - paid - toward)
 	game.cash += got - paid - toward
 	if not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold
 		game.visit.sold["find_counted"] = 1

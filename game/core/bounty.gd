@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Bar = preload("bar.gd")
+const Career = preload("career.gd")
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
 const Fight = preload("fight.gd")
@@ -125,9 +126,14 @@ static func can_deliver(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and not game.prisoner.is_empty() and entry(game, game.prisoner.id).from == game.port
 
 
+# What a warrant is worth on this game's setting, if delivered in time.
+static func offer_pay(game, w: Dictionary) -> int:
+	return w.pay * game.difficulty.pay / 100 * Career.warrant_percent(game) / 100
+
+
 static func pay_for(game) -> int:
 	var w := entry(game, game.prisoner.id)
-	var full: int = w.pay * game.difficulty.pay / 100
+	var full: int = offer_pay(game, w)
 	return full / 2 if game.day() > game.prisoner.day + w.get("days", game.data.bounty.days) else full
 
 
@@ -136,10 +142,7 @@ static func deliver(game) -> String:
 		return "there is nobody to hand over here"
 	var id: String = game.prisoner.id
 	var pay := pay_for(game)
-	var toward: int = mini(game.career.get("owed", 0), pay * game.data.rules.career.brig_share / 100)     # the brig on payments
-	if toward > 0:
-		game.career.owed -= toward
-	game.cash += pay - toward
+	game.cash += pay - Career.repay(game, "bounty", pay)     # the advance, and a brig on payments
 	game.served[id] = game.day()
 	game.prisoner = {}
 	game.events.append({"kind": "delivered_up", "warrant": id, "amount": pay})

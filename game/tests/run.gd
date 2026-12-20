@@ -2297,7 +2297,7 @@ func test_bounty() -> void:
 	game.port = w.from
 	game.visit = game.new_visit()
 	cash = game.cash
-	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + w.pay and game.prisoner.is_empty() and game.served.has(w.id), "handed over and paid")
+	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + w.pay * 115 / 100 and game.prisoner.is_empty() and game.served.has(w.id), "handed over and paid")
 	check(Bounty.offered(game).get("id", "") != w.id, "not offered again at once")
 	game.prisoner = {"id": w.id, "day": game.day()}
 	data.bounty.escape = 6
@@ -2340,7 +2340,7 @@ func test_bounty_grades() -> void:
 	other.port = "gutter"
 	other.prisoner = {"id": "varrow", "day": other.day()}
 	cash = other.cash
-	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 36000 and other.standing.haldmark == -2, "or served, at a price")
+	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 36000 * 115 / 100 and other.standing.haldmark == -2, "or served, at a price")
 
 	game = fresh()
 	check(not Expedition.backing_offered(game), "nobody lends against an empty hold")
@@ -2367,20 +2367,21 @@ func test_career() -> void:
 	check(not Career.offered(game) and not game.legal_actions().has({"type": "take_career", "career": "bounty"}), "not before the case is closed")
 	game.chapter = _closed()
 	var cash: int = game.cash
-	check(Career.grant(game) == 0 and game.apply({"type": "take_career", "career": "bounty"}) == "", "taken at Normal")
-	check(game.cash == cash and "brig" in game.pods and game.career.owed == data.pods.brig.cost, "no money, and a brig on payments")
+	check(Career.grant(game, "bounty") == 0 and game.apply({"type": "take_career", "career": "bounty"}) == "", "taken at Normal")
+	var lent: int = data.rules.career.advance.bounty.normal
+	check(game.cash == cash + lent and "brig" in game.pods and game.career.owed == lent + data.pods.brig.cost, "no gift: an advance, and a brig on payments")
 	check(not Career.offered(game), "offered once")
 	game.port = "haven"
 	game.prisoner = {"id": "pettifer", "day": game.day()}
 	cash = game.cash
-	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + 600 and game.career.owed == data.pods.brig.cost - 400, "bounties pay the brig off")
+	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + 690 and game.career.owed == lent + data.pods.brig.cost - 460, "bounties pay the brig off")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.career == game.career, "the career is saved")
 	var easy = fresh()
 	easy.new_game(1, data.rules.difficulty.presets.easy)
 	easy.chapter = _closed()
 	cash = easy.cash
-	check(easy.apply({"type": "take_career", "career": "bounty"}) == "" and easy.cash == cash + data.rules.career.grant and easy.career.owed == 0 and "brig" in easy.pods, "Easy: money, and the brig given")
+	check(easy.apply({"type": "take_career", "career": "bounty"}) == "" and easy.cash == cash + data.rules.career.grant.bounty and easy.career.owed == 0 and "brig" in easy.pods, "Easy: money, and the brig given")
 
 
 func test_repay_places() -> void:

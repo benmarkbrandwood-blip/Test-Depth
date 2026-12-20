@@ -25,6 +25,12 @@ History: `plan-g19-botanicals.md`, `plan-g21-life-ashore.md`.
 
 Where each stands: plants and relics can be gathered and sold raw with no laboratory (but nothing tells a non-botanist to try: needs open requests, e.g. "bring two crates of silverfern" in a bar); petty warrants are open to anyone.
 
+## Careers must travel (operator, 2026-12-20)
+
+"All careers should be sustainable in most star systems, so the players can follow the main plot line across all systems as required later."
+
+A career is not finished until it can earn a living, with its open work, in most of the 13 systems. Check by system: where the work is offered, where it is done, where it is paid.
+
 ## The order to build in
 
 1. **A short plan doc** for the one career, with the pay sums worked out.

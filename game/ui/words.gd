@@ -525,8 +525,10 @@ static func _plain(data, e: Dictionary) -> String:
 			var out: String = "Command notes that you have taken up %s." % line
 			if e.amount > 0:
 				out += " They put up %d cr toward it." % e.amount
+			if e.lent > 0:
+				out += " They advance %d cr, to be paid back out of what it earns." % e.lent
 			if e.brig:
-				out += " A brig is fitted for you" + (", %d cr to be paid from bounties." % e.owed if e.owed > 0 else ", at their cost.")
+				out += " A brig is fitted for you" + (", on the same terms: %d cr owed in all." % e.owed if e.owed > 0 else ", at their cost.")
 			return out
 		"backed":
 			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]

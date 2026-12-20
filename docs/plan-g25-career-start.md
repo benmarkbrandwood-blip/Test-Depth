@@ -32,3 +32,15 @@ Test players take the offer, then 100 games of 90 days for each career on each s
 | Job work | 100 | 70 | 0 |
 
 Not tuned yet. Normal and Hard fail in the first weeks, to shark debt; how to lift them is with the operator.
+
+## Tuned, 2026-12-20
+
+Operator: Hard's bar is 5,000 cr; a Command advance (no interest, no date, 40% of career earnings) on Normal and Hard.
+
+| Career | Advance Normal / Hard | Easy funds | Easy (80) | Normal (50) | Hard (30) |
+|---|---|---|---|---|---|
+| Bounty (warrants +15% on Normal) | 5,000 / 4,000 | 5,000 | 81 | 56 | 30 |
+| Botany | 2,000 / 2,300 | 2,500 | 97 | 52 | 35 |
+| Job work | none | 1,000 | 100 | 70 | 39 |
+
+Botany on Easy and job work everywhere stay above target: job work beats it with no help, and lowering it means making ordinary jobs harder (not done). One run of 100 games each, so a few points either way is chance.

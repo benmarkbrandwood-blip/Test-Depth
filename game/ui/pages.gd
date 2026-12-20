@@ -484,10 +484,18 @@ static func _career(ui, page: Node) -> void:
 	if not Career.offered(game):
 		return
 	_text(page, "Haldmark Command suggests you take up a line of work of your own", true)
-	var money := Career.grant(game)
-	_text(page, "Hunting bounties, gathering plants or trading: it stops none of the others.%s" % (" They will put up %d cr." % money if money > 0 else " They have no money to spare."))
+	var given := Career.grant(game, "trade") > 0
+	_text(page, "Hunting bounties, gathering plants or trading: it stops none of the others.")
+	if given:
+		_text(page, "Toward it they will put up %d cr for bounty hunting, %d cr for botany or %d cr for trade." % [Career.grant(game, "bounty"), Career.grant(game, "botany"), Career.grant(game, "trade")])
+	if Career.advance(game, "bounty") + Career.advance(game, "botany") + Career.advance(game, "trade") > 0:
+		var lends := PackedStringArray()
+		for kind in Career.KINDS:
+			if Career.advance(game, kind) > 0:
+				lends.append("%d cr for %s" % [Career.advance(game, kind), {"bounty": "bounty hunting", "botany": "botany", "trade": "trade"}[kind]])
+		_text(page, "They will advance %s: no interest and no date, paid back out of %d%% of what that work earns." % [" or ".join(lends), ui.data.rules.career.share])
 	if Career.needs_brig(game, "bounty"):
-		_text(page, "A bounty hunter is fitted with a brig%s." % (" at their cost" if money > 0 else ", paid for out of %d%% of each bounty, no date" % ui.data.rules.career.brig_share))
+		_text(page, "A bounty hunter is fitted with a brig%s." % (" at their cost" if given else ", paid for on the same terms"))
 	var row := _row(page)
 	for kind in Career.KINDS:
 		if Career.can_take(game, kind):
@@ -1218,7 +1226,7 @@ static func _warrants(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Bounty.offered(game)
 	if not offer.is_empty():
-		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, offer.pay * game.difficulty.pay / 100, offer.get("days", ui.data.bounty.days)], true)
+		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, Bounty.offer_pay(game, offer), offer.get("days", ui.data.bounty.days)], true)
 		var choices := _row(page)
 		if not Bounty.can_hold(game, offer):
 			_text(page, "Nobody will give you this one without a brig. A yard can fit one.")
@@ -1397,6 +1405,8 @@ static func _money(ui, page: Node) -> void:
 			_chip(ui, _row(page), "Borrow from Ledger House", {"type": "borrow", "shark": "bank"})
 	if game.lab_deal.get("loan", 0) > 0:
 		_text(page, "Owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
+	if game.career.get("owed", 0) > 0:
+		_text(page, "Owed to Haldmark Command: %d cr, taken from what your line of work earns." % game.career.owed)
 	_text(page, "Loan sharks", true)
 	_text(page, "Pay late and their people come looking: the first two times a beating and your money, after that it can be your life.")
 	var cheapest := 1 << 30

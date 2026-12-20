@@ -45,3 +45,7 @@ A test player that only hunts bounties, 100 games of 90 days:
 | 3,500 | -4,000 | -38,200 | 52 | 2.3 |
 
 Pay is not the main lever. About two deliveries in three months, medical bills (about 1,900 cr a game) roughly equal to earnings, escapes without a brig, and compounding loans from the first fortnight. The test player takes no ordinary jobs, which a real one would. **Open:** whether petty bounty is meant to be a living on its own or a sideline until the Hall (operator).
+
+## Since B1 (2026-12-20)
+
+Petty warrants are a sideline (operator). Built: serious (10,000), pirate (24,000, from planets by pirate space) and Command (36,000; serve it or tell them) warrants, all needing a brig. Command's advance and odds: `plan-g25-career-start.md`. B2 (the chase) and B3 (the Hall) not built.

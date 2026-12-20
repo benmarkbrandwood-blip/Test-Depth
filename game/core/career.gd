@@ -12,9 +12,35 @@ static func offered(game) -> bool:
 		and game.deciding.is_empty() and game.expedition.is_empty()
 
 
-# The money put up: none at the usual setting or harder, the whole of it at Easy, part for a setting between.
-static func grant(game) -> int:
-	return game.data.rules.career.grant * clampi(game.difficulty.cash - 100, 0, 50) / 50
+# The money given: none at the usual setting or harder, the whole of it at Easy, part for a setting between.
+static func grant(game, kind: String) -> int:
+	return game.data.rules.career.grant[kind] * clampi(game.difficulty.cash - 100, 0, 50) / 50
+
+
+# Where nothing is given, Command lends instead: no interest and no date, paid back out of what the career earns.
+static func advance(game, kind: String) -> int:
+	if game.difficulty.cash > 100:
+		return 0
+	return game.data.rules.career.advance[kind][setting(game)]
+
+
+# Which of the settings a game plays as, told by the money it starts with.
+static func setting(game) -> String:
+	return "easy" if game.difficulty.cash > 100 else ("normal" if game.difficulty.cash == 100 else "hard")
+
+
+# A percent on every warrant's pay, to hold the career to the same odds on each setting.
+static func warrant_percent(game) -> int:
+	return game.data.rules.career.warrant_pay.get(setting(game), 100)
+
+
+# What goes back to Command out of `earned` by a line of work, if that is the one taken up.
+static func repay(game, kind: String, earned: int) -> int:
+	if game.career.get("id", "") != kind:
+		return 0
+	var back: int = mini(game.career.owed, earned * game.data.rules.career.share / 100)
+	game.career.owed -= back
+	return back
 
 
 static func needs_brig(game, kind: String) -> bool:
@@ -28,13 +54,15 @@ static func can_take(game, kind: String) -> bool:
 static func take(game, kind: Variant) -> String:
 	if not kind is String or not can_take(game, kind):
 		return "Command is offering no such thing"
-	var money := grant(game)
-	var owed := 0
-	if needs_brig(game, kind):
+	var money := grant(game, kind)
+	var lent := advance(game, kind)
+	var owed := lent
+	var brig := needs_brig(game, kind)
+	if brig:
 		game.pods.append("brig")
 		if money == 0:
-			owed = game.data.pods.brig.cost
-	game.cash += money
+			owed += game.data.pods.brig.cost
+	game.cash += money + lent
 	game.career = {"id": kind, "owed": owed}
-	game.events.append({"kind": "career", "id": kind, "amount": money, "brig": kind == "bounty", "owed": owed})
+	game.events.append({"kind": "career", "id": kind, "amount": money, "lent": lent, "brig": brig, "owed": owed})
 	return ""

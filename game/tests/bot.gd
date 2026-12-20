@@ -41,6 +41,13 @@ func _init() -> void:
 						offer.tested = offer.tested * int(kv[1]) / 100
 			"preset": preset = kv[1]
 			"funded": funded = int(kv[1])
+			"advance":
+				for kind in data.rules.career.advance.values():
+					for key in kind:
+						kind[key] = int(kv[1])
+			"grant":
+				for key in data.rules.career.grant:
+					data.rules.career.grant[key] = int(kv[1])
 			"kit": kit = kv[1]
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
@@ -126,7 +133,7 @@ func play_one(s: int) -> Dictionary:
 				var owed := 0
 				for d in game.debts.values():
 					owed += d.owed
-				owed += game.lab_deal.get("loan", 0)
+				owed += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
 				worth[mark] = game.cash - owed
 		if game.cash < 0:
 			note("cash below zero", s, str(game.cash))
@@ -150,7 +157,7 @@ func play_one(s: int) -> Dictionary:
 	var debt := 0
 	for d in game.debts.values():
 		debt += d.owed
-	debt += game.lab_deal.get("loan", 0)
+	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
@@ -543,7 +550,8 @@ func summary(rows: Array) -> Dictionary:
 	out["afloat"] = rows.filter(func(r): return not r.ended and r.worth.has(60) and r.worth[60] >= floor_worth).size()      # at day 60
 	out["ended"] = rows.filter(func(r): return r.ended).size()
 	out["richer_than_start"] = rows.filter(func(r): return r.cash - r.debt > 1500).size()
-	out["succeeded"] = rows.filter(func(r): return not r.ended and r.cash - r.debt >= 10000).size()      # alive, and well clear
+	var bar_worth := 5000 if preset == "hard" else 10000
+	out["succeeded"] = rows.filter(func(r): return not r.ended and r.cash - r.debt >= bar_worth).size()      # alive, and well clear
 	out["rich"] = rows.filter(func(r): return not r.ended and r.cash - r.debt >= 30000).size()
 	out["in_debt_at_end"] = rows.filter(func(r): return r.debt > 0).size()
 	out["ever_below_300"] = rows.filter(func(r): return r.min_cash < 300).size()
