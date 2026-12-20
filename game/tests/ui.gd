@@ -417,11 +417,25 @@ func brief() -> void:
 		hand.pressed.emit()
 		scan(ui)
 		check("mirror" in ui.game.moons.met, "and it takes it")
+	ui.game.moons["courier"] = {"day": 0}
+	ui.look_at("tab", "Jobs")
+	check(_on_screen(ui, "Command's package for Cantor") and _on_screen(ui, "Show Cantor on map"), "the errand is listed on the Jobs tab, with its place")
+	scan(ui)
+	ui.game.moons["courier"] = {"day": 0, "done": 0}
+	ui.game.moons["proof"] = {"hearth": 0}
+	ui.look_at("tab", "Jobs")
+	check(_on_screen(ui, "trial") or _on_screen(ui, "waiting"), "and a Moon's trial")
+	scan(ui)
+	ui.look_at("tab", "Dock")
 	ui.game.moons = {}
 	ui.game.passenger = {"asked": 0}
 	ui.game.port = "kilnholm"
 	ui.game.visit = ui.game.new_visit()
 	ui.refresh()
+	ui.look_at("tab", "Jobs")
+	check(_on_screen(ui, "One of them, alive") and _on_screen(ui, "second bay"), "the host job is listed on the Jobs tab")
+	scan(ui)
+	ui.look_at("tab", "Dock")
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
 		if step.type == "take_host":
 			ui.game.port = "citadel"

@@ -771,6 +771,7 @@ static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	_file(ui, page)
+	_plot(ui, page)
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
@@ -1687,6 +1688,52 @@ static func _file(ui, page: Node) -> void:
 		if open:
 			_text(page, "Not yet watched in person.")
 			_on_map(ui, _row(page), leader.port, "Show on map")
+
+
+# Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
+static func _plot(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var items: Array = []
+	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
+		items.append({"title": "Command's package for Cantor", "text": "Carry it to Cantor, in Choir's Vigil. Relics are taken at the lock unless the ship runs silent in. Plainly, you meet the Choir; unseen, the package is delivered quietly. Pay %d cr and a name Command wants." % data.choir.pay, "port": data.choir.place})
+	if game.passenger.has("asked") and not Passenger.done(game):
+		if game.passenger.has("id"):
+			items.append({"title": "A host aboard", "text": "%s is in the brig. Have them assayed at a dock (a day), then decide what becomes of them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
+		else:
+			var wants := PackedStringArray()
+			if game.extra_bay == 0:
+				wants.append("a second bay (Kilnholm yard, %d cr)" % data.passenger.bay.cost)
+			for pod in ["brig", "lab"]:
+				if not pod in game.pods:
+					wants.append("the %s fitted at a yard" % data.pods[pod].name.to_lower())
+			var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
+			var text := "Brandt wants one leader alive, whose file holds. "
+			if not wants.is_empty():
+				text += "Still wanted: " + ", ".join(wants) + ". "
+			if held.is_empty():
+				text += "No file holds yet."
+			else:
+				text += "Run silent into %s and fight through the guard." % Words.port(data, data.dossier.leaders[held[0]].port)
+			items.append({"title": "One of them, alive", "text": text, "port": data.dossier.leaders[held[0]].port if not held.is_empty() else ""})
+	if Moons.begun(game) and not Moons.met(game, "hollow"):
+		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
+	var on: String = Moons.active(game)
+	if on != "":
+		var m: Dictionary = data.moons.moons[on]
+		if Moons.complete(game, on):
+			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
+		else:
+			var now: Dictionary = Moons.current(game, on)
+			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask], "port": ""})
+	if items.is_empty():
+		return
+	_text(page, "Command's and the Moons' work in hand", true)
+	for item in items:
+		_text(page, item.title, true)
+		_text(page, item.text)
+		if item.port != "":
+			_on_map(ui, _row(page), item.port, "Show %s on map" % Words.port(data, item.port))
 
 
 # Work taken on in a bar, so it is not lost from sight. It is followed up in the bars.
