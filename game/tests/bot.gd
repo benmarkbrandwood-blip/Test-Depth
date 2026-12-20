@@ -14,6 +14,7 @@ var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var funded := 0          # extra cash at the start, for a player who has earned before taking up a career
 var kit := ""            # a pod already fitted
+var local := false        # the botanist works whatever is nearest
 var sound := false          # no recycler wear either
 var anomalies: Array = []
 var counts: Dictionary = {}
@@ -49,6 +50,7 @@ func _init() -> void:
 				for key in data.rules.career.grant:
 					data.rules.career.grant[key] = int(kv[1])
 			"kit": kit = kv[1]
+			"local": local = kv[1] == "1"
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
 			"set":                              # set=director.gap:12 changes a number in the rules for this run
@@ -272,8 +274,10 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	for type in ["sell_finds", "survey"]:
 		if has(legal, type):
 			return first_of(legal, type)
-	var buyers: Array = data.ports.keys().filter(func(p): return data.expeditions.kinds.botanical.buyers.has(data.ports[p].kind))
-	var gardens: Array = ["verge", "canopy"].filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
+	# A sensible botanist sells to the specialist firms and works the rich worlds; local=1 takes whatever is nearest.
+	var botany: Dictionary = data.expeditions.kinds.botanical
+	var buyers: Array = data.ports.keys().filter(func(p): return botany.buyers.has(data.ports[p].kind) and (local or data.ports[p].kind in botany.premium.places))
+	var gardens: Array = (botany.richness.keys() if local else ["verge", "canopy"]).filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):       # the sharks are far off: go back once a debt can be cleared, with the fare to spare
 		if game.cash >= game.debts[who].owed + 600:

@@ -5,8 +5,15 @@
  "survey_finds": 4,
  "picks_max": 3,
  "buyer_cap": 6,
- "deal": {"visits": 3, "share": 40},
- "backing": {"loan": 2000, "repay": 2200, "share": 40},
+ "deal": {
+  "visits": 3,
+  "share": 40
+ },
+ "backing": {
+  "loan": 2000,
+  "repay": 2200,
+  "share": 40
+ },
  "tiers": [
   [
    90,
@@ -27,26 +34,87 @@
  ],
  "kinds": {
   "relic": {
-   "places": ["reliquary", "hulk", "verger", "tinker", "hollow", "slag"],
+   "places": [
+    "reliquary",
+    "hulk",
+    "verger",
+    "tinker",
+    "hollow",
+    "slag"
+   ],
    "pod": "lab",
    "noun": "alien relic",
    "ground": "Something not made by people lies here, if the talk was true.",
-   "richness": {"reliquary": 45, "hulk": 25},
+   "richness": {
+    "reliquary": 45,
+    "hulk": 25
+   },
    "items": [
-    {"id": "shardglass", "name": "Shardglass", "text": "a splinter of black glass that stays warm", "value": 90, "danger": 0},
-    {"id": "knotwire", "name": "Knotwire", "text": "a coil of metal that will not stay straight", "value": 140, "danger": 0},
-    {"id": "tallystone", "name": "Tally stone", "text": "a smooth stone marked in rows", "value": 200, "danger": 1},
-    {"id": "lampseed", "name": "Lamp seed", "text": "a bead that lights when held", "value": 290, "danger": 1},
-    {"id": "quietengine", "name": "Quiet engine", "text": "a fist-sized machine that hums without power", "value": 420, "danger": 2}
+    {
+     "id": "shardglass",
+     "name": "Shardglass",
+     "text": "a splinter of black glass that stays warm",
+     "value": 90,
+     "danger": 0
+    },
+    {
+     "id": "knotwire",
+     "name": "Knotwire",
+     "text": "a coil of metal that will not stay straight",
+     "value": 140,
+     "danger": 0
+    },
+    {
+     "id": "tallystone",
+     "name": "Tally stone",
+     "text": "a smooth stone marked in rows",
+     "value": 200,
+     "danger": 1
+    },
+    {
+     "id": "lampseed",
+     "name": "Lamp seed",
+     "text": "a bead that lights when held",
+     "value": 290,
+     "danger": 1
+    },
+    {
+     "id": "quietengine",
+     "name": "Quiet engine",
+     "text": "a fist-sized machine that hums without power",
+     "value": 420,
+     "danger": 2
+    }
    ],
    "buyers": {
-    "research station": {"raw": 120, "tested": 260},
-    "capital city": {"raw": 160, "tested": 320},
-    "embassy city": {"raw": 160, "tested": 320},
-    "Foundry world": {"raw": 130, "tested": 270},
-    "Free Ports hub": {"raw": 140, "tested": 240},
-    "smugglers' moon": {"raw": 180, "tested": 220},
-    "pleasure city": {"raw": 170, "tested": 250}
+    "research station": {
+     "raw": 120,
+     "tested": 260
+    },
+    "capital city": {
+     "raw": 160,
+     "tested": 320
+    },
+    "embassy city": {
+     "raw": 160,
+     "tested": 320
+    },
+    "Foundry world": {
+     "raw": 130,
+     "tested": 270
+    },
+    "Free Ports hub": {
+     "raw": 140,
+     "tested": 240
+    },
+    "smugglers' moon": {
+     "raw": 180,
+     "tested": 220
+    },
+    "pleasure city": {
+     "raw": 170,
+     "tested": 250
+    }
    }
   },
   "botanical": {
@@ -56,7 +124,19 @@
    "noun": "plant sample",
    "richness": {
     "verge": 25,
-    "canopy": 50
+    "canopy": 50,
+    "saltmere": 35,
+    "respite": 35,
+    "tarn": 35,
+    "pennant": 35,
+    "rime": 35,
+    "umbra": 35,
+    "fathom": 35,
+    "crossing": 35,
+    "tether": 35,
+    "cantor": 35,
+    "wick": 35,
+    "dune": 35
    },
    "items": [
     {
@@ -96,9 +176,22 @@
     }
    ],
    "premium": {
-    "places": ["research station", "marine laboratory", "capital city", "embassy city", "Foundry world", "foundry works", "Haldmark naval yard", "Haldmark deep yard"],
-    "certify": 3, "agent": 250,
-    "pay": {"fine": 300, "rare": 800}
+    "places": [
+     "research station",
+     "marine laboratory",
+     "capital city",
+     "embassy city",
+     "Foundry world",
+     "foundry works",
+     "Haldmark naval yard",
+     "Haldmark deep yard"
+    ],
+    "certify": 3,
+    "agent": 250,
+    "pay": {
+     "fine": 300,
+     "rare": 800
+    }
    },
    "buyers": {
     "research station": {
@@ -140,8 +233,31 @@
     "pleasure city": {
      "raw": 130,
      "tested": 260
+    },
+    "waystation": {
+     "raw": 110,
+     "tested": 190
+    },
+    "monastery": {
+     "raw": 120,
+     "tested": 220
     }
-   }
+   },
+   "wild": [
+    "saltmere",
+    "respite",
+    "tarn",
+    "pennant",
+    "rime",
+    "umbra",
+    "dune",
+    "fathom",
+    "crossing",
+    "tether",
+    "cantor",
+    "wick"
+   ],
+   "wild_ground": "Away from the people here, things grow that nobody tends and nobody claims."
   }
  }
 }

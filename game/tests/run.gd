@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_careers_travel()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -2257,7 +2258,7 @@ func test_bounty() -> void:
 	var w: Dictionary = data.bounty.warrants[0]
 	for entry in data.bounty.warrants:
 		check(data.ports.has(entry.from) and entry.hides.all(func(p): return data.ports.has(p) and p != entry.from) and entry.hides.size() >= 3, "warrant %s is sound" % entry.id)
-		check(entry.pay > 1000 or data.system_of(entry.from) == "grenzstern" and entry.hides.all(func(p): return data.system_of(p) == "grenzstern"), "petty warrants stay within reach: " + entry.id)
+		check(entry.from in data.ports and entry.hides.all(func(p): return data.ports[p].kind in data.bar.kinds) and data.ports[entry.from].kind in data.bar.kinds, "a warrant can be heard of and served: " + entry.id)
 	check(game.port == w.from and game.legal_actions().has({"type": "take_warrant", "warrant": w.id}), "offered in the bar it was issued in")
 	check(game.apply({"type": "take_warrant", "warrant": w.id}) == "" and game.warrant.id == w.id and Bounty.offered(game).is_empty(), "one at a time")
 	var there: String = Bounty.place(game)
@@ -2358,6 +2359,19 @@ func test_bounty_grades() -> void:
 
 func _closed() -> Dictionary:
 	return {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+
+
+func test_careers_travel() -> void:
+	var places: Array = data.systems.values()
+	var botany: Dictionary = data.expeditions.kinds.botanical
+	var issue := 0
+	var grow := 0
+	var buy := 0
+	for s in places:
+		issue += int(s.ports.any(func(p): return data.bounty.warrants.any(func(w): return w.from == p)))
+		grow += int(s.ports.any(func(p): return botany.richness.has(p)))
+		buy += int(s.ports.any(func(p): return botany.buyers.has(data.ports[p].kind)))
+	check(issue == places.size() and grow == places.size() and buy >= places.size() - 3, "careers reach the systems: %d warrants, %d growing, %d buyers of %d" % [issue, grow, buy, places.size()])
 
 
 func test_career() -> void:

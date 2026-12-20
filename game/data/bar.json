@@ -2,23 +2,92 @@
  "round": 60,
  "rounds_per_visit": 2,
  "round_each": 20,
- "kinds": ["Free Ports hub", "Verdant farm world", "Foundry world", "mining station", "Tidal Reach water world", "gas platform", "ice moon station", "fuel waystation", "waystation", "capital city", "pleasure city", "elixir dens", "smugglers' moon", "free trade post", "free market", "belt outpost"],
+ "kinds": [
+  "Free Ports hub",
+  "Verdant farm world",
+  "Foundry world",
+  "mining station",
+  "Tidal Reach water world",
+  "gas platform",
+  "ice moon station",
+  "fuel waystation",
+  "waystation",
+  "capital city",
+  "pleasure city",
+  "elixir dens",
+  "smugglers' moon",
+  "free trade post",
+  "free market",
+  "belt outpost",
+  "refugee habitat",
+  "farm world",
+  "relief station",
+  "unlit waystation",
+  "ceramics works",
+  "embassy city",
+  "listening post"
+ ],
  "leads": [
-  {"text": "\"Some work never reaches a board. Buy the right rounds and you hear of it.\""},
-  {"text": "\"A ship that runs silent gets into places where the market is shut, and out with what inspectors would seize.\""},
-  {"text": "\"Rescue work wants a ship whose water is in order. Nobody hires one with a failed recycler.\""},
-  {"text": "\"Some contracts want a ship stopped and boarded. They pay well, and people get hurt.\""},
-  {"text": "\"There is alien work on remote worlds, so they say. Nobody will tell you where sober.\"", "needs_lanes": true},
-  {"text": "\"Nobody farms the garden worlds in Terrace, Verge and Canopy. Gene-splicing, medical and technical firms will pay whatever the scarce ones cost, and a laboratory they have certified sells through their agents anywhere.\"", "needs_lanes": true},
-  {"text": "\"Short of room? A yard that fits a cargo extension gives you eight more crates. Kilnholm has one.\""},
-  {"text": "\"Some people pay to have a drone caught. You want a signals room that works, and a captain who has run silent at least once.\""},
-  {"text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""}
+  {
+   "text": "\"Some work never reaches a board. Buy the right rounds and you hear of it.\""
+  },
+  {
+   "text": "\"A ship that runs silent gets into places where the market is shut, and out with what inspectors would seize.\""
+  },
+  {
+   "text": "\"Rescue work wants a ship whose water is in order. Nobody hires one with a failed recycler.\""
+  },
+  {
+   "text": "\"Some contracts want a ship stopped and boarded. They pay well, and people get hurt.\""
+  },
+  {
+   "text": "\"There is alien work on remote worlds, so they say. Nobody will tell you where sober.\"",
+   "needs_lanes": true
+  },
+  {
+   "text": "\"Nobody farms the garden worlds in Terrace, Verge and Canopy. Gene-splicing, medical and technical firms will pay whatever the scarce ones cost, and a laboratory they have certified sells through their agents anywhere.\"",
+   "needs_lanes": true
+  },
+  {
+   "text": "\"Short of room? A yard that fits a cargo extension gives you eight more crates. Kilnholm has one.\""
+  },
+  {
+   "text": "\"Some people pay to have a drone caught. You want a signals room that works, and a captain who has run silent at least once.\""
+  },
+  {
+   "text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""
+  }
  ],
  "merc_fee": 400,
  "merc_most": 2,
  "mercs": [
-  {"id": "ferro", "name": "Aldo Ferro", "about": "Old contract hand. Holds a doorway, not much else.", "style": "guard", "hp": 5},
-  {"id": "oyelaran", "name": "Tam Oyelaran", "about": "Young and cheerful, and cheap for a reason.", "style": "runner", "hp": 5},
-  {"id": "quist", "name": "Berit Quist", "about": "Fights for whoever paid last. Long reach, thin coat.", "style": "pole", "hp": 5},
-  {"id": "sato", "name": "Ren Sato", "about": "Says little about the last employer.", "style": "runner", "hp": 4}]
+  {
+   "id": "ferro",
+   "name": "Aldo Ferro",
+   "about": "Old contract hand. Holds a doorway, not much else.",
+   "style": "guard",
+   "hp": 5
+  },
+  {
+   "id": "oyelaran",
+   "name": "Tam Oyelaran",
+   "about": "Young and cheerful, and cheap for a reason.",
+   "style": "runner",
+   "hp": 5
+  },
+  {
+   "id": "quist",
+   "name": "Berit Quist",
+   "about": "Fights for whoever paid last. Long reach, thin coat.",
+   "style": "pole",
+   "hp": 5
+  },
+  {
+   "id": "sato",
+   "name": "Ren Sato",
+   "about": "Says little about the last employer.",
+   "style": "runner",
+   "hp": 4
+  }
+ ]
 }

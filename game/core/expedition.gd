@@ -15,7 +15,7 @@ static func kind_of(game) -> String:
 	var site: String = game.data.ports[game.port].kind
 	for id in game.data.expeditions.kinds:
 		var kind: Dictionary = game.data.expeditions.kinds[id]
-		if kind.get("site", "") == site or game.port in kind.get("places", []) and heard_of(game, game.port):
+		if kind.get("site", "") == site or game.port in kind.get("wild", []) or game.port in kind.get("places", []) and heard_of(game, game.port):
 			return id
 	return ""
 

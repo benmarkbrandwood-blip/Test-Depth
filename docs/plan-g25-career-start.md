@@ -44,3 +44,7 @@ Operator: Hard's bar is 5,000 cr; a Command advance (no interest, no date, 40% o
 | Job work | none | 1,000 | 100 | 70 | 39 |
 
 Botany on Easy and job work everywhere stay above target: job work beats it with no help, and lowering it means making ordinary jobs harder (not done). One run of 100 games each, so a few points either way is chance.
+
+## Spread across systems, 2026-12-20
+
+Bars, warrants and growing places added so every system offers bounty work and plants. The targets hold for a player who travels (botany 97 / 52 / 35, bounty 81 / 56 / 30). A botanist who only works the nearest site and buyer succeeds 8 / 4 / 4: **staying in one system does not yet pay** for botany.

@@ -214,6 +214,296 @@
    "days": 50,
    "brig": true,
    "command": true
+  },
+  {
+   "id": "lisk",
+   "name": "Odo Lisk",
+   "crime": "sold ration chits twice over",
+   "from": "respite",
+   "hides": [
+    "tarn",
+    "skimmer",
+    "haven"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "corvane",
+   "name": "Sergeant Corvane",
+   "crime": "deserted with the unit's pay",
+   "from": "respite",
+   "hides": [
+    "tarn",
+    "skimmer",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "febry",
+   "name": "Jun Febry",
+   "crime": "walked off with a fitter's tools",
+   "from": "tarn",
+   "hides": [
+    "skimmer",
+    "respite",
+    "tally"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "oste",
+   "name": "Marek Oste",
+   "crime": "cut a rival's air line",
+   "from": "tarn",
+   "hides": [
+    "skimmer",
+    "respite",
+    "tally"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "plume",
+   "name": "Hesper Plume",
+   "crime": "passed false customs seals",
+   "from": "tally",
+   "hides": [
+    "pennant",
+    "citadel",
+    "kilnholm"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "gaunt",
+   "name": "Ruel Gaunt",
+   "crime": "robbed a toll house at blade point",
+   "from": "tally",
+   "hides": [
+    "pennant",
+    "citadel",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "abbet",
+   "name": "Lio Abbet",
+   "crime": "skipped a heavy bar debt",
+   "from": "tinker",
+   "hides": [
+    "citadel",
+    "farside",
+    "rime"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "strand",
+   "name": "Vera Strand",
+   "crime": "blew a mine gate with men behind it",
+   "from": "tinker",
+   "hides": [
+    "citadel",
+    "farside",
+    "rime"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "nettle",
+   "name": "Posy Nettle",
+   "crime": "made off with a seed store's takings",
+   "from": "harrow",
+   "hides": [
+    "sill",
+    "greenreach",
+    "tinker"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "hobb",
+   "name": "Garran Hobb",
+   "crime": "burned a relief depot",
+   "from": "harrow",
+   "hides": [
+    "sill",
+    "greenreach",
+    "tinker"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "swale",
+   "name": "Cobb Swale",
+   "crime": "sold air filters that were painted card",
+   "from": "pall",
+   "hides": [
+    "ember",
+    "hush",
+    "rafe"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "vesk",
+   "name": "Ilan Vesk",
+   "crime": "killed a listening post's night hand",
+   "from": "pall",
+   "hides": [
+    "ember",
+    "hush",
+    "rafe"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "mirren",
+   "name": "Dot Mirren",
+   "crime": "picked pockets on the pressure decks",
+   "from": "buoy",
+   "hides": [
+    "spindrift",
+    "haven",
+    "crossing"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "yarrow",
+   "name": "Sef Yarrow",
+   "crime": "drugged crews and stripped them",
+   "from": "buoy",
+   "hides": [
+    "spindrift",
+    "haven",
+    "crossing"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "callow",
+   "name": "Perrin Callow",
+   "crime": "forged a shipping bond",
+   "from": "envoy",
+   "hides": [
+    "crossing",
+    "haven",
+    "beacon"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "duclos",
+   "name": "Amand Duclos",
+   "crime": "sold an envoy's route to kidnappers",
+   "from": "envoy",
+   "hides": [
+    "crossing",
+    "haven",
+    "beacon"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "ferrin",
+   "name": "Brother Ferrin",
+   "crime": "took the alms box",
+   "from": "antiphon",
+   "hides": [
+    "verger",
+    "rafe",
+    "kilnholm"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "oriel",
+   "name": "Cassia Oriel",
+   "crime": "led a raid on a monastery store",
+   "from": "antiphon",
+   "hides": [
+    "verger",
+    "rafe",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
+  },
+  {
+   "id": "tansy",
+   "name": "Tansy Rook",
+   "crime": "rigged the tables and ran",
+   "from": "gaslight",
+   "hides": [
+    "beacon",
+    "wick",
+    "haven"
+   ],
+   "with": 1,
+   "pay": 1000,
+   "days": 35
+  },
+  {
+   "id": "marchbank",
+   "name": "Silas Marchbank",
+   "crime": "held a casino deck to ransom",
+   "from": "gaslight",
+   "hides": [
+    "beacon",
+    "wick",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 10000,
+   "days": 45,
+   "brig": true
   }
  ],
  "report": 500
