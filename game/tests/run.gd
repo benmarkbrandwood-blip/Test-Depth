@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_tracking()
 		test_resets()
 		test_careers_travel()
 		test_finances()
@@ -230,7 +231,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 30", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 31", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -244,10 +245,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v30.json")
-	check(Save.to_text(game) == golden, "saving matches the version 30 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v31.json")
+	check(Save.to_text(game) == golden, "saving matches the version 31 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 30 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 31 file loads and saves unchanged")
+	var v30: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v30.json"), data)     # before tracking
+	check(v30.game != null and v30.game.trace.is_empty() and _no_ledger(Save.to_text(v30.game)) == _no_ledger(golden), "a version 30 save still loads")
 	var v29: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v29.json"), data)     # before jobs changed on return
 	check(v29.game != null and v29.game.times.is_empty() and _no_ledger(Save.to_text(v29.game)) == _no_ledger(golden), "a version 29 save still loads")
 	var v28: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v28.json"), data)     # before careers
@@ -1240,6 +1243,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("prisoner")
 	state.erase("served")
 	state.erase("career")
+	state.erase("trace")
 	state.erase("times")
 	state.erase("picked")
 	state.erase("glut")
@@ -2421,6 +2425,36 @@ func test_resets() -> void:
 	var before: int = Expedition.price(game, "stillbloom", "tested")
 	game.glut["seedvault|stillbloom"] = game.day()
 	check(Expedition.price(game, "stillbloom", "tested") == before * botany.glut_percent / 100, "a buyer just supplied pays less")
+
+
+func test_tracking() -> void:
+	var Tracking = load("res://core/tracking.gd")
+	for t in data.tracking.traces:
+		check(t.stops.size() >= 3 and not t.from in t.stops and t.stops.all(func(p): return data.ports[p].kind in data.bar.kinds) and data.ports[t.from].kind in data.bar.kinds, "trace %s can be served" % t.id)
+	var seen := {}
+	for n in 40:
+		var game = fresh()
+		game.new_game(n)
+		game.port = "haven"
+		check(game.apply({"type": "take_trace", "trace": "ledger"}) == "", "taken")
+		var there: String = Tracking.place(game)
+		game.port = there
+		game.visit = game.new_visit()
+		check(game.apply({"type": "ask_ship"}) == "" and game.apply({"type": "shadow"}) == "", "found and shadowed")
+		if game.trace.is_empty():
+			seen["spotted"] = game.standing.brokers < 0
+			continue
+		var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+		check(loaded.game != null and loaded.game.trace == game.trace, "a trace is saved")
+		var cash: int = game.cash
+		if n % 2 == 0:
+			game.port = "haven"
+			check(game.apply({"type": "report_trace"}) == "" and game.cash == cash + 900 and game.trace.is_empty(), "the client pays")
+			seen["client"] = true
+		else:
+			check(game.apply({"type": "send_command"}) == "" and game.cash == cash + 500 and game.standing.haldmark == 1, "or Command does")
+			seen["command"] = true
+	check(seen.size() == 3 and seen.values().all(func(v): return v), "heard or spotted, told to either: %s" % [seen])
 
 
 func test_career() -> void:

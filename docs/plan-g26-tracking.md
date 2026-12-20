@@ -1,7 +1,7 @@
 # G26: tracking and message intercepts
 
 **Librarian type:** plan
-**Status:** proposed 2026-12-20; not built. Follows `guide-careers.md`. First of the other careers (then kidnapping, assassination, relics as a career of its own).
+**Status:** 2026-12-20 the open work is built (`core/tracking.gd`, `data/tracking.json`, save version 31); shadowing is a die roll for now. The listening minigame, rig, Command offer and test player are not built. Follows `guide-careers.md`. First of the other careers (then kidnapping, assassination, relics as a career of its own).
 
 ## Why this one first
 

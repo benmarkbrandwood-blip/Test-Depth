@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Bounty = preload("res://core/bounty.gd")
+const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Expedition = preload("res://core/expedition.gd")
 
@@ -184,6 +185,16 @@ static func action(game, a: Dictionary) -> String:
 			return "Bring the wrecked ship's laboratory aboard"
 		"take_backing":
 			return "Borrow %d cr from the plant buyers' consortium" % game.data.expeditions.backing.loan
+		"take_trace":
+			return "Take the work: follow the %s" % Tracking.entry(game, a.trace).ship
+		"ask_ship":
+			return "Ask after the ship (%d cr)" % game.data.tracking.ask
+		"shadow":
+			return "Lie in its shadow and listen"
+		"report_trace":
+			return "Tell your client"
+		"send_command":
+			return "Send it to Haldmark Command"
 		"take_career":
 			return {"bounty": "Take up bounty hunting", "botany": "Take up botany", "trade": "Take up trade"}[a.career]
 		"report_warrant":
@@ -289,6 +300,13 @@ static func candidate(data, post: String, id: String) -> Dictionary:
 
 
 # The surname of whoever is meant: a post's first holder, one who came after, or a mercenary.
+static func ship(data, id: String) -> String:
+	for t in data.tracking.traces:
+		if t.id == id:
+			return t.ship
+	return "ship"
+
+
 static func person(data, id: String) -> String:
 	if id == "captain" or data.crew.has(id):
 		return crew(data, id)
@@ -514,6 +532,22 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
 		"salvaged_lab":
 			return "The laboratory is winched aboard and bolted into the bay."
+		"trace_taken":
+			return "You take the work of following the %s." % ship(data, e.trace)
+		"ship_sighted":
+			return "The %s is here, taking on stores." % ship(data, e.trace)
+		"ship_trail":
+			return "Not here. The %s was last talked of at %s." % [ship(data, e.trace), port(data, e.place)]
+		"intercepted":
+			return "You lie quietly in the shadow of the %s and take down every word it sends." % ship(data, e.trace)
+		"spotted":
+			return "The %s sees you and runs. Its owners will hear of it, and the work is lost." % ship(data, e.trace)
+		"trace_paid":
+			return "Your client reads it through twice and pays %d cr." % e.amount
+		"trace_told":
+			return "Command takes it without comment and pays %d cr. Your client will not be hearing from you." % e.amount
+		"trace_lapsed":
+			return "The %s is long gone; your client has stopped waiting." % ship(data, e.trace)
 		"career":
 			var line: String = {"bounty": "bounty hunting", "botany": "botany", "trade": "trade"}[e.id]
 			var out: String = "Command notes that you have taken up %s." % line

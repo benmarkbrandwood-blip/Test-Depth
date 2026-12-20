@@ -1,0 +1,233 @@
+{
+ "ask": 20,
+ "days": 25,
+ "again": 45,
+ "move_days": 8,
+ "shadow_needed": 3,
+ "traces": [
+  {
+   "id": "lantern_jenny",
+   "ship": "Second Harvest",
+   "why": "a grower wants to know who is buying its seed",
+   "from": "greenreach",
+   "stops": [
+    "haven",
+    "kilnholm",
+    "rafe"
+   ],
+   "owner": "guild",
+   "pay": 900,
+   "command": 500
+  },
+  {
+   "id": "ledger",
+   "ship": "Fair Measure",
+   "why": "a partner suspects the other of running a private trade",
+   "from": "haven",
+   "stops": [
+    "rafe",
+    "saltmere",
+    "kilnholm"
+   ],
+   "owner": "brokers",
+   "pay": 900,
+   "command": 500
+  },
+  {
+   "id": "slagrunner",
+   "ship": "Long Shift",
+   "why": "the foundry thinks its ore is being sold twice",
+   "from": "kilnholm",
+   "stops": [
+    "rafe",
+    "haven",
+    "greenreach"
+   ],
+   "owner": "union",
+   "pay": 900,
+   "command": 700
+  },
+  {
+   "id": "quietman",
+   "ship": "Mild Weather",
+   "why": "someone is carrying messages for people who will not be named",
+   "from": "rafe",
+   "stops": [
+    "haven",
+    "saltmere",
+    "kilnholm"
+   ],
+   "owner": "syndicates",
+   "pay": 1100,
+   "command": 1500
+  },
+  {
+   "id": "grey_tern",
+   "ship": "Grey Ledger",
+   "why": "a yard wants to know where its missing fittings go",
+   "from": "respite",
+   "stops": [
+    "tarn",
+    "skimmer",
+    "haven"
+   ],
+   "owner": "haldmark",
+   "pay": 1400,
+   "command": 900
+  },
+  {
+   "id": "tallow",
+   "ship": "Tallow Light",
+   "why": "a factor is being undercut and wants to know by whom",
+   "from": "tarn",
+   "stops": [
+    "skimmer",
+    "respite",
+    "tally"
+   ],
+   "owner": "consortium",
+   "pay": 1400,
+   "command": 900
+  },
+  {
+   "id": "toll",
+   "ship": "Open Hand",
+   "why": "the gate is losing fees to somebody who slips by",
+   "from": "tally",
+   "stops": [
+    "pennant",
+    "citadel",
+    "kilnholm"
+   ],
+   "owner": "consortium",
+   "pay": 1400,
+   "command": 1100
+  },
+  {
+   "id": "oxide",
+   "ship": "Deep Credit",
+   "why": "miners think their owner is meeting a rival",
+   "from": "tinker",
+   "stops": [
+    "citadel",
+    "farside",
+    "rime"
+   ],
+   "owner": "union",
+   "pay": 1600,
+   "command": 1000
+  },
+  {
+   "id": "relief",
+   "ship": "Kind Offices",
+   "why": "relief cargo is arriving light",
+   "from": "harrow",
+   "stops": [
+    "sill",
+    "greenreach",
+    "tinker"
+   ],
+   "owner": "guild",
+   "pay": 1600,
+   "command": 1800
+  },
+  {
+   "id": "hush",
+   "ship": "No Remarks",
+   "why": "a listening post has lost a ship it paid for",
+   "from": "pall",
+   "stops": [
+    "ember",
+    "hush",
+    "rafe"
+   ],
+   "owner": "syndicates",
+   "pay": 1800,
+   "command": 2000
+  },
+  {
+   "id": "rigg",
+   "ship": "Plain Dealing",
+   "why": "a platform boss wants a deserter's new friends named",
+   "from": "rigg",
+   "stops": [
+    "hollow",
+    "gutter",
+    "rafe"
+   ],
+   "owner": "union",
+   "pay": 2000,
+   "command": 1400
+  },
+  {
+   "id": "brine",
+   "ship": "Soft Answer",
+   "why": "a family wants to know where its heir is being taken",
+   "from": "buoy",
+   "stops": [
+    "spindrift",
+    "haven",
+    "crossing"
+   ],
+   "owner": "syndicates",
+   "pay": 1800,
+   "command": 900
+  },
+  {
+   "id": "envoy",
+   "ship": "Clear Title",
+   "why": "an envoy believes they are being followed, and wants the follower followed",
+   "from": "envoy",
+   "stops": [
+    "crossing",
+    "haven",
+    "beacon"
+   ],
+   "owner": "consortium",
+   "pay": 2200,
+   "command": 2600
+  },
+  {
+   "id": "fringe",
+   "ship": "Widow's Share",
+   "why": "a skipper swears this one scouts for raiders",
+   "from": "skerry",
+   "stops": [
+    "gutter",
+    "rigg",
+    "hollow"
+   ],
+   "owner": "syndicates",
+   "pay": 2400,
+   "command": 3000
+  },
+  {
+   "id": "choir",
+   "ship": "Evensong",
+   "why": "the monks' alms ship keeps odd hours",
+   "from": "antiphon",
+   "stops": [
+    "verger",
+    "rafe",
+    "kilnholm"
+   ],
+   "owner": "choir",
+   "pay": 1600,
+   "command": 1800
+  },
+  {
+   "id": "gaslight",
+   "ship": "Lucky Seventh",
+   "why": "a house wants to know where its debtors gather",
+   "from": "gaslight",
+   "stops": [
+    "beacon",
+    "wick",
+    "haven"
+   ],
+   "owner": "brokers",
+   "pay": 2000,
+   "command": 1200
+  }
+ ]
+}

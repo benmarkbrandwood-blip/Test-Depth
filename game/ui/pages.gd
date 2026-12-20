@@ -19,6 +19,7 @@ const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Career = preload("res://core/career.gd")
+const Tracking = preload("res://core/tracking.gd")
 const Fight = preload("res://core/fight.gd")
 const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
@@ -1214,11 +1215,35 @@ static func _bar(ui, page: Node) -> void:
 		if game.cash >= ui.data.bar.merc_fee:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
 	_warrants(ui, page)
+	_traces(ui, page)
 	for id in game.heard:
 		if id.begins_with("relic:"):
 			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
 		elif ui.data.jobs[id].from_port == game.port:
 			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
+
+
+# A ship to follow: the work on offer here, and the one in hand.
+static func _traces(ui, page: Node) -> void:
+	var game = ui.game
+	var offer := Tracking.offered(game)
+	if not offer.is_empty():
+		_text(page, "Work: follow the %s, because %s. %d cr on telling your client here, within %d days." % [offer.ship, offer.why, offer.pay * game.difficulty.pay / 100, ui.data.tracking.days], true)
+		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
+	if game.trace.is_empty():
+		return
+	var t := Tracking.entry(game, game.trace.id)
+	if game.trace.heard == 0:
+		var places := PackedStringArray()
+		for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
+			places.append(Words.port(ui.data, p))
+		_text(page, "Following the %s. Talked of at %s. It moves every %d days; your client waits until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
+	else:
+		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), t.pay * game.difficulty.pay / 100, t.command * game.difficulty.pay / 100], true)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type in ["ask_ship", "shadow", "report_trace", "send_command"]:
+			_chip(ui, row, Words.action(game, a), a)
 
 
 # Warrants: the one on offer here, the one in hand, and whoever is waiting to be handed over.

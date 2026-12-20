@@ -17,7 +17,8 @@ static func companions(game) -> Array:
 
 
 static func party(game) -> Array:
-	return game.visit.get("with", {}).keys()     # ids as keys: a visit holds only whole numbers
+	var with: Dictionary = game.visit.get("with", {})     # ids as keys: a visit holds only whole numbers
+	return companions(game).filter(func(who): return who in with)     # in ship's order: a loaded game sorts its keys
 
 
 # Those who can still be asked along, or told to stay behind: never a sixth.

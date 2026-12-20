@@ -18,6 +18,7 @@ const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
 const Career = preload("career.gd")
+const Tracking = preload("tracking.gd")
 const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
@@ -83,6 +84,7 @@ var career: Dictionary = {}       # {id, owed}: the line of work taken up on Com
 var times: Dictionary = {}        # warrant id -> how often it has been closed: the next is somebody else
 var picked: Dictionary = {}       # place -> the day it last gave up something scarce
 var glut: Dictionary = {}         # "place|find" -> the day one was last sold there
+var trace: Dictionary = {}        # the ship being followed (core/tracking.gd)
 var served: Dictionary = {}       # warrant id -> the day it was closed
 var skill: Dictionary = {}        # person -> fights they have traded blows in and lived through
 var verdict: String = ""          # how it ended: exposed, removed or arrested
@@ -192,6 +194,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	warrant = {}
 	prisoner = {}
 	served = {}
+	trace = {}
 	times = {}
 	picked = {}
 	glut = {}
@@ -345,6 +348,12 @@ func _moves() -> Array:
 			out.append({"type": "hire_merc", "who": Losses.for_hire(self)})
 		if not Bounty.offered(self).is_empty() and Bounty.can_hold(self, Bounty.offered(self)):
 			out.append({"type": "take_warrant", "warrant": Bounty.offered(self).id})
+		if not Tracking.offered(self).is_empty():
+			out.append({"type": "take_trace", "trace": Tracking.offered(self).id})
+		if Tracking.can_ask(self):
+			out.append({"type": "ask_ship"})
+		if Tracking.can_shadow(self):
+			out.append({"type": "shadow"})
 		if Bounty.can_report(self):
 			out.append({"type": "report_warrant"})
 		if Bounty.can_ask(self):
@@ -354,6 +363,10 @@ func _moves() -> Array:
 	for kind in Career.KINDS:
 		if Career.can_take(self, kind):
 			out.append({"type": "take_career", "career": kind})
+	if Tracking.can_report(self):
+		out.append({"type": "report_trace"})
+	if Tracking.can_tell_command(self):
+		out.append({"type": "send_command"})
 	if Bounty.can_deliver(self):
 		out.append({"type": "deliver"})
 	if not Money.shark_debts(self).is_empty() and visit.rolled == 0:
@@ -507,6 +520,16 @@ func apply(action: Dictionary) -> String:
 			why = Losses.sign_on(self, action.get("post"), action.get("candidate")) if Bar.here(self) else "there is no bar here"
 		"take_warrant":
 			why = Bounty.take(self, action.get("warrant"))
+		"take_trace":
+			why = Tracking.take(self, action.get("trace"))
+		"ask_ship":
+			why = Tracking.ask(self)
+		"shadow":
+			why = Tracking.shadow(self)
+		"report_trace":
+			why = Tracking.report(self)
+		"send_command":
+			why = Tracking.tell_command(self)
 		"take_career":
 			why = Career.take(self, action.get("career"))
 		"report_warrant":
@@ -578,6 +601,7 @@ func apply(action: Dictionary) -> String:
 			Bounty.after(self, e)
 	Jobs.expire(self)
 	Bounty.expire(self)
+	Tracking.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)
