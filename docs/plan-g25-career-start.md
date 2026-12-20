@@ -52,4 +52,6 @@ Bars, warrants and growing places added so every system offers bounty work and p
 ## Jobs that come round slower and changed, 2026-12-20 (operator)
 
 - Warrants return after 30 days (petty), 90 (serious), 150 (pirate) or 240 (Command), and as somebody new: name, crime, hiding places (`core/bounty.gd` `entry`, save field `times`).
-- Ground that gave something fine or rare gives only common growth for 60 days; each system's wild place moves every 90 days and one plant is missing each season; a buyer just supplied with a scarce plant pays 60% for 60 days. Save version 30.
+- Ground that gave something rare gives no more of it for 60 days (fine growth carries on: resting that too cut botany from 52 to 13 on Normal); each system's wild place moves every 90 days and one plant is missing each season; a buyer just supplied with a scarce plant pays 60% for 60 days. Save version 30.
+
+After resting only rare growth: botany 89 / 44 / 27, bounty 81 / 56 / 30. Within 90 days the bounty test player never sees a big warrant come round again, so the slower returns are not measured by these figures.

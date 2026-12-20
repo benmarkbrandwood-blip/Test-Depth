@@ -32,7 +32,7 @@ static func scarce(data, id: String) -> bool:
 	return tier(data, id) in ["fine", "rare"]
 
 
-# Has this ground given up something scarce too lately to have more?
+# Has this ground given up something rare too lately to have more? The fine sort, a living, still grows.
 static func picked_over(game, kind: Dictionary) -> bool:
 	return kind.has("rest_days") and game.day() - game.picked.get(game.port, -1000) < kind.rest_days
 
@@ -108,12 +108,12 @@ static func survey(game) -> String:
 		var def: Dictionary = rules.kinds[kind]
 		if def.has("season_days") and at == (rules.kinds[kind].richness.keys().find(game.port) + game.day() / def.season_days) % items.size():
 			at = 1 if at == 0 else at - 1      # that one is not up here this season
-		while picked_over(game, def) and at > 0 and scarce(game.data, items[at].id):
+		while picked_over(game, def) and at > 0 and tier(game.data, items[at].id) == "rare":
 			at -= 1
 		found.append(items[at].id)
 	_days(game, rules.survey_days)
 	game.surveyed[game.port] = game.day()
-	if rules.kinds[kind].has("rest_days") and found.any(func(id): return scarce(game.data, id)):
+	if rules.kinds[kind].has("rest_days") and found.any(func(id): return tier(game.data, id) == "rare"):
 		game.picked[game.port] = game.day()
 	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
 	game.events.append({"kind": "surveyed", "count": found.size()})

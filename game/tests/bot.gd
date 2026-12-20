@@ -51,6 +51,9 @@ func _init() -> void:
 					data.rules.career.grant[key] = int(kv[1])
 			"kit": kit = kv[1]
 			"local": local = kv[1] == "1"
+			"rest": data.expeditions.kinds.botanical.rest_days = int(kv[1])
+			"glut": data.expeditions.kinds.botanical.glut_percent = int(kv[1])
+			"season": data.expeditions.kinds.botanical.season_days = int(kv[1])
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
 			"set":                              # set=director.gap:12 changes a number in the rules for this run

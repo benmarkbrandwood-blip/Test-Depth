@@ -1301,7 +1301,7 @@ static func _samples(ui, page: Node) -> void:
 			var why: String = Expedition.why_not_survey(game)
 			_text(page, ui.data.expeditions.kinds[kind].get("wild_ground" if Expedition.wild_now(ui.game, ui.data.expeditions.kinds[kind], ui.game.port) else "ground") if why == "" else "Exploring: %s." % why)
 			if Expedition.picked_over(game, ui.data.expeditions.kinds[kind]):
-				_text(page, "The scarce growth here has been taken lately; only the common sort is left for a while.")
+				_text(page, "The rare growth here has been taken lately; there will be no more for a while.")
 		if Expedition.buys_here(game):
 			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
 			if ui.data.expeditions.kinds.values().any(func(k): return ui.data.ports[game.port].kind in k.get("premium", {}).get("places", [])):

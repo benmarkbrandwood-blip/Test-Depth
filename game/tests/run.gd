@@ -2414,8 +2414,8 @@ func test_resets() -> void:
 		game.surveyed.clear()
 		game.expedition = {}
 		check(game.apply({"type": "survey"}) == "", "surveyed")
-		scarce_seen += game.expedition.finds.filter(func(id): return Expedition.scarce(data, id)).size()
-	check(scarce_seen == 0, "picked-over ground gives nothing scarce")
+		scarce_seen += game.expedition.finds.filter(func(id): return Expedition.tier(data, id) == "rare").size()
+	check(scarce_seen == 0, "picked-over ground gives nothing rare")
 	game = fresh()
 	game.port = "seedvault"
 	var before: int = Expedition.price(game, "stillbloom", "tested")
