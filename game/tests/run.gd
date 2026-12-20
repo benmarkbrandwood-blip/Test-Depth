@@ -75,6 +75,8 @@ func _init() -> void:
 		test_sharks()
 		test_forfeit()
 		test_repay_places()
+		test_bank()
+		test_collectors()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -493,7 +495,10 @@ func test_random_games() -> void:
 				saved = Save.to_text(game)
 			var action: Dictionary = vary(game, legal[pick.between("events", 0, legal.size() - 1)], pick)
 			reached[action.type] = true
-			if game.apply(action) != "":      # stop: a game that refuses its own list may never end
+			var why_not: String = game.apply(action)
+			if why_not != "":      # stop: a game that refuses its own list may never end
+				if refused < 4:
+					print("REFUSED ", action, " ", why_not, " debts ", game.debts)
 				refused += 1
 				break
 			for e in game.events:
@@ -814,7 +819,7 @@ func test_sharks() -> void:
 	game.apply({"type": "wait", "watches": 32})
 	check(game.debts.vell.owed == 1300, "not late on day 9")
 	game.apply({"type": "wait", "watches": 4})
-	check(game.debts.vell == {"owed": 1630, "due": 17}, "a quarter more: %s" % [game.debts.vell])
+	check(game.debts.vell == {"owed": 1630, "due": 17, "late": 1}, "a quarter more: %s" % [game.debts.vell])
 	check(Market.space(game) == 14, "the collector took 4 of 6 crates")
 
 	game = fresh()                                  # rollover
@@ -2045,14 +2050,73 @@ func test_finances() -> void:
 	check(saved != null and saved.seen == game.seen, "and they are saved")
 
 
+func test_bank() -> void:
+	var game = fresh()
+	check(Money.bank_refuses(game) != "" and game.apply({"type": "borrow", "shark": "bank"}) != "", "the bank wants accounts first")
+	game.ledger = [[1, 1000, 0]]
+	game.watch = data.rules.bank.history * game.WATCHES_PER_DAY
+	game.cash = 1000
+	check(Money.bank_refuses(game) != "", "and a profit")
+	game.cash = 1000 + data.rules.bank.gain
+	check(game.legal_actions().has({"type": "borrow", "shark": "bank"}) and game.apply({"type": "borrow", "shark": "bank"}) == "", "then it lends")
+	check(game.debts.bank.owed == data.rules.bank.repay and Money.bank_refuses(game) != "", "one loan at a time, cheaper than a shark")
+	check(game.apply({"type": "rollover"}) != "" and not Bar.wanted(game), "no shark buys a bank loan, and none comes for it")
+	check(game.apply({"type": "borrow", "shark": "vell"}) == "", "a shark still lends to one who owes the bank")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.debts == game.debts, "bank debts are saved")
+	game.debts = {"bank": {"owed": 2200, "due": game.day() + 2}}
+	game.events = []
+	Money.overdue(game)
+	check(game.events.any(func(e): return e.kind == "bank_warning") and game.ending.is_empty(), "it warns first")
+	game.debts.bank.due = game.day() - 1
+	Money.overdue(game)
+	check(game.ending.get("outcome", "") == "impounded" and game.legal_actions().is_empty(), "then it takes the ship")
+	loaded = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.ending.outcome == "impounded", "and that is saved")
+
+
+func test_collectors() -> void:
+	var Collectors = load("res://core/collectors.gd")
+	var game = fresh()
+	game.debts = {"vell": {"owed": 1300, "due": 30}}
+	check(not Collectors.looking(game) and not Collectors.find(game), "nobody follows a debt in good time")
+	game.debts.vell["late"] = 1
+	var seen := {}
+	for n in 300:
+		var g = fresh()
+		g.new_game(n)
+		g.debts = {"vell": {"owed": 1300, "due": 30, "late": 1}}
+		if not Collectors.find(g):
+			continue
+		if not g.ending.is_empty():
+			seen["knifed"] = true
+		elif not g.fight.is_empty():
+			seen["brawl"] = true
+			g.events = []
+			g.fight = {}
+			g.cash = 1000
+			Collectors.after(g, {"kind": "fight_end", "result": "lost", "why": "sharks", "hurt": "captain", "share": 0})
+			if g.ending.is_empty():
+				seen["beaten"] = g.debts.get("vell", {"owed": 0}).owed < 1300
+			else:
+				seen["taken"] = g.ending.outcome == "killed"
+		else:
+			seen["wounded"] = true
+	check(seen.keys().size() == 5 and seen.values().all(func(v): return v), "they find a late payer: a brawl or a knife, and either may be the end: %s" % [seen])
+
+
 func test_repay_places() -> void:
 	for who in data.rules.sharks:
 		for place in data.ports:
 			var game = fresh()
 			game.apply({"type": "borrow", "shark": who})
 			game.port = place
-			check(game.legal_actions().has({"type": "repay", "shark": who}), "%s offered at %s" % [who, place])
-			check(game.apply({"type": "repay", "shark": who}) == "", "%s paid at %s" % [who, place])
+			var here: bool = place in data.rules.repay_at[who]
+			check(game.legal_actions().has({"type": "repay", "shark": who}) == here, "%s offered at %s: %s" % [who, place, here])
+			check((game.apply({"type": "repay", "shark": who}) == "") == here, "%s paid at %s: %s" % [who, place, here])
+	var lone = fresh()                              # borrowing and rolling over work anywhere
+	lone.port = "sanctum"
+	check(lone.apply({"type": "borrow", "shark": "dace"}) == "" and lone.apply({"type": "rollover"}) == "", "anywhere")
 
 
 func test_wound_and_choice() -> void:

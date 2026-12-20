@@ -898,6 +898,12 @@ static func departing(ui, box: Node) -> void:
 static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var data = ui.data
 	var who: String = data.crew[end.spy].name
+	if end.outcome in ["impounded", "killed"]:
+		_text(box, "THE VOYAGE IS OVER", true)
+		_text(box, {"impounded": "Ledger House was not paid. The ship is impounded at the quay, and the crew are put ashore with what they stand in.",
+			"killed": "You owed the wrong people for too long. They found you, and the ship lies at the quay with no Captain."}[end.outcome])
+		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
+		return
 	_text(box, title, true)
 	_text(box, {"exposed": "You set it out from three directions. %s does not deny it, and is put off the ship." % who,
 		"removed": "%s denies it to the last. You put them off the ship all the same, and you were right." % who,
@@ -1037,11 +1043,12 @@ static func _map(ui, page: Node) -> void:
 	_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
 	page.add_child(view)
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where the job in hand goes. A yellow sun marks a way that passes close to one.")
+	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
 	if not game.job.is_empty():
 		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
-		_text(page, "%s: %d cr by day %d, paid from anywhere." % [Words.shark(who), game.debts[who].owed, game.debts[who].due])
+		var where: String = "anywhere" if who == "bank" else "at " + Words.places(ui.data, ui.data.rules.repay_at[who])
+		_text(page, "%s: %d cr by day %d, paid %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, where])
 
 
 static func _course(ui, page: Node) -> void:
@@ -1288,6 +1295,19 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "Standing", true)
 	for faction in game.standing:
 		_text(page, "%s: %+d standing, %d notoriety: %s" % [Words.faction(faction), game.standing[faction], game.notoriety[faction], Words.repute(game.standing[faction], game.notoriety[faction])])
+	_text(page, "The bank", true)
+	var bank: Dictionary = rules.bank
+	if game.debts.has("bank"):
+		_text(page, "You owe Ledger House %d cr by day %d, paid from anywhere. The day after, it takes the ship." % [game.debts.bank.owed, game.debts.bank.due])
+		if trading and game.cash >= game.debts.bank.owed:
+			_chip(ui, _row(page), "Repay: leaves %d cr" % (game.cash - game.debts.bank.owed), {"type": "repay", "shark": "bank"})
+	else:
+		_text(page, "Ledger House lends %d cr against %d cr within %d days, paid from anywhere. An unpaid loan loses you the ship." % [bank.loan, Money.bank_repayment(game), bank.days])
+		var why: String = Money.bank_refuses(game)
+		if why != "":
+			_text(page, "Not now: %s." % why)
+		elif trading:
+			_chip(ui, _row(page), "Borrow from Ledger House", {"type": "borrow", "shark": "bank"})
 	_text(page, "Loan sharks", true)
 	var cheapest := 1 << 30
 	for place in data.ports:
@@ -1300,14 +1320,15 @@ static func _money(ui, page: Node) -> void:
 		var line := HBoxContainer.new()
 		page.add_child(line)
 		_picture(line, "face/" + who, 120, 80)
-		_text(line, row_text + " Takes payment from anywhere.")
+		_text(line, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
 		if not trading:
 			continue
 		var row := _row(page)
-		if not game.debts.has(who):
+		if not game.visit.borrowed.has(who):
 			_chip(ui, row, "Borrow", {"type": "borrow", "shark": who})
-		elif game.cash >= game.debts[who].owed:
+		if game.debts.has(who) and game.cash >= game.debts[who].owed and Money.paid_here(game, who):
 			_chip(ui, row, "Repay: leaves %d cr; cheapest journey %d cr" % [game.cash - game.debts[who].owed, cheapest], {"type": "repay", "shark": who})
+	_text(page, "A shark lends even to one who owes already. Let a debt run late and their people come looking for you.")
 	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
 		_chip(ui, _row(page), "Roll everything over (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
@@ -1532,7 +1553,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
 	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
 	_text(page, "The ship", true)
-	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each lender takes payment only in certain places (Money, Map). The crew must be paid, and a night on the town when in dock will improve morale.")
+	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each loan shark takes payment only in certain places (Money, Map), and comes looking for a late payer. The bank takes it anywhere, but takes the ship if it is late. The crew must be paid, and a night on the town when in dock will improve morale.")
 	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
 	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches%s raise the hunters' pursuit, and enough of it brings one after you." % (" and intercept jobs" if Jobs.knows_drones(ui.game) else ""))
 	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game. On the Console you can speak to the ship; it answers, and nothing you say there changes anything.")

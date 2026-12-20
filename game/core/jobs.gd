@@ -4,6 +4,7 @@ extends RefCounted
 const Market = preload("market.gd")
 const Boarding = preload("boarding.gd")
 const Money = preload("money.gd")
+const Collectors = preload("collectors.gd")
 const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
 const Faults = preload("faults.gd")
@@ -194,7 +195,8 @@ static func arrive(game) -> void:
 	Ship.missed_treats(game)
 	Ship.accident(game)
 	Money.overdue(game)
-	Money.assassin(game)
+	if not Collectors.find(game) and game.ending.is_empty():
+		Money.assassin(game)
 
 
 static func _day_cost(game, place: String) -> int:

@@ -40,6 +40,23 @@ static func _leave(game, person: String) -> void:
 	game.vacancy = person
 
 
+# The story is over, for the reason given: the ship is lost, or the Captain is. Anything under way stops.
+static func close(game, outcome: String) -> void:
+	if not game.ending.is_empty():
+		return
+	var owed := 0
+	for debt in game.debts.values():
+		owed += debt.owed
+	game.ending = {"outcome": outcome, "spy": game.case.spy, "day": game.day(), "reason": game.data.spy_case.crew[game.case.spy].reason,
+		"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash, "owed": owed, "morale": game.morale}
+	game.deciding = {}
+	game.fight = {}
+	game.duel = {}
+	game.hunt = {}
+	game.expedition = {}
+	game.events.append({"kind": "ended", "outcome": outcome})
+
+
 # Run after every action. Only here is the truth about the spy consulted.
 static func settle(game) -> void:
 	var rules: Dictionary = game.data.rules

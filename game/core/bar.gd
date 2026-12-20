@@ -44,7 +44,7 @@ static func room(game) -> String:
 
 
 static func wanted(game) -> bool:
-	return not game.debts.is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary
+	return not Money.shark_debts(game).is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary
 
 
 static func can_drink(game) -> bool:
@@ -88,7 +88,7 @@ static func drink(game) -> String:
 	game.visit["rounds"] = game.visit.get("rounds", 0) + 1
 	_hear(game)
 	if wanted(game) and game.roll() <= 1:      # talk travels, and somebody comes through the door
-		var foes: int = 1 + game.debts.size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
+		var foes: int = 1 + Money.shark_debts(game).size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
 		Fight.start(game, room(game), party(game), maxi(2, foes), "ambush")
 	return ""
 

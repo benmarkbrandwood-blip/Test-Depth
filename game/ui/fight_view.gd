@@ -65,6 +65,29 @@ func _mid(cell: Array) -> Vector2:
 	return (Vector2(cell[0], cell[1]) + Vector2(0.5, 0.5)) * CELL
 
 
+# Neighbouring wall squares join up: a counter runs on along its row (or turned, down its column); rock and pipes are
+# windows into one picture laid over the whole room.
+func _wall(map: Dictionary, x: int, y: int) -> void:
+	var box := Rect2(Vector2(x, y) * CELL, Vector2.ONE * CELL)
+	var light: float = map.get("wall_light", 0.62)
+	var shade := Color(light, light, light)
+	var size: Vector2 = room.wall.get_size()
+	if not map.get("strip", false):
+		var part: Vector2 = size / Vector2(map.rows[0].length(), map.rows.size())
+		draw_texture_rect_region(room.wall, box, Rect2(Vector2(x, y) * part, part), shade)
+		return
+	var piece := size.y
+	var pieces := int(size.x / piece)
+	var across: bool = x > 0 and map.rows[y][x - 1] == "#" or x + 1 < map.rows[y].length() and map.rows[y][x + 1] == "#"
+	var down: bool = not across and (y > 0 and map.rows[y - 1][x] == "#" or y + 1 < map.rows.size() and map.rows[y + 1][x] == "#")
+	if down:
+		draw_set_transform(box.position + Vector2(CELL, 0), PI / 2)
+		draw_texture_rect_region(room.wall, Rect2(Vector2.ZERO, box.size), Rect2((y % pieces) * piece, 0, piece, piece), shade)
+		draw_set_transform(Vector2.ZERO)
+	else:
+		draw_texture_rect_region(room.wall, box, Rect2((x % pieces) * piece, 0, piece, piece), shade)
+
+
 # Pairs of enemies standing side by side, as [ours, theirs].
 func _clashes() -> Array:
 	var out: Array = []
@@ -87,12 +110,12 @@ func _draw() -> void:
 	var map: Dictionary = game.data.fight.maps[game.fight.map]
 	var font := get_theme_default_font()
 	var tint := Color(map.tint)
+	draw_texture_rect(room.floor, Rect2(Vector2.ZERO, Vector2(map.rows[0].length(), map.rows.size()) * CELL), false, tint)     # one floor, not a stamp per square
 	for y in map.rows.size():
 		for x in map.rows[y].length():
 			var box := Rect2(Vector2(x, y) * CELL, Vector2.ONE * CELL)
-			draw_texture_rect(room.floor, box, false, tint)
 			match map.rows[y][x]:
-				"#": draw_texture_rect(room.wall, box, false, Color(0.62, 0.62, 0.62))
+				"#": _wall(map, x, y)
 				"h": draw_texture_rect(room.high, box.grow(-3), false, Color(map.get("high_tint", "ffffff")))
 				"D": draw_texture_rect(room.door, box, false)
 			draw_rect(box, Color(0, 0, 0, 0.25), false, 1.0)

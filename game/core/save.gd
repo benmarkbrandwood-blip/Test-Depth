@@ -305,7 +305,7 @@ static func _bad_trade(state: Dictionary, data) -> String:
 		if not data.goods.has(good) or not state.cargo[good] is int or state.cargo[good] < 1 or not state.cargo_cost.has(good):
 			return "cargo"
 	for who in state.debts:
-		if not who in data.rules.sharks or not state.debts[who] is Dictionary or not state.debts[who].has_all(["owed", "due"]):
+		if not (who in data.rules.sharks or who == "bank") or not state.debts[who] is Dictionary or not state.debts[who].has_all(["owed", "due"]):
 			return "debts"
 	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]):
 		return "visit"

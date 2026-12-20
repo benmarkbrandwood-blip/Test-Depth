@@ -3,7 +3,7 @@
 import glob, os, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-CREW = ["rauth", "teller", "kovac", "okoye", "haro", "krol", "bakker", "castell", "anand", "varga", "brun", "rennick"]
+CREW = ["rauth", "teller", "kovac", "okoye", "haro", "krol", "bakker", "castell", "anand", "varga", "brun", "rennick", "ferro", "oyelaran", "quist", "sato"]
 WIDE = "960x540>"
 
 wanted = {"ship": ("images/ship/right.webp", WIDE)}
@@ -22,19 +22,19 @@ for person in CREW:
 for lender in ["vell", "dace"]:
     wanted["face/" + lender] = ("images/people/%s.webp" % lender, "312x468>")
 
-# The fight map: square tiles, and round face tokens cut from the portraits. (source, crop, size, round)
-CUTS = {"floor": ("images/fight/floor.webp", "768x768+128+128", 160, False),
+# The fight map: square tiles, and round face tokens cut from the portraits. (source, crop, size, round); a size is one side, or (width, height)
+CUTS = {"floor": ("images/fight/floor.webp", "1008x784+8+120", (576, 448), False),
         "table": ("images/fight/table.webp", "900x900+62+62", 128, True),
-        "counter": ("images/fight/counter.webp", "330x330+90+10", 128, False),
+        "counter": ("images/fight/counter.webp", "900x150+62+12", (768, 128), False),
         "door": ("images/fight/door.webp", "860x860+82+110", 128, False),
-        "grate": ("images/fight/grate.webp", "512x512+256+430", 160, False),
+        "grate": ("images/fight/grate.webp", "900x700+62+310", (576, 448), False),
         "crate": ("images/fight/crate.webp", "990x990+17+17", 128, False),
-        "pipes": ("images/fight/pipes.webp", "520x520+252+252", 128, False),
-        "planks": ("images/fight/planks.webp", "700x700+160+200", 160, False),
+        "pipes": ("images/fight/pipes.webp", "900x700+62+162", (576, 448), False),
+        "planks": ("images/fight/planks.webp", "900x700+62+200", (576, 448), False),
         "felt": ("images/fight/felt.webp", "970x970+27+27", 128, True),
-        "rock": ("images/fight/rock.webp", "640x640+250+220", 160, False),
+        "rock": ("images/fight/rock.webp", "900x700+62+200", (576, 448), False),
         "barrel": ("images/fight/barrel.webp", "956x956+34+34", 128, True),
-        "rockface": ("images/fight/rockface.webp", "340x340+200+560", 128, False),
+        "rockface": ("images/fight/rockface.webp", "560x436+20+540", (576, 448), False),
         "captain": ("images/fight/captain.webp", "620x620+202+60", 96, True),
         "foe1": ("images/fight/foe1.webp", "400x400+325+40", 96, True),
         "foe2": ("images/fight/foe2.webp", "440x440+302+30", 96, True),
@@ -63,7 +63,8 @@ for name, (source, crop, size, round_) in CUTS.items():
         print("fight/%s  <-  %s" % (name, source))
         continue
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    square = "%dx%d" % (size, size)     # "top": the upper square of a tall portrait
+    # a size that is a pair is for a floor or wall laid over several squares at once
+    square = "%dx%d!" % size if isinstance(size, tuple) else "%dx%d" % (size, size)     # "top": the upper square of a tall portrait
     cut = ["-resize", square + "^", "-gravity", "north", "-extent", square] if crop == "top" else ["-crop", crop, "+repage", "-resize", square]
     steps = ["convert", os.path.join(ROOT, source)] + cut
     if round_:

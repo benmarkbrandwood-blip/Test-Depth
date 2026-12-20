@@ -10,6 +10,7 @@
   "start_port": "haven",
   "repair_port": "kilnholm",
   "sun_routes": [["rafe", "sanctum"], ["haven", "kilnholm"]],
+  "repay_at": {"vell": ["haven", "kilnholm", "rafe"], "dace": ["haven", "greenreach", "saltmere"]},
   "legs": [
    ["haven", "greenreach", 2],
    ["haven", "kilnholm", 2],

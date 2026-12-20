@@ -9,6 +9,7 @@ const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
 const Verdict = preload("verdict.gd")
+const Collectors = preload("collectors.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
@@ -301,11 +302,16 @@ func _moves() -> Array:
 		if Market.can_sell(self, good) > 0:
 			out.append({"type": "sell", "good": good, "crates": 1})
 	for who in data.rules.sharks:
-		if not debts.has(who):
+		if not visit.borrowed.has(who):
 			out.append({"type": "borrow", "shark": who})
-		elif cash >= debts[who].owed:
+		if debts.has(who) and cash >= debts[who].owed and Money.paid_here(self, who):
 			out.append({"type": "repay", "shark": who})
-	if not debts.is_empty() and visit.rolled == 0:
+	if debts.has("bank"):
+		if cash >= debts.bank.owed:
+			out.append({"type": "repay", "shark": "bank"})
+	elif Money.bank_refuses(self) == "":
+		out.append({"type": "borrow", "shark": "bank"})
+	if not Money.shark_debts(self).is_empty() and visit.rolled == 0:
 		out.append({"type": "rollover"})
 	if cash >= data.rules.treat_cost and (Ship.treat_is_due(self) or (visit.extra_treat == 0 and morale < 5)):
 		out.append({"type": "treat"})
@@ -348,7 +354,7 @@ func apply(action: Dictionary) -> String:
 		return "the story is over"
 	if action.get("type") != "hunt" and dive.is_empty() == (action.get("type") == "order"):
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
-	if vacancy != "" and deciding.is_empty() and action.get("type") != "hire":
+	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire":
 		return "a post is empty: choose a replacement first"
 	if not looking and not deciding.is_empty() and action.get("type") != "decide":
 		return "a decision is waiting"
@@ -494,6 +500,8 @@ func apply(action: Dictionary) -> String:
 	for e in events.duplicate():
 		if e.kind == "fight_end" and e.why == "ambush":
 			Bar.after(self, e)
+		elif e.kind == "fight_end" and e.why == "sharks":
+			Collectors.after(self, e)
 	Jobs.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)

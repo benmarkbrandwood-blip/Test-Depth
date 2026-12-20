@@ -309,9 +309,11 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 					crates = can.call(g)
 				return {"type": word, "good": g, "crates": maxi(crates, 1)})
 		"borrow", "repay":
-			var lenders: Array = data.rules.sharks.filter(func(s): return _has(said, s))
+			var lenders: Array = (data.rules.sharks + ["bank"]).filter(func(s): return _has(said, s))
 			if lenders.is_empty():
-				lenders = data.rules.sharks.filter(func(s): return game.debts.has(s) == (word == "repay"))
+				lenders = game.debts.keys() if word == "repay" else data.rules.sharks.filter(func(s): return not game.debts.has(s))
+			if word == "repay":
+				lenders = lenders.filter(func(s): return Money.paid_here(game, s))
 			return lenders.map(func(s): return {"type": word, "shark": s})
 		"rollover", "treat":
 			return [{"type": word}]

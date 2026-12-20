@@ -223,9 +223,9 @@ func map_marks() -> void:
 	await process_frame
 	var view := ui.find_child("Map", true, false) as Control
 	var flagged: Array = view.marks().map(func(m): return "%s:%s" % [m.port, m.text])
-	check(flagged == ["greenreach:job 8d"], "dots: %s" % [flagged])
+	check(flagged == ["greenreach:job 8d", "haven:Vell 8d", "rafe:Vell 8d", "kilnholm:Vell 8d"] or flagged == ["greenreach:job 8d", "haven:Vell 8d", "kilnholm:Vell 8d", "rafe:Vell 8d"], "dots: %s" % [flagged])
 	check(view.ship_at() == view.data.spots.haven, "in port")
-	check(_on_screen(ui, "lost after day 9") and _on_screen(ui, "paid from anywhere"), "said in words too")
+	check(_on_screen(ui, "lost after day 9") and _on_screen(ui, "paid at Haven, Rafe or Kilnholm") or _on_screen(ui, "paid at Haven, Kilnholm or Rafe"), "said in words too")
 	ui.act({"type": "travel", "to": "greenreach"})
 	ui.act({"type": "wait", "watches": 2})
 	ui.look_at("tab", "Map")
@@ -262,14 +262,13 @@ func map_marks() -> void:
 	view = ui.find_child("Map", true, false) as Control
 	check(view.system() == "grenzstern" and view.ship_at().is_equal_approx(view.data.spots.haven.lerp(view.stub_at("haven", "bulwark"), 0.5)), "on the lane, the ship leaves the edge of the map")
 
-	ui.start(6)                                      # a debt is paid from wherever the ship lies
+	ui.start(6)                                      # nothing is offered for repayment in the wrong place
 	ui.game.dive_in = 0
 	ui.act({"type": "borrow", "shark": "vell"})
 	ui.game.port = "greenreach"
-	ui.game.cash = 5000
 	ui.look_at("tab", "Money")
 	await process_frame
-	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "repay") and _on_screen(ui, "Takes payment from anywhere"), "payable here")
+	check(chips(ui, []).all(func(c): return c.get_meta("action").type != "repay") and _on_screen(ui, "Takes payment only at"), "not payable here")
 
 
 # The list of what can be done is ticked from the notes, the same whoever the spy is.

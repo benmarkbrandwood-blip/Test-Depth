@@ -4207,5 +4207,49 @@
   "shift": 3,
   "prompt": "Macro photograph of jagged dark asteroid rock face with a heavy rusted steel support beam, fills the whole square frame, dim warm light, game map wall tile, no lettering, no people",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/ferro/front.webp",
+  "seed": 5301,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body from head to boots, front view, standing, a stocky grey-haired man of about fifty with a short beard, completely plain unmarked olive deck overalls, no patches, no badges, calm tired face, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/oyelaran/front.webp",
+  "seed": 5302,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body from head to boots, front view, standing, a tall young Black man with close-cropped hair and an eager half smile, completely plain unmarked navy work jacket and trousers, no patches, no badges, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/quist/front.webp",
+  "seed": 5303,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body from head to boots, front view, standing, a sturdy red-cheeked woman in her forties with a long blonde braid, completely plain unmarked rust-brown coverall with rolled sleeves, no patches, no badges, level gaze, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/crew/sato/front.webp",
+  "seed": 5304,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body from head to boots, front view, standing, a slight East Asian person in their thirties with shoulder-length black hair tied back, completely plain unmarked charcoal flight jacket and trousers, no patches, no badges, quiet watchful face, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

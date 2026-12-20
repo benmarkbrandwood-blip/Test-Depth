@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Market = preload("market.gd")
+const Verdict = preload("verdict.gd")
 
 
 # A cost that must be met. Short of cash, the Captain has to borrow: cash never goes below zero.
@@ -46,6 +47,32 @@ static func repayment(game) -> int:
 	return rules.loan_amount + percent(rules.loan_repay - rules.loan_amount, game.difficulty.loan)
 
 
+# The sharks owed, without the bank.
+static func shark_debts(game) -> Array:
+	return game.data.rules.sharks.filter(func(who): return game.debts.has(who))     # always in the same order: a loaded game sorts its keys
+
+
+static func bank_repayment(game) -> int:
+	var bank: Dictionary = game.data.rules.bank
+	return bank.loan + percent(bank.repay - bank.loan, game.difficulty.loan)
+
+
+# Why the bank will not lend now, or "". It wants a Captain who owes nobody and whose accounts show a profit.
+static func bank_refuses(game) -> String:
+	var bank: Dictionary = game.data.rules.bank
+	if not game.debts.is_empty():
+		return "the bank lends only to those who owe nobody, and one loan at a time"
+	var then: Array = []
+	for row in game.ledger:
+		if row[0] <= game.day() - bank.history:
+			then = row
+	if then.is_empty():
+		return "the bank wants to see %d days of accounts first" % bank.history
+	if game.cash - (then[1] - then[2]) < bank.gain:
+		return "the bank wants your accounts to show %d cr more than %d days ago" % [bank.gain, bank.history]
+	return ""
+
+
 static func _lend(game, who: String) -> void:
 	var rules: Dictionary = game.data.rules
 	if game.debts.has(who):          # more on the same terms: the old due date stands
@@ -60,8 +87,8 @@ static func _lend(game, who: String) -> void:
 
 # Borrowing from one shark to pay another in the same visit costs what a rollover would.
 static func _refinanced(game) -> void:
-	for paid in game.visit.repaid.keys():
-		for lender in game.visit.borrowed:
+	for paid in game.data.rules.sharks.filter(func(s): return game.visit.repaid.has(s)):
+		for lender in game.data.rules.sharks.filter(func(s): return game.visit.borrowed.has(s)):
 			if lender != paid and game.debts.has(lender):
 				var extra: int = _part(game.visit.repaid[paid], game.data.rules.rollover_percent - 100)
 				game.debts[lender].owed += extra
@@ -71,40 +98,58 @@ static func _refinanced(game) -> void:
 
 
 static func borrow(game, who: Variant) -> String:
+	if who is String and who == "bank":
+		var why := bank_refuses(game)
+		if why != "":
+			return why
+		game.debts["bank"] = {"owed": bank_repayment(game), "due": game.day() + game.data.rules.bank.days}
+		game.cash += game.data.rules.bank.loan
+		game.events.append({"kind": "borrowed", "shark": "bank", "got": game.data.rules.bank.loan})
+		return ""
 	if not who in game.data.rules.sharks:
 		return "no such lender"
-	if game.debts.has(who):
-		return "you already owe them"
-	_lend(game, who)
+	if game.visit.borrowed.has(who):
+		return "once a visit from them is enough"
+	_lend(game, who)          # a shark lends even to one who owes them already
 	return ""
+
+
+# Each shark takes payment only in certain places; the bank takes it anywhere. Borrowing and rolling over work anywhere.
+static func paid_here(game, who: String) -> bool:
+	return who == "bank" or game.port in game.data.rules.repay_at[who]
 
 
 static func repay(game, who: Variant) -> String:
 	if not game.debts.has(who):
 		return "you owe them nothing"
+	if not paid_here(game, who):
+		return "they are not paid here"
 	var owed: int = game.debts[who].owed
 	if game.cash < owed:
 		return "not enough cash"
 	game.cash -= owed
 	game.debts.erase(who)
-	game.visit.repaid[who] = game.visit.repaid.get(who, 0) + owed
 	game.events.append({"kind": "repaid", "shark": who, "cost": owed})
-	_refinanced(game)
+	if who != "bank":
+		game.visit.repaid[who] = game.visit.repaid.get(who, 0) + owed
+		_refinanced(game)
 	return ""
 
 
 # One shark buys everything owed, dearer.
 static func rollover(game) -> String:
-	if game.debts.is_empty():
+	if shark_debts(game).is_empty():
 		return "there is nothing to roll over"
 	if game.visit.rolled > 0:
 		return "once a visit is enough for them"
 	var total := 0
-	for who in game.debts:
+	for who in shark_debts(game):
 		total += game.debts[who].owed
 	var buyer := _lender(game)
 	var owed := _part(total, game.data.rules.rollover_percent)
-	game.debts = {buyer: {"owed": owed, "due": game.day() + game.data.rules.loan_days}}
+	for who in shark_debts(game):
+		game.debts.erase(who)
+	game.debts[buyer] = {"owed": owed, "due": game.day() + game.data.rules.loan_days}
 	game.visit.rolled = 1
 	game.events.append({"kind": "rolled_over", "shark": buyer, "owed": owed})
 	return ""
@@ -131,18 +176,29 @@ static func picture(game, place: String) -> Dictionary:
 	var late := 0
 	for who in game.debts:
 		owe.append({"kind": "debt", "lender": who, "label": "Owed, interest included", "amount": game.debts[who].owed})
-		late += _part(game.debts[who].owed, game.data.rules.late_percent) - game.debts[who].owed
+		if who != "bank":
+			late += _part(game.debts[who].owed, game.data.rules.late_percent) - game.debts[who].owed
 	if late > 0:
 		owe.append({"kind": "late", "label": "More if paid late", "amount": late})
 	return {"have": have, "owe": owe}
 
 
-# A late debt grows, and a collector helps himself from the hold.
+# A shark's late debt grows, and a collector helps himself from the hold; from then on they are looking for the Captain.
+# The bank does not wait: the day after its date it takes the ship.
 static func overdue(game) -> void:
 	var rules: Dictionary = game.data.rules
-	for who in game.debts:
+	for who in shark_debts(game) + (["bank"] if game.debts.has("bank") else []):
 		var debt: Dictionary = game.debts[who]
+		if who == "bank":
+			if game.day() > debt.due:
+				Verdict.close(game, "impounded")
+				return
+			if debt.due - game.day() <= rules.bank.warn and not debt.has("warned"):
+				debt["warned"] = 1
+				game.events.append({"kind": "bank_warning", "due": debt.due, "owed": debt.owed})
+			continue
 		while game.day() > debt.due:
+			debt["late"] = 1
 			debt.owed = _part(debt.owed, rules.late_percent)
 			debt.due += rules.loan_days
 			var left: int = rules.collector_crates
@@ -156,8 +212,9 @@ static func overdue(game) -> void:
 
 static func assassin(game) -> void:
 	var rules: Dictionary = game.data.rules
-	var big: bool = game.debts.values().any(func(d): return d.owed >= rules.big_debt)
-	if not (game.debts.size() >= 2 or big) or game.roll() > 1:
+	var sharks: Array = shark_debts(game)
+	var big: bool = sharks.any(func(who): return game.debts[who].owed >= rules.big_debt)
+	if not (sharks.size() >= 2 or big) or game.roll() > 1:
 		return
 	if game.roll() >= 3:
 		game.change_morale(-1)
