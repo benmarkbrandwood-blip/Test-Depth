@@ -1,0 +1,19 @@
+{
+ "name": "Orla Brandt",
+ "post": "Liaison, the Deep Office",
+ "offer": [
+  "Brandt comes aboard in uniform, the last time you are likely to see it, and does not sit down.",
+  "\"This comes from Command, Captain, and so does the money. We are at war, and we will lose it unless we reach the head of the thing quickly.\"",
+  "\"From today you are nobody's navy. Take up a trade, so that there is a reason for you to be where you are. While you are there, watch and listen for anything of the enemy.\"",
+  "\"And when Command has a job for you, it comes first.\""
+ ],
+ "reminders": [
+  "\"We have less time than you would like to think. Do not get comfortable in your trade.\"",
+  "\"Who is buying, who has gone quiet, who is suddenly not himself: bring me the odd things. You will not know which one matters.\"",
+  "\"Command's work before your own, Captain. The rest is there to explain you.\"",
+  "\"Another week the line has given ground. Whatever you have heard out here, I want it.\"",
+  "\"Keep your name off things. A ship people talk about is a ship somebody is looking for.\"",
+  "\"I am not asking how you make your money. I am asking what you saw while you made it.\""
+ ],
+ "every": 6
+}

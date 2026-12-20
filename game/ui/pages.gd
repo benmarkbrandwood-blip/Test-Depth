@@ -19,6 +19,7 @@ const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
+const LaneView = preload("res://ui/lane_view.gd")
 const Notices = preload("res://core/notices.gd")
 const Career = preload("res://core/career.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -502,12 +503,38 @@ static func _mind(changes: Dictionary) -> String:
 	return ", ".join(out)
 
 
+# A job from a Haldmark place is Command's own.
+static func commands(data, offer: Dictionary) -> bool:
+	return data.ports[offer.from_port].faction == "haldmark"
+
+
+# Out from the first chapter the liaison finds the Captain now and then, and wherever Command has a job.
+static func brandt_calls(game, offers: Array) -> bool:
+	if game.chapter.is_empty() or game.ending.size() > 0:
+		return false
+	var turn: int = game.day() / game.data.liaison.every + game.data.ports.keys().find(game.port)
+	return offers.any(func(o): return commands(game.data, o)) or turn % 4 == 0
+
+
+static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
+	var across := HBoxContainer.new()
+	page.add_child(across)
+	_picture(across, face, 190, 127).name = "Brandt"
+	var said := VBoxContainer.new()
+	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	across.add_child(said)
+	_text(said, "%s. %s" % [ui.data.liaison.name, ui.data.liaison.post], true)
+	for line in lines:
+		_text(said, line)
+
+
 # Command's one suggestion of a line of work, until it is taken.
 static func _career(ui, page: Node) -> void:
 	var game = ui.game
 	if not Career.offered(game):
 		return
-	_text(page, "Haldmark Command suggests you take up a line of work of your own", true)
+	_text(page, "Word from Haldmark Command", true)
+	_liaison(ui, page, "face/brandt", ui.data.liaison.offer)
 	var given := Career.grant(game, "trade") > 0
 	_text(page, "Any one of these, with its backing. It stops you doing none of the others.")
 	for kind in Career.KINDS:
@@ -557,11 +584,17 @@ static func _port(ui, page: Node) -> void:
 	if _busy(ui, page):
 		return
 	_career(ui, page)
-	_text(page, "Jobs on offer", true)
 	var offers: Array = Jobs.offers(game)
+	if not Career.offered(game) and brandt_calls(game, offers):
+		var lines: Array = ui.data.liaison.reminders
+		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
+	_text(page, "Jobs on offer", true)
+	offers.sort_custom(func(a, b): return commands(data, a) and not commands(data, b))      # Command's first
 	if offers.is_empty():
 		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
 	for offer in offers:
+		if commands(data, offer):
+			_text(page, "Command's job", true)
 		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
@@ -575,7 +608,9 @@ static func _port(ui, page: Node) -> void:
 			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
 		if offer.has("lends"):
 			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
-		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
+		var choices := _row(page)
+		_chip(ui, choices, "Take it", {"type": "accept", "job": offer.id})
+		_on_map(ui, choices, offer.to_port)
 	_faults(ui, page)
 	if data.has_yard(game.port):
 		_text(page, "There is a shipyard here: see the Shipyard tab.")
@@ -705,6 +740,7 @@ static func _jobs(ui, page: Node) -> void:
 	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
 	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") else "%d cr" % game.job.pay
 	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
+	_on_map(ui, _row(page), entry.to_port)
 	_text(page, "Where things stand", true)
 	var lines: Array = []
 	var under: bool = not game.dive.is_empty()
@@ -1125,18 +1161,34 @@ static func _choice(ui, page: Node) -> void:
 
 static func _map(ui, page: Node) -> void:
 	var game = ui.game
-	var view := MapView.new()
-	view.name = "Map"
-	view.data = ui.data
-	view.game = game
-	view.at = "" if adrift(game) else game.port
-	view.chosen = ui.port_pick
-	view.picked.connect(func(p): ui.look_at("port_pick", p))
-	var system: Dictionary = ui.data.systems[view.system()]
-	_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
-	page.add_child(view)
+	if ui.map_lanes and game.lanes_open():
+		var chart := LaneView.new()
+		chart.name = "Lanes"
+		chart.data = ui.data
+		chart.game = game
+		chart.picked.connect(ui.show_system)
+		_text(page, "The lanes. Click a system to see its map.", true)
+		page.add_child(chart)
+		_button(_row(page), "Back to the system map", ui.look_at.bind("map_lanes", false)).name = "SystemMap"
+	else:
+		var view := MapView.new()
+		view.name = "Map"
+		view.data = ui.data
+		view.game = game
+		view.shown = ui.map_system
+		view.at = "" if adrift(game) else game.port
+		view.chosen = ui.port_pick
+		view.picked.connect(func(p): ui.look_at("port_pick", p))
+		var system: Dictionary = ui.data.systems[view.system()]
+		_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
+		page.add_child(view)
+		var turn := _row(page)
+		if game.lanes_open():
+			_button(turn, "Zoom out: all lanes", ui.look_at.bind("map_lanes", true)).name = "ZoomOut"
+		if view.system() != view.own_system():
+			_button(turn, "Where the ship is", ui.show_system.bind(view.own_system())).name = "Home"
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
+	_text(page, "White: your ship. Orange: where the job in hand goes. Green: bar work. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
 	if not game.job.is_empty():
 		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
@@ -1377,6 +1429,11 @@ static func _trace_in_hand(ui, page: Node) -> void:
 		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
 
 
+static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
+	var button := _button(row, words, ui.show_place.bind(port))
+	button.name = "OnMap" + port
+
+
 # Work taken on in a bar, so it is not lost from sight. It is followed up in the bars.
 static func _bar_work(ui, page: Node) -> void:
 	var game = ui.game
@@ -1389,6 +1446,9 @@ static func _bar_work(ui, page: Node) -> void:
 		_prisoner_in_hand(ui, page)
 	if not game.trace.is_empty():
 		_trace_in_hand(ui, page)
+	var places := _row(page)
+	for m in MapView.wanted(game).filter(func(m): return m.colour == MapView.WORK):
+		_on_map(ui, places, m.port, "Show %s on map" % Words.port(ui.data, m.port))
 
 
 # The blade fight: the map, what each of yours can do, and the rule of who beats whom.

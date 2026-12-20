@@ -85,6 +85,8 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_liaison()
+		test_maps()
 		test_prices_and_heat()
 		test_playtest_fixes()
 		test_notices()
@@ -154,7 +156,7 @@ func test_data() -> void:
 		for good in data.goods:
 			margin += data.ports[p[1]].sell[good] - data.ports[p[0]].buy[good]
 		check(margin == expected.trade_margin[route], "prices " + route)
-	for broken in [["jobs.json", "\"union\"", "\"unoin\"", "unknown faction"], ["jobs.json", "\"from_port\": \"sanctum\"", "\"from_port\": \"haven\"", "offers no job"], ["systems.json", "\"sanctum\": [330, 370]", "\"sanctum\": [330, 370], \"ghost\": [1, 1]", "not its port"]]:
+	for broken in [["jobs.json", "\"union\"", "\"unoin\"", "unknown faction"], ["jobs.json", "\"from_port\": \"sanctum\"", "\"from_port\": \"haven\"", "offers no job"], ["systems.json", "\"sanctum\": [330, 290]", "\"sanctum\": [330, 290], \"ghost\": [1, 1]", "not its port"]]:
 		var dir := OS.get_temp_dir().path_join("test-depth-data-%d" % OS.get_process_id())
 		DirAccess.make_dir_recursive_absolute(dir)
 		for file_name in GameData.FILES:
@@ -2611,6 +2613,48 @@ func test_prices_and_heat() -> void:
 	game.hunt.heat = data.rules.dive.heat_max - 1
 	game.apply({"type": "listen"})
 	check(game.hunt.is_empty() and not game.duel.is_empty(), "too hot, and the ship must come up")
+
+
+func test_maps() -> void:
+	var MapView = load("res://ui/map_view.gd")
+	var LaneView = load("res://ui/lane_view.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	var chart = LaneView.new()
+	chart.data = data
+	chart.game = game
+	check(chart.lanes().size() == 12, "every lane once on the chart: %d" % chart.lanes().size())
+	var view = MapView.new()
+	view.data = data
+	view.game = game
+	for id in data.systems:
+		view.shown = id
+		var stubs: Array = view.stubs()
+		for stub in stubs:
+			var here := Vector2(data.systems[id].chart[0], data.systems[id].chart[1])
+			var there: Array = data.systems[data.system_of(stub.far)].chart
+			var off: float = absf(angle_difference((Vector2(there[0], there[1]) - here).angle(), (stub.at - data.spots[stub.head]).angle()))
+			check(off <= deg_to_rad(45), "the lane stub in %s points the way of the chart (%d degrees off)" % [id, rad_to_deg(off)])
+			check(data.systems[id].ports.all(func(p): return stub.at.distance_to(data.spots[p]) >= 45), "a stub in %s is clear of the places" % id)
+			check(stubs.all(func(o): return o.far == stub.far or o.at.distance_to(stub.at) >= 45), "and of the other stubs in %s" % id)
+	check(MapView.next_system(data, "grenzstern", "ceder") == "vossens_gap", "business further off is flagged at the lane that starts the way")
+	view.free()
+	chart.free()
+
+
+func test_liaison() -> void:
+	var Pages = load("res://ui/pages.gd")
+	var game = fresh()
+	check(not Pages.brandt_calls(game, []), "no undercover calls before the first chapter closes")
+	game.chapter = _closed()
+	var calls := 0
+	for n in 4:
+		game.watch = n * data.liaison.every * game.WATCHES_PER_DAY
+		calls += int(Pages.brandt_calls(game, []))
+	check(calls == 1, "she comes now and then: %d of 4" % calls)
+	check(Pages.brandt_calls(game, [{"from_port": "bulwark"}]), "and wherever Command has work")
+	for face in ["face/brandt", "face/brandt-cover"]:
+		check(Pages.art(face) != null, "her picture " + face)
 
 
 func test_career() -> void:

@@ -1,7 +1,7 @@
 # G28: fixes from the operator's play-through of 2026-12-20
 
 **Librarian type:** plan
-**Status:** 2026-12-20 batches A and B built (save version 32); C and D not yet.
+**Status:** 2026-12-20 batches A to D built (save version 32).
 
 ## A. Screens and faults (no save change)
 
@@ -34,3 +34,8 @@
 ## Answered
 
 - Messenger-drone intercept jobs exist (j20 Haven to Rafe, j21 Kilnholm to Saltmere), both in Grenzstern.
+
+## As built (C and D)
+
+- Each system has a place on the lane chart (`systems.json`, `chart`); a system map's lane stub points that way. Kilnholm, Rafe and Sanctum moved on the Grenzstern map to make room. "Show on map" is on each job offered, the job in hand and bar work.
+- Orla Brandt (`data/liaison.json`; game-primer 4.5): in uniform with Command's offer, then in ordinary clothes now and then, and wherever a Haldmark place has a job. Command's jobs are labelled and listed first. Nothing says whether Brandt can be trusted. Only front and face views are made so far.

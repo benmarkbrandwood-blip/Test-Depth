@@ -29,6 +29,8 @@ var fight_hit_at := 0
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var route_system := ""         # the far system whose places are shown on the course page
+var map_system := ""       # a system being looked at on the Map page; "" for the ship's own
+var map_lanes := false     # the Map page shows the chart of the lanes
 var route: Array = []          # the stops still to sail, after the leg in hand (not saved: a lost route is only replanned)
 var _routing := false
 var room_pick := "control"
@@ -411,7 +413,26 @@ func _note_play(what: String) -> void:
 		file.store_line("%s game %d day %d %s" % [Time.get_datetime_string_from_system(false, true), game.game_seed, game.day(), what])
 
 
+# Open the map on the place's system, with the place picked.
+func show_place(port: String) -> void:
+	port_pick = port
+	map_system = data.system_of(port)
+	map_lanes = false
+	tab = "Map"
+	refresh()
+
+
+func show_system(id: String) -> void:
+	map_system = id
+	route_system = "" if game != null and id == data.system_of(game.port) else id
+	map_lanes = false
+	refresh()
+
+
 func look_at(what: String, value: Variant) -> void:
+	if what == "tab":
+		map_system = ""
+		map_lanes = false
 	set(what, value)
 	refresh()
 

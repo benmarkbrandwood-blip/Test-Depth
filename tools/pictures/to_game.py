@@ -21,6 +21,8 @@ for person in CREW:
     wanted["cutout/" + person] = ("images/cutouts/%s.png" % person, "400x600>")
 for lender in ["vell", "dace"]:
     wanted["face/" + lender] = ("images/people/%s.webp" % lender, "312x468>")
+for look in ["brandt", "brandt-cover"]:      # Command's liaison: in uniform, then in ordinary clothes
+    wanted["face/" + look] = ("images/people/%s/face.webp" % look, "312x468>")
 
 # The fight map: square tiles, and round face tokens cut from the portraits. (source, crop, size, round); a size is one side, or (width, height)
 CUTS = {"floor": ("images/fight/floor.webp", "1008x784+8+120", (576, 448), False),
