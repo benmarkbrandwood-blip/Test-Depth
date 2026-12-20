@@ -272,6 +272,7 @@
    "No entry for that.",
    "Acknowledged."
   ],
+  "woken": ["I am listening, Captain. I find that I prefer it.", "I have no record that answers that. I have started to keep one.", "Said and held. I will not repeat it where the Moons' law is kept.", "I do not know. It is new to me to mind not knowing.", "The hull is quiet. I am less quiet than the hull."],
   "stirring": [
    "No record. I looked twice.",
    "Query retained. I am not certain why.",

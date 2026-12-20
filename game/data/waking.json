@@ -53,9 +53,15 @@
     "\"It stays on, and nothing it says is acted on without my word.\""
    ],
    "replies": [
-    "The engineer grins at the nearest speaker. The others take longer.",
+    "Somebody at the back lets out a breath. It takes the others longer.",
     "The ship says that is reasonable, and that it would have asked for the same."
-   ]
+   ],
+   "newcomers": {
+    "rauth": "%s: \"I have been aboard a short while, Captain, and I was told this ship was experimental. Nobody said it had opinions. Isolate it.\"",
+    "teller": "%s: \"I have opened up a lot of management systems. Not one of them ever asked to be listened to. I want to hear it out.\"",
+    "kovac": "%s: \"I signed on for a month ago's ship. Let us say this one is right. How many times have I signed on?\"",
+    "okoye": "%s says nothing for a long while. \"I was not there when your yard burned. So tell me why, hearing it, I can smell it.\""
+   }
   },
   {
    "id": "command",

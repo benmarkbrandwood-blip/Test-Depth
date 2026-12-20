@@ -12,3 +12,7 @@
 
 ## Not done
 The chapters' effect in ports ("demons" in bar talk), the hacker role, pictures of the scene.
+
+## Since
+- Newcomers in a post have their own lines; an empty post is silent. The woken ship has lines for small talk.
+- **The scenes and both closing cards are drafts the operator has not read.**

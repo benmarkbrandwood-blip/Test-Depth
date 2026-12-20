@@ -335,6 +335,7 @@ func brief() -> void:
 	scan(ui)
 	ui.look_at("card", false)
 	ui.start(4)
+	ui.game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the spy chapter is long closed
 	ui.game.waking = {"day": 0, "stage": 0, "picked": []}
 	ui.refresh()
 	for n in ui.data.waking.stages.size():
@@ -344,6 +345,16 @@ func brief() -> void:
 		scan(ui)
 		if said == null:
 			return
+		if n == 2:
+			var post := "rauth"
+			var newcomer: String = ui.data.replacements[post].candidates[0].id
+			ui.game.hired[post] = newcomer
+			ui.game.gone.append("kovac")
+			ui.refresh()
+			await process_frame
+			check(_on_screen(ui, "I was told this ship was experimental") and not _on_screen(ui, "A management system does not get religion"), "a newcomer speaks as one")
+			check(not _on_screen(ui, "how many times have we had this argument"), "and an empty post says nothing")
+			said = find_chip({"type": "waking", "choice": 0})
 		said.pressed.emit()
 	check(_on_screen(ui, "CHAPTER CLOSED: THE WAKING"), "chapter 3's closing card")
 	scan(ui)

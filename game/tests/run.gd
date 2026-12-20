@@ -2833,6 +2833,11 @@ func test_waking() -> void:
 	check(Waking.done(game) and game.events.any(func(e): return e.kind == "waking_closed") and game.apply({"type": "waking", "choice": 0}) != "", "the chapter closes, once")
 	var back = Save.from_text(Save.to_text(game), data)
 	check(back.error == "" and Waking.done(back.game), "and is kept: " + back.error)
+	for stage in ["plain", "stirring", "woken"]:
+		check(data.ship_voice.open.has(stage) and not data.ship_voice.open[stage].is_empty(), "lines for open talk: " + stage)
+	check(Voice.fallback(game, "Nice day.") in data.ship_voice.open.woken, "and the woken ship can make small talk")
+	var scene: Dictionary = data.waking.stages[2]
+	check(scene.voices.keys() == scene.newcomers.keys() and scene.voices.keys().all(func(id): return data.crew.has(id)), "a line for each post, old hand or new")
 
 
 func test_career() -> void:

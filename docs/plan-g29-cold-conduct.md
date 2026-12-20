@@ -35,4 +35,8 @@ Knowledge comes by several roads, some through the player's own career, and is s
 - Proof found in passing now goes first to a leader who already has some.
 
 ## Measured (test player, 30 games each, 90 days, 2026-12-21)
-Files that hold, going to watch the leader asked for: job 23, trader 22, botanist 29, bounty, tracker, kidnapper, assassin and relic 30; median day 19 to 36. Without going: botanist and relic 0, others 5 to 30. These were measured before proof was made to gather on one leader.
+Files that hold, going to watch the leader asked for: job 23, trader 22, botanist 29, bounty, tracker, kidnapper, assassin and relic 30; median day 19 to 36. Without going: botanist and relic 0, others 5 to 30. 
+
+After proof was made to gather on one leader (30 games, 120 days, going to watch): file holds / chapter 2 closed / chapter 3 reached: job 23/22/15, bounty 30/30/30, botanist 29/27/11, relic 30/30/30. The gaps are games where the ship was lost first; no anomalies.
+
+The closing text of this chapter is a draft the operator has not read.

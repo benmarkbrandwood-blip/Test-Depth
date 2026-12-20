@@ -1476,8 +1476,10 @@ static func _waking(ui, page: Node) -> void:
 			_text(page, line)
 	for id in now.get("voices", {}):
 		var holder: String = _holder(game, id)
-		if holder != "":
-			_text(page, now.voices[id] % (Words.crew(ui.data, id) if holder == id else Words.candidate(ui.data, id, holder).name))
+		if holder == id:
+			_text(page, now.voices[id] % Words.crew(ui.data, id))
+		elif holder != "":       # a newcomer does not speak of what only the first crew saw
+			_text(page, now.newcomers[id] % Words.candidate(ui.data, id, holder).name)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type == "waking":
