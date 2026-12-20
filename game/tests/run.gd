@@ -84,6 +84,7 @@ func _init() -> void:
 		test_skill()
 		test_bounty()
 		test_bounty_grades()
+		test_career()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -227,7 +228,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 28", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 29", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -241,10 +242,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v28.json")
-	check(Save.to_text(game) == golden, "saving matches the version 28 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v29.json")
+	check(Save.to_text(game) == golden, "saving matches the version 29 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 28 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 29 file loads and saves unchanged")
+	var v28: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v28.json"), data)     # before careers
+	check(v28.game != null and v28.game.career.is_empty() and _no_ledger(Save.to_text(v28.game)) == _no_ledger(golden), "a version 28 save still loads")
 	var v27: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v27.json"), data)     # before warrants
 	check(v27.game != null and v27.game.warrant.is_empty() and _no_ledger(Save.to_text(v27.game)) == _no_ledger(golden), "a version 27 save still loads")
 	var v26: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v26.json"), data)     # before skill
@@ -1232,6 +1235,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("warrant")
 	state.erase("prisoner")
 	state.erase("served")
+	state.erase("career")
 	state.erase("version")
 	return JSON.stringify(state)
 
@@ -2350,6 +2354,33 @@ func test_bounty_grades() -> void:
 	check(taken > 0 and game.cash > cash and taken == (game.cash - cash + taken) * 40 / 100, "a share goes to the loan: %d" % taken)
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.lab_deal.loan == game.lab_deal.loan, "and is saved")
+
+
+func _closed() -> Dictionary:
+	return {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+
+
+func test_career() -> void:
+	var Career = load("res://core/career.gd")
+	var Bounty = load("res://core/bounty.gd")
+	var game = fresh()
+	check(not Career.offered(game) and not game.legal_actions().has({"type": "take_career", "career": "bounty"}), "not before the case is closed")
+	game.chapter = _closed()
+	var cash: int = game.cash
+	check(Career.grant(game) == 0 and game.apply({"type": "take_career", "career": "bounty"}) == "", "taken at Normal")
+	check(game.cash == cash and "brig" in game.pods and game.career.owed == data.pods.brig.cost, "no money, and a brig on payments")
+	check(not Career.offered(game), "offered once")
+	game.port = "haven"
+	game.prisoner = {"id": "pettifer", "day": game.day()}
+	cash = game.cash
+	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + 600 and game.career.owed == data.pods.brig.cost - 400, "bounties pay the brig off")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.career == game.career, "the career is saved")
+	var easy = fresh()
+	easy.new_game(1, data.rules.difficulty.presets.easy)
+	easy.chapter = _closed()
+	cash = easy.cash
+	check(easy.apply({"type": "take_career", "career": "bounty"}) == "" and easy.cash == cash + data.rules.career.grant and easy.career.owed == 0 and "brig" in easy.pods, "Easy: money, and the brig given")
 
 
 func test_repay_places() -> void:

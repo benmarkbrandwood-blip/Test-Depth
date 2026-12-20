@@ -195,6 +195,10 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return wait_to_arrival(game)
 	if game.at != "":
 		return at_station(game, legal)
+	var line: String = {"bounty": "bounty", "botanist": "botany"}.get(style, "trade")     # Command's offer, taken at once
+	for a in legal:
+		if a.type == "take_career" and a.career == line:
+			return a
 	var housekeeping: Dictionary = keep_house(game, legal)
 	if not housekeeping.is_empty():
 		return housekeeping

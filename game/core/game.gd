@@ -17,6 +17,7 @@ const Pods = preload("pods.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
+const Career = preload("career.gd")
 const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
@@ -78,6 +79,7 @@ var dead: Array = []              # who has died, by person
 var mercs: Array = []             # hired fighters aboard, beside the four posts
 var warrant: Dictionary = {}      # the bounty in hand (core/bounty.gd)
 var prisoner: Dictionary = {}     # someone taken on a warrant; never the spy, who is `held`
+var career: Dictionary = {}       # {id, owed}: the line of work taken up on Command's offer
 var served: Dictionary = {}       # warrant id -> the day it was closed
 var skill: Dictionary = {}        # person -> fights they have traded blows in and lived through
 var verdict: String = ""          # how it ended: exposed, removed or arrested
@@ -187,6 +189,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	warrant = {}
 	prisoner = {}
 	served = {}
+	career = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
@@ -284,7 +287,7 @@ func _moves() -> Array:
 		for i in Jobs.scene(self).options.size():
 			out.append({"type": "decide", "option": i})
 		if Bar.mustering(self):
-			for who in Bar.companions(self):
+			for who in Bar.choosable(self):
 				out.append({"type": "bring", "who": who})
 		return out
 	out.append({"type": "wait", "watches": 1})
@@ -342,6 +345,9 @@ func _moves() -> Array:
 			out.append({"type": "ask_around"})
 		if Bounty.can_confront(self):
 			out.append({"type": "seize"})
+	for kind in Career.KINDS:
+		if Career.can_take(self, kind):
+			out.append({"type": "take_career", "career": kind})
 	if Bounty.can_deliver(self):
 		out.append({"type": "deliver"})
 	if not Money.shark_debts(self).is_empty() and visit.rolled == 0:
@@ -356,7 +362,7 @@ func _moves() -> Array:
 			out.append({"type": "unfit", "pod": id})
 	if Bar.can_drink(self):
 		out.append({"type": "bar_round"})
-		for who in Bar.companions(self):
+		for who in Bar.choosable(self):
 			out.append({"type": "bring", "who": who})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
@@ -495,6 +501,8 @@ func apply(action: Dictionary) -> String:
 			why = Losses.sign_on(self, action.get("post"), action.get("candidate")) if Bar.here(self) else "there is no bar here"
 		"take_warrant":
 			why = Bounty.take(self, action.get("warrant"))
+		"take_career":
+			why = Career.take(self, action.get("career"))
 		"report_warrant":
 			why = Bounty.report(self)
 		"ask_around":

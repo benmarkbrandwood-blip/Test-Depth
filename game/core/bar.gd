@@ -20,6 +20,12 @@ static func party(game) -> Array:
 	return game.visit.get("with", {}).keys()     # ids as keys: a visit holds only whole numbers
 
 
+# Those who can still be asked along, or told to stay behind: never a sixth.
+static func choosable(game) -> Array:
+	var with := party(game)
+	return companions(game).filter(func(who): return with.size() < 4 or who in with)
+
+
 static func price(game) -> int:
 	return game.data.bar.round + game.data.bar.round_each * party(game).size()
 

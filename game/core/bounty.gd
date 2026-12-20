@@ -136,7 +136,10 @@ static func deliver(game) -> String:
 		return "there is nobody to hand over here"
 	var id: String = game.prisoner.id
 	var pay := pay_for(game)
-	game.cash += pay
+	var toward: int = mini(game.career.get("owed", 0), pay * game.data.rules.career.brig_share / 100)     # the brig on payments
+	if toward > 0:
+		game.career.owed -= toward
+	game.cash += pay - toward
 	game.served[id] = game.day()
 	game.prisoner = {}
 	game.events.append({"kind": "delivered_up", "warrant": id, "amount": pay})

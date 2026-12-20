@@ -183,6 +183,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Bring the wrecked ship's laboratory aboard"
 		"take_backing":
 			return "Borrow %d cr from the plant buyers' consortium" % game.data.expeditions.backing.loan
+		"take_career":
+			return {"bounty": "Take up bounty hunting", "botany": "Take up botany", "trade": "Take up trade"}[a.career]
 		"report_warrant":
 			return "Tell Haldmark Command instead"
 		"lab_deal":
@@ -518,6 +520,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
 		"salvaged_lab":
 			return "The laboratory is winched aboard and bolted into the bay."
+		"career":
+			var line: String = {"bounty": "bounty hunting", "botany": "botany", "trade": "trade"}[e.id]
+			var out: String = "Command notes that you have taken up %s." % line
+			if e.amount > 0:
+				out += " They put up %d cr toward it." % e.amount
+			if e.brig:
+				out += " A brig is fitted for you" + (", %d cr to be paid from bounties." % e.owed if e.owed > 0 else ", at their cost.")
+			return out
 		"backed":
 			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]
 		"warrant_reported":

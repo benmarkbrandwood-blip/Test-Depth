@@ -18,6 +18,7 @@ const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
+const Career = preload("res://core/career.gd")
 const Fight = preload("res://core/fight.gd")
 const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
@@ -477,6 +478,22 @@ static func _mind(changes: Dictionary) -> String:
 	return ", ".join(out)
 
 
+# Command's one suggestion of a line of work, until it is taken.
+static func _career(ui, page: Node) -> void:
+	var game = ui.game
+	if not Career.offered(game):
+		return
+	_text(page, "Haldmark Command suggests you take up a line of work of your own", true)
+	var money := Career.grant(game)
+	_text(page, "Hunting bounties, gathering plants or trading: it stops none of the others.%s" % (" They will put up %d cr." % money if money > 0 else " They have no money to spare."))
+	if Career.needs_brig(game, "bounty"):
+		_text(page, "A bounty hunter is fitted with a brig%s." % (" at their cost" if money > 0 else ", paid for out of %d%% of each bounty, no date" % ui.data.rules.career.brig_share))
+	var row := _row(page)
+	for kind in Career.KINDS:
+		if Career.can_take(game, kind):
+			_chip(ui, row, Words.action(game, {"type": "take_career", "career": kind}), {"type": "take_career", "career": kind})
+
+
 static func _port(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
@@ -498,6 +515,7 @@ static func _port(ui, page: Node) -> void:
 		return
 	if _busy(ui, page):
 		return
+	_career(ui, page)
 	_text(page, "Jobs on offer", true)
 	var offers: Array = Jobs.offers(game)
 	if offers.is_empty():

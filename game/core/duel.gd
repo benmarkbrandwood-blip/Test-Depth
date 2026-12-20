@@ -106,7 +106,7 @@ static func moves(game) -> Array:
 	var duel: Dictionary = game.duel
 	if duel.crippled:
 		var alongside: Array = [{"type": "board_hunter"}, {"type": "leave_hunter"}]
-		for who in Bar.companions(game):
+		for who in Bar.choosable(game):
 			alongside.append({"type": "bring", "who": who})
 		return alongside
 	var out: Array = targets(game).map(func(i): return {"type": "jump", "cell": i})
