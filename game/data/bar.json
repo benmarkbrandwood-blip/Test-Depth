@@ -1,6 +1,7 @@
 {
  "round": 60,
  "rounds_per_visit": 2,
+ "round_each": 20,
  "kinds": ["Free Ports hub", "Verdant farm world", "Foundry world", "mining station", "Tidal Reach water world", "gas platform", "ice moon station", "fuel waystation", "waystation", "capital city", "pleasure city", "elixir dens", "smugglers' moon", "free trade post", "free market", "belt outpost"],
  "leads": [
   {"text": "\"Some work never reaches a board. Buy the right rounds and you hear of it.\""},

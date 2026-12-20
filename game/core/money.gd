@@ -154,12 +154,10 @@ static func overdue(game) -> void:
 			game.events.append({"kind": "overdue", "shark": who, "owed": debt.owed, "taken": rules.collector_crates - left})
 
 
-# `seen`: the Captain has been talking in a bar, so one debt, or a bad name with Haldmark, is enough to be found.
-static func assassin(game, seen := false) -> void:
+static func assassin(game) -> void:
 	var rules: Dictionary = game.data.rules
 	var big: bool = game.debts.values().any(func(d): return d.owed >= rules.big_debt)
-	var wanted: bool = seen and (not game.debts.is_empty() or game.notoriety.haldmark >= rules.notoriety_wary)
-	if not (game.debts.size() >= 2 or big or wanted) or game.roll() > 1:
+	if not (game.debts.size() >= 2 or big) or game.roll() > 1:
 		return
 	if game.roll() >= 3:
 		game.change_morale(-1)

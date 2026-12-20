@@ -384,6 +384,25 @@ func adrift() -> void:
 	ui.game.port = "sanctum"
 	check(not ui.tabs().has("Bar"), "the monastery has none")
 
+	ui.start(4)                                    # a fight: the map, a pick, a square, the orders carried out
+	ui.game.voyage = {}
+	ui.game.fight = {}
+	load("res://core/fight.gd").start(ui.game, "bar", ["okoye"], 3, "test")
+	ui.refresh()
+	ui.look_at("tab", "Fight")
+	await process_frame
+	check(ui.tabs()[0] == "Fight" and ui.find_child("Fight", true, false) != null and _on_screen(ui, "Guard beats Runner"), "the fight has its own page")
+	ui.find_child("Pick_1", true, false).pressed.emit()
+	await process_frame
+	var squares: Array = ui.find_children("Go_*", "Button", true, false)
+	check(ui.fight_pick == 1 and not squares.is_empty(), "one of yours picked, and squares lit")
+	squares[0].pressed.emit()
+	await process_frame
+	check(not ui.game.fight.units[1].plan.is_empty(), "the order is given")
+	ui.find_child("FightGo", true, false).pressed.emit()
+	await process_frame
+	check(ui.game.fight.is_empty() or ui.game.fight.turn == 2, "and carried out")
+
 	ui.start(4)                                    # a duel's end is shown on a card
 	var had_pictures: bool = ui.pictures
 	ui.pictures = true

@@ -159,6 +159,8 @@ func wait_to_arrival(game) -> Dictionary:
 
 
 func choose(game, legal: Array, pick) -> Dictionary:
+	if not game.fight.is_empty():
+		return fight_move(game, legal, pick)
 	if not game.hunt.is_empty():
 		return hunt_move(game, legal, pick)
 	if not game.duel.is_empty():
@@ -241,6 +243,40 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
 	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
+# Send each fighter once to the square that strikes best (else nearest to a foe), then carry out the orders.
+func fight_move(game, legal: Array, pick) -> Dictionary:
+	if style == "random":
+		return legal[pick.between("events", 0, legal.size() - 1)]
+	var units: Array = game.fight.units
+	for i in units.size():
+		var me: Dictionary = units[i]
+		if me.side != "us" or not Fight.up(me) or not me.plan.is_empty():
+			continue
+		var best := {}
+		var score := _strike_score(game, me, me.pos)
+		for a in legal:
+			if a.type == "fight_move" and a.who == i:
+				var s: int = _strike_score(game, me, a.cell)
+				if s > score:
+					score = s
+					best = a
+		if not best.is_empty():
+			return best
+	return {"type": "fight_go"}
+
+
+func _strike_score(game, me: Dictionary, cell: Array) -> int:
+	var best := -1000
+	for them in game.fight.units:
+		if them.side != "them" or not Fight.up(them):
+			continue
+		var d: int = Fight.distance(cell, them.pos)
+		var trial: Dictionary = me.duplicate()
+		trial.pos = cell
+		best = maxi(best, 1000 + Fight.force(game, trial, them, false) * 10 - them.hp if d <= data.fight.styles[me.style].reach else -d * 10)
+	return best
 
 
 # Surface where the guess says it wins; else sweep.

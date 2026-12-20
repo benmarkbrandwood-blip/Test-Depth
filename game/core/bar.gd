@@ -4,14 +4,45 @@ extends RefCounted
 
 const Market = preload("market.gd")
 const Money = preload("money.gd")
+const Fight = preload("fight.gd")
 
 
 static func here(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and game.data.ports[game.port].kind in game.data.bar.kinds
 
 
+# Who may come along: every post that is filled.
+static func companions(game) -> Array:
+	return game.data.crew.keys().filter(func(id): return id != game.vacancy)
+
+
+static func party(game) -> Array:
+	return game.visit.get("with", {}).keys()     # ids as keys: a visit holds only whole numbers
+
+
+static func price(game) -> int:
+	return game.data.bar.round + game.data.bar.round_each * party(game).size()
+
+
+static func bring(game, who: Variant) -> String:
+	if not can_drink(game) or not who is String or not who in companions(game):
+		return "they cannot come"
+	var with: Dictionary = game.visit.get("with", {}).duplicate()
+	if who in with:
+		with.erase(who)
+	else:
+		with[who] = 1
+	game.visit["with"] = with
+	game.events.append({"kind": "brought", "who": who, "coming": who in with})
+	return ""
+
+
+static func wanted(game) -> bool:
+	return not game.debts.is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary
+
+
 static func can_drink(game) -> bool:
-	return here(game) and game.cash >= game.data.bar.round and game.visit.get("rounds", 0) < game.data.bar.rounds_per_visit
+	return here(game) and game.cash >= price(game) and game.visit.get("rounds", 0) < game.data.bar.rounds_per_visit
 
 
 # Jobs talked of only in this bar that the Captain has not heard of yet.
@@ -47,11 +78,24 @@ static func tip(game, far := false) -> Dictionary:
 static func drink(game) -> String:
 	if not can_drink(game):
 		return "there is no drinking to be done here now"
-	Money.pay(game, game.data.bar.round)
+	Money.pay(game, price(game))
 	game.visit["rounds"] = game.visit.get("rounds", 0) + 1
 	_hear(game)
-	Money.assassin(game, true)
+	if wanted(game) and game.roll() <= 1:      # talk travels, and somebody comes through the door
+		var foes: int = 1 + game.debts.size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
+		Fight.start(game, "bar", party(game), maxi(2, foes), "ambush")
 	return ""
+
+
+# What a bar fight costs: a badly hurt fighter is patched at the Captain's expense, and a beating costs the crew's heart.
+static func after(game, e: Dictionary) -> void:
+	if e.result == "lost":
+		game.change_morale(-1)
+	if e.result == "lost" or e.share <= 50:
+		var who: String = e.hurt if e.hurt != "" else "captain"
+		game.events.append({"kind": "patched_up", "who": who, "cost": game.data.rules.wound_cost})
+		Money.pay(game, game.data.rules.wound_cost)
+		game.lay_up(game.data.rules.wound_days)
 
 
 static func _hear(game) -> void:

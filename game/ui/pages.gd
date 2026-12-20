@@ -16,6 +16,8 @@ const Hunt = preload("res://core/hunt.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
+const Fight = preload("res://core/fight.gd")
+const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
 const Stations = preload("res://core/stations.gd")
@@ -436,6 +438,7 @@ static func build(ui, page: Node) -> void:
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
 		"Bar": _bar(ui, page)
+		"Fight": _fight(ui, page)
 		"Shipyard": _shipyard(ui, page)
 		"Station": _station(ui, page)
 		"Jobs": _jobs(ui, page)
@@ -1137,6 +1140,12 @@ static func _bar(ui, page: Node) -> void:
 	var game = ui.game
 	_text(page, "The bar at %s" % Words.port(ui.data, game.port), true)
 	_text(page, "A round buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels, so anyone looking for the ship may hear of it too.")
+	if Bar.can_drink(game):
+		_text(page, "Who drinks with you? Each one adds %d cr to a round, and stands beside you if trouble comes. You are always there." % ui.data.bar.round_each)
+		var mates := _row(page)
+		for who in Bar.companions(game):
+			var style: Dictionary = ui.data.fight.styles[ui.data.fight.crew[who].style]
+			_chip(ui, mates, "%s (%s)%s" % [Words.crew(ui.data, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
 	if game.legal_actions().has({"type": "bar_round"}):
 		_chip(ui, _row(page), Words.action(game, {"type": "bar_round"}), {"type": "bar_round"})
 	else:
@@ -1146,6 +1155,34 @@ static func _bar(ui, page: Node) -> void:
 			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
 		elif ui.data.jobs[id].from_port == game.port:
 			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
+
+
+# The blade fight: the map, what each of yours can do, and the rule of who beats whom.
+static func _fight(ui, page: Node) -> void:
+	var game = ui.game
+	if game.fight.is_empty():
+		return
+	var units: Array = game.fight.units
+	if ui.fight_pick < 0 or ui.fight_pick >= units.size() or units[ui.fight_pick].side != "us" or not Fight.up(units[ui.fight_pick]):
+		ui.fight_pick = 0
+	_text(page, "A fight in %s, turn %d. Click one of yours (blue), then a lit square. Nothing moves until you carry out the orders." % [ui.data.fight.maps[game.fight.map].name, game.fight.turn], true)
+	var across := HBoxContainer.new()
+	page.add_child(across)
+	var view := FightView.new()
+	view.name = "Fight"
+	view.setup(ui, units.map(func(u): return str(u.id).trim_prefix("foe") if u.side == "them" else "You" if u.id == "captain" else Words.crew(ui.data, u.id).left(3)))
+	across.add_child(view)
+	var side := VBoxContainer.new()
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	across.add_child(side)
+	_chip(ui, side, Words.action(game, {"type": "fight_go"}), {"type": "fight_go"}).name = "FightGo"
+	for i in units.size():
+		if Fight.can_leave(game, i):
+			_chip(ui, side, Words.action(game, {"type": "fight_leave", "who": i}), {"type": "fight_leave", "who": i})
+	for u in units:
+		if u.side == "us":
+			_text(side, "%s: %s, %d of %d%s" % [Words.crew(ui.data, u.id).capitalize(), ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
+	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green edges are doors.")
 
 
 # Expeditions (docs/plan-g19-botanicals.md): explore a site, pick finds without knowing their worth, test them, sell them to places that cannot find them.
@@ -1172,7 +1209,7 @@ static func _samples(ui, page: Node) -> void:
 			var visits: int = game.lab_deal.visits.get(game.port, 0)
 			if not game.pods.has("lab") and visits > 0 and visits < ui.data.expeditions.deal.visits:
 				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])
-		if game.visit.get("wreck", false) and not game.pods.has("lab"):
+		if game.visit.get("wreck", 0) == 1 and not game.pods.has("lab"):
 			_text(page, "A wrecked ship lies near the growing ground, its laboratory whole. It needs a free bay, and is lost track of if the ship leaves.")
 		if game.lab_deal.owed > 0:
 			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)

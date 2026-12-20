@@ -22,6 +22,7 @@ var data = GameData.new()
 var game = null
 var save_dir := "user://"
 var tab := "Dock"
+var fight_pick := -1              # the fighter being given orders
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var route_system := ""         # the far system whose places are shown on the course page
@@ -179,6 +180,8 @@ func act(action: Dictionary) -> void:
 			tab = "Dock"
 		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt"]):
 			tab = "Helm"
+		elif not game.fight.is_empty():
+			tab = "Fight"
 		elif tab == "Helm" and game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty():
 			tab = "Dock"
 		if action.type == "travel":
@@ -280,7 +283,7 @@ func _load_file(path: String, label: String) -> void:
 		_read_notes()
 		_note_play("loaded " + label)
 		_auto_key = _rest_key()      # what was just read is already on disk
-		tab = "Dock" if game.duel.is_empty() and game.dive.is_empty() else "Helm"
+		tab = "Fight" if not game.fight.is_empty() else "Dock" if game.duel.is_empty() and game.dive.is_empty() else "Helm"
 		watch_pick = -1
 		message = "%s loaded." % label
 	refresh()
@@ -371,6 +374,8 @@ func tabs() -> Array:
 		out.insert(out.find("Jobs"), "Bar")
 	if game != null and game.at != "" and game.voyage.is_empty():
 		out.insert(1, "Station")
+	if game != null and not game.fight.is_empty():
+		out.insert(0, "Fight")
 	return (["Helm"] if game != null and not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty()) else []) + out
 
 

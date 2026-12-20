@@ -10,7 +10,7 @@ const Boarding = preload("res://core/boarding.gd")
 # What happened -> which short sound. Several events at once play the first one listed.
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",
 	"assassin": "alert", "overdue": "alert", "looted": "discover", "handed_over": "objective_progress", "repaid": "objective_progress",
-	"captured": "objective_solved", "duel": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
+	"captured": "objective_solved", "duel": "alert", "fight_start": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
 	"duel_lost": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat"}
 
 var on := true                      # the player's switch; kept in user://music.cfg
@@ -83,7 +83,7 @@ static func mood_for(ui) -> String:
 		return "dive"
 	if not game.hunt.is_empty():
 		return "stalk"
-	if not game.duel.is_empty() or game.deciding.has("step"):
+	if not game.fight.is_empty() or not game.duel.is_empty() or game.deciding.has("step"):
 		return "battle"                      # the jump duel, and alongside a ship that was stopped
 	if not game.voyage.is_empty() and game.voyage.get("to", "") != game.port:
 		return "stalk" if Boarding.due(game, game.voyage.to) else "warp_travel"

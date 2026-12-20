@@ -1,0 +1,43 @@
+# G22: The blade fight (bar brawls, then boarding)
+
+**Librarian type:** plan
+**Status:** written 2026-12-20. F1, F2 and F3 are built (the fight in the bar); F4 (boarding) is not.
+**Related:** `plan-g21-life-ashore.md` (the bar, wounds), `design-systems-expansion.md` (M6 blade fight and boarding, O9), `plan-g8-boarding.md` (boarding today: three choices and a die roll, **no minigame**).
+
+## Operator's ask (2026-12-20)
+
+The bar brawl follows the same minigame as ship boarding, on a different map. Something like The Ancient Art of War, altered for the technology and scenery, with larger or smaller numbers on either side. The player chooses who goes along. A wound goes to the most hurt of those brought. The Captain fights better than most but can die (death itself is a later stage; nobody dies while the spy case is open).
+
+## Borrowed ideas (ours is its own game)
+
+From the old game, as described on Wikipedia: three fighting kinds that beat each other in a circle, mixed groups of any size, terrain that matters, morale that makes a losing side run, and retreat. Not taken: its campaign map, supplies, and any names, pictures or levels.
+
+## Rules
+
+- **Shields stop projectiles, so everyone fights hand to hand** (canon).
+- **Three styles:** **Guard** (blade and heavy shield) beats **Runner** (two short blades, moves farthest), Runner beats **Pole** (long haft, strikes two squares), Pole beats Guard. Each person has one style.
+- **Map:** a small grid of floor, walls, raised places (tables, counters, crates: the fighter there hits harder) and doors.
+- **A turn:** the Captain gives each of the party a square to move to (or leaves them holding), then commits. Both sides move, then everyone with an enemy in reach strikes one. Nothing moves until commit.
+- **A strike:** 2 points; +1 with the advantage of style, -1 against it; +1 from a raised place; -1 against a Guard who held still; a die adds 1 on a 5 or 6.
+- **Down, not dead:** at 0 points a fighter is down and out of the fight.
+- **Morale:** a side that loses more than half its people breaks and runs. The Captain down loses the fight.
+- **Getting out:** a party member on a door square may leave; when the Captain leaves, the fight is over.
+- **Numbers:** one to five on the player's side, one to eight against.
+
+## Stages
+
+| Stage | What |
+|---|---|
+| F1 | The rules as `game/core/fight.gd`, maps and fighters in `game/data/fight.json`, tests |
+| F2 | The fight screen, drawn in code |
+| F3 | The bar: choose who goes, the ambush starts a fight, wounds and costs |
+| F4 | Boarding on the same rules, on ship maps: the Snare jobs' lock step and boarding a disabled hunter. Numbers set by the size of the ship (O9) |
+| Later | Real-time version (noted for the duel too), pictures, injuries and the medic (G21 M1) |
+
+## Built, 2026-12-20 (F1 to F3)
+
+- A round in the bar can bring an ambush when the Captain owes money or has a bad name in Haldmark (one chance in six). Before drinking, the Captain picks who comes; each costs 20 cr more a round.
+- Foes: one, plus one per lender owed, plus two for a bad name, plus up to two; never fewer than two.
+- After: a beating costs heart; a fighter at half health or less is patched up for 300 cr and two days, the most hurt first. Nobody dies yet.
+- Test player that only closes on the nearest foe, wins of 100: one against one 42, one against four 10, five against three 93, five against eight 7. Not tuned by human play.
+- Not yet: boarding (F4), injuries as a lasting state and the medic (G21 M1), pictures, a real-time version.

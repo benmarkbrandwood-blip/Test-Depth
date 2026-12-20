@@ -14,6 +14,7 @@ const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
+const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
@@ -53,6 +54,7 @@ var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.
 var lab_deal: Dictionary = {}     # {visits: {place: selling visits}, owed: cr still to pay for a laboratory taken on payments}
 var heard: Array = []             # ids of the jobs heard of in a bar
 var ledger: Array = []            # [day, cash, owed] at the end of each day something was done, for the money chart
+var fight: Dictionary = {}        # the blade fight under way (fight.gd)
 var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
 var states_day: int = 0           # the last day the states have been run for
@@ -155,6 +157,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	states = {}
 	states_day = 0
 	duel = {}
+	fight = {}
 	hunt = {}
 	ledger = []
 	heard = []
@@ -223,6 +226,8 @@ func legal_actions() -> Array:
 		return []
 	if not hunt.is_empty():
 		return Hunt.moves(self)
+	if not fight.is_empty():
+		return Fight.actions(self)
 	if not duel.is_empty():
 		return Duel.moves(self)
 	if not expedition.is_empty():
@@ -312,6 +317,8 @@ func _moves() -> Array:
 			out.append({"type": "unfit", "pod": id})
 	if Bar.can_drink(self):
 		out.append({"type": "bar_round"})
+		for who in Bar.companions(self):
+			out.append({"type": "bring", "who": who})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
 	if Expedition.can_salvage(self):
@@ -347,6 +354,8 @@ func apply(action: Dictionary) -> String:
 		return "a decision is waiting"
 	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is hunting: see to the hunt"
+	if not looking and not fight.is_empty() and not action.get("type") in ["fight_move", "fight_go", "fight_leave"]:
+		return "there is a fight going on"
 	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
 		return "a hunter is on the ship: see to the duel"
 	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
@@ -429,6 +438,14 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.finish(self)
 		"test_finds":
 			why = Expedition.test(self)
+		"bring":
+			why = Bar.bring(self, action.get("who"))
+		"fight_move":
+			why = Fight.order(self, action.get("who"), action.get("cell")) if not fight.is_empty() else "there is no fight"
+		"fight_go":
+			why = Fight.go(self) if not fight.is_empty() else "there is no fight"
+		"fight_leave":
+			why = Fight.leave(self, action.get("who")) if not fight.is_empty() else "there is no fight"
 		"bar_round":
 			why = Bar.drink(self)
 		"salvage_lab":
@@ -474,6 +491,9 @@ func apply(action: Dictionary) -> String:
 	if why != "":
 		events = happened
 		return why
+	for e in events.duplicate():
+		if e.kind == "fight_end" and e.why == "ambush":
+			Bar.after(self, e)
 	Jobs.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)

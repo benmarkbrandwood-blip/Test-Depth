@@ -92,7 +92,7 @@ static func survey(game) -> String:
 	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
 	game.events.append({"kind": "surveyed", "count": found.size()})
 	if kind == "botanical" and not Pods.has(game, "lab") and not game.lab_deal.get("salvaged", false):
-		game.visit["wreck"] = true       # the party has come on a wrecked ship with a laboratory aboard
+		game.visit["wreck"] = 1          # the party has come on a wrecked ship with a laboratory aboard
 		game.events.append({"kind": "wreck_lab"})
 	return ""
 
@@ -195,7 +195,7 @@ static func sell(game, id: Variant, which: Variant) -> String:
 
 # A laboratory found in a wreck while gathering plants: free, once, for as long as the ship stays.
 static func can_salvage(game) -> bool:
-	return game.visit.get("wreck", false) and game.voyage.is_empty() and game.expedition.is_empty() and not Pods.has(game, "lab") \
+	return game.visit.get("wreck", 0) == 1 and game.voyage.is_empty() and game.expedition.is_empty() and not Pods.has(game, "lab") \
 		and Pods.bays_used(game) + game.data.pods.lab.bays <= game.data.rules.bays
 
 

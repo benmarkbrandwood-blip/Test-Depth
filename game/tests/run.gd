@@ -17,6 +17,7 @@ const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
+const Fight = preload("res://core/fight.gd")
 const Bar = preload("res://core/bar.gd")
 const Expedition = preload("res://core/expedition.gd")
 const World = preload("res://core/world.gd")
@@ -91,6 +92,7 @@ func _init() -> void:
 		test_lab_deal()
 		test_bar()
 		test_wreck_lab()
+		test_fight()
 		test_specialist_buyers()
 		test_relics()
 		test_lent_pod()
@@ -216,7 +218,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 24", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 25", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -230,10 +232,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v24.json")
-	check(Save.to_text(game) == golden, "saving matches the version 24 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v25.json")
+	check(Save.to_text(game) == golden, "saving matches the version 25 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 24 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 25 file loads and saves unchanged")
+	var v24: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v24.json"), data)     # before the fight
+	check(v24.game != null and v24.game.fight.is_empty() and _no_ledger(Save.to_text(v24.game)) == _no_ledger(golden), "a version 24 save still loads")
 	var v23: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v23.json"), data)     # before the bar
 	check(v23.game != null and v23.game.heard.is_empty() and _no_ledger(Save.to_text(v23.game)) == _no_ledger(golden), "a version 23 save still loads")
 	var v22: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v22.json"), data)     # before the payments
@@ -1203,6 +1207,7 @@ func _no_ledger(text: String) -> String:
 	var state: Dictionary = JSON.parse_string(text)
 	state.erase("ledger")
 	state.erase("heard")
+	state.erase("fight")
 	return JSON.stringify(state)
 
 
@@ -1359,16 +1364,28 @@ func test_bar() -> void:
 	game.apply({"type": "bar_round"})
 	game.apply({"type": "bar_round"})
 	check(game.apply({"type": "bar_round"}) != "", "two rounds a visit")
+	game.visit = Game.new_visit()
+	check(game.apply({"type": "bring", "who": "okoye"}) == "" and Bar.party(game) == ["okoye"] and Bar.price(game) == data.bar.round + data.bar.round_each, "company costs a little more")
+	var with: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(with.game != null and Bar.party(with.game) == ["okoye"], "who is coming is saved: %s" % with.error)
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.heard == game.heard and loaded.game.visit == game.visit, "what was heard is saved")
-	var found := false
 	game.debts = {"vell": {"owed": 1300, "due": 9999}}
-	for i in 60:
+	for i in 80:
+		if not game.fight.is_empty():
+			break
 		game.visit = Game.new_visit()
 		game.voyage = {}
 		game.apply({"type": "bar_round"})
-		found = found or game.events.any(func(e): return e.kind == "assassin")
-	check(found, "a debtor who talks in bars is found")
+	check(not game.fight.is_empty() and game.fight.map == "bar", "a debtor who talks in bars is found, and there is a fight")
+	check(game.apply({"type": "bar_round"}) != "" and game.legal_actions().all(func(a): return a.type in ["fight_move", "fight_go", "fight_leave"]), "nothing else until it is over")
+	var half: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(half.game != null and half.game.fight == game.fight, "a fight under way is saved")
+	for i in 20:
+		if not game.fight.is_empty():
+			game.apply({"type": "fight_go"})
+	check(game.fight.is_empty(), "a fight ends within its turns")
+	game.debts = {}
 	game.port = "sanctum"
 	game.voyage = {}
 	check(not Bar.here(game) and game.apply({"type": "bar_round"}) != "", "no bar at the monastery")
@@ -1410,6 +1427,59 @@ func test_specialist_buyers() -> void:
 	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.buyers["pleasure city"].tested / 100, "a buyer with no such firm pays the going rate")
 
 
+func test_fight() -> void:
+	var game = fresh()
+	Fight.start(game, "bar", ["okoye", "kovac"], 4, "test")
+	check(Fight.standing(game, "us") == 3 and Fight.standing(game, "them") == 4, "three against four")
+	var rows: Array = data.fight.maps.bar.rows
+	check(rows.all(func(row): return row.length() == rows[0].length()), "the map is square-cornered")
+	check((data.fight.maps.bar.party + data.fight.maps.bar.foes).all(func(c): return Fight.tile(game, [int(c[0]), int(c[1])]) != "#"), "everyone starts on open floor")
+	for i in 3:
+		check(Fight.moves(game, i).all(func(c): return Fight.tile(game, c) != "#" and Fight.at(game, c) < 0), "moves end on empty floor")
+	var cell: Array = Fight.moves(game, 0)[0]
+	var was: Array = game.fight.units[0].pos.duplicate()
+	check(game.apply({"type": "fight_move", "who": 0, "cell": cell}) == "" and game.fight.units[0].pos == was, "an order moves nothing yet")
+	check(not cell in Fight.moves(game, 1), "two are not sent to one square")
+	check(game.apply({"type": "fight_move", "who": 3, "cell": cell}) != "", "the other side takes no orders")
+	check(game.apply({"type": "fight_go"}) == "" and (game.fight.is_empty() or game.fight.units[0].pos == cell), "then it does")
+	var guard := {"style": "guard", "pos": [1, 1]}
+	var runner := {"style": "runner", "pos": [2, 1]}
+	Fight.start(game, "bar", [], 1, "test")
+	check(Fight.force(game, guard, runner, false) == data.fight.strike + 1 and Fight.force(game, runner, guard, false) == data.fight.strike - 1, "a Guard has the better of a Runner")
+	game.fight.units[0].pos = [0, 1]
+	check(Fight.can_leave(game, 0) and game.apply({"type": "fight_leave", "who": 0}) == "" and game.fight.is_empty() and game.events.any(func(e): return e.kind == "fight_end" and e.result == "fled"), "the Captain can get out by a door")
+	# Every size of fight ends, and numbers count.
+	var wins := {}
+	for case in [[[], 1], [[], 4], [["okoye", "rauth", "teller", "kovac"], 3], [["okoye", "rauth", "teller", "kovac"], 8]]:
+		var won := 0
+		for seed in 100:
+			var g = fresh(seed)
+			Fight.start(g, "bar", case[0], case[1], "test")
+			var turns := 0
+			while not g.fight.is_empty() and turns < 30:
+				for i in g.fight.units.size():
+					var u: Dictionary = g.fight.units[i]
+					if u.side != "us" or not Fight.up(u):
+						continue
+					var best: Array = []
+					var score := -1000
+					for c in [u.pos] + Fight.moves(g, i):
+						var near: int = g.fight.units.filter(func(t): return t.side == "them" and Fight.up(t)).map(func(t): return Fight.distance(c, t.pos)).min()
+						if -near > score:
+							score = -near
+							best = c
+					if best != u.pos:
+						g.apply({"type": "fight_move", "who": i, "cell": best})
+				g.apply({"type": "fight_go"})
+				turns += 1
+				if g.events.any(func(e): return e.kind == "fight_end" and e.result == "won"):
+					won += 1
+			check(g.fight.is_empty(), "the fight ended: %d foes, seed %d" % [case[1], seed])
+		wins["%d v %d" % [case[0].size() + 1, case[1]]] = won
+	print("fight wins of 100: ", wins)
+	check(wins["1 v 1"] > wins["1 v 4"] and wins["5 v 3"] > wins["5 v 8"], "numbers count")
+
+
 func test_wreck_lab() -> void:
 	var game = fresh()
 	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
@@ -1418,6 +1488,8 @@ func test_wreck_lab() -> void:
 	game.pods.append("cargo")
 	check(game.apply({"type": "survey"}) == "" and game.events.any(func(e): return e.kind == "wreck_lab"), "the first plant search comes on a wreck")
 	game.apply({"type": "finish"})
+	var seen: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(seen.game != null and seen.game.visit == game.visit, "a save made beside the wreck loads: %s" % seen.error)
 	check(not game.legal_actions().any(func(a): return a.type == "salvage_lab"), "no free bay, nothing to bring aboard")
 	game.pods.erase("cargo")
 	var cash: int = game.cash

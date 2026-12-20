@@ -20,6 +20,10 @@ static func crew(data, id: String) -> String:
 	return "the Captain" if id == "captain" else data.crew[id].name.get_slice(" ", 1)
 
 
+static func fighter(data, id: String) -> String:
+	return "one of theirs (%s)" % id.trim_prefix("foe") if id.begins_with("foe") else crew(data, id)
+
+
 static func room(data, id: String) -> String:
 	return data.rooms[id].name
 
@@ -153,7 +157,16 @@ static func action(game, a: Dictionary) -> String:
 		"hunt":
 			return "Turn and hunt it"
 		"bar_round":
-			return "Buy a round (%d cr) and listen" % game.data.bar.round
+			return "Buy a round (%d cr) and listen" % load("res://core/bar.gd").price(game)
+		"bring":
+			var coming: bool = a.who in game.visit.get("with", {})
+			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
+		"fight_move":
+			return "Move %s" % crew(data, game.fight.units[a.who].id)
+		"fight_go":
+			return "Carry out the orders"
+		"fight_leave":
+			return "%s slips out by the door" % crew(data, game.fight.units[a.who].id).capitalize()
 		"salvage_lab":
 			return "Bring the wrecked ship's laboratory aboard"
 		"lab_deal":
@@ -387,6 +400,19 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.faults[e.fault].text.repaired
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
+		"brought":
+			return ("%s comes along." if e.coming else "%s stays aboard.") % crew(data, e.who).capitalize()
+		"fight_start":
+			return "Somebody has been listening. %d of them come in with blades drawn, against %d of yours." % [e.theirs, e.ours]
+		"fight_hit":
+			return "%s strikes %s for %d%s." % [fighter(data, e.who).capitalize(), fighter(data, e.whom), e.n, ": down" if e.down else ""]
+		"fight_left":
+			return "%s is out of the door." % fighter(data, e.who).capitalize()
+		"fight_end":
+			return {"won": "They have had enough, and run.", "lost": "It goes against you, and you are lucky to get back aboard.",
+				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters."}[e.result]
+		"patched_up":
+			return "%s is badly hurt. Patching up costs %d cr and two days." % [crew(data, e.who).capitalize(), e.cost]
 		"bar_job":
 			var entry: Dictionary = data.jobs[e.job]
 			return "A quiet word over the second glass: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
