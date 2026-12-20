@@ -13,9 +13,15 @@ const Jobs = preload("jobs.gd")
 static func kind_of(game) -> String:
 	var site: String = game.data.ports[game.port].kind
 	for id in game.data.expeditions.kinds:
-		if game.data.expeditions.kinds[id].site == site:
+		var kind: Dictionary = game.data.expeditions.kinds[id]
+		if kind.get("site", "") == site or game.port in kind.get("places", []) and heard_of(game, game.port):
 			return id
 	return ""
+
+
+# Some sites are secret: the only word of where they lie is heard in a bar.
+static func heard_of(game, place: String) -> bool:
+	return "relic:" + place in game.heard
 
 
 static func item(data, id: String) -> Dictionary:

@@ -3,16 +3,17 @@ extends RefCounted
 
 
 # A port never pays more for a good than it asks, whatever the standing.
-static func price(game, good: String, side: String) -> int:
+static func price(game, good: String, side: String, at := "") -> int:
+	var here: String = at if at != "" else game.port
 	if side == "sell":
-		return mini(_listed(game, good, "sell"), _listed(game, good, "buy"))
-	return _listed(game, good, side)
+		return mini(_listed(game, good, "sell", here), _listed(game, good, "buy", here))
+	return _listed(game, good, side, here)
 
 
-static func _listed(game, good: String, side: String) -> int:
-	var place: Dictionary = game.data.ports[game.port]
+static func _listed(game, good: String, side: String, at: String) -> int:
+	var place: Dictionary = game.data.ports[at]
 	var listed: int = place[side][good]
-	var entry: Dictionary = game.states.get(game.data.system_of(game.port), {})      # world.gd
+	var entry: Dictionary = game.states.get(game.data.system_of(at), {})      # world.gd
 	if entry.get("id", "") != "":
 		listed = (listed * int(game.data.states[entry.id].prices.get(good, 100)) + 50) / 100
 	var standing: int = game.standing[place.faction]

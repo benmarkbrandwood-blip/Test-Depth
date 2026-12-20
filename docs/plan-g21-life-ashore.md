@@ -1,7 +1,7 @@
 # G21: Life ashore: money trend, pods on the map, the bar, injuries and the medic, the botanist's start
 
 **Librarian type:** plan
-**Status:** written 2026-12-20 from the operator's notes. A1 (money chart), A2 (pods on the Ship map) and A3 (botanist start, results in `plan-g19-botanicals.md`) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
+**Status:** written 2026-12-20 from the operator's notes. A1 (money chart), A2 (pods on the Ship map), A3 (botanist start, results in `plan-g19-botanicals.md`) and B1 (the bar, with relic sites) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
 **Related:** `plan-g19-botanicals.md` (botanist balance), `design-systems-expansion.md` (venues, pod P2 medibay), `plan-g8-boarding.md` (the fight this reuses).
 
 ## What the operator asked (2026-12-20)
@@ -41,3 +41,11 @@ Suggested order: A1, A2, A3 (small and seen at once), then B1, B2, M1, M2.
 - **Pod prices:** lower the laboratory's price, or other pods', where the career they open does not work. Check what a pod debt does to other careers.
 
 **Measured 2026-12-20** (60 games each, sandbox, median net worth at day 90): job bot +11,900; trader +1,900; pod and station bot -30,400 (not investigated; may be the bot's play); botanist with the laboratory **free** -49,500, and -14,000 with late penalties also off. So the laboratory's price is not what sinks botany, and a found laboratory would not fix it either. The pod bot flies Command's lent cargo pod and never buys one, so it says nothing about pod prices. A laboratory on payments touches other careers only by holding the one bay until paid; payments come from plant sales only. No prices changed.
+
+## B1 as built (2026-12-20)
+
+A Bar tab at the kinds of place listed in `game/data/bar.json`. A round costs 60 cr, two a visit. It gives one of: a smuggling job that is on no board (five, in Grenzstern), a price tip (now and then across systems, once the lanes are open), a career lead, the whereabouts of a relic site, or nothing. All chosen and worded by the game. Talking while owing money, or with a bad name in Haldmark, can get the ship found (the existing collector attack). Save version 24.
+
+**Relics** (operator, 2026-12-20) are a second kind of expedition: six remote places, five relics, tested in the laboratory and sold to research stations, capitals, industry and smugglers. **The bar is the only source of where they are.** No pictures yet.
+
+**Careers with no gossip yet** because they are not built: bounty, assassin, kidnap, tracking. B2 (the brawl, and choosing who goes with the Captain) is not built.

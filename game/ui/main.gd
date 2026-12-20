@@ -13,6 +13,7 @@ const Reader = preload("res://llm/reader.gd")
 const Model = preload("res://llm/model.gd")
 const Music = preload("music.gd")
 
+const Bar = preload("res://core/bar.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
@@ -366,6 +367,8 @@ func tabs() -> Array:
 	var out: Array = TABS.duplicate()
 	if game != null and game.voyage.is_empty() and data.has_yard(game.port):
 		out.insert(1, "Shipyard")        # only where there is a yard
+	if game != null and Bar.here(game):
+		out.insert(out.find("Jobs"), "Bar")
 	if game != null and game.at != "" and game.voyage.is_empty():
 		out.insert(1, "Station")
 	return (["Helm"] if game != null and not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty()) else []) + out

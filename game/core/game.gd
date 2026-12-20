@@ -13,6 +13,7 @@ const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Expedition = preload("expedition.gd")
+const Bar = preload("bar.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
@@ -50,6 +51,7 @@ var expedition: Dictionary = {}   # the landing party out now: kind, the finds l
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
 var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.gd)
 var lab_deal: Dictionary = {}     # {visits: {place: selling visits}, owed: cr still to pay for a laboratory taken on payments}
+var heard: Array = []             # ids of the jobs heard of in a bar
 var ledger: Array = []            # [day, cash, owed] at the end of each day something was done, for the money chart
 var duel: Dictionary = {}         # the jump duel under way (duel.gd)
 var difficulty: Dictionary = {}   # the settings this game is played at: a preset name, percents, and the day they were changed (0: never)
@@ -155,6 +157,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	duel = {}
 	hunt = {}
 	ledger = []
+	heard = []
 	lab_deal = {"visits": {}, "owed": 0}
 	visit = new_visit()
 	next_treat = data.rules.treat_every
@@ -307,6 +310,8 @@ func _moves() -> Array:
 	for id in pods:
 		if Pods.can_unfit(self, id) == "":
 			out.append({"type": "unfit", "pod": id})
+	if Bar.can_drink(self):
+		out.append({"type": "bar_round"})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
 	if Expedition.deal_offered(self):
@@ -422,6 +427,8 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.finish(self)
 		"test_finds":
 			why = Expedition.test(self)
+		"bar_round":
+			why = Bar.drink(self)
 		"lab_deal":
 			why = Expedition.take_deal(self)
 		"sell_finds":

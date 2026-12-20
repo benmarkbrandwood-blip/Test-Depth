@@ -15,6 +15,7 @@ const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
+const Bar = preload("res://core/bar.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
 const Stations = preload("res://core/stations.gd")
@@ -434,6 +435,7 @@ static func build(ui, page: Node) -> void:
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
+		"Bar": _bar(ui, page)
 		"Shipyard": _shipyard(ui, page)
 		"Station": _station(ui, page)
 		"Jobs": _jobs(ui, page)
@@ -1130,6 +1132,22 @@ static func _market(ui, page: Node) -> void:
 	_samples(ui, page)
 
 
+# The bar: a round at a time, and the jobs heard of here.
+static func _bar(ui, page: Node) -> void:
+	var game = ui.game
+	_text(page, "The bar at %s" % Words.port(ui.data, game.port), true)
+	_text(page, "A round buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels, so anyone looking for the ship may hear of it too.")
+	if game.legal_actions().has({"type": "bar_round"}):
+		_chip(ui, _row(page), Words.action(game, {"type": "bar_round"}), {"type": "bar_round"})
+	else:
+		_text(page, "Nobody has more to say this visit." if game.visit.get("rounds", 0) >= ui.data.bar.rounds_per_visit else "Not enough cash for a round.")
+	for id in game.heard:
+		if id.begins_with("relic:"):
+			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
+		elif ui.data.jobs[id].from_port == game.port:
+			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
+
+
 # Expeditions (docs/plan-g19-botanicals.md): explore a site, pick finds without knowing their worth, test them, sell them to places that cannot find them.
 static func _samples(ui, page: Node) -> void:
 	var game = ui.game
@@ -1146,7 +1164,7 @@ static func _samples(ui, page: Node) -> void:
 		_text(page, "Aboard: %s." % (", ".join(held) if not held.is_empty() else "nothing"))
 		if kind != "":
 			var why: String = Expedition.why_not_survey(game)
-			_text(page, "Nobody farms this world; whatever grows here is free to take." if why == "" else "Exploring: %s." % why)
+			_text(page, ui.data.expeditions.kinds[kind].ground if why == "" else "Exploring: %s." % why)
 		if Expedition.buys_here(game):
 			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
 			var visits: int = game.lab_deal.visits.get(game.port, 0)

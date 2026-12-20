@@ -1,0 +1,320 @@
+{
+	"accused": [],
+	"at": "",
+	"bought_day": {},
+	"bought_n": {},
+	"cargo": {},
+	"cargo_cost": {},
+	"cash": 590,
+	"chapter": {},
+	"deadline": 20,
+	"debts": {},
+	"deciding": {},
+	"delivered": {},
+	"difficulty": {
+		"cash": 100,
+		"changed": 0,
+		"costs": 100,
+		"deadline": 100,
+		"faults": 100,
+		"loan": 100,
+		"pay": 100,
+		"preset": "normal"
+	},
+	"director": {
+		"asked": 14,
+		"due": 0,
+		"last": 0,
+		"omen": ""
+	},
+	"dive": {},
+	"dive_in": 4,
+	"duel": {},
+	"ending": {},
+	"expedition": {},
+	"faults": {
+		"array": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"fin": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"harmonics": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"recycler": {
+			"broken": 0,
+			"in": 1,
+			"patched": 0
+		}
+	},
+	"finds": {},
+	"gone": [],
+	"heard": [],
+	"held": {},
+	"hired": {},
+	"history": [
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 7
+		},
+		{
+			"type": "wait",
+			"watches": 6
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 9
+		},
+		{
+			"type": "wait",
+			"watches": 2
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		},
+		{
+			"type": "wait",
+			"watches": 3
+		}
+	],
+	"hunt": {},
+	"job": {},
+	"known": {},
+	"lab_deal": {
+		"owed": 0,
+		"visits": {}
+	},
+	"ledger": [
+		[
+			1,
+			1500,
+			0
+		],
+		[
+			3,
+			1360,
+			0
+		],
+		[
+			4,
+			1290,
+			0
+		],
+		[
+			5,
+			1220,
+			0
+		],
+		[
+			7,
+			1080,
+			0
+		],
+		[
+			8,
+			1010,
+			0
+		],
+		[
+			9,
+			940,
+			0
+		],
+		[
+			10,
+			870,
+			0
+		],
+		[
+			12,
+			730,
+			0
+		],
+		[
+			13,
+			660,
+			0
+		],
+		[
+			14,
+			590,
+			0
+		]
+	],
+	"loaned": [],
+	"looks": {
+		"day": 1,
+		"n": 0
+	},
+	"morale": 3,
+	"nerve_until": 0,
+	"next_treat": 16,
+	"notes": [
+		{
+			"day": 2,
+			"incident": 0,
+			"result": {
+				"reporter": "okoye",
+				"room": "captain",
+				"text": "the Captain's personal log has been read",
+				"window": [
+					2,
+					3
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 3,
+			"incident": 1,
+			"result": {
+				"reporter": "okoye",
+				"room": "chart",
+				"text": "someone has moved the plotted route",
+				"window": [
+					5,
+					6
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 4,
+			"incident": 2,
+			"result": {
+				"reporter": "captain",
+				"room": "cargo",
+				"text": "a beacon is hidden in the outbound freight",
+				"window": [
+					9,
+					10
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 5,
+			"incident": 3,
+			"result": {
+				"reporter": "kovac",
+				"room": "rec",
+				"text": "a note has been left in the card box",
+				"window": [
+					12,
+					13
+				]
+			},
+			"type": "report"
+		}
+	],
+	"notoriety": {
+		"brokers": 0,
+		"choir": 0,
+		"consortium": 0,
+		"guild": 0,
+		"haldmark": 0,
+		"syndicates": 0,
+		"union": 0
+	},
+	"pay_percent": {},
+	"pods": [],
+	"port": "haven",
+	"pursuit": 0,
+	"rng": {
+		"dice": 4184455950,
+		"director": 3074027448,
+		"events": 1406586260,
+		"market": 2658014284,
+		"spy": 1471576953,
+		"world": 3243604033
+	},
+	"seed": 2026,
+	"seen": {
+		"haven": {
+			"alloys": 53,
+			"coolant": 79,
+			"electronics": 158,
+			"elixir": 141,
+			"luxuries": 246,
+			"medicine": 114,
+			"parts": 97,
+			"staples": 9,
+			"stimulants": 132,
+			"water": 7
+		}
+	},
+	"standing": {
+		"brokers": 0,
+		"choir": 0,
+		"consortium": 0,
+		"guild": 0,
+		"haldmark": 0,
+		"syndicates": 0,
+		"union": 0
+	},
+	"states": {},
+	"states_day": 0,
+	"stations": {
+		"relay": {
+			"claimed": 0,
+			"cost": {},
+			"known": 0,
+			"last": 0,
+			"stock": {},
+			"traffic": 0
+		}
+	},
+	"surveyed": {},
+	"taken": {},
+	"trust": {
+		"kovac": 3,
+		"okoye": 3,
+		"rauth": 3,
+		"teller": 3
+	},
+	"vacancy": "",
+	"verdict": "",
+	"version": 24,
+	"visit": {
+		"borrowed": {},
+		"extra_treat": 0,
+		"repaid": {},
+		"rolled": 0,
+		"sold": {}
+	},
+	"voyage": {},
+	"watch": 55,
+	"wrong": []
+}

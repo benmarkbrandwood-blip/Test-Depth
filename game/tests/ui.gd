@@ -375,6 +375,14 @@ func adrift() -> void:
 	await process_frame
 	check(_on_screen(ui, "Pods (1 of 1 bays in use)") and _on_screen(ui, ui.data.pods.cargo.name), "the fitted pod is shown under the deck plan")
 
+	ui.start(4)                                    # the bar: only where there is one
+	ui.game.voyage = {}
+	ui.look_at("tab", "Bar")
+	await process_frame
+	check(ui.tabs().has("Bar") and _on_screen(ui, "The bar at Haven"), "Haven has a Bar tab")
+	ui.game.port = "sanctum"
+	check(not ui.tabs().has("Bar"), "the monastery has none")
+
 	ui.start(4)                                    # a duel's end is shown on a card
 	var had_pictures: bool = ui.pictures
 	ui.pictures = true

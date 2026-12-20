@@ -25,8 +25,32 @@
   ]
  ],
  "kinds": {
+  "relic": {
+   "places": ["reliquary", "hulk", "verger", "tinker", "hollow", "slag"],
+   "pod": "lab",
+   "noun": "alien relic",
+   "ground": "Something not made by people lies here, if the talk was true.",
+   "richness": {"reliquary": 45, "hulk": 25},
+   "items": [
+    {"id": "shardglass", "name": "Shardglass", "text": "a splinter of black glass that stays warm", "value": 90, "danger": 0},
+    {"id": "knotwire", "name": "Knotwire", "text": "a coil of metal that will not stay straight", "value": 140, "danger": 0},
+    {"id": "tallystone", "name": "Tally stone", "text": "a smooth stone marked in rows", "value": 200, "danger": 1},
+    {"id": "lampseed", "name": "Lamp seed", "text": "a bead that lights when held", "value": 290, "danger": 1},
+    {"id": "quietengine", "name": "Quiet engine", "text": "a fist-sized machine that hums without power", "value": 420, "danger": 2}
+   ],
+   "buyers": {
+    "research station": {"raw": 120, "tested": 260},
+    "capital city": {"raw": 160, "tested": 320},
+    "embassy city": {"raw": 160, "tested": 320},
+    "Foundry world": {"raw": 130, "tested": 270},
+    "Free Ports hub": {"raw": 140, "tested": 240},
+    "smugglers' moon": {"raw": 180, "tested": 220},
+    "pleasure city": {"raw": 170, "tested": 250}
+   }
+  },
   "botanical": {
    "site": "garden world",
+   "ground": "Nobody farms this world; whatever grows here is free to take.",
    "pod": "lab",
    "noun": "plant sample",
    "richness": {

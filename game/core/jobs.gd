@@ -24,6 +24,8 @@ static func offers(game) -> Array:
 			continue
 		if not game.lanes_open() and data.system_of(entry.from_port) != data.system_of(entry.to_port):
 			continue
+		if entry.get("bar", false) and not entry.id in game.heard:
+			continue
 		if entry.get("intercept", false) and not knows_drones(game):
 			continue
 		if entry.crates > Market.space(game) + Pods.lendable_room(game, entry) or Faults.blocks_job(game, entry):

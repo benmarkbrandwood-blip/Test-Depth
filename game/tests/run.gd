@@ -17,6 +17,7 @@ const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Director = preload("res://core/director.gd")
 const Stations = preload("res://core/stations.gd")
+const Bar = preload("res://core/bar.gd")
 const Expedition = preload("res://core/expedition.gd")
 const World = preload("res://core/world.gd")
 const Duel = preload("res://core/duel.gd")
@@ -88,6 +89,8 @@ func _init() -> void:
 		test_difficulty()
 		test_ledger()
 		test_lab_deal()
+		test_bar()
+		test_relics()
 		test_lent_pod()
 		test_faults()
 		test_director()
@@ -118,8 +121,8 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 145, "145 jobs")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 17, "17 jobs with a decision")
+	check(data.jobs.size() == 150, "150 jobs")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 22, "22 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -211,7 +214,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 23", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 24", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -225,10 +228,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v23.json")
-	check(Save.to_text(game) == golden, "saving matches the version 23 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v24.json")
+	check(Save.to_text(game) == golden, "saving matches the version 24 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 23 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 24 file loads and saves unchanged")
+	var v23: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v23.json"), data)     # before the bar
+	check(v23.game != null and v23.game.heard.is_empty() and _no_ledger(Save.to_text(v23.game)) == _no_ledger(golden), "a version 23 save still loads")
 	var v22: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v22.json"), data)     # before the payments
 	check(v22.game != null and v22.game.lab_deal.owed == 0 and _no_ledger(Save.to_text(v22.game)) == _no_ledger(golden), "a version 22 save still loads")
 	var v21: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v21.json"), data)     # before the ledger
@@ -1195,6 +1200,7 @@ func test_states() -> void:
 func _no_ledger(text: String) -> String:
 	var state: Dictionary = JSON.parse_string(text)
 	state.erase("ledger")
+	state.erase("heard")
 	return JSON.stringify(state)
 
 
@@ -1329,6 +1335,66 @@ func test_lab_deal() -> void:
 	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "raw"}) == "" and game.cash == cash + got - share and game.lab_deal.owed == data.pods.lab.cost - share, "a share of each sale pays it off")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.lab_deal == game.lab_deal, "the debt on it is saved")
+
+
+func test_bar() -> void:
+	var game = fresh()
+	check(Bar.here(game), "Haven has a bar")
+	check(not Jobs.offers(game).any(func(o): return o.id == "j170"), "bar work is not on the board")
+	game.cash = 20000
+	var kinds := {}
+	for i in 60:
+		game.visit = Game.new_visit()
+		var before: int = game.cash
+		check(game.apply({"type": "bar_round"}) == "", "a round")
+		check(before - game.cash == data.bar.round, "costs its price when nobody is after the ship")
+		kinds[game.events[0].kind] = true
+		for e in game.events.filter(func(x): return x.kind == "bar_tip"):
+			check(e.sell > e.buy and data.goods[e.good].legal == "legal" and data.system_of(e.to) == data.system_of(game.port), "a tip is a real gain nearby: %s" % [e])
+	check(kinds.has("bar_job") and kinds.has("bar_tip") and kinds.has("bar_lead") and kinds.has("bar_nothing"), "all four things are heard: %s" % [kinds.keys()])
+	check(game.heard == ["j170"] and Jobs.offers(game).any(func(o): return o.id == "j170"), "the job heard of is now on the board")
+	game.visit = Game.new_visit()
+	game.apply({"type": "bar_round"})
+	game.apply({"type": "bar_round"})
+	check(game.apply({"type": "bar_round"}) != "", "two rounds a visit")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.heard == game.heard and loaded.game.visit == game.visit, "what was heard is saved")
+	var found := false
+	game.debts = {"vell": {"owed": 1300, "due": 9999}}
+	for i in 60:
+		game.visit = Game.new_visit()
+		game.voyage = {}
+		game.apply({"type": "bar_round"})
+		found = found or game.events.any(func(e): return e.kind == "assassin")
+	check(found, "a debtor who talks in bars is found")
+	game.port = "sanctum"
+	game.voyage = {}
+	check(not Bar.here(game) and game.apply({"type": "bar_round"}) != "", "no bar at the monastery")
+
+
+func test_relics() -> void:
+	var game = fresh()
+	game.cash = 30000
+	check(Bar.unfound(game).is_empty(), "no relic talk until the lanes open")
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	game.port = "reliquary"
+	check(Expedition.why_not_survey(game) != "", "a relic site is nothing until it has been heard of")
+	game.port = "haven"
+	var far := false
+	for i in 200:
+		game.visit = Game.new_visit()
+		game.voyage = {}
+		game.apply({"type": "bar_round"})
+		far = far or game.events.any(func(e): return e.kind == "bar_tip" and data.system_of(e.to) != "grenzstern")
+	check(Bar.unfound(game).is_empty() and far, "rounds turn up every relic site, and trade routes beyond the system: %s" % [game.heard])
+	game.voyage = {}
+	game.port = "reliquary"
+	check(Expedition.kind_of(game) == "relic" and game.apply({"type": "survey"}) == "", "now the landing party can go")
+	var relics: Array = data.expeditions.kinds.relic["items"].map(func(e): return e.id)
+	check(game.expedition.finds.all(func(id): return id in relics), "and finds relics")
+	check(game.apply({"type": "take", "find": 0}) == "", "one taken")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.heard == game.heard, "where they lie is saved")
 
 
 func test_botany() -> void:

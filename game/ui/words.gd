@@ -152,6 +152,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Leave the station"
 		"hunt":
 			return "Turn and hunt it"
+		"bar_round":
+			return "Buy a round (%d cr) and listen" % game.data.bar.round
 		"lab_deal":
 			return "Take the laboratory now, and pay from your sales"
 		"sweep":
@@ -383,6 +385,20 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.faults[e.fault].text.repaired
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
+		"bar_job":
+			var entry: Dictionary = data.jobs[e.job]
+			return "A quiet word over the second glass: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
+		"bar_tip":
+			var where: String = port(data, e.to)
+			if data.system_of(e.to) != data.system_of(e.from):
+				where += ", in %s" % data.systems[data.system_of(e.to)].name
+			return "A trader's tip: %s is %d cr a crate here and fetches %d cr at %s." % [data.goods[e.good].name.to_lower(), e.buy, e.sell, where]
+		"bar_relic":
+			return "A prospector, well into the bottle: \"Things nobody made, at %s in %s. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
+		"bar_lead":
+			return "Someone at the bar says: %s" % e.text
+		"bar_nothing":
+			return "Much talk and nothing in it."
 		"lab_deal":
 			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
 		"surveyed":
