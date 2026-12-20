@@ -587,7 +587,7 @@ static func _port(ui, page: Node) -> void:
 	_career(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
-	if not Career.offered(game) and not Dossier.offered(game) and Dossier.leader(game).get("port", "") != game.port and brandt_calls(game, offers):
+	if not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
@@ -1444,20 +1444,34 @@ static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void
 # The liaison's brief: to be taken where it is brought, and followed where its leader is.
 static func _brief(ui, page: Node) -> void:
 	var game = ui.game
-	var who: Dictionary = Dossier.leader(game)
-	var here: bool = who.get("port", "") == game.port
-	if not Dossier.offered(game) and not here:
+	var id: String = Dossier.here(game)
+	if not Dossier.offered(game) and id == "":
+		_report(ui, page)
 		return
-	_text(page, "Command's brief" if Dossier.offered(game) else "Watching %s" % who.name, true)
+	_text(page, "Command's brief" if Dossier.offered(game) else "Watching %s" % ui.data.dossier.leaders[id].name, true)
 	if Dossier.offered(game):
 		_liaison(ui, page, "face/brandt-cover", ui.data.dossier.brief.lines)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type in ["take_brief", "watch_leader"]:
 			_chip(ui, row, Words.action(game, a), a)
+	_report(ui, page)
 
 
-# What has been asked for and seen, so that it can be read again.
+# Brandt can be sent for wherever the ship is docked, once there is something to tell.
+static func _report(ui, page: Node) -> void:
+	var game = ui.game
+	if Dossier.untold(game).is_empty():
+		return
+	_text(page, "Word for Brandt", true)
+	_liaison(ui, page, "face/brandt-cover", ["\"What have you brought me?\""])
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type == "tell_brandt":
+			_chip(ui, row, Words.action(game, a), a)
+
+
+# What has been asked for and seen, leader by leader, so that it can be read again.
 static func _file(ui, page: Node) -> void:
 	var game = ui.game
 	if game.dossier.is_empty():
@@ -1467,8 +1481,20 @@ static func _file(ui, page: Node) -> void:
 	if not who.is_empty():
 		_text(page, "Watch %s at %s. Brandt wants one thing you can swear to." % [who.name, Words.port(ui.data, who.port)])
 		_on_map(ui, _row(page), who.port, "Show on map")
-	for f in game.dossier.seen:
-		_text(page, "%s, day %d. %s: %s" % [ui.data.dossier.leaders[f.leader].name, f.day, ui.data.dossier.ways[f.way].source, ui.data.dossier.facts[f.leader][f.way]])
+	else:
+		_text(page, "Brandt wants two kinds of proof on a leader. Talk in bars, messages you take down, people who take your cargo, prisoners, relics, collecting and whoever you follow may all add to it. Tell Brandt from the Dock page.")
+	for id in ui.data.dossier.leaders:
+		var leader: Dictionary = ui.data.dossier.leaders[id]
+		var seen: Array = game.dossier.seen.filter(func(f): return f.leader == id)
+		var open: bool = who.is_empty() and Dossier.open(game, id)
+		if seen.is_empty() and not open:
+			continue
+		_text(page, "%s, %s%s" % [leader.name, Words.port(ui.data, leader.port), ": the file holds" if Dossier.holds(game, id) else ""], true)
+		for f in seen:
+			_text(page, "Day %d. %s: %s" % [f.day, ui.data.dossier.ways.get(f.way, ui.data.dossier.passive.get(f.way, {})).source, ui.data.dossier.facts[id][f.way]])
+		if open:
+			_text(page, "Not yet watched in person.")
+			_on_map(ui, _row(page), leader.port, "Show on map")
 
 
 # Work taken on in a bar, so it is not lost from sight. It is followed up in the bars.

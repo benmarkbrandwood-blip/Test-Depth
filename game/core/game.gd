@@ -376,6 +376,8 @@ func _moves() -> Array:
 	for way in data.dossier.ways:
 		if Dossier.can_watch(self, way):
 			out.append({"type": "watch_leader", "way": way})
+	for leader in Dossier.untold(self):
+		out.append({"type": "tell_brandt", "leader": leader})
 	for kind in Career.KINDS:
 		if Career.can_take(self, kind):
 			out.append({"type": "take_career", "career": kind})
@@ -548,6 +550,8 @@ func apply(action: Dictionary) -> String:
 			why = Tracking.tell_command(self)
 		"take_brief":
 			why = Dossier.take(self)
+		"tell_brandt":
+			why = Dossier.tell(self, action.get("leader"))
 		"watch_leader":
 			why = Dossier.watch(self, action.get("way"))
 		"take_career":
@@ -626,6 +630,7 @@ func apply(action: Dictionary) -> String:
 		Ship.missed_treats(self)
 		Money.overdue(self)
 	Verdict.settle(self)
+	Dossier.settle(self)
 	Investigate.reports(self)
 	Director.tick(self)
 	World.tick(self)

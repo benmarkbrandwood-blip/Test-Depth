@@ -311,8 +311,15 @@ func brief() -> void:
 	ui.look_at("tab", "Jobs")
 	await process_frame
 	await process_frame
-	check(_on_screen(ui, "Command's brief and the file") and _on_screen(ui, "Talk among the gate clerks"), "the sighting is in the file")
+	check(_on_screen(ui, "Command's brief and the file") and _on_screen(ui, "Talk from those who serve"), "the sighting is in the file")
 	scan(ui)
+	ui.game.voyage = {}
+	var tell := find_chip({"type": "tell_brandt", "leader": "orrey"})
+	check(tell != null, "a chip to tell Brandt")
+	if tell != null:
+		tell.pressed.emit()
+		check(_on_screen(ui, "One kind of proof"), "and Brandt answers")
+		scan(ui)
 
 
 # The two bars are in proportion, and every part is also said in words.

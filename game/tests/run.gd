@@ -86,6 +86,7 @@ func _init() -> void:
 		test_bounty_grades()
 		test_career()
 		test_dossier()
+		test_dossier_sources()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -2706,6 +2707,61 @@ func test_dossier() -> void:
 		check(at.dossier.brief == "" and at.dossier.seen.size() == 1, "filed: " + way)
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.dossier.seen[0].way == way, "and kept in a save: " + back.error)
+
+
+func test_dossier_sources() -> void:
+	var Dossier = load("res://core/dossier.gd")
+	for id in data.dossier.leaders:
+		var who: Dictionary = data.dossier.leaders[id]
+		check(data.ports[who.port].faction == "consortium", "a leader of the Concord: " + id)
+		check(who.near.any(func(p): return data.ports[p].kind in data.bar.kinds), "talk of them can be heard somewhere: " + id)
+		for way in data.dossier.ways.keys() + data.dossier.passive.keys():
+			check(data.dossier.facts[id].get(way, "") != "", "a fact: %s %s" % [id, way])
+			check(data.dossier.report.kinds.has(data.dossier.ways.get(way, data.dossier.passive.get(way, {})).kind), "and Brandt answers it: " + way)
+	var game = fresh()
+	game.chapter = _closed()
+	game.events = [{"kind": "bar_nothing"}]
+	game.port = "tally"
+	Dossier.settle(game)
+	check(game.dossier.is_empty(), "nothing is kept before the brief is taken")
+	game.dossier = {"brief": "orrey", "seen": []}
+	game.port = "haven"
+	Dossier.settle(game)
+	check(game.dossier.seen.is_empty(), "no talk of the leaders far from them")
+	game.port = "tally"
+	Dossier.settle(game)
+	check(game.dossier.seen.size() == 1 and game.dossier.seen[0].way == "bar" and game.dossier.seen[0].leader == "orrey", "talk in a bar near by")
+	game.events = [{"kind": "paid"}]
+	Dossier.settle(game)
+	check(game.dossier.seen.size() == 1, "one a day")
+	game.watch += game.WATCHES_PER_DAY
+	Dossier.settle(game)
+	check(game.dossier.seen.size() == 2 and game.dossier.seen[1].way == "cargo", "from those who take cargo")
+	game.watch += game.WATCHES_PER_DAY
+	game.port = "haven"
+	game.events = [{"kind": "captured"}]
+	Dossier.settle(game)
+	check(game.dossier.seen.size() == 3 and game.dossier.seen[2].way == "dispatch", "from a message, wherever it is taken")
+	game.port = "citadel"
+	check(Dossier.here(game) == "" and not Dossier.open(game, "vant"), "the others wait until the first is watched")
+	game.port = "tollhouse"
+	check(game.apply({"type": "watch_leader", "way": "seen"}) == "" and Dossier.open(game, "vant") and not Dossier.open(game, "orrey"), "then they open, and one watching each")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and back.game.dossier.seen.size() == 4, "kept in a save: " + back.error)
+	for pair in [["trail", {}, "tail"], ["ship_sighted", {}, "tail"], ["captured", {}, "dispatch"], ["prisoner_taken", {}, "statement"], ["snatched", {}, "statement"], ["took", {"item": "lampseed", "lost": false}, "relic"], ["took", {"item": "mosswort", "lost": false}, "sample"]]:
+		var other = fresh()
+		other.dossier = {"brief": "", "seen": []}
+		other.events = [pair[1].merged({"kind": pair[0]})]
+		Dossier.settle(other)
+		check(other.dossier.seen.size() == 1 and other.dossier.seen[0].way == pair[2], "found by %s: %s" % [pair[0], pair[2]])
+	var talk = fresh()
+	talk.dossier = {"brief": "", "seen": [{"leader": "vant", "way": "bar", "day": 0}, {"leader": "vant", "way": "talk", "day": 0}]}
+	check(talk.apply({"type": "tell_brandt", "leader": "vant"}) == "" and not Dossier.holds(talk, "vant"), "two lots of talk are one kind of proof")
+	check(talk.apply({"type": "tell_brandt", "leader": "vant"}) != "", "nothing is told twice")
+	talk.dossier.seen.append({"leader": "vant", "way": "dispatch", "day": 1})
+	check(talk.apply({"type": "tell_brandt", "leader": "vant"}) == "" and talk.events[0].verdict == "holds" and Dossier.holds(talk, "vant"), "a second kind makes it hold")
+	back = Save.from_text(Save.to_text(talk), data)
+	check(back.error == "" and Dossier.holds(back.game, "vant"), "what was told is kept: " + back.error)
 
 
 func test_career() -> void:

@@ -10,18 +10,165 @@
   "filed": "Brandt reads it twice. \"Yes. That is the sort of thing. One is a story, Captain. I want to know whether it holds.\""
  },
  "leaders": {
-  "orrey": {"name": "Governor Orrey", "port": "tollhouse"}
+  "orrey": {
+   "name": "Governor Orrey",
+   "port": "tollhouse",
+   "near": [
+    "tollhouse",
+    "tally",
+    "pennant",
+    "kilnholm"
+   ]
+  },
+  "vant": {
+   "name": "Minister Vant",
+   "port": "citadel",
+   "near": [
+    "citadel",
+    "oxide",
+    "tinker",
+    "farside",
+    "rime"
+   ]
+  },
+  "sennet": {
+   "name": "Overseer Sennet",
+   "port": "anvil",
+   "near": [
+    "anvil",
+    "kettle",
+    "tarn",
+    "skimmer"
+   ]
+  },
+  "pry": {
+   "name": "Envoy Pry",
+   "port": "envoy",
+   "near": [
+    "envoy"
+   ]
+  }
  },
  "ways": {
-  "talk": {"label": "Ask the gate clerks about the governor", "source": "Talk among the gate clerks", "cash": 80, "days": 0, "noticed": ""},
-  "seen": {"label": "Watch the governor from the dock", "source": "Seen with your own eyes", "cash": 0, "days": 1, "noticed": ""},
-  "heard": {"label": "Go under and listen to the governor's office", "source": "Picked up by the array", "cash": 0, "days": 1, "noticed": "consortium"}
+  "talk": {
+   "label": "Ask the people around %s",
+   "source": "Talk from those who serve",
+   "cash": 80,
+   "days": 0,
+   "noticed": "",
+   "kind": "talk"
+  },
+  "seen": {
+   "label": "Watch %s from the dock",
+   "source": "Seen with your own eyes",
+   "cash": 0,
+   "days": 1,
+   "noticed": "",
+   "kind": "eyes"
+  },
+  "heard": {
+   "label": "Go under and listen to the office of %s",
+   "source": "Picked up by the array",
+   "cash": 0,
+   "days": 1,
+   "noticed": "consortium",
+   "kind": "message"
+  }
+ },
+ "passive": {
+  "bar": {
+   "source": "Talk in a bar",
+   "kind": "talk"
+  },
+  "dispatch": {
+   "source": "Taken from a drone or a message",
+   "kind": "message"
+  },
+  "cargo": {
+   "source": "From the people who took your cargo",
+   "kind": "cargo"
+  },
+  "statement": {
+   "source": "Said by someone you took",
+   "kind": "statement"
+  },
+  "relic": {
+   "source": "Found with a relic",
+   "kind": "relic"
+  },
+  "sample": {
+   "source": "Found while collecting",
+   "kind": "sample"
+  },
+  "tail": {
+   "source": "Picked up while following someone",
+   "kind": "tail"
+  }
  },
  "facts": {
   "orrey": {
    "talk": "A clerk says Orrey was told of a child crushed in the gate, asked how long the gate had been shut, and went back to lunch.",
    "seen": "A man knelt to Orrey on the dock over a seized cargo. Orrey watched the man's mouth move, smiled a little late, and walked around him.",
-   "heard": "Orrey dictates the order to hold a fever ship outside the gate, then asks for the same soup as yesterday, in the same voice."
+   "heard": "Orrey dictates the order to hold a fever ship outside the gate, then asks for the same soup as yesterday, in the same voice.",
+   "bar": "A carrier says the Tollhouse fined a widow for the weight of her husband's ashes. Orrey signed it and said, \"That is noted.\"",
+   "dispatch": "A message under Orrey's seal counts the dead of a burst lock beside the lost toll, in one list, with the toll first.",
+   "cargo": "The man who signs for your crates once worked for Orrey. \"Kind, once,\" he says. \"One spring Orrey came back from the capital and did not know how to be.\"",
+   "statement": "Your prisoner once drove Orrey's carriage. \"The horse broke a leg in the gate yard. Orrey asked if the schedule could bear it, and did not look at the horse.\"",
+   "relic": "Wrapped round the relic is a Tollhouse seizure slip signed by Orrey. Under goods it lists a cradle, and one infant, held against toll.",
+   "sample": "The grower who shows you the ground fled the Tollhouse. \"Orrey came out to see the blight. Asked what it cost, not who ate.\"",
+   "tail": "On the trail you fall in with a bailiff going the same way. \"Orrey sends me after debtors long dead. I tell Orrey. Orrey says send anyway.\""
+  },
+  "vant": {
+   "talk": "A porter says Vant laughs when others laugh, half a breath behind, and stops when they stop.",
+   "seen": "A crowd breaks against the ministry steps. Vant looks down at a woman being trampled, checks the hour, and finishes a sentence.",
+   "heard": "Vant approves a ration cut for a whole district and then spends a quarter of an hour on the colour of a hall.",
+   "bar": "A singer from the capital says Vant was told a son had died, said, \"That is noted,\" and kept the appointment.",
+   "dispatch": "Vant's message asks how many hungry it takes before a district stops being able to riot. It asks for the figure by morning.",
+   "cargo": "A steward taking delivery says the household was warm until a winter fever. Vant got up from it and has not asked a name since.",
+   "statement": "The one in your brig kept Vant's diary. \"Every feeling is written in. 'Look grieved, eleven o'clock.' In a clerk's hand, to Vant's dictation.\"",
+   "relic": "The relic's last owner left a letter: Vant bought one like it, held it an hour, asked what people were supposed to feel about it, and sold it.",
+   "sample": "A collector's notebook records Vant ordering a medicine garden ploughed under: \"Sick districts are quieter.\"",
+   "tail": "Waiting on your quarry, you see Vant's courier pay a crowd to weep, then count who wept well enough."
+  },
+  "sennet": {
+   "talk": "A furnace hand says Sennet watched a man burn at the pour and asked whether the batch was spoiled.",
+   "seen": "Sennet walks the works past a line of the laid-off. One takes hold of a sleeve. Sennet looks at the hand as at a part that does not fit.",
+   "heard": "Sennet orders the air cut to a strikers' quarter, gives the hours, and wishes the clerk a pleasant evening with no tune in it.",
+   "bar": "A smelter says Sennet paid a death claim in full, to the wrong family, and on being told said, \"That is noted.\"",
+   "dispatch": "A message over Sennet's name orders the same output with a third fewer hands, and lists the expected deaths as a saving.",
+   "cargo": "The foreman who counts your crates says Sennet used to keep birds. They starved last year in the window of the office.",
+   "statement": "Your prisoner worked the pour under Sennet. \"We stopped hating Sennet. You cannot. It is like hating the hammer.\"",
+   "relic": "A works tag lies with the relic: a child's number, on Sennet's furnace roll, marked spent, with the day's tonnage beside it.",
+   "sample": "Where nothing should grow you find one of Sennet's dumps. The keeper says Sennet was told it was poisoning the valley and said, \"That is noted.\"",
+   "tail": "The trail crosses one of Sennet's labour ships. The mate says Sennet asked for the dead to be left aboard until the count was taken, to save a second one."
+  },
+  "pry": {
+   "talk": "A cook at the embassy says Pry eats whatever is set down and has twice eaten the garnish off a spoiled dish without a change of face.",
+   "seen": "Refugees wait at Pry's door in the cold. Pry steps out, asks which of them brought the wrong form, and steps in.",
+   "heard": "Pry rehearses condolences alone, three times over, trying a different face each time.",
+   "bar": "A clerk on leave says Pry refused a passage for a dying man because the date was smudged, said, \"That is noted,\" and filed it.",
+   "dispatch": "Pry's message home reports a famine as good ground for terms, and asks that relief be slowed until the terms are signed.",
+   "cargo": "A servant receiving the goods says Pry had a family across the border and has not written to them in a year, nor noticed.",
+   "statement": "The one you took translated for Pry. \"Pry asks me afterwards which parts were sad.\"",
+   "relic": "With the relic is Pry's receipt for it, and a note: \"To be given at the funeral. Find out which face.\"",
+   "sample": "A seed agent says Pry held back blight stock through a whole famine, politely, and asked after the agent's health in the same words each week.",
+   "tail": "Your quarry's landlady once let rooms to Pry. \"Stood at the mirror of a night, practising being glad to see me.\""
   }
+ },
+ "report": {
+  "say": "You tell Brandt what you have on %s.",
+  "kinds": {
+   "talk": "\"Talk. People say things about those above them. Still, note how alike it is.\"",
+   "eyes": "\"You saw it yourself. Good. I can put your name to that, and I would rather not have to.\"",
+   "message": "\"Their own words, taken in passing. Do not tell me how, not yet.\"",
+   "cargo": "\"People who sign for crates notice more than they are paid to.\"",
+   "statement": "\"A statement from someone in no position to refuse you. I will use it, and I will not ask how you asked.\"",
+   "relic": "\"Old things, new paper round them. Our enemy is untidy.\"",
+   "sample": "\"A grower's memory. They count seasons; they are seldom wrong about when a person changed.\"",
+   "tail": "\"Found on the road to somebody else. Those are the ones nobody has had time to arrange.\""
+  },
+  "thin": "\"One kind of proof, Captain. A careful enemy could have made it for us. Bring me the same thing from somewhere else.\"",
+  "holds": "Brandt is quiet for a long moment. \"Two roads to the same person. That holds. I have seen this manner before, closer to home than the Concord.\"",
+  "again": "\"It fits what we already hold.\""
  }
 }

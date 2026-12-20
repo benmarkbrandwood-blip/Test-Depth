@@ -199,7 +199,7 @@ static func from_text(text: String, data) -> Dictionary:
 		state["dossier"] = {}
 	var dossier: Variant = state.get("dossier")
 	if not (dossier is Dictionary and (dossier.is_empty() or dossier.get("brief") is String and (dossier.brief == "" or data.dossier.leaders.has(dossier.brief))
-			and dossier.get("seen") is Array and dossier.seen.all(func(f): return f is Dictionary and data.dossier.ways.has(f.get("way")) and data.dossier.leaders.has(f.get("leader")) and _all_numbers(f, ["leader", "way"])))):
+			and dossier.get("seen") is Array and dossier.seen.all(func(f): return f is Dictionary and (data.dossier.ways.has(f.get("way")) or data.dossier.passive.has(f.get("way"))) and f.get("day") is int and f.get("told", false) is bool and data.dossier.leaders.has(f.get("leader")) and _all_numbers(f, ["leader", "way", "told"])))):
 		return _refuse("the save file is damaged: dossier")
 	if state.version < 29:
 		state["career"] = {}

@@ -1,7 +1,7 @@
 # The main plot after the spy: chapters 2 to 6
 
 **Librarian type:** plan
-**Status:** the run of chapters is approved by the operator (2026-12-20); questions 2 to 4 of section 10 are still open. Chapter 2 is being built (`plan-g29-cold-conduct.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
+**Status:** the run of chapters is approved by the operator (2026-12-20); the operator has also agreed (2026-12-21): Brandt may be the host in some games; Hollow and the Grey Ledger are renamed Scree and Grey Margin (done); Attention rises as section 5 says. Chapter 2 is being built (`plan-g29-cold-conduct.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
 
 ## 1. Where it starts
 
@@ -20,7 +20,8 @@ Built: the spy chapter closes when the spy is off the ship and the post is fille
 
 ### Chapter 2: Cold Conduct
 - **Play:** evidence about a few enemy leaders, gathered while doing any career: a drone intercepted, a ship followed, talk in a bar, a Command job that puts the ship near a leader. Each sighting is one plain fact ("laughed at nothing when the mine fell in"). A file on the Jobs tab holds them.
-- **Ending:** the Captain sends Brandt a file: a leader, and facts from at least two different kinds of source that show the same conduct. A thin or wrong file is returned, at a cost to standing.
+- **Ending:** the Captain tells Brandt what is known of a leader, in conversation; two different kinds of source make a file that holds. A thin file costs nothing.
+- **Sources (operator, 2026-12-21):** several roads, some through the chosen career: messages, bar talk, watching, cargo, statements from people taken, relics, finds while collecting, and following people or ships.
 - **Near the end:** going under, the ship's records begin to disagree with the world. Small wrong lines on the console (suggested).
 
 ### Chapter 3: The Waking
@@ -85,7 +86,7 @@ Command manipulates, holds back and spends people, and the Captain among them. O
 
 - The built careers (bounty, botany, tracking, kidnapping, killing for hire, relics, trade) replace the primer's seven tracks with Renown.
 - Chapter 2's file of evidence is new; D4 has only the mid-game assay.
-- **Name clashes:** Ashfall has a place called **Hollow**, the name of a Moon, and a traced ship is called **Grey Ledger**. (suggested) Rename them **Scree** and **Grey Margin**.
+- **Name clashes:** Ashfall has a place called **Hollow**, the name of a Moon, and a traced ship is called **Grey Ledger**. Renamed **Scree** and **Grey Margin** (built; the saved id of the place is unchanged).
 
 - **Moved later than D4:** the ship's first doubts (late Act I in D4) come at the end of chapter 2, and the Waking's "day 40" counts from the start of chapter 3. Relic visits and long stays under, which players already make, count as triggers only once chapter 2 has closed.
 

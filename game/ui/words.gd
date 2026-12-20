@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Routes = preload("res://core/routes.gd")
+const Dossier = preload("res://core/dossier.gd")
 
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -216,8 +217,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Send it to Haldmark Command"
 		"take_brief":
 			return "Take the brief"
+		"tell_brandt":
+			return "Tell Brandt about %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
-			return data.dossier.ways[a.way].label + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
+			return data.dossier.ways[a.way].label % data.dossier.leaders[Dossier.here(game)].name + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
 		"take_career":
 			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":
@@ -565,6 +568,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"told_brandt":
+			var said := PackedStringArray([data.dossier.report.say % data.dossier.leaders[e.leader].name])
+			for kind in e.kinds:
+				said.append(data.dossier.report.kinds[kind])
+			said.append(data.dossier.report[e.verdict])
+			return "\n\n".join(said)
+		"file_note":
+			return "%s\n\nIt goes into the file on %s." % [data.dossier.facts[e.leader][e.way], data.dossier.leaders[e.leader].name]
 		"trace_taken":
 			return "You take the work of following the %s." % ship(data, e.trace)
 		"ship_sighted":

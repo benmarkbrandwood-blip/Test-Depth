@@ -1,14 +1,14 @@
 # G29: chapter 2, Cold Conduct
 
 **Librarian type:** plan
-**Status:** step 1 built (save version 33), steps 2 to 4 not started. Design: `design-draft-main-plot.md` §2.
+**Status:** steps 1 to 3 built (save version 33), step 4 not started. Design: `design-draft-main-plot.md` §2.
 
 ## Steps
 | Step | What | State |
 |---|---|---|
 | 1 | Brandt's first brief and the first sighting | built |
-| 2 | Other sources of sightings, from careers and bars; more leaders | not started |
-| 3 | Sending Brandt a file, and the answer; which leaders are hosts is rolled per game | not started |
+| 2 | Other sources of sightings, from careers and bars; more leaders | built |
+| 3 | Telling Brandt what is known, and the answer | built |
 | 4 | The ship's records begin to disagree; the chapter closes | not started |
 
 ## Step 1
@@ -19,3 +19,13 @@
 - **No deadline, no failure.** No word of parasites or demons.
 - **Code:** `core/dossier.gd`, `data/dossier.json`, a saved field `dossier`, save version 33 (older saves start with none).
 - **Checks:** not offered early; each way gives its fact and its cost; saved and reloaded; old saves load; a chip for every action; the screen word tests.
+
+## Step 2
+- **Leaders:** Orrey (Tollhouse), Vant (Citadel), Sennet (Anvil), Pry (Envoy). The last three open once the first has been watched; one watching in person each.
+- **From the Captain's own work,** once the brief is taken, at most one a day: a round bought in a bar near a leader; a message taken down (a followed ship or a drone), which may speak of any of them; cargo delivered near a leader.
+- Every leader shows the same conduct. Which of them are hosts is rolled when it first matters (chapter 4); that step must add the merely cruel and keep saved files true.
+
+## Pathways and telling Brandt (operator, 2026-12-21)
+Knowledge comes by several roads, some through the player's own career, and is shared in conversation with the liaison.
+- **More sources:** a statement from someone taken (warrant or kidnapping), a relic, a sample or find while collecting, and something picked up while following a wanted person or a ship. Messenger drones count under messages.
+- **Telling:** docked anywhere, Brandt can be sent for and told what is new on a leader; each kind of proof gets its own answer. Two different kinds make a file that holds. A thin file costs nothing (changed from the design: it is a conversation). No wrong files yet.
