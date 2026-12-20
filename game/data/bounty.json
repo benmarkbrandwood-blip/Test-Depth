@@ -120,7 +120,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 3500,
+   "pay": 10000,
    "days": 35,
    "brig": true
   },
@@ -135,7 +135,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 3500,
+   "pay": 10000,
    "days": 35,
    "brig": true
   },
@@ -150,7 +150,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 3500,
+   "pay": 10000,
    "days": 35,
    "brig": true
   },
@@ -165,7 +165,7 @@
     "hollow"
    ],
    "with": 3,
-   "pay": 8000,
+   "pay": 24000,
    "days": 50,
    "brig": true
   },
@@ -180,7 +180,7 @@
     "skerry"
    ],
    "with": 3,
-   "pay": 8000,
+   "pay": 24000,
    "days": 50,
    "brig": true
   },
@@ -195,7 +195,7 @@
     "rigg"
    ],
    "with": 3,
-   "pay": 8000,
+   "pay": 24000,
    "days": 50,
    "brig": true
   },
@@ -210,7 +210,7 @@
     "beacon"
    ],
    "with": 3,
-   "pay": 12000,
+   "pay": 36000,
    "days": 50,
    "brig": true,
    "command": true

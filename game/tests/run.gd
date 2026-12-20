@@ -2319,7 +2319,7 @@ func test_bounty_grades() -> void:
 	game.port = "kilnholm"
 	check(Bounty.offered(game).pay == 1000, "with no brig, the petty one")
 	game.pods.append("brig")
-	check(Bounty.offered(game).pay == 3500, "with a brig, the better one")
+	check(Bounty.offered(game).pay == 10000, "with a brig, the better one")
 	game.port = "skerry"
 	check(Bounty.offered(game).is_empty(), "pirate warrants wait for the lanes")
 	game.chapter = {"day": 1}
@@ -2336,7 +2336,7 @@ func test_bounty_grades() -> void:
 	other.port = "gutter"
 	other.prisoner = {"id": "varrow", "day": other.day()}
 	cash = other.cash
-	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 12000 and other.standing.haldmark == -2, "or served, at a price")
+	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 36000 and other.standing.haldmark == -2, "or served, at a price")
 
 	game = fresh()
 	check(not Expedition.backing_offered(game), "nobody lends against an empty hold")

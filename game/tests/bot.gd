@@ -12,6 +12,8 @@ var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
+var funded := 0          # extra cash at the start, for a player who has earned before taking up a career
+var kit := ""            # a pod already fitted
 var sound := false          # no recycler wear either
 var anomalies: Array = []
 var counts: Dictionary = {}
@@ -38,6 +40,8 @@ func _init() -> void:
 						offer.raw = offer.raw * int(kv[1]) / 100
 						offer.tested = offer.tested * int(kv[1]) / 100
 			"preset": preset = kv[1]
+			"funded": funded = int(kv[1])
+			"kit": kit = kv[1]
 			"mode": mode = kv[1]
 			"quiet": quiet = kv[1] == "1"
 			"set":                              # set=director.gap:12 changes a number in the rules for this run
@@ -70,6 +74,9 @@ func play_one(s: int) -> Dictionary:
 	if mode == "sandbox":
 		game.deadline = 9999
 		game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the lanes are open, as after the spy: the whole map is played
+	game.cash += funded
+	if kit != "":
+		game.pods.append(kit)
 	if quiet:
 		game.director.asked = 99999
 	if sound:
