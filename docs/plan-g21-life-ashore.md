@@ -1,5 +1,7 @@
 # G21: Life ashore: money trend, pods on the map, the bar, injuries and the medic, the botanist's start
 
+**Audit 2026-12-20:** A1 to A3 and B1 built; B2 (the brawl) built as G22; M2 (death and new crew) built in `core/losses.gd`. M1, injuries and the medic, is not built.
+
 **Librarian type:** plan
 **Status:** written 2026-12-20 from the operator's notes. A1 (money chart), A2 (pods on the Ship map), A3 (botanist start, results in `plan-g19-botanicals.md`) and B1 (the bar, with relic sites) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
 **Related:** `plan-g19-botanicals.md` (botanist balance), `design-systems-expansion.md` (venues, pod P2 medibay), `plan-g8-boarding.md` (the fight this reuses).

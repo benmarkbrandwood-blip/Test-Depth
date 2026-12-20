@@ -1,5 +1,7 @@
 # Plan: the ship's console (row 14)
 
+**Audit 2026-12-20:** built.
+
 The operator asked for this on 2026-12-14: a ship panel with its own chat panel; the ship may not know it is sentient yet, with some indications in the interface; try to convince the local model it is the ship, otherwise use prepared responses.
 
 - **Console tab:** terse status lines, then the chat with its own input box.

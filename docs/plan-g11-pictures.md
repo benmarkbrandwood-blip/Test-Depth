@@ -1,5 +1,7 @@
 # G11: pictures in the game
 
+**Audit 2026-12-20:** built. Art still missing: the Snare, full views of the rest of the crew, finds from expeditions. No chapter step waits on them.
+
 Asked for by the operator (2026-12-14): work all the new pictures into the game, with composite
 pictures such as crew in the ship's rooms. Sources are under `images/`; recipes are in
 `game/art/pictures.json`; how to add more is in `docs/skill-images.md`.

@@ -1,5 +1,7 @@
 # F3: ports, travel, jobs, decisions, standing
 
+**Audit 2026-12-20:** built and merged; the status line below is as first written.
+
 **Librarian type:** plan
 **Status:** building, 2026-12-13. Branch `slice/f3-jobs`.
 

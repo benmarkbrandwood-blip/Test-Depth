@@ -1,7 +1,7 @@
 # The main plot after the spy: chapters 2 to 6
 
 **Librarian type:** plan
-**Status:** DRAFT for the operator's approval (2026-12-20). Nothing here is built. Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
+**Status:** the run of chapters is approved by the operator (2026-12-20); questions 2 to 4 of section 10 are still open. Chapter 2 is being built (`plan-g29-cold-conduct.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
 
 ## 1. Where it starts
 
@@ -53,7 +53,7 @@ A player who knows everything must reach the true ending in one game (R3.1), pro
 | 1 | The accusation | Reads the tells faster; the spy differs | 3 to 6 h | 1 h |
 | 2 | A sound file | Knows which sources bear on conduct and goes to the capitals; the leaders differ | 4 to 6 h | 1 h |
 | 3 | A trigger above | Goes straight to a relic | 1 to 2 h | 0.5 h |
-| 4 | A live assay | Has the brig and laboratory ready from chapter 2 | 3 to 5 h | 1 h |
+| 4 | A live assay | Fits the brig, laboratory and a second bay early. Chapter 4 first needs that bay, and someone able to assay (neither is built) | 3 to 5 h | 1 h |
 | 5 | The trials | Types the liturgy and answers from memory; the places never move | 4 to 6 h | 2 h |
 | 6 | Seven releases | Plans the route; the worlds never move | 6 to 8 h | 2 to 3 h |
 

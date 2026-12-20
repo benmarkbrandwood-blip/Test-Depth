@@ -39,3 +39,23 @@
 
 - Each system has a place on the lane chart (`systems.json`, `chart`); a system map's lane stub points that way. Kilnholm, Rafe and Sanctum moved on the Grenzstern map to make room. "Show on map" is on each job offered, the job in hand and bar work.
 - Orla Brandt (`data/liaison.json`; game-primer 4.5): in uniform with Command's offer, then in ordinary clothes now and then, and wherever a Haldmark place has a job. Command's jobs are labelled and listed first. Nothing says whether Brandt can be trusted. Only front and face views are made so far.
+
+## Audit of earlier plans, 2026-12-20
+
+Asked by the operator before the next chapters. The plans F1 to G28 were read for open items.
+
+**Needed before a later chapter**
+| Item | Needed by |
+|---|---|
+| Second pod bay, fitted at a yard (E5, O3; the Renown route no longer exists). Open it with chapter 4, so career tuning does not shift before then | Chapter 4: brig and laboratory at once |
+| Someone able to assay a host: the medical pod and injuries (G21 M1), or the medic as a crew member | Chapter 4 |
+| Relics unlawful near Moon-aligned ports (G27) | Chapter 5 |
+| Follow-on jobs tied to the main plot (G27) | This is chapter 2 onward |
+
+**Nothing blocks chapter 2's first step.**
+
+**Parked: no chapter needs them**
+Real-time duel and several hunters (G20); the bounty chase and the Writ Hall (G24 B2, B3); other confrontation scenes (F6); crew refusing jobs, survivors as scenes (G27); storylet rewrite and minigames (E8, E9); volume slider (G12); pictures of finds, the Snare and the remaining crew; the opening backstory and playable prologue (narrative).
+
+**The operator's own**
+The new-player test (F9 check 7), Stability AI registration, the developer name in `credits.json`, auditioning the music.

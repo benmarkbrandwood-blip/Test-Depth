@@ -1,5 +1,7 @@
 # F6: accusation and ending
 
+**Audit 2026-12-20:** built. The other confrontation scenes (bolting, hostage, attack, plea) are still not built; no chapter needs them.
+
 **Librarian type:** plan
 **Status:** building, 2026-12-13. Branch `slice/f6-accuse`.
 

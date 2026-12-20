@@ -1,5 +1,7 @@
 # G10: the crew discover messenger drones
 
+**Audit 2026-12-20:** built.
+
 **Librarian type:** plan
 
 Operator, 2026-12-15: the drone jobs come after the crew realise they can intercept them.

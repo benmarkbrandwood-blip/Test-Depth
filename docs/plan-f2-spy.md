@@ -1,5 +1,7 @@
 # F2: spy case
 
+**Audit 2026-12-20:** built and merged; the status line below is as first written.
+
 **Librarian type:** plan
 **Status:** building, 2026-12-13. Branch `slice/f2-spy`.
 

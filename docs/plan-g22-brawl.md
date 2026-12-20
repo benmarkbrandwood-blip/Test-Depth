@@ -1,5 +1,7 @@
 # G22: The blade fight (bar brawls, then boarding)
 
+**Audit 2026-12-20:** F1 to F4 built (F4, fights in boardings and raids). Injuries as a lasting state and a real-time version are not.
+
 **Librarian type:** plan
 **Status:** written 2026-12-20. F1, F2 and F3 are built (the fight in the bar); F4 (boarding) is not.
 **Related:** `plan-g21-life-ashore.md` (the bar, wounds), `design-systems-expansion.md` (M6 blade fight and boarding, O9), `plan-g8-boarding.md` (boarding today: three choices and a die roll, **no minigame**).

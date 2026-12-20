@@ -1,5 +1,7 @@
 # G15: the expansion plan (Grenzstern, more systems, the modular ship)
 
+**Audit 2026-12-20:** E0 to E7 built (E3 moved each system's constants into `systems.json`; E5 built bays and pods with one bay, the abandoned station, faults and the job director). E10 pictures of places, systems, jobs and faults made. E8 (storylets) and E9 (minigames, boarding headcount) wait.
+
 **Librarian type:** plan
 **Status:** written 2026-12-17. E0 built. E1: the new ship and four modern rooms are **in the game** (see E1 "Wired into the slice"); the pods, heat versions and old-look leftovers are still to do. E2 started (validator). Everything else waits.
 **Design reference:** `design-systems-expansion.md` (the accepted design; this file is how to build it, in order). Follows `staged_implementation.md` (prototype, dry run, test, copy, release; one stage at a time, sign-off between).
@@ -43,8 +45,8 @@
 - Not saved, not in the save file (no version bump). Player-facing text is unchanged: the game does not yet say "Grenzstern" on screen.
 
 **To do later (E3):**
-- [ ] Move the leg times (`travel.json`) and the names in `rules.json` (`start_port`, `sun_routes`, `repay_at`, the repair port) under the system they belong to, so a second system can have its own.
-- [ ] Show "Grenzstern" on the map page and in the credits-style first page once a second system exists (a one-system label is noise).
+- [x] Move the leg times (`travel.json`) and the names in `rules.json` (`start_port`, `sun_routes`, `repay_at`, the repair port) under the system they belong to, so a second system can have its own.
+- [x] Show "Grenzstern" on the map page and in the credits-style first page once a second system exists (a one-system label is noise).
 
 ---
 
@@ -179,10 +181,10 @@ Started 2026-12-17, after the operator's playtest and go-ahead.
 **Plan written 2026-12-17: `docs/plan-g15-e5-pods-faults.md`, awaiting the operator's answers (its section 7).** The list below is the earlier outline.
 
 - [ ] **Bays and pods** as game rules (design 9.1, 9.2): one bay at the start, a second later; the cargo pod first; Command may lend a pod on a Mandate job.
-- [ ] **Abandoned asteroid station** (operator, 2026-12-17): the crew can find an abandoned station, claim it and use it as storage; or Haldmark Command can tell the Captain where it is. Needs a map place, a claim job, and storage rules (what is stored, what a Reset does: it is wiped like everything else).
-- [ ] **Ship faults** (operator, 2026-12-17): more than the water recycler. First set: a micro-meteoroid strike on the array, harmonics in the warp engine, a radiator fin stuck (the Lung), a pod coupling fault. Each is a record: trigger, which room or part, what the crew can see, a cheap fix and a costly fix, and what it does to heat. They go in the job director's pool (design R9).
-- [ ] **Job director** (design R9): one seeded director for incidents, with a gentle start in Loop 1.
-- [ ] A new save version, with a test that old saves still load or are refused with a clear message.
+- [x] **Abandoned asteroid station** (operator, 2026-12-17): the crew can find an abandoned station, claim it and use it as storage; or Haldmark Command can tell the Captain where it is. Needs a map place, a claim job, and storage rules (what is stored, what a Reset does: it is wiped like everything else).
+- [x] **Ship faults** (operator, 2026-12-17): more than the water recycler. First set: a micro-meteoroid strike on the array, harmonics in the warp engine, a radiator fin stuck (the Lung), a pod coupling fault. Each is a record: trigger, which room or part, what the crew can see, a cheap fix and a costly fix, and what it does to heat. They go in the job director's pool (design R9).
+- [x] **Job director** (design R9): one seeded director for incidents, with a gentle start in Loop 1.
+- [x] A new save version, with a test that old saves still load or are refused with a clear message.
 
 ---
 

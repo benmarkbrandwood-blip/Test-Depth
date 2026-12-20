@@ -1,5 +1,7 @@
 # Plan: E5, pods, bays, the asteroid store and ship faults
 
+**Audit 2026-12-20:** built (E5a to E5d). Still open: the second bay (chapter 4 needs it) and the medical pod.
+
 Stage E5 of `docs/plan-g15-expansion.md`. Design basis: `docs/design-systems-expansion.md` 9.1 to 9.4 (bays, pods, careers), R9 (job director), the operator's two additions of 2026-12-17 (the abandoned asteroid station; more ship faults). **Status: the operator answered on 2026-12-17 (section 9); building E5a to E5f in order. all of E5 (E5a to E5f) built.**
 
 The slice today has one hold of 16 crates, one fault (the water recycler), and trouble that comes from fixed random draws at arrival. E5 gives the ship things to buy and things that break, without yet needing the careers or the story gates.

@@ -1,5 +1,7 @@
 # G12: music
 
+**Audit 2026-12-20:** built. A volume slider is still not offered.
+
 **Goal:** background music and short sounds for the slice, made offline (`docs/skill-music.md`) and played by the game.
 
 ## What is made

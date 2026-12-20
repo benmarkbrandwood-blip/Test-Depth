@@ -1,5 +1,7 @@
 # Plan: boarding and loot (row 7)
 
+**Audit 2026-12-20:** built; fights in boardings followed (`plan-g22-brawl.md`).
+
 The operator asked for this later-chapter item on 2026-12-14.
 
 - **Two new "Snare" jobs.** On the way to the job's destination the Navigator jumps across the target's bow, its drive stops, and the crew go over. No gunnery.

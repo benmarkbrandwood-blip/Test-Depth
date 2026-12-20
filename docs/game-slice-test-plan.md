@@ -1,5 +1,7 @@
 # Game slice test plan: after the first playthrough
 
+**Audit 2026-12-20:** steps G1 to G7 and the rows asked for later are built; the Next/Later column below is from before that.
+
 **Librarian type:** plan
 **Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G7 are built, with simple drawn journey pictures (row 11). Rows 7 (boarding and loot, `plan-g8-boarding.md`) and 14 (the ship's console, `plan-g9-ship.md`) were then asked for and built. The drone discovery (`plan-g10-drones.md`) followed on 2026-12-15.
 

@@ -1,5 +1,7 @@
 # G17: a settings page with difficulty (plan only, not built)
 
+**Audit 2026-12-20:** built 2026-12-19, though the title below says plan only.
+
 **Status:** built 2026-12-19. The preset numbers are placeholders for the operator to confirm.
 
 ## 1. The idea
