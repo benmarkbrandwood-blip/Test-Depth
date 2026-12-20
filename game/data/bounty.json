@@ -1,0 +1,106 @@
+{
+ "ask": 20,
+ "move_days": 10,
+ "days": 30,
+ "again": 60,
+ "escape": 1,
+ "pay": 1000,
+ "warrants": [
+  {
+   "id": "pettifer",
+   "name": "Lazlo Pettifer",
+   "crime": "ran off with a ship's purse",
+   "from": "haven",
+   "hides": [
+    "rafe",
+    "kilnholm",
+    "saltmere"
+   ],
+   "with": 1
+  },
+  {
+   "id": "orloff",
+   "name": "Mina Orloff",
+   "crime": "forged cargo papers",
+   "from": "kilnholm",
+   "hides": [
+    "haven",
+    "greenreach",
+    "rafe"
+   ],
+   "with": 1
+  },
+  {
+   "id": "brandt",
+   "name": "Kaspar Brandt",
+   "crime": "broke a foreman's arm and fled a contract",
+   "from": "rafe",
+   "hides": [
+    "kilnholm",
+    "saltmere",
+    "haven"
+   ],
+   "with": 2
+  },
+  {
+   "id": "ysolde",
+   "name": "Ysolde Karne",
+   "crime": "sold seed stock that was never alive",
+   "from": "greenreach",
+   "hides": [
+    "saltmere",
+    "haven",
+    "kilnholm"
+   ],
+   "with": 1
+  },
+  {
+   "id": "dunmore",
+   "name": "Fitch Dunmore",
+   "crime": "cheated half a shift at cards and left with the lot",
+   "from": "saltmere",
+   "hides": [
+    "rafe",
+    "greenreach",
+    "haven"
+   ],
+   "with": 2
+  },
+  {
+   "id": "sorrel",
+   "name": "Anka Sorrel",
+   "crime": "stripped a berth of its fittings and sold them",
+   "from": "haven",
+   "hides": [
+    "greenreach",
+    "saltmere",
+    "kilnholm"
+   ],
+   "with": 1
+  },
+  {
+   "id": "mott",
+   "name": "Deacon Mott",
+   "crime": "collected for a relief fund that does not exist",
+   "from": "rafe",
+   "hides": [
+    "haven",
+    "greenreach",
+    "saltmere"
+   ],
+   "with": 1
+  },
+  {
+   "id": "vantreight",
+   "name": "Rudi Vantreight",
+   "crime": "skipped bail on a charge of running unlicensed spirit",
+   "from": "kilnholm",
+   "hides": [
+    "rafe",
+    "saltmere",
+    "greenreach"
+   ],
+   "with": 2
+  }
+ ]
+}

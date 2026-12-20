@@ -161,6 +161,14 @@ static func action(game, a: Dictionary) -> String:
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
+		"take_warrant":
+			return "Take the warrant: %s" % wanted(game.data, a.warrant).name
+		"ask_around":
+			return "Ask after them (%d cr)" % game.data.bounty.ask
+		"seize":
+			return "Take %s now" % wanted(game.data, game.warrant.id).name
+		"deliver":
+			return "Hand over %s" % wanted(game.data, game.prisoner.id).name
 		"sign_on":
 			return "Sign %s on as %s" % [candidate(data, a.post, a.candidate).name, data.crew[a.post].role]
 		"hire_merc":
@@ -274,6 +282,13 @@ static func candidate(data, post: String, id: String) -> Dictionary:
 
 
 # The surname of whoever is meant: a post's first holder, one who came after, or a mercenary.
+static func wanted(data, id: String) -> Dictionary:
+	for w in data.bounty.warrants:
+		if w.id == id:
+			return w
+	return {}
+
+
 static func person(data, id: String) -> String:
 	if id == "captain" or data.crew.has(id):
 		return crew(data, id)
@@ -430,6 +445,22 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s's people take %d cr off you, toward what you owe." % [shark(e.shark), e.cost]
 		"certified":
 			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
+		"warrant_taken":
+			return "You take the warrant for %s." % wanted(data, e.warrant).name
+		"sighted":
+			return "They are here: %s was seen in the back not an hour ago." % wanted(data, e.warrant).name
+		"trail":
+			return "Not here. Word is that %s is at %s now." % [wanted(data, e.warrant).name, port(data, e.place)]
+		"prisoner_taken":
+			return "%s goes down and is taken alive, %s." % [wanted(data, e.warrant).name, "into the brig" if e.brig else "cuffed in the bunk room, which the crew do not care for"]
+		"got_away":
+			return "%s is gone, and will not stay in this place." % wanted(data, e.warrant).name
+		"delivered_up":
+			return "%s is handed over. %d cr." % [wanted(data, e.warrant).name, e.amount]
+		"escaped":
+			return "%s has slipped the cuffs and is off the ship. A brig would have held them." % wanted(data, e.warrant).name
+		"warrant_lapsed":
+			return "The warrant for %s has run out." % wanted(data, e.warrant).name
 		"driven_off":
 			return "You are driven back to your own ship, and theirs gets away. The job is lost."
 		"prize_lost":
@@ -447,6 +478,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"brought":
 			return ("%s comes along." if e.coming else "%s stays aboard.") % person(data, e.who).capitalize()
 		"fight_start":
+			if e.why == "warrant":
+				return "Blades out: %d of yours against %d. The one with the gold ring is who you came for." % [e.ours, e.theirs]
 			var aboard := {"boarding": "Their crew make a stand inside the lock", "prize": "Their crew will not give up the ship", "raid": "They have jammed your drive and are coming through the lock"}
 			if aboard.has(e.why):
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]

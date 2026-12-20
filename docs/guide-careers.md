@@ -26,7 +26,14 @@ History: `plan-g19-botanicals.md`, `plan-g21-life-ashore.md`.
 
 ## The bar to reach
 
-Botany now: about -1,000 cr at day 30, +12,000 at day 60, +26,000 at day 90; job work: +2,600, +7,200, +11,900. So a lean first month is acceptable **if the game gives the player a reason to hold on** and the later pay is clearly better. A riskier career (one that ends in a fight) should pay more than botany, not less.
+Measured 2026-12-20, 100 games each, sandbox, after lenders, boarding and skill:
+
+| Test player | Day 30 | Day 60 | Day 90 | Killed |
+|---|---|---|---|---|
+| Job work | +3,100 | +7,800 | +12,600 | 26 |
+| Botany | -2,300 | -5,200 | +29,000 (survivors only) | 91 |
+
+The deaths come from the loan sharks' people hunting late payers. Until that is settled, later-day figures for a career that borrows mean little. So a lean first month is acceptable **if the game gives the player a reason to hold on** and the later pay is clearly better. A riskier career (one that ends in a fight) should pay more than botany, not less.
 
 ## Checks that caught real faults
 

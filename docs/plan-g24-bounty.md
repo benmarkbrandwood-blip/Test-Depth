@@ -1,7 +1,7 @@
 # G24: bounty hunting and the Writ Hall
 
 **Librarian type:** plan
-**Status:** accepted by the operator 2026-12-20; not yet built. Follows `guide-careers.md`.
+**Status:** accepted by the operator 2026-12-20; B1 built (`core/bounty.gd`, `data/bounty.json`, save version 28), B2 and B3 not yet. Follows `guide-careers.md`.
 
 ## The career
 

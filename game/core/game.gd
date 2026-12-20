@@ -16,6 +16,7 @@ const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
+const Bounty = preload("bounty.gd")
 const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
@@ -75,6 +76,9 @@ var vacancy: String = ""          # the post that must be filled before anything
 var hired: Dictionary = {}        # post -> replacement; "" when the holder has died and nobody is signed yet
 var dead: Array = []              # who has died, by person
 var mercs: Array = []             # hired fighters aboard, beside the four posts
+var warrant: Dictionary = {}      # the bounty in hand (core/bounty.gd)
+var prisoner: Dictionary = {}     # someone taken on a warrant; never the spy, who is `held`
+var served: Dictionary = {}       # warrant id -> the day it was closed
 var skill: Dictionary = {}        # person -> fights they have traded blows in and lived through
 var verdict: String = ""          # how it ended: exposed, removed or arrested
 var deadline: int = 0             # after this day the spy gets away
@@ -180,6 +184,9 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	dead = []
 	mercs = []
 	skill = {}
+	warrant = {}
+	prisoner = {}
+	served = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
@@ -327,6 +334,14 @@ func _moves() -> Array:
 				out.append({"type": "sign_on", "post": post, "candidate": c.id})
 		if Losses.for_hire(self) != "" and cash >= data.bar.merc_fee:
 			out.append({"type": "hire_merc", "who": Losses.for_hire(self)})
+		if not Bounty.offered(self).is_empty():
+			out.append({"type": "take_warrant", "warrant": Bounty.offered(self).id})
+		if Bounty.can_ask(self):
+			out.append({"type": "ask_around"})
+		if Bounty.can_confront(self):
+			out.append({"type": "seize"})
+	if Bounty.can_deliver(self):
+		out.append({"type": "deliver"})
 	if not Money.shark_debts(self).is_empty() and visit.rolled == 0:
 		out.append({"type": "rollover"})
 	if cash >= data.rules.treat_cost and (Ship.treat_is_due(self) or (visit.extra_treat == 0 and morale < 5)):
@@ -474,6 +489,14 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.salvage(self)
 		"sign_on":
 			why = Losses.sign_on(self, action.get("post"), action.get("candidate")) if Bar.here(self) else "there is no bar here"
+		"take_warrant":
+			why = Bounty.take(self, action.get("warrant"))
+		"ask_around":
+			why = Bounty.ask(self)
+		"seize":
+			why = Bounty.confront(self)
+		"deliver":
+			why = Bounty.deliver(self)
 		"hire_merc":
 			why = Losses.hire_merc(self, action.get("who")) if Bar.here(self) else "there is no bar here"
 		"lab_deal":
@@ -529,7 +552,10 @@ func apply(action: Dictionary) -> String:
 			Duel.after(self, e)
 		elif e.kind == "fight_end" and e.why == "sharks":
 			Collectors.after(self, e)
+		elif e.kind == "fight_end" and e.why == "warrant":
+			Bounty.after(self, e)
 	Jobs.expire(self)
+	Bounty.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)

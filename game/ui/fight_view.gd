@@ -150,6 +150,8 @@ func _draw() -> void:
 		if i == picked:
 			draw_circle(at, 21, colour)
 		draw_texture_rect(faces[i], Rect2(at - Vector2(20, 20), Vector2(40, 40)), false)
+		if i == game.fight.get("mark", -1):      # the one to be taken
+			draw_arc(at, 26, 0, TAU, 32, Color(1.0, 0.82, 0.25), 3.0)
 		var badge := at + Vector2(25, -8)
 		draw_circle(badge, 8, Color(0.05, 0.07, 0.1, 0.92))
 		draw_arc(badge, 8, 0, TAU, 16, colour, 1.5)

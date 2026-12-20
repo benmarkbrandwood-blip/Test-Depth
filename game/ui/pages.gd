@@ -17,6 +17,7 @@ const Hunt = preload("res://core/hunt.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
+const Bounty = preload("res://core/bounty.gd")
 const Fight = preload("res://core/fight.gd")
 const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
@@ -1185,11 +1186,39 @@ static func _bar(ui, page: Node) -> void:
 		_text(page, "A mercenary is looking for work: %s. %s Not the equal of your crew." % [offer.name, offer.about])
 		if game.cash >= ui.data.bar.merc_fee:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
+	_warrants(ui, page)
 	for id in game.heard:
 		if id.begins_with("relic:"):
 			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
 		elif ui.data.jobs[id].from_port == game.port:
 			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
+
+
+# Warrants: the one on offer here, the one in hand, and whoever is waiting to be handed over.
+static func _warrants(ui, page: Node) -> void:
+	var game = ui.game
+	var offer := Bounty.offered(game)
+	if not offer.is_empty():
+		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, ui.data.bounty.pay * game.difficulty.pay / 100, ui.data.bounty.days], true)
+		if not Pods.has(game, "brig"):
+			_text(page, "With no brig they would ride in the bunk room, and might slip away.")
+		_chip(ui, _row(page), Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
+	if not game.warrant.is_empty():
+		var w := Bounty.entry(game, game.warrant.id)
+		var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
+		if game.warrant.seen_b != game.warrant.seen_a:
+			seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
+		_text(page, "Wanted: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + ui.data.bounty.days], true)
+		if Bounty.can_ask(game):
+			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
+		if Bounty.can_confront(game):
+			_text(page, "Choose who goes with you above. They will have friends, and will make for a door if it goes badly.")
+			_chip(ui, _row(page), Words.action(game, {"type": "seize"}), {"type": "seize"})
+	if not game.prisoner.is_empty():
+		var w := Bounty.entry(game, game.prisoner.id)
+		_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+		if Bounty.can_deliver(game):
+			_chip(ui, _row(page), Words.action(game, {"type": "deliver"}), {"type": "deliver"})
 
 
 # The blade fight: the map, what each of yours can do, and the rule of who beats whom.

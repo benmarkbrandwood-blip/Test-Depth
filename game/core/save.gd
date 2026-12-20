@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 27
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried
+const VERSION := 28
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -56,6 +56,9 @@ static func to_text(game) -> String:
 		"dead": game.dead,
 		"mercs": game.mercs,
 		"skill": game.skill,
+		"warrant": game.warrant,
+		"prisoner": game.prisoner,
+		"served": game.served,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -169,6 +172,17 @@ static func from_text(text: String, data) -> Dictionary:
 			return _refuse("the save file is damaged: " + key)
 	if not state.mercs.all(func(id): return data.bar.mercs.any(func(m): return m.id == id)):
 		return _refuse("the save file is damaged: mercs")
+	if state.version < 28:
+		state["warrant"] = {}
+		state["prisoner"] = {}
+		state["served"] = {}
+	for key in ["warrant", "prisoner"]:
+		var held: Variant = state.get(key)
+		if not (held is Dictionary and _all_numbers(held, ["id"]) and (held.is_empty() or data.bounty.warrants.any(func(w): return w.id == held.get("id")) and held.get("day") is int
+				and (key == "prisoner" or held.has_all(["start", "seen_a", "seen_b"])))):
+			return _refuse("the save file is damaged: " + key)
+	if not (state.get("served") is Dictionary and state.served.values().all(func(v): return v is int)):
+		return _refuse("the save file is damaged: served")
 	if state.version < 27:
 		state["skill"] = {}
 	if not (state.get("skill") is Dictionary and state.skill.values().all(func(v): return v is int and v >= 0)):
@@ -225,7 +239,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
@@ -291,7 +305,7 @@ static func _good_fight(fight: Variant, data) -> bool:
 	if fight.is_empty():
 		return true
 	return data.fight.maps.has(fight.get("map")) and fight.get("turn") is int and fight.get("why") is String and fight.get("units") is Array \
-		and not fight.units.is_empty() and fight.units.all(func(u): return u is Dictionary and u.has_all(["id", "side", "style", "hp", "max", "pos", "plan", "gone"]) and data.fight.styles.has(u.style))
+		and not fight.units.is_empty() and (not fight.has("mark") or fight.mark is int and fight.mark >= 0 and fight.mark < fight.units.size()) and fight.units.all(func(u): return u is Dictionary and u.has_all(["id", "side", "style", "hp", "max", "pos", "plan", "gone"]) and data.fight.styles.has(u.style))
 
 
 static func _good_note(note: Variant, data) -> bool:

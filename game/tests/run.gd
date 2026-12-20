@@ -82,6 +82,7 @@ func _init() -> void:
 		test_losses()
 		test_boarding_fights()
 		test_skill()
+		test_bounty()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -225,7 +226,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 27", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 28", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -239,10 +240,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v27.json")
-	check(Save.to_text(game) == golden, "saving matches the version 27 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v28.json")
+	check(Save.to_text(game) == golden, "saving matches the version 28 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 27 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 28 file loads and saves unchanged")
+	var v27: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v27.json"), data)     # before warrants
+	check(v27.game != null and v27.game.warrant.is_empty() and _no_ledger(Save.to_text(v27.game)) == _no_ledger(golden), "a version 27 save still loads")
 	var v26: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v26.json"), data)     # before skill
 	check(v26.game != null and v26.game.skill.is_empty() and _no_ledger(Save.to_text(v26.game)) == _no_ledger(golden), "a version 26 save still loads")
 	var v25: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v25.json"), data)     # before the losses
@@ -1225,6 +1228,9 @@ func _no_ledger(text: String) -> String:
 	state.erase("dead")
 	state.erase("mercs")
 	state.erase("skill")
+	state.erase("warrant")
+	state.erase("prisoner")
+	state.erase("served")
 	state.erase("version")
 	return JSON.stringify(state)
 
@@ -2218,6 +2224,69 @@ func test_skill() -> void:
 	check(loaded.game != null and loaded.game.skill == game.skill, "skill is saved")
 	game.hired["teller"] = "bakker"
 	check(Fight.rank_of(game, "teller") == 0, "a newcomer starts untried")
+
+
+func test_bounty() -> void:
+	var Fight = load("res://core/fight.gd")
+	var Bounty = load("res://core/bounty.gd")
+	var game = fresh()
+	var w: Dictionary = data.bounty.warrants[0]
+	for entry in data.bounty.warrants:
+		check(data.ports.has(entry.from) and entry.hides.all(func(p): return data.ports.has(p) and p != entry.from) and entry.hides.size() >= 3, "warrant %s is sound" % entry.id)
+		check(data.system_of(entry.from) == "grenzstern" and entry.hides.all(func(p): return data.system_of(p) == "grenzstern"), "petty warrants stay within reach: " + entry.id)
+	check(game.port == w.from and game.legal_actions().has({"type": "take_warrant", "warrant": w.id}), "offered in the bar it was issued in")
+	check(game.apply({"type": "take_warrant", "warrant": w.id}) == "" and game.warrant.id == w.id and Bounty.offered(game).is_empty(), "one at a time")
+	var there: String = Bounty.place(game)
+	var seen: Array = [w.hides[game.warrant.seen_a], w.hides[game.warrant.seen_b]]
+	check(there in seen and seen[0] != seen[1], "talked of at two places, one of them right: %s %s" % [there, seen])
+	var cash: int = game.cash
+	check(game.apply({"type": "ask_around"}) == "" and game.cash == cash - data.bounty.ask and w.hides[game.warrant.seen_a] == there, "asking says where")
+	check(game.apply({"type": "ask_around"}) != "" and game.apply({"type": "seize"}) != "", "once a visit, and only if here")
+	game.port = there
+	game.visit = game.new_visit()
+	check(game.apply({"type": "ask_around"}) == "" and game.visit.get("sighted") == 1, "found")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.warrant == game.warrant, "a warrant is saved")
+	check(game.apply({"type": "seize"}) == "" and game.fight.why == "warrant" and Fight.standing(game, "them") == 1 + w.with, "they have friends")
+	var mark: int = game.fight.mark
+	check(game.fight.units[mark].side == "them" and Save.from_text(Save.to_text(game), data).game != null, "one of them is the mark")
+	var escape = Save.from_text(Save.to_text(game), data).game
+	game.fight.units[mark].hp = 0
+	check(game.apply({"type": "fight_go"}) == "" and game.fight.is_empty() and game.prisoner.id == w.id and game.warrant.is_empty(), "the mark down, taken alive")
+	var u: Dictionary = escape.fight.units[escape.fight.mark]
+	u.hp = 1
+	u.pos = [0, 0]
+	var rows: Array = data.fight.maps[escape.fight.map].rows
+	for y in rows.size():
+		if rows[y][0] == "D":
+			u.pos = [0, y]
+			break
+	for other in escape.fight.units:
+		if other.side == "us":
+			other.pos = [5, 1 + escape.fight.units.find(other)]
+	var start: int = escape.warrant.start
+	check(escape.apply({"type": "fight_go"}) == "" and escape.fight.is_empty() and escape.prisoner.is_empty() and escape.warrant.start == (start + 1) % w.hides.size(), "out of a door, and moved on")
+	data.bounty.escape = 0
+	game.port = w.from
+	game.visit = game.new_visit()
+	cash = game.cash
+	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + data.bounty.pay and game.prisoner.is_empty() and game.served.has(w.id), "handed over and paid")
+	check(Bounty.offered(game).get("id", "") != w.id, "not offered again at once")
+	game.prisoner = {"id": w.id, "day": game.day()}
+	data.bounty.escape = 6
+	game.events = []
+	Bounty.arrive(game)
+	check(game.prisoner.is_empty() and game.warrant.id == w.id, "with no brig they can get loose")
+	game.prisoner = {"id": w.id, "day": game.day()}
+	game.warrant = {}
+	game.pods.append("brig")
+	Bounty.arrive(game)
+	check(game.prisoner.id == w.id, "a brig holds them")
+	data.bounty.escape = 1
+	game.prisoner = {}
+	game.warrant = {"id": w.id, "day": game.day() - data.bounty.days - 1, "start": 0, "seen_a": 0, "seen_b": 1}
+	Bounty.expire(game)
+	check(game.warrant.is_empty(), "an old warrant lapses")
 
 
 func test_repay_places() -> void:

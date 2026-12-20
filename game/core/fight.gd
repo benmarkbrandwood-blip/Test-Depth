@@ -228,6 +228,7 @@ static func go(game) -> String:
 		struck["fought"] = 1
 		game.events.append({"kind": "fight_hit", "who": _name(game, units[hit[0]].id), "whom": _name(game, struck.id), "at": struck.id, "n": hit[2], "down": was and struck.hp == 0})
 	game.fight.turn += 1
+	_slip_out(game)
 	_judge(game)
 	return ""
 
@@ -242,6 +243,14 @@ static func _plan_foes(game) -> void:
 			continue
 		var best: Array = []
 		var score := -100000
+		if i == game.fight.get("mark", -1) and running(game):
+			for cell in [me.pos] + moves(game, i):
+				var s: int = -_to_door(game, cell)
+				if s > score:
+					best = cell
+					score = s
+			me.plan = [] if best == me.pos else best
+			continue
 		for cell in [me.pos] + moves(game, i):
 			var near := 1000
 			var strike := 0
@@ -260,11 +269,43 @@ static func _plan_foes(game) -> void:
 		me.plan = [] if best == me.pos else best
 
 
+# The person wanted makes for a door once badly hurt, or once left alone.
+static func running(game) -> bool:
+	var mark: Dictionary = game.fight.units[game.fight.mark]
+	return mark.hp * 2 <= mark.max or standing(game, "them") == 1
+
+
+static func _to_door(game, cell: Array) -> int:
+	var rows: Array = rules(game).maps[game.fight.map].rows
+	var best := 1000
+	for y in rows.size():
+		for x in rows[y].length():
+			if rows[y][x] == "D":
+				best = mini(best, distance(cell, [x, y]))
+	return best
+
+
+# Out of the door they go, unless one of yours is next to them.
+static func _slip_out(game) -> void:
+	if not game.fight.has("mark"):
+		return
+	var mark: Dictionary = game.fight.units[game.fight.mark]
+	if not up(mark) or not running(game) or tile(game, mark.pos) != "D":
+		return
+	if game.fight.units.any(func(u): return u.side == "us" and up(u) and distance(u.pos, mark.pos) == 1):
+		return
+	mark.gone = true
+
+
 static func _judge(game) -> void:
 	var captain: Dictionary = game.fight.units[0]
 	if captain.hp <= 0 or standing(game, "us") * 2 < _total(game, "us") - _gone(game):
 		_end(game, "lost")
-	elif standing(game, "them") * 2 < _total(game, "them"):
+	elif game.fight.has("mark") and game.fight.units[game.fight.mark].gone:
+		_end(game, "slipped")
+	elif game.fight.has("mark") and game.fight.units[game.fight.mark].hp == 0:
+		_end(game, "won")
+	elif not game.fight.has("mark") and standing(game, "them") * 2 < _total(game, "them"):
 		_end(game, "won")
 	elif game.fight.turn > rules(game).turns:
 		_end(game, "broken_up")

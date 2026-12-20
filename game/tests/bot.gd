@@ -3,6 +3,8 @@
 # Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
 extends "res://tests/run.gd"
 
+const Bounty = preload("res://core/bounty.gd")
+
 
 var style := "trader"
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
@@ -190,6 +192,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"trader": return trade(game, legal, pick)
 		"pod": return pod_run(game, legal, pick)
 		"botanist": return botany_run(game, legal, pick)
+		"bounty": return bounty_move(game, legal)
 		_: return job_run(game, legal, pick)
 
 
@@ -242,6 +245,30 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	var gardens: Array = ["verge", "canopy"].filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):       # the sharks are far off: go back once a debt can be cleared, with the fare to spare
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
+	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
+# The bounty hunter: take the warrant on offer, ask after them where they were talked of, fight, take them back.
+func bounty_move(game, legal: Array) -> Dictionary:
+	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
+		if has(legal, type):
+			if type == "seize":
+				for a in legal:
+					if a.type == "bring" and Bar.party(game).size() < 3 and not a.who in Bar.party(game):
+						return a
+			return first_of(legal, type)
+	var goal: Array = []
+	if not game.prisoner.is_empty():
+		goal = [Bounty.entry(game, game.prisoner.id).from]
+	elif not game.warrant.is_empty():
+		var w: Dictionary = Bounty.entry(game, game.warrant.id)
+		goal = [w.hides[game.warrant.seen_a], w.hides[game.warrant.seen_b]]
+	else:
+		goal = game.data.bounty.warrants.filter(func(w): return game.day() - game.served.get(w.id, -1000) >= game.data.bounty.again).map(func(w): return w.from)
+	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
 	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))

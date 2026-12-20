@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -22,6 +22,7 @@ var pods: Dictionary = {}           # id -> pod: what a yard can fit
 var replacements: Dictionary = {}   # crew id -> {candidates}
 var bar: Dictionary = {}           # which places have one, what a round costs, the talk of the trade
 var fight: Dictionary = {}         # the blade fight: styles, fighters and maps
+var bounty: Dictionary = {}
 var expeditions: Dictionary = {}    # sites that can be explored: what the finds are, and who pays for them
 var states: Dictionary = {}        # id -> trade or war state
 var errors: PackedStringArray = []
@@ -55,6 +56,7 @@ func load_from(dir: String) -> bool:
 	expeditions = raw.expeditions
 	bar = raw.bar
 	fight = raw.fight
+	bounty = raw.bounty
 	states = _by_id(raw.states, "states")
 	spy_case = raw.spy_case
 	life = raw.life
