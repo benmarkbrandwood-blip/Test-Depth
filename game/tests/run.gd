@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_playtest_fixes()
 		test_notices()
 		test_contracts()
 		test_advance_from_all_income()
@@ -2557,6 +2558,28 @@ func test_notices() -> void:
 	check(not Bounty.offered(game).is_empty(), "the Captain's own line always shows")
 	game.served[data.tracking.traces[0].id] = -1000
 	check(Notices.follows(game, "trace") and not Tracking.offered(game).is_empty(), "as does one already tried")
+
+
+func test_playtest_fixes() -> void:
+	for id in data.pods:
+		var text: String = data.pods[id].text.to_lower()
+		check(not text.contains("slice") and not text.contains("yet") and not text.contains("prototype"), "no makers' wording for " + id)
+	var game = fresh()
+	game.lay_up(2)
+	check(game.kept_in_port(), "laid up is held in port")
+	game.faults.recycler.broken = 1
+	check(game.legal_actions().has({"type": "patch", "fault": "recycler"}) and game.apply({"type": "patch", "fault": "recycler"}) == "", "and can still be patched")
+	var Hunt = load("res://core/hunt.gd")
+	var Duel = load("res://core/duel.gd")
+	for way in [1, -1]:
+		game = fresh()
+		game.hunt = {"turn": 0, "you": [0, 0], "it": [-way, 0], "heading": [1, 0], "seen": [-way, 0], "seen_turn": 0, "way": [1, 0], "alert": 0}
+		var there: Dictionary = {"type": "surface", "cell": Hunt.here(game)}
+		check(there in Hunt.moves(game), "the ship can surface where it lies")
+		var was: int = data.rules.hunt.turns_aside
+		data.rules.hunt.turns_aside = 0
+		check(game.apply(there) == "" and game.hunt.is_empty(), "and it comes out")
+		data.rules.hunt.turns_aside = was
 
 
 func test_career() -> void:

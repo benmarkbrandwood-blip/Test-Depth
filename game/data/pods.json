@@ -16,7 +16,7 @@
  {
   "id": "brig",
   "name": "Brig",
-  "text": "A cell off the crew's decks, for a prisoner or anyone who must be kept apart. Nothing in the slice needs one yet.",
+  "text": "A cell off the crew's decks, for a prisoner or anyone who must be kept apart.",
   "bays": 1,
   "offered": true,
   "yards": [
@@ -30,7 +30,7 @@
  {
   "id": "medibay",
   "name": "Medibay",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],
@@ -70,7 +70,7 @@
  {
   "id": "decryption",
   "name": "Decryption core",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],
@@ -82,7 +82,7 @@
  {
   "id": "mining",
   "name": "Mining rig",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],
@@ -94,7 +94,7 @@
  {
   "id": "void_liner",
   "name": "Void liner",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],
@@ -106,7 +106,7 @@
  {
   "id": "skimmer",
   "name": "Gas skimmer",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],
@@ -118,7 +118,7 @@
  {
   "id": "berths",
   "name": "Berths",
-  "text": "Not yet fitted by anyone.",
+  "text": "No yard offers this.",
   "bays": 1,
   "offered": false,
   "yards": [],

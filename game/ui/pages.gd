@@ -265,8 +265,25 @@ static func hunt(ui, page: Node) -> void:
 		_text(beside, "Stay within %d squares of it to take down what it sends: %d of %d so far. Listen or creep quietly; too many sweeps and it sees you." % [ui.data.tracking.reach, state.got, ui.data.tracking.need])
 	else:
 		_text(beside, "Click a square to surface there. Green should destroy it, blue should knock out its drive, IF it is where the hologram guesses. A miss means a duel.")
+	var compass := GridContainer.new()
+	compass.name = "Compass"
+	compass.columns = 3
+	beside.add_child(compass)
+	var places: Array = [null, {"type": "creep", "way": 3}, null, {"type": "creep", "way": 2}, {"type": "surface", "cell": Hunt.here(game)}, {"type": "creep", "way": 0}, null, {"type": "creep", "way": 1}, null]
+	if Hunt.quiet(game):
+		places[4] = null
+	for a in places:
+		if a == null:
+			compass.add_child(Control.new())
+		elif a.type == "creep":
+			_chip(ui, compass, ["E  >", "S  v", "<  W", "N  ^"][a.way], a).tooltip_text = Words.action(game, a)
+		else:
+			var expect: String = {"destroy": " (should destroy it)", "disable": " (should knock out its drive)", "": ""}[Hunt.outlook(game, a.cell)]
+			_chip(ui, compass, "SURFACE" + expect, a).tooltip_text = "Come out of subspace where the ship now lies. If we are not right in front of it or behind it, it is a duel."
 	var row := _row(beside)
 	for a in game.legal_actions():
+		if a.type == "creep" or a.type == "surface" and a.cell == Hunt.here(game):
+			continue
 		if a.type != "surface":
 			_chip(ui, row, Words.action(game, a), a)
 			continue
@@ -530,6 +547,11 @@ static func _port(ui, page: Node) -> void:
 	if game.vacancy != "":
 		_vacancy(ui, page)
 		return
+	if game.kept_in_port():
+		_text(page, "The ship is held at %s until %s. Trade, jobs and the yard wait; your own crew can still patch things." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
+		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": game.voyage.arrive - game.watch})
+		_faults(ui, page)
+		return
 	if _busy(ui, page):
 		return
 	_career(ui, page)
@@ -552,6 +574,19 @@ static func _port(ui, page: Node) -> void:
 		if offer.has("lends"):
 			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
 		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id})
+	_faults(ui, page)
+	if data.has_yard(game.port):
+		_text(page, "There is a shipyard here: see the Shipyard tab.")
+	for id in data.stations:
+		if game.stations[id].known == 1 and game.port == data.stations[id].from and game.voyage.is_empty():
+			_text(page, "%s: %d days out of the way. %s" % [data.stations[id].name, data.stations[id].days, "Yours as a store." if game.stations[id].claimed == 1 else "Not yet claimed."], true)
+			_chip(ui, _row(page), Words.action(game, {"type": "go_station", "station": id}), {"type": "go_station", "station": id})
+
+
+# What is broken aboard, and the crew's own patch for it.
+static func _faults(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
 	for id in data.faults:
 		var state: Dictionary = game.faults[id]
 		if not (state.broken or state.patched):
@@ -563,13 +598,6 @@ static func _port(ui, page: Node) -> void:
 		if state.broken:
 			_text(page, record.text.sign)
 			_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
-	if data.has_yard(game.port):
-		_text(page, "There is a shipyard here: see the Shipyard tab.")
-	for id in data.stations:
-		if game.stations[id].known == 1 and game.port == data.stations[id].from and game.voyage.is_empty():
-			_text(page, "%s: %d days out of the way. %s" % [data.stations[id].name, data.stations[id].days, "Yours as a store." if game.stations[id].claimed == 1 else "Not yet claimed."], true)
-			_chip(ui, _row(page), Words.action(game, {"type": "go_station", "station": id}), {"type": "go_station", "station": id})
-
 
 # At an abandoned station: claim it, then use it as a store. It is not a port: no market and no jobs.
 static func _station(ui, page: Node) -> void:
@@ -664,9 +692,10 @@ static func _ship_state(ui, page: Node) -> void:
 static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
-	_text(page, "Job in hand", true)
+	_bar_work(ui, page)
+	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
-		_text(page, "None. The last one is finished or lost. Jobs on offer are on the Dock page when the ship is docked.")
+		_text(page, "None. Delivery jobs are on offer on the Dock page when the ship is docked.")
 		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
@@ -1106,6 +1135,11 @@ static func _map(ui, page: Node) -> void:
 
 
 static func _course(ui, page: Node) -> void:
+	_selected(ui, page)
+	_destinations(ui, page)
+
+
+static func _destinations(ui, page: Node) -> void:
 	var game = ui.game
 	var row := _row(page)
 	for place in ui.data.ports:
@@ -1126,6 +1160,11 @@ static func _course(ui, page: Node) -> void:
 			var places := _row(page)
 			for place in ui.data.systems[ui.route_system].ports:
 				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
+
+
+# What it takes to reach the place picked, and the orders to set out.
+static func _selected(ui, page: Node) -> void:
+	var game = ui.game
 	if _busy(ui, page):
 		return
 	var to: String = ui.port_pick
@@ -1244,16 +1283,7 @@ static func _traces(ui, page: Node) -> void:
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
 		return
-	var t := Tracking.entry(game, game.trace.id)
-	if game.trace.heard == 0 and Tracking.rigged(game):
-		_text(page, "Following the %s. The rig puts it at %s today; your client waits until day %d." % [t.ship, Words.port(ui.data, Tracking.place(game)), game.trace.day + ui.data.tracking.days], true)
-	elif game.trace.heard == 0:
-		var places := PackedStringArray()
-		for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
-			places.append(Words.port(ui.data, p))
-		_text(page, "Following the %s. Talked of at %s. It moves every %d days; your client waits until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
-	else:
-		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
+	_trace_in_hand(ui, page)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type in ["ask_ship", "shadow", "report_trace", "send_command"]:
@@ -1266,22 +1296,14 @@ static func _warrants(ui, page: Node) -> void:
 	for which in Bounty.KINDS:
 		_offer(ui, page, Bounty.offered(game, which))
 	if not game.warrant.is_empty():
-		var w := Bounty.entry(game, game.warrant.id)
-		var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
-		if game.warrant.seen_b != game.warrant.seen_a:
-			seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
-		_text(page, "%s: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [{"": "Wanted", "snatch": "To be taken", "mark": "The mark"}[Bounty.kind(w)], w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
+		_warrant_in_hand(ui, page)
 		if Bounty.can_ask(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
 		if Bounty.can_confront(game):
 			_text(page, "Choose who goes with you above. They will have friends, and will make for a door if it goes badly.")
 			_chip(ui, _row(page), Words.action(game, {"type": "seize"}), {"type": "seize"})
 	if not game.prisoner.is_empty():
-		var w := Bounty.entry(game, game.prisoner.id)
-		if Bounty.kind(w) == "mark":
-			_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
-		else:
-			_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+		_prisoner_in_hand(ui, page)
 		if Bounty.can_deliver(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "deliver"}), {"type": "deliver"})
 
@@ -1309,6 +1331,52 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 	if offer.get("command", false):
 		_text(page, "Command sent you out here. Serving this would be remembered; so would telling them.")
 		_chip(ui, choices, Words.action(game, {"type": "report_warrant"}), {"type": "report_warrant"})
+
+
+static func _warrant_in_hand(ui, page: Node) -> void:
+	var game = ui.game
+	var w := Bounty.entry(game, game.warrant.id)
+	var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
+	if game.warrant.seen_b != game.warrant.seen_a:
+		seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
+	_text(page, "%s: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [{"": "Wanted", "snatch": "To be taken", "mark": "The mark"}[Bounty.kind(w)], w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
+
+
+static func _prisoner_in_hand(ui, page: Node) -> void:
+	var game = ui.game
+	var w := Bounty.entry(game, game.prisoner.id)
+	if Bounty.kind(w) == "mark":
+		_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
+	else:
+		_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+
+
+static func _trace_in_hand(ui, page: Node) -> void:
+	var game = ui.game
+	var t := Tracking.entry(game, game.trace.id)
+	if game.trace.heard == 0 and Tracking.rigged(game):
+		_text(page, "Following the %s. The rig puts it at %s today; your client waits until day %d." % [t.ship, Words.port(ui.data, Tracking.place(game)), game.trace.day + ui.data.tracking.days], true)
+	elif game.trace.heard == 0:
+		var places := PackedStringArray()
+		for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
+			places.append(Words.port(ui.data, p))
+		_text(page, "Following the %s. Talked of at %s. It moves every %d days; your client waits until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
+	else:
+		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
+
+
+# Work taken on in a bar, so it is not lost from sight. It is followed up in the bars.
+static func _bar_work(ui, page: Node) -> void:
+	var game = ui.game
+	if game.warrant.is_empty() and game.prisoner.is_empty() and game.trace.is_empty():
+		return
+	_text(page, "Work from the bars", true)
+	if not game.warrant.is_empty():
+		_warrant_in_hand(ui, page)
+	if not game.prisoner.is_empty():
+		_prisoner_in_hand(ui, page)
+	if not game.trace.is_empty():
+		_trace_in_hand(ui, page)
 
 
 # The blade fight: the map, what each of yours can do, and the rule of who beats whom.
@@ -1513,6 +1581,9 @@ static func _ship(ui, page: Node) -> void:
 	var data = ui.data
 	_text(page, "The Siebenschlaefer", true)
 	_ship_state(ui, page)
+	if not Faults.active_ids(game).is_empty():
+		_text(page, "Repairs: your crew can patch from the Dock page (scroll down, under the jobs). A full repair is done at the %s shipyard." % Words.port(data, data.rules.repair_port))
+		_button(_row(page), "Go to the Dock page", ui.look_at.bind("tab", "Dock")).name = "ToRepairs"
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)

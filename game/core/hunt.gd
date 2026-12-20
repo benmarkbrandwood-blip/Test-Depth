@@ -46,7 +46,7 @@ static func moves(game) -> Array:
 	var out: Array = [{"type": "sweep"}, {"type": "listen"}]
 	for i in 4:
 		out.append({"type": "creep", "way": i})
-	for i in ([] if quiet(game) else targets(game)):
+	for i in ([] if quiet(game) else targets(game) + [here(game)]):
 		out.append({"type": "surface", "cell": i})
 	out.append({"type": "break_off"})
 	return out
@@ -65,6 +65,12 @@ static func targets(game) -> Array:
 	return range(wide * wide).filter(func(i):
 		var far: int = absi(i % wide - view) + absi(i / wide - view)
 		return far > 0 and far <= game.data.rules.duel.range)
+
+
+# The scope's middle square: surfacing where the ship already lies.
+static func here(game) -> int:
+	var view: int = game.data.rules.duel.view
+	return view * Duel.width(game.data) + view
 
 
 # Where the quarry should be when the ship next comes out, going by the last fix and the last heading heard.
@@ -164,10 +170,12 @@ static func creep(game, way: Variant) -> String:
 
 
 static func surface(game, cell: Variant) -> String:
-	if game.hunt.is_empty() or quiet(game) or not cell is int or not cell in targets(game):
+	if game.hunt.is_empty() or quiet(game) or not cell is int or not cell in targets(game) and cell != here(game):
 		return "the ship cannot surface there"
 	var to: Array = pos_of(game, cell)
-	var face: Array = Duel.facing(game.hunt.you, to)
+	var face: Array = Duel.facing(game.hunt.you, to if to != game.hunt.you else estimate(game))
+	if face == [0, 0]:
+		face = [1, 0]
 	_step(game)
 	var side: String = Duel.side(to, game.hunt.it, game.hunt.heading)     # it never saw us coming
 	if side == "front":

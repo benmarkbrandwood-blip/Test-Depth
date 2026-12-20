@@ -301,6 +301,10 @@ func _moves() -> Array:
 		return out
 	out.append({"type": "wait", "watches": 1})
 	if not voyage.is_empty():      # under way: nothing but the passing watches, for now
+		if kept_in_port():         # but in port, the crew can still patch
+			for id in data.faults:
+				if faults[id].broken:
+					out.append({"type": "patch", "fault": id})
 		return out
 	if at != "":                   # at a station: only its own business
 		out.append({"type": "leave"})
@@ -430,7 +434,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -631,6 +635,11 @@ func note_money() -> void:
 
 
 # Days spent in port that must be waited out: a chosen delay, or a wound. They add up.
+# In port but kept there for some days: somebody laid up hurt, or a delay.
+func kept_in_port() -> bool:
+	return at == "" and not voyage.is_empty() and voyage.to == port and not voyage.has("from") and not voyage.has("back") and not voyage.has("station")
+
+
 func lay_up(days: int) -> void:
 	var from: int = watch if voyage.is_empty() else voyage.arrive
 	voyage = {"to": port, "arrive": from + days * WATCHES_PER_DAY}
