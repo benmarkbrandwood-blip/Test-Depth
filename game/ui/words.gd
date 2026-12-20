@@ -430,6 +430,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s's people take %d cr off you, toward what you owe." % [shark(e.shark), e.cost]
 		"certified":
 			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
+		"driven_off":
+			return "You are driven back to your own ship, and theirs gets away. The job is lost."
+		"prize_lost":
+			return "They hold their forward cabin, and you cast off with nothing."
+		"raid_beaten_off":
+			return "The last of them goes back through the lock. They cut loose and are gone."
 		"died":
 			return ("%s does not get up. The post is empty until you sign someone on at a bar." if e.post != "" else "%s does not get up. That is what the fee was for.") % person(data, e.who).capitalize()
 		"signed":
@@ -439,6 +445,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"brought":
 			return ("%s comes along." if e.coming else "%s stays aboard.") % person(data, e.who).capitalize()
 		"fight_start":
+			var aboard := {"boarding": "Their crew make a stand inside the lock", "prize": "Their crew will not give up the ship", "raid": "They have jammed your drive and are coming through the lock"}
+			if aboard.has(e.why):
+				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
 			if e.why == "sharks":
 				return "The lenders' people have found you: %d of them, blades drawn, against %d of yours." % [e.theirs, e.ours]
 			return "Somebody has been listening. %d of them come in with blades drawn, against %d of yours." % [e.theirs, e.ours]

@@ -334,6 +334,8 @@ func adrift() -> void:
 	await process_frame
 	check(not chips(ui, []).filter(func(c): return c.get_meta("action").type == "buy").is_empty(), "the market opens")
 	ui.data.rules.start_adrift = false
+	ui.data.rules.board_fight = 0
+	ui.data.rules.raid_fight = 0
 
 	ui.start(8)                                    # plant samples: gather on a garden world, test them, offered on the Market tab
 	ui.game.dive_in = 0
@@ -1142,6 +1144,8 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
 	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
+	ui.data.rules.board_fight = 0
+	ui.data.rules.raid_fight = 0
 	ui.pictures = false                     # and journeys start at once; departures() turns them on
 	await process_frame
 	check(ui.game == null and ui.find_child("New", true, false) != null, "starts at the menu")

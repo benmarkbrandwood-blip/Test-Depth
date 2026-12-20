@@ -263,7 +263,7 @@ func _check() -> void:
 	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "notoriety_wary", "risk_bonus", "risk_bonus_days",
 			"buy_good_percent", "sell_good_percent", "buy_poor_percent", "sell_poor_percent", "restock_days",
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
-			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "bank", "shark_hunt", "job_grace_days", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
+			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "bank", "shark_hunt", "board_fight", "raid_fight", "job_grace_days", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
 			"repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):

@@ -274,6 +274,9 @@ func _moves() -> Array:
 	if not deciding.is_empty():
 		for i in Jobs.scene(self).options.size():
 			out.append({"type": "decide", "option": i})
+		if Bar.mustering(self):
+			for who in Bar.companions(self):
+				out.append({"type": "bring", "who": who})
 		return out
 	out.append({"type": "wait", "watches": 1})
 	if not voyage.is_empty():      # under way: nothing but the passing watches, for now
@@ -367,19 +370,19 @@ func apply(action: Dictionary) -> String:
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
 	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire":
 		return "a post is empty: choose a replacement first"
-	if not looking and not deciding.is_empty() and action.get("type") != "decide":
+	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring"]:
 		return "a decision is waiting"
 	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is hunting: see to the hunt"
 	if not looking and not fight.is_empty() and not action.get("type") in ["fight_move", "fight_go", "fight_leave"]:
 		return "there is a fight going on"
-	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
+	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter", "bring"]:
 		return "a hunter is on the ship: see to the duel"
 	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -517,6 +520,10 @@ func apply(action: Dictionary) -> String:
 			Losses.after(self, e)
 		if e.kind == "fight_end" and e.why == "ambush":
 			Bar.after(self, e)
+		elif e.kind == "fight_end" and e.why == "boarding":
+			Boarding.after(self, e)
+		elif e.kind == "fight_end" and e.why in ["prize", "raid"]:
+			Duel.after(self, e)
 		elif e.kind == "fight_end" and e.why == "sharks":
 			Collectors.after(self, e)
 	Jobs.expire(self)

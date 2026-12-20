@@ -25,7 +25,7 @@ static func price(game) -> int:
 
 
 static func bring(game, who: Variant) -> String:
-	if not can_drink(game) or not who is String or not who in companions(game):
+	if not (can_drink(game) or mustering(game)) or not who is String or not who in companions(game):
 		return "they cannot come"
 	var with: Dictionary = game.visit.get("with", {}).duplicate()
 	if who in with:
@@ -43,6 +43,23 @@ static func bring(game, who: Variant) -> String:
 static func room(game) -> String:
 	var rooms: Array = game.data.fight.bars
 	return rooms[game.data.ports.keys().find(game.port) % rooms.size()]
+
+
+# A boarding about to be made: the Captain picks who goes across.
+static func mustering(game) -> bool:
+	return game.fight.is_empty() and (game.deciding.get("step", -1) == 0 or game.duel.get("crippled", 0) == 1)
+
+
+# Who stands to go unless the Captain says otherwise: the security officer and one other.
+static func muster(game) -> void:
+	var aboard: Array = companions(game)
+	if "okoye" in aboard:
+		aboard.erase("okoye")
+		aboard.push_front("okoye")
+	var with := {}
+	for who in aboard.slice(0, 2):
+		with[who] = 1
+	game.visit["with"] = with
 
 
 static func wanted(game) -> bool:
@@ -96,14 +113,15 @@ static func drink(game) -> String:
 
 
 # What a bar fight costs: a badly hurt fighter is patched at the Captain's expense, and a beating costs the crew's heart.
-static func after(game, e: Dictionary) -> void:
+static func after(game, e: Dictionary, lay := true) -> void:
 	if e.result == "lost":
 		game.change_morale(-1)
 	if e.result == "lost" or e.share <= 50:
 		var who: String = e.hurt if e.hurt != "" else "captain"
 		game.events.append({"kind": "patched_up", "who": game.hired.get(who, who), "cost": game.data.rules.wound_cost})
 		Money.pay(game, game.data.rules.wound_cost)
-		game.lay_up(game.data.rules.wound_days)
+		if lay:          # nobody lies up in a berth that is under way
+			game.lay_up(game.data.rules.wound_days)
 
 
 static func _hear(game) -> void:

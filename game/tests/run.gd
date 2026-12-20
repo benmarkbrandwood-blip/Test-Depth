@@ -56,6 +56,8 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
+	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
+	data.rules.raid_fight = 0
 	if failures == 0:
 		test_data()
 		test_rng()
@@ -78,6 +80,7 @@ func _init() -> void:
 		test_bank()
 		test_collectors()
 		test_losses()
+		test_boarding_fights()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -2148,6 +2151,41 @@ func test_losses() -> void:
 	Losses.after(game, e)
 	check(game.ending.get("outcome", "") == "fell", "the Captain can fall")
 	data.fight.dies = 3
+
+
+func test_boarding_fights() -> void:
+	var Fight = load("res://core/fight.gd")
+	data.rules.board_fight = 6
+	var game = fresh()
+	game.job = {"id": "j22", "pay": 600, "day": 1, "scale": 100}
+	game.voyage = {"to": "haven", "from": "rafe", "arrive": 8, "left": 0}
+	load("res://core/boarding.gd").start(game)
+	check(Bar.party(game).size() == 2 and game.legal_actions().has({"type": "bring", "who": "kovac"}), "who goes across is chosen")
+	check(game.apply({"type": "bring", "who": "kovac"}) == "" and "kovac" in Bar.party(game), "another joins")
+	check(game.apply({"type": "decide", "option": 1}) == "" and game.fight.get("why", "") == "boarding" and Fight.standing(game, "them") == 5 and Fight.standing(game, "us") == 4, "their crew make a stand, as many as the ship carries")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and not loaded.game.fight.is_empty() and not loaded.game.deciding.is_empty(), "a boarding fight is saved")
+	check(game.apply({"type": "fight_go"}) == "" and game.legal_actions().has({"type": "fight_go"}), "and can be fought at sea")
+	var lost = loaded.game
+	for u in game.fight.units:
+		if u.side == "them":
+			u.hp = 0
+	check(game.apply({"type": "fight_go"}) == "" and game.fight.is_empty() and game.deciding.step == 1 and not game.job.is_empty(), "won: the choices go on")
+	for u in lost.fight.units:
+		if u.side == "us":
+			u.hp = 0
+	check(lost.apply({"type": "fight_go"}) == "" and lost.job.is_empty() and lost.deciding.is_empty(), "lost: driven off, and the job gone")
+	for why in ["prize", "raid"]:
+		for result in ["won", "lost"]:
+			var g = fresh()
+			g.voyage = {"to": "rafe", "from": "haven", "arrive": 40}
+			var cash: int = g.cash
+			g.events = []
+			load("res://core/duel.gd").after(g, {"kind": "fight_end", "result": result, "why": why, "hurt": "", "share": 100})
+			var said: Array = g.events.map(func(e): return e.kind)
+			var expect: String = {"prize": {"won": "duel_boarded", "lost": "prize_lost"}, "raid": {"won": "raid_beaten_off", "lost": "duel_lost"}}[why][result]
+			check(expect in said and (result == "lost" or g.cash >= cash), "%s %s: %s" % [why, result, said])
+	data.rules.board_fight = 0
 
 
 func test_repay_places() -> void:

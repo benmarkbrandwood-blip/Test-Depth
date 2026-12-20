@@ -212,11 +212,14 @@ static func duel(ui, page: Node) -> void:
 	else:
 		_text(beside, "The hunter's drive is out. It drifts.")
 		_picture(beside, "events/duel-disabled", 220)
+	_party_chips(ui, beside)
 	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
 		_text(beside, "No square can win this turn: jump clear, or hold still and read it.")
 	var row := VBoxContainer.new()
 	beside.add_child(row)
 	for a in game.legal_actions():
+		if a.type == "bring":
+			continue
 		if a.type != "jump":
 			_chip(ui, row, Words.action(game, a), a)
 			continue
@@ -965,11 +968,24 @@ static func _checklist(ui, page: Node) -> void:
 		row.add_child(label)
 
 
+# Who goes across with the Captain, should it come to blades.
+static func _party_chips(ui, page: Node) -> void:
+	var game = ui.game
+	if not Bar.mustering(game):
+		return
+	_text(page, "Who goes across with you? Their crew may make a stand.")
+	var mates := _row(page)
+	for who in Bar.companions(game):
+		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
+		_chip(ui, mates, "%s (%s)%s" % [Words.holder(game, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
+
+
 # Aboard a Snared ship. Each choice says what it costs before it is made.
 static func _boarding(ui, page: Node) -> void:
 	var scene: Dictionary = Jobs.scene(ui.game)
 	_text(page, "BOARDING: %s." % ui.data.jobs[ui.game.job.id].boarding.target, true)
 	_text(page, scene.situation)
+	_party_chips(ui, page)
 	for i in scene.options.size():
 		var option: Dictionary = scene.options[i]
 		var facts: Array = []

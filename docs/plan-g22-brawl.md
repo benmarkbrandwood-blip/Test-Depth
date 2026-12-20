@@ -60,3 +60,13 @@ The operator asked for pictures of the bar and the people, movement when two are
 - A dead crew member's post stands empty until filled at a bar from Command's two candidates for it; only if both are gone can a mercenary aboard take it.
 - At most four can stand with the Captain.
 - Save version 26 (`dead`, `mercs`).
+
+## F4 boarding, built 2026-12-20
+
+The operator: "add the fighting to ship battles; it can be a sometimes thing; sometimes the battle, sometimes the choices and dice outcome." Three cases; numbers are first guesses (`board_fight` 3 in 6, `raid_fight` 2 in 6 in `rules.json`).
+
+- **A job boarding:** once through the lock, their crew may make a stand (3 or 5 of them by the ship). Win and the choices go on; otherwise you are driven back and the job is lost.
+- **A disabled hunter:** boarding it may be a fight instead of the die (3 or 4). Win and take the prize.
+- **Raid:** when a hunter wins the duel it may board instead of simply winning (3 to 5 against up to four of yours and the Captain). Beat them off and the loss is avoided.
+- Who goes across is chosen with chips before the boarding; by default the security officer and one other. In a raid everyone aboard fights.
+- Three deck maps: their cargo hold, their forward cabin, your own deck. Injuries at sea cost money but no days.

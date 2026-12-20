@@ -5,6 +5,8 @@ const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
+const Fight = preload("fight.gd")
+const Bar = preload("bar.gd")
 
 
 # Is there a ship to take on the way there?
@@ -18,6 +20,8 @@ static func due(game, to: String) -> bool:
 static func start(game) -> void:
 	game.deciding = {"late": 0, "step": 0}
 	game.events.append({"kind": "snared", "job": game.job.id})
+	if game.data.rules.board_fight > 0:
+		Bar.muster(game)
 
 
 static func step(game) -> Dictionary:
@@ -57,11 +61,25 @@ static func decide(game, choice: Variant) -> String:
 		game.events.append({"kind": "let_go"})
 		return ""
 	game.deciding.step += 1
+	if game.deciding.step == 1 and game.data.rules.board_fight > 0 and game.roll() <= game.data.rules.board_fight:
+		Fight.start(game, "hold", Bar.party(game), entry.boarding.get("crew", 3), "boarding")      # sometimes they make a stand
 	if game.deciding.step == game.data.rules.boarding.steps.size():
 		game.deciding = {}
 		game.job["got"] = 1
 		game.events.append({"kind": "boarded"})
 	return ""
+
+
+# The stand their crew made at the lock. Win and the choices go on; otherwise the Captain is driven back and the job is gone.
+static func after(game, e: Dictionary) -> void:
+	Bar.after(game, e, false)
+	if e.result == "won" or not game.ending.is_empty() or game.job.is_empty():
+		return
+	var entry: Dictionary = game.data.jobs[game.job.id]
+	game.change_standing({game.data.ports[entry.from_port].faction: -game.data.rules.forfeit_standing})
+	game.job = {}
+	game.deciding = {}
+	game.events.append({"kind": "driven_off"})
 
 
 # As much of their cargo as the hold will take, in the order it is listed.

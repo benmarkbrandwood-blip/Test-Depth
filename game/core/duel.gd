@@ -4,6 +4,8 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Fight = preload("fight.gd")
+const Bar = preload("bar.gd")
 const Faults = preload("faults.gd")
 const DIRS := [[1, 0], [0, 1], [-1, 0], [0, -1]]
 
@@ -103,7 +105,10 @@ static func _plan(game) -> void:
 static func moves(game) -> Array:
 	var duel: Dictionary = game.duel
 	if duel.crippled:
-		return [{"type": "board_hunter"}, {"type": "leave_hunter"}]
+		var alongside: Array = [{"type": "board_hunter"}, {"type": "leave_hunter"}]
+		for who in Bar.companions(game):
+			alongside.append({"type": "bring", "who": who})
+		return alongside
 	var out: Array = targets(game).map(func(i): return {"type": "jump", "cell": i})
 	if duel.dist == 0:
 		out.append({"type": "hold"})
@@ -156,8 +161,15 @@ static func _resolve(game, open: Array) -> void:
 		else:
 			duel.crippled = 1
 			game.events.append({"kind": "duel_crippled"})
+			if game.data.rules.board_fight > 0:
+				Bar.muster(game)
 		return
 	if theirs != "" and ours == "":
+		if game.data.rules.raid_fight > 0 and game.roll() <= game.data.rules.raid_fight:      # they come across to finish it
+			game.duel = {}
+			var aboard: Array = Bar.companions(game)
+			Fight.start(game, "home", aboard.slice(0, 4), 3 + game.rng.between("events", 0, 2), "raid")
+			return
 		game.events.append({"kind": "duel_lost"})
 		lose(game)
 		return
@@ -176,6 +188,10 @@ static func board(game) -> String:
 	if game.duel.is_empty() or not game.duel.crippled:
 		return "there is no ship to board"
 	var rules: Dictionary = game.data.rules.duel
+	if game.data.rules.board_fight > 0 and game.roll() <= game.data.rules.board_fight:
+		game.duel = {}
+		Fight.start(game, "wardroom", Bar.party(game), 3 + game.rng.between("events", 0, 1), "prize")
+		return ""
 	var won: bool = game.roll() >= rules.board_roll
 	if won:
 		game.cash += rules.loot
@@ -194,6 +210,25 @@ static func leave(game) -> String:
 	game.events.append({"kind": "duel_left"})
 	game.duel = {}
 	return ""
+
+
+# What a fight aboard settles: the prize taken, or the raiders beaten off; lost, it costs what it always did.
+static func after(game, e: Dictionary) -> void:
+	Bar.after(game, e, false)
+	if not game.ending.is_empty():
+		return
+	if e.why == "prize":
+		if e.result == "won":
+			game.cash += game.data.rules.duel.loot
+			game.events.append({"kind": "duel_boarded", "won": true, "amount": game.data.rules.duel.loot})
+		else:
+			game.events.append({"kind": "prize_lost"})
+	elif e.result == "won":
+		game.change_morale(1)
+		game.events.append({"kind": "raid_beaten_off"})
+	else:
+		game.events.append({"kind": "duel_lost"})
+		lose(game)
 
 
 # Declining the fight costs what losing it costs.
