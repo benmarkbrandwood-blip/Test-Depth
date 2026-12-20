@@ -131,6 +131,11 @@ static func after(game, e: Dictionary, lay := true) -> void:
 			game.lay_up(game.data.rules.wound_days)
 
 
+# Talk about the Moons starts once the spy chapter is closed, and grows after the Waking.
+static func _told(game, needs: String) -> bool:
+	return needs == "" or (needs == "chapter" and not game.chapter.is_empty()) or (needs == "waking" and game.waking.has("day"))
+
+
 static func _hear(game) -> void:
 	var die: int = game.rng.between("events", 1, 6)
 	var jobs: Array = unheard(game)
@@ -144,7 +149,7 @@ static func _hear(game) -> void:
 		found["from"] = game.port
 		game.events.append(found)
 		return
-	var leads: Array = game.data.bar.leads.filter(func(l): return game.lanes_open() or not l.get("needs_lanes", false))
+	var leads: Array = game.data.bar.leads.filter(func(l): return (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
 	var sites: Array = unfound(game)
 	if die <= 5 or die == 6 and sites.is_empty() and game.rng.between("events", 1, 2) == 1:
 		game.events.append({"kind": "bar_lead", "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})

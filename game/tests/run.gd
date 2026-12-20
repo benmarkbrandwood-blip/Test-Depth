@@ -92,6 +92,7 @@ func _init() -> void:
 		test_passenger()
 		test_passenger_tracker()
 		test_blockade()
+		test_comms()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -2895,6 +2896,39 @@ func test_passenger() -> void:
 		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
+
+
+func test_comms() -> void:
+	var Comms = load("res://core/comms.gd")
+	var Bar = load("res://core/bar.gd")
+	var game = fresh()
+	check(Comms.hint(game).is_empty() and not Comms.overdue(game) and Comms.say(game, 0) == "", "nothing to say before the spy chapter closes")
+	check(not Bar._told(game, "chapter") and not Bar._told(game, "waking") and Bar._told(game, ""), "no talk of the Moons yet")
+	game.chapter = _closed()
+	check(Bar._told(game, "chapter") and not Bar._told(game, "waking"), "talk of the cold place after the spy")
+	check(Comms.from_events(data, [{"kind": "drone_heard"}, {"kind": "drone_heard"}, {"kind": "nothing_here"}]).size() == 1, "events become the ship's words, once each")
+	game.dossier = {"brief": "orrey", "seen": []}
+	check(Comms.hint(game).call == "watch" and Comms.hint(game).place == "tollhouse" and not Comms.overdue(game), "the brief names where to go")
+	game.watch += 13 * game.WATCHES_PER_DAY
+	check(Comms.overdue(game) and Comms.say(game, 0).contains("quiet for") and Comms.say(game, 1).contains("Tollhouse"), "an idle ship is found, in both voices")
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": []}
+	game.passenger = {"asked": game.day()}
+	var calls: Array = []
+	calls.append(Comms.hint(game).call)
+	game.extra_bay = 1
+	calls.append(Comms.hint(game).call)
+	game.pods = ["brig", "lab"]
+	calls.append(Comms.hint(game).call)
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
+	var h: Dictionary = Comms.hint(game)
+	calls.append(h.call)
+	check(calls == ["bay", "pods", "more", "take"] and h.place == "citadel", "the next need, in order: %s" % [calls])
+	game.passenger = {"asked": 0, "id": "vant"}
+	check(Comms.hint(game).call == "assay", "then the assay")
+	for key in data.comms.calls:
+		for who in 2:
+			check(data.comms.calls[key][who] is String, "a line for each voice: %s" % key)
 
 
 func test_blockade() -> void:

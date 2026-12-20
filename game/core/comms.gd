@@ -1,0 +1,71 @@
+# The ship's calls and Command's (docs/design-draft-endgame.md §6 and §7). Nothing here is saved: what to say next is read
+# from the game, and what happened lately is kept by the screen for the session.
+extends RefCounted
+
+const Dossier = preload("dossier.gd")
+const Passenger = preload("passenger.gd")
+const Pods = preload("pods.gd")
+
+
+# The ship's own words for the things that happened in one action.
+static func from_events(data, events: Array) -> Array:
+	var out: Array = []
+	for e in events:
+		if data.comms.events.has(e.kind) and not data.comms.events[e.kind] in out:
+			out.append(data.comms.events[e.kind])
+	return out
+
+
+# The last day anything moved on the live chapter.
+static func last_progress(game) -> int:
+	var days: Array = [game.chapter.get("day", 0), game.waking.get("day", 0), game.passenger.get("asked", 0), game.passenger.get("assayed", 0)]
+	for f in game.dossier.get("seen", []):
+		days.append(f.day)
+	return days.max()
+
+
+static func quiet_days(game) -> int:
+	return game.day() - last_progress(game)
+
+
+# Is there a live chapter, and has the Captain let it lie?
+static func overdue(game) -> bool:
+	return not game.chapter.is_empty() and game.ending.is_empty() and not game.dossier.is_empty() and not Passenger.done(game) \
+		and not game.passenger.has("id") and quiet_days(game) >= game.data.comms.overdue_days
+
+
+# The next thing that is wanted, as {call, args, place} or {} when there is nothing to say.
+static func hint(game) -> Dictionary:
+	var data = game.data
+	if game.chapter.is_empty() or game.ending.is_empty() == false:
+		return {}
+	if game.dossier.is_empty():
+		return {"call": "brief", "args": []} if Dossier.offered(game) else {}
+	if not game.dossier.has("closed"):
+		var lead: Dictionary = Dossier.leader(game)
+		if lead.is_empty():
+			return {"call": "more", "args": []}
+		return {"call": "watch", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
+	if not game.waking.has("done") or game.passenger.is_empty() or Passenger.done(game):
+		return {}
+	if game.passenger.has("id"):
+		return {"call": "assay", "args": []} if not game.passenger.has("assayed") else {}
+	if game.extra_bay == 0:
+		return {"call": "bay", "args": [data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
+	if not ("brig" in game.pods and "lab" in game.pods):
+		return {"call": "pods", "args": []}
+	for id in data.dossier.leaders:
+		if Dossier.holds(game, id):
+			var lead: Dictionary = data.dossier.leaders[id]
+			return {"call": "take", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
+	return {"call": "more", "args": []}
+
+
+# who: 0 Command's liaison, 1 the ship.
+static func say(game, who: int) -> String:
+	var h := hint(game)
+	if h.is_empty():
+		return ""
+	var line: String = game.data.comms.calls[h.call][who]
+	var lead: String = (game.data.comms.overdue_line if who == 0 else game.data.comms.ship_overdue) % quiet_days(game) if overdue(game) else ""
+	return lead + (line % h.args if h.args.size() > 0 else line)

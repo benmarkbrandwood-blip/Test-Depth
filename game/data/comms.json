@@ -1,0 +1,52 @@
+{
+ "overdue_days": 12,
+ "events": {
+  "hunter": "Something large has found us and sits overhead. I am keeping very still.",
+  "drone_heard": "A messenger drone went by. I kept what I could hear of it.",
+  "captured": "A drone's message is in our records now, whole.",
+  "intercepted": "Another ship's talk was caught on the way. It is filed.",
+  "boarded": "We went aboard another ship. Their log is in our hands.",
+  "looted": "Their holds are emptied into ours.",
+  "fight_end": "The fight is over. I count who came back.",
+  "prisoner_taken": "There is one more person aboard, and not by choice.",
+  "host_taken": "The one in the brig is not alone in their own head. I can hear it.",
+  "bar_relic": "Somebody ashore spoke of a relic. I have noted where.",
+  "took": "A find is aboard. The hull hums when it is near.",
+  "sighting": "The file for Brandt has grown by one line.",
+  "told_brandt": "Brandt has what you told them.",
+  "shadowing": "There is a ship that keeps our pace. I cannot yet tell which of us is following.",
+  "duel": "A ship has come out in front of us. I have the drive ready."
+ },
+ "calls": {
+  "brief": [
+   "\"I have a brief for you, Captain. Come to a dock and take it.\"",
+   "I think Command has a brief waiting at the next dock."
+  ],
+  "watch": [
+   "\"You are late with the file, Captain. %s is at %s, in %s. Go and watch, in any of the three ways.\"",
+   "I think we should go to %s, at %s in %s, and watch. It is the next thing."
+  ],
+  "bay": [
+   "\"I asked for somewhere to hold them and somewhere to look at them. The yard at %s will cut the second bay.\"",
+   "We have no room for a passenger. The yard at %s will cut a second bay, I think."
+  ],
+  "pods": [
+   "\"The brig and the laboratory, both fitted, and the second bay open. Do it at a yard.\"",
+   "A brig and a laboratory, both fitted, at a yard. Then we can carry someone."
+  ],
+  "take": [
+   "\"%s's file holds. Go to %s, in %s, and come in dark. They are guarded.\"",
+   "The file on %s holds. At %s, in %s, we should come in dark. They are guarded."
+  ],
+  "more": [
+   "\"Not one of them is proved yet, Captain. Bring me more of what you hear.\"",
+   "None of the leaders is proved. We should listen more."
+  ],
+  "assay": [
+   "\"The surgeon is waiting at your dock. Have them assayed.\"",
+   "The one in the brig should be looked at, at a dock. A day will do."
+  ]
+ },
+ "overdue_line": "\"You have been quiet for %d days, Captain.\" ",
+ "ship_overdue": "We have been still for %d days. "
+}

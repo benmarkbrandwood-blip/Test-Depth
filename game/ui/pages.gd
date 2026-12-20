@@ -15,6 +15,7 @@ const HeatView = preload("res://ui/heat_view.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
+const Comms = preload("res://core/comms.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
@@ -433,10 +434,31 @@ static func orders(ui, box: Node) -> void:
 		line.grab_focus.call_deferred()
 
 
+static func ship_line(ui, box: Node) -> void:
+	var game = ui.game
+	var said: String = Comms.say(game, 1) if Comms.overdue(game) else ""
+	if said == "" and not ui.talk.is_empty():
+		said = "Ship: " + ui.talk[-1].ship
+	elif said != "":
+		said = "Ship: " + said
+	var row := _row(box)
+	if said != "":
+		_text(row, said)
+	var line := LineEdit.new()
+	line.name = "ShipSpeak"
+	line.placeholder_text = "Speak to the ship"
+	line.max_length = 200
+	line.custom_minimum_size.x = 260
+	line.text_submitted.connect(func(t: String): ui.speak(t))
+	row.add_child(line)
+
+
 static func bottom_bar(ui, box: Node) -> void:
 	var game = ui.game
 	if ui.tab != "Console":      # the console has a box of its own
 		orders(ui, box)
+		if game.waking.has("done"):      # once the ship has woken it is with the Captain on every page
+			ship_line(ui, box)
 	var row := _row(box)
 	var under: bool = not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
 	if not under and game.deciding.is_empty() and game.vacancy == "":
@@ -591,7 +613,9 @@ static func _port(ui, page: Node) -> void:
 	_career(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
-	if not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
+	if Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
+		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
+	elif not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
@@ -889,6 +913,10 @@ static func _console(ui, page: Node) -> void:
 	_text(page, "  ".join(ShipVoice.status(game)))
 	for line in ShipVoice.indications(game):
 		_text(page, line)
+	if game.waking.has("done") and Comms.say(game, 1) != "":
+		_text(page, "The ship says: " + Comms.say(game, 1), true)
+	for line in ui.comms.slice(-6):
+		_text(page, "Logged: " + line)
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"

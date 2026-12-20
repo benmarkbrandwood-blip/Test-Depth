@@ -7,6 +7,7 @@ const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
+const Comms = preload("res://core/comms.gd")
 const Pages = preload("pages.gd")
 const Verdict = preload("res://core/verdict.gd")
 const ShipVoice = preload("res://llm/ship_voice.gd")
@@ -62,6 +63,8 @@ var _asked := 0               # a reply is stale once this moves on
 var talk: Array = []          # what has passed on the ship's console: not saved, not part of the game
 var order_draft := ""         # half-typed order: kept while other buttons are pressed, until it is sent
 var draft := ""               # half-typed to the ship: kept across a redraw
+var comms: Array = []             # what the ship has had to say this session
+var comms_read := 0
 var speaking := false         # keep the cursor in the console box
 
 
@@ -167,6 +170,7 @@ func act(action: Dictionary) -> void:
 		elif game.events.any(func(e): return e.kind == "fight_start"):
 			fight_hits = []
 		sound.react(game.events)
+		comms.append_array(Comms.from_events(data, game.events))
 		for i in game.events.size():
 			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
 		for note in game.notes.slice(notes):
@@ -358,6 +362,8 @@ func say(line: String) -> void:
 
 func _hush() -> void:
 	talk = []
+	comms = []
+	comms_read = 0
 	draft = ""
 	order_draft = ""
 	speaking = false
@@ -514,7 +520,7 @@ func refresh() -> void:
 	middle.add_child(tabs)
 	for name in tabs():
 		var button := Button.new()
-		button.text = name
+		button.text = name + (" *" if name == "Console" and comms.size() > comms_read and tab != "Console" else "")
 		button.name = "Tab" + name
 		button.disabled = name == tab
 		button.pressed.connect(look_at.bind("tab", name))
@@ -528,6 +534,8 @@ func refresh() -> void:
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(page)
 	Pages.build(self, page)
+	if tab == "Console":
+		comms_read = comms.size()
 	var told := RichTextLabel.new()
 	told.name = "Told"
 	told.text = message

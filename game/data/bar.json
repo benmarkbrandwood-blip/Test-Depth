@@ -56,6 +56,30 @@
   },
   {
    "text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""
+  },
+  {
+   "text": "\"There is a place nobody sails to. They say it went cold, and the instruments there read nothing at all.\"",
+   "needs": "chapter"
+  },
+  {
+   "text": "\"The Choir counts five of something. Ask them what, and they change the subject.\"",
+   "needs": "chapter"
+  },
+  {
+   "text": "\"A drone came through here with a message nobody could open. The carrier said it was addressed to a moon.\"",
+   "needs": "chapter"
+  },
+  {
+   "text": "\"They say the cold place does not answer anyone, and that is why somebody wants it left alone.\"",
+   "needs": "chapter"
+  },
+  {
+   "text": "\"Five lights that were never made by anyone we know. The Choir keeps the names, and sells nothing from Vigil to those who ask.\"",
+   "needs": "waking"
+  },
+  {
+   "text": "\"A woken ship, they say, can hear the Moons. I would not like to be the Captain of one.\"",
+   "needs": "waking"
   }
  ],
  "merc_fee": 400,

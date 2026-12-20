@@ -365,7 +365,15 @@ func brief() -> void:
 	ui.game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
 	ui.game.waking = {"day": 0, "stage": ui.data.waking.stages.size(), "picked": [], "done": 0}
 	ui.game.passenger = {"asked": 0}
+	ui.tab = "Dock"
 	ui.refresh()
+	check(ui.find_child("ShipSpeak", true, false) != null, "the ship's box is on every page once it has woken")
+	ui.comms.append("A test line.")
+	ui.refresh()
+	check(ui.find_child("TabConsole", true, false).text == "Console *", "a light on the console when the ship has news")
+	ui.look_at("tab", "Console")
+	check(ui.find_child("ShipSpeak", true, false) == null and ui.find_child("TabConsole", true, false).text == "Console", "read, and no second box on the console")
+	ui.look_at("tab", "Dock")
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
 		if step.type == "take_host":
 			ui.game.port = "citadel"
