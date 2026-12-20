@@ -2284,6 +2284,9 @@ func test_bounty() -> void:
 		if other.side == "us":
 			other.pos = [5, 1 + escape.fight.units.find(other)]
 	var start: int = escape.warrant.start
+	var Words = load("res://ui/words.gd")
+	for result in ["won", "lost", "fled", "broken_up", "slipped"]:
+		check(Words.event(data, {"kind": "fight_end", "result": result}) != "", "a fight that ends %s is told" % result)
 	check(escape.apply({"type": "fight_go"}) == "" and escape.fight.is_empty() and escape.prisoner.is_empty() and escape.warrant.start == (start + 1) % w.hides.size(), "out of a door, and moved on")
 	data.bounty.escape = 0
 	game.port = w.from

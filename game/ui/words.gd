@@ -492,7 +492,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s is out of the door." % fighter(data, e.who).capitalize()
 		"fight_end":
 			return {"won": "They have had enough, and run.", "lost": "It goes against you, and you are lucky to get back aboard.",
-				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters."}[e.result]
+				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters.",
+				"slipped": "They are out of the door before anyone can lay a hand on them."}[e.result]
 		"patched_up":
 			return "%s is badly hurt. Patching up costs %d cr and two days." % [person(data, e.who).capitalize(), e.cost]
 		"bar_job":

@@ -29,6 +29,7 @@ func _init() -> void:
 			"style": style = kv[1]
 			"bounty": data.bounty.pay = int(kv[1])      # to try a figure
 			"escape": data.bounty.escape = int(kv[1])
+			"hunting": data.rules.shark_hunt.found = int(kv[1])      # 0: nobody follows a late debt
 			"worth":          # percent on what buyers pay for finds, to try a balance
 				for kind in data.expeditions.kinds.values():
 					for offer in kind.buyers.values():
@@ -195,6 +196,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"pod": return pod_run(game, legal, pick)
 		"botanist": return botany_run(game, legal, pick)
 		"bounty": return bounty_move(game, legal)
+		"mixed": return mixed_move(game, legal, pick)
 		_: return job_run(game, legal, pick)
 
 
@@ -275,6 +277,18 @@ func bounty_move(game, legal: Array) -> Dictionary:
 			goal = data.rules.repay_at[who]
 	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
+# Ordinary jobs, with whatever warrant can be served on the way.
+func mixed_move(game, legal: Array, pick) -> Dictionary:
+	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
+		if has(legal, type):
+			if type == "seize":
+				for a in legal:
+					if a.type == "bring" and Bar.party(game).size() < 3 and not a.who in Bar.party(game):
+						return a
+			return first_of(legal, type)
+	return job_run(game, legal, pick)
 
 
 # Send each fighter once to the square that strikes best (else nearest to a foe), then carry out the orders.
