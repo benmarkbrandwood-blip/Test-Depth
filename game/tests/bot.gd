@@ -4,6 +4,7 @@
 extends "res://tests/run.gd"
 
 const Bounty = preload("res://core/bounty.gd")
+const Tracking = preload("res://core/tracking.gd")
 
 
 var style := "trader"
@@ -34,6 +35,10 @@ func _init() -> void:
 				for w in data.bounty.warrants:
 					w.pay = w.pay * int(kv[1]) / 100
 			"escape": data.bounty.escape = int(kv[1])
+			"trace":          # percent on every trace's pay
+				for t in data.tracking.traces:
+					t.pay = t.pay * int(kv[1]) / 100
+					t.command = t.command * int(kv[1]) / 100
 			"hunting": data.rules.shark_hunt.found = int(kv[1])      # 0: nobody follows a late debt
 			"worth":          # percent on what buyers pay for finds, to try a balance
 				for kind in data.expeditions.kinds.values():
@@ -207,7 +212,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return wait_to_arrival(game)
 	if game.at != "":
 		return at_station(game, legal)
-	var line: String = {"bounty": "bounty", "botanist": "botany"}.get(style, "trade")     # Command's offer, taken at once
+	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking"}.get(style, "trade")     # Command's offer, taken at once
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
@@ -223,6 +228,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"pod": return pod_run(game, legal, pick)
 		"botanist": return botany_run(game, legal, pick)
 		"bounty": return bounty_move(game, legal)
+		"tracker": return tracker_move(game, legal)
 		"mixed": return mixed_move(game, legal, pick)
 		_: return job_run(game, legal, pick)
 
@@ -332,6 +338,37 @@ func take_quarry(game, legal: Array) -> Dictionary:
 	return {}
 
 
+# The tracker: take the work on offer, follow, listen, and sell it to whoever pays more.
+func tracker_move(game, legal: Array) -> Dictionary:
+	if has(legal, "send_command"):
+		var t: Dictionary = Tracking.entry(game, game.trace.id)
+		if t.command > t.pay:
+			return {"type": "send_command"}
+	for type in ["report_trace", "shadow", "ask_ship", "take_trace"]:
+		if has(legal, type):
+			return first_of(legal, type)
+	for a in legal:
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
+	var goal: Array = []
+	if not game.trace.is_empty():
+		var t: Dictionary = Tracking.entry(game, game.trace.id)
+		if game.trace.heard == 1:
+			goal = [t.from]
+		elif Tracking.rigged(game):
+			goal = [Tracking.place(game)]
+		else:
+			goal = t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]
+	else:
+		var free: Array = data.tracking.traces.filter(func(t): return game.day() - game.served.get(t.id, -1000) >= data.tracking.again)
+		goal = free.map(func(t): return t.from)
+	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
+	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
 # Ordinary jobs, with whatever warrant can be served on the way.
 func mixed_move(game, legal: Array, pick) -> Dictionary:
 	var done := take_quarry(game, legal)
@@ -381,6 +418,15 @@ func _strike_score(game, me: Dictionary, cell: Array) -> int:
 func hunt_move(game, legal: Array, pick) -> Dictionary:
 	if style == "random":
 		return legal[pick.between("events", 0, legal.size() - 1)]
+	if Hunt.quiet(game):      # creep toward where it should be; listen when close; one sweep if the fix is old
+		var guess: Array = Hunt.estimate(game)
+		var dx: int = guess[0] - game.hunt.you[0]
+		var dy: int = guess[1] - game.hunt.you[1]
+		if game.hunt.turn - game.hunt.seen_turn >= 3 and game.hunt.alert < data.rules.hunt.alert_max - 1:
+			return {"type": "sweep"}
+		if absi(dx) + absi(dy) < 2:
+			return {"type": "listen"}
+		return {"type": "creep", "way": Duel.DIRS.find([signi(dx), 0] if absi(dx) >= absi(dy) else [0, signi(dy)])}
 	var good: Array = legal.filter(func(a): return a.type == "surface" and Hunt.outlook(game, a.cell) != "")
 	return good[pick.between("events", 0, good.size() - 1)] if not good.is_empty() else {"type": "sweep"}
 

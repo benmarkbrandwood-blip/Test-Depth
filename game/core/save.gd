@@ -155,7 +155,7 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: duel")
 	if state.version < 21:
 		state["hunt"] = {}
-	if not state.get("hunt") is Dictionary or not (state.hunt.is_empty() or state.hunt.has_all(["turn", "you", "it", "heading", "seen", "seen_turn", "way", "alert"]) and state.get("voyage", {}).has("to")):
+	if not state.get("hunt") is Dictionary or not (state.hunt.is_empty() or state.hunt.has_all(["turn", "you", "it", "heading", "seen", "seen_turn", "way", "alert"]) and (state.hunt.has("quiet") or state.get("voyage", {}).has("to"))):
 		return _refuse("the save file is damaged: hunt")
 	if state.version < 22:
 		state["ledger"] = []

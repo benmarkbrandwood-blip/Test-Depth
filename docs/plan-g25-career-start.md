@@ -55,3 +55,5 @@ Bars, warrants and growing places added so every system offers bounty work and p
 - Ground that gave something rare gives no more of it for 60 days (fine growth carries on: resting that too cut botany from 52 to 13 on Normal); each system's wild place moves every 90 days and one plant is missing each season; a buyer just supplied with a scarce plant pays 60% for 60 days. Save version 30.
 
 After resting only rare growth: botany 89 / 44 / 27, bounty 81 / 56 / 30. Within 90 days the bounty test player never sees a big warrant come round again, so the slower returns are not measured by these figures.
+
+Operator, 2026-12-20: the advance is taken from **all income** (40%; for goods, from the profit only). Tracking added to the offer: 4,000 funds on Easy, 3,000 advance otherwise, with the rig.

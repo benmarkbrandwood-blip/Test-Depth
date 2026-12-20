@@ -4,7 +4,24 @@
 extends RefCounted
 
 const Duel = preload("duel.gd")
+const Tracking = preload("tracking.gd")
 const Money = preload("money.gd")
+
+
+# Listening (docs/plan-g26-tracking.md): the same hunt, but the aim is to stay close and unheard until enough is taken down.
+static func quiet(game) -> bool:
+	return game.hunt.has("quiet")
+
+
+static func shadow(game) -> void:
+	var x: int = game.rng.between("events", 2, 3) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
+	var it: Array = [x, game.rng.between("events", -1, 1)]
+	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
+	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "quiet": 1, "got": 0}
+
+
+static func near(game) -> bool:
+	return absi(game.hunt.you[0] - game.hunt.it[0]) + absi(game.hunt.you[1] - game.hunt.it[1]) <= game.data.tracking.reach
 
 
 # A hunt can be begun from a hunter's dive on a journey (not a drone wait or a station trip).
@@ -29,7 +46,7 @@ static func moves(game) -> Array:
 	var out: Array = [{"type": "sweep"}, {"type": "listen"}]
 	for i in 4:
 		out.append({"type": "creep", "way": i})
-	for i in targets(game):
+	for i in ([] if quiet(game) else targets(game)):
 		out.append({"type": "surface", "cell": i})
 	out.append({"type": "break_off"})
 	return out
@@ -85,6 +102,17 @@ static func _step(game) -> void:
 static func _after(game) -> void:
 	if game.hunt.is_empty():
 		return
+	if quiet(game):
+		if near(game):
+			game.hunt.got += 1
+			game.events.append({"kind": "overheard", "got": game.hunt.got, "need": game.data.tracking.need})
+		if game.hunt.got >= game.data.tracking.need:
+			game.hunt = {}
+			Tracking.heard(game)
+		elif game.hunt.turn >= game.data.rules.hunt.turns:
+			game.hunt = {}
+			game.events.append({"kind": "slipped_away"})
+		return
 	if game.hunt.turn >= game.data.rules.hunt.turns:
 		game.events.append({"kind": "hunt_lost"})
 		Money.pay(game, game.data.rules.dive.costly_repairs)
@@ -101,6 +129,10 @@ static func sweep(game) -> String:
 	hunt.way = hunt.heading.duplicate()
 	hunt.alert += 1
 	if hunt.alert >= game.data.rules.hunt.alert_max:
+		if quiet(game):
+			game.hunt = {}
+			Tracking.spotted(game)
+			return ""
 		game.events.append({"kind": "hunt_noticed"})
 		_fight(game, hunt.you, [1, 0])
 		return ""
@@ -132,7 +164,7 @@ static func creep(game, way: Variant) -> String:
 
 
 static func surface(game, cell: Variant) -> String:
-	if game.hunt.is_empty() or not cell is int or not cell in targets(game):
+	if game.hunt.is_empty() or quiet(game) or not cell is int or not cell in targets(game):
 		return "the ship cannot surface there"
 	var to: Array = pos_of(game, cell)
 	var face: Array = Duel.facing(game.hunt.you, to)
@@ -156,6 +188,10 @@ static func surface(game, cell: Variant) -> String:
 static func break_off(game) -> String:
 	if game.hunt.is_empty():
 		return "there is no hunt to break off"
+	if quiet(game):
+		game.hunt = {}
+		game.events.append({"kind": "slipped_away"})
+		return ""
 	game.events.append({"kind": "hunt_lost"})
 	Money.pay(game, game.data.rules.dive.costly_repairs)
 	game.hunt = {}

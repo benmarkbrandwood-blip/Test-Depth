@@ -186,7 +186,7 @@ func act(action: Dictionary) -> void:
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt"]):
+		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing"]):
 			tab = "Helm"
 		elif not game.fight.is_empty():
 			tab = "Fight"

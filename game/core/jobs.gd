@@ -209,7 +209,7 @@ static func _day_cost(game, place: String) -> int:
 static func _pay(game, amount: int, late: int) -> void:
 	var keep: int = maxi(0, 100 - game.data.rules.late_percent_per_day * late)
 	var got: int = amount * keep / 100
-	game.cash += got - Career.repay(game, "trade", got)
+	game.cash += got - Career.repay(game, got)
 	game.events.append({"kind": "paid", "amount": got, "late": late})
 
 

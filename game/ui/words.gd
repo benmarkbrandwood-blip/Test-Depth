@@ -196,7 +196,7 @@ static func action(game, a: Dictionary) -> String:
 		"send_command":
 			return "Send it to Haldmark Command"
 		"take_career":
-			return {"bounty": "Take up bounty hunting", "botany": "Take up botany", "trade": "Take up trade"}[a.career]
+			return {"bounty": "Take up bounty hunting", "botany": "Take up botany", "tracking": "Take up tracking", "trade": "Take up trade"}[a.career]
 		"report_warrant":
 			return "Tell Haldmark Command instead"
 		"lab_deal":
@@ -538,6 +538,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The %s is here, taking on stores." % ship(data, e.trace)
 		"ship_trail":
 			return "Not here. The %s was last talked of at %s." % [ship(data, e.trace), port(data, e.place)]
+		"shadowing":
+			return "You slip under, into the wake of the %s." % ship(data, e.trace)
+		"overheard":
+			return "You are close enough to hear: %d of %d." % [e.got, e.need]
+		"slipped_away":
+			return "It draws out of earshot before you have enough. You can try again where you next find it."
 		"intercepted":
 			return "You lie quietly in the shadow of the %s and take down every word it sends." % ship(data, e.trace)
 		"spotted":
@@ -549,14 +555,14 @@ static func _plain(data, e: Dictionary) -> String:
 		"trace_lapsed":
 			return "The %s is long gone; your client has stopped waiting." % ship(data, e.trace)
 		"career":
-			var line: String = {"bounty": "bounty hunting", "botany": "botany", "trade": "trade"}[e.id]
+			var line: String = {"bounty": "bounty hunting", "botany": "botany", "tracking": "tracking", "trade": "trade"}[e.id]
 			var out: String = "Command notes that you have taken up %s." % line
 			if e.amount > 0:
 				out += " They put up %d cr toward it." % e.amount
 			if e.lent > 0:
 				out += " They advance %d cr, to be paid back out of what it earns." % e.lent
-			if e.brig:
-				out += " A brig is fitted for you" + (", on the same terms: %d cr owed in all." % e.owed if e.owed > 0 else ", at their cost.")
+			if e.pod != "":
+				out += " %s is fitted for you" % ("A brig" if e.pod == "brig" else "A listening rig") + (", on the same terms: %d cr owed in all." % e.owed if e.owed > 0 else ", at their cost.")
 			return out
 		"backed":
 			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]

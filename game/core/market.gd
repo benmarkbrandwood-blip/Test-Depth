@@ -1,6 +1,8 @@
 # Buying and selling at the port where the ship is.
 extends RefCounted
 
+const Career = preload("career.gd")
+
 
 # A port never pays more for a good than it asks, whatever the standing.
 static func price(game, good: String, side: String, at := "") -> int:
@@ -113,7 +115,8 @@ static func sell(game, good: Variant, crates: Variant) -> String:
 	if not game.data.goods.has(good) or not crates is int or crates < 1 or crates > can_sell(game, good):
 		return "that cannot be sold here now"
 	var got: int = crates * price(game, good, "sell")
-	game.cash += got
+	var cost: int = game.cargo_cost[good] * crates / game.cargo[good]
+	game.cash += got - Career.repay(game, got - cost)      # out of the profit only, never the stake
 	game.visit.sold[good] = game.visit.sold.get(good, 0) + crates
 	remove(game, good, crates)
 	game.events.append({"kind": "sold", "good": good, "crates": crates, "got": got})

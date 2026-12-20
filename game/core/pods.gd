@@ -84,8 +84,8 @@ static func can_unfit(game, id: String) -> String:
 		return "that pod is not fitted"
 	if id == "lab" and game.lab_deal.owed > 0:
 		return "the laboratory is not paid for"
-	if id == "brig" and game.career.get("owed", 0) > 0:
-		return "the brig is not paid for"
+	if id in ["brig", "antenna"] and game.career.get("owed", 0) > 0:
+		return "it is not paid for"
 	if not (game.port in game.data.pods[id].yards and game.at == "") and not is_return_place(game, id):
 		return "this yard does not take that off"
 	if not game.voyage.is_empty():

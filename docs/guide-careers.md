@@ -40,17 +40,24 @@ A career is not finished until it can earn a living, with its open work, in most
 5. **Tune**, then add the step that removes its chore.
 6. **Pictures and words**, then tests.
 
-## The bar to reach
+## The bar to reach (operator, 2026-12-20)
 
-Measured 2026-12-20, 100 games each, sandbox, after the loan sharks were softened:
+**Succeeded** = alive after 90 days with at least 10,000 cr clear of everything owed (5,000 on Hard). Targets: **Easy 80, Normal 50, Hard 30** of 100 test players (`tests/bot.gd`, `preset=`, the `succeeded` count). A few points either way is chance.
 
-| Test player | Day 30 | Day 60 | Day 90 | Died |
-|---|---|---|---|---|
-| Job work | +3,000 | +7,500 | +12,100 | 7 |
-| Botany | -2,400 | -6,000 | -2,000 | 56 |
-| Bounty only (1,000 cr warrants) | -5,600 | -24,800 | -66,600 | 65 |
+| Career | Easy | Normal | Hard |
+|---|---|---|---|
+| Bounty hunting | 81 | 56 | 30 |
+| Botany | 89 | 44 | 27 |
+| Tracking | 85 | 51 | 33 |
 
-A career that runs on shark loans from the start mostly ends badly, whatever it pays later. So a lean first month is acceptable **if the game gives the player a reason to hold on** and the later pay is clearly better. A riskier career (one that ends in a fight) should pay more than botany, not less.
+## The recipe
+
+1. **Open work first**: offered in bars, no membership or equipment, in all 13 systems, several grades of pay.
+2. **A repeat changes**: bigger jobs come back more slowly and as something new (name, place, target). The richest rewards never refill at once.
+3. **One step that removes a chore** (certification, the listening rig, the Hall), and sometimes a pod that takes the one bay, so careers are a choice.
+4. **Command's offer** (`core/career.gd`): add to `KINDS` (and `POD` if it needs one), a grant and an advance in `rules.json`. Money given on Easy only; elsewhere an advance with no interest or date, taken from all income at 40%.
+5. **A test player**, then tune per setting. Levers that worked: the advance, and a per-setting percent on that career's pay. Levers that did not: pay alone for a player who goes broke in the first weeks.
+6. **Question odd test results.** Twice a collapse was the test player's route choice, and once a single new rule; try each rule alone with a bot argument before changing figures.
 
 ## Checks that caught real faults
 

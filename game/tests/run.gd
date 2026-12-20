@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_advance_from_all_income()
 		test_tracking()
 		test_resets()
 		test_careers_travel()
@@ -2381,6 +2382,7 @@ func test_careers_travel() -> void:
 		issue += int(s.ports.any(func(p): return data.bounty.warrants.any(func(w): return w.from == p)))
 		grow += int(s.ports.any(func(p): return botany.richness.has(p)))
 		buy += int(s.ports.any(func(p): return botany.buyers.has(data.ports[p].kind)))
+		check(s.ports.any(func(p): return data.tracking.traces.any(func(t): return t.from == p)), "a ship to follow in " + s.id)
 	check(issue == places.size() and grow == places.size() and buy >= places.size() - 3, "careers reach the systems: %d warrants, %d growing, %d buyers of %d" % [issue, grow, buy, places.size()])
 
 
@@ -2432,29 +2434,64 @@ func test_tracking() -> void:
 	for t in data.tracking.traces:
 		check(t.stops.size() >= 3 and not t.from in t.stops and t.stops.all(func(p): return data.ports[p].kind in data.bar.kinds) and data.ports[t.from].kind in data.bar.kinds, "trace %s can be served" % t.id)
 	var seen := {}
-	for n in 40:
+	for n in 60:
 		var game = fresh()
 		game.new_game(n)
 		game.port = "haven"
 		check(game.apply({"type": "take_trace", "trace": "ledger"}) == "", "taken")
-		var there: String = Tracking.place(game)
-		game.port = there
+		game.port = Tracking.place(game)
 		game.visit = game.new_visit()
-		check(game.apply({"type": "ask_ship"}) == "" and game.apply({"type": "shadow"}) == "", "found and shadowed")
+		check(game.apply({"type": "ask_ship"}) == "" and game.apply({"type": "shadow"}) == "" and game.hunt.has("quiet"), "found, and shadowed")
+		check(not game.legal_actions().any(func(x): return x.type == "surface"), "listening, not striking")
+		if n == 0:
+			check(Save.from_text(Save.to_text(game), data).game != null, "listening is saved")
+		if n % 3 == 0:
+			while not game.hunt.is_empty():
+				game.apply({"type": "sweep"})
+		else:
+			var Hunt = load("res://core/hunt.gd")
+			while not game.hunt.is_empty():
+				if Hunt.near(game):
+					game.apply({"type": "listen"})
+				else:
+					var dx: int = game.hunt.it[0] - game.hunt.you[0]
+					var dy: int = game.hunt.it[1] - game.hunt.you[1]
+					game.apply({"type": "creep", "way": load("res://core/duel.gd").DIRS.find([signi(dx), 0] if absi(dx) >= absi(dy) else [0, signi(dy)])})
 		if game.trace.is_empty():
 			seen["spotted"] = game.standing.brokers < 0
+			continue
+		if game.trace.heard == 0:
 			continue
 		var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 		check(loaded.game != null and loaded.game.trace == game.trace, "a trace is saved")
 		var cash: int = game.cash
 		if n % 2 == 0:
 			game.port = "haven"
-			check(game.apply({"type": "report_trace"}) == "" and game.cash == cash + 900 and game.trace.is_empty(), "the client pays")
+			check(game.apply({"type": "report_trace"}) == "" and game.cash == cash + 1800 and game.trace.is_empty(), "the client pays")
 			seen["client"] = true
 		else:
-			check(game.apply({"type": "send_command"}) == "" and game.cash == cash + 500 and game.standing.haldmark == 1, "or Command does")
+			check(game.apply({"type": "send_command"}) == "" and game.cash == cash + 1000 and game.standing.haldmark == 1, "or Command does")
 			seen["command"] = true
 	check(seen.size() == 3 and seen.values().all(func(v): return v), "heard or spotted, told to either: %s" % [seen])
+	var rig = fresh()
+	rig.chapter = _closed()
+	check(rig.apply({"type": "take_career", "career": "tracking"}) == "" and "antenna" in rig.pods and rig.career.owed > data.rules.career.advance.tracking.normal, "Command fits a rig on payments")
+	rig.port = "haven"
+	rig.visit = rig.new_visit()
+	check(rig.apply({"type": "take_trace", "trace": "ledger"}) == "" and rig.apply({"type": "ask_ship"}) != "", "a rig needs no asking")
+	check(Tracking.worth(rig, 1000) == 1000 * data.tracking.rig_pay / 100, "and the work fetches more")
+
+
+func test_advance_from_all_income() -> void:
+	var game = fresh()
+	game.career = {"id": "botany", "owed": 1000}
+	game.cargo = {"parts": 2}
+	game.cargo_cost = {"parts": 100}
+	var price: int = Market.price(game, "parts", "sell") * 2
+	var cash: int = game.cash
+	check(game.apply({"type": "sell", "good": "parts", "crates": 2}) == "", "sold")
+	var back: int = maxi(0, price - 100) * data.rules.career.share / 100
+	check(game.cash == cash + price - back and game.career.owed == 1000 - back, "the advance comes out of the profit on any sale: %d" % back)
 
 
 func test_career() -> void:

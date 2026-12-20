@@ -4,6 +4,9 @@ extends RefCounted
 
 const Bar = preload("bar.gd")
 const Money = preload("money.gd")
+const Career = preload("career.gd")
+const Pods = preload("pods.gd")
+const Hunt = preload("hunt.gd")
 
 
 static func entry(game, id: String) -> Dictionary:
@@ -38,7 +41,7 @@ static func place(game) -> String:
 
 
 static func can_ask(game) -> bool:
-	return Bar.here(game) and not game.trace.is_empty() and game.trace.heard == 0 and not game.visit.has("asked_ship") and game.cash >= game.data.tracking.ask
+	return not rigged(game) and Bar.here(game) and not game.trace.is_empty() and game.trace.heard == 0 and not game.visit.has("asked_ship") and game.cash >= game.data.tracking.ask
 
 
 static func ask(game) -> String:
@@ -57,27 +60,44 @@ static func ask(game) -> String:
 
 
 static func can_shadow(game) -> bool:
-	return Bar.here(game) and not game.trace.is_empty() and game.trace.heard == 0 and game.visit.has("ship_here")
+	return Bar.here(game) and not game.trace.is_empty() and game.trace.heard == 0 and (game.visit.has("ship_here") and not rigged(game) or rigged(game) and place(game) == game.port and not game.visit.has("shadowed"))
 
 
-# A day lying in its shadow. Seen, and its owners remember; the work is lost.
+# A day lying in its shadow, played on the subspace scope.
 static func shadow(game) -> String:
 	if not can_shadow(game):
 		return "that ship is not here to be shadowed"
-	var t := entry(game, game.trace.id)
 	game.visit.erase("ship_here")
+	game.visit["shadowed"] = 1
 	var before: int = game.day()
 	game.watch += game.WATCHES_PER_DAY
 	Money.pay(game, (game.day() - before) * Money.wage(game))
-	if game.roll() >= game.data.tracking.shadow_needed:
-		game.trace.heard = 1
-		game.events.append({"kind": "intercepted", "trace": t.id})
-	else:
-		game.change_standing({t.owner: -1}, true)
-		game.served[t.id] = game.day()
-		game.trace = {}
-		game.events.append({"kind": "spotted", "trace": t.id})
+	Hunt.shadow(game)
+	game.events.append({"kind": "shadowing", "trace": game.trace.id})
 	return ""
+
+
+static func heard(game) -> void:
+	game.trace.heard = 1
+	game.events.append({"kind": "intercepted", "trace": game.trace.id})
+
+
+# Seen: its owners remember, and the work is lost.
+static func spotted(game) -> void:
+	var t := entry(game, game.trace.id)
+	game.change_standing({t.owner: -1}, true)
+	game.served[t.id] = game.day()
+	game.trace = {}
+	game.events.append({"kind": "spotted", "trace": t.id})
+
+
+# With a listening rig the ship's place is read off without asking, and the work fetches more.
+static func rigged(game) -> bool:
+	return Pods.has(game, "antenna")
+
+
+static func worth(game, amount: int) -> int:
+	return amount * game.difficulty.pay / 100 * (game.data.tracking.rig_pay if rigged(game) else 100) / 100 * Career.trace_percent(game) / 100
 
 
 static func can_report(game) -> bool:
@@ -90,7 +110,7 @@ static func can_tell_command(game) -> bool:
 
 static func _close(game, amount: int, kind: String) -> void:
 	var id: String = game.trace.id
-	game.cash += amount
+	game.cash += amount - Career.repay(game, amount)
 	game.served[id] = game.day()
 	game.trace = {}
 	game.events.append({"kind": kind, "trace": id, "amount": amount})
@@ -99,7 +119,7 @@ static func _close(game, amount: int, kind: String) -> void:
 static func report(game) -> String:
 	if not can_report(game):
 		return "your client is not here"
-	_close(game, entry(game, game.trace.id).pay * game.difficulty.pay / 100, "trace_paid")
+	_close(game, worth(game, entry(game, game.trace.id).pay), "trace_paid")
 	return ""
 
 
@@ -109,7 +129,7 @@ static func tell_command(game) -> String:
 		return "there is nothing to send"
 	var t := entry(game, game.trace.id)
 	game.change_standing({"haldmark": 1, t.owner: -1} if t.owner != "haldmark" else {"haldmark": 1})
-	_close(game, t.command * game.difficulty.pay / 100, "trace_told")
+	_close(game, worth(game, t.command), "trace_told")
 	return ""
 
 

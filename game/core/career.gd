@@ -4,7 +4,8 @@ extends RefCounted
 
 const Pods = preload("pods.gd")
 
-const KINDS := ["bounty", "botany", "trade"]
+const KINDS := ["bounty", "botany", "tracking", "trade"]
+const POD := {"bounty": "brig", "tracking": "antenna"}      # what a line of work cannot do without
 
 
 static func offered(game) -> bool:
@@ -34,21 +35,25 @@ static func warrant_percent(game) -> int:
 	return game.data.rules.career.warrant_pay.get(setting(game), 100)
 
 
-# What goes back to Command out of `earned` by a line of work, if that is the one taken up.
-static func repay(game, kind: String, earned: int) -> int:
-	if game.career.get("id", "") != kind:
+static func trace_percent(game) -> int:
+	return game.data.rules.career.trace_pay.get(setting(game), 100)
+
+
+# What goes back to Command out of `earned`, by whatever means, while anything is owed.
+static func repay(game, earned: int) -> int:
+	var back: int = mini(game.career.get("owed", 0), maxi(0, earned) * game.data.rules.career.share / 100)
+	if back <= 0:
 		return 0
-	var back: int = mini(game.career.owed, earned * game.data.rules.career.share / 100)
 	game.career.owed -= back
 	return back
 
 
-static func needs_brig(game, kind: String) -> bool:
-	return kind == "bounty" and not Pods.has(game, "brig")
+static func needs_pod(game, kind: String) -> bool:
+	return POD.has(kind) and not Pods.has(game, POD[kind])
 
 
 static func can_take(game, kind: String) -> bool:
-	return offered(game) and kind in KINDS and (not needs_brig(game, kind) or Pods.bays_used(game) + game.data.pods.brig.bays <= game.data.rules.bays)
+	return offered(game) and kind in KINDS and (not needs_pod(game, kind) or Pods.bays_used(game) + game.data.pods[POD[kind]].bays <= game.data.rules.bays)
 
 
 static func take(game, kind: Variant) -> String:
@@ -57,12 +62,12 @@ static func take(game, kind: Variant) -> String:
 	var money := grant(game, kind)
 	var lent := advance(game, kind)
 	var owed := lent
-	var brig := needs_brig(game, kind)
-	if brig:
-		game.pods.append("brig")
+	var fitted: String = POD[kind] if needs_pod(game, kind) else ""
+	if fitted != "":
+		game.pods.append(fitted)
 		if money == 0:
-			owed += game.data.pods.brig.cost
+			owed += game.data.pods[fitted].cost
 	game.cash += money + lent
 	game.career = {"id": kind, "owed": owed}
-	game.events.append({"kind": "career", "id": kind, "amount": money, "lent": lent, "brig": brig, "owed": owed})
+	game.events.append({"kind": "career", "id": kind, "amount": money, "lent": lent, "pod": fitted, "owed": owed})
 	return ""

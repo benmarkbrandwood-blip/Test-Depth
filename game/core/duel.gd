@@ -4,6 +4,7 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Career = preload("career.gd")
 const Fight = preload("fight.gd")
 const Bar = preload("bar.gd")
 const Faults = preload("faults.gd")
@@ -194,7 +195,7 @@ static func board(game) -> String:
 		return ""
 	var won: bool = game.roll() >= rules.board_roll
 	if won:
-		game.cash += rules.loot
+		game.cash += rules.loot - Career.repay(game, rules.loot)
 	else:
 		Money.pay(game, game.data.rules.wound_cost)
 		game.change_morale(-1)
@@ -219,7 +220,7 @@ static func after(game, e: Dictionary) -> void:
 		return
 	if e.why == "prize":
 		if e.result == "won":
-			game.cash += game.data.rules.duel.loot
+			game.cash += game.data.rules.duel.loot - Career.repay(game, game.data.rules.duel.loot)
 			game.events.append({"kind": "duel_boarded", "won": true, "amount": game.data.rules.duel.loot})
 		else:
 			game.events.append({"kind": "prize_lost"})

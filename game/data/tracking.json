@@ -3,7 +3,6 @@
  "days": 25,
  "again": 45,
  "move_days": 8,
- "shadow_needed": 3,
  "traces": [
   {
    "id": "lantern_jenny",
@@ -16,8 +15,8 @@
     "rafe"
    ],
    "owner": "guild",
-   "pay": 900,
-   "command": 500
+   "pay": 1800,
+   "command": 1000
   },
   {
    "id": "ledger",
@@ -30,8 +29,8 @@
     "kilnholm"
    ],
    "owner": "brokers",
-   "pay": 900,
-   "command": 500
+   "pay": 1800,
+   "command": 1000
   },
   {
    "id": "slagrunner",
@@ -44,8 +43,8 @@
     "greenreach"
    ],
    "owner": "union",
-   "pay": 900,
-   "command": 700
+   "pay": 1800,
+   "command": 1400
   },
   {
    "id": "quietman",
@@ -58,8 +57,8 @@
     "kilnholm"
    ],
    "owner": "syndicates",
-   "pay": 1100,
-   "command": 1500
+   "pay": 2200,
+   "command": 3000
   },
   {
    "id": "grey_tern",
@@ -72,8 +71,8 @@
     "haven"
    ],
    "owner": "haldmark",
-   "pay": 1400,
-   "command": 900
+   "pay": 2800,
+   "command": 1800
   },
   {
    "id": "tallow",
@@ -86,8 +85,8 @@
     "tally"
    ],
    "owner": "consortium",
-   "pay": 1400,
-   "command": 900
+   "pay": 2800,
+   "command": 1800
   },
   {
    "id": "toll",
@@ -100,8 +99,8 @@
     "kilnholm"
    ],
    "owner": "consortium",
-   "pay": 1400,
-   "command": 1100
+   "pay": 2800,
+   "command": 2200
   },
   {
    "id": "oxide",
@@ -114,8 +113,8 @@
     "rime"
    ],
    "owner": "union",
-   "pay": 1600,
-   "command": 1000
+   "pay": 3200,
+   "command": 2000
   },
   {
    "id": "relief",
@@ -128,8 +127,8 @@
     "tinker"
    ],
    "owner": "guild",
-   "pay": 1600,
-   "command": 1800
+   "pay": 3200,
+   "command": 3600
   },
   {
    "id": "hush",
@@ -142,8 +141,8 @@
     "rafe"
    ],
    "owner": "syndicates",
-   "pay": 1800,
-   "command": 2000
+   "pay": 3600,
+   "command": 4000
   },
   {
    "id": "rigg",
@@ -156,8 +155,8 @@
     "rafe"
    ],
    "owner": "union",
-   "pay": 2000,
-   "command": 1400
+   "pay": 4000,
+   "command": 2800
   },
   {
    "id": "brine",
@@ -170,8 +169,8 @@
     "crossing"
    ],
    "owner": "syndicates",
-   "pay": 1800,
-   "command": 900
+   "pay": 3600,
+   "command": 1800
   },
   {
    "id": "envoy",
@@ -184,8 +183,8 @@
     "beacon"
    ],
    "owner": "consortium",
-   "pay": 2200,
-   "command": 2600
+   "pay": 4400,
+   "command": 5200
   },
   {
    "id": "fringe",
@@ -198,8 +197,8 @@
     "hollow"
    ],
    "owner": "syndicates",
-   "pay": 2400,
-   "command": 3000
+   "pay": 4800,
+   "command": 6000
   },
   {
    "id": "choir",
@@ -212,8 +211,8 @@
     "kilnholm"
    ],
    "owner": "choir",
-   "pay": 1600,
-   "command": 1800
+   "pay": 3200,
+   "command": 3600
   },
   {
    "id": "gaslight",
@@ -226,8 +225,12 @@
     "haven"
    ],
    "owner": "brokers",
-   "pay": 2000,
-   "command": 1200
+   "pay": 4000,
+   "command": 2400
   }
- ]
+ ],
+ "reach": 2,
+ "need": 3,
+ "rig_pay": 250,
+ "rig_after": 3
 }

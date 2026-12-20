@@ -75,7 +75,7 @@ static func report(game) -> String:
 		return "there is nothing to tell"
 	var id: String = offered(game).id
 	var who: String = offered(game).name
-	game.cash += game.data.bounty.report
+	game.cash += game.data.bounty.report - Career.repay(game, game.data.bounty.report)
 	_close(game, id)
 	game.change_standing({"haldmark": 1, "syndicates": -1})
 	game.events.append({"kind": "warrant_reported", "warrant": id, "name": who, "amount": game.data.bounty.report})
@@ -174,7 +174,7 @@ static func deliver(game) -> String:
 	var pay := pay_for(game)
 	var who: String = entry(game, id).name
 	var command: bool = entry(game, id).get("command", false)
-	game.cash += pay - Career.repay(game, "bounty", pay)     # the advance, and a brig on payments
+	game.cash += pay - Career.repay(game, pay)     # the advance, and a brig on payments
 	_close(game, id)
 	game.prisoner = {}
 	game.events.append({"kind": "delivered_up", "warrant": id, "name": who, "amount": pay})

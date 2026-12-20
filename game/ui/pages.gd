@@ -248,7 +248,7 @@ static func duel(ui, page: Node) -> void:
 static func hunt(ui, page: Node) -> void:
 	var game = ui.game
 	var state: Dictionary = game.hunt
-	_text(page, "THE HUNT IN SUBSPACE", true)
+	_text(page, "LISTENING IN SUBSPACE" if Hunt.quiet(game) else "THE HUNT IN SUBSPACE", true)
 	var split := HBoxContainer.new()
 	page.add_child(split)
 	var scope := DuelScope.new()
@@ -260,7 +260,10 @@ static func hunt(ui, page: Node) -> void:
 	split.add_child(beside)
 	var age: int = state.turn - state.seen_turn
 	_text(beside, "Turn %d of %d. Last fix %s, heading %s. It has felt %d of %d sweeps." % [state.turn + 1, ui.data.rules.hunt.turns, "just now" if age == 0 else "%d turn%s old" % [age, "" if age == 1 else "s"], _way(state.way), state.alert, ui.data.rules.hunt.alert_max])
-	_text(beside, "Click a square to surface there. Green should destroy it, blue should knock out its drive, IF it is where the hologram guesses. A miss means a duel.")
+	if Hunt.quiet(game):
+		_text(beside, "Stay within %d squares of it to take down what it sends: %d of %d so far. Listen or creep quietly; too many sweeps and it sees you." % [ui.data.tracking.reach, state.got, ui.data.tracking.need])
+	else:
+		_text(beside, "Click a square to surface there. Green should destroy it, blue should knock out its drive, IF it is where the hologram guesses. A miss means a duel.")
 	var row := _row(beside)
 	for a in game.legal_actions():
 		if a.type != "surface":
@@ -486,17 +489,16 @@ static func _career(ui, page: Node) -> void:
 		return
 	_text(page, "Haldmark Command suggests you take up a line of work of your own", true)
 	var given := Career.grant(game, "trade") > 0
-	_text(page, "Hunting bounties, gathering plants or trading: it stops none of the others.")
+	_text(page, "Hunting bounties, gathering plants, tracking ships or trading: it stops none of the others.")
 	if given:
-		_text(page, "Toward it they will put up %d cr for bounty hunting, %d cr for botany or %d cr for trade." % [Career.grant(game, "bounty"), Career.grant(game, "botany"), Career.grant(game, "trade")])
+		_text(page, "Toward it they will put up %d cr for bounty hunting, %d cr for botany, %d cr for tracking or %d cr for trade." % [Career.grant(game, "bounty"), Career.grant(game, "botany"), Career.grant(game, "tracking"), Career.grant(game, "trade")])
 	if Career.advance(game, "bounty") + Career.advance(game, "botany") + Career.advance(game, "trade") > 0:
 		var lends := PackedStringArray()
 		for kind in Career.KINDS:
 			if Career.advance(game, kind) > 0:
-				lends.append("%d cr for %s" % [Career.advance(game, kind), {"bounty": "bounty hunting", "botany": "botany", "trade": "trade"}[kind]])
+				lends.append("%d cr for %s" % [Career.advance(game, kind), {"bounty": "bounty hunting", "botany": "botany", "tracking": "tracking", "trade": "trade"}[kind]])
 		_text(page, "They will advance %s: no interest and no date, paid back out of %d%% of what that work earns." % [" or ".join(lends), ui.data.rules.career.share])
-	if Career.needs_brig(game, "bounty"):
-		_text(page, "A bounty hunter is fitted with a brig%s." % (" at their cost" if given else ", paid for on the same terms"))
+	_text(page, "A bounty hunter is fitted with a brig, and a tracker with a listening rig%s. The ship has one bay: it takes one or the other." % (" at their cost" if given else ", paid for on the same terms"))
 	var row := _row(page)
 	for kind in Career.KINDS:
 		if Career.can_take(game, kind):
@@ -1228,18 +1230,20 @@ static func _traces(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
-		_text(page, "Work: follow the %s, because %s. %d cr on telling your client here, within %d days." % [offer.ship, offer.why, offer.pay * game.difficulty.pay / 100, ui.data.tracking.days], true)
+		_text(page, "Work: follow the %s, because %s. %d cr on telling your client here, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
 		return
 	var t := Tracking.entry(game, game.trace.id)
-	if game.trace.heard == 0:
+	if game.trace.heard == 0 and Tracking.rigged(game):
+		_text(page, "Following the %s. The rig puts it at %s today; your client waits until day %d." % [t.ship, Words.port(ui.data, Tracking.place(game)), game.trace.day + ui.data.tracking.days], true)
+	elif game.trace.heard == 0:
 		var places := PackedStringArray()
 		for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
 			places.append(Words.port(ui.data, p))
 		_text(page, "Following the %s. Talked of at %s. It moves every %d days; your client waits until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
 	else:
-		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), t.pay * game.difficulty.pay / 100, t.command * game.difficulty.pay / 100], true)
+		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type in ["ask_ship", "shadow", "report_trace", "send_command"]:
