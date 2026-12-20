@@ -35,7 +35,7 @@ Suggested order: A1, A2, A3 (small and seen at once), then B1, B2, M1, M2.
 
 **Decided by the operator, 2026-12-20:** the Captain can die (better in a fight than the others, but at risk). Nobody dies while the spy case is open. In a brawl or a boarding, the wound goes to the most hurt of those the Captain took along.
 
-## Also asked (operator, 2026-12-20, not built)
+## Also asked (operator, 2026-12-20; the found laboratory is built, pod prices unchanged)
 
 - **A laboratory found, not bought:** while gathering plants on an early job, the landing party may come on a crashed ship with the laboratory pod aboard. Sits well with the planned crash sites and relics.
 - **Pod prices:** lower the laboratory's price, or other pods', where the career they open does not work. Check what a pod debt does to other careers.

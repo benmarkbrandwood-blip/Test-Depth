@@ -90,6 +90,7 @@ func _init() -> void:
 		test_ledger()
 		test_lab_deal()
 		test_bar()
+		test_wreck_lab()
 		test_relics()
 		test_lent_pod()
 		test_faults()
@@ -1395,6 +1396,26 @@ func test_relics() -> void:
 	check(game.apply({"type": "take", "find": 0}) == "", "one taken")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.heard == game.heard, "where they lie is saved")
+
+
+func test_wreck_lab() -> void:
+	var game = fresh()
+	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	game.cash = 9000
+	game.port = "verge"
+	game.pods.append("cargo")
+	check(game.apply({"type": "survey"}) == "" and game.events.any(func(e): return e.kind == "wreck_lab"), "the first plant search comes on a wreck")
+	game.apply({"type": "finish"})
+	check(not game.legal_actions().any(func(a): return a.type == "salvage_lab"), "no free bay, nothing to bring aboard")
+	game.pods.erase("cargo")
+	var cash: int = game.cash
+	check(game.apply({"type": "salvage_lab"}) == "" and game.pods.has("lab") and game.lab_deal.owed == 0, "the laboratory is taken, and owes nothing")
+	check(cash - game.cash < 200, "only the day's wages")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.lab_deal.salvaged, "that it was found is saved")
+	game.pods.erase("lab")
+	game.port = "canopy"
+	check(game.apply({"type": "survey"}) == "" and not game.events.any(func(e): return e.kind == "wreck_lab"), "there is only one wreck")
 
 
 func test_botany() -> void:

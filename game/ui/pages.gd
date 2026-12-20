@@ -1170,11 +1170,13 @@ static func _samples(ui, page: Node) -> void:
 			var visits: int = game.lab_deal.visits.get(game.port, 0)
 			if not game.pods.has("lab") and visits > 0 and visits < ui.data.expeditions.deal.visits:
 				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])
+		if game.visit.get("wreck", false) and not game.pods.has("lab"):
+			_text(page, "A wrecked ship lies near the growing ground, its laboratory whole. It needs a free bay, and is lost track of if the ship leaves.")
 		if game.lab_deal.owed > 0:
 			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal", "salvage_lab"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

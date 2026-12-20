@@ -314,6 +314,8 @@ func _moves() -> Array:
 		out.append({"type": "bar_round"})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
+	if Expedition.can_salvage(self):
+		out.append({"type": "salvage_lab"})
 	if Expedition.deal_offered(self):
 		out.append({"type": "lab_deal"})
 	if Expedition.why_not_test(self) == "":
@@ -429,6 +431,8 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.test(self)
 		"bar_round":
 			why = Bar.drink(self)
+		"salvage_lab":
+			why = Expedition.salvage(self)
 		"lab_deal":
 			why = Expedition.take_deal(self)
 		"sell_finds":

@@ -91,6 +91,9 @@ static func survey(game) -> String:
 	game.surveyed[game.port] = game.day()
 	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
 	game.events.append({"kind": "surveyed", "count": found.size()})
+	if kind == "botanical" and not Pods.has(game, "lab") and not game.lab_deal.get("salvaged", false):
+		game.visit["wreck"] = true       # the party has come on a wrecked ship with a laboratory aboard
+		game.events.append({"kind": "wreck_lab"})
 	return ""
 
 
@@ -183,6 +186,23 @@ static func sell(game, id: Variant, which: Variant) -> String:
 	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
 	game.known[id] = tier(game.data, id)
 	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid})
+	return ""
+
+
+# A laboratory found in a wreck while gathering plants: free, once, for as long as the ship stays.
+static func can_salvage(game) -> bool:
+	return game.visit.get("wreck", false) and game.voyage.is_empty() and game.expedition.is_empty() and not Pods.has(game, "lab") \
+		and Pods.bays_used(game) + game.data.pods.lab.bays <= game.data.rules.bays
+
+
+static func salvage(game) -> String:
+	if not can_salvage(game):
+		return "there is nothing to bring aboard"
+	game.pods.append("lab")
+	game.lab_deal["salvaged"] = true
+	game.visit.erase("wreck")
+	_days(game, game.data.pods.lab.days)
+	game.events.append({"kind": "salvaged_lab"})
 	return ""
 
 

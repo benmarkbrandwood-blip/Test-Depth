@@ -154,6 +154,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Turn and hunt it"
 		"bar_round":
 			return "Buy a round (%d cr) and listen" % game.data.bar.round
+		"salvage_lab":
+			return "Bring the wrecked ship's laboratory aboard"
 		"lab_deal":
 			return "Take the laboratory now, and pay from your sales"
 		"sweep":
@@ -399,6 +401,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Someone at the bar says: %s" % e.text
 		"bar_nothing":
 			return "Much talk and nothing in it."
+		"wreck_lab":
+			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
+		"salvaged_lab":
+			return "The laboratory is winched aboard and bolted into the bay."
 		"lab_deal":
 			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
 		"surveyed":

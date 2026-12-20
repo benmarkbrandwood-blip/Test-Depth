@@ -112,3 +112,5 @@ Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five pl
 **Why:** (1) over 90 days finds sell for about 130 cr a day, while wages, fuel, crew nights out and repairs cost more. (2) The ship borrows automatically when short, the lenders take payment only at Grenzstern ports, and the garden worlds are in Terrace, so the loans grow by a quarter every eight days out of reach. The payment plan removes the cost of the laboratory but neither of these. No prices were changed.
 
 **Choices for the operator:** botany as a second income beside jobs (measure that); much richer finds or larger hauls; lenders that can be paid from anywhere (this would change the repayment places asked for in G2).
+
+**The wrecked-ship laboratory (built 2026-12-20):** the first plant search comes on a crashed ship whose laboratory can be brought aboard free, given a free bay (one day; once only). The payment plan remains for a captain whose bay was full. Bot, botanist only, day 90: about -44,400 cr (was -53,700 with the payment plan): the free laboratory helps a little, and the running costs and far-off lenders still decide it.

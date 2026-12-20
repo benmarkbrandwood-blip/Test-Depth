@@ -227,6 +227,8 @@ func toward(game, legal: Array, places: Array) -> Dictionary:
 
 # The plant collector: the two garden worlds in turn and the places that pay, then the laboratory offered on payments.
 func botany_run(game, legal: Array, pick) -> Dictionary:
+	if has(legal, "salvage_lab"):
+		return first_of(legal, "salvage_lab")
 	if has(legal, "lab_deal"):
 		return first_of(legal, "lab_deal")
 	if has(legal, "test_finds") and (Expedition.count(game) >= 6 or data.expeditions.kinds.botanical.buyers.has(data.ports[game.port].kind)):
