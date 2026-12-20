@@ -49,6 +49,10 @@ static func wanted(game) -> Array:
 	for id in data.dossier.leaders:
 		if Dossier.open(game, id):
 			out.append({"port": data.dossier.leaders[id].port, "text": "watch", "colour": WORK})
+	if game.passenger.has("asked") and not game.passenger.has("id"):
+		for id in data.dossier.leaders:
+			if Dossier.holds(game, id):
+				out.append({"port": data.dossier.leaders[id].port, "text": "take", "colour": WORK})
 	for who in game.debts:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at.get(who, []):

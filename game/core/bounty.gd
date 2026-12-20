@@ -147,6 +147,8 @@ static func ask(game) -> String:
 
 
 static func can_confront(game) -> bool:
+	if game.passenger.has("id") and not game.passenger.has("done") and not game.warrant.is_empty() and entry(game, game.warrant.id).get("brig", false):
+		return false       # the brig is taken
 	return Bar.here(game) and not game.warrant.is_empty() and game.visit.has("sighted")
 
 

@@ -189,6 +189,9 @@ func act(action: Dictionary) -> void:
 		if game.events.any(func(e): return e.kind == "waking_closed"):
 			card = true
 			card_kind = "waking"
+		if game.events.any(func(e): return e.kind == "passenger_closed"):
+			card = true
+			card_kind = "passenger"
 		if game.events.any(func(e): return e.kind == "waking"):
 			tab = "Dock"
 		if pictures and had != "":

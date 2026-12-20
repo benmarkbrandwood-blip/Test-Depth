@@ -36,6 +36,10 @@ static func yard_offers(game, id: String) -> bool:
 	return pod.offered and game.voyage.is_empty() and game.port in pod.yards
 
 
+static func bays(game) -> int:
+	return game.data.rules.bays + game.extra_bay
+
+
 static func can_fit(game, id: String) -> String:
 	if not game.data.pods.has(id):
 		return "no such pod"
@@ -44,7 +48,7 @@ static func can_fit(game, id: String) -> String:
 		return "this yard does not fit that"
 	if id in game.pods:
 		return "that pod is already fitted"
-	if bays_used(game) + pod.bays > game.data.rules.bays:
+	if bays_used(game) + pod.bays > bays(game):
 		return "no free bay"
 	if game.cash < pod.cost:
 		return "not enough cash"
@@ -82,6 +86,8 @@ static func is_return_place(game, id: String) -> bool:
 static func can_unfit(game, id: String) -> String:
 	if not id in game.pods:
 		return "that pod is not fitted"
+	if id in ["brig", "lab"] and game.passenger.has("id") and not game.passenger.has("done"):
+		return "there is someone aboard who needs it"
 	if id == "lab" and game.lab_deal.owed > 0:
 		return "the laboratory is not paid for"
 	if id in ["brig", "antenna"] and game.career.get("owed", 0) > 0:
@@ -131,7 +137,7 @@ static func lendable_room(game, entry: Dictionary) -> int:
 	if not entry.has("lends") or entry.lends in game.pods:
 		return 0
 	var pod: Dictionary = game.data.pods[entry.lends]
-	return pod.hold if bays_used(game) + pod.bays <= game.data.rules.bays else 0
+	return pod.hold if bays_used(game) + pod.bays <= bays(game) else 0
 
 
 # Command fits the pod it lends for the job, at once and for nothing. It is the ship's to keep.

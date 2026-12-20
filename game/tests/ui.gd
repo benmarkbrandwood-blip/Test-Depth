@@ -359,6 +359,26 @@ func brief() -> void:
 	check(_on_screen(ui, "CHAPTER CLOSED: THE WAKING"), "chapter 3's closing card")
 	scan(ui)
 	ui.look_at("card", false)
+	ui.start(4)
+	ui.game.port = "kilnholm"
+	ui.game.cash = 60000
+	ui.game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
+	ui.game.waking = {"day": 0, "stage": ui.data.waking.stages.size(), "picked": [], "done": 0}
+	ui.game.passenger = {"asked": 0}
+	ui.refresh()
+	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
+		if step.type == "take_host":
+			ui.game.port = "citadel"
+		ui.game.voyage = {}
+		var chip_for := find_chip(step)
+		check(chip_for != null, "chapter 4, a chip for %s" % step.type)
+		if chip_for == null:
+			return
+		chip_for.pressed.emit()
+		scan(ui)
+	check(_on_screen(ui, "CHAPTER CLOSED: THE PASSENGER"), "chapter 4's closing card")
+	scan(ui)
+	ui.look_at("card", false)
 
 
 # The two bars are in proportion, and every part is also said in words.

@@ -89,6 +89,7 @@ func _init() -> void:
 		test_dossier_sources()
 		test_conduct_close()
 		test_waking()
+		test_passenger()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -257,10 +258,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v34.json")
-	check(Save.to_text(game) == golden, "saving matches the version 34 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v35.json")
+	check(Save.to_text(game) == golden, "saving matches the version 35 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 34 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 35 file loads and saves unchanged")
+	var v34: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v34.json"), data)     # before the passenger
+	check(v34.game != null and v34.game.passenger.is_empty() and _no_ledger(Save.to_text(v34.game)) == _no_ledger(golden), "a version 34 save still loads")
 	var v33: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v33.json"), data)     # before the ship spoke
 	check(v33.game != null and v33.game.waking.is_empty() and _no_ledger(Save.to_text(v33.game)) == _no_ledger(golden), "a version 33 save still loads")
 	var v32: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v32.json"), data)     # before the file on the leaders
@@ -1260,6 +1263,8 @@ func _no_ledger(text: String) -> String:
 	state.erase("warrant")
 	state.erase("dossier")
 	state.erase("waking")
+	state.erase("passenger")
+	state.erase("extra_bay")
 	state.erase("prisoner")
 	state.erase("served")
 	state.erase("career")
@@ -2838,6 +2843,43 @@ func test_waking() -> void:
 	check(Voice.fallback(game, "Nice day.") in data.ship_voice.open.woken, "and the woken ship can make small talk")
 	var scene: Dictionary = data.waking.stages[2]
 	check(scene.voices.keys() == scene.newcomers.keys() and scene.voices.keys().all(func(id): return data.crew.has(id)), "a line for each post, old hand or new")
+
+
+func test_passenger() -> void:
+	var Pods = load("res://core/pods.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "kilnholm"
+	game.visit = game.new_visit()
+	game.cash = 60000
+	check(not game.legal_actions().has({"type": "add_bay"}), "no second bay before the Waking")
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	load("res://core/passenger.gd").settle(game)
+	check(game.passenger.has("asked") and game.events.any(func(e): return e.kind == "passenger_asked"), "Brandt asks")
+	check(game.apply({"type": "add_bay"}) == "" and Pods.bays(game) == 2, "a second bay")
+	game.voyage = {}
+	check(game.apply({"type": "fit", "pod": "brig"}) == "", "the brig")
+	game.voyage = {}
+	check(game.apply({"type": "fit", "pod": "lab"}) == "", "and the laboratory beside it")
+	game.voyage = {}
+	check(not game.legal_actions().any(func(a): return a.type == "take_host"), "nobody to take here")
+	game.port = "citadel"
+	var text: String = Save.to_text(game)
+	for way in data.passenger.ways:
+		var at = Save.from_text(text, data).game
+		check(at.apply({"type": "take_host", "way": way}) == "" and at.passenger.id == "vant", "taken: " + way)
+	check(game.apply({"type": "take_host", "way": "lure"}) == "", "drawn out with a message")
+	game.voyage = {}
+	check(not game.legal_actions().has({"type": "unfit", "pod": "brig"}), "the brig cannot come off")
+	check(game.apply({"type": "assay"}) == "" and game.events.any(func(e): return e.kind == "assayed"), "the assay")
+	game.voyage = {}
+	for i in data.passenger.fates.size():
+		var at = Save.from_text(Save.to_text(game), data).game
+		check(at.apply({"type": "host_fate", "choice": i}) == "" and at.events.any(func(e): return e.kind == "passenger_closed"), "decided %d" % i)
+		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
+		var back = Save.from_text(Save.to_text(at), data)
+		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
 
 
 func test_career() -> void:

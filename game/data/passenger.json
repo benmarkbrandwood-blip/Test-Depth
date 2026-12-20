@@ -1,0 +1,83 @@
+{
+ "bay": {
+  "cost": 3000,
+  "days": 3
+ },
+ "brief": {
+  "lines": [
+   "\"You asked what else there was, Captain. It is something carried. We believe whoever you have been watching is not alone inside their own head.\"",
+   "\"Bring me one alive. You will need somewhere to hold them and somewhere to look at them, both at once. The yard at Kilnholm can open a second bay. I will send a surgeon when you have someone.\"",
+   "\"Choose one whose file holds. If we are wrong about them, you will have carried off an ordinary official, and I will not know you.\""
+  ]
+ },
+ "ways": {
+  "night": {
+   "label": "Take %s by night",
+   "cash": 0,
+   "days": 0,
+   "notoriety": 2,
+   "morale": -1,
+   "needs": "",
+   "said": "You go in after the lamps are down. It is quick and ugly, and the Concord will not forget the ship that did it."
+  },
+  "household": {
+   "label": "Pay the household of %s to leave a door open",
+   "cash": 4000,
+   "days": 0,
+   "notoriety": 0,
+   "morale": 0,
+   "needs": "",
+   "said": "Nobody in the household asks much. One of them asks whether you could keep it for good."
+  },
+  "lure": {
+   "label": "Draw %s out with a message written in their own manner",
+   "cash": 0,
+   "days": 3,
+   "notoriety": 0,
+   "morale": 0,
+   "needs": "message",
+   "said": "The ship writes it from the messages you took. After three days of waiting your quarry walks to the meeting alone and does not seem surprised to see you."
+  }
+ },
+ "assay": {
+  "lines": [
+   "Brandt's surgeon, a small grey person called Renn, works through the night in your laboratory.",
+   "\"There,\" says Renn, and turns the glass so you can see it. It is wound about the root of the skull, and it moves when spoken to.",
+   "Renn puts it to sleep. It will not stay asleep for more than an hour."
+  ],
+  "hour": {
+   "orrey": "Orrey wakes weeping and asks for the widow at the gate by name. \"I remember all of it. I was there. I could not get my hand to stop signing.\"",
+   "vant": "Vant wakes and asks what year it is, and then asks about a son, and then reads your face.",
+   "sennet": "Sennet wakes and counts. It takes a long while. It is the names off the furnace roll, and Sennet has every one.",
+   "pry": "Pry wakes and laughs, properly, and is frightened by it, and begs you not to let the other one come back."
+  },
+  "after": [
+   "You think of the contracts. A name, a place, a fee. Command has been paying to have people like this one killed, and Command knew.",
+   "Renn packs the instruments slowly. \"I have seen this twice before,\" says Renn. \"Once in a patient of ours. An officer. I was not allowed to finish.\""
+  ]
+ },
+ "fates": [
+  {
+   "label": "Give them to Brandt",
+   "reply": "Brandt takes custody without a word to the prisoner. You do not learn where they go.",
+   "haldmark": 1,
+   "morale": -1,
+   "notoriety": 0
+  },
+  {
+   "label": "Set them down somewhere they can hide",
+   "reply": "They thank you, already half gone again, and walk away from the lights while they still know why.",
+   "haldmark": 0,
+   "morale": 1,
+   "notoriety": 1
+  }
+ ],
+ "close": {
+  "title": "CHAPTER CLOSED: THE PASSENGER",
+  "lines": [
+   "They are not monsters. They are people with something riding them, and it can be made to let go.",
+   "\"An hour,\" says the ship. \"The ones who woke me say the harmonic would do it for good, and for all of them at once. They have not said what it costs.\"",
+   "Somewhere, something has noticed that one of its own went quiet."
+  ]
+ }
+}

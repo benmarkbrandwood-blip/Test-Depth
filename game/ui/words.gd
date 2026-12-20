@@ -3,6 +3,7 @@ extends RefCounted
 
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
+const Passenger = preload("res://core/passenger.gd")
 
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -219,6 +220,15 @@ static func action(game, a: Dictionary) -> String:
 			return "Take the brief"
 		"waking":
 			return data.waking.stages[game.waking.stage].choices[a.choice]
+		"add_bay":
+			return "Open a second bay (%d cr, %d days)" % [data.passenger.bay.cost, data.passenger.bay.days]
+		"take_host":
+			var how: Dictionary = data.passenger.ways[a.way]
+			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
+		"assay":
+			return "Have the surgeon assay them (a day)"
+		"host_fate":
+			return data.passenger.fates[a.choice].label
 		"tell_brandt":
 			return "Tell Brandt about %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
@@ -576,6 +586,21 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s\n\n%s" % [data.waking.stages[e.stage].choices[e.choice], data.waking.stages[e.stage].replies[e.choice]]
 		"waking_closed":
 			return "The crew go back to their posts."
+		"passenger_asked":
+			return "Brandt has a new brief for you. It is on the Dock page."
+		"bay_added":
+			return "The yard cuts a second bay."
+		"host_taken":
+			return data.passenger.ways[e.way].said
+		"assayed":
+			var said := PackedStringArray(data.passenger.assay.lines)
+			said.append(data.passenger.assay.hour[e.leader])
+			said.append_array(data.passenger.assay.after)
+			return "\n\n".join(said)
+		"host_gone":
+			return data.passenger.fates[e.choice].reply
+		"passenger_closed":
+			return "The hour is over."
 		"conduct_closed":
 			return data.dossier.close.news
 		"told_brandt":

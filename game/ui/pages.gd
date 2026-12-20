@@ -21,6 +21,7 @@ const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
 const LaneView = preload("res://ui/lane_view.gd")
 const Notices = preload("res://core/notices.gd")
+const Passenger = preload("res://core/passenger.gd")
 const Waking = preload("res://core/waking.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Career = preload("res://core/career.gd")
@@ -586,6 +587,7 @@ static func _port(ui, page: Node) -> void:
 	if _busy(ui, page):
 		return
 	_waking(ui, page)
+	_passenger(ui, page)
 	_career(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
@@ -695,7 +697,9 @@ static func _shipyard(ui, page: Node) -> void:
 	if here.is_empty():
 		return
 	_text(page, "Pods", true)
-	_text(page, "Bays: %d of %d in use. A pod uses a bay. Hold now %d crates." % [Pods.bays_used(game), data.rules.bays, Market.hold(game)])
+	_text(page, "Bays: %d of %d in use. A pod uses a bay. Hold now %d crates." % [Pods.bays_used(game), Pods.bays(game), Market.hold(game)])
+	if Passenger.can_add_bay(game):
+		_chip(ui, _row(page), Words.action(game, {"type": "add_bay"}), {"type": "add_bay"})
 	for id in here:
 		var pod: Dictionary = data.pods[id]
 		_picture(page, "pods/" + id, 150)
@@ -714,7 +718,7 @@ static func _ship_state(ui, page: Node) -> void:
 	var data = ui.data
 	var lines: Array = []
 	if not game.pods.is_empty():
-		lines.append("Fitted: %s. Bays %d of %d. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Pods.bays_used(game), data.rules.bays, Market.hold(game)])
+		lines.append("Fitted: %s. Bays %d of %d. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Pods.bays_used(game), Pods.bays(game), Market.hold(game)])
 	for id in Faults.active_ids(game):
 		lines.append("%s: %s" % [data.faults[id].name, data.faults[id].text.sign if game.faults[id].broken else "patched, and will fail again."])
 	if game.director.omen != "":
@@ -949,7 +953,7 @@ static func _deck(ui, page: Node) -> void:
 # The bays, and what is fitted in them.
 static func _pods(ui, page: Node) -> void:
 	var game = ui.game
-	var bays: int = ui.data.rules.bays
+	var bays: int = Pods.bays(ui.game)
 	_text(page, "Pods (%d of %d bays in use)" % [Pods.bays_used(game), bays], true)
 	for id in game.pods:
 		var row := _row(page)
@@ -977,6 +981,12 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	if ui.card_kind == "passenger":
+		_text(box, ui.data.passenger.close.title, true)
+		for line in ui.data.passenger.close.lines:
+			_text(box, line)
+		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		return
 	if ui.card_kind == "waking":
 		_text(box, ui.data.waking.close.title, true)
 		for line in ui.data.waking.close.lines:
@@ -1483,6 +1493,39 @@ static func _waking(ui, page: Node) -> void:
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type == "waking":
+			_chip(ui, row, Words.action(game, a), a)
+
+
+# Chapter 4: what Brandt has asked, what is still wanting, and the things that can be done about it now.
+static func _passenger(ui, page: Node) -> void:
+	var game = ui.game
+	if game.passenger.is_empty() or Passenger.done(game):
+		return
+	_text(page, "One of them, alive", true)
+	if not game.passenger.has("id"):
+		_liaison(ui, page, "face/brandt-cover", ui.data.passenger.brief.lines)
+		var wants := PackedStringArray()
+		if game.extra_bay == 0:
+			wants.append("a second bay (Kilnholm yard, %d cr)" % ui.data.passenger.bay.cost)
+		for pod in ["brig", "lab"]:
+			if not pod in game.pods:
+				wants.append("the %s" % ui.data.pods[pod].name.to_lower())
+		if not wants.is_empty():
+			_text(page, "Still wanted: %s." % ", ".join(wants))
+		var held: PackedStringArray = []
+		for id in ui.data.dossier.leaders:
+			if Dossier.holds(game, id):
+				held.append("%s at %s" % [ui.data.dossier.leaders[id].name, Words.port(ui.data, ui.data.dossier.leaders[id].port)])
+		_text(page, "Files that hold: %s." % ", ".join(held))
+		if not game.prisoner.is_empty():
+			_text(page, "The person already aboard must be handed in first.")
+	elif not game.passenger.has("assayed"):
+		_text(page, "%s is in the brig. The surgeon needs the laboratory, and a day docked anywhere." % ui.data.dossier.leaders[game.passenger.id].name)
+	else:
+		_text(page, "The hour is running. Decide what becomes of %s." % ui.data.dossier.leaders[game.passenger.id].name)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type in ["take_host", "assay", "host_fate"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

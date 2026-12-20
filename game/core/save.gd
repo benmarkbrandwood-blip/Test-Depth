@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 34
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken
+const VERSION := 35
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken; versions before 35 have one bay and no passenger
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -67,6 +67,8 @@ static func to_text(game) -> String:
 		"career": game.career,
 		"dossier": game.dossier,
 		"waking": game.waking,
+		"passenger": game.passenger,
+		"extra_bay": game.extra_bay,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -196,6 +198,15 @@ static func from_text(text: String, data) -> Dictionary:
 	for key in ["times", "picked", "glut"]:
 		if not (state.get(key) is Dictionary and state[key].values().all(func(v): return v is int)):
 			return _refuse("the save file is damaged: " + key)
+	if state.version < 35:
+		state["passenger"] = {}
+		state["extra_bay"] = 0
+	if not state.get("extra_bay") is int or not state.extra_bay in [0, 1]:
+		return _refuse("the save file is damaged: extra_bay")
+	var passenger: Variant = state.get("passenger")
+	if not (passenger is Dictionary and (passenger.is_empty() or passenger.get("asked") is int and ["assayed", "fate", "done"].all(func(k): return not passenger.has(k) or passenger[k] is int)
+			and (not passenger.has("id") or data.dossier.leaders.has(passenger.id) and data.passenger.ways.has(passenger.get("way"))))):
+		return _refuse("the save file is damaged: passenger")
 	if state.version < 34:
 		state["waking"] = {}
 	var waking: Variant = state.get("waking")
@@ -282,7 +293,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "extra_bay"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

@@ -1,0 +1,18 @@
+# G31: chapter 4, the Passenger
+
+**Librarian type:** plan
+**Status:** built, 2026-12-21 (save version 35). Design: `design-draft-main-plot.md` §2.
+
+## What happens
+- **Brief:** at the next dock after the Waking, Brandt asks for one of them alive.
+- **A second bay** at the Kilnholm yard (3000 cr, 3 days), offered only after the Waking, so career tuning is untouched. The brig and the laboratory must both be fitted; neither comes off while someone is aboard.
+- **Taking them,** at the leader's own place, needs a file that holds, the brig, and no other prisoner: by night (notoriety and morale), through the household (4000 cr), or with a false message (3 days, needs a message in the file). No die is thrown.
+- **The assay,** a day, docked: Brandt's surgeon, Renn (no medic exists aboard; the medical pod and injuries of G21 M1 are still not built). The host wakes for an hour. The hint of a host inside Command.
+- **Their fate:** given to Brandt, or set down to hide. The chapter closes; the console says Attention has noticed.
+- **Code:** `core/passenger.gd`, `data/passenger.json`, saved fields `passenger` and `extra_bay`.
+
+## Choices to check (made overnight)
+- All four leaders are hosts. Rolling which leaders are hosts, different each game, is not built: everything gathered so far shows the same conduct in all four.
+- Taking someone has a cost and no risk. A fight like the bar fights could replace it.
+- Attention is words only; nothing rises or ends yet (chapter 5 and 6).
+- **The text is a draft the operator has not read.**

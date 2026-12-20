@@ -37,7 +37,7 @@ static func status(game) -> Array:
 		if id != "recycler" and (game.faults[id].broken or game.faults[id].patched):
 			out.append("%s: %s." % [game.data.faults[id].name, "failed" if game.faults[id].broken else "patched"])
 	if not game.waking.is_empty():
-		out.append("Attention: none yet.")
+		out.append("Attention: it has noticed." if game.passenger.has("done") else "Attention: none yet.")
 	if game.director.omen != "":                       # the sign that comes before a fault
 		out.append("Note: %s" % game.data.faults[game.director.omen].text.omen)
 	if game.pursuit > 0:

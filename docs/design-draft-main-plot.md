@@ -1,7 +1,7 @@
 # The main plot after the spy: chapters 2 to 6
 
 **Librarian type:** plan
-**Status:** the run of chapters is approved by the operator (2026-12-20); the operator has also agreed (2026-12-21): Brandt may be the host in some games; Hollow and the Grey Ledger are renamed Scree and Grey Margin (done); Attention rises as section 5 says. Chapters 2 and 3 are built (`plan-g29-cold-conduct.md`, `plan-g30-waking.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
+**Status:** the run of chapters is approved by the operator (2026-12-20); the operator has also agreed (2026-12-21): Brandt may be the host in some games; Hollow and the Grey Ledger are renamed Scree and Grey Margin (done); Attention rises as section 5 says. Chapters 2 to 4 are built (`plan-g29-cold-conduct.md`, `plan-g30-waking.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
 
 ## 1. Where it starts
 
