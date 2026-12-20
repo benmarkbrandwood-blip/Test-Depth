@@ -5,7 +5,7 @@
 
 ## Contracts (kidnapping, killing for hire)
 
-They run on the bounty trail (`core/bounty.gd`, `data/bounty.json`, a `kind` of `snatch` or `mark`): a bar offers one, the person is asked after in other bars, then a blade fight. No new save fields.
+They run on the bounty trail (`core/bounty.gd`, `data/bounty.json`, a `kind` of `snatch` or `mark`): a bar offers one, the person is asked after in other bars, then a blade fight. No new save fields. Neither is offered until the first chapter is closed.
 
 | | Needs | On success | Paid |
 |---|---|---|---|
@@ -20,7 +20,7 @@ The expedition recipe's relic kind already existed with six secret sites. Now ev
 
 ## Command's offer
 
-Any career may be backed (operator: "any career the player chooses"), including the unlawful ones: Command has its own reasons and asks no questions. **Operator to judge whether that fits the story.**
+Any career may be backed (operator: "any career the player chooses"), including the unlawful ones: Command has its own reasons and asks no questions. **Decided (operator, 2026-12-20): it fits.** It is war, and Command knows it will lose unless it cuts off the head quickly.
 
 ## Not built
 

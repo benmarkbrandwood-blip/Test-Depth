@@ -69,6 +69,8 @@ static func offered(game, which := "") -> Dictionary:
 
 # What is on this bar's books, whether or not it is being talked of just now.
 static func listing(game, which := "") -> Dictionary:
+	if which != "" and game.chapter.is_empty():      # no unlawful work while the first chapter is still being told
+		return {}
 	if not Bar.here(game) or not game.warrant.is_empty() or not game.prisoner.is_empty():
 		return {}
 	var best := {}

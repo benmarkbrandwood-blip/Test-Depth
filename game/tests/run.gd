@@ -2538,6 +2538,10 @@ func test_notices() -> void:
 	var Bounty = load("res://core/bounty.gd")
 	var Notices = load("res://core/notices.gd")
 	var game = fresh()
+	game.port = "haven"
+	game.visit = game.new_visit()
+	for which in ["snatch", "mark"]:
+		check(Bounty.listing(game, which).is_empty(), "no unlawful work in the first chapter: " + which)
 	game.chapter = _closed()
 	game.port = "haven"
 	game.visit = game.new_visit()
