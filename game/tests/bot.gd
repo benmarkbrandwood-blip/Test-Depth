@@ -235,7 +235,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 			return a
 	if dossier > 0:
 		for a in legal:
-			if a.type in ["take_brief", "tell_brandt", "watch_leader"]:
+			if a.type in ["waking", "take_brief", "tell_brandt", "watch_leader"]:
 				return a
 		if dossier == 2 and game.job.is_empty() and Dossier.leader(game).has("port"):
 			var hop := toward(game, legal, [Dossier.leader(game).port])

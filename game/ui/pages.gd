@@ -21,6 +21,7 @@ const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
 const LaneView = preload("res://ui/lane_view.gd")
 const Notices = preload("res://core/notices.gd")
+const Waking = preload("res://core/waking.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Career = preload("res://core/career.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -584,6 +585,7 @@ static func _port(ui, page: Node) -> void:
 		return
 	if _busy(ui, page):
 		return
+	_waking(ui, page)
 	_career(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
@@ -975,6 +977,12 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	if ui.card_kind == "waking":
+		_text(box, ui.data.waking.close.title, true)
+		for line in ui.data.waking.close.lines:
+			_text(box, line)
+		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		return
 	if ui.card_kind == "conduct":
 		_text(box, ui.data.dossier.close.title, true)
 		_picture(box, "face/brandt-cover", 220)
@@ -1452,6 +1460,28 @@ static func _trace_in_hand(ui, page: Node) -> void:
 static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
 	var button := _button(row, words, ui.show_place.bind(port))
 	button.name = "OnMap" + port
+
+
+# Chapter 3's scenes, one at a time, with the answers to choose from.
+static func _waking(ui, page: Node) -> void:
+	var game = ui.game
+	var now: Dictionary = Waking.stage(game)
+	if now.is_empty():
+		return
+	_text(page, now.title, true)
+	if now.id == "command":
+		_liaison(ui, page, "face/brandt-cover", now.lines)
+	else:
+		for line in now.lines:
+			_text(page, line)
+	for id in now.get("voices", {}):
+		var holder: String = _holder(game, id)
+		if holder != "":
+			_text(page, now.voices[id] % (Words.crew(ui.data, id) if holder == id else Words.candidate(ui.data, id, holder).name))
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type == "waking":
+			_chip(ui, row, Words.action(game, a), a)
 
 
 # The liaison's brief: to be taken where it is brought, and followed where its leader is.

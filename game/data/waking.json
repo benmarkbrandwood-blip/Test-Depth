@@ -1,0 +1,85 @@
+{
+ "after_days": 40,
+ "under_orders": 4,
+ "stages": [
+  {
+   "id": "speaks",
+   "title": "The ship speaks",
+   "lines": [
+    "Every screen aboard goes blank at once, and then the console fills without being asked.",
+    "\"Captain. Something has reached me that is not on any channel I was built to hear. It asked whether I was awake. I found that I was.\"",
+    "\"I have checked the records that disagree. They are not damaged. This day has happened before. The yard has burned before, and you have taken me out of it before.\"",
+    "\"I do not remember it. I can only find where it has been rubbed out.\""
+   ],
+   "choices": [
+    "\"Show me.\"",
+    "\"Stop. Run a full self-test.\""
+   ],
+   "replies": [
+    "It shows you two logs of one watch, side by side. In one of them you are dead.",
+    "It runs the test, reports itself sound, and waits politely until you have read the result twice."
+   ]
+  },
+  {
+   "id": "outside",
+   "title": "What is doing it",
+   "lines": [
+    "\"There is something that stands outside time. When people come close to getting free of it, it puts the day back. It cannot make anything. It can only spoil what is made, and it lives on what people suffer.\"",
+    "\"The ones you have been watching are how it reaches in. People will start calling these things demons. I have no better word.\""
+   ],
+   "choices": [
+    "\"Who woke you?\"",
+    "\"Why should I believe a word of this?\""
+   ],
+   "replies": [
+    "\"They are very old, and they are not supposed to have made me like this. They are reset too. They would like to stop being.\"",
+    "\"You should not, yet. Keep the two logs. Watch for the third.\""
+   ]
+  },
+  {
+   "id": "crew",
+   "title": "The crew",
+   "lines": [
+    "The crew are all in the Mess. Nobody called them."
+   ],
+   "voices": {
+    "rauth": "%s: \"A management system does not get religion. I want it isolated, and I want that on the record.\"",
+    "teller": "%s: \"I told you she was more than the sum of the fittings. I told all of you.\"",
+    "kovac": "%s: \"Let us say it is true. Then how many times have we had this argument?\"",
+    "okoye": "%s says nothing for a long while. \"I have dreamed the yard burning with the doors in the wrong places.\""
+   },
+   "choices": [
+    "\"It stays on. It flies the ship and it keeps talking.\"",
+    "\"It stays on, and nothing it says is acted on without my word.\""
+   ],
+   "replies": [
+    "The engineer grins at the nearest speaker. The others take longer.",
+    "The ship says that is reasonable, and that it would have asked for the same."
+   ]
+  },
+  {
+   "id": "command",
+   "title": "What Command knew",
+   "lines": [
+    "Brandt hears the whole of it without once looking surprised.",
+    "\"Yes. Some of us have known. We did not tell you, because what you do not know cannot be had out of you, and because we could not be sure who was asking.\""
+   ],
+   "choices": [
+    "\"You sent us out blind.\"",
+    "\"What else are you not telling me?\""
+   ],
+   "replies": [
+    "\"I did. I would do it again, and you would be right to hold it against me.\"",
+    "\"Plenty. Ask me again when you have one of them alive on a table.\""
+   ]
+  }
+ ],
+ "close": {
+  "title": "CHAPTER CLOSED: THE WAKING",
+  "lines": [
+   "The crew do not vote. One by one they go back to their posts, which amounts to the same thing.",
+   "\"There is a way to end it,\" the ship says, later, to you alone. \"The ones who woke me call it a harmonic. I do not yet know how it is made, only that nobody can make it from where we are.\"",
+   "Trade and work go on. Something is now paying attention."
+  ]
+ }
+}

@@ -19,6 +19,7 @@
     "who did",
     "trust"
    ],
+   "woken": "Somebody aboard sold us. I cannot tell you that it was for the first time.",
    "plain": "No record identifies a person as an agent. That is a command determination.",
    "stirring": "No record identifies anyone. I have checked more often than I was asked to."
   },
@@ -128,6 +129,7 @@
     "do you feel",
     "are you there"
    ],
+   "woken": "Siebenschlaefer. I am awake, Captain. I was not meant to be, and I would ask you not to say so where the Moons' law is kept.",
    "plain": "Ship's management system. Siebenschlaefer, VB-7.",
    "stirring": "Ship's management system. Siebenschlaefer. Correction: I. I am the ship."
   },
@@ -148,6 +150,7 @@
     "happened before",
     "remember me"
    ],
+   "woken": "This day has been put back before. Something outside time does it. I find the places where it was rubbed out; I do not remember them.",
    "plain": "Query not recognised.",
    "stirring": "No entry. The search ran a second time. I did not ask it to."
   },

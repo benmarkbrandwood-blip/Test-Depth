@@ -334,6 +334,20 @@ func brief() -> void:
 	check(_on_screen(ui, "CHAPTER CLOSED: COLD CONDUCT") and ui.find_child("CarryOn", true, false) != null, "chapter 2's closing card")
 	scan(ui)
 	ui.look_at("card", false)
+	ui.start(4)
+	ui.game.waking = {"day": 0, "stage": 0, "picked": []}
+	ui.refresh()
+	for n in ui.data.waking.stages.size():
+		ui.look_at("tab", "Dock")
+		var said := find_chip({"type": "waking", "choice": 0})
+		check(said != null and _on_screen(ui, ui.data.waking.stages[n].title), "a scene of the Waking: %d" % n)
+		scan(ui)
+		if said == null:
+			return
+		said.pressed.emit()
+	check(_on_screen(ui, "CHAPTER CLOSED: THE WAKING"), "chapter 3's closing card")
+	scan(ui)
+	ui.look_at("card", false)
 
 
 # The two bars are in proportion, and every part is also said in words.

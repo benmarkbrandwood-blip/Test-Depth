@@ -217,6 +217,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Send it to Haldmark Command"
 		"take_brief":
 			return "Take the brief"
+		"waking":
+			return data.waking.stages[game.waking.stage].choices[a.choice]
 		"tell_brandt":
 			return "Tell Brandt about %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
@@ -568,6 +570,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"waking":
+			return "The console has started talking. It is on the Dock page."
+		"waking_said":
+			return "%s\n\n%s" % [data.waking.stages[e.stage].choices[e.choice], data.waking.stages[e.stage].replies[e.choice]]
+		"waking_closed":
+			return "The crew go back to their posts."
 		"conduct_closed":
 			return data.dossier.close.news
 		"told_brandt":

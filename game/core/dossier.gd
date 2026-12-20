@@ -76,6 +76,7 @@ static func _close(game) -> void:
 	if _orders(game) <= game.dossier.orders and game.day() < game.dossier.held + game.data.dossier.wrong_after_days:
 		return
 	game.dossier["closed"] = game.day()
+	game.dossier["orders"] = _orders(game)
 	game.events.append({"kind": "conduct_closed"})
 
 

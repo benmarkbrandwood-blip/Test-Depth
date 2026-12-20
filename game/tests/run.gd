@@ -88,6 +88,7 @@ func _init() -> void:
 		test_dossier()
 		test_dossier_sources()
 		test_conduct_close()
+		test_waking()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -256,10 +257,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v33.json")
-	check(Save.to_text(game) == golden, "saving matches the version 33 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v34.json")
+	check(Save.to_text(game) == golden, "saving matches the version 34 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 33 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 34 file loads and saves unchanged")
+	var v33: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v33.json"), data)     # before the ship spoke
+	check(v33.game != null and v33.game.waking.is_empty() and _no_ledger(Save.to_text(v33.game)) == _no_ledger(golden), "a version 33 save still loads")
 	var v32: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v32.json"), data)     # before the file on the leaders
 	check(v32.game != null and v32.game.dossier.is_empty() and _no_ledger(Save.to_text(v32.game)) == _no_ledger(golden), "a version 32 save still loads")
 	var v31: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v31.json"), data)     # before prices were remembered
@@ -1256,6 +1259,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("skill")
 	state.erase("warrant")
 	state.erase("dossier")
+	state.erase("waking")
 	state.erase("prisoner")
 	state.erase("served")
 	state.erase("career")
@@ -2791,6 +2795,44 @@ func test_conduct_close() -> void:
 	other.events = [{"kind": "captured"}]
 	Dossier.settle(other)
 	check(other.dossier.seen[-1].leader == "vant", "proof goes first to a leader who has some")
+
+
+func test_waking() -> void:
+	var Waking = load("res://core/waking.gd")
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.events = []
+	game.watch = 60 * game.WATCHES_PER_DAY
+	Waking.settle(game)
+	check(not Waking.begun(game), "the ship does not wake before chapter 2 has closed")
+	game.dossier = {"brief": "", "seen": [], "closed": game.day(), "orders": 0}
+	Waking.settle(game)
+	check(not Waking.begun(game), "nor straight after it")
+	for way in ["time", "under", "relic"]:
+		var at = fresh()
+		at.chapter = _closed()
+		at.dossier = {"brief": "", "seen": [], "closed": 0, "orders": 0}
+		at.events = []
+		if way == "time":
+			at.watch = data.waking.after_days * at.WATCHES_PER_DAY
+		elif way == "under":
+			for n in data.waking.under_orders:
+				at.history.append({"type": "order", "order": "wait"})
+		else:
+			at.events = [{"kind": "took", "item": "lampseed", "lost": false}]
+		Waking.settle(at)
+		check(Waking.begun(at), "woken by " + way)
+	game.watch += data.waking.after_days * game.WATCHES_PER_DAY
+	Waking.settle(game)
+	check(Waking.begun(game) and Voice.status(game).has("Attention: none yet."), "it speaks")
+	for n in data.waking.stages.size():
+		var saved = Save.from_text(Save.to_text(game), data)
+		check(saved.error == "" and saved.game.waking.stage == n, "a scene is kept in a save: " + saved.error)
+		check(game.legal_actions().has({"type": "waking", "choice": 0}) and game.apply({"type": "waking", "choice": n % 2}) == "", "answered %d" % n)
+	check(Waking.done(game) and game.events.any(func(e): return e.kind == "waking_closed") and game.apply({"type": "waking", "choice": 0}) != "", "the chapter closes, once")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and Waking.done(back.game), "and is kept: " + back.error)
 
 
 func test_career() -> void:

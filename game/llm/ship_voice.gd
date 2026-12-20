@@ -27,7 +27,7 @@ static func stirring(game) -> bool:
 
 
 static func _stage(game) -> String:
-	return "stirring" if stirring(game) else "plain"
+	return "woken" if not game.waking.is_empty() else "stirring" if stirring(game) else "plain"
 
 
 # The terse lines at the head of the console.
@@ -36,6 +36,8 @@ static func status(game) -> Array:
 	for id in game.data.faults:                       # the recycler is above; any other fault is said only when there is one
 		if id != "recycler" and (game.faults[id].broken or game.faults[id].patched):
 			out.append("%s: %s." % [game.data.faults[id].name, "failed" if game.faults[id].broken else "patched"])
+	if not game.waking.is_empty():
+		out.append("Attention: none yet.")
 	if game.director.omen != "":                       # the sign that comes before a fault
 		out.append("Note: %s" % game.data.faults[game.director.omen].text.omen)
 	if game.pursuit > 0:
@@ -83,7 +85,7 @@ static func fallback(game, said: String) -> String:
 static func _text(game, name: String) -> String:
 	for topic in game.data.ship_voice.topics:
 		if topic.name == name and topic.has("plain"):
-			return topic.get(_stage(game), topic.plain)
+			return topic.get(_stage(game), topic.get("stirring", topic.plain) if stirring(game) else topic.plain)
 	if name == "status":
 		return " ".join(status(game))
 	return _fact(game, name)

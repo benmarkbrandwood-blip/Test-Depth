@@ -19,6 +19,7 @@ const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
 const Career = preload("career.gd")
 const Dossier = preload("dossier.gd")
+const Waking = preload("waking.gd")
 const Tracking = preload("tracking.gd")
 const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
@@ -95,6 +96,7 @@ var ending: Dictionary = {}       # set once the story is over
 var pursuit: int = 0              # the hunters' interest; at the limit another comes
 var seen: Dictionary = {}         # port -> good -> what it paid when the ship was last there
 var dossier: Dictionary = {}      # {brief, seen}: what the liaison asked, and what has been seen for the file
+var waking: Dictionary = {}       # {day, stage, picked, done}: chapter 3, the ship speaking
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
@@ -204,6 +206,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	quotes = {}
 	career = {}
 	dossier = {}
+	waking = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
@@ -376,6 +379,9 @@ func _moves() -> Array:
 	for way in data.dossier.ways:
 		if Dossier.can_watch(self, way):
 			out.append({"type": "watch_leader", "way": way})
+	if not Waking.stage(self).is_empty():
+		for i in Waking.stage(self).choices.size():
+			out.append({"type": "waking", "choice": i})
 	for leader in Dossier.untold(self):
 		out.append({"type": "tell_brandt", "leader": leader})
 	for kind in Career.KINDS:
@@ -550,6 +556,8 @@ func apply(action: Dictionary) -> String:
 			why = Tracking.tell_command(self)
 		"take_brief":
 			why = Dossier.take(self)
+		"waking":
+			why = Waking.answer(self, action.get("choice"))
 		"tell_brandt":
 			why = Dossier.tell(self, action.get("leader"))
 		"watch_leader":
@@ -631,6 +639,7 @@ func apply(action: Dictionary) -> String:
 		Money.overdue(self)
 	Verdict.settle(self)
 	Dossier.settle(self)
+	Waking.settle(self)
 	Investigate.reports(self)
 	Director.tick(self)
 	World.tick(self)
