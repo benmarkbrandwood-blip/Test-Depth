@@ -30,16 +30,19 @@ Built: the spy chapter closes when the spy is off the ship and the post is fille
 
 ### Chapter 4: The Passenger
 - **Play:** take a host alive (the brig, built), bring them to a laboratory (built), and have the medic assay them. Hosts are re-rolled. Command would rather have them dead, and has been paying for that.
-- **The turn (suggested):** the host, freed for an hour by the assay, is a person who remembers. Every kill contract so far was on someone like this. Command knew.
+- **The turn (suggested):** the host, freed for an hour by the assay, is a person who remembers. Command's answer to hosts has been to kill them: every one was a person like this, and Command knew. (The built killing contracts are private quarrels, not these.)
 - **Brandt:** the first clue that someone in Command carries one too. The player is not told who.
 
 ### Chapter 5: The Five
-- **Play:** five fixed places, one Moon each, each with a trial (D4 §7). Staying under longer is what the Moons grant: the heat limit, built and graphed, is the thing that visibly changes.
+- **The way in:** the Cold Choir chain (expansion §12, D4 §2): Choir shrines, beginning in Choir's Vigil, give the liturgy, and the liturgy opens the relays. It bridges chapter 4 to this one.
+- **Play:** five fixed places, one Moon each (which existing places, or new ones, is for chapter 5's own plan), each with a trial (D4 §7). Staying under longer is what the Moons grant: the heat limit, built and graphed, is the thing that visibly changes.
 - **Tests:** two knock-outs of single parasites; the Demons answer by replaying a scene with the host restored (the Pocket Reset, findings R3.8).
 
 ### Chapter 6: Seven Worlds
 - **Play:** seven releases, each a short job arc: prepare, get there, hold, release. Each raises Attention. Hunters and the blockade tighten.
 - **Endings:** D4 §5.
+
+The spy handed to Brandt may come back working for the other side (`design-draft-spy-cases.md` §4): in chapter 2 as a source that lies, or in chapter 4.
 
 ## 3. Checks every chapter must pass
 
@@ -83,6 +86,8 @@ Command manipulates, holds back and spends people, and the Captain among them. O
 - The built careers (bounty, botany, tracking, kidnapping, killing for hire, relics, trade) replace the primer's seven tracks with Renown.
 - Chapter 2's file of evidence is new; D4 has only the mid-game assay.
 - **Name clashes:** Ashfall has a place called **Hollow**, the name of a Moon, and a traced ship is called **Grey Ledger**. (suggested) Rename them **Scree** and **Grey Margin**.
+
+- **Moved later than D4:** the ship's first doubts (late Act I in D4) come at the end of chapter 2, and the Waking's "day 40" counts from the start of chapter 3. Relic visits and long stays under, which players already make, count as triggers only once chapter 2 has closed.
 
 ## 9. Build order
 
