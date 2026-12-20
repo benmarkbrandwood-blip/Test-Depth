@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 25
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight
+const VERSION := 26
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -53,6 +53,8 @@ static func to_text(game) -> String:
 		"ledger": game.ledger,
 		"lab_deal": game.lab_deal,
 		"heard": game.heard,
+		"dead": game.dead,
+		"mercs": game.mercs,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -158,6 +160,14 @@ static func from_text(text: String, data) -> Dictionary:
 		state["heard"] = []
 	if not (state.get("heard") is Array and state.heard.all(func(id): return id is String and (data.jobs.has(id) or id.begins_with("relic:") and data.ports.has(id.trim_prefix("relic:"))))):
 		return _refuse("the save file is damaged: heard")
+	if state.version < 26:
+		state["dead"] = []
+		state["mercs"] = []
+	for key in ["dead", "mercs"]:
+		if not (state.get(key) is Array and state[key].all(func(id): return id is String)):
+			return _refuse("the save file is damaged: " + key)
+	if not state.mercs.all(func(id): return data.bar.mercs.any(func(m): return m.id == id)):
+		return _refuse("the save file is damaged: mercs")
 	if state.version < 25:
 		state["fight"] = {}
 	if not _good_fight(state.get("fight"), data):
@@ -210,7 +220,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

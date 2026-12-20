@@ -13,5 +13,12 @@
   {"text": "\"Short of room? A yard that fits a cargo extension gives you eight more crates. Kilnholm has one.\""},
   {"text": "\"Some people pay to have a drone caught. You want a signals room that works, and a captain who has run silent at least once.\""},
   {"text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""}
- ]
+ ],
+ "merc_fee": 400,
+ "merc_most": 2,
+ "mercs": [
+  {"id": "ferro", "name": "Aldo Ferro", "about": "Old contract hand. Holds a doorway, not much else.", "style": "guard", "hp": 5},
+  {"id": "oyelaran", "name": "Tam Oyelaran", "about": "Young and cheerful, and cheap for a reason.", "style": "runner", "hp": 5},
+  {"id": "quist", "name": "Berit Quist", "about": "Fights for whoever paid last. Long reach, thin coat.", "style": "pole", "hp": 5},
+  {"id": "sato", "name": "Ren Sato", "about": "Says little about the last employer.", "style": "runner", "hp": 4}]
 }

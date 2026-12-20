@@ -1,6 +1,7 @@
 # The contents of each tab. Every button that changes the game carries its action.
 extends RefCounted
 
+const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
@@ -711,7 +712,7 @@ static func _helm(ui, page: Node) -> void:
 	var rules: Dictionary = ui.data.rules.dive
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
 	var post: String = Dive.on_array(game)
-	var who: String = Words.candidate(ui.data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(ui.data, post)
+	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
 	page.add_child(row)
 	_picture(row, "things/drone" if game.dive.has("drone") else "things/hunter", 200)
@@ -911,7 +912,7 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	_text(box, end.reason)
 	if not end.wrong.is_empty():
 		_text(box, "Wrongly accused on the way: %s." % ", ".join(end.wrong.map(func(p): return data.crew[p].name)))
-	for post in end.hired:
+	for post in end.hired.keys().filter(func(k): return end.hired[k] != ""):
 		_text(box, "New %s: %s." % [data.crew[post].role, Words.candidate(data, post, end.hired[post]).name])
 	_text(box, "Day %d. %d cr in hand, %d cr owed, morale %d of 5." % [end.day, end.cash, end.owed, end.morale])
 
@@ -1151,12 +1152,23 @@ static func _bar(ui, page: Node) -> void:
 		_text(page, "Who drinks with you? Each one adds %d cr to a round, and stands beside you if trouble comes. You are always there." % ui.data.bar.round_each)
 		var mates := _row(page)
 		for who in Bar.companions(game):
-			var style: Dictionary = ui.data.fight.styles[ui.data.fight.crew[who].style]
-			_chip(ui, mates, "%s (%s)%s" % [Words.crew(ui.data, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
+			var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
+			_chip(ui, mates, "%s (%s)%s" % [Words.holder(game, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
 	if game.legal_actions().has({"type": "bar_round"}):
 		_chip(ui, _row(page), Words.action(game, {"type": "bar_round"}), {"type": "bar_round"})
 	else:
 		_text(page, "Nobody has more to say this visit." if game.visit.get("rounds", 0) >= ui.data.bar.rounds_per_visit else "Not enough cash for a round.")
+	for post in Losses.empty_posts(game):
+		_text(page, "The post of %s is empty. Looking for a berth:" % ui.data.crew[post].role)
+		var hands := _row(page)
+		for c in Losses.looking(game, post):
+			_chip(ui, hands, Words.action(game, {"type": "sign_on", "post": post, "candidate": c.id}), {"type": "sign_on", "post": post, "candidate": c.id}).tooltip_text = c.about
+	var sell := Losses.for_hire(game)
+	if sell != "":
+		var offer: Dictionary = Losses.merc(ui.data, sell)
+		_text(page, "A mercenary is looking for work: %s. %s Not the equal of your crew." % [offer.name, offer.about])
+		if game.cash >= ui.data.bar.merc_fee:
+			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
 	for id in game.heard:
 		if id.begins_with("relic:"):
 			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
@@ -1188,7 +1200,7 @@ static func _fight(ui, page: Node) -> void:
 			_chip(ui, side, Words.action(game, {"type": "fight_leave", "who": i}), {"type": "fight_leave", "who": i})
 	for u in units:
 		if u.side == "us":
-			_text(side, "%s: %s, %d of %d%s" % [Words.crew(ui.data, u.id).capitalize(), ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
+			_text(side, "%s: %s, %d of %d%s" % [(Words.crew(ui.data, u.id) if u.id == "captain" else Words.holder(game, u.id)).capitalize(), ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
 	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green lights mark the doors. G, R and P beside a face give the style.")
 
 
@@ -1433,15 +1445,18 @@ static func _crew(ui, page: Node) -> void:
 	var row := _row(page)
 	for person in data.crew:
 		_pick(ui, row, Words.crew(data, person), "person_pick", person)
+	if not game.mercs.is_empty():
+		_text(page, "Mercenaries aboard: %s." % ", ".join(game.mercs.map(func(m): return Losses.merc(data, m).name)))
 	var person: String = ui.person_pick
 	var head := HBoxContainer.new()
 	page.add_child(head)
 	var holder: String = _holder(game, person)
-	_picture(head, "face/" + (holder if holder != "" else person), 210, 150)
+	if holder != "" or not game.hired.has(person):
+		_picture(head, "face/" + (holder if holder != "" else person), 210, 150)
 	var mood: String = ["Will not speak to you.", "Barely civil.", "Wary.", "Speaks freely."][game.trust[person]]
 	if person in game.gone:
 		mood = "No longer aboard."
-		if game.hired.has(person):
+		if game.hired.get(person, "") != "":
 			mood += " %s holds the post." % Words.candidate(data, person, game.hired[person]).name
 	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
 	if person in game.gone:

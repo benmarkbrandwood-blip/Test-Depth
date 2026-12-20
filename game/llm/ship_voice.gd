@@ -115,7 +115,7 @@ static func _fact(game, name: String) -> String:
 			if game.dive.is_empty():
 				return "EAR: idle. Under, it listens to subspace and to real space."
 			var post: String = Dive.on_array(game)
-			var who: String = Words.candidate(data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(data, post)
+			var who: String = Words.holder(game, post)
 			return "EAR: manned. %s on station." % who
 	return ""
 

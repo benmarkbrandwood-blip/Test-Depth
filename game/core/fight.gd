@@ -3,6 +3,8 @@
 # The rules and maps are data (data/fight.json); what a fight costs or wins is the business of whoever started it.
 extends RefCounted
 
+const Losses = preload("losses.gd")
+
 
 static func rules(game) -> Dictionary:
 	return game.data.fight
@@ -15,17 +17,24 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 	var units: Array = []
 	var ids: Array = ["captain"] + party.filter(func(p): return p != "captain")
 	for i in mini(ids.size(), field.party.size()):
-		var who: Dictionary = r.crew[ids[i]]
+		var who: Dictionary = r.crew[ids[i]] if r.crew.has(ids[i]) else Losses.merc(game.data, ids[i])
 		units.append(_unit(ids[i], "us", who.style, who.hp, field.party[i]))
 	for i in clampi(foes, 1, field.foes.size()):
 		var style: String = r.foe.styles[game.rng.between("dice", 0, r.foe.styles.size() - 1)]
 		units.append(_unit("foe%d" % (i + 1), "them", style, r.foe.hp, field.foes[i]))
-	game.fight = {"map": map, "why": why, "turn": 1, "units": units}
+	game.fight = {"map": map, "why": why, "turn": 1, "units": units, "hopeless": 0}
+	if standing(game, "them") >= standing(game, "us") * 2:
+		game.fight.hopeless = 1
 	game.events.append({"kind": "fight_start", "map": map, "why": why, "ours": standing(game, "us"), "theirs": standing(game, "them")})
 
 
 static func _unit(id: String, side: String, style: String, hp: int, at: Array) -> Dictionary:
 	return {"id": id, "side": side, "style": style, "hp": hp, "max": hp, "pos": [int(at[0]), int(at[1])], "plan": [], "gone": false}
+
+
+# The person behind a unit, for the telling: a replaced post's holder, else the unit itself.
+static func _name(game, id: String) -> String:
+	return game.hired.get(id, id)
 
 
 # What the Captain can order now.
@@ -119,7 +128,7 @@ static func leave(game, who: Variant) -> String:
 	if not who is int or not can_leave(game, who):
 		return "there is no way out from there"
 	game.fight.units[who].gone = true
-	game.events.append({"kind": "fight_left", "who": game.fight.units[who].id})
+	game.events.append({"kind": "fight_left", "who": _name(game, game.fight.units[who].id)})
 	if game.fight.units[who].id == "captain":
 		_end(game, "fled")
 	return ""
@@ -184,7 +193,7 @@ static func go(game) -> String:
 		var struck: Dictionary = units[hit[1]]
 		var was: bool = up(struck)
 		struck.hp = maxi(0, struck.hp - hit[2])
-		game.events.append({"kind": "fight_hit", "who": units[hit[0]].id, "whom": struck.id, "n": hit[2], "down": was and struck.hp == 0})
+		game.events.append({"kind": "fight_hit", "who": _name(game, units[hit[0]].id), "whom": _name(game, struck.id), "at": struck.id, "n": hit[2], "down": was and struck.hp == 0})
 	game.fight.turn += 1
 	_judge(game)
 	return ""
@@ -241,5 +250,8 @@ static func _end(game, result: String) -> void:
 			share = float(u.hp) / u.max
 			worst = u.id
 	var why: String = game.fight.why
+	var party: Array = game.fight.units.filter(func(u): return u.side == "us").map(func(u): return u.id)
+	var down: Array = game.fight.units.filter(func(u): return u.side == "us" and u.hp == 0).map(func(u): return u.id)
+	var hopeless: bool = game.fight.get("hopeless", 0) == 1
 	game.fight = {}
-	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100)})
+	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100), "down": down, "party": party, "hopeless": hopeless})

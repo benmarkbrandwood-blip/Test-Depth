@@ -21,7 +21,7 @@ static func crew(data, id: String) -> String:
 
 
 static func fighter(data, id: String) -> String:
-	return "one of theirs (%s)" % id.trim_prefix("foe") if id.begins_with("foe") else crew(data, id)
+	return "one of theirs (%s)" % id.trim_prefix("foe") if id.begins_with("foe") else person(data, id)
 
 
 static func room(data, id: String) -> String:
@@ -161,6 +161,10 @@ static func action(game, a: Dictionary) -> String:
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
+		"sign_on":
+			return "Sign %s on as %s" % [candidate(data, a.post, a.candidate).name, data.crew[a.post].role]
+		"hire_merc":
+			return "Hire %s, mercenary (%d cr)" % [candidate(data, "rauth", a.who).name, data.bar.merc_fee]
 		"fight_move":
 			return "Move %s" % crew(data, game.fight.units[a.who].id)
 		"fight_go":
@@ -263,7 +267,27 @@ static func candidate(data, post: String, id: String) -> Dictionary:
 	for c in data.replacements[post].candidates:
 		if c.id == id:
 			return c
+	for c in data.bar.mercs:
+		if c.id == id:
+			return c
 	return {}
+
+
+# The surname of whoever is meant: a post's first holder, one who came after, or a mercenary.
+static func person(data, id: String) -> String:
+	if id == "captain" or data.crew.has(id):
+		return crew(data, id)
+	for post in data.replacements:
+		var c := candidate(data, post, id)
+		if not c.is_empty():
+			return c.name.split(" ")[-1]
+	return id
+
+
+# Who is at a post now, by surname.
+static func holder(game, post: String) -> String:
+	var id: String = game.hired.get(post, post)
+	return person(game.data, id if id != "" else post)
 
 
 # Other wordings of the narration: written by the local model, each one read and kept by hand.
@@ -406,8 +430,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s's people take %d cr off you, toward what you owe." % [shark(e.shark), e.cost]
 		"certified":
 			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
+		"died":
+			return ("%s does not get up. The post is empty until you sign someone on at a bar." if e.post != "" else "%s does not get up. That is what the fee was for.") % person(data, e.who).capitalize()
+		"signed":
+			return "%s signs on." % person(data, e.who).capitalize()
+		"merc_hired":
+			return "%s takes your %d cr and comes aboard." % [person(data, e.who).capitalize(), e.cost]
 		"brought":
-			return ("%s comes along." if e.coming else "%s stays aboard.") % crew(data, e.who).capitalize()
+			return ("%s comes along." if e.coming else "%s stays aboard.") % person(data, e.who).capitalize()
 		"fight_start":
 			if e.why == "sharks":
 				return "The lenders' people have found you: %d of them, blades drawn, against %d of yours." % [e.theirs, e.ours]
@@ -420,7 +450,7 @@ static func _plain(data, e: Dictionary) -> String:
 			return {"won": "They have had enough, and run.", "lost": "It goes against you, and you are lucky to get back aboard.",
 				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters."}[e.result]
 		"patched_up":
-			return "%s is badly hurt. Patching up costs %d cr and two days." % [crew(data, e.who).capitalize(), e.cost]
+			return "%s is badly hurt. Patching up costs %d cr and two days." % [person(data, e.who).capitalize(), e.cost]
 		"bar_job":
 			var entry: Dictionary = data.jobs[e.job]
 			return "A quiet word over the second glass: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
@@ -540,5 +570,5 @@ static func _plain(data, e: Dictionary) -> String:
 		"chapter":
 			return "Command: the agent is off your ship."
 		"ended":
-			return {"impounded": "The day has passed. Ledger House has the port authority take your ship.", "killed": "The lenders have finished with you."}.get(e.get("outcome", ""), "The case is closed.")
+			return {"impounded": "The day has passed. Ledger House has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""

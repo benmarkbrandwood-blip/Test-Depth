@@ -8,7 +8,7 @@ func _init() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	FileAccess.open("res://tests/fixtures/save-v25.json", FileAccess.WRITE).store_string(Save.to_text(game))
+	FileAccess.open("res://tests/fixtures/save-v26.json", FileAccess.WRITE).store_string(Save.to_text(game))
 	FileAccess.open("res://tests/fixtures/case-2026.json", FileAccess.WRITE).store_string(
 		JSON.stringify(case_summary(load("res://core/spy_case.gd").generate(data, 2026)), "\t", true) + "\n")
 	quit()

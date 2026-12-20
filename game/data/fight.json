@@ -1,5 +1,6 @@
 {
  "strike": 2,
+ "dies": 3,
  "turns": 12,
  "styles": {
   "guard": {"name": "Guard", "text": "blade and heavy shield; steadier when holding still", "move": 2, "reach": 1, "beats": "runner"},

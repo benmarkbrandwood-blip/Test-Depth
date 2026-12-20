@@ -171,7 +171,7 @@ func _draw() -> void:
 		var seen := {}
 		for hit in hits:
 			for u in game.fight.units:
-				if u.id == hit.whom and hit.n > 0:
+				if u.id == hit.at and hit.n > 0:
 					var stack: int = seen.get(u.id, 0)
 					seen[u.id] = stack + 1
 					var at := _mid(u.pos)

@@ -1,6 +1,8 @@
 # Silent Running: a hunter overhead. The numbers are in rules.json under "dive".
 extends RefCounted
 
+const Losses = preload("losses.gd")
+
 const Money = preload("money.gd")
 const Duel = preload("duel.gd")
 const Jobs = preload("jobs.gd")
@@ -35,7 +37,7 @@ static func orders_now(game) -> Array:
 
 # Who is on the array: the watch cycles among those aboard, two turns each.
 static func on_array(game) -> String:
-	var aboard: Array = game.data.crew.keys().filter(func(p): return not p in game.gone or game.hired.has(p))
+	var aboard: Array = game.data.crew.keys().filter(func(p): return Losses.holder(game, p) != "")
 	return aboard[(game.dive.turn / 2 + game.dive.offset + game.game_seed % aboard.size()) % aboard.size()]
 
 

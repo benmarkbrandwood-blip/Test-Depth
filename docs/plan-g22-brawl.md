@@ -49,3 +49,14 @@ The operator asked for pictures of the bar and the people, movement when two are
 - Four rooms in `game/data/fight.json` (taproom, dockside dive, card lounge, rock canteen); each port has one, always the same (`Bar.room`).
 - Tiles and round face tokens in `game/art/pic/fight/`, cut by `tools/pictures/to_game.py` from `images/fight/` and the crew portraits. Strangers share four faces. No weapons in any picture.
 - Movement is drawn by the game (`game/ui/fight_view.gd`), not a picture file: adjacent enemies feint and spark in turn, and each blow's damage floats up after the orders.
+
+## Deaths and mercenaries, 2026-12-20 (operator)
+
+"Crew can die if hopelessly outnumbered. We also then need replacement crew." Then: "add mercenaries, who cost $$ to hire, and are the first to die if they are available; perhaps they can be hired sometimes from bars, but aren't as good fighters ... rename the deckhands as mercenaries."
+
+- A death needs a **lost** fight that began against **twice your number or more**; each of yours who went down then dies on a 3 in 6 (`dies` in `fight.json`).
+- **Mercenaries** (four, `bar.json`): 400 cr, at most two aboard, found in some bars for a few days at a time, weaker (4 or 5 to the crew's 6 to 10). Every death falls on a mercenary who came, before any of the ship's own. They can die whether or not the spy case is closed.
+- **The ship's own** (crew and Captain) still die only after the spy case closes. The Captain dying ends the game.
+- A dead crew member's post stands empty until filled at a bar from Command's two candidates for it; only if both are gone can a mercenary aboard take it.
+- At most four can stand with the Captain.
+- Save version 26 (`dead`, `mercs`).

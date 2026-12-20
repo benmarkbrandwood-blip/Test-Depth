@@ -5,6 +5,7 @@ extends Control
 const GameData = preload("res://core/game_data.gd")
 const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
+const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Pages = preload("pages.gd")
 const Verdict = preload("res://core/verdict.gd")
@@ -226,7 +227,7 @@ func remark() -> String:
 	var day: int = game.day()
 	if (day + game.game_seed) % 2 != 0:
 		return ""
-	var aboard: Array = data.crew.keys().filter(func(p): return not p in game.gone or game.hired.has(p))
+	var aboard: Array = data.crew.keys().filter(func(p): return Losses.holder(game, p) != "")
 	var post: String = aboard[(day * 3 + game.game_seed % aboard.size()) % aboard.size()]
 	var who: String = Words.candidate(data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(data, post)
 	var lines: Array = data.life.remarks

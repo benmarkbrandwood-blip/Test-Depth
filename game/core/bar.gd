@@ -13,7 +13,7 @@ static func here(game) -> bool:
 
 # Who may come along: every post that is filled.
 static func companions(game) -> Array:
-	return game.data.crew.keys().filter(func(id): return id != game.vacancy)
+	return game.data.crew.keys().filter(func(id): return id != game.vacancy and game.hired.get(id, id) != "") + game.mercs
 
 
 static func party(game) -> Array:
@@ -30,10 +30,12 @@ static func bring(game, who: Variant) -> String:
 	var with: Dictionary = game.visit.get("with", {}).duplicate()
 	if who in with:
 		with.erase(who)
+	elif with.size() >= 4:
+		return "five is as many as can go in together"
 	else:
 		with[who] = 1
 	game.visit["with"] = with
-	game.events.append({"kind": "brought", "who": who, "coming": who in with})
+	game.events.append({"kind": "brought", "who": game.hired.get(who, who), "coming": who in with})
 	return ""
 
 
@@ -99,7 +101,7 @@ static func after(game, e: Dictionary) -> void:
 		game.change_morale(-1)
 	if e.result == "lost" or e.share <= 50:
 		var who: String = e.hurt if e.hurt != "" else "captain"
-		game.events.append({"kind": "patched_up", "who": who, "cost": game.data.rules.wound_cost})
+		game.events.append({"kind": "patched_up", "who": game.hired.get(who, who), "cost": game.data.rules.wound_cost})
 		Money.pay(game, game.data.rules.wound_cost)
 		game.lay_up(game.data.rules.wound_days)
 

@@ -37,7 +37,10 @@ static func escort(game) -> Array:
 	if "okoye" in aboard:
 		out.append("okoye")
 		aboard.erase("okoye")
-	if not aboard.is_empty():
+	var paid: Array = aboard.filter(func(p): return p in game.mercs)
+	if not paid.is_empty():
+		out.append(paid[0])
+	elif not aboard.is_empty():
 		out.append(aboard[game.rng.between("events", 0, aboard.size() - 1)])
 	return out
 

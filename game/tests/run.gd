@@ -77,6 +77,7 @@ func _init() -> void:
 		test_repay_places()
 		test_bank()
 		test_collectors()
+		test_losses()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -220,7 +221,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 25", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 26", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -234,10 +235,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v25.json")
-	check(Save.to_text(game) == golden, "saving matches the version 25 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v26.json")
+	check(Save.to_text(game) == golden, "saving matches the version 26 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 25 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 26 file loads and saves unchanged")
+	var v25: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v25.json"), data)     # before the losses
+	check(v25.game != null and v25.game.dead.is_empty() and v25.game.mercs.is_empty() and _no_ledger(Save.to_text(v25.game)) == _no_ledger(golden), "a version 25 save still loads")
 	var v24: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v24.json"), data)     # before the fight
 	check(v24.game != null and v24.game.fight.is_empty() and _no_ledger(Save.to_text(v24.game)) == _no_ledger(golden), "a version 24 save still loads")
 	var v23: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v23.json"), data)     # before the bar
@@ -1213,6 +1216,9 @@ func _no_ledger(text: String) -> String:
 	state.erase("ledger")
 	state.erase("heard")
 	state.erase("fight")
+	state.erase("dead")
+	state.erase("mercs")
+	state.erase("version")
 	return JSON.stringify(state)
 
 
@@ -2103,6 +2109,45 @@ func test_collectors() -> void:
 		else:
 			seen["wounded"] = true
 	check(seen.keys().size() == 5 and seen.values().all(func(v): return v), "they find a late payer: a brawl or a knife, and either may be the end: %s" % [seen])
+
+
+func test_losses() -> void:
+	var Losses = load("res://core/losses.gd")
+	var game = fresh()
+	var e := {"kind": "fight_end", "result": "lost", "why": "test", "hurt": "okoye", "share": 0, "down": ["okoye"], "party": ["captain", "okoye"], "hopeless": true}
+	data.fight.dies = 6
+	Losses.after(game, e)
+	check(game.dead.is_empty(), "none of the ship's own die while the spy case is open")
+	game.port = "haven"
+	var seen := ""
+	for day in 30:
+		game.watch = day * game.WATCHES_PER_DAY
+		if Losses.for_hire(game) != "":
+			seen = Losses.for_hire(game)
+			break
+	check(seen != "" and game.apply({"type": "hire_merc", "who": seen}) == "" and game.mercs == [seen], "a mercenary is found in a bar and hired")
+	check(seen in Bar.companions(game) and Losses.merc(data, seen).hp < data.fight.crew.teller.hp, "comes along, and is no match for the crew")
+	e.party = ["captain", "okoye", seen]
+	Losses.after(game, e)
+	check(game.dead == [seen] and game.mercs.is_empty() and Losses.holder(game, "okoye") == "okoye", "and dies first")
+	game.chapter = {"outcome": "exposed", "spy": "rauth", "day": 1, "reason": "", "wrong": [], "hired": {}, "cash": 0, "owed": 0, "morale": 3}
+	e.hopeless = false
+	e.party = ["captain", "okoye"]
+	Losses.after(game, e)
+	check(game.dead.size() == 1, "nobody dies in an even fight")
+	e.hopeless = true
+	Losses.after(game, e)
+	check("okoye" in game.dead and Losses.holder(game, "okoye") == "" and Losses.empty_posts(game) == ["okoye"], "against twice their number, the fallen may not get up")
+	check(not "okoye" in Bar.companions(game), "and do not come to the bar")
+	var offered: Array = game.legal_actions().filter(func(a): return a.type == "sign_on")
+	check(offered.size() == 2 and game.apply(offered[1]) == "" and Losses.holder(game, "okoye") == offered[1].candidate, "someone is signed on at a bar")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.dead == game.dead and loaded.game.mercs == game.mercs, "the dead and the hired are remembered")
+	e.down = ["captain"]
+	e.party = ["captain"]
+	Losses.after(game, e)
+	check(game.ending.get("outcome", "") == "fell", "the Captain can fall")
+	data.fight.dies = 3
 
 
 func test_repay_places() -> void:
