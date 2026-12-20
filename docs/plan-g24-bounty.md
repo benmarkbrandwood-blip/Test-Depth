@@ -33,3 +33,15 @@ A brig costs 700 cr and takes the ship's **one pod bay**, so it is a brig or a l
 - Lanes are closed until the spy case ends, so the first petty warrants are in Grenzstern.
 - Every new action needs a case in the guards in `game.gd` (at sea, in a fight, post empty).
 - Before tuning pay, re-measure job, botanist and random bots, including how often games end killed or impounded.
+
+## B1 measured, 2026-12-20
+
+A test player that only hunts bounties, 100 games of 90 days:
+
+| Petty pay | Day 30 | Day 90 | Died | Delivered |
+|---|---|---|---|---|
+| 1,000 | -5,600 | -66,600 | 65 | 2.1 |
+| 2,000 | -4,600 | -58,500 | 66 | 1.9 |
+| 3,500 | -4,000 | -38,200 | 52 | 2.3 |
+
+Pay is not the main lever. About two deliveries in three months, medical bills (about 1,900 cr a game) roughly equal to earnings, escapes without a brig, and compounding loans from the first fortnight. The test player takes no ordinary jobs, which a real one would. **Open:** whether petty bounty is meant to be a living on its own or a sideline until the Hall (operator).

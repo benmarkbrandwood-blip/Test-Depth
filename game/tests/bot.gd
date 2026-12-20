@@ -27,6 +27,8 @@ func _init() -> void:
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
 			"style": style = kv[1]
+			"bounty": data.bounty.pay = int(kv[1])      # to try a figure
+			"escape": data.bounty.escape = int(kv[1])
 			"worth":          # percent on what buyers pay for finds, to try a balance
 				for kind in data.expeditions.kinds.values():
 					for offer in kind.buyers.values():

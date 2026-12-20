@@ -26,14 +26,15 @@ History: `plan-g19-botanicals.md`, `plan-g21-life-ashore.md`.
 
 ## The bar to reach
 
-Measured 2026-12-20, 100 games each, sandbox, after lenders, boarding and skill:
+Measured 2026-12-20, 100 games each, sandbox, after the loan sharks were softened:
 
-| Test player | Day 30 | Day 60 | Day 90 | Killed |
+| Test player | Day 30 | Day 60 | Day 90 | Died |
 |---|---|---|---|---|
-| Job work | +3,100 | +7,800 | +12,600 | 26 |
-| Botany | -2,300 | -5,200 | +29,000 (survivors only) | 91 |
+| Job work | +3,000 | +7,500 | +12,100 | 7 |
+| Botany | -2,400 | -6,000 | -2,000 | 56 |
+| Bounty only (1,000 cr warrants) | -5,600 | -24,800 | -66,600 | 65 |
 
-The deaths come from the loan sharks' people hunting late payers. Until that is settled, later-day figures for a career that borrows mean little. So a lean first month is acceptable **if the game gives the player a reason to hold on** and the later pay is clearly better. A riskier career (one that ends in a fight) should pay more than botany, not less.
+A career that runs on shark loans from the start mostly ends badly, whatever it pays later. So a lean first month is acceptable **if the game gives the player a reason to hold on** and the later pay is clearly better. A riskier career (one that ends in a fight) should pay more than botany, not less.
 
 ## Checks that caught real faults
 
