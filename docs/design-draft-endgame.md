@@ -24,7 +24,7 @@ Hollow did not go quiet by choice and did not go warm. It went **cold**, and by 
 
 The Moon talks (the local model may write the Moon's side, as on the ship's console; code owns the facts and checks the player has reached each idea). It leads the player, one step at a time, to the realisation in §1.
 
-- **It must teach**, with a few pictures: an atom and its electrons; a current in a wire and where the heat comes from; P = I × V; a graph of voltage and current with the phase shift (a sine pair, then 180° apart, then the power curve that never goes negative).
+- **It must teach**, with a few pictures: an atom and its electrons; a current in a wire and where the heat comes from; P = I × V; a graph of voltage and current with the phase shift (a sine pair, then 180° apart, then the power delivered, drawn so it never changes sign (voltage times current is never above the line when they are half a turn apart, so the plot shows the power delivered, which is never below it)).
 - **The player supplies steps.** Each step is a choice or a short typed answer that picks the right idea; wrong answers make the Moon go back one step, kindly. There is no failure, only time.
 - **Order of lessons:** warmth and collisions; resonance; power and phase; the radio sink; "why is it quiet?"; "who made us forget?".
 - **Pictures wanted** (made by the picture skill, no lettering): the lattice; a current striking atoms (heat); the same lattice moving in step; two waves apart; the power graph (drawn by the game as a plain chart, not a picture).
@@ -33,15 +33,15 @@ The Moon talks (the local model may write the Moon's side, as on the ship's cons
 
 The operator's rule: **no instant success.** Each trial is done in the field with things the game already has, and it takes time and can go wrong. A trial is passed by gathering **evidence the Moon will accept**, then going to that Moon.
 
-| Moon | Place (proposed) | Trial (proposed) |
+| Moon | Place (agreed 2026-12-21) | Trial |
 |---|---|---|
-| Mirror | Choir's Vigil | Intercept messenger drones and put the Choir's own letters side by side |
-| Second Moon | Gloam | Take a person who carries a parasite, alive, and bring them to the Moon |
-| Third Moon | Brine | Board a ship and bring back its log |
-| Fourth Moon | Lantern | Hand over relics and a sample the Moon can read |
-| Hollow | Ashfall | The conversation in §3, after proving the cold with a long search |
+| Hollow | Scree, Ashfall | The conversation (§3): **built**, six lessons, and a way for the others to speak if the player is stuck |
+| Mirror | Antiphon, Choir's Vigil | Intercept messenger drones and put the Choir's own letters side by side |
+| Hearth | Ember, Gloam | Take a person who carries a parasite alive, and bring them to the Moon |
+| Ledger | Fathom, Brine | Board a ship and bring back its log |
+| Warden | Beacon, Lantern | Hand over relics and a sample the Moon can read |
 
-The Moons other than Mirror and Hollow have the names the primer gives (D4 §7). The exact assignment is an open question below. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
+The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time), Warden (the ban), Mirror (language), Hollow (silence). The trial of each but Hollow is still to be written. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
 
 ## 5. The five Moons are far apart, and talked of early
 
@@ -61,7 +61,7 @@ Travel interruptions do not read the ship's comms. A **comms indicator** on the 
 
 ## 8. The blockade on Haldmark (built, chapter 3)
 
-From the Waking until the host is dealt with, Haldmark's warships hold the lanes into its systems (Halden Gate and Cairn). Travel in from outside needs **Silent Running**. Plain cargo into Haldmark is not offered; smuggling (blockade-running) is, and pays more. Ships already inside move freely, and leaving is free. The blockade lifts when chapter 4 closes (proposed; the blockade may later come back as a war state).
+From the Waking until the host is dealt with, Haldmark's warships hold the lanes into its systems (Halden Gate and Cairn). Travel in from outside needs **Silent Running**. Plain cargo into Haldmark is not offered; smuggling (blockade-running) is, and pays more. Ships already inside move freely, and leaving is free. The blockade lifts when chapter 4 closes, and **returns for 30 days when Hollow has told the others** (built). Each change is announced on the Signals Room radio and heard in the bars.
 
 ## 9. Chapter 4 is a raid (built, changed)
 
@@ -71,8 +71,9 @@ The leaders are guarded. Taking a host means **arriving unseen by running silent
 
 | # | Question | Proposed answer |
 |---|---|---|
-| 1 | Which place holds which Moon? | §4 table; the last three are not fixed |
-| 2 | How long can the Captain be quiet before Brandt calls? | 12 days without progress on the live chapter |
-| 3 | May the Moon's side of the conversation be written live by the model? | Yes, with code-checked stages |
-| 4 | Does the blockade return later? | Yes, as a war state around chapter 6 |
+| 1 | Which place holds which Moon? | Agreed (§4) |
+| 2 | How long can the Captain be quiet before Brandt calls? | 12 days (agreed) |
+| 3 | May the Moon's side of the conversation be written live by the model? | Yes (agreed, built): the model rewords the first line of each lesson; code decides every step |
+| 4 | Does the blockade return later? | Yes (agreed, built for Hollow) |
 | 5 | What is the liturgy phrase and where is it learned? | A short phrase heard at a Choir shrine; needed to be let into the Mirror trial |
+| 6 | Does the ship take over from Brandt? | Yes (agreed, built): after the first Moon is met, the ship gives the hints and Brandt stops |

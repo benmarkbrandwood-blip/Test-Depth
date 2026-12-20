@@ -7,10 +7,12 @@ const Jobs = preload("res://core/jobs.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
+const Moons = preload("res://core/moons.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
 const WORK := Color(0.45, 0.9, 0.55)
+const MOON := Color(0.6, 0.75, 1.0)
 const REACH := 90.0                   # how far off a lane's stub sits from its head
 const FAN := 40.0                     # the least angle, in degrees, between two lanes from one head
 
@@ -53,6 +55,9 @@ static func wanted(game) -> Array:
 		for id in data.dossier.leaders:
 			if Dossier.holds(game, id):
 				out.append({"port": data.dossier.leaders[id].port, "text": "take", "colour": WORK})
+	for id in game.moons.get("heard", []):     # the Moons, once heard of; the first is not yet named
+		if not Moons.met(game, id):
+			out.append({"port": data.moons.moons[id].place, "text": "the cold place" if id == "hollow" else data.moons.moons[id].name.to_lower(), "colour": MOON})
 	for who in game.debts:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at.get(who, []):

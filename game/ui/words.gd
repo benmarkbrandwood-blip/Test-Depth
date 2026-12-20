@@ -1,6 +1,7 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Moons = preload("res://core/moons.gd")
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
@@ -230,6 +231,12 @@ static func action(game, a: Dictionary) -> String:
 		"take_host":
 			var how: Dictionary = data.passenger.ways[a.way]
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
+		"visit_moon":
+			return "Listen at the cold place"
+		"moon_chime":
+			return "Let the others speak"
+		"moon_pick":
+			return Moons.stage(game).choices[a.choice]
 		"assay":
 			return "Have the surgeon assay them (a day)"
 		"host_fate":
@@ -587,6 +594,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"moon_heard":
+			return data.moons.moons[e.moon].heard
+		"moon_visit":
+			return data.moons.moons[e.moon].meet
+		"moon_said":
+			return "Hollow: \"Yes.\"" if e.right == 1 else data.moons.stages[e.stage].back
+		"moon_chimed":
+			return "\n\n".join(PackedStringArray(data.moons.stages[e.stage].chime))
+		"moon_met":
+			return "\n\n".join(PackedStringArray(data.moons.close)) + "\n\n" + data.moons.learned
 		"blockade_started":
 			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. Only a ship that runs silent will get in. Smugglers are already talking of it."
 		"blockade_lifted":

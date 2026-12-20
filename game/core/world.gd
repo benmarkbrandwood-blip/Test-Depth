@@ -2,6 +2,8 @@
 # They start only once the lanes are open. A blockade shuts a system's lanes, but never cuts the Captain or anyone else off.
 extends RefCounted
 
+const Moons = preload("moons.gd")
+
 
 # Called after every action: the days that have turned over since the last look.
 static func tick(game) -> void:
@@ -50,7 +52,7 @@ static func _day(game, today: int) -> void:
 # Ships already inside come and go; ships from outside get in only by running silent.
 static func cordon(game, a: String, b: String) -> bool:
 	var to: String = game.data.system_of(b)
-	return game.waking.has("day") and not game.passenger.has("done") and game.data.system_of(a) != to and game.data.systems[to].sovereign == "Haldmark"
+	return (game.waking.has("day") and not game.passenger.has("done") or Moons.blockaded(game)) and game.data.system_of(a) != to and game.data.systems[to].sovereign == "Haldmark"
 
 
 static func blockaded(game, system: String) -> bool:

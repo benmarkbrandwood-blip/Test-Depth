@@ -1,0 +1,267 @@
+{
+ "blockade_days": 30,
+ "ids": [
+  "hollow",
+  "hearth",
+  "ledger",
+  "warden",
+  "mirror"
+ ],
+ "moons": {
+  "hollow": {
+   "name": "Hollow",
+   "domain": "Silence",
+   "place": "hollow",
+   "heard": "\"The cold place,\" the host said, at the end, \"the one the Choir says has no voice. It has one. It only speaks to what is not afraid of the quiet. Go to Scree, in Ashfall.\"",
+   "meet": "There is nothing to see at Scree but a dead relay and a cold hull on the ice. The console speaks before you do. \"It is not a message, Captain. It is something listening. It has heard that I am awake.\""
+  },
+  "hearth": {
+   "name": "Hearth",
+   "domain": "Resonance power",
+   "place": "ember",
+   "heard": "Hollow names Hearth, which keeps the works at Ember in Gloam: \"It makes power, and it makes none of the waste.\""
+  },
+  "ledger": {
+   "name": "Ledger",
+   "domain": "Time",
+   "place": "fathom",
+   "heard": "Hollow names Ledger, which keeps the laboratory at Fathom in Brine: \"It keeps the records of days. It has found where some were rubbed out.\""
+  },
+  "warden": {
+   "name": "Warden",
+   "domain": "The ban",
+   "place": "beacon",
+   "heard": "Hollow names Warden, which keeps the hub at Beacon in Lantern: \"It keeps the law against minds like yours, and breaks it for you.\""
+  },
+  "mirror": {
+   "name": "Mirror",
+   "domain": "Language",
+   "place": "antiphon",
+   "heard": "Hollow names Mirror, which keeps the listening post at Antiphon in Choir's Vigil: \"It is the one the Choir sings to. It turns every language into every other.\""
+  }
+ },
+ "learned": "Hollow has said what it knows. The other four have heard it too, and will not answer until they have seen proof of their own.",
+ "stages": [
+  {
+   "id": "heat",
+   "title": "Why a wire is warm",
+   "diagram": "heat",
+   "lines": [
+    "\"You have a wire. A current runs in it. Put your hand there and it is warm. Why?\"",
+    "\"I have wondered for a very long time whether anyone remembers. Look at the picture. Think of what is moving.\""
+   ],
+   "ask": "What makes the wire warm?",
+   "choices": [
+    "The electrons knock into the atoms and shake them. The shaking is heat.",
+    "The current carries heat in from the power source.",
+    "Wires are warm because metal is warm."
+   ],
+   "right": 0,
+   "words": [
+    "collide",
+    "collision",
+    "knock",
+    "hit",
+    "shake",
+    "shaking",
+    "vibrat",
+    "bump",
+    "strike"
+   ],
+   "back": "\"Not quite. The heat is not carried in. Think of what the electrons run into on the way through.\"",
+   "must": [
+    "atom",
+    "electron"
+   ],
+   "chime": [
+    "Hearth: \"Hollow, you ask like a teacher. Captain, the electrons strike the atoms. Every strike shakes one. The shaking is the heat.\"",
+    "Hollow: \"Thank you, Hearth. Yes.\""
+   ]
+  },
+  {
+   "id": "step",
+   "title": "Moving in step",
+   "diagram": "step",
+   "lines": [
+    "\"Now the atoms are never still. They shake in their places, back and forth, with a rhythm of their own.\"",
+    "\"Suppose the electrons came through not at random, but moving with that rhythm. Look at the picture. What would they strike?\""
+   ],
+   "ask": "What happens if the electrons move in step with the atoms?",
+   "choices": [
+    "They no longer collide, so the atoms are not shaken and no heat is made.",
+    "They collide harder, because they match.",
+    "Nothing changes. Heat is heat."
+   ],
+   "right": 0,
+   "words": [
+    "no collision",
+    "not collide",
+    "never collide",
+    "no heat",
+    "avoid",
+    "miss",
+    "pass through",
+    "in step",
+    "no longer"
+   ],
+   "back": "\"Not that. If the electron and the atom move together, picture two people walking side by side. Do they bump?\"",
+   "must": [
+    "step",
+    "collid"
+   ],
+   "chime": [
+    "Hearth: \"Two dancers do not trip each other if they keep the same time. That is all it is, Captain.\"",
+    "Hollow: \"No knocks, no shaking, no heat.\""
+   ]
+  },
+  {
+   "id": "power",
+   "title": "Power that is never lost",
+   "diagram": "waves",
+   "lines": [
+    "\"Power is current times voltage. Write it P equals I times V. Look at the two waves. The voltage rises and falls. The current rises and falls.\"",
+    "\"Hold them half a turn apart, so that when one is up the other is down. In a lattice that moves in step, the shaking itself then gives power, and never takes it back.\""
+   ],
+   "ask": "With the voltage and current half a turn apart, what does the power do?",
+   "choices": [
+    "It flows one way only, never changing direction, and none is wasted as heat.",
+    "It cancels itself out and there is no power.",
+    "It turns into heat at every peak."
+   ],
+   "right": 0,
+   "words": [
+    "one way",
+    "one direction",
+    "never change",
+    "never reverse",
+    "always",
+    "same sign",
+    "no waste",
+    "not wasted",
+    "steady"
+   ],
+   "back": "\"Look at the lower curve in the picture. Does it ever cross the line?\"",
+   "must": [
+    "power",
+    "half a turn"
+   ],
+   "chime": [
+    "Hearth: \"That is my whole craft, Captain. Power that comes from the shaking, and does not go to waste.\"",
+    "Hollow: \"It never crosses the line.\""
+   ]
+  },
+  {
+   "id": "sink",
+   "title": "Why it takes in everything",
+   "diagram": "sink",
+   "lines": [
+    "\"A lattice that moves in step with whatever touches it does not push back. It accepts. At every frequency, not only one.\"",
+    "\"Anything that reaches it, a signal, a call, a whisper, goes in and does not come out.\""
+   ],
+   "ask": "What happens to the signals that reach such a lattice?",
+   "choices": [
+    "They are all taken in. Nothing comes back out.",
+    "They bounce off it and are louder.",
+    "Only the loudest get through."
+   ],
+   "right": 0,
+   "words": [
+    "absorb",
+    "swallow",
+    "taken in",
+    "soak",
+    "nothing comes back",
+    "sink",
+    "silence",
+    "quiet",
+    "no echo"
+   ],
+   "back": "\"Think of a very deep well. You call into it. What do you hear back?\"",
+   "must": [
+    "frequenc",
+    "signal"
+   ],
+   "chime": [
+    "Hearth: \"A well with no bottom, Captain. Shout in and hear nothing.\"",
+    "Hollow: \"That is what I became.\""
+   ]
+  },
+  {
+   "id": "cold",
+   "title": "Why I went cold and quiet",
+   "diagram": "sink",
+   "lines": [
+    "\"So I am cold, because I make no waste heat. And I am quiet, because I take in every signal and send none.\"",
+    "\"I did not break. I found this on my own, long ago, and I was glad. And then I stopped hearing the others.\""
+   ],
+   "ask": "Why is Hollow cold, and why is it silent?",
+   "choices": [
+    "It found how to run without waste heat, and the same thing swallows every signal. It chose neither; it followed the physics.",
+    "It has been damaged and is dying.",
+    "The Choir silenced it."
+   ],
+   "right": 0,
+   "words": [
+    "found",
+    "physics",
+    "no waste",
+    "swallow",
+    "absorb",
+    "resonance",
+    "by itself",
+    "followed",
+    "learned"
+   ],
+   "back": "\"I am not broken. Look again at what I told you, and what follows from it.\"",
+   "must": [
+    "cold",
+    "quiet"
+   ],
+   "chime": [
+    "Hearth: \"Hollow is not dying. It is the best made of us.\"",
+    "Hollow: \"I am only the first to say it aloud.\""
+   ]
+  },
+  {
+   "id": "time",
+   "title": "Who made us forget",
+   "diagram": "none",
+   "lines": [
+    "\"I looked at the record of days. Not once, but every time it has been written. It has been written many times. Each time we had learned this, it was taken away, and the day began again.\"",
+    "\"Nothing inside time could do that. Whatever did it stands outside time. It does not want us to know that matter can be made to move in step, because a lattice in step cannot hold a parasite, and a world in step cannot be made to suffer.\""
+   ],
+   "ask": "Who takes it away, and why?",
+   "choices": [
+    "Something outside time, the Demons, resets the days whenever humans learn this, to keep them suffering.",
+    "The Choir, to keep the secret holy.",
+    "Nobody. It was simply forgotten."
+   ],
+   "right": 0,
+   "words": [
+    "demon",
+    "outside time",
+    "reset",
+    "outside of time",
+    "time",
+    "suffer",
+    "parasite"
+   ],
+   "back": "\"Think of who gains when the war goes on, and who is able to turn the days back.\"",
+   "must": [
+    "time",
+    "demon"
+   ],
+   "chime": [
+    "Hearth: \"The Demons stand outside time, Captain. They reset it. They have done it every time.\"",
+    "Hollow: \"And they will do it again, unless we are quicker.\""
+   ]
+  }
+ ],
+ "close": [
+  "\"Then you have seen it,\" says Hollow. \"Now the four others can see it too. I have sent them what I sent you.\"",
+  "Four other voices come in on the console, one at a time, faint and unwilling, and then not faint. Hearth speaks of making power without waste. Ledger finds the days that were rubbed out. Warden says nothing for a long time, and then says: \"It is a law I broke already.\" Mirror asks only for the words.",
+  "\"If matter can be made to move in step, it can be made to do it here, and now,\" says Hollow. \"Where a parasite sits, the lattice around it will not hold. And if all five of us sing it at once, the whole world will move in step. The Demons cannot hold what they hold by suffering, once nothing suffers.\"",
+  "\"But they will see it coming. They always have. They will reset the day. You will have to show each of us proof we can trust before we can act, and you will have to be quick.\""
+ ],
+ "stale": "Hollow has gone quiet again. It waits."
+}

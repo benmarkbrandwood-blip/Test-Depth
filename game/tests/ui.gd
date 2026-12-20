@@ -374,6 +374,39 @@ func brief() -> void:
 	ui.look_at("tab", "Console")
 	check(ui.find_child("ShipSpeak", true, false) == null and ui.find_child("TabConsole", true, false).text == "Console", "read, and no second box on the console")
 	ui.look_at("tab", "Dock")
+	var moons = ui.game
+	moons.passenger = {"asked": 0, "id": "vant", "done": 0}
+	moons.port = "hollow"
+	moons.voyage = {}
+	moons.visit = moons.new_visit()
+	load("res://core/moons.gd").settle(moons)
+	ui.refresh()
+	check(_on_screen(ui, "Listen at the cold place"), "the cold place has a chip")
+	scan(ui)
+	var listen: Button = find_chip({"type": "visit_moon"})
+	check(listen != null, "a chip to listen")
+	if listen != null:
+		listen.pressed.emit()
+		for i in ui.data.moons.stages.size():
+			check(ui.find_child("Drawing", true, false) != null or ui.data.moons.stages[i].diagram == "none", "a drawing with the lesson: %d" % i)
+			check(ui.find_child("AnswerHollow", true, false) != null, "a box to answer in: %d" % i)
+			scan(ui)
+			var pick: Button = find_chip({"type": "moon_pick", "choice": 1})
+			check(pick != null, "answers to pick: %d" % i)
+			pick.pressed.emit()
+			pick = find_chip({"type": "moon_pick", "choice": 1})
+			pick.pressed.emit()
+			scan(ui)
+			var chime: Button = find_chip({"type": "moon_chime"})
+			check(chime != null, "the others may speak: %d" % i)
+			chime.pressed.emit()
+			scan(ui)
+	check(ui.game.moons.met == ["hollow"], "all six lessons seen on screen")
+	ui.game.moons = {}
+	ui.game.passenger = {"asked": 0}
+	ui.game.port = "kilnholm"
+	ui.game.visit = ui.game.new_visit()
+	ui.refresh()
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
 		if step.type == "take_host":
 			ui.game.port = "citadel"

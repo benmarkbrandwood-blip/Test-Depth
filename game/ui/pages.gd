@@ -15,6 +15,8 @@ const HeatView = preload("res://ui/heat_view.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
+const Moons = preload("res://core/moons.gd")
+const PhysicsView = preload("res://ui/physics_view.gd")
 const Comms = preload("res://core/comms.gd")
 const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
@@ -436,7 +438,7 @@ static func orders(ui, box: Node) -> void:
 
 static func ship_line(ui, box: Node) -> void:
 	var game = ui.game
-	var said: String = Comms.say(game, 1) if Comms.overdue(game) else ""
+	var said: String = Comms.say(game, 1) if Comms.overdue(game) or Comms.speaker(game) == 1 else ""
 	if said == "" and not ui.talk.is_empty():
 		said = "Ship: " + ui.talk[-1].ship
 	elif said != "":
@@ -610,10 +612,11 @@ static func _port(ui, page: Node) -> void:
 		return
 	_waking(ui, page)
 	_passenger(ui, page)
+	_moons(ui, page)
 	_career(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
-	if Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
+	if Comms.speaker(game) == 0 and Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
 		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
 	elif not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
@@ -913,7 +916,7 @@ static func _console(ui, page: Node) -> void:
 	_text(page, "  ".join(ShipVoice.status(game)))
 	for line in ShipVoice.indications(game):
 		_text(page, line)
-	if game.waking.has("done") and Comms.say(game, 1) != "":
+	if game.waking.has("done") and Comms.say(game, 1) != "" and (Comms.overdue(game) or Comms.speaker(game) == 1):
 		_text(page, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_text(page, "Logged: " + line)
@@ -1524,6 +1527,47 @@ static func _waking(ui, page: Node) -> void:
 	for a in game.legal_actions():
 		if a.type == "waking":
 			_chip(ui, row, Words.action(game, a), a)
+
+
+# Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.
+static func _moons(ui, page: Node) -> void:
+	var game = ui.game
+	if Moons.can_visit(game):
+		_text(page, "The cold place", true)
+		_text(page, "Scree is a dead relay and a hull on the ice. Nothing answers a call. Something is listening.")
+		_chip(ui, _row(page), "Listen at the cold place", {"type": "visit_moon"})
+		return
+	if not (Moons.talking(game) and Moons.docked_at(game)):
+		return
+	var now: Dictionary = Moons.stage(game)
+	_text(page, "Hollow: %s" % now.title, true)
+	if now.diagram != "none":
+		var view := PhysicsView.new()
+		view.name = "Drawing"
+		view.mode = now.diagram
+		page.add_child(view)
+	var lines: Array = now.lines.duplicate()
+	if ui.moon_line.get(now.id, "") != "":
+		lines[0] = ui.moon_line[now.id]
+	for line in lines:
+		_text(page, line)
+	if game.moons.talk.misses > 0:
+		_text(page, now.back)
+	_text(page, now.ask, true)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type == "moon_pick":
+			_chip(ui, row, now.choices[a.choice], a)
+	var line := LineEdit.new()
+	line.name = "AnswerHollow"
+	line.placeholder_text = "Or answer in your own words"
+	line.max_length = 200
+	line.custom_minimum_size.x = 420
+	line.text_submitted.connect(func(t: String): ui.moon_type(t))
+	page.add_child(line)
+	if Moons.can_chime(game):
+		_text(page, "Hollow waits. Others are listening, and one of them may speak.")
+		_chip(ui, _row(page), "Let the others speak", {"type": "moon_chime"})
 
 
 # Chapter 4: what Brandt has asked, what is still wanting, and the things that can be done about it now.

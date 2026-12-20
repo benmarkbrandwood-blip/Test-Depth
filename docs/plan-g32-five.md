@@ -12,6 +12,8 @@
 | 5 | Relics unlawful? | Yes, at places the Choir holds |
 
 ## Built since (2026-12-21)
+The Moons as data (`game/data/moons.json`), Hollow heard of when the host is gone, a map mark for each Moon heard of, the Hollow conversation (six lessons, drawings made by the game, typed or chosen answers, the others speak after two misses, the model may reword the first line), the blockade back for 30 days when Hollow has told the others, and the ship giving the hints once a Moon is met. Save version 36.
+
 Chapter 4's raid (silent arrival and a guard fight), the blockade on Haldmark, two blockade-running jobs.
 
 ## Build order

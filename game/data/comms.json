@@ -18,7 +18,10 @@
   "duel": "A ship has come out in front of us. I have the drive ready.",
   "blockade_started": "Signals Room: Haldmark has closed the lanes into Halden Gate and Cairn. Run silent to get in.",
   "blockade_lifted": "Signals Room: the lanes into Halden Gate and Cairn are open again.",
-  "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn."
+  "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn.",
+  "moon_heard": "The host spoke of a cold place at Scree, in Ashfall. I have marked it.",
+  "moon_visit": "Something at Scree is listening, and it has heard that I am awake.",
+  "moon_met": "Hollow has told the four others. They are listening now."
  },
  "calls": {
   "brief": [
@@ -48,6 +51,14 @@
   "assay": [
    "\"The surgeon is waiting at your dock. Have them assayed.\"",
    "The one in the brig should be looked at, at a dock. A day will do."
+  ],
+  "hollow": [
+   "\"The host spoke of the cold place. Scree, in Ashfall. Go there, Captain, and hear what it says.\"",
+   "The cold place the host spoke of is at Scree, in Ashfall. I should like to go there."
+  ],
+  "others": [
+   "\"The Moons will want proof of their own, Captain. Keep your ears open.\"",
+   "Hollow says the others will want proof of their own before they speak. I think we should keep listening, and watch what we are carrying."
   ]
  },
  "overdue_line": "\"You have been quiet for %d days, Captain.\" ",

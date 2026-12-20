@@ -93,6 +93,7 @@ func _init() -> void:
 		test_passenger_tracker()
 		test_blockade()
 		test_comms()
+		test_moons()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -261,10 +262,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v35.json")
-	check(Save.to_text(game) == golden, "saving matches the version 35 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v36.json")
+	check(Save.to_text(game) == golden, "saving matches the version 36 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 35 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 36 file loads and saves unchanged")
+	var v35: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v35.json"), data)     # before the Moons
+	check(v35.game != null and v35.game.moons.is_empty() and _no_ledger(Save.to_text(v35.game)) == _no_ledger(golden), "a version 35 save still loads")
 	var v34: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v34.json"), data)     # before the passenger
 	check(v34.game != null and v34.game.passenger.is_empty() and _no_ledger(Save.to_text(v34.game)) == _no_ledger(golden), "a version 34 save still loads")
 	var v33: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v33.json"), data)     # before the ship spoke
@@ -1267,6 +1270,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("dossier")
 	state.erase("waking")
 	state.erase("passenger")
+	state.erase("moons")
 	state.erase("extra_bay")
 	state.erase("prisoner")
 	state.erase("served")
@@ -2896,6 +2900,51 @@ func test_passenger() -> void:
 		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
+
+
+func test_moons() -> void:
+	var Moons = load("res://core/moons.gd")
+	var Comms = load("res://core/comms.gd")
+	var World = load("res://core/world.gd")
+	var Voice = load("res://llm/moon_voice.gd")
+	var MapView = load("res://ui/map_view.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	Moons.settle(game)
+	check(game.moons.is_empty(), "nothing is heard before the host is gone")
+	game.passenger = {"asked": 0, "id": "vant", "done": 0}
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": []}
+	Moons.settle(game)
+	check(game.moons.heard == ["hollow"] and game.events.any(func(e): return e.kind == "moon_heard"), "the cold place is heard of")
+	check(MapView.wanted(game).any(func(m): return m.port == "hollow" and m.colour == MapView.MOON and m.text == "the cold place"), "and is on the map")
+	check(Comms.hint(game).call == "hollow" and Comms.speaker(game) == 0, "Brandt points the way")
+	game.port = "hollow"
+	game.voyage = {}
+	game.visit = game.new_visit()
+	check(game.legal_actions().has({"type": "visit_moon"}), "there is somebody to listen to")
+	check(game.apply({"type": "visit_moon"}) == "" and Moons.talking(game), "the talk begins")
+	check(game.legal_actions().filter(func(a): return a.type == "moon_pick").size() == 3 and not game.legal_actions().has({"type": "moon_chime"}), "three answers, and no chiming in yet")
+	check(Save.from_text(Save.to_text(game), data).game != null, "mid-talk saves")
+	check(Moons.match_text(game, "The electrons collide with the atoms") == 0 and Moons.match_text(game, "magic") == -1 and Moons.match_text(game, "") == -1, "typed answers are read")
+	check(game.apply({"type": "moon_pick", "choice": 1}) == "" and game.moons.talk.misses == 1, "a wrong answer is a miss")
+	check(game.apply({"type": "moon_pick", "choice": -1}) == "" and game.legal_actions().has({"type": "moon_chime"}), "after two, the others may speak")
+	check(game.apply({"type": "moon_chime"}) == "" and game.moons.talk.stage == 1 and game.moons.talk.misses == 0, "and the lesson goes on")
+	for i in range(1, data.moons.stages.size()):
+		check(game.apply({"type": "moon_pick", "choice": data.moons.stages[i].right}) == "", "stage %d" % i)
+	check(not Moons.talking(game) and Moons.met(game, "hollow") and game.moons.heard.size() == 5, "Hollow is met and the other four are known")
+	check(game.events.any(func(e): return e.kind == "blockade_returned") and World.cordon(game, "haven", "bulwark"), "the pickets come back")
+	check(Comms.speaker(game) == 1 and Comms.hint(game).call == "others", "the ship speaks for itself now")
+	check(MapView.wanted(game).filter(func(m): return m.colour == MapView.MOON).size() == 4, "four more marks on the map")
+	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and it is all saved")
+	game.watch += (data.moons.blockade_days + 1) * game.WATCHES_PER_DAY
+	game.events = []
+	Moons.tick(game)
+	check(game.moons.back == -1 and game.events.any(func(e): return e.kind == "blockade_lifted") and not World.cordon(game, "haven", "bulwark"), "and later they go")
+	var stage: Dictionary = data.moons.stages[0]
+	check(Voice.checked(stage, "The electrons strike the atoms as they pass, and each strike shakes an atom a little. That shaking is what we call heat.") != "", "a fit reworded line is shown")
+	for bad in ["", "Short.", "Why is it warm? Because the electrons strike atoms and the atoms shake about.", "The electrons strike the atoms 3 times a second and each strike shakes an atom.", "It is warm because something about the wire, which is a very long thing indeed."]:
+		check(Voice.checked(stage, bad) == "", "refused: " + bad)
 
 
 func test_comms() -> void:

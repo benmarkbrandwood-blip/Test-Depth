@@ -26,6 +26,7 @@ const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
+const Moons = preload("moons.gd")
 const Duel = preload("duel.gd")
 const Hunt = preload("hunt.gd")
 const Stations = preload("stations.gd")
@@ -99,6 +100,7 @@ var seen: Dictionary = {}         # port -> good -> what it paid when the ship w
 var dossier: Dictionary = {}      # {brief, seen}: what the liaison asked, and what has been seen for the file
 var waking: Dictionary = {}       # {day, stage, picked, done}: chapter 3, the ship speaking
 var passenger: Dictionary = {}    # {asked, id, way, assayed, fate, done}: chapter 4, the host taken
+var moons: Dictionary = {}       # {day, heard, met, talk, back}: chapter 5, the Moons
 var extra_bay: int = 0            # a second bay, opened at a yard in chapter 4
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
@@ -211,6 +213,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	dossier = {}
 	waking = {}
 	passenger = {}
+	moons = {}
 	extra_bay = 0
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
@@ -394,6 +397,13 @@ func _moves() -> Array:
 	for way in data.passenger.ways:
 		if Passenger.can_take(self, way):
 			out.append({"type": "take_host", "way": way})
+	if Moons.can_visit(self):
+		out.append({"type": "visit_moon"})
+	if Moons.talking(self) and Moons.docked_at(self):
+		for i in Moons.stage(self).choices.size():
+			out.append({"type": "moon_pick", "choice": i})
+		if Moons.can_chime(self):
+			out.append({"type": "moon_chime"})
 	if Passenger.can_assay(self):
 		out.append({"type": "assay"})
 	if Passenger.can_decide(self):
@@ -579,6 +589,12 @@ func apply(action: Dictionary) -> String:
 			why = Passenger.add_bay(self)
 		"take_host":
 			why = Passenger.take(self, action.get("way"))
+		"visit_moon":
+			why = Moons.visit(self)
+		"moon_pick":
+			why = Moons.answer(self, action.get("choice")) if Moons.docked_at(self) else "there is nobody to answer"
+		"moon_chime":
+			why = Moons.chime(self) if Moons.docked_at(self) else "nobody is here"
 		"assay":
 			why = Passenger.assay(self)
 		"host_fate":
@@ -668,6 +684,8 @@ func apply(action: Dictionary) -> String:
 	Dossier.settle(self)
 	Waking.settle(self)
 	Passenger.settle(self)
+	Moons.settle(self)
+	Moons.tick(self)
 	Investigate.reports(self)
 	Director.tick(self)
 	World.tick(self)

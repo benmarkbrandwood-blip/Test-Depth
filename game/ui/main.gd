@@ -8,6 +8,8 @@ const Save = preload("res://core/save.gd")
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Comms = preload("res://core/comms.gd")
+const Moons = preload("res://core/moons.gd")
+const MoonVoice = preload("res://llm/moon_voice.gd")
 const Pages = preload("pages.gd")
 const Verdict = preload("res://core/verdict.gd")
 const ShipVoice = preload("res://llm/ship_voice.gd")
@@ -63,6 +65,7 @@ var _asked := 0               # a reply is stale once this moves on
 var talk: Array = []          # what has passed on the ship's console: not saved, not part of the game
 var order_draft := ""         # half-typed order: kept while other buttons are pressed, until it is sent
 var draft := ""               # half-typed to the ship: kept across a redraw
+var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
 var speaking := false         # keep the cursor in the console box
@@ -227,6 +230,7 @@ func act(action: Dictionary) -> void:
 			_continue_route()
 		_autosave()
 	refresh()
+	reword_moon()
 
 
 func _orders_only(node: Node) -> void:
@@ -364,12 +368,36 @@ func _hush() -> void:
 	talk = []
 	comms = []
 	comms_read = 0
+	moon_line = {}
 	draft = ""
 	order_draft = ""
 	speaking = false
 
 
 # Something said to the ship. It never acts on the game: it only answers.
+# Hollow's teaching, in the model's words if it will give acceptable ones. The authored lines stand without it.
+func reword_moon() -> void:
+	if game == null or not Moons.talking(game):
+		return
+	var now: Dictionary = Moons.stage(game)
+	if moon_line.has(now.id):
+		return
+	moon_line[now.id] = ""
+	var mine = game
+	var reply: Variant = await model.chat(MoonVoice.prompt(now))
+	if game != mine or game == null:
+		return
+	var fit: String = MoonVoice.checked(now, str(reply)) if reply != null else ""
+	if fit != "":
+		moon_line[now.id] = fit
+		refresh()
+
+
+func moon_type(text: String) -> void:
+	if game != null and Moons.talking(game):
+		act({"type": "moon_pick", "choice": Moons.match_text(game, text)})
+
+
 func speak(line: String) -> void:
 	if game == null or line.strip_edges() == "":
 		return

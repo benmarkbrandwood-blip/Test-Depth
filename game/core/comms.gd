@@ -18,7 +18,7 @@ static func from_events(data, events: Array) -> Array:
 
 # The last day anything moved on the live chapter.
 static func last_progress(game) -> int:
-	var days: Array = [game.chapter.get("day", 0), game.waking.get("day", 0), game.passenger.get("asked", 0), game.passenger.get("assayed", 0)]
+	var days: Array = [game.chapter.get("day", 0), game.waking.get("day", 0), game.passenger.get("asked", 0), game.passenger.get("assayed", 0), game.passenger.get("done", 0), game.moons.get("day", 0)]
 	for f in game.dossier.get("seen", []):
 		days.append(f.day)
 	return days.max()
@@ -30,7 +30,7 @@ static func quiet_days(game) -> int:
 
 # Is there a live chapter, and has the Captain let it lie?
 static func overdue(game) -> bool:
-	return not game.chapter.is_empty() and game.ending.is_empty() and not game.dossier.is_empty() and not Passenger.done(game) \
+	return not game.chapter.is_empty() and game.ending.is_empty() and not game.dossier.is_empty() and not hint(game).is_empty() \
 		and not game.passenger.has("id") and quiet_days(game) >= game.data.comms.overdue_days
 
 
@@ -46,7 +46,14 @@ static func hint(game) -> Dictionary:
 		if lead.is_empty():
 			return {"call": "more", "args": []}
 		return {"call": "watch", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
-	if not game.waking.has("done") or game.passenger.is_empty() or Passenger.done(game):
+	if Passenger.done(game):
+		if game.moons.is_empty():
+			return {}
+		if not game.moons.met.is_empty():
+			return {"call": "others", "args": []}
+		var m: Dictionary = data.moons.moons.hollow
+		return {"call": "hollow", "args": [], "place": m.place}
+	if not game.waking.has("done") or game.passenger.is_empty():
 		return {}
 	if game.passenger.has("id"):
 		return {"call": "assay", "args": []} if not game.passenger.has("assayed") else {}
@@ -59,6 +66,11 @@ static func hint(game) -> Dictionary:
 			var lead: Dictionary = data.dossier.leaders[id]
 			return {"call": "take", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
 	return {"call": "more", "args": []}
+
+
+# Who calls: Command's liaison (0) until the first Moon has been met, then the ship (1), which has taken over.
+static func speaker(game) -> int:
+	return 1 if not game.moons.get("met", []).is_empty() else 0
 
 
 # who: 0 Command's liaison, 1 the ship.
