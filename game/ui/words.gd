@@ -143,6 +143,10 @@ static func action(game, a: Dictionary) -> String:
 				match Jobs.dark_reason(game, a.to):
 					"closed":
 						return "Run silent to %s, for its black market" % port(data, a.to)
+					"taking":
+						return "Run silent to %s, to come in unseen" % port(data, a.to)
+					"blockade":
+						return "Run silent to %s, through the blockade" % port(data, a.to)
 					"":
 						return "Run silent to %s (the crew will object)" % port(data, a.to)
 				return "Run silent to %s, unseen by inspectors" % port(data, a.to)
@@ -546,6 +550,8 @@ static func _plain(data, e: Dictionary) -> String:
 			var aboard := {"boarding": "Their crew make a stand inside the lock", "prize": "Their crew will not give up the ship", "raid": "They have jammed your drive and are coming through the lock"}
 			if aboard.has(e.why):
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
+			if e.why == "host":
+				return "The household guard comes out of the dark with blades drawn: %d of them against %d of yours. The one you want is behind them." % [e.theirs, e.ours]
 			if e.why == "sharks":
 				return "The lenders' people have found you: %d of them, blades drawn, against %d of yours." % [e.theirs, e.ours]
 			return "Somebody has been listening. %d of them come in with blades drawn, against %d of yours." % [e.theirs, e.ours]
@@ -591,6 +597,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Brandt has a new brief for you. It is on the Dock page."
 		"bay_added":
 			return "The yard cuts a second bay."
+		"host_missed":
+			return data.passenger.missed % data.dossier.leaders[e.leader].name
 		"host_taken":
 			return data.passenger.ways[e.way].said
 		"assayed":

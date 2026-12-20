@@ -71,7 +71,7 @@ Five ancient AIs. Because they have time travel, they, unlike humans, can *suspe
 | **Ledger** | Time | Recall (a few undo charges) |
 | **Warden** | The ban | Permission for the ship to stay under |
 | **Mirror** | Language | The protocol for the harmonic |
-| **Hollow** | Silence | A final key, or a final trap; one Moon "went warm" (**suggested** twist, varies) |
+| **Hollow** | Silence | A final key. Hollow went **cold**, and so quiet: it found how electrons moving in step with the atoms give no heat and swallow every signal (`design-draft-endgame.md`) |
 
 ### 2.8 The Cold Choir
 A cross-national cult of pilgrims, partly cybernetic, who venerate the Moons. Their liturgy turns out to be a **coded protocol**, not worship. They are split over whether the awakened ship should be protected or freed.

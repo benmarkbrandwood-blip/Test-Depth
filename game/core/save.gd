@@ -205,7 +205,8 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: extra_bay")
 	var passenger: Variant = state.get("passenger")
 	if not (passenger is Dictionary and (passenger.is_empty() or passenger.get("asked") is int and ["assayed", "fate", "done"].all(func(k): return not passenger.has(k) or passenger[k] is int)
-			and (not passenger.has("id") or data.dossier.leaders.has(passenger.id) and data.passenger.ways.has(passenger.get("way"))))):
+			and (not passenger.has("id") or data.dossier.leaders.has(passenger.id))
+			and (not passenger.has("way") or data.passenger.ways.has(passenger.way) and data.dossier.leaders.has(passenger.get("at"))))):
 		return _refuse("the save file is damaged: passenger")
 	if state.version < 34:
 		state["waking"] = {}

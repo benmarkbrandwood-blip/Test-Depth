@@ -681,3 +681,9 @@ Metrics for the slice: can a new player identify the spy fairly in a 90-minute s
 - [How Ollama structured outputs work](https://blog.danielclayton.co.uk/posts/ollama-structured-outputs/)
 - [Steamworks Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey)
 - [Steam AI disclosure explainer](https://ai-game.dev/blog/steam-ai-generated-content-disclosure)
+
+---
+
+## Addendum (2026-12-21): Hollow, the Moons and the end game
+
+Superseding the earlier "Hollow went warm" idea: Hollow went **cold** and therefore quiet. Electrons moving in resonance with the atoms' own vibrations never collide with them, so the lattice gives off no infra-red heat; with voltage and current held 180° out of phase the vibrations themselves yield power (P = I × V), and such a lattice is a wide-band radio sink that swallows every frequency. The Moons, shown the record, conclude the Demons stand outside time and reset it whenever humans find this; resonance can destroy the parasites locally, and a harmonic wave from all five Moons can free humanity. Full text, the five trials, the comms indicator, Command finding an overdue ship and the ship taking over: `design-draft-endgame.md`.

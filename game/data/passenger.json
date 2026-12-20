@@ -12,13 +12,14 @@
  },
  "ways": {
   "night": {
-   "label": "Take %s by night",
+   "label": "Go in after %s by night",
    "cash": 0,
    "days": 0,
    "notoriety": 2,
    "morale": -1,
    "needs": "",
-   "said": "You go in after the lamps are down. It is quick and ugly, and the Concord will not forget the ship that did it."
+   "said": "You go in after the lamps are down. It is quick and ugly, and the Concord will not forget the ship that did it.",
+   "guards": 3
   },
   "household": {
    "label": "Pay the household of %s to leave a door open",
@@ -27,7 +28,8 @@
    "notoriety": 0,
    "morale": 0,
    "needs": "",
-   "said": "Nobody in the household asks much. One of them asks whether you could keep it for good."
+   "said": "Nobody in the household asks much. One of them asks whether you could keep it for good.",
+   "guards": 2
   },
   "lure": {
    "label": "Draw %s out with a message written in their own manner",
@@ -36,7 +38,8 @@
    "notoriety": 0,
    "morale": 0,
    "needs": "message",
-   "said": "The ship writes it from the messages you took. After three days of waiting your quarry walks to the meeting alone and does not seem surprised to see you."
+   "said": "The ship writes it from the messages you took. After three days of waiting your quarry walks to the meeting alone and does not seem surprised to see you.",
+   "guards": 1
   }
  },
  "assay": {
@@ -79,5 +82,7 @@
    "\"An hour,\" says the ship. \"The ones who woke me say the harmonic would do it for good, and for all of them at once. They have not said what it costs.\"",
    "Somewhere, something has noticed that one of its own went quiet."
   ]
- }
+ },
+ "missed": "The household closes round %s and the lamps come up. You are back in the ship with nothing to show for it, and every watch in the place now knows your ship.",
+ "came": "You come in dark, with no lamps and no name. %s is kept by people who are paid to be hard to reach."
 }

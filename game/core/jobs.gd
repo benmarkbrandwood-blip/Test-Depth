@@ -9,6 +9,8 @@ const Bounty = preload("bounty.gd")
 const Career = preload("career.gd")
 const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
+const Passenger = preload("passenger.gd")
+const World = preload("world.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 
@@ -27,6 +29,8 @@ static func offers(game) -> Array:
 			continue
 		if not game.lanes_open() and data.system_of(entry.from_port) != data.system_of(entry.to_port):
 			continue
+		if entry.type != "smuggling" and World.cordon(game, entry.from_port, entry.to_port):
+			continue          # nobody will take plain cargo through the blockade
 		if entry.get("bar", false) and not entry.id in game.heard:
 			continue
 		if entry.get("intercept", false) and not knows_drones(game):
@@ -83,6 +87,10 @@ static func dark_reason(game, to: String) -> String:
 		return "closed"
 	if not game.job.is_empty() and game.data.jobs[game.job.id].type == "smuggling" and game.data.jobs[game.job.id].to_port == to:
 		return "smuggling"
+	if World.cordon(game, game.port, to):
+		return "blockade"
+	if Passenger.waiting_at(game, to) != "":
+		return "taking"
 	if game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal"):
 		return "contraband"
 	return ""
@@ -90,7 +98,7 @@ static func dark_reason(game, to: String) -> String:
 
 static func travel(game, to: Variant, dark := false) -> String:
 	var data = game.data
-	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to):
+	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to, dark):
 		return "no such journey"
 	if dark and not can_run_dark(game, to):
 		return "the ship cannot run silent on this run"

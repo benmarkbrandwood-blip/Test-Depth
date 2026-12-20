@@ -4,6 +4,8 @@ extends RefCounted
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
 const Dossier = preload("dossier.gd")
+const Bar = preload("bar.gd")
+const Fight = preload("fight.gd")
 
 
 static func done(game) -> bool:
@@ -49,11 +51,21 @@ static func here(game) -> String:
 	return ""
 
 
+# The leader kept at a place, if their file holds: the one a ship would come in dark to take.
+static func waiting_at(game, place: String) -> String:
+	if game.passenger.is_empty() or game.passenger.has("id") or not game.passenger.has("asked") or not "brig" in game.pods:
+		return ""
+	for id in game.data.dossier.leaders:
+		if game.data.dossier.leaders[id].port == place and Dossier.holds(game, id):
+			return id
+	return ""
+
+
 static func can_take(game, way: String) -> bool:
 	if game.passenger.is_empty() or game.passenger.has("id") or not _docked(game) or not game.data.passenger.ways.has(way):
 		return false
 	var id := here(game)
-	if id == "" or not "brig" in game.pods or not game.prisoner.is_empty():
+	if id == "" or not "brig" in game.pods or not game.prisoner.is_empty() or game.visit.get("black", 0) != 1 or game.passenger.has("way"):
 		return false
 	var how: Dictionary = game.data.passenger.ways[way]
 	return game.cash >= how.cash and (how.needs == "" or game.dossier.seen.any(func(f): return f.leader == id and Dossier.kind_of(game, f.way) == how.needs))
@@ -63,16 +75,32 @@ static func take(game, way: Variant) -> String:
 	if not way is String or not can_take(game, way):
 		return "nobody can be taken like that here"
 	var how: Dictionary = game.data.passenger.ways[way]
-	var id := here(game)
 	Money.pay(game, how.cash)
-	game.notoriety.consortium = mini(4, game.notoriety.consortium + how.notoriety)
-	game.change_morale(how.morale)
-	game.passenger["id"] = id
 	game.passenger["way"] = way
-	if how.days > 0:
-		game.lay_up(how.days)
-	game.events.append({"kind": "host_taken", "leader": id, "way": way})
+	game.passenger["at"] = here(game)
+	Bar.muster(game)
+	Fight.start(game, "home", Bar.party(game), how.guards, "host")
+	game.fight["mark"] = game.fight.units.size() - how.guards      # the first of the guards stands between you and the one you came for
 	return ""
+
+
+# What the fight settles: won, and the host is in the brig; otherwise the ship is known and the way in is shut for this visit.
+static func after(game, e: Dictionary) -> void:
+	Bar.after(game, e)
+	var how: Dictionary = game.data.passenger.ways[game.passenger.way]
+	game.visit.erase("black")
+	if e.result == "won" and game.ending.is_empty():
+		game.notoriety.consortium = mini(4, game.notoriety.consortium + how.notoriety)
+		game.change_morale(how.morale)
+		game.passenger["id"] = game.passenger.at
+		if how.days > 0:
+			game.lay_up(how.days)
+		game.events.append({"kind": "host_taken", "leader": game.passenger.id, "way": game.passenger.way})
+	else:
+		game.notoriety.consortium = mini(4, game.notoriety.consortium + 1)
+		game.events.append({"kind": "host_missed", "leader": game.passenger.at})
+	game.passenger.erase("way")
+	game.passenger.erase("at")
 
 
 static func can_assay(game) -> bool:

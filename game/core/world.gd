@@ -46,6 +46,13 @@ static func _day(game, today: int) -> void:
 	game.events.append({"kind": "state_started", "state": id, "system": system})
 
 
+# From the Waking until the host is dealt with, Haldmark's warships hold the lanes into its own systems (docs/plan-g32-five.md).
+# Ships already inside come and go; ships from outside get in only by running silent.
+static func cordon(game, a: String, b: String) -> bool:
+	var to: String = game.data.system_of(b)
+	return game.waking.has("day") and not game.passenger.has("done") and game.data.system_of(a) != to and game.data.systems[to].sovereign == "Haldmark"
+
+
 static func blockaded(game, system: String) -> bool:
 	return active(game, system).get("closes_lanes", false)
 

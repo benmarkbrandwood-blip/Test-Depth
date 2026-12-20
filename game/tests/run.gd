@@ -91,6 +91,7 @@ func _init() -> void:
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
+		test_blockade()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -152,8 +153,8 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 150, "150 jobs")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 22, "22 jobs with a decision")
+	check(data.jobs.size() == 152, "152 jobs")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 24, "24 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -2866,11 +2867,24 @@ func test_passenger() -> void:
 	game.voyage = {}
 	check(not game.legal_actions().any(func(a): return a.type == "take_host"), "nobody to take here")
 	game.port = "citadel"
+	game.visit = game.new_visit()
+	check(not game.legal_actions().any(func(a): return a.type == "take_host"), "a ship that docks in the light cannot take anyone")
+	check(game.data.systems.ceder.sovereign != "Haldmark" and load("res://core/jobs.gd").dark_reason(game, "citadel") == "taking", "but one that runs silent can")
+	game.visit["black"] = 1
 	var text: String = Save.to_text(game)
 	for way in data.passenger.ways:
 		var at = Save.from_text(text, data).game
-		check(at.apply({"type": "take_host", "way": way}) == "" and at.passenger.id == "vant", "taken: " + way)
+		check(at.apply({"type": "take_host", "way": way}) == "" and at.fight.why == "host" and at.fight.units.size() >= 1 + data.passenger.ways[way].guards, "guards: " + way)
+		check(at.legal_actions().all(func(a): return a.type in ["fight_move", "fight_go", "fight_leave"]) and Save.from_text(Save.to_text(at), data).game != null, "a fight, and it saves")
+		var lost = Save.from_text(Save.to_text(at), data).game
+		lost.fight.units[0].hp = 0
+		check(lost.apply({"type": "fight_go"}) == "" and lost.fight.is_empty() and not lost.passenger.has("id") and not lost.passenger.has("way") and lost.events.any(func(e): return e.kind == "host_missed"), "driven off, no host: " + way)
+		check(not lost.legal_actions().any(func(a): return a.type == "take_host") and lost.visit.get("black", 0) == 0, "and the way in is shut for this visit")
+		at.fight.units[at.fight.mark].hp = 0
+		check(at.apply({"type": "fight_go"}) == "" and at.passenger.id == "vant" and at.events.any(func(e): return e.kind == "host_taken"), "taken: " + way)
 	check(game.apply({"type": "take_host", "way": "lure"}) == "", "drawn out with a message")
+	game.fight.units[game.fight.mark].hp = 0
+	check(game.apply({"type": "fight_go"}) == "" and game.passenger.id == "vant", "and taken")
 	game.voyage = {}
 	check(not game.legal_actions().has({"type": "unfit", "pod": "brig"}), "the brig cannot come off")
 	check(game.apply({"type": "assay"}) == "" and game.events.any(func(e): return e.kind == "assayed"), "the assay")
@@ -2881,6 +2895,30 @@ func test_passenger() -> void:
 		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
+
+
+func test_blockade() -> void:
+	var Jobs = load("res://core/jobs.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "haven"
+	game.visit = game.new_visit()
+	game.cash = 20000
+	var into := func(g, dark): return g.legal_actions().any(func(a): return a.type == "travel" and a.to == "bulwark" and a.get("dark", false) == dark)
+	check(into.call(game, false) and not into.call(game, true), "before the Waking, Haldmark is open")
+	game.waking = {"day": 0, "stage": 0, "picked": [], "done": 0}
+	check(not into.call(game, false) and into.call(game, true), "after it, only a silent ship gets in")
+	check(Jobs.dark_reason(game, "bulwark") == "blockade", "the blockade is why")
+	check(not Jobs.offers(game).any(func(o): return o.id == "j31") and Jobs.offers(game).any(func(o): return o.id == "j175"), "plain cargo is not taken in, blockade-running is")
+	check(game.apply({"type": "travel", "to": "bulwark"}) != "", "a plain course in is refused")
+	check(game.apply({"type": "travel", "to": "bulwark", "dark": true}) == "" and game.voyage.get("dark", 0) == 1, "a dark one is not")
+	game.port = "bulwark"
+	game.voyage = {}
+	check(game.legal_actions().any(func(a): return a.type == "travel" and a.to == "haven"), "leaving is free")
+	check(game.legal_actions().any(func(a): return a.type == "travel" and a.to == "slipway" and not a.has("dark")), "and so is moving about inside")
+	game.passenger = {"done": 0}
+	game.port = "haven"
+	check(into.call(game, false), "once the host is dealt with, the pickets go")
 
 
 func test_passenger_tracker() -> void:

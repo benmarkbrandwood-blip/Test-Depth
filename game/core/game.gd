@@ -297,9 +297,11 @@ func lanes_open() -> bool:
 
 
 # Is there one journey from a to b that the ship may take now?
-func can_sail(a: String, b: String) -> bool:
+func can_sail(a: String, b: String, dark := false) -> bool:
 	var from: String = data.system_of(a)
 	var to: String = data.system_of(b)
+	if World.cordon(self, a, b) and not dark:
+		return false
 	return data.linked(a, b) and (from == to or (lanes_open() and not World.blockaded(self, from) and not World.blockaded(self, to)))
 
 
@@ -338,8 +340,8 @@ func _moves() -> Array:
 	for place in data.ports:
 		if can_sail(port, place):
 			out.append({"type": "travel", "to": place})
-			if Jobs.can_run_dark(self, place) and Jobs.dark_reason(self, place) != "":
-				out.append({"type": "travel", "to": place, "dark": true})
+		if can_sail(port, place, true) and Jobs.can_run_dark(self, place) and Jobs.dark_reason(self, place) != "":
+			out.append({"type": "travel", "to": place, "dark": true})
 	for offer in Jobs.offers(self):
 		out.append({"type": "accept", "job": offer.id})
 	for good in data.goods:          # one crate stands for any number the hold and purse allow
@@ -654,6 +656,8 @@ func apply(action: Dictionary) -> String:
 			Collectors.after(self, e)
 		elif e.kind == "fight_end" and e.why == "warrant":
 			Bounty.after(self, e)
+		elif e.kind == "fight_end" and e.why == "host":
+			Passenger.after(self, e)
 	Jobs.expire(self)
 	Bounty.expire(self)
 	Tracking.expire(self)

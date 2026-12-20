@@ -1292,6 +1292,8 @@ static func _selected(ui, page: Node) -> void:
 		var reason: String = Jobs.dark_reason(game, to)
 		var told := {"closed": "%s's market is closed to you. A ship that runs silent can reach its black market.", "smuggling": "This job is not one to be seen arriving with. A ship that runs silent to %s is not inspected.",
 			"contraband": "There are goods aboard that an inspector would seize. A ship that runs silent to %s is not inspected.",
+			"taking": "Someone worth taking is kept at %s, behind guards. Nobody can be taken from a ship that docks in the light; run silent and come in unseen.",
+			"blockade": "Haldmark's warships hold the way to %s. Only a ship that runs silent gets through.",
 			"": "There is nothing to hide at %s. Running silent there would upset the crew and draw hunters."}
 		_text(page, (told[reason] % Words.port(ui.data, to)) + " The approach is a dive; being found on the way loses the chance.")
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})

@@ -369,6 +369,7 @@ func brief() -> void:
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
 		if step.type == "take_host":
 			ui.game.port = "citadel"
+			ui.game.visit["black"] = 1
 		ui.game.voyage = {}
 		var chip_for := find_chip(step)
 		check(chip_for != null, "chapter 4, a chip for %s" % step.type)
@@ -376,6 +377,16 @@ func brief() -> void:
 			return
 		chip_for.pressed.emit()
 		scan(ui)
+		if step.type == "take_host":
+			check(not ui.game.fight.is_empty(), "chapter 4, the guards")
+			ui.game.fight.units[ui.game.fight.mark].hp = 0
+			ui.refresh()
+			var go := find_chip({"type": "fight_go"})
+			check(go != null, "chapter 4, a chip to fight")
+			if go == null:
+				return
+			go.pressed.emit()
+			scan(ui)
 	check(_on_screen(ui, "CHAPTER CLOSED: THE PASSENGER"), "chapter 4's closing card")
 	scan(ui)
 	ui.look_at("card", false)
