@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_prices_and_heat()
 		test_playtest_fixes()
 		test_notices()
 		test_contracts()
@@ -235,7 +236,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 31", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": %d" % Save.VERSION, "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -249,10 +250,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v31.json")
-	check(Save.to_text(game) == golden, "saving matches the version 31 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v32.json")
+	check(Save.to_text(game) == golden, "saving matches the version 32 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 31 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 32 file loads and saves unchanged")
+	var v31: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v31.json"), data)     # before prices were remembered
+	check(v31.game != null and v31.game.quotes.is_empty() and _no_ledger(Save.to_text(v31.game)) == _no_ledger(golden), "a version 31 save still loads")
 	var v30: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v30.json"), data)     # before tracking
 	check(v30.game != null and v30.game.trace.is_empty() and _no_ledger(Save.to_text(v30.game)) == _no_ledger(golden), "a version 30 save still loads")
 	var v29: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v29.json"), data)     # before jobs changed on return
@@ -1248,6 +1251,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("served")
 	state.erase("career")
 	state.erase("trace")
+	state.erase("quotes")
 	state.erase("times")
 	state.erase("picked")
 	state.erase("glut")
@@ -2580,6 +2584,33 @@ func test_playtest_fixes() -> void:
 		data.rules.hunt.turns_aside = 0
 		check(game.apply(there) == "" and game.hunt.is_empty(), "and it comes out")
 		data.rules.hunt.turns_aside = was
+
+
+func test_prices_and_heat() -> void:
+	var Market = load("res://core/market.gd")
+	var Hunt = load("res://core/hunt.gd")
+	var Dive = load("res://core/dive.gd")
+	var game = fresh()
+	game.port = "haven"
+	game.visit = game.new_visit()
+	game.note_money()
+	check(game.quotes.has("haven") and Market.best_seen(game, "parts").is_empty(), "the price here is noted, not quoted back")
+	var paid: int = game.quotes.haven.parts
+	game.port = "kilnholm"
+	check(Market.best_seen(game, "parts") == {"at": "haven", "price": paid}, "and remembered elsewhere")
+	check(Save.from_text(Save.to_text(game), data).game.quotes == game.quotes, "and saved")
+	game = fresh()
+	game.voyage = {"to": "rafe", "from": "haven", "arrive": 8}
+	Dive.start(game)
+	var order: Dictionary = data.rules.dive.orders.quiet
+	game.apply({"type": "order", "order": "quiet"})
+	check(Dive.trail(game.dive) == [order.heat], "heat is recorded turn by turn: %s" % [Dive.trail(game.dive)])
+	check(Hunt.start(game) == "" and game.hunt.heat == order.heat and Dive.trail(game.hunt) == [order.heat], "and carried into the hunt")
+	game.apply({"type": "listen"})
+	check(game.hunt.heat == order.heat + 1, "where it keeps rising")
+	game.hunt.heat = data.rules.dive.heat_max - 1
+	game.apply({"type": "listen"})
+	check(game.hunt.is_empty() and not game.duel.is_empty(), "too hot, and the ship must come up")
 
 
 func test_career() -> void:

@@ -619,6 +619,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "News: the %s in %s is over." % [data.states[e.state].name.to_lower(), data.systems[e.system].name]
 		"hunt":
 			return "The ship turns on the hunter. The array draws it in the hologram."
+		"hunt_hot":
+			return "The heat cannot be held any longer: the ship is coming up, and it knows where."
 		"hunt_fix":
 			return "The sweep comes back: there it is."
 		"hunt_heard":

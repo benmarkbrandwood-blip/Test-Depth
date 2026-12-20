@@ -4,6 +4,7 @@
 extends RefCounted
 
 const Duel = preload("duel.gd")
+const Dive = preload("dive.gd")
 const Tracking = preload("tracking.gd")
 const Money = preload("money.gd")
 
@@ -17,7 +18,7 @@ static func shadow(game) -> void:
 	var x: int = game.rng.between("events", 2, 3) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
 	var it: Array = [x, game.rng.between("events", -1, 1)]
 	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
-	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "quiet": 1, "got": 0}
+	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "quiet": 1, "got": 0, "heat": 0, "trail": {}}
 
 
 static func near(game) -> bool:
@@ -32,12 +33,14 @@ static func offered(game) -> bool:
 static func start(game) -> String:
 	if not offered(game):
 		return "there is no hunter to turn on"
+	var heat: int = game.dive.heat
+	var trail: Dictionary = game.dive.get("trail", {}).duplicate()
 	game.dive = {}
 	game.voyage.erase("dark")
 	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
 	var it: Array = [x, game.rng.between("events", -3, 3)]
 	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
-	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0}
+	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "heat": heat, "trail": trail}
 	game.events.append({"kind": "hunt"})
 	return ""
 
@@ -105,8 +108,22 @@ static func _step(game) -> void:
 	hunt.it = _within(game, next)
 
 
+# The ship keeps warming while it hunts; a sweep costs the most. Too hot, and it has to come up.
+static func _warm(game, by: int) -> void:
+	game.hunt["heat"] = game.hunt.get("heat", 0) + by
+	Dive._record(game.hunt, game.hunt.heat)
+
+
 static func _after(game) -> void:
 	if game.hunt.is_empty():
+		return
+	if game.hunt.get("heat", 0) >= game.data.rules.dive.heat_max and not (quiet(game) and near(game) and game.hunt.got + 1 >= game.data.tracking.need):
+		if quiet(game):
+			game.hunt = {}
+			game.events.append({"kind": "slipped_away"})
+		else:
+			game.events.append({"kind": "hunt_hot"})
+			_fight(game, game.hunt.you, [1, 0])
 		return
 	if quiet(game):
 		if near(game):
@@ -129,6 +146,7 @@ static func sweep(game) -> String:
 	if game.hunt.is_empty():
 		return "there is nothing to sweep for"
 	_step(game)
+	_warm(game, 2)
 	var hunt: Dictionary = game.hunt
 	hunt.seen = hunt.it.duplicate()
 	hunt.seen_turn = hunt.turn
@@ -151,6 +169,7 @@ static func listen(game) -> String:
 	if game.hunt.is_empty():
 		return "there is nothing to listen for"
 	_step(game)
+	_warm(game, 1)
 	game.hunt.way = game.hunt.heading.duplicate()
 	game.events.append({"kind": "hunt_heard"})
 	_after(game)
@@ -163,6 +182,7 @@ static func creep(game, way: Variant) -> String:
 	var dir: Array = Duel.DIRS[way]
 	game.hunt.you = [game.hunt.you[0] + dir[0], game.hunt.you[1] + dir[1]]
 	_step(game)
+	_warm(game, 1)
 	game.hunt.it = _within(game, game.hunt.it)
 	game.events.append({"kind": "hunt_crept"})
 	_after(game)

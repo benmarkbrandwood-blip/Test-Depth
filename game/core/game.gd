@@ -84,6 +84,7 @@ var career: Dictionary = {}       # {id, owed}: the line of work taken up on Com
 var times: Dictionary = {}        # warrant id -> how often it has been closed: the next is somebody else
 var picked: Dictionary = {}       # place -> the day it last gave up something scarce
 var glut: Dictionary = {}         # "place|find" -> the day one was last sold there
+var quotes: Dictionary = {}       # place -> what each good sold for when last seen there
 var trace: Dictionary = {}        # the ship being followed (core/tracking.gd)
 var served: Dictionary = {}       # warrant id -> the day it was closed
 var skill: Dictionary = {}        # person -> fights they have traded blows in and lived through
@@ -198,6 +199,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	times = {}
 	picked = {}
 	glut = {}
+	quotes = {}
 	career = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
@@ -622,6 +624,7 @@ func apply(action: Dictionary) -> String:
 
 # Today's cash and debt; a later action the same day overwrites it. The last 400 days are kept.
 func note_money() -> void:
+	Market.remember(self)
 	var owed := 0
 	for debt in debts.values():
 		owed += debt.owed

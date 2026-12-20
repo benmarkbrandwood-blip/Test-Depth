@@ -11,6 +11,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
+const HeatView = preload("res://ui/heat_view.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
@@ -294,6 +295,7 @@ static func hunt(ui, page: Node) -> void:
 		button.position = DuelScope.square(a.cell, Duel.width(ui.data))
 		button.size = Vector2.ONE * DuelScope.CELL
 		button.tooltip_text = "Surface here." + ("" if kind == "" else " If the guess is right, this %s." % ("destroys it" if kind == "destroy" else "knocks out its drive"))
+	_heat(ui, page, state)
 
 
 static func _way(dir: Array) -> String:
@@ -799,6 +801,7 @@ static func _helm(ui, page: Node) -> void:
 	if game.dive.has("drone") and game.dive.got:
 		_text(page, "The report is caught. Stay unfound until the end.")
 	_text(page, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
+	_heat(ui, page, game.dive)
 	for name in Dive.orders_now(game):
 		var order: Dictionary = rules.orders[name]
 		var span: Vector2i = Dive.range_of(game, name)
@@ -807,6 +810,13 @@ static func _helm(ui, page: Node) -> void:
 			{"type": "order", "order": name})
 	if Hunt.offered(game):
 		_chip(ui, _row(page), "Turn and hunt it: find it, then surface in front of it or behind", {"type": "hunt"})
+
+
+static func _heat(ui, page: Node, under: Dictionary) -> void:
+	var view := HeatView.new()
+	view.name = "Heat"
+	view.setup(Dive.trail(under), ui.data.rules.dive.heat_max)
+	page.add_child(view)
 
 
 # The Captain's own day: eating and sleeping pass the time, and are nothing more.
@@ -1219,8 +1229,10 @@ static func _market(ui, page: Node) -> void:
 		var usual_buy: int = Market.average(ui.data, good, "buy", ui.data.system_of(ui.game.port))
 		var usual_sell: int = Market.average(ui.data, good, "sell", ui.data.system_of(ui.game.port))
 		var mark: String = "  —  cheap here" if buying * 100 <= usual_buy * 95 else ("  —  sells well here" if selling * 100 >= usual_sell * 105 else "")
-		_text(page, "%s%s: buy %d, sell %d (usual: %d and %d), aboard %d%s%s" % [Words.good(ui.data, good), legal,
-			buying, selling, usual_buy, usual_sell, held, paid, mark])
+		var best: Dictionary = Market.best_seen(game, good)
+		var was: String = "" if best.is_empty() else "  —  was %d at %s" % [best.price, Words.port(ui.data, best.at)]
+		_text(page, "%s%s: buy %d, sell %d (usual: %d and %d), aboard %d%s%s%s" % [Words.good(ui.data, good), legal,
+			buying, selling, usual_buy, usual_sell, held, paid, mark, was])
 		var row := _row(page)
 		var buy: int = Market.can_buy(game, good)
 		var sell: int = Market.can_sell(game, good)

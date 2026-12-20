@@ -4251,5 +4251,53 @@
   "shift": 3,
   "prompt": "Realistic cinematic studio photograph, full body from head to boots, front view, standing, a slight East Asian person in their thirties with shoulder-length black hair tied back, completely plain unmarked charcoal flight jacket and trousers, no patches, no badges, quiet watchful face, plain grey background, no weapons, no lettering",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/brandt/front.webp",
+  "seed": 5150,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body, front view, plain grey background. A woman in her fifties with cropped iron-grey hair, a narrow lined face, tired calm eyes, upright posture, hands clasped behind her back. She wears a formal dark navy military dress uniform with a high closed collar, plain silver shoulder bars, dark trousers and polished black boots. No lettering, no badges with text, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/brandt-cover/front.webp",
+  "seed": 5150,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, full body, front view, plain grey background. A woman in her fifties with cropped iron-grey hair, a narrow lined face, tired calm eyes, relaxed posture, hands in her coat pockets. She wears worn civilian travelling clothes: a long faded brown canvas coat over a charcoal knit sweater, dull work trousers and scuffed boots, a plain dark scarf. No lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/brandt/face.webp",
+  "seed": 5150,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/people/brandt/front.webp",
+  "camera": {
+   "move_forward": 10
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/people/brandt-cover/face.webp",
+  "seed": 5150,
+  "width": 832,
+  "height": 1248,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/people/brandt-cover/front.webp",
+  "camera": {
+   "move_forward": 10
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
  }
 ]

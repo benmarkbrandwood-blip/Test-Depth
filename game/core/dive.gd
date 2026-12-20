@@ -23,6 +23,18 @@ static func start(game, intercept := false) -> void:
 		game.events.append({"kind": "hunter"})
 
 
+# The heat after each turn under, for the graph. Keys are "0", "1", ... in order.
+static func _record(under: Dictionary, heat: int) -> void:
+	var trail: Dictionary = under.get("trail", {})
+	trail[str(trail.size())] = heat
+	under["trail"] = trail
+
+
+static func trail(under: Dictionary) -> Array:
+	var kept: Dictionary = under.get("trail", {})
+	return range(kept.size()).map(func(i): return kept[str(i)])
+
+
 static func near_sun(data, a: String, b: String) -> bool:
 	return data.rules.sun_routes.any(func(pair): return a in pair and b in pair and a != b)
 
@@ -92,6 +104,7 @@ static func give(game, name: Variant) -> String:
 	var gain := _gain(order, swept, extra)
 	game.dive.search = maxi(0, game.dive.search + gain)
 	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat, swept))
+	_record(game.dive, game.dive.heat)
 	game.dive.turn += 1
 	if name == "active" or (name == "listen" and not game.dive.has("sun") and not Faults.has_effect(game, "array_weak")):
 		game.dive.known = 1

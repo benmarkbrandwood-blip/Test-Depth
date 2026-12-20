@@ -1,7 +1,7 @@
 # G28: fixes from the operator's play-through of 2026-12-20
 
 **Librarian type:** plan
-**Status:** 2026-12-20 batch A built; B to D not yet.
+**Status:** 2026-12-20 batches A and B built (save version 32); C and D not yet.
 
 ## A. Screens and faults (no save change)
 

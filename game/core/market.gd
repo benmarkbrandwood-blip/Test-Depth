@@ -50,6 +50,27 @@ static func is_open(game) -> bool:
 	return game.standing[game.data.ports[game.port].faction] > -2 or game.visit.has("black")
 
 
+# The Captain remembers what each market last paid.
+static func remember(game) -> void:
+	if not game.voyage.is_empty() or game.at != "" or not is_open(game):
+		return
+	var here := {}
+	for good in game.data.goods:
+		here[good] = price(game, good, "sell")
+	game.quotes[game.port] = here
+
+
+# The best of the last prices seen elsewhere: {"at": place, "price": n}, or {}.
+static func best_seen(game, good: String) -> Dictionary:
+	var best := {}
+	var places: Array = game.quotes.keys()
+	places.sort()      # a loaded game sorts its keys: the same answer either way
+	for place in places:
+		if place != game.port and game.quotes[place].get(good, 0) > best.get("price", 0):
+			best = {"at": place, "price": game.quotes[place][good]}
+	return best
+
+
 # Crates in the hold: the trade cargo and the job's cargo.
 static func used(game) -> int:
 	var n := 0
