@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 32
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices
+const VERSION := 33
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -65,6 +65,7 @@ static func to_text(game) -> String:
 		"glut": game.glut,
 		"quotes": game.quotes,
 		"career": game.career,
+		"dossier": game.dossier,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
 		"next_treat": game.next_treat,
@@ -194,6 +195,12 @@ static func from_text(text: String, data) -> Dictionary:
 	for key in ["times", "picked", "glut"]:
 		if not (state.get(key) is Dictionary and state[key].values().all(func(v): return v is int)):
 			return _refuse("the save file is damaged: " + key)
+	if state.version < 33:
+		state["dossier"] = {}
+	var dossier: Variant = state.get("dossier")
+	if not (dossier is Dictionary and (dossier.is_empty() or dossier.get("brief") is String and (dossier.brief == "" or data.dossier.leaders.has(dossier.brief))
+			and dossier.get("seen") is Array and dossier.seen.all(func(f): return f is Dictionary and data.dossier.ways.has(f.get("way")) and data.dossier.leaders.has(f.get("leader")) and _all_numbers(f, ["leader", "way"])))):
+		return _refuse("the save file is damaged: dossier")
 	if state.version < 29:
 		state["career"] = {}
 	var career: Variant = state.get("career")
@@ -266,7 +273,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 

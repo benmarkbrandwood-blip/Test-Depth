@@ -1,0 +1,27 @@
+{
+ "after_days": 8,
+ "brief": {
+  "leader": "orrey",
+  "lines": [
+   "\"I said I would want you, Captain. Governor Orrey holds the Tollhouse for the Concord.\"",
+   "\"Three of our people have dealt with Orrey. All three used nearly the same words afterwards, and none of them knew the others.\"",
+   "\"Do not approach. Go there, watch, and bring me one thing you can swear to.\""
+  ],
+  "filed": "Brandt reads it twice. \"Yes. That is the sort of thing. One is a story, Captain. I want to know whether it holds.\""
+ },
+ "leaders": {
+  "orrey": {"name": "Governor Orrey", "port": "tollhouse"}
+ },
+ "ways": {
+  "talk": {"label": "Ask about the governor in the bar", "source": "Talk in the bar", "cash": 80, "days": 0, "noticed": ""},
+  "seen": {"label": "Watch the governor from the dock", "source": "Seen with your own eyes", "cash": 0, "days": 1, "noticed": ""},
+  "heard": {"label": "Go under and listen to the governor's office", "source": "Picked up by the array", "cash": 0, "days": 1, "noticed": "consortium"}
+ },
+ "facts": {
+  "orrey": {
+   "talk": "A clerk says Orrey was told of a child crushed in the gate, asked how long the gate had been shut, and went back to lunch.",
+   "seen": "A man knelt to Orrey on the dock over a seized cargo. Orrey watched the man's mouth move, smiled a little late, and walked around him.",
+   "heard": "Orrey dictates the order to hold a fever ship outside the gate, then asks for the same soup as yesterday, in the same voice."
+  }
+ }
+}

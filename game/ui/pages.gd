@@ -21,6 +21,7 @@ const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
 const LaneView = preload("res://ui/lane_view.gd")
 const Notices = preload("res://core/notices.gd")
+const Dossier = preload("res://core/dossier.gd")
 const Career = preload("res://core/career.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Fight = preload("res://core/fight.gd")
@@ -584,8 +585,9 @@ static func _port(ui, page: Node) -> void:
 	if _busy(ui, page):
 		return
 	_career(ui, page)
+	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
-	if not Career.offered(game) and brandt_calls(game, offers):
+	if not Career.offered(game) and not Dossier.offered(game) and Dossier.leader(game).get("port", "") != game.port and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
@@ -733,6 +735,7 @@ static func _ship_state(ui, page: Node) -> void:
 static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
+	_file(ui, page)
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
@@ -1436,6 +1439,36 @@ static func _trace_in_hand(ui, page: Node) -> void:
 static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
 	var button := _button(row, words, ui.show_place.bind(port))
 	button.name = "OnMap" + port
+
+
+# The liaison's brief: to be taken where it is brought, and followed where its leader is.
+static func _brief(ui, page: Node) -> void:
+	var game = ui.game
+	var who: Dictionary = Dossier.leader(game)
+	var here: bool = who.get("port", "") == game.port
+	if not Dossier.offered(game) and not here:
+		return
+	_text(page, "Command's brief" if Dossier.offered(game) else "Watching %s" % who.name, true)
+	if Dossier.offered(game):
+		_liaison(ui, page, "face/brandt-cover", ui.data.dossier.brief.lines)
+	var row := _row(page)
+	for a in game.legal_actions():
+		if a.type in ["take_brief", "watch_leader"]:
+			_chip(ui, row, Words.action(game, a), a)
+
+
+# What has been asked for and seen, so that it can be read again.
+static func _file(ui, page: Node) -> void:
+	var game = ui.game
+	if game.dossier.is_empty():
+		return
+	_text(page, "Command's brief and the file", true)
+	var who: Dictionary = Dossier.leader(game)
+	if not who.is_empty():
+		_text(page, "Watch %s at %s. Brandt wants one thing you can swear to." % [who.name, Words.port(ui.data, who.port)])
+		_on_map(ui, _row(page), who.port, "Show on map")
+	for f in game.dossier.seen:
+		_text(page, "%s, day %d. %s: %s" % [ui.data.dossier.leaders[f.leader].name, f.day, ui.data.dossier.ways[f.way].source, ui.data.dossier.facts[f.leader][f.way]])
 
 
 # Work taken on in a bar, so it is not lost from sight. It is followed up in the bars.

@@ -45,6 +45,8 @@ static func wanted(game) -> Array:
 		else:
 			for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
 				out.append({"port": p, "text": "ship?", "colour": WORK})
+	if not game.dossier.is_empty() and game.dossier.brief != "":
+		out.append({"port": data.dossier.leaders[game.dossier.brief].port, "text": "watch", "colour": WORK})
 	for who in game.debts:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at.get(who, []):

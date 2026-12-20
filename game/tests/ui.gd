@@ -291,6 +291,30 @@ func mess() -> void:
 	check(spies.size() > 2 and lists.all(func(l): return l == lists[0] and l.size() == 9), "the list gives nothing away")
 
 
+# Command's brief: a chip to take it, a chip for each way of watching, and the file kept.
+func brief() -> void:
+	ui.start(3)
+	ui.game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	ui.game.watch = ui.data.dossier.after_days * ui.game.WATCHES_PER_DAY
+	var chip := find_chip({"type": "take_brief"})
+	check(chip != null and _on_screen(ui, "Command's brief"), "the brief is brought to the Dock page")
+	if chip == null:
+		return
+	chip.pressed.emit()
+	scan(ui)
+	ui.game.port = "tollhouse"
+	for way in ui.data.dossier.ways:
+		check(find_chip({"type": "watch_leader", "way": way}) != null, "a chip to watch: " + way)
+	scan(ui)
+	find_chip({"type": "watch_leader", "way": "talk"}).pressed.emit()
+	scan(ui)
+	ui.look_at("tab", "Jobs")
+	await process_frame
+	await process_frame
+	check(_on_screen(ui, "Command's brief and the file") and _on_screen(ui, "Talk in the bar"), "the sighting is in the file")
+	scan(ui)
+
+
 # The two bars are in proportion, and every part is also said in words.
 func finances() -> void:
 	ui.start(6)
@@ -1321,6 +1345,7 @@ func _run() -> void:
 	await screens()
 	await map_marks()
 	await mess()
+	await brief()
 	await finances()
 	await adrift()
 	await life()

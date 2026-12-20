@@ -18,6 +18,7 @@ const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
 const Career = preload("career.gd")
+const Dossier = preload("dossier.gd")
 const Tracking = preload("tracking.gd")
 const Fight = preload("fight.gd")
 const Faults = preload("faults.gd")
@@ -93,6 +94,7 @@ var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
 var pursuit: int = 0              # the hunters' interest; at the limit another comes
 var seen: Dictionary = {}         # port -> good -> what it paid when the ship was last there
+var dossier: Dictionary = {}      # {brief, seen}: what the liaison asked, and what has been seen for the file
 var chapter: Dictionary = {}      # set once the spy has been put off: that chapter is closed, the game goes on
 var dive: Dictionary = {}         # set while a hunter is overhead: {turn, search, heat, offset, known}
 var dive_in: int = 0              # journeys until the hunter; 0 once it has come
@@ -201,6 +203,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	glut = {}
 	quotes = {}
 	career = {}
+	dossier = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
@@ -368,6 +371,11 @@ func _moves() -> Array:
 			out.append({"type": "ask_around"})
 		if Bounty.can_confront(self):
 			out.append({"type": "seize"})
+	if Dossier.offered(self):
+		out.append({"type": "take_brief"})
+	for way in data.dossier.ways:
+		if Dossier.can_watch(self, way):
+			out.append({"type": "watch_leader", "way": way})
 	for kind in Career.KINDS:
 		if Career.can_take(self, kind):
 			out.append({"type": "take_career", "career": kind})
@@ -538,6 +546,10 @@ func apply(action: Dictionary) -> String:
 			why = Tracking.report(self)
 		"send_command":
 			why = Tracking.tell_command(self)
+		"take_brief":
+			why = Dossier.take(self)
+		"watch_leader":
+			why = Dossier.watch(self, action.get("way"))
 		"take_career":
 			why = Career.take(self, action.get("career"))
 		"report_warrant":

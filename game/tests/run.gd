@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_dossier()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -253,10 +254,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v32.json")
-	check(Save.to_text(game) == golden, "saving matches the version 32 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v33.json")
+	check(Save.to_text(game) == golden, "saving matches the version 33 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 32 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 33 file loads and saves unchanged")
+	var v32: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v32.json"), data)     # before the file on the leaders
+	check(v32.game != null and v32.game.dossier.is_empty() and _no_ledger(Save.to_text(v32.game)) == _no_ledger(golden), "a version 32 save still loads")
 	var v31: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v31.json"), data)     # before prices were remembered
 	check(v31.game != null and v31.game.quotes.is_empty() and _no_ledger(Save.to_text(v31.game)) == _no_ledger(golden), "a version 31 save still loads")
 	var v30: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v30.json"), data)     # before tracking
@@ -1250,6 +1253,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("mercs")
 	state.erase("skill")
 	state.erase("warrant")
+	state.erase("dossier")
 	state.erase("prisoner")
 	state.erase("served")
 	state.erase("career")
@@ -2668,6 +2672,29 @@ func test_repair_advice() -> void:
 	game.chapter = _closed()
 	game.port = "citadel"
 	check(Words.repair_advice(game).contains("by way of"), "and the way there from far off")
+
+
+func test_dossier() -> void:
+	var game = fresh()
+	check(not game.legal_actions().has({"type": "take_brief"}), "no brief before the spy chapter closes")
+	game.chapter = _closed()
+	check(not game.legal_actions().has({"type": "take_brief"}), "nor straight after it")
+	game.watch = data.dossier.after_days * game.WATCHES_PER_DAY
+	check(game.apply({"type": "take_brief"}) == "" and game.apply({"type": "take_brief"}) != "", "taken once, with no career")
+	check(game.apply({"type": "watch_leader", "way": "seen"}) != "", "only where the governor is")
+	var text: String = Save.to_text(game)
+	for way in data.dossier.ways:
+		var at = Save.from_text(text, data).game
+		at.port = "tollhouse"
+		at.visit = at.new_visit()
+		var how: Dictionary = data.dossier.ways[way]
+		var cash: int = at.cash
+		check(at.apply({"type": "watch_leader", "way": way}) == "", "watched: " + way)
+		check(at.cash == cash - how.cash and at.kept_in_port() == (how.days > 0), "at its price: " + way)
+		check(at.notoriety.consortium == int(how.noticed != ""), "noticed only when listening: " + way)
+		check(at.dossier.brief == "" and at.dossier.seen.size() == 1, "filed: " + way)
+		var back = Save.from_text(Save.to_text(at), data)
+		check(back.error == "" and back.game.dossier.seen[0].way == way, "and kept in a save: " + back.error)
 
 
 func test_career() -> void:

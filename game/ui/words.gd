@@ -214,6 +214,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Tell your client"
 		"send_command":
 			return "Send it to Haldmark Command"
+		"take_brief":
+			return "Take the brief"
+		"watch_leader":
+			return data.dossier.ways[a.way].label + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
 		"take_career":
 			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":
@@ -557,6 +561,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
 		"salvaged_lab":
 			return "The laboratory is winched aboard and bolted into the bay."
+		"brief_taken":
+			return "You take Brandt's brief. It is on the Jobs tab."
+		"sighting":
+			return "%s\n\n%s" % [data.dossier.facts[e.leader][e.way], data.dossier.brief.filed]
 		"trace_taken":
 			return "You take the work of following the %s." % ship(data, e.trace)
 		"ship_sighted":
