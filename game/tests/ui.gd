@@ -311,7 +311,7 @@ func brief() -> void:
 	ui.look_at("tab", "Jobs")
 	await process_frame
 	await process_frame
-	check(_on_screen(ui, "Command's brief and the file") and _on_screen(ui, "Talk in the bar"), "the sighting is in the file")
+	check(_on_screen(ui, "Command's brief and the file") and _on_screen(ui, "Talk among the gate clerks"), "the sighting is in the file")
 	scan(ui)
 
 

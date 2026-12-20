@@ -564,7 +564,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"brief_taken":
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
-			return "%s\n\n%s" % [data.dossier.facts[e.leader][e.way], data.dossier.brief.filed]
+			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
 		"trace_taken":
 			return "You take the work of following the %s." % ship(data, e.trace)
 		"ship_sighted":

@@ -2682,6 +2682,17 @@ func test_dossier() -> void:
 	game.watch = data.dossier.after_days * game.WATCHES_PER_DAY
 	check(game.apply({"type": "take_brief"}) == "" and game.apply({"type": "take_brief"}) != "", "taken once, with no career")
 	check(game.apply({"type": "watch_leader", "way": "seen"}) != "", "only where the governor is")
+	var flown = Save.from_text(Save.to_text(game), data).game
+	flown.cash = 100000
+	for stop in ["kilnholm", "tollhouse"]:
+		var hop: Array = flown.legal_actions().filter(func(a): return a.type == "travel" and a.to == stop and not a.get("dark", false))
+		check(not hop.is_empty() and flown.apply(hop[0]) == "", "the lane runs to " + stop)
+		for n in 60:
+			if flown.port == stop and flown.voyage.is_empty():
+				break
+			var waits: Array = flown.legal_actions().filter(func(a): return a.type in ["wait", "order"])
+			flown.apply({"type": "wait", "watches": 1} if waits.is_empty() else waits[0])
+	check(flown.port == "tollhouse" and flown.legal_actions().has({"type": "watch_leader", "way": "seen"}), "and the governor can be watched on arriving: at " + flown.port)
 	var text: String = Save.to_text(game)
 	for way in data.dossier.ways:
 		var at = Save.from_text(text, data).game

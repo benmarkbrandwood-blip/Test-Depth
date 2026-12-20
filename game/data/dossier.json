@@ -13,7 +13,7 @@
   "orrey": {"name": "Governor Orrey", "port": "tollhouse"}
  },
  "ways": {
-  "talk": {"label": "Ask about the governor in the bar", "source": "Talk in the bar", "cash": 80, "days": 0, "noticed": ""},
+  "talk": {"label": "Ask the gate clerks about the governor", "source": "Talk among the gate clerks", "cash": 80, "days": 0, "noticed": ""},
   "seen": {"label": "Watch the governor from the dock", "source": "Seen with your own eyes", "cash": 0, "days": 1, "noticed": ""},
   "heard": {"label": "Go under and listen to the governor's office", "source": "Picked up by the array", "cash": 0, "days": 1, "noticed": "consortium"}
  },

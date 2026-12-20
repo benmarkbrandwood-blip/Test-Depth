@@ -14,7 +14,7 @@
 ## Step 1
 - **Trigger:** the spy chapter is closed and 8 days have passed. A career is not needed. In any port, Brandt brings the brief to the Dock page.
 - **Brief:** watch Governor Orrey of the Tollhouse (Vossen's Gap, Arc Concord).
-- **At the Tollhouse, one way of watching:** ask in the bar (80 cr; heard talk), watch from the dock (a day; seen), or listen from under (a day, and the Concord notices; picked up). Each gives a different fact of the same conduct.
+- **At the Tollhouse, one way of watching:** ask among the gate clerks (80 cr; talk; the gate has no bar), watch from the dock (a day; seen), or listen from under (a day, and the Concord notices; picked up). Each gives a different fact of the same conduct.
 - **Kept:** the fact goes in **the file** on the Jobs tab, with where it came from. Step 3 needs two kinds of source.
 - **No deadline, no failure.** No word of parasites or demons.
 - **Code:** `core/dossier.gd`, `data/dossier.json`, a saved field `dossier`, save version 33 (older saves start with none).
