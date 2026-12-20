@@ -298,7 +298,7 @@ func _moves() -> Array:
 	for who in data.rules.sharks:
 		if not debts.has(who):
 			out.append({"type": "borrow", "shark": who})
-		elif cash >= debts[who].owed and Money.paid_here(self, who):
+		elif cash >= debts[who].owed:
 			out.append({"type": "repay", "shark": who})
 	if not debts.is_empty() and visit.rolled == 0:
 		out.append({"type": "rollover"})

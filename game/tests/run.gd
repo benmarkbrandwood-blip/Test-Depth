@@ -1933,12 +1933,8 @@ func test_repay_places() -> void:
 			var game = fresh()
 			game.apply({"type": "borrow", "shark": who})
 			game.port = place
-			var here: bool = place in data.rules.repay_at[who]
-			check(game.legal_actions().has({"type": "repay", "shark": who}) == here, "%s offered at %s: %s" % [who, place, here])
-			check((game.apply({"type": "repay", "shark": who}) == "") == here, "%s paid at %s: %s" % [who, place, here])
-	var lone = fresh()                              # borrowing and rolling over work anywhere
-	lone.port = "sanctum"
-	check(lone.apply({"type": "borrow", "shark": "dace"}) == "" and lone.apply({"type": "rollover"}) == "", "anywhere")
+			check(game.legal_actions().has({"type": "repay", "shark": who}), "%s offered at %s" % [who, place])
+			check(game.apply({"type": "repay", "shark": who}) == "", "%s paid at %s" % [who, place])
 
 
 func test_wound_and_choice() -> void:

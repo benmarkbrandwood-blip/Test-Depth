@@ -6,7 +6,6 @@ signal picked(port: String)
 const Jobs = preload("res://core/jobs.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
-const DEBT := Color(0.95, 0.3, 0.3)
 const CENTRE := Vector2(310, 210)      # lanes leave the map away from this point
 const REACH := 90.0                   # how far off a lane's stub sits from its head
 const FAN := 0.75                     # the angle between two lanes from one head
@@ -23,16 +22,12 @@ func _init() -> void:
 	back = load("res://art/pic/backdrops/galaxy.webp")
 
 
-# What to flag: {port, text, colour}. The job where it is going; each debt wherever it can be paid.
+# What to flag: {port, text, colour}. The job where it is going.
 func marks() -> Array:
 	var out: Array = []
 	if not game.job.is_empty():
 		var left: int = Jobs.last_day(game) - game.day()
 		out.append({"port": data.jobs[game.job.id].to_port, "text": "job %dd" % left, "colour": JOB})
-	for who in game.debts:
-		var left: int = game.debts[who].due - game.day()
-		for port in data.rules.repay_at[who]:
-			out.append({"port": port, "text": "%s %dd" % [who.capitalize(), left], "colour": DEBT})
 	var mine := system()
 	var shown: Array = []
 	for m in out:

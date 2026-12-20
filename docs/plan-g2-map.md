@@ -23,3 +23,5 @@ Missed payments rise by about a third (easy 1,550 to 2,173). **Forfeits have no 
 
 ## Results
 Built 2026-12-14; full tests pass. Saves from before this step (version 6) no longer load.
+
+**Repayment places (operator, 2026-12-20):** both lenders are now paid from anywhere the ship lies. This replaces the set places from G2.

@@ -1034,11 +1034,11 @@ static func _map(ui, page: Node) -> void:
 	_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
 	page.add_child(view)
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where the job in hand goes. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
+	_text(page, "White: your ship. Orange: where the job in hand goes. A yellow sun marks a way that passes close to one.")
 	if not game.job.is_empty():
 		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
-		_text(page, "%s: %d cr by day %d, paid at %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, Words.places(ui.data, ui.data.rules.repay_at[who])])
+		_text(page, "%s: %d cr by day %d, paid from anywhere." % [Words.shark(who), game.debts[who].owed, game.debts[who].due])
 
 
 static func _course(ui, page: Node) -> void:
@@ -1257,13 +1257,13 @@ static func _money(ui, page: Node) -> void:
 		var line := HBoxContainer.new()
 		page.add_child(line)
 		_picture(line, "face/" + who, 120, 80)
-		_text(line, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
+		_text(line, row_text + " Takes payment from anywhere.")
 		if not trading:
 			continue
 		var row := _row(page)
 		if not game.debts.has(who):
 			_chip(ui, row, "Borrow", {"type": "borrow", "shark": who})
-		elif game.cash >= game.debts[who].owed and Money.paid_here(game, who):
+		elif game.cash >= game.debts[who].owed:
 			_chip(ui, row, "Repay: leaves %d cr; cheapest journey %d cr" % [game.cash - game.debts[who].owed, cheapest], {"type": "repay", "shark": who})
 	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:

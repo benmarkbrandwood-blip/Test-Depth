@@ -239,9 +239,6 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	var buyers: Array = data.ports.keys().filter(func(p): return data.expeditions.kinds.botanical.buyers.has(data.ports[p].kind))
 	var gardens: Array = ["verge", "canopy"].filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
-	for who in game.debts:       # the lenders are far off: go back once a debt can be cleared, with the fare to spare
-		if game.cash >= game.debts[who].owed + 600:
-			goal = data.rules.repay_at[who]
 	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
 

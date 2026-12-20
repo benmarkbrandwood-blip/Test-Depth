@@ -312,8 +312,6 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			var lenders: Array = data.rules.sharks.filter(func(s): return _has(said, s))
 			if lenders.is_empty():
 				lenders = data.rules.sharks.filter(func(s): return game.debts.has(s) == (word == "repay"))
-			if word == "repay":
-				lenders = lenders.filter(func(s): return Money.paid_here(game, s))
 			return lenders.map(func(s): return {"type": word, "shark": s})
 		"rollover", "treat":
 			return [{"type": word}]
