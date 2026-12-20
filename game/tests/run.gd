@@ -1425,6 +1425,23 @@ func test_specialist_buyers() -> void:
 	check(Expedition.price(game, "mosswort", "tested") == Expedition.item(data, "mosswort").value * rate / 100, "and the going rate for a common one")
 	game.port = "gaslight"
 	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.buyers["pleasure city"].tested / 100, "a buyer with no such firm pays the going rate")
+	game.port = "rafe"
+	check(Expedition.price(game, "stillbloom", "tested") == 0, "an uncertified laboratory sells nowhere else")
+	game.pods.append("lab")
+	game.port = "seedvault"
+	game.finds = {"stillbloom": {"raw": 0, "tested": 9}}
+	for visit in data.expeditions.kinds.botanical.premium.certify:
+		check(not Expedition.certified(game), "not certified yet")
+		game.visit.sold = {}
+		check(game.apply({"type": "sell_finds", "item": "stillbloom", "which": "tested"}) == "", "sold to a firm")
+		game.finds = {"stillbloom": {"raw": 0, "tested": 9}}
+	check(Expedition.certified(game) and game.events.any(func(e): return e.kind == "certified"), "dealings with the firms certify the laboratory")
+	game.port = "rafe"
+	game.visit.sold = {}
+	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.premium.agent / 100 * data.expeditions.kinds.botanical.premium.pay.rare / 100 and Expedition.buys_here(game), "then their agents take rare plants at any market")
+	check(Expedition.price(game, "mosswort", "tested") == 0 and Expedition.price(game, "stillbloom", "raw") == 0, "but not common or untested ones")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and Expedition.certified(loaded.game), "the certificate is saved")
 
 
 func test_fight() -> void:

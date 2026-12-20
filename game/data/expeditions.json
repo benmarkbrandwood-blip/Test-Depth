@@ -96,6 +96,7 @@
    ],
    "premium": {
     "places": ["research station", "marine laboratory", "capital city", "embassy city", "Foundry world", "foundry works", "Haldmark naval yard", "Haldmark deep yard"],
+    "certify": 3, "agent": 250,
     "pay": {"fine": 300, "rare": 800}
    },
    "buyers": {

@@ -160,11 +160,24 @@ static func price(game, id: String, which: String) -> int:
 	var premium: Dictionary = game.data.expeditions.kinds[kind].get("premium", {})     # specialist firms pay what it takes for the scarce ones
 	if game.data.ports[game.port].kind in premium.get("places", []):
 		paid = paid * int(premium.pay.get(tier(game.data, id), 100)) / 100
+	if which == "tested" and agents_buy(game, id):     # their agents, anywhere there is a market
+		paid = maxi(paid, int(premium.agent) * item(game.data, id).value / 100 * int(premium.pay[tier(game.data, id)]) / 100)
 	return paid
 
 
+# Specialist firms certify a laboratory they have dealt with often enough; the scarce plants it names sell anywhere.
+static func certified(game) -> bool:
+	return Pods.has(game, "lab") and game.lab_deal.get("firm", 0) >= game.data.expeditions.kinds.botanical.premium.certify
+
+
+static func agents_buy(game, id: String) -> bool:
+	var premium: Dictionary = game.data.expeditions.kinds[kind_of_item(game.data, id)].get("premium", {})
+	return premium.has("agent") and premium.pay.has(tier(game.data, id)) and certified(game) and Market.is_open(game)
+
+
 static func buys_here(game) -> bool:
-	return game.data.expeditions.kinds.values().any(func(k): return k.buyers.has(game.data.ports[game.port].kind))
+	return game.data.expeditions.kinds.values().any(func(k): return k.buyers.has(game.data.ports[game.port].kind)) \
+		or game.finds.keys().any(func(id): return game.finds[id].tested > 0 and agents_buy(game, id))
 
 
 static func can_sell(game, id: String, which: String) -> int:
@@ -185,11 +198,20 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		game.visit.sold["find_counted"] = 1
 		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
 	game.finds[id][which] -= n
+	var premium: Dictionary = game.data.expeditions.kinds[kind_of_item(game.data, id)].get("premium", {})
+	var new_paper := false
+	if game.data.ports[game.port].kind in premium.get("places", []) and not game.visit.sold.has("find_firm"):
+		game.visit.sold["find_firm"] = 1          # one more visit's dealing with a specialist firm
+		var was := certified(game)
+		game.lab_deal["firm"] = game.lab_deal.get("firm", 0) + 1
+		new_paper = certified(game) and not was
 	if game.finds[id].raw + game.finds[id].tested == 0:
 		game.finds.erase(id)
 	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
 	game.known[id] = tier(game.data, id)
 	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid})
+	if new_paper:
+		game.events.append({"kind": "certified"})
 	return ""
 
 

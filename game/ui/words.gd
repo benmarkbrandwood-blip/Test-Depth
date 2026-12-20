@@ -400,6 +400,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.faults[e.fault].text.repaired
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
+		"certified":
+			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
 		"brought":
 			return ("%s comes along." if e.coming else "%s stays aboard.") % crew(data, e.who).capitalize()
 		"fight_start":

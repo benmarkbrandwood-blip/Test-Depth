@@ -118,3 +118,11 @@ Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five pl
 ## Made to work (operator, 2026-12-20)
 
 Rare plants are bought for whatever they cost by medical, technology and gene-splicing firms: at research stations, the marine laboratory, capital and embassy cities, Foundry and Haldmark works, a "fine" plant fetches three times the going rate and a "rare" one eight times. Rich finds are commoner (Verge 25%, Canopy 50%). Both lenders can now be repaid from anywhere. Bot, botanist only, 100 games: about -1,000 cr at day 30, +12,000 at day 60, +27,100 at day 90 (job bot: +2,600, +7,200, +11,900). The first month is still lean.
+
+## Certification, 2026-12-20 (operator)
+
+"If the lab certifies the plant as a required or rare botanical, it can be sold at any market ... After doing several jobs with them, they certify your lab."
+
+- Three visits selling to a specialist firm certify the laboratory (`lab_deal.firm`; `certify` in `expeditions.json`).
+- From then on tested **fine** and **rare** plants sell at any open market, at the research station's rate times the specialist premium (`agent` 250). Common and untested plants still need a buyer.
+- Bot, 100 games, sandbox: median net worth about -1,000 cr at day 30, +12,000 at day 60, +26,000 at day 90. The lean first month is unchanged: certification comes after it.
