@@ -11,6 +11,11 @@
 - **Their fate:** given to Brandt, or set down to hide. The chapter closes; the console says Attention has noticed.
 - **Code:** `core/passenger.gd`, `data/passenger.json`, saved fields `passenger` and `extra_bay`.
 
+## Since
+- A tracker's rig, still owed on, took a bay chapter 4 needs. While Brandt is asking, the yard will take it off (nothing paid back, the debt stands) and refit it for the yard's time only.
+- No test player reaches this chapter: they never open a bay or change pods. The fixed tests stand in.
+- The assay no longer speaks of the player's own contracts, which were private quarrels.
+
 ## Choices to check (made overnight)
 - All four leaders are hosts. Rolling which leaders are hosts, different each game, is not built: everything gathered so far shows the same conduct in all four.
 - Taking someone has a cost and no risk. A fight like the bar fights could replace it.

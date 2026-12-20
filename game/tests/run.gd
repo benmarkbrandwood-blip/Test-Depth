@@ -90,6 +90,7 @@ func _init() -> void:
 		test_conduct_close()
 		test_waking()
 		test_passenger()
+		test_passenger_tracker()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -2880,6 +2881,33 @@ func test_passenger() -> void:
 		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
+
+
+func test_passenger_tracker() -> void:
+	var game = fresh()
+	game.chapter = _closed()
+	check(game.apply({"type": "take_career", "career": "tracking"}) == "" and "antenna" in game.pods and game.career.owed > 0, "a tracker, rig on payments")
+	game.port = "kilnholm"
+	game.visit = game.new_visit()
+	game.voyage = {}
+	game.cash = 60000
+	game.dossier = {"brief": "", "seen": [], "closed": 0, "orders": 0}
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	check(not game.legal_actions().has({"type": "unfit", "pod": "antenna"}), "the rig is held until Brandt asks")
+	game.passenger = {"asked": 0}
+	var owed: int = game.career.owed
+	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "unfit", "pod": "antenna"}, {"type": "fit", "pod": "lab"}]:
+		game.voyage = {}
+		var cash: int = game.cash
+		check(game.apply(step) == "", "a tracker can make room: %s" % [step])
+		if step.type == "unfit":
+			check(game.cash <= cash and game.career.owed == owed, "no money back for an unpaid rig, and the debt stands")
+	game.passenger["done"] = 0
+	game.voyage = {}
+	check(game.apply({"type": "unfit", "pod": "brig"}) == "", "the brig can come off again")
+	game.voyage = {}
+	var before: int = game.cash
+	check(game.apply({"type": "fit", "pod": "antenna"}) == "" and before - game.cash < data.pods.antenna.cost, "and the rig goes back for the yard's time only")
 
 
 func test_career() -> void:

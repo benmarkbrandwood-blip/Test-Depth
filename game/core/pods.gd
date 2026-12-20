@@ -36,6 +36,15 @@ static func yard_offers(game, id: String) -> bool:
 	return pod.offered and game.voyage.is_empty() and game.port in pod.yards
 
 
+# While Command wants someone brought in alive, the yard will store a rig not yet paid for and put it back.
+static func stowable(game) -> bool:
+	return game.passenger.has("asked") and not game.passenger.has("done")
+
+
+static func price(game, id: String) -> int:
+	return 0 if id == "antenna" and game.career.get("id", "") == "tracking" and game.career.get("owed", 0) > 0 else game.data.pods[id].cost
+
+
 static func bays(game) -> int:
 	return game.data.rules.bays + game.extra_bay
 
@@ -50,7 +59,7 @@ static func can_fit(game, id: String) -> String:
 		return "that pod is already fitted"
 	if bays_used(game) + pod.bays > bays(game):
 		return "no free bay"
-	if game.cash < pod.cost:
+	if game.cash < price(game, id):
 		return "not enough cash"
 	return ""
 
@@ -62,7 +71,7 @@ static func fit(game, id: Variant) -> String:
 	if why != "":
 		return why
 	var pod: Dictionary = game.data.pods[id]
-	Money.pay(game, pod.cost + pod.days * Money.wage(game))
+	Money.pay(game, price(game, id) + pod.days * Money.wage(game))
 	game.pods.append(id)
 	game.lay_up(pod.days)
 	game.events.append({"kind": "fitted", "pod": id})
@@ -90,7 +99,8 @@ static func can_unfit(game, id: String) -> String:
 		return "there is someone aboard who needs it"
 	if id == "lab" and game.lab_deal.owed > 0:
 		return "the laboratory is not paid for"
-	if id in ["brig", "antenna"] and game.career.get("owed", 0) > 0:
+	var theirs: String = {"tracking": "antenna", "bounty": "brig", "kidnap": "brig"}.get(game.career.get("id", ""), "")      # what Command fitted on payments
+	if id == theirs and game.career.get("owed", 0) > 0 and not (id == "antenna" and stowable(game)):
 		return "it is not paid for"
 	if not (game.port in game.data.pods[id].yards and game.at == "") and not is_return_place(game, id):
 		return "this yard does not take that off"
@@ -119,7 +129,7 @@ static func unfit(game, id: Variant) -> String:
 			game.cash += refund(game, id)
 			game.change_standing({"haldmark": -game.data.rules.pod_sale_standing}, true)
 			game.events.append({"kind": "sold_lent", "pod": id})
-	else:
+	elif price(game, id) > 0:      # nothing comes back for a rig still owed on
 		game.cash += refund(game, id)
 	Money.pay(game, _unfit_days(pod) * Money.wage(game))
 	game.lay_up(_unfit_days(pod))

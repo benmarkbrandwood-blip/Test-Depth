@@ -4,6 +4,7 @@ extends RefCounted
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
+const Pods = preload("res://core/pods.gd")
 
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -278,7 +279,7 @@ static func action(game, a: Dictionary) -> String:
 			var n: int = Expedition.can_sell(game, a.item, a.which)
 			return "Sell %d %s %s (%d cr)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which)]
 		"fit":
-			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost, data.pods[a.pod].days]
+			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), Pods.price(game, a.pod), data.pods[a.pod].days]
 		"unfit":
 			if a.pod in game.loaned:
 				var name: String = data.pods[a.pod].name.to_lower()
