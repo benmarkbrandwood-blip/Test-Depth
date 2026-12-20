@@ -588,6 +588,8 @@ static func _port(ui, page: Node) -> void:
 	if not Career.offered(game) and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
+	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
+		_samples(ui, page)        # planetside from the dock too; the market has it as well
 	_text(page, "Jobs on offer", true)
 	offers.sort_custom(func(a, b): return commands(data, a) and not commands(data, b))      # Command's first
 	if offers.is_empty():
@@ -624,6 +626,8 @@ static func _port(ui, page: Node) -> void:
 static func _faults(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
+	if not Faults.active_ids(game).is_empty():
+		_text(page, Words.repair_advice(game))
 	for id in data.faults:
 		var state: Dictionary = game.faults[id]
 		if not (state.broken or state.patched):
@@ -1654,7 +1658,8 @@ static func _ship(ui, page: Node) -> void:
 	_text(page, "The Siebenschlaefer", true)
 	_ship_state(ui, page)
 	if not Faults.active_ids(game).is_empty():
-		_text(page, "Repairs: your crew can patch from the Dock page (scroll down, under the jobs). A full repair is done at the %s shipyard." % Words.port(data, data.rules.repair_port))
+		_text(page, "Repairs: your crew can patch from the Dock page (scroll down, under the jobs).")
+		_text(page, Words.repair_advice(game))
 		_button(_row(page), "Go to the Dock page", ui.look_at.bind("tab", "Dock")).name = "ToRepairs"
 	var row := _row(page)
 	for room in data.rooms:

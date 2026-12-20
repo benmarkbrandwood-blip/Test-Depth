@@ -154,6 +154,7 @@ func act(action: Dictionary) -> void:
 	var from: String = game.port
 	var had: String = game.job.get("id", "")
 	done = {}
+	var sound_before: Array = data.faults.keys().filter(func(id): return game.faults[id].broken)
 	var why: String = game.apply(action)
 	if why != "":
 		message = "Not possible: %s." % why
@@ -172,6 +173,8 @@ func act(action: Dictionary) -> void:
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
 			if lines[i] in lines.slice(0, i):
 				lines.remove_at(i)
+		if data.faults.keys().any(func(id): return game.faults[id].broken and not id in sound_before):
+			lines.append(Words.repair_advice(game))
 		if action.type == "wait" and game.day() > day and game.dive.is_empty() and remark() != "":
 			lines.append(remark())
 		var how: String = "" if game.ending.is_empty() else ": " + game.ending.outcome

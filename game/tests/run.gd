@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_repair_advice()
 		test_liaison()
 		test_maps()
 		test_prices_and_heat()
@@ -2655,6 +2656,18 @@ func test_liaison() -> void:
 	check(Pages.brandt_calls(game, [{"from_port": "bulwark"}]), "and wherever Command has work")
 	for face in ["face/brandt", "face/brandt-cover"]:
 		check(Pages.art(face) != null, "her picture " + face)
+
+
+func test_repair_advice() -> void:
+	var Words = load("res://ui/words.gd")
+	var game = fresh()
+	game.port = "haven"
+	check(Words.repair_advice(game).contains("Kilnholm, 2 days from Haven"), "the crew say where to go: " + Words.repair_advice(game))
+	game.port = "kilnholm"
+	check(Words.repair_advice(game).contains("yard here"), "or that it can be done here")
+	game.chapter = _closed()
+	game.port = "citadel"
+	check(Words.repair_advice(game).contains("by way of"), "and the way there from far off")
 
 
 func test_career() -> void:

@@ -1,12 +1,28 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Routes = preload("res://core/routes.gd")
+
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Expedition = preload("res://core/expedition.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Ledger House"}
+
+
+# Where the crew would have the ship put right for good: the yard, and how far it is.
+static func repair_advice(game) -> String:
+	var yard: String = game.data.rules.repair_port
+	if game.port == yard and game.voyage.is_empty():
+		return "The crew: \"The yard here can put it right for good. It is on the Shipyard tab.\""
+	var name: String = port(game.data, yard)
+	var path: Array = [yard] if game.data.linked(game.port, yard) else Routes.plan(game, yard)
+	if path.is_empty():
+		return "The crew: \"A full repair needs the yard at %s, when we can get there.\"" % name
+	var days: int = Routes.summary(game, path).days
+	var way: String = "" if path.size() == 1 else ", by way of %s" % port(game.data, path[0])
+	return "The crew: \"A full repair needs the yard at %s, %d day%s from %s%s.\"" % [name, days, "" if days == 1 else "s", port(game.data, game.port), way]
 
 
 static func days(n: int) -> String:
