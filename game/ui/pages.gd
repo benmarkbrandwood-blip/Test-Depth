@@ -16,6 +16,7 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
 const Comms = preload("res://core/comms.gd")
 const Pods = preload("res://core/pods.gd")
@@ -612,6 +613,7 @@ static func _port(ui, page: Node) -> void:
 		return
 	_waking(ui, page)
 	_passenger(ui, page)
+	_courier(ui, page)
 	_moons(ui, page)
 	_career(ui, page)
 	_brief(ui, page)
@@ -1325,6 +1327,7 @@ static func _selected(ui, page: Node) -> void:
 			"contraband": "There are goods aboard that an inspector would seize. A ship that runs silent to %s is not inspected.",
 			"taking": "Someone worth taking is kept at %s, behind guards. Nobody can be taken from a ship that docks in the light; run silent and come in unseen.",
 			"blockade": "Haldmark's warships hold the way to %s. Only a ship that runs silent gets through.",
+			"choir": "The Choir takes relics at the lock of any place in Choir's Vigil. A ship that runs silent to %s keeps what it carries.",
 			"": "There is nothing to hide at %s. Running silent there would upset the crew and draw hunters."}
 		_text(page, (told[reason] % Words.port(ui.data, to)) + " The approach is a dive; being found on the way loses the chance.")
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
@@ -1527,6 +1530,17 @@ static func _waking(ui, page: Node) -> void:
 	for a in game.legal_actions():
 		if a.type == "waking":
 			_chip(ui, row, Words.action(game, a), a)
+
+
+# Command's errand to the Choir: the offer, and a line while it is carried.
+static func _courier(ui, page: Node) -> void:
+	var game = ui.game
+	if Choir.can_ask(game):
+		_text(page, "A package for the Choir", true)
+		_liaison(ui, page, "face/brandt-cover", ui.data.choir.ask)
+		_chip(ui, _row(page), "Take Command's package to Cantor", {"type": "take_courier"})
+	elif not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
+		_text(page, "Command's package is in the hold, for Cantor in Choir's Vigil. The Choir takes relics at the lock unless the ship comes in unseen.")
 
 
 # Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.

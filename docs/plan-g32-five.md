@@ -19,8 +19,11 @@ Chapter 4's raid (silent arrival and a guard fight), the blockade on Haldmark, t
 ## Built (second pass, 2026-12-21)
 The four trials, counted from events already in the game, shown on the Dock page under "The Moons", with the ship's hints for each. A saved-game maker for the Hollow page: `game/tests/make_hollow_save.gd`.
 
+## Built (third pass, 2026-12-21)
+The relic law in Choir's Vigil and Command's errand to Cantor (`game/core/choir.gd`, `game/data/choir.json`).
+
 ## Still to build
-The Choir chain and liturgy phrase, relics unlawful at Choir-held places, the gifts' effects, chapters 6 and 7 (the harmonic and the ending).
+The rest of the Choir chain (the phrase is heard once, in the errand, and is not yet used), the gifts' effects, chapters 6 and 7 (the harmonic and the ending).
 
 ## Build order (original)
 1. Moon chatter (bars, ship talk, cargo rumours) from chapter 2.

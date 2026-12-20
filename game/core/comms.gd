@@ -6,6 +6,7 @@ const Dossier = preload("dossier.gd")
 const Passenger = preload("passenger.gd")
 const Pods = preload("pods.gd")
 const Moons = preload("moons.gd")
+const Choir = preload("choir.gd")
 
 
 # The ship's own words for the things that happened in one action.
@@ -50,6 +51,8 @@ static func hint(game) -> Dictionary:
 	if Passenger.done(game):
 		if game.moons.is_empty():
 			return {}
+		if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
+			return {"call": "courier", "args": [], "place": data.choir.place}
 		if Moons.met(game, "hollow"):
 			var id := Moons.active(game)
 			if id == "":

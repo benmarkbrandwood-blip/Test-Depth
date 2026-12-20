@@ -49,7 +49,8 @@ The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time
 
 - The five can be as far apart as the map allows. The player is never made to cross the map without reason.
 - **Chatter starts before any visit is needed**, from chapter 2 on: bar gossip, a line in the ship's talk, cargo rumours ("the Choir will not sell at Vigil to anybody who has seen the cold one"), the odd message intercepted. Nothing says "Moon" at first: *the cold place*, *the five*, *the ones who do not answer*. The word is learned in chapters 3 and 4.
-- **Relics become unlawful at places the Choir holds** (decided). Carrying them in is a risk, and a reason to run silent.
+- **Relics are unlawful in Choir's Vigil** (decided, and built, limited to that one system). A ship that arrives plainly with relics in the hold has them taken at the lock; one that runs silent keeps them. The reason: the Choir venerates the Moons and guards what nobody made, so it has a rule behind it that makes carrying relics a risk, makes silent running a choice, and makes the Warden trial hard.
+- **Command's errand to Cantor** (built; operator's idea): after the host is gone, Brandt asks the Captain to carry a relic to a monk at Cantor in exchange for the name of what the parasites answer to. Plainly, the relic is seized and the Captain meets the Choir at the lock; dark, it is delivered unseen. Either way the Choir tells them: the parasites answer to something outside the days, and its liturgy is a warning, *"What is given to the quiet is not lost."* Paid 1,500 cr. This introduces the Choir before chapter 6.
 
 ## 6. The ship's comms indicator
 

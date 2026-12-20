@@ -24,7 +24,9 @@
   "moon_met": "Hollow has told the four others. They are listening now.",
   "moon_proof": "Proof for a Moon is in the hold.",
   "moon_hand": "A Moon has what it asked for.",
-  "moon_stage": "A Moon's trial has moved on."
+  "moon_stage": "A Moon's trial has moved on.",
+  "courier_done": "The Choir has told us a name.",
+  "relics_seized": "Relics were taken at the lock."
  },
  "calls": {
   "brief": [
@@ -74,6 +76,10 @@
   "hand": [
    "\"You have what %s asked for. Take it to %s, in %s.\"",
    "We have what %s asked for. It is at %s, in %s."
+  ],
+  "courier": [
+   "\"Take the package to Cantor, Captain. Come in dark to keep it, or plainly to meet them.\"",
+   "The package is for Cantor, in Choir's Vigil. Plainly, they will take it. Dark, they will not see us."
   ]
  },
  "overdue_line": "\"You have been quiet for %d days, Captain.\" ",

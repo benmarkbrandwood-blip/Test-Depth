@@ -148,6 +148,8 @@ static func action(game, a: Dictionary) -> String:
 						return "Run silent to %s, to come in unseen" % port(data, a.to)
 					"blockade":
 						return "Run silent to %s, through the blockade" % port(data, a.to)
+					"choir":
+						return "Run silent to %s, with a relic the Choir forbids" % port(data, a.to)
 					"":
 						return "Run silent to %s (the crew will object)" % port(data, a.to)
 				return "Run silent to %s, unseen by inspectors" % port(data, a.to)
@@ -233,6 +235,8 @@ static func action(game, a: Dictionary) -> String:
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
 		"moon_hand":
 			return "Give %s what it asked for" % data.moons.moons[a.moon].name
+		"take_courier":
+			return "Take Command's package to Cantor"
 		"visit_moon":
 			return "Listen at the cold place"
 		"moon_chime":
@@ -596,6 +600,15 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"courier_taken":
+			return data.choir.taken
+		"relics_seized":
+			return "\n\n".join(PackedStringArray(data.choir.seized)) if e.errand == 1 else "The Choir's people take %d relic%s out of your hold at the lock. The law of Choir's Vigil allows none." % [e.n, "" if e.n == 1 else "s"]
+		"courier_done":
+			var told := PackedStringArray(data.choir.delivered if e.seen == 0 else [])
+			told.append_array(data.choir.told)
+			told.append("%s\n\nYou are paid %d cr." % [data.choir.relay, data.choir.pay])
+			return "\n\n".join(told)
 		"moon_proof":
 			return "%s wants: %s. %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
 		"moon_stage":

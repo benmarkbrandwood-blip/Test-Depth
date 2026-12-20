@@ -93,6 +93,7 @@ func _init() -> void:
 		test_passenger_tracker()
 		test_blockade()
 		test_comms()
+		test_choir()
 		test_moons()
 		test_repair_advice()
 		test_liaison()
@@ -2999,6 +3000,55 @@ func test_moons() -> void:
 	check(Voice.checked(stage, "The electrons strike the atoms as they pass, and each strike shakes an atom a little. That shaking is what we call heat.") != "", "a fit reworded line is shown")
 	for bad in ["", "Short.", "Why is it warm? Because the electrons strike atoms and the atoms shake about.", "The electrons strike the atoms 3 times a second and each strike shakes an atom.", "It is warm because something about the wire, which is a very long thing indeed."]:
 		check(Voice.checked(stage, bad) == "", "refused: " + bad)
+
+
+func test_choir() -> void:
+	var Choir = load("res://core/choir.gd")
+	var relic: String = data.expeditions.kinds.relic.items[0].id
+	var game = fresh()
+	game.chapter = _closed()
+	game.finds = {relic: {"raw": 2, "tested": 0}}
+	game.port = "haven"
+	game.voyage = {"to": "gutter", "from": "haven"}
+	game.cash = 5000
+	check(Choir.carrying(game) and Jobs.dark_reason(game, "cantor") == "choir" and Jobs.dark_reason(game, "kilnholm") != "choir", "relics are a reason to run silent into Choir's Vigil, and only there")
+	game.voyage = {"to": "kilnholm", "from": "haven"}
+	Jobs.arrive(game)
+	check(game.finds.has(relic) and not game.events.any(func(e): return e.kind == "relics_seized"), "elsewhere nobody minds")
+	game.voyage = {"to": "cantor", "from": "kilnholm"}
+	Jobs.arrive(game)
+	check(game.finds.is_empty() and game.events.any(func(e): return e.kind == "relics_seized" and e.n == 2 and e.errand == 0), "plainly, the Choir takes them at the lock")
+	game.finds = {relic: {"raw": 1, "tested": 0}}
+	game.voyage = {"to": "verger", "from": "cantor", "dark": 1}
+	Jobs.arrive(game)
+	check(game.finds.has(relic) and game.visit.get("black", 0) == 1, "unseen, they stay")
+	check(not Choir.can_ask(game), "no errand before the host is gone")
+	game.passenger = {"asked": 0, "id": "vant", "done": 0}
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": []}
+	load("res://core/moons.gd").settle(game)
+	game.port = "haven"
+	game.voyage = {}
+	game.visit = game.new_visit()
+	game.finds = {}
+	check(game.legal_actions().has({"type": "take_courier"}), "Command has an errand")
+	var plain = Save.from_text(Save.to_text(game), data).game
+	var dark = Save.from_text(Save.to_text(game), data).game
+	check(game.apply({"type": "take_courier"}) == "" and Choir.carrying(game) and not Choir.can_ask(game) and load("res://core/comms.gd").hint(game).call == "courier", "taken, and carried")
+	check(Save.from_text(Save.to_text(game), data).game.moons.courier == game.moons.courier, "and saved")
+	var cash: int = game.cash
+	game.voyage = {"to": "cantor", "from": "haven"}
+	game.events = []
+	Jobs.arrive(game)
+	check(game.moons.courier.has("done") and game.moons.courier.seen == 1 and game.cash == cash + data.choir.pay and game.moons.choir >= 0 and not Choir.carrying(game), "plainly: seized, and told, and paid")
+	check(game.events.any(func(e): return e.kind == "courier_done" and e.seen == 1) and game.events.any(func(e): return e.kind == "relics_seized" and e.errand == 1), "both scenes are told")
+	dark.apply({"type": "take_courier"})
+	dark.voyage = {"to": "cantor", "from": "haven", "dark": 1}
+	dark.events = []
+	Jobs.arrive(dark)
+	check(dark.moons.courier.seen == 0 and not dark.events.any(func(e): return e.kind == "relics_seized") and dark.events.any(func(e): return e.kind == "courier_done" and e.seen == 0), "unseen: delivered, and told")
+	plain.apply({"type": "wait", "watches": 1})
+	check(plain.legal_actions().has({"type": "take_courier"}), "an errand not taken stays offered")
 
 
 func test_comms() -> void:

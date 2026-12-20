@@ -27,6 +27,7 @@ const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
+const Choir = preload("choir.gd")
 const Duel = preload("duel.gd")
 const Hunt = preload("hunt.gd")
 const Stations = preload("stations.gd")
@@ -397,6 +398,8 @@ func _moves() -> Array:
 	for way in data.passenger.ways:
 		if Passenger.can_take(self, way):
 			out.append({"type": "take_host", "way": way})
+	if Choir.can_ask(self):
+		out.append({"type": "take_courier"})
 	if Moons.can_visit(self):
 		out.append({"type": "visit_moon"})
 	if Moons.ready_here(self) != "":
@@ -591,6 +594,8 @@ func apply(action: Dictionary) -> String:
 			why = Passenger.add_bay(self)
 		"take_host":
 			why = Passenger.take(self, action.get("way"))
+		"take_courier":
+			why = Choir.ask(self)
 		"visit_moon":
 			why = Moons.visit(self)
 		"moon_pick":

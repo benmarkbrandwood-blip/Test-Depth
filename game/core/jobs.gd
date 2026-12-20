@@ -12,6 +12,7 @@ const Pods = preload("pods.gd")
 const Passenger = preload("passenger.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
+const Choir = preload("choir.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 
@@ -90,6 +91,8 @@ static func dark_reason(game, to: String) -> String:
 		return "smuggling"
 	if World.cordon(game, game.port, to):
 		return "blockade"
+	if Choir.law(game, to) and Choir.carrying(game):
+		return "choir"
 	if Passenger.waiting_at(game, to) != "":
 		return "taking"
 	if game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal"):
@@ -189,6 +192,7 @@ static func arrive(game) -> void:
 		game.visit["black"] = 1
 		game.events.append({"kind": "black_market", "at": to})
 		game.pursue()              # unseen goods and unseen ships still get talked about
+	Choir.arrive(game)
 	Market.look(game)
 	Ship.inspect_and_wear(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:

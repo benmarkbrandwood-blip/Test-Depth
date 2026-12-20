@@ -1,0 +1,29 @@
+{
+ "system": "choirs_vigil",
+ "place": "cantor",
+ "pay": 1500,
+ "phrase": "What is given to the quiet is not lost.",
+ "law": "The Choir holds the places of Choir's Vigil, and by its law nothing made by no one may be carried into them. Relics found elsewhere are taken at the lock.",
+ "ask": [
+  "\"There is a package I need carried, Captain. It is a relic, and it is addressed to a monk at Cantor, in Choir's Vigil.\"",
+  "\"The monk has what we want in exchange: the name of what the parasites answer to. Command has guessed it for years and has never been told it.\"",
+  "\"I should warn you. The Choir forbids relics inside its own places, and does not look the other way for anybody. Come in dark if you wish to keep it. Come in plainly if you want to meet them.\""
+ ],
+ "taken": "Brandt hands you something wrapped in grey cloth that is warmer than the room. \"Cantor. Do not open it.\"",
+ "seized": [
+  "The lock at Cantor is opened by two people in grey who do not ask your name. One of them takes the relic out of your hold without being shown where it is.",
+  "\"It is not yours to carry here,\" says the elder, quietly. \"It was not Command's either. It will be kept.\"",
+  "They do not take your ship, or your purse. \"You came in plainly with it,\" says the elder. \"Most do not. Come in, then, and be told what you came to be told.\""
+ ],
+ "delivered": [
+  "You come in dark with it. A monk meets you in the cold of the lock, takes the relic without being seen to, and is gone.",
+  "A voice follows through the console, from nowhere you can find: \"You came in unseen. Command's friends have always been careful. Here is what you were promised.\""
+ ],
+ "told": [
+  "\"The ones you call parasites do not answer to the leaders they ride. They answer to something that stands outside the days. We have a name for it that I will not say aloud.\"",
+  "\"We sing it every night, and have for a thousand years, and thought it was worship. It is a warning. It says: *What is given to the quiet is not lost.*\"",
+  "\"Tell Brandt this much. The ones who turn the day back are listening.\""
+ ],
+ "relay": "Brandt takes it from you at the next dock without a word, and then says, very quietly: \"So that is the name. Thank you, Captain.\"",
+ "seized_note": "Relics are taken at the lock in Choir's Vigil unless you come in unseen."
+}
