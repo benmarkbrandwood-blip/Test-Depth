@@ -1377,7 +1377,7 @@ func test_bar() -> void:
 		game.visit = Game.new_visit()
 		game.voyage = {}
 		game.apply({"type": "bar_round"})
-	check(not game.fight.is_empty() and game.fight.map == "bar", "a debtor who talks in bars is found, and there is a fight")
+	check(not game.fight.is_empty() and game.fight.map == load("res://core/bar.gd").room(game), "a debtor who talks in bars is found, and there is a fight")
 	check(game.apply({"type": "bar_round"}) != "" and game.legal_actions().all(func(a): return a.type in ["fight_move", "fight_go", "fight_leave"]), "nothing else until it is over")
 	var half: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(half.game != null and half.game.fight == game.fight, "a fight under way is saved")
@@ -1433,7 +1433,24 @@ func test_fight() -> void:
 	check(Fight.standing(game, "us") == 3 and Fight.standing(game, "them") == 4, "three against four")
 	var rows: Array = data.fight.maps.bar.rows
 	check(rows.all(func(row): return row.length() == rows[0].length()), "the map is square-cornered")
-	check((data.fight.maps.bar.party + data.fight.maps.bar.foes).all(func(c): return Fight.tile(game, [int(c[0]), int(c[1])]) != "#"), "everyone starts on open floor")
+	check(data.fight.bars.all(func(id): return data.fight.maps.has(id)), "every bar is a map")
+	for id in data.fight.maps:     # every room: a full grid, its pictures, open starts, and no one walled off
+		var map: Dictionary = data.fight.maps[id]
+		var starts: Array = (map.party + map.foes).map(func(c): return [int(c[0]), int(c[1])])
+		check(map.rows.size() == 7 and map.rows.all(func(r): return r.length() == 9), id + " is nine by seven")
+		check(["floor", "high", "wall", "door"].all(func(k): return ResourceLoader.exists("res://art/pic/fight/%s.webp" % map[k])), id + " has its pictures")
+		check(map.party.size() >= 5 and map.foes.size() >= 8 and starts.all(func(c): return map.rows[c[1]][c[0]] != "#" and starts.count(c) == 1), id + " starts everyone apart on open floor")
+		var seen: Array = [starts[0]]
+		var i := 0
+		while i < seen.size():
+			for way in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+				var to: Array = [seen[i][0] + way[0], seen[i][1] + way[1]]
+				if to[0] >= 0 and to[0] < 9 and to[1] >= 0 and to[1] < 7 and map.rows[to[1]][to[0]] != "#" and not to in seen:
+					seen.append(to)
+			i += 1
+		check(starts.all(func(c): return c in seen) and map.rows.any(func(r): return "D" in r), id + " can be crossed and left")
+	for id in ["foe1", "foe4", "captain"] + data.crew.keys():
+		check(ResourceLoader.exists("res://art/pic/fight/%s.webp" % id), id + " has a face for the fight")
 	for i in 3:
 		check(Fight.moves(game, i).all(func(c): return Fight.tile(game, c) != "#" and Fight.at(game, c) < 0), "moves end on empty floor")
 	var cell: Array = Fight.moves(game, 0)[0]

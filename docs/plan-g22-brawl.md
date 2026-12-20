@@ -41,3 +41,11 @@ From the old game, as described on Wikipedia: three fighting kinds that beat eac
 - After: a beating costs heart; a fighter at half health or less is patched up for 300 cr and two days, the most hurt first. Nobody dies yet.
 - Test player that only closes on the nearest foe, wins of 100: one against one 42, one against four 10, five against three 93, five against eight 7. Not tuned by human play.
 - Not yet: boarding (F4), injuries as a lasting state and the medic (G21 M1), pictures, a real-time version.
+
+## Rooms and pictures, 2026-12-20 (after the operator's first fight)
+
+The operator asked for pictures of the bar and the people, movement when two are side by side and fighting, and several bars.
+
+- Four rooms in `game/data/fight.json` (taproom, dockside dive, card lounge, rock canteen); each port has one, always the same (`Bar.room`).
+- Tiles and round face tokens in `game/art/pic/fight/`, cut by `tools/pictures/to_game.py` from `images/fight/` and the crew portraits. Strangers share four faces. No weapons in any picture.
+- Movement is drawn by the game (`game/ui/fight_view.gd`), not a picture file: adjacent enemies feint and spark in turn, and each blow's damage floats up after the orders.

@@ -16,7 +16,7 @@
  "foe": {"styles": ["guard", "runner", "pole"], "hp": 6},
  "maps": {
   "bar": {
-   "name": "the bar",
+   "name": "the taproom", "floor": "floor", "high": "table", "wall": "counter", "door": "door", "tint": "c8c8c8",
    "rows": [
     "##...####",
     "D......h.",
@@ -28,6 +28,49 @@
    ],
    "party": [[1, 2], [0, 2], [1, 4], [0, 4], [1, 3]],
    "foes": [[7, 2], [7, 4], [8, 3], [6, 3], [8, 2], [8, 4], [6, 1], [6, 5]]
+  },
+  "dive": {
+   "name": "a dockside dive", "floor": "grate", "high": "crate", "wall": "pipes", "door": "door", "tint": "8c8c8c", "high_tint": "8f7e6a",
+   "rows": [
+    "###...###",
+    "D...h....",
+    ".h.....#.",
+    "....#..h.",
+    ".#.....h.",
+    "....h...D",
+    "##.....##"
+   ],
+   "party": [[1, 2], [0, 2], [1, 3], [0, 3], [0, 4]],
+   "foes": [[7, 1], [7, 4], [8, 3], [6, 2], [8, 2], [8, 4], [6, 4], [6, 1]]
+  },
+  "lounge": {
+   "name": "the card lounge", "floor": "planks", "high": "felt", "wall": "counter", "door": "door", "tint": "b4b4b4",
+   "rows": [
+    "#########",
+    "...h...h.",
+    ".h...h...",
+    "D...##...",
+    ".h...h...",
+    "...h...h.",
+    "####D####"
+   ],
+   "party": [[1, 2], [0, 2], [1, 3], [0, 4], [0, 1]],
+   "foes": [[7, 2], [7, 4], [8, 3], [6, 3], [8, 2], [8, 4], [6, 1], [7, 3]]
+  },
+  "canteen": {
+   "name": "a rock canteen", "floor": "rock", "high": "barrel", "wall": "rockface", "door": "door", "tint": "7a6e66",
+   "rows": [
+    "##....###",
+    "#...h...#",
+    "D.......#",
+    "..##.hh..",
+    "D...#....",
+    "#..h....#",
+    "###...###"
+   ],
+   "party": [[1, 2], [1, 3], [1, 4], [0, 3], [1, 1]],
+   "foes": [[7, 2], [7, 4], [7, 3], [6, 2], [8, 3], [6, 4], [7, 1], [7, 5]]
   }
- }
+ },
+ "bars": ["bar", "dive", "lounge", "canteen"]
 }

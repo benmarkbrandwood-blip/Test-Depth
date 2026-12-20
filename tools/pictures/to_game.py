@@ -22,9 +22,30 @@ for person in CREW:
 for lender in ["vell", "dace"]:
     wanted["face/" + lender] = ("images/people/%s.webp" % lender, "312x468>")
 
+# The fight map: square tiles, and round face tokens cut from the portraits. (source, crop, size, round)
+CUTS = {"floor": ("images/fight/floor.webp", "768x768+128+128", 160, False),
+        "table": ("images/fight/table.webp", "900x900+62+62", 128, True),
+        "counter": ("images/fight/counter.webp", "330x330+90+10", 128, False),
+        "door": ("images/fight/door.webp", "860x860+82+110", 128, False),
+        "grate": ("images/fight/grate.webp", "512x512+256+430", 160, False),
+        "crate": ("images/fight/crate.webp", "990x990+17+17", 128, False),
+        "pipes": ("images/fight/pipes.webp", "520x520+252+252", 128, False),
+        "planks": ("images/fight/planks.webp", "700x700+160+200", 160, False),
+        "felt": ("images/fight/felt.webp", "970x970+27+27", 128, True),
+        "rock": ("images/fight/rock.webp", "640x640+250+220", 160, False),
+        "barrel": ("images/fight/barrel.webp", "956x956+34+34", 128, True),
+        "rockface": ("images/fight/rockface.webp", "340x340+200+560", 128, False),
+        "captain": ("images/fight/captain.webp", "620x620+202+60", 96, True),
+        "foe1": ("images/fight/foe1.webp", "400x400+325+40", 96, True),
+        "foe2": ("images/fight/foe2.webp", "440x440+302+30", 96, True),
+        "foe3": ("images/fight/foe3.webp", "400x400+315+40", 96, True),
+        "foe4": ("images/fight/foe4.webp", "480x480+292+40", 96, True)}
+for person in CREW:
+    CUTS[person] = ("images/crew/%s/face.webp" % person, "top", 96, True)
+
 wanted["cutout/ship-top"] = ("images/ship/cutout-top.png", "400x200>")
 
-missing = [source for source, _ in wanted.values() if not os.path.exists(os.path.join(ROOT, source))]
+missing = [source for source in [w[0] for w in wanted.values()] + [c[0] for c in CUTS.values()] if not os.path.exists(os.path.join(ROOT, source))]
 if missing:
     sys.exit("missing: " + " ".join(missing))
 total = 0
@@ -36,4 +57,19 @@ for name, (source, size) in wanted.items():
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     subprocess.run(["convert", os.path.join(ROOT, source), "-resize", size, "-quality", "85", dest], check=True)
     total += os.path.getsize(dest)
-print("%d pictures, %.1f MB" % (len(wanted), total / 1e6))
+for name, (source, crop, size, round_) in CUTS.items():
+    dest = os.path.join(ROOT, "game/art/pic/fight", name + ".webp")
+    if "--dry-run" in sys.argv:
+        print("fight/%s  <-  %s" % (name, source))
+        continue
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    square = "%dx%d" % (size, size)     # "top": the upper square of a tall portrait
+    cut = ["-resize", square + "^", "-gravity", "north", "-extent", square] if crop == "top" else ["-crop", crop, "+repage", "-resize", square]
+    steps = ["convert", os.path.join(ROOT, source)] + cut
+    if round_:
+        half = size / 2 - 0.5
+        steps += ["(", "-size", "%dx%d" % (size, size), "xc:black", "-fill", "white", "-draw", "circle %g,%g %g,0.5" % (half, half, half), ")",
+                  "-alpha", "off", "-compose", "CopyOpacity", "-composite"]
+    subprocess.run(steps + ["-quality", "88", dest], check=True)
+    total += os.path.getsize(dest)
+print("%d pictures, %.1f MB" % (len(wanted) + len(CUTS), total / 1e6))

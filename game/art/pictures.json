@@ -4020,5 +4020,192 @@
   "shift": 3,
   "prompt": "Hyper realistic photograph inside the control room of a cramped military spaceship at the moment of a violent shock: consoles throwing sparks, red emergency lighting, smoke, loose papers and cups flying, a small thick round porthole showing only black space with stars smeared into long streaks, nothing else outside, no people, cinematic, no text, no lettering, no vehicles",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/floor.webp",
+  "seed": 5111,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Macro photograph looking straight down at a plain weathered dark brown-grey metal floor, uniform surface with scratches, scuffs and grime, no lines, no drawings, no objects, even soft warm light, seamless texture, fills the whole frame",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/table.webp",
+  "seed": 5102,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead top-down view of one round scarred metal bar table with two half-full glasses and a small amber lamp, centred, the round table top fills the frame edge to edge, plain black background, flat orthographic game map object, photorealistic, no people, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/counter.webp",
+  "seed": 5103,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead top-down view of a solid bar counter top of dark wood and brass with rows of bottles and glasses seen from above, fills the whole square frame to all four edges, flat orthographic game map tile, warm dim light, photorealistic, no people, no lettering, no labels",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/door.webp",
+  "seed": 5112,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead view looking straight down at a dark steel floor threshold of a doorway, ribbed metal tread plate with a bright green glowing light strip along the left and right edges, dark, fills the whole square frame, flat game map tile, no people, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/captain.webp",
+  "seed": 5105,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, head and shoulders of a starship captain seen from directly behind, peaked cap and dark high-collared command coat with plain shoulder boards, plain grey background, no face visible, no insignia text, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/foe1.webp",
+  "seed": 5116,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, head and shoulders portrait of a heavyset dock enforcer in a completely plain unmarked brown quilted work coat, no patches, no badges, shaved head, broken nose, hard stare, facing the camera, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/foe2.webp",
+  "seed": 5117,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, head and shoulders portrait of a wiry young woman with cropped bleached hair and a small scar through one eyebrow, completely plain unmarked dark sleeveless top, no patches, no badges, no flags, wary sneer, facing the camera, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/foe3.webp",
+  "seed": 5108,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, head and shoulders portrait of a lean older man with a grey braided beard and weathered face in a long oiled leather coat, narrowed eyes, facing the camera, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/foe4.webp",
+  "seed": 5109,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic studio photograph, head and shoulders portrait of a broad dark-skinned woman bouncer with tight braids tied back and a quilted grey jacket, unsmiling, facing the camera, plain grey background, no weapons, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/grate.webp",
+  "seed": 5201,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Macro photograph looking straight down at a dark industrial steel grating floor, regular small square holes, rust stains, faint orange light from below, uniform seamless texture, fills the whole frame, no objects, no people, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/crate.webp",
+  "seed": 5202,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead view looking straight down at the lid of one battered square cargo crate with metal corner braces and straps, the lid fills the whole square frame edge to edge, flat orthographic game map tile, photorealistic, no lettering, no stencils, no labels, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/pipes.webp",
+  "seed": 5203,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead view looking straight down at a dense block of dark machinery, thick pipes, valves and ducts, fills the whole square frame edge to edge, flat orthographic game map tile, dim light, photorealistic, no lettering, no gauges with numbers, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/planks.webp",
+  "seed": 5204,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Macro photograph looking straight down at a polished dark red-brown wooden plank floor, uniform seamless texture, soft warm light, fills the whole frame, no objects, no people, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/felt.webp",
+  "seed": 5205,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead top-down view of one round gaming table with deep green felt and a dark wooden rim, a few scattered blank tokens and two glasses, the round table fills the frame edge to edge, plain black background, photorealistic, no cards with symbols, no lettering, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/rock.webp",
+  "seed": 5206,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Macro photograph looking straight down at a flat floor of rough cut pale grey asteroid rock, gritty dust, uniform seamless texture, even light, fills the whole frame, no objects, no people, no lettering",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/barrel.webp",
+  "seed": 5207,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Directly overhead view of the round top of one old wooden drinking barrel with iron hoops, the barrel top fills the frame edge to edge, plain black background, photorealistic, no lettering, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/fight/rockface.webp",
+  "seed": 5208,
+  "width": 1024,
+  "height": 1024,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Macro photograph of jagged dark asteroid rock face with a heavy rusted steel support beam, fills the whole square frame, dim warm light, game map wall tile, no lettering, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

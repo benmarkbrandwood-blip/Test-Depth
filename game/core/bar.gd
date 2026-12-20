@@ -37,6 +37,12 @@ static func bring(game, who: Variant) -> String:
 	return ""
 
 
+# Each port's bar is one of the rooms in data/fight.json, always the same one.
+static func room(game) -> String:
+	var rooms: Array = game.data.fight.bars
+	return rooms[game.data.ports.keys().find(game.port) % rooms.size()]
+
+
 static func wanted(game) -> bool:
 	return not game.debts.is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary
 
@@ -83,7 +89,7 @@ static func drink(game) -> String:
 	_hear(game)
 	if wanted(game) and game.roll() <= 1:      # talk travels, and somebody comes through the door
 		var foes: int = 1 + game.debts.size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
-		Fight.start(game, "bar", party(game), maxi(2, foes), "ambush")
+		Fight.start(game, room(game), party(game), maxi(2, foes), "ambush")
 	return ""
 
 

@@ -1,23 +1,44 @@
 # The blade fight as a small map. Click one of your own, then a lit square; the orders are carried out together.
+# Rooms and faces are pictures (art/pic/fight); the blows are drawn here: two enemies side by side trade feints,
+# and what each blow did floats up after the orders are carried out.
 extends Control
 
 const Fight = preload("res://core/fight.gd")
-const CELL := 52           # nine by seven fits a 1280 by 720 window beside the notes
+const CELL := 62           # nine by seven fits a 1280 by 720 window beside the notes
 const OURS := Color(0.35, 0.65, 1.0)
 const THEIRS := Color(1.0, 0.5, 0.25)
+const SHOWN := 1600        # how long, in thousandths of a second, the last blows are shown
 
 var game
 var picked := -1
-var names: Array = []       # a short label for each fighter, in the fight's order
+var hits: Array = []       # the fight_hit events of the orders just carried out
+var hit_at := 0
+var faces: Array = []      # a picture for each fighter, in the fight's order
+var room := {}             # floor, high, wall and door pictures
 
 
-func setup(ui, labels: Array) -> void:
+static func art(name: String) -> Texture2D:
+	return load("res://art/pic/fight/%s.webp" % name)
+
+
+# The picture that stands for a fighter: whoever holds the post now, or one of four strangers' faces.
+static func face(state, id: String) -> String:
+	if id.begins_with("foe"):
+		return "foe%d" % ((id.trim_prefix("foe").to_int() - 1) % 4 + 1)
+	return state.hired.get(id, id)
+
+
+func setup(ui) -> void:
 	game = ui.game
 	picked = ui.fight_pick
-	names = labels
-	var rows: Array = game.data.fight.maps[game.fight.map].rows
-	custom_minimum_size = Vector2(rows[0].length(), rows.size()) * CELL
+	hits = ui.fight_hits
+	hit_at = ui.fight_hit_at
+	var map: Dictionary = game.data.fight.maps[game.fight.map]
+	custom_minimum_size = Vector2(map.rows[0].length(), map.rows.size()) * CELL
 	size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	for key in ["floor", "high", "wall", "door"]:
+		room[key] = art(map[key])
+	faces = game.fight.units.map(func(u): return art(face(game, u.id)))
 	var lit: Array = Fight.moves(game, picked)
 	for i in game.fight.units.size():
 		var u: Dictionary = game.fight.units[i]
@@ -44,39 +65,95 @@ func _mid(cell: Array) -> Vector2:
 	return (Vector2(cell[0], cell[1]) + Vector2(0.5, 0.5)) * CELL
 
 
+# Pairs of enemies standing side by side, as [ours, theirs].
+func _clashes() -> Array:
+	var out: Array = []
+	var units: Array = game.fight.units
+	for i in units.size():
+		for j in units.size():
+			if units[i].side == "us" and units[j].side == "them" and Fight.up(units[i]) and Fight.up(units[j]) and Fight.distance(units[i].pos, units[j].pos) == 1:
+				out.append([i, j])
+	return out
+
+
+func _process(_delta: float) -> void:
+	if game != null and not game.fight.is_empty() and (not _clashes().is_empty() or Time.get_ticks_msec() - hit_at < SHOWN + 100):
+		queue_redraw()
+
+
 func _draw() -> void:
 	if game == null or game.fight.is_empty():
 		return
-	var rows: Array = game.data.fight.maps[game.fight.map].rows
+	var map: Dictionary = game.data.fight.maps[game.fight.map]
 	var font := get_theme_default_font()
-	for y in rows.size():
-		for x in rows[y].length():
-			var box := Rect2(Vector2(x, y) * CELL, Vector2.ONE * CELL).grow(-1)
-			match rows[y][x]:
-				"#": draw_rect(box, Color(0.04, 0.05, 0.08))
-				"h":
-					draw_rect(box, Color(0.16, 0.19, 0.26))
-					draw_rect(box.grow(-6), Color(0.42, 0.33, 0.22))
-				"D":
-					draw_rect(box, Color(0.16, 0.19, 0.26))
-					draw_rect(box.grow(-4), Color(0.3, 0.8, 0.45), false, 3.0)
-				_: draw_rect(box, Color(0.16, 0.19, 0.26))
+	var tint := Color(map.tint)
+	for y in map.rows.size():
+		for x in map.rows[y].length():
+			var box := Rect2(Vector2(x, y) * CELL, Vector2.ONE * CELL)
+			draw_texture_rect(room.floor, box, false, tint)
+			match map.rows[y][x]:
+				"#": draw_texture_rect(room.wall, box, false, Color(0.62, 0.62, 0.62))
+				"h": draw_texture_rect(room.high, box.grow(-3), false, Color(map.get("high_tint", "ffffff")))
+				"D": draw_texture_rect(room.door, box, false)
+			draw_rect(box, Color(0, 0, 0, 0.25), false, 1.0)
 	for cell in Fight.moves(game, picked):
-		draw_rect(Rect2(Vector2(cell[0], cell[1]) * CELL, Vector2.ONE * CELL).grow(-4), Color(OURS, 0.3))
+		var box := Rect2(Vector2(cell[0], cell[1]) * CELL, Vector2.ONE * CELL).grow(-4)
+		draw_rect(box, Color(OURS, 0.3))
+		draw_rect(box, Color(OURS, 0.8), false, 1.0)
+	var now := Time.get_ticks_msec()
+	var clashes := _clashes()
+	var shift: Array = []
+	for u in game.fight.units:
+		shift.append(Vector2.ZERO)
+	for pair in clashes:       # they feint at each other, in turn
+		var way: Vector2 = (_mid(game.fight.units[pair[1]].pos) - _mid(game.fight.units[pair[0]].pos)).normalized()
+		shift[pair[0]] = way * 9.0 * pow(maxf(0.0, sin(now * 0.007 + pair[0])), 2)
+		shift[pair[1]] = -way * 9.0 * pow(maxf(0.0, sin(now * 0.007 + pair[0] + PI)), 2)
+	for i in game.fight.units.size():     # the fallen lie under everyone
+		var u: Dictionary = game.fight.units[i]
+		if u.hp == 0:
+			draw_texture_rect(faces[i], Rect2(_mid(u.pos) - Vector2(15, 15), Vector2(30, 30)), false, Color(0.35, 0.3, 0.3, 0.75))
 	for i in game.fight.units.size():
 		var u: Dictionary = game.fight.units[i]
 		if not Fight.up(u):
 			continue
-		var at := _mid(u.pos)
 		var colour: Color = OURS if u.side == "us" else THEIRS
+		var at: Vector2 = _mid(u.pos) + shift[i] + Vector2(-5, -5)
 		if not u.plan.is_empty():
 			draw_line(at, _mid(u.plan), Color(OURS, 0.9), 3.0)
-			draw_arc(_mid(u.plan), 12, 0, TAU, 20, OURS, 2.0)
+			draw_arc(_mid(u.plan), 14, 0, TAU, 20, OURS, 2.0)
+		draw_circle(at + Vector2(2, 3), 23, Color(0, 0, 0, 0.45))
+		draw_circle(at, 23, Color.WHITE if i == picked else colour)
 		if i == picked:
-			draw_arc(at, 23, 0, TAU, 32, Color.WHITE, 2.0)
-		draw_circle(at, 18, Color(colour, 0.9))
-		draw_string(font, at + Vector2(-18, 1), names[i], HORIZONTAL_ALIGNMENT_CENTER, 36, 14, Color.BLACK)
-		draw_string(font, at + Vector2(-18, 14), u.style.substr(0, 1).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 36, 12, Color.BLACK)
-		var bar := Rect2(at + Vector2(-18, 20), Vector2(36, 4))
-		draw_rect(bar, Color(0, 0, 0, 0.7))
-		draw_rect(Rect2(bar.position, Vector2(36.0 * u.hp / u.max, 4)), Color(0.4, 0.9, 0.4))
+			draw_circle(at, 21, colour)
+		draw_texture_rect(faces[i], Rect2(at - Vector2(20, 20), Vector2(40, 40)), false)
+		var badge := at + Vector2(25, -8)
+		draw_circle(badge, 8, Color(0.05, 0.07, 0.1, 0.92))
+		draw_arc(badge, 8, 0, TAU, 16, colour, 1.5)
+		draw_string(font, badge + Vector2(-8, 5), u.style.substr(0, 1).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 16, 13, Color.WHITE)
+		var bar := Rect2(at + Vector2(-20, 26), Vector2(40, 5))
+		var share: float = float(u.hp) / u.max
+		draw_rect(bar.grow(1), Color(0, 0, 0, 0.85))
+		draw_rect(Rect2(bar.position, Vector2(40.0 * share, 5)), Color(0.9, 0.3, 0.25).lerp(Color(0.35, 0.9, 0.4), share))
+	for pair in clashes:       # blades meet between them
+		var strength: float = pow(maxf(0.0, sin(now * 0.014 + pair[0] * 2)), 6)
+		if strength > 0.05:
+			var spot: Vector2 = (_mid(game.fight.units[pair[0]].pos) + _mid(game.fight.units[pair[1]].pos)) / 2 + Vector2(-3, -5)
+			for n in 5:
+				var ray := Vector2.from_angle(n * TAU / 5 + floor(now / 220.0))
+				draw_line(spot + ray * 3, spot + ray * (6 + 9 * strength), Color(1.0, 0.95, 0.7, strength), 2.0)
+			draw_arc(spot, 11, -0.9, 0.9, 10, Color(0.8, 0.9, 1.0, strength), 3.0)
+	var age := now - hit_at
+	if age < SHOWN:
+		var seen := {}
+		for hit in hits:
+			for u in game.fight.units:
+				if u.id == hit.whom and hit.n > 0:
+					var stack: int = seen.get(u.id, 0)
+					seen[u.id] = stack + 1
+					var at := _mid(u.pos)
+					if age < 300:
+						draw_circle(at + Vector2(-5, -5), 22, Color(1.0, 0.2, 0.15, 0.6 * (1.0 - age / 300.0)))
+					var up_by := at + Vector2(-22 + stack * 20, -8 - 20.0 * age / SHOWN)
+					draw_string_outline(font, up_by, "-%d" % hit.n, HORIZONTAL_ALIGNMENT_CENTER, 44, 22, 6, Color.BLACK)
+					draw_string(font, up_by, "-%d" % hit.n, HORIZONTAL_ALIGNMENT_CENTER, 44, 22, Color(1.0, 0.45, 0.35))

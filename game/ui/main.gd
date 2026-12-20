@@ -23,6 +23,8 @@ var game = null
 var save_dir := "user://"
 var tab := "Dock"
 var fight_pick := -1              # the fighter being given orders
+var fight_hits: Array = []        # the blows of the orders last carried out, and when, for the fight map
+var fight_hit_at := 0
 var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var route_system := ""         # the far system whose places are shown on the course page
@@ -154,6 +156,11 @@ func act(action: Dictionary) -> void:
 		message = "Not possible: %s." % why
 	else:
 		var lines: Array = []
+		if action.type == "fight_go":
+			fight_hits = game.events.filter(func(e): return e.kind == "fight_hit")
+			fight_hit_at = Time.get_ticks_msec()
+		elif game.events.any(func(e): return e.kind == "fight_start"):
+			fight_hits = []
 		sound.react(game.events)
 		for i in game.events.size():
 			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))

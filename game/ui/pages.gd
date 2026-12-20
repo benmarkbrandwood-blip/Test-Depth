@@ -1170,7 +1170,7 @@ static func _fight(ui, page: Node) -> void:
 	page.add_child(across)
 	var view := FightView.new()
 	view.name = "Fight"
-	view.setup(ui, units.map(func(u): return str(u.id).trim_prefix("foe") if u.side == "them" else "You" if u.id == "captain" else Words.crew(ui.data, u.id).left(3)))
+	view.setup(ui)
 	across.add_child(view)
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1182,7 +1182,7 @@ static func _fight(ui, page: Node) -> void:
 	for u in units:
 		if u.side == "us":
 			_text(side, "%s: %s, %d of %d%s" % [Words.crew(ui.data, u.id).capitalize(), ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
-	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green edges are doors.")
+	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green lights mark the doors. G, R and P beside a face give the style.")
 
 
 # Expeditions (docs/plan-g19-botanicals.md): explore a site, pick finds without knowing their worth, test them, sell them to places that cannot find them.
