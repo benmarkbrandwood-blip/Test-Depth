@@ -27,7 +27,9 @@ func _init() -> void:
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
 			"style": style = kv[1]
-			"bounty": data.bounty.pay = int(kv[1])      # to try a figure
+			"bounty":          # percent on every warrant's pay, to try a balance
+				for w in data.bounty.warrants:
+					w.pay = w.pay * int(kv[1]) / 100
 			"escape": data.bounty.escape = int(kv[1])
 			"hunting": data.rules.shark_hunt.found = int(kv[1])      # 0: nobody follows a late debt
 			"worth":          # percent on what buyers pay for finds, to try a balance
@@ -117,6 +119,7 @@ func play_one(s: int) -> Dictionary:
 				var owed := 0
 				for d in game.debts.values():
 					owed += d.owed
+				owed += game.lab_deal.get("loan", 0)
 				worth[mark] = game.cash - owed
 		if game.cash < 0:
 			note("cash below zero", s, str(game.cash))
@@ -140,6 +143,7 @@ func play_one(s: int) -> Dictionary:
 	var debt := 0
 	for d in game.debts.values():
 		debt += d.owed
+	debt += game.lab_deal.get("loan", 0)
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
@@ -236,6 +240,11 @@ func toward(game, legal: Array, places: Array) -> Dictionary:
 
 # The plant collector: the two garden worlds in turn and the places that pay, then the laboratory offered on payments.
 func botany_run(game, legal: Array, pick) -> Dictionary:
+	if has(legal, "take_backing") and game.cash < 1500:
+		return first_of(legal, "take_backing")
+	for a in legal:
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
 	if has(legal, "salvage_lab"):
 		return first_of(legal, "salvage_lab")
 	if has(legal, "lab_deal"):
@@ -257,21 +266,28 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 
 # The bounty hunter: take the warrant on offer, ask after them where they were talked of, fight, take them back.
 func bounty_move(game, legal: Array) -> Dictionary:
-	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
-		if has(legal, type):
-			if type == "seize":
-				for a in legal:
-					if a.type == "bring" and Bar.party(game).size() < 3 and not a.who in Bar.party(game):
-						return a
-			return first_of(legal, type)
+	var done := take_quarry(game, legal)
+	if not done.is_empty():
+		return done
+	for a in legal:
+		if a.type == "fit" and a.pod == "brig" and game.cash >= 1200:
+			return a
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
 	var goal: Array = []
 	if not game.prisoner.is_empty():
 		goal = [Bounty.entry(game, game.prisoner.id).from]
 	elif not game.warrant.is_empty():
 		var w: Dictionary = Bounty.entry(game, game.warrant.id)
 		goal = [w.hides[game.warrant.seen_a], w.hides[game.warrant.seen_b]]
+	elif not Pods.has(game, "brig") and game.cash >= 1700:
+		goal = data.pods.brig.yards
 	else:
-		goal = game.data.bounty.warrants.filter(func(w): return game.day() - game.served.get(w.id, -1000) >= game.data.bounty.again).map(func(w): return w.from)
+		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= game.data.bounty.again)
+		var top := 0
+		for w in free:
+			top = maxi(top, w.pay)
+		goal = free.filter(func(w): return w.pay == top).map(func(w): return w.from)
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
@@ -279,15 +295,26 @@ func bounty_move(game, legal: Array) -> Dictionary:
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
 
 
-# Ordinary jobs, with whatever warrant can be served on the way.
-func mixed_move(game, legal: Array, pick) -> Dictionary:
+# Whatever can be done about a warrant where the ship is. A strong party goes after anyone with friends.
+func take_quarry(game, legal: Array) -> Dictionary:
 	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
 		if has(legal, type):
 			if type == "seize":
 				for a in legal:
-					if a.type == "bring" and Bar.party(game).size() < 3 and not a.who in Bar.party(game):
+					if a.type == "bring" and Bar.party(game).size() < 4 and not a.who in Bar.party(game):
 						return a
 			return first_of(legal, type)
+	return {}
+
+
+# Ordinary jobs, with whatever warrant can be served on the way.
+func mixed_move(game, legal: Array, pick) -> Dictionary:
+	var done := take_quarry(game, legal)
+	if not done.is_empty():
+		return done
+	for a in legal:
+		if a.type == "fit" and a.pod == "brig" and game.cash >= 3000:
+			return a
 	return job_run(game, legal, pick)
 
 
@@ -505,6 +532,8 @@ func summary(rows: Array) -> Dictionary:
 	out["afloat"] = rows.filter(func(r): return not r.ended and r.worth.has(60) and r.worth[60] >= floor_worth).size()      # at day 60
 	out["ended"] = rows.filter(func(r): return r.ended).size()
 	out["richer_than_start"] = rows.filter(func(r): return r.cash - r.debt > 1500).size()
+	out["succeeded"] = rows.filter(func(r): return not r.ended and r.cash - r.debt >= 10000).size()      # alive, and well clear
+	out["rich"] = rows.filter(func(r): return not r.ended and r.cash - r.debt >= 30000).size()
 	out["in_debt_at_end"] = rows.filter(func(r): return r.debt > 0).size()
 	out["ever_below_300"] = rows.filter(func(r): return r.min_cash < 300).size()
 	var outcomes := {}

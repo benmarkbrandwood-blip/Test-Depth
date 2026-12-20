@@ -15,20 +15,48 @@ static func entry(game, id: String) -> Dictionary:
 	return {}
 
 
-# The warrant this bar is offering: {} if none, or one is already in hand.
+# Is the ship fit to hold this one? Anyone worth real money needs a brig.
+static func can_hold(game, w: Dictionary) -> bool:
+	return not w.get("brig", false) or Pods.has(game, "brig")
+
+
+# The warrant this bar is offering: the best the ship can take, else one it could with a brig. {} if none, or one is in hand.
 static func offered(game) -> Dictionary:
 	if not Bar.here(game) or not game.warrant.is_empty() or not game.prisoner.is_empty():
 		return {}
+	var best := {}
 	for w in game.data.bounty.warrants:
-		if w.from == game.port and game.day() - game.served.get(w.id, -1000) >= game.data.bounty.again:
-			return w
-	return {}
+		if w.from != game.port or game.day() - game.served.get(w.id, -1000) < game.data.bounty.again:
+			continue
+		if not game.lanes_open() and game.data.system_of(w.from) != "grenzstern":
+			continue
+		if best.is_empty() or (can_hold(game, w) and (not can_hold(game, best) or w.pay > best.pay)):
+			best = w
+	return best
+
+
+# A warrant on one of Command's own: the Captain may tell them.
+static func can_report(game) -> bool:
+	return offered(game).get("command", false)
+
+
+static func report(game) -> String:
+	if not can_report(game):
+		return "there is nothing to tell"
+	var id: String = offered(game).id
+	game.cash += game.data.bounty.report
+	game.served[id] = game.day()
+	game.change_standing({"haldmark": 1, "syndicates": -1})
+	game.events.append({"kind": "warrant_reported", "warrant": id, "amount": game.data.bounty.report})
+	return ""
 
 
 static func take(game, id: Variant) -> String:
 	var w := offered(game)
 	if w.is_empty() or w.id != id:
 		return "no such warrant is on offer here"
+	if not can_hold(game, w):
+		return "nobody will give you that one without a brig to hold them"
 	var start: int = game.rng.between("events", 0, w.hides.size() - 1)
 	var other: int = (start + 1 + game.rng.between("events", 0, w.hides.size() - 2)) % w.hides.size()
 	game.warrant = {"id": w.id, "day": game.day(), "start": start, "seen_a": mini(start, other), "seen_b": maxi(start, other)}
@@ -98,8 +126,9 @@ static func can_deliver(game) -> bool:
 
 
 static func pay_for(game) -> int:
-	var full: int = game.data.bounty.pay * game.difficulty.pay / 100
-	return full / 2 if game.day() > game.prisoner.day + game.data.bounty.days else full
+	var w := entry(game, game.prisoner.id)
+	var full: int = w.pay * game.difficulty.pay / 100
+	return full / 2 if game.day() > game.prisoner.day + w.get("days", game.data.bounty.days) else full
 
 
 static func deliver(game) -> String:
@@ -111,6 +140,8 @@ static func deliver(game) -> String:
 	game.served[id] = game.day()
 	game.prisoner = {}
 	game.events.append({"kind": "delivered_up", "warrant": id, "amount": pay})
+	if entry(game, id).get("command", false):
+		game.change_standing({"haldmark": -2}, true)      # Command does not forget who sold its officer
 	return ""
 
 
@@ -129,7 +160,7 @@ static func arrive(game) -> void:
 
 # A warrant nobody has served in time is withdrawn.
 static func expire(game) -> void:
-	if not game.warrant.is_empty() and game.day() > game.warrant.day + game.data.bounty.days:
+	if not game.warrant.is_empty() and game.day() > game.warrant.day + entry(game, game.warrant.id).get("days", game.data.bounty.days):
 		game.events.append({"kind": "warrant_lapsed", "warrant": game.warrant.id})
 		game.served[game.warrant.id] = game.day()
 		game.warrant = {}

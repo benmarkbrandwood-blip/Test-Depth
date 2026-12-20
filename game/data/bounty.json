@@ -4,7 +4,6 @@
  "days": 30,
  "again": 60,
  "escape": 1,
- "pay": 1000,
  "warrants": [
   {
    "id": "pettifer",
@@ -16,7 +15,8 @@
     "kilnholm",
     "saltmere"
    ],
-   "with": 1
+   "with": 1,
+   "pay": 1000
   },
   {
    "id": "orloff",
@@ -28,7 +28,8 @@
     "greenreach",
     "rafe"
    ],
-   "with": 1
+   "with": 1,
+   "pay": 1000
   },
   {
    "id": "brandt",
@@ -40,7 +41,8 @@
     "saltmere",
     "haven"
    ],
-   "with": 2
+   "with": 2,
+   "pay": 1000
   },
   {
    "id": "ysolde",
@@ -52,7 +54,8 @@
     "haven",
     "kilnholm"
    ],
-   "with": 1
+   "with": 1,
+   "pay": 1000
   },
   {
    "id": "dunmore",
@@ -64,7 +67,8 @@
     "greenreach",
     "haven"
    ],
-   "with": 2
+   "with": 2,
+   "pay": 1000
   },
   {
    "id": "sorrel",
@@ -76,7 +80,8 @@
     "saltmere",
     "kilnholm"
    ],
-   "with": 1
+   "with": 1,
+   "pay": 1000
   },
   {
    "id": "mott",
@@ -88,7 +93,8 @@
     "greenreach",
     "saltmere"
    ],
-   "with": 1
+   "with": 1,
+   "pay": 1000
   },
   {
    "id": "vantreight",
@@ -100,7 +106,115 @@
     "saltmere",
     "greenreach"
    ],
-   "with": 2
+   "with": 2,
+   "pay": 1000
+  },
+  {
+   "id": "harl",
+   "name": "Joss Harl",
+   "crime": "killed a pay clerk in a robbery",
+   "from": "kilnholm",
+   "hides": [
+    "haven",
+    "rafe",
+    "saltmere"
+   ],
+   "with": 2,
+   "pay": 3500,
+   "days": 35,
+   "brig": true
+  },
+  {
+   "id": "petrie",
+   "name": "Sanne Petrie",
+   "crime": "poisoned a water tank to settle a claim",
+   "from": "greenreach",
+   "hides": [
+    "kilnholm",
+    "haven",
+    "saltmere"
+   ],
+   "with": 2,
+   "pay": 3500,
+   "days": 35,
+   "brig": true
+  },
+  {
+   "id": "ambler",
+   "name": "Coll Ambler",
+   "crime": "ran people into debt bondage",
+   "from": "haven",
+   "hides": [
+    "rafe",
+    "greenreach",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 3500,
+   "days": 35,
+   "brig": true
+  },
+  {
+   "id": "redmayne",
+   "name": "Black Ivo Redmayne",
+   "crime": "has taken eleven freighters",
+   "from": "skerry",
+   "hides": [
+    "gutter",
+    "rigg",
+    "hollow"
+   ],
+   "with": 3,
+   "pay": 8000,
+   "days": 50,
+   "brig": true
+  },
+  {
+   "id": "quell",
+   "name": "Mother Quell",
+   "crime": "sells back the crews she captures",
+   "from": "rigg",
+   "hides": [
+    "gutter",
+    "spindrift",
+    "skerry"
+   ],
+   "with": 3,
+   "pay": 8000,
+   "days": 50,
+   "brig": true
+  },
+  {
+   "id": "sunder",
+   "name": "Hask Sunder",
+   "crime": "boards relief ships",
+   "from": "hollow",
+   "hides": [
+    "spindrift",
+    "gutter",
+    "rigg"
+   ],
+   "with": 3,
+   "pay": 8000,
+   "days": 50,
+   "brig": true
+  },
+  {
+   "id": "varrow",
+   "name": "Commander Ilse Varrow",
+   "crime": "is a Haldmark Command officer the syndicates want to have words with",
+   "from": "gutter",
+   "hides": [
+    "crossing",
+    "gaslight",
+    "beacon"
+   ],
+   "with": 3,
+   "pay": 12000,
+   "days": 50,
+   "brig": true,
+   "command": true
   }
- ]
+ ],
+ "report": 500
 }

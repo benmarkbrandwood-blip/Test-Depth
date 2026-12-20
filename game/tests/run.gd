@@ -83,6 +83,7 @@ func _init() -> void:
 		test_boarding_fights()
 		test_skill()
 		test_bounty()
+		test_bounty_grades()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -2252,7 +2253,7 @@ func test_bounty() -> void:
 	var w: Dictionary = data.bounty.warrants[0]
 	for entry in data.bounty.warrants:
 		check(data.ports.has(entry.from) and entry.hides.all(func(p): return data.ports.has(p) and p != entry.from) and entry.hides.size() >= 3, "warrant %s is sound" % entry.id)
-		check(data.system_of(entry.from) == "grenzstern" and entry.hides.all(func(p): return data.system_of(p) == "grenzstern"), "petty warrants stay within reach: " + entry.id)
+		check(entry.pay > 1000 or data.system_of(entry.from) == "grenzstern" and entry.hides.all(func(p): return data.system_of(p) == "grenzstern"), "petty warrants stay within reach: " + entry.id)
 	check(game.port == w.from and game.legal_actions().has({"type": "take_warrant", "warrant": w.id}), "offered in the bar it was issued in")
 	check(game.apply({"type": "take_warrant", "warrant": w.id}) == "" and game.warrant.id == w.id and Bounty.offered(game).is_empty(), "one at a time")
 	var there: String = Bounty.place(game)
@@ -2292,7 +2293,7 @@ func test_bounty() -> void:
 	game.port = w.from
 	game.visit = game.new_visit()
 	cash = game.cash
-	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + data.bounty.pay and game.prisoner.is_empty() and game.served.has(w.id), "handed over and paid")
+	check(game.apply({"type": "deliver"}) == "" and game.cash == cash + w.pay and game.prisoner.is_empty() and game.served.has(w.id), "handed over and paid")
 	check(Bounty.offered(game).get("id", "") != w.id, "not offered again at once")
 	game.prisoner = {"id": w.id, "day": game.day()}
 	data.bounty.escape = 6
@@ -2309,6 +2310,46 @@ func test_bounty() -> void:
 	game.warrant = {"id": w.id, "day": game.day() - data.bounty.days - 1, "start": 0, "seen_a": 0, "seen_b": 1}
 	Bounty.expire(game)
 	check(game.warrant.is_empty(), "an old warrant lapses")
+
+
+func test_bounty_grades() -> void:
+	var Bounty = load("res://core/bounty.gd")
+	var Expedition = load("res://core/expedition.gd")
+	var game = fresh()
+	game.port = "kilnholm"
+	check(Bounty.offered(game).pay == 1000, "with no brig, the petty one")
+	game.pods.append("brig")
+	check(Bounty.offered(game).pay == 3500, "with a brig, the better one")
+	game.port = "skerry"
+	check(Bounty.offered(game).is_empty(), "pirate warrants wait for the lanes")
+	game.chapter = {"day": 1}
+	check(Bounty.offered(game).id == "redmayne", "then are offered out by pirate space")
+	game.pods.clear()
+	check(game.apply({"type": "take_warrant", "warrant": "redmayne"}) != "", "and need a brig")
+	game.port = "gutter"
+	game.visit = game.new_visit()
+	var cash: int = game.cash
+	check(game.legal_actions().has({"type": "report_warrant"}), "a warrant on Command's own can be told")
+	check(game.apply({"type": "report_warrant"}) == "" and game.cash == cash + data.bounty.report and game.standing.haldmark == 1 and Bounty.offered(game).is_empty(), "told, and thanked")
+	var other = fresh()
+	other.chapter = {"day": 1}
+	other.port = "gutter"
+	other.prisoner = {"id": "varrow", "day": other.day()}
+	cash = other.cash
+	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 12000 and other.standing.haldmark == -2, "or served, at a price")
+
+	game = fresh()
+	check(not Expedition.backing_offered(game), "nobody lends against an empty hold")
+	game.finds["mosswort"] = {"raw": 6, "tested": 0}
+	cash = game.cash
+	check(game.apply({"type": "take_backing"}) == "" and game.cash == cash + 2000 and game.lab_deal.loan == 2200, "the consortium lends against samples")
+	check(not Expedition.backing_offered(game) and load("res://core/money.gd").bank_refuses(game) != "", "one loan at a time")
+	cash = game.cash
+	check(game.apply({"type": "sell_finds", "item": "mosswort", "which": "raw"}) == "", "sold")
+	var taken: int = 2200 - game.lab_deal.loan
+	check(taken > 0 and game.cash > cash and taken == (game.cash - cash + taken) * 40 / 100, "a share goes to the loan: %d" % taken)
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.lab_deal.loan == game.lab_deal.loan, "and is saved")
 
 
 func test_repay_places() -> void:

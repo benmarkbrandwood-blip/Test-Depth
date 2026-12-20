@@ -15,6 +15,16 @@ History: `plan-g19-botanicals.md`, `plan-g21-life-ashore.md`.
 | The first version of that step paid less than the buyer next door | Agent price raised to the research station's rate | A new convenience must not quietly pay worse than what it replaces |
 | Players could not know where to sell or what paid | Lines on the page where it matters, and talk in the bar | Every rule the money depends on is said on screen. The bar is how a career is discovered |
 
+## Every career has open work (operator, 2026-12-20)
+
+"It might be a good model for almost all careers to have non-guild jobs that even non-career players can take on; it allows players to have a go at another career and will increase playability. e.g. a bounty hunter could pick up some plants, a trader could do some ruins for alien tech."
+
+- Each career has **open work**: no membership, no special equipment, offered where the player already goes (bars, job boards), worth doing when convenient.
+- The **guild, certification or pod** adds better pay and removes chores. It never gates the first taste.
+- Measure the **mixed player** (ordinary jobs plus whatever else is on the way), not only the specialist.
+
+Where each stands: plants and relics can be gathered and sold raw with no laboratory (but nothing tells a non-botanist to try: needs open requests, e.g. "bring two crates of silverfern" in a bar); petty warrants are open to anyone.
+
 ## The order to build in
 
 1. **A short plan doc** for the one career, with the pay sums worked out.

@@ -6,6 +6,7 @@
  "picks_max": 3,
  "buyer_cap": 6,
  "deal": {"visits": 3, "share": 40},
+ "backing": {"loan": 2000, "repay": 2200, "share": 40},
  "tiers": [
   [
    90,

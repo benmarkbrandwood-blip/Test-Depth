@@ -334,8 +334,10 @@ func _moves() -> Array:
 				out.append({"type": "sign_on", "post": post, "candidate": c.id})
 		if Losses.for_hire(self) != "" and cash >= data.bar.merc_fee:
 			out.append({"type": "hire_merc", "who": Losses.for_hire(self)})
-		if not Bounty.offered(self).is_empty():
+		if not Bounty.offered(self).is_empty() and Bounty.can_hold(self, Bounty.offered(self)):
 			out.append({"type": "take_warrant", "warrant": Bounty.offered(self).id})
+		if Bounty.can_report(self):
+			out.append({"type": "report_warrant"})
 		if Bounty.can_ask(self):
 			out.append({"type": "ask_around"})
 		if Bounty.can_confront(self):
@@ -362,6 +364,8 @@ func _moves() -> Array:
 		out.append({"type": "salvage_lab"})
 	if Expedition.deal_offered(self):
 		out.append({"type": "lab_deal"})
+	if Expedition.backing_offered(self):
+		out.append({"type": "take_backing"})
 	if Expedition.why_not_test(self) == "":
 		out.append({"type": "test_finds"})
 	for id in finds:
@@ -491,6 +495,8 @@ func apply(action: Dictionary) -> String:
 			why = Losses.sign_on(self, action.get("post"), action.get("candidate")) if Bar.here(self) else "there is no bar here"
 		"take_warrant":
 			why = Bounty.take(self, action.get("warrant"))
+		"report_warrant":
+			why = Bounty.report(self)
 		"ask_around":
 			why = Bounty.ask(self)
 		"seize":
@@ -499,6 +505,8 @@ func apply(action: Dictionary) -> String:
 			why = Bounty.deliver(self)
 		"hire_merc":
 			why = Losses.hire_merc(self, action.get("who")) if Bar.here(self) else "there is no bar here"
+		"take_backing":
+			why = Expedition.take_backing(self)
 		"lab_deal":
 			why = Expedition.take_deal(self)
 		"sell_finds":

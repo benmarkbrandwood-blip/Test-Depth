@@ -193,7 +193,12 @@ static func sell(game, id: Variant, which: Variant) -> String:
 	var got: int = n * price(game, id, which)
 	var paid: int = mini(game.lab_deal.owed, got * game.data.expeditions.deal.share / 100)     # toward a pod taken on payments
 	game.lab_deal.owed -= paid
-	game.cash += got - paid
+	var toward := 0
+	if kind_of_item(game.data, id) == "botanical":
+		toward = mini(game.lab_deal.get("loan", 0), got * game.data.expeditions.backing.share / 100)
+	if toward > 0:
+		game.lab_deal.loan -= toward
+	game.cash += got - paid - toward
 	if not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold
 		game.visit.sold["find_counted"] = 1
 		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
@@ -209,7 +214,7 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		game.finds.erase(id)
 	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
 	game.known[id] = tier(game.data, id)
-	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid})
+	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid + toward})
 	if new_paper:
 		game.events.append({"kind": "certified"})
 	return ""
@@ -229,6 +234,23 @@ static func salvage(game) -> String:
 	game.visit.erase("wreck")
 	_days(game, game.data.pods.lab.days)
 	game.events.append({"kind": "salvaged_lab"})
+	return ""
+
+
+# The consortium behind the plant buyers lends against samples: no date, no sharks, a share of each sale until paid.
+static func backing_offered(game) -> bool:
+	var botany: Dictionary = game.data.expeditions.kinds.botanical
+	return game.voyage.is_empty() and game.at == "" and game.expedition.is_empty() and game.lab_deal.get("loan", 0) == 0 \
+		and botany.buyers.has(game.data.ports[game.port].kind) and botany.items.any(func(i): return game.finds.has(i.id))
+
+
+static func take_backing(game) -> String:
+	if not backing_offered(game):
+		return "nobody here will lend against that"
+	var backing: Dictionary = game.data.expeditions.backing
+	game.lab_deal["loan"] = backing.repay
+	game.cash += backing.loan
+	game.events.append({"kind": "backed", "got": backing.loan, "owed": backing.repay, "share": backing.share})
 	return ""
 
 

@@ -60,7 +60,7 @@ static func bank_repayment(game) -> int:
 # Why the bank will not lend now, or "". It wants a Captain who owes nobody and whose accounts show a profit.
 static func bank_refuses(game) -> String:
 	var bank: Dictionary = game.data.rules.bank
-	if not game.debts.is_empty():
+	if not game.debts.is_empty() or game.lab_deal.get("loan", 0) > 0:
 		return "the bank lends only to those who owe nobody, and one loan at a time"
 	var then: Array = []
 	for row in game.ledger:

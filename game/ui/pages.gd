@@ -1200,16 +1200,23 @@ static func _warrants(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Bounty.offered(game)
 	if not offer.is_empty():
-		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, ui.data.bounty.pay * game.difficulty.pay / 100, ui.data.bounty.days], true)
-		if not Pods.has(game, "brig"):
-			_text(page, "With no brig they would ride in the bunk room, and might slip away.")
-		_chip(ui, _row(page), Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
+		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, offer.pay * game.difficulty.pay / 100, offer.get("days", ui.data.bounty.days)], true)
+		var choices := _row(page)
+		if not Bounty.can_hold(game, offer):
+			_text(page, "Nobody will give you this one without a brig. A yard can fit one.")
+		else:
+			if not Pods.has(game, "brig"):
+				_text(page, "With no brig they would ride in the bunk room, and might slip away.")
+			_chip(ui, choices, Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
+		if offer.get("command", false):
+			_text(page, "Command sent you out here. Serving this would be remembered; so would telling them.")
+			_chip(ui, choices, Words.action(game, {"type": "report_warrant"}), {"type": "report_warrant"})
 	if not game.warrant.is_empty():
 		var w := Bounty.entry(game, game.warrant.id)
 		var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
 		if game.warrant.seen_b != game.warrant.seen_a:
 			seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
-		_text(page, "Wanted: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + ui.data.bounty.days], true)
+		_text(page, "Wanted: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
 		if Bounty.can_ask(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
 		if Bounty.can_confront(game):
@@ -1280,11 +1287,15 @@ static func _samples(ui, page: Node) -> void:
 				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])
 		if game.visit.get("wreck", 0) == 1 and not game.pods.has("lab"):
 			_text(page, "A wrecked ship lies near the growing ground, its laboratory whole. It needs a free bay, and is lost track of if the ship leaves.")
+		if Expedition.backing_offered(game):
+			_text(page, "The consortium behind the buyers will lend %d cr against your samples: %d cr back, out of %d%% of each sale of plants, no date and nobody sent after you." % [ui.data.expeditions.backing.loan, ui.data.expeditions.backing.repay, ui.data.expeditions.backing.share])
+		if game.lab_deal.get("loan", 0) > 0:
+			_text(page, "Still owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
 		if game.lab_deal.owed > 0:
 			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal", "salvage_lab"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal", "salvage_lab", "take_backing"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 
@@ -1366,6 +1377,8 @@ static func _money(ui, page: Node) -> void:
 			_text(page, "Not now: %s." % why)
 		elif trading:
 			_chip(ui, _row(page), "Borrow from Ledger House", {"type": "borrow", "shark": "bank"})
+	if game.lab_deal.get("loan", 0) > 0:
+		_text(page, "Owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
 	_text(page, "Loan sharks", true)
 	_text(page, "Pay late and their people come looking: the first two times a beating and your money, after that it can be your life.")
 	var cheapest := 1 << 30

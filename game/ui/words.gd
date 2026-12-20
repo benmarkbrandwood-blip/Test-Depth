@@ -181,6 +181,10 @@ static func action(game, a: Dictionary) -> String:
 			return "%s slips out by the door" % crew(data, game.fight.units[a.who].id).capitalize()
 		"salvage_lab":
 			return "Bring the wrecked ship's laboratory aboard"
+		"take_backing":
+			return "Borrow %d cr from the plant buyers' consortium" % game.data.expeditions.backing.loan
+		"report_warrant":
+			return "Tell Haldmark Command instead"
 		"lab_deal":
 			return "Take the laboratory now, and pay from your sales"
 		"sweep":
@@ -514,6 +518,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
 		"salvaged_lab":
 			return "The laboratory is winched aboard and bolted into the bay."
+		"backed":
+			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]
+		"warrant_reported":
+			return "You tell Command who wants %s. They thank you, quietly, and pay %d cr. Someone on this moon will have noticed." % [wanted(data, e.warrant).name, e.amount]
 		"lab_deal":
 			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
 		"surveyed":
