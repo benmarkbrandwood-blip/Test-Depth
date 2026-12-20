@@ -87,6 +87,7 @@ func _init() -> void:
 		test_career()
 		test_dossier()
 		test_dossier_sources()
+		test_conduct_close()
 		test_repair_advice()
 		test_liaison()
 		test_maps()
@@ -2762,6 +2763,34 @@ func test_dossier_sources() -> void:
 	check(talk.apply({"type": "tell_brandt", "leader": "vant"}) == "" and talk.events[0].verdict == "holds" and Dossier.holds(talk, "vant"), "a second kind makes it hold")
 	back = Save.from_text(Save.to_text(talk), data)
 	check(back.error == "" and Dossier.holds(back.game, "vant"), "what was told is kept: " + back.error)
+
+
+func test_conduct_close() -> void:
+	var Dossier = load("res://core/dossier.gd")
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.dossier = {"brief": "", "seen": [{"leader": "vant", "way": "bar", "day": 0}, {"leader": "vant", "way": "dispatch", "day": 0}]}
+	check(game.apply({"type": "tell_brandt", "leader": "vant"}) == "" and game.dossier.held == game.day() and not Dossier.closed(game), "the file holds; nothing closes yet")
+	var later = Save.from_text(Save.to_text(game), data).game
+	later.watch += data.dossier.wrong_after_days * later.WATCHES_PER_DAY
+	later.events = []
+	Dossier.settle(later)
+	check(Dossier.closed(later) and later.events.any(func(e): return e.kind == "conduct_closed"), "a few days on, the records disagree")
+	check(Voice.indications(later).has(data.dossier.wrong_lines[0]) and Voice.stirring(later), "and the console says so")
+	later.events = []
+	Dossier.settle(later)
+	check(later.events.is_empty(), "closed once")
+	game.history.append({"type": "order", "order": "wait"})
+	Dossier.settle(game)
+	check(Dossier.closed(game), "or as soon as the ship has been under")
+	var back = Save.from_text(Save.to_text(later), data)
+	check(back.error == "" and Dossier.closed(back.game), "kept in a save: " + back.error)
+	var other = fresh()
+	other.dossier = {"brief": "orrey", "seen": [{"leader": "vant", "way": "relic", "day": 0}]}
+	other.events = [{"kind": "captured"}]
+	Dossier.settle(other)
+	check(other.dossier.seen[-1].leader == "vant", "proof goes first to a leader who has some")
 
 
 func test_career() -> void:

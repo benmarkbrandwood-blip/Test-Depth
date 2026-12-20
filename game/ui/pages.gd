@@ -352,7 +352,7 @@ const STORY := [
 	"The station was attacked. It was destroyed, and every sister ship with it. Yours, the Siebenschlaefer, got away.",
 	"Your orders come from Command. Blend in with ordinary spacefarers: take work, trade, give nobody a reason to look twice. Find out about the enemy that controls the other nations, and how it can be fought.",
 	"One thing more, Captain. Command informs you that a spy may be on board.",
-	"The tabs along the top are your tools. The Officers' Mess lists what can be done about the spy, and what you have done so far. The Jobs tab tracks the job in hand. The ship's console will tell you what the ship knows about itself.",
+	"The tabs along the top are your tools. The Officers' Mess lists what can be done about the spy and what you have done so far, and later keeps Command's file. The Jobs tab tracks the job in hand. The ship's console will tell you what the ship knows about itself.",
 ]
 
 
@@ -975,11 +975,18 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	if ui.card_kind == "conduct":
+		_text(box, ui.data.dossier.close.title, true)
+		_picture(box, "face/brandt-cover", 220)
+		for line in ui.data.dossier.close.lines:
+			_text(box, line)
+		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		return
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
 	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
 	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
-	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. No further chapter is built yet. Trade and jobs go on.")
+	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. Trade and jobs go on, and Command will be in touch.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 
 
@@ -1041,7 +1048,13 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 
 # The plots, one tab each. A plot's tab appears when its thread of jobs begins: only the spy so far.
 static func _mess(ui, page: Node) -> void:
-	_pick(ui, _row(page), "The spy", "plot_pick", "spy")
+	var plots := _row(page)
+	_pick(ui, plots, "The spy", "plot_pick", "spy")
+	if not ui.game.dossier.is_empty():
+		_pick(ui, plots, "Command's file", "plot_pick", "file")
+		if ui.plot_pick == "file":
+			_file(ui, page)
+			return
 	var confined: String = "" if ui.game.held.is_empty() else ui.game.held.person
 	var aboard: Array = ui.data.crew.keys().filter(func(post): return post != confined).map(func(post): return _holder(ui.game, post))
 	_scene(page, "mess", aboard.filter(func(p): return p != ""))
@@ -1477,12 +1490,15 @@ static func _file(ui, page: Node) -> void:
 	if game.dossier.is_empty():
 		return
 	_text(page, "Command's brief and the file", true)
+	if Dossier.closed(game):
+		_text(page, "Chapter closed on day %d: Cold Conduct." % game.dossier.closed)
 	var who: Dictionary = Dossier.leader(game)
 	if not who.is_empty():
 		_text(page, "Watch %s at %s. Brandt wants one thing you can swear to." % [who.name, Words.port(ui.data, who.port)])
 		_on_map(ui, _row(page), who.port, "Show on map")
 	else:
-		_text(page, "Brandt wants two kinds of proof on a leader. Talk in bars, messages you take down, people who take your cargo, prisoners, relics, collecting and whoever you follow may all add to it. Tell Brandt from the Dock page.")
+		if not Dossier.closed(game):
+			_text(page, "Brandt wants two kinds of proof on a leader. Talk in bars, messages you take down, people who take your cargo, prisoners, relics, collecting and whoever you follow may all add to it. Tell Brandt from the Dock page.")
 	for id in ui.data.dossier.leaders:
 		var leader: Dictionary = ui.data.dossier.leaders[id]
 		var seen: Array = game.dossier.seen.filter(func(f): return f.leader == id)

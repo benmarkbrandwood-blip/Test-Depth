@@ -568,6 +568,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"conduct_closed":
+			return data.dossier.close.news
 		"told_brandt":
 			var said := PackedStringArray([data.dossier.report.say % data.dossier.leaders[e.leader].name])
 			for kind in e.kinds:

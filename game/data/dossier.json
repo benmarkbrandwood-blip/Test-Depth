@@ -170,5 +170,20 @@
   "thin": "\"One kind of proof, Captain. A careful enemy could have made it for us. Bring me the same thing from somewhere else.\"",
   "holds": "Brandt is quiet for a long moment. \"Two roads to the same person. That holds. I have seen this manner before, closer to home than the Concord.\"",
   "again": "\"It fits what we already hold.\""
+ },
+ "wrong_after_days": 6,
+ "wrong_lines": [
+  "Log check: two entries for one watch at the Tollhouse approach. Both are in my format. They do not agree.",
+  "Correction: the date of Governor Orrey's appointment is held twice, a year apart. No source has changed it."
+ ],
+ "close": {
+  "news": "Checking its own log, the ship finds a day written twice, and the two do not agree. It corrects itself, and then corrects the correction.",
+  "title": "CHAPTER CLOSED: COLD CONDUCT",
+  "lines": [
+   "Brandt comes aboard without being sent for. \"Your file has gone up. I am told it matches others, from people who have never heard of you. Some of those people are no longer answering.\"",
+   "\"It is not cruelty. Cruel people enjoy it. These do not enjoy anything.\"",
+   "When Brandt has gone, the console is still lit. The ship has written a line nobody asked for: \"Two records of the same day. I have checked which of them is mistaken. Neither is.\"",
+   "Trade, work and the file go on."
+  ]
  }
 }

@@ -3,6 +3,7 @@
 # Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
 extends "res://tests/run.gd"
 
+const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 
@@ -13,6 +14,7 @@ var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
+var dossier := 0        # dossier=1: take the liaison's brief and report as the work allows; 2: also go to watch the leader asked for
 var funded := 0          # extra cash at the start, for a player who has earned before taking up a career
 var kit := ""            # a pod already fitted
 var local := false        # the botanist works whatever is nearest
@@ -58,6 +60,7 @@ func _init() -> void:
 						offer.tested = offer.tested * int(kv[1]) / 100
 			"preset": preset = kv[1]
 			"funded": funded = int(kv[1])
+			"dossier": dossier = int(kv[1])
 			"advance":
 				for kind in data.rules.career.advance.values():
 					for key in kind:
@@ -121,6 +124,7 @@ func play_one(s: int) -> Dictionary:
 	var worth: Dictionary = {}
 	var flow: Dictionary = {}
 	var accepted: Dictionary = {}
+	var held_day := -1      # the first day a file on a leader holds
 	while game.ending.is_empty() and game.day() <= cap_days and steps < 4000:
 		var legal: Array = game.legal_actions()
 		if legal.is_empty():
@@ -139,6 +143,8 @@ func play_one(s: int) -> Dictionary:
 				note("refused legal", s, "%s -> %s" % [JSON.stringify(action), why])
 				break
 		steps += 1
+		if held_day < 0 and data.dossier.leaders.keys().any(func(id): return Dossier.holds(game, id)):
+			held_day = game.day()
 		for e in game.events:
 			kinds[e.kind] = kinds.get(e.kind, 0) + 1
 			for key in ["amount", "cost", "fine", "got"]:
@@ -180,7 +186,7 @@ func play_one(s: int) -> Dictionary:
 		debt += d.owed
 	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
-		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done,
+		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
 		"station_claimed": game.stations.relay.claimed, "standing": game.standing.duplicate()}
 
@@ -227,6 +233,14 @@ func choose(game, legal: Array, pick) -> Dictionary:
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
+	if dossier > 0:
+		for a in legal:
+			if a.type in ["take_brief", "tell_brandt", "watch_leader"]:
+				return a
+		if dossier == 2 and game.job.is_empty() and Dossier.leader(game).has("port"):
+			var hop := toward(game, legal, [Dossier.leader(game).port])
+			if not hop.is_empty():
+				return hop
 	var housekeeping: Dictionary = keep_house(game, legal)
 	if not housekeeping.is_empty():
 		return housekeeping
@@ -701,6 +715,10 @@ func summary(rows: Array) -> Dictionary:
 		per_game[k] = snappedf(float(per_game[k]) / rows.size(), 0.1)
 	out["mean_events_per_game"] = per_game
 	out["outcomes"] = outcomes
+	if dossier > 0:
+		var held: Array = rows.map(func(r): return r.held_day).filter(func(d): return d >= 0)
+		held.sort()
+		out["file_holds"] = {"games": held.size(), "median_day": held[held.size() / 2] if not held.is_empty() else -1}
 	out["games_with_event"] = kinds
 	out["games_taking_job"] = taken
 	out["games_with_pod"] = rows.filter(func(r): return not r.pods.is_empty()).size()

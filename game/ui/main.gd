@@ -54,6 +54,7 @@ var setup := false            # the settings page is up
 var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
+var card_kind := "spy"        # which chapter's
 var done: Dictionary = {}     # the job just delivered: its card is up
 var pictures := true          # the tests of other things turn them off
 var leaving := ""             # where the ship has just left from: its picture is up
@@ -180,7 +181,11 @@ func act(action: Dictionary) -> void:
 		var how: String = "" if game.ending.is_empty() else ": " + game.ending.outcome
 		if game.events.any(func(e): return e.kind == "chapter"):
 			card = true
+			card_kind = "spy"
 			how = ": chapter closed, " + game.chapter.outcome
+		if game.events.any(func(e): return e.kind == "conduct_closed"):
+			card = true
+			card_kind = "conduct"
 		if pictures and had != "":
 			for e in game.events:
 				if e.kind == "paid":

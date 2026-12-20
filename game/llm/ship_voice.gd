@@ -23,7 +23,7 @@ const SHOTS := [["What is it like out there?", "Outside the hull it is cold and 
 
 # Short of the waking there are two stages: an instrument, and, once it has been under, one that wonders.
 static func stirring(game) -> bool:
-	return game.history.any(func(a): return a.type == "order")
+	return game.dossier.has("closed") or game.history.any(func(a): return a.type == "order")
 
 
 static func _stage(game) -> String:
@@ -51,6 +51,8 @@ static func indications(game) -> Array:
 		if under > i * 8:
 			var line: String = game.data.ship_voice.indications[i]
 			out.append(line % (under % 50 + 4) if line.contains("%d") else line)
+	if game.dossier.has("closed"):
+		out.append_array(game.data.dossier.wrong_lines)
 	return out
 
 

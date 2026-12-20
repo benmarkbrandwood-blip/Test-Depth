@@ -1,7 +1,7 @@
 # G29: chapter 2, Cold Conduct
 
 **Librarian type:** plan
-**Status:** steps 1 to 3 built (save version 33), step 4 not started. Design: `design-draft-main-plot.md` §2.
+**Status:** built, steps 1 to 4 (save version 33). Design: `design-draft-main-plot.md` §2.
 
 ## Steps
 | Step | What | State |
@@ -9,7 +9,7 @@
 | 1 | Brandt's first brief and the first sighting | built |
 | 2 | Other sources of sightings, from careers and bars; more leaders | built |
 | 3 | Telling Brandt what is known, and the answer | built |
-| 4 | The ship's records begin to disagree; the chapter closes | not started |
+| 4 | The ship's records begin to disagree; the chapter closes | built |
 
 ## Step 1
 - **Trigger:** the spy chapter is closed and 8 days have passed. A career is not needed. In any port, Brandt brings the brief to the Dock page.
@@ -29,3 +29,10 @@
 Knowledge comes by several roads, some through the player's own career, and is shared in conversation with the liaison.
 - **More sources:** a statement from someone taken (warrant or kidnapping), a relic, a sample or find while collecting, and something picked up while following a wanted person or a ship. Messenger drones count under messages.
 - **Telling:** docked anywhere, Brandt can be sent for and told what is new on a leader; each kind of proof gets its own answer. Two different kinds make a file that holds. A thin file costs nothing (changed from the design: it is a conversation). No wrong files yet.
+
+## Step 4
+- Once a file holds, the chapter closes at the next dock after the ship has been under, or six days on: a card, and lines on the console that do not add up (the ship's first doubt).
+- Proof found in passing now goes first to a leader who already has some.
+
+## Measured (test player, 30 games each, 90 days, 2026-12-21)
+Files that hold, going to watch the leader asked for: job 23, trader 22, botanist 29, bounty, tracker, kidnapper, assassin and relic 30; median day 19 to 36. Without going: botanist and relic 0, others 5 to 30. These were measured before proof was made to gather on one leader.

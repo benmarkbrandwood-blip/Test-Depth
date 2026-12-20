@@ -61,9 +61,30 @@ static func watch(game, way: Variant) -> String:
 	return ""
 
 
+static func _orders(game) -> int:
+	return game.history.filter(func(a): return a.type == "order").size()
+
+
+static func closed(game) -> bool:
+	return game.dossier.has("closed")
+
+
+# Once a file holds, the ship's records stop agreeing: the next time it has been under, or a few days on.
+static func _close(game) -> void:
+	if not game.dossier.has("held") or closed(game) or not game.voyage.is_empty() or not game.dive.is_empty():
+		return
+	if _orders(game) <= game.dossier.orders and game.day() < game.dossier.held + game.data.dossier.wrong_after_days:
+		return
+	game.dossier["closed"] = game.day()
+	game.events.append({"kind": "conduct_closed"})
+
+
 # Run after every action: what the Captain's own work turns up about the leaders. At most one a day.
 static func settle(game) -> void:
-	if game.dossier.is_empty() or game.ending.size() > 0 or game.dossier.seen.any(func(f): return f.day == game.day() and game.data.dossier.passive.has(f.way)):
+	if game.dossier.is_empty() or game.ending.size() > 0:
+		return
+	_close(game)
+	if game.dossier.seen.any(func(f): return f.day == game.day() and game.data.dossier.passive.has(f.way)):
 		return
 	var ways: Array = []
 	for e in game.events:
@@ -79,8 +100,11 @@ static func settle(game) -> void:
 			ways.append("statement")
 		elif e.kind == "took" and not e.lost:
 			ways.append("relic" if game.data.expeditions.kinds.relic.items.any(func(i): return i.id == e.item) else "sample")
+	var order: Array = game.data.dossier.leaders.keys()
+	var started: Array = order.filter(func(id): return game.dossier.seen.any(func(f): return f.leader == id))
+	order = started + order.filter(func(id): return not id in started)
 	for way in ways:
-		for id in game.data.dossier.leaders:
+		for id in order:
 			# talk and cargo speak of a leader near by; the rest may turn up anything on anyone
 			if not _has(game, id, [way]) and (not way in ["bar", "cargo"] or game.port in game.data.dossier.leaders[id].near):
 				game.dossier.seen.append({"leader": id, "way": way, "day": game.day()})
@@ -116,5 +140,8 @@ static func tell(game, id: Variant) -> String:
 			f["told"] = true
 			if not kind_of(game, f.way) in kinds:
 				kinds.append(kind_of(game, f.way))
+	if not game.dossier.has("held") and holds(game, id):
+		game.dossier["held"] = game.day()
+		game.dossier["orders"] = _orders(game)
 	game.events.append({"kind": "told_brandt", "leader": id, "kinds": kinds, "verdict": "again" if held else "holds" if holds(game, id) else "thin"})
 	return ""

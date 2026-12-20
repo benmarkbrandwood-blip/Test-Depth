@@ -320,6 +320,20 @@ func brief() -> void:
 		tell.pressed.emit()
 		check(_on_screen(ui, "One kind of proof"), "and Brandt answers")
 		scan(ui)
+	ui.plot_pick = "file"
+	ui.look_at("tab", "Officers' Mess")
+	await process_frame
+	await process_frame
+	check(_on_screen(ui, "Command's brief and the file"), "the file has its own tab in the Mess")
+	scan(ui)
+	ui.plot_pick = "spy"
+	ui.card = true
+	ui.card_kind = "conduct"
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "CHAPTER CLOSED: COLD CONDUCT") and ui.find_child("CarryOn", true, false) != null, "chapter 2's closing card")
+	scan(ui)
+	ui.look_at("card", false)
 
 
 # The two bars are in proportion, and every part is also said in words.
