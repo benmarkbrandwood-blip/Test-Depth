@@ -164,13 +164,16 @@ static func action(game, a: Dictionary) -> String:
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
 		"take_warrant":
-			return "Take the warrant: %s" % Bounty.entry(game, a.warrant).name
+			var job: Dictionary = Bounty.entry(game, a.warrant)
+			return {"": "Take the warrant: %s", "snatch": "Take the job: bring %s in", "mark": "Take the contract on %s"}[Bounty.kind(job)] % job.name
 		"ask_around":
 			return "Ask after them (%d cr)" % game.data.bounty.ask
 		"seize":
-			return "Take %s now" % Bounty.entry(game, game.warrant.id).name
+			var quarry: Dictionary = Bounty.entry(game, game.warrant.id)
+			return ("Go for %s now" if Bounty.kind(quarry) == "mark" else "Take %s now") % quarry.name
 		"deliver":
-			return "Hand over %s" % Bounty.entry(game, game.prisoner.id).name
+			var held: Dictionary = Bounty.entry(game, game.prisoner.id)
+			return ("Claim the fee for %s" if Bounty.kind(held) == "mark" else "Hand over %s") % held.name
 		"sign_on":
 			return "Sign %s on as %s" % [candidate(data, a.post, a.candidate).name, data.crew[a.post].role]
 		"hire_merc":
@@ -196,7 +199,7 @@ static func action(game, a: Dictionary) -> String:
 		"send_command":
 			return "Send it to Haldmark Command"
 		"take_career":
-			return {"bounty": "Take up bounty hunting", "botany": "Take up botany", "tracking": "Take up tracking", "trade": "Take up trade"}[a.career]
+			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":
 			return "Tell Haldmark Command instead"
 		"lab_deal":
@@ -464,13 +467,19 @@ static func _plain(data, e: Dictionary) -> String:
 		"certified":
 			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
 		"warrant_taken":
-			return "You take the warrant for %s." % e.name
+			return "You take on %s." % e.name
 		"sighted":
 			return "They are here: %s was seen in the back not an hour ago." % e.name
 		"trail":
 			return "Not here. Word is that %s is at %s now." % [e.name, port(data, e.place)]
 		"prisoner_taken":
 			return "%s goes down and is taken alive, %s." % [e.name, "into the brig" if e.brig else "cuffed in the bunk room, which the crew do not care for"]
+		"snatched":
+			return "%s is down, bound and carried aboard. People saw, and the crew will not meet your eye." % e.name
+		"marked":
+			return "%s goes down and does not get up. People saw, and the crew will not meet your eye." % e.name
+		"fee_paid":
+			return "The work on %s is paid for: %d cr." % [e.name, e.amount]
 		"got_away":
 			return "%s is gone, and will not stay in this place." % e.name
 		"delivered_up":
@@ -555,7 +564,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"trace_lapsed":
 			return "The %s is long gone; your client has stopped waiting." % ship(data, e.trace)
 		"career":
-			var line: String = {"bounty": "bounty hunting", "botany": "botany", "tracking": "tracking", "trade": "trade"}[e.id]
+			var line: String = data.rules.career.names[e.id]
 			var out: String = "Command notes that you have taken up %s." % line
 			if e.amount > 0:
 				out += " They put up %d cr toward it." % e.amount

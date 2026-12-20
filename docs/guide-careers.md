@@ -49,6 +49,11 @@ A career is not finished until it can earn a living, with its open work, in most
 | Bounty hunting | 81 | 56 | 30 |
 | Botany | 89 | 44 | 27 |
 | Tracking | 85 | 51 | 33 |
+| Kidnapping | 87 | 53 | 31 |
+| Killing for hire | 82 | 47 | 26 |
+| Relic hunting | 86 | 50 | 29 |
+
+**Bars show other work in turns** (operator, 2026-12-20, `core/notices.gd`): a career taken up, or a kind of job ever taken on, shows in full; the rest rotate, one per bar, by place and every 3 days. Command's own warrant always shows.
 
 ## The recipe
 

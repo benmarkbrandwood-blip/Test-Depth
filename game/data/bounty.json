@@ -538,6 +538,435 @@
    "days": 45,
    "brig": true,
    "again": 90
+  },
+  {
+   "id": "snatch_grenzstern",
+   "kind": "snatch",
+   "name": "Cosmo Eskel",
+   "crime": "holds ledgers a rival house wants read to them",
+   "from": "haven",
+   "hides": [
+    "rafe",
+    "kilnholm",
+    "saltmere"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_grenzstern",
+   "kind": "mark",
+   "name": "Lorne Holm",
+   "crime": "has been bought a death by a cartel",
+   "from": "haven",
+   "hides": [
+    "greenreach",
+    "rafe",
+    "saltmere"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_halden_gate",
+   "kind": "snatch",
+   "name": "Hollis Lund",
+   "crime": "knows where a partner put the money",
+   "from": "respite",
+   "hides": [
+    "tarn",
+    "skimmer",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_halden_gate",
+   "kind": "mark",
+   "name": "Quin Oakes",
+   "crime": "sold out a whole work crew and walked free",
+   "from": "respite",
+   "hides": [
+    "tarn",
+    "skimmer",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_cairn",
+   "kind": "snatch",
+   "name": "Maud Thorne",
+   "crime": "designed something a yard wants to own",
+   "from": "tarn",
+   "hides": [
+    "skimmer",
+    "respite",
+    "tally"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_cairn",
+   "kind": "mark",
+   "name": "Vida Calloway",
+   "crime": "runs a debt house that somebody wants closed",
+   "from": "tarn",
+   "hides": [
+    "skimmer",
+    "respite",
+    "tally"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_vossens_gap",
+   "kind": "snatch",
+   "name": "Rasa Gull",
+   "crime": "left a family business that wants them back",
+   "from": "tally",
+   "hides": [
+    "pennant",
+    "citadel",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_vossens_gap",
+   "kind": "mark",
+   "name": "Dessa Juno",
+   "crime": "knows too much for a ministry's comfort",
+   "from": "tally",
+   "hides": [
+    "pennant",
+    "citadel",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_ceder",
+   "kind": "snatch",
+   "name": "Wim Nyberg",
+   "crime": "can name who bought a tribunal",
+   "from": "tinker",
+   "hides": [
+    "citadel",
+    "farside",
+    "rime"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_ceder",
+   "kind": "mark",
+   "name": "Ines Rook",
+   "crime": "has a rival who pays in advance",
+   "from": "tinker",
+   "hides": [
+    "citadel",
+    "farside",
+    "rime"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_terrace",
+   "kind": "snatch",
+   "name": "Edvard Brisk",
+   "crime": "holds ledgers a rival house wants read to them",
+   "from": "harrow",
+   "hides": [
+    "sill",
+    "greenreach",
+    "tinker"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_terrace",
+   "kind": "mark",
+   "name": "Nils Eskel",
+   "crime": "has been bought a death by a cartel",
+   "from": "harrow",
+   "hides": [
+    "sill",
+    "greenreach",
+    "tinker"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_gloam",
+   "kind": "snatch",
+   "name": "Jarek Iversen",
+   "crime": "knows where a partner put the money",
+   "from": "pall",
+   "hides": [
+    "ember",
+    "hush",
+    "rafe"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_gloam",
+   "kind": "mark",
+   "name": "Stellan Lund",
+   "crime": "sold out a whole work crew and walked free",
+   "from": "pall",
+   "hides": [
+    "ember",
+    "hush",
+    "rafe"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_ashfall",
+   "kind": "snatch",
+   "name": "Orla Pryce",
+   "crime": "designed something a yard wants to own",
+   "from": "rigg",
+   "hides": [
+    "gutter",
+    "spindrift",
+    "skerry"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_ashfall",
+   "kind": "mark",
+   "name": "Ada Thorne",
+   "crime": "runs a debt house that somebody wants closed",
+   "from": "rigg",
+   "hides": [
+    "gutter",
+    "spindrift",
+    "skerry"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_brine",
+   "kind": "snatch",
+   "name": "Tove Drummond",
+   "crime": "left a family business that wants them back",
+   "from": "buoy",
+   "hides": [
+    "spindrift",
+    "haven",
+    "crossing"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_brine",
+   "kind": "mark",
+   "name": "Fenn Gull",
+   "crime": "knows too much for a ministry's comfort",
+   "from": "buoy",
+   "hides": [
+    "spindrift",
+    "haven",
+    "crossing"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_meridian_cross",
+   "kind": "snatch",
+   "name": "Bram Kestle",
+   "crime": "can name who bought a tribunal",
+   "from": "envoy",
+   "hides": [
+    "crossing",
+    "haven",
+    "beacon"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_meridian_cross",
+   "kind": "mark",
+   "name": "Kit Nyberg",
+   "crime": "has a rival who pays in advance",
+   "from": "envoy",
+   "hides": [
+    "crossing",
+    "haven",
+    "beacon"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_the_scatter",
+   "kind": "snatch",
+   "name": "Greta Sable",
+   "crime": "holds ledgers a rival house wants read to them",
+   "from": "skerry",
+   "hides": [
+    "gutter",
+    "rigg",
+    "hollow"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_the_scatter",
+   "kind": "mark",
+   "name": "Pim Brisk",
+   "crime": "has been bought a death by a cartel",
+   "from": "skerry",
+   "hides": [
+    "gutter",
+    "rigg",
+    "hollow"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_choirs_vigil",
+   "kind": "snatch",
+   "name": "Lorne Farrow",
+   "crime": "knows where a partner put the money",
+   "from": "antiphon",
+   "hides": [
+    "verger",
+    "rafe",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_choirs_vigil",
+   "kind": "mark",
+   "name": "Ulric Iversen",
+   "crime": "sold out a whole work crew and walked free",
+   "from": "antiphon",
+   "hides": [
+    "verger",
+    "rafe",
+    "kilnholm"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
+  },
+  {
+   "id": "snatch_lantern",
+   "kind": "snatch",
+   "name": "Quin Morrow",
+   "crime": "designed something a yard wants to own",
+   "from": "gaslight",
+   "hides": [
+    "beacon",
+    "wick",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 17000,
+   "again": 90,
+   "days": 30,
+   "brig": true
+  },
+  {
+   "id": "mark_lantern",
+   "kind": "mark",
+   "name": "Cosmo Pryce",
+   "crime": "runs a debt house that somebody wants closed",
+   "from": "gaslight",
+   "hides": [
+    "beacon",
+    "wick",
+    "haven"
+   ],
+   "with": 2,
+   "pay": 15000,
+   "again": 120,
+   "days": 40
   }
  ],
  "report": 500,
@@ -613,6 +1042,20 @@
   ],
   "command": [
    "is a Haldmark Command officer the syndicates want to have words with"
+  ],
+  "snatch": [
+   "holds ledgers a rival house wants read to them",
+   "knows where a partner put the money",
+   "designed something a yard wants to own",
+   "left a family business that wants them back",
+   "can name who bought a tribunal"
+  ],
+  "mark": [
+   "has been bought a death by a cartel",
+   "sold out a whole work crew and walked free",
+   "runs a debt house that somebody wants closed",
+   "knows too much for a ministry's comfort",
+   "has a rival who pays in advance"
   ]
  }
 }

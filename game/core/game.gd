@@ -346,8 +346,10 @@ func _moves() -> Array:
 				out.append({"type": "sign_on", "post": post, "candidate": c.id})
 		if Losses.for_hire(self) != "" and cash >= data.bar.merc_fee:
 			out.append({"type": "hire_merc", "who": Losses.for_hire(self)})
-		if not Bounty.offered(self).is_empty() and Bounty.can_hold(self, Bounty.offered(self)):
-			out.append({"type": "take_warrant", "warrant": Bounty.offered(self).id})
+		for which in Bounty.KINDS:
+			var job: Dictionary = Bounty.offered(self, which)
+			if not job.is_empty() and Bounty.can_hold(self, job):
+				out.append({"type": "take_warrant", "warrant": job.id})
 		if not Tracking.offered(self).is_empty():
 			out.append({"type": "take_trace", "trace": Tracking.offered(self).id})
 		if Tracking.can_ask(self):

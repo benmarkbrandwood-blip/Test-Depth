@@ -18,6 +18,7 @@ const Pods = preload("res://core/pods.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
+const Notices = preload("res://core/notices.gd")
 const Career = preload("res://core/career.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Fight = preload("res://core/fight.gd")
@@ -489,16 +490,21 @@ static func _career(ui, page: Node) -> void:
 		return
 	_text(page, "Haldmark Command suggests you take up a line of work of your own", true)
 	var given := Career.grant(game, "trade") > 0
-	_text(page, "Hunting bounties, gathering plants, tracking ships or trading: it stops none of the others.")
-	if given:
-		_text(page, "Toward it they will put up %d cr for bounty hunting, %d cr for botany, %d cr for tracking or %d cr for trade." % [Career.grant(game, "bounty"), Career.grant(game, "botany"), Career.grant(game, "tracking"), Career.grant(game, "trade")])
-	if Career.advance(game, "bounty") + Career.advance(game, "botany") + Career.advance(game, "trade") > 0:
-		var lends := PackedStringArray()
-		for kind in Career.KINDS:
-			if Career.advance(game, kind) > 0:
-				lends.append("%d cr for %s" % [Career.advance(game, kind), {"bounty": "bounty hunting", "botany": "botany", "tracking": "tracking", "trade": "trade"}[kind]])
-		_text(page, "They will advance %s: no interest and no date, paid back out of %d%% of what that work earns." % [" or ".join(lends), ui.data.rules.career.share])
-	_text(page, "A bounty hunter is fitted with a brig, and a tracker with a listening rig%s. The ship has one bay: it takes one or the other." % (" at their cost" if given else ", paid for on the same terms"))
+	_text(page, "Any one of these, with its backing. It stops you doing none of the others.")
+	for kind in Career.KINDS:
+		var terms := PackedStringArray()
+		if Career.grant(game, kind) > 0:
+			terms.append("%d cr toward it" % Career.grant(game, kind))
+		if Career.advance(game, kind) > 0:
+			terms.append("%d cr advanced" % Career.advance(game, kind))
+		if Career.POD.has(kind):
+			terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
+		if kind == "assassin":
+			terms.append("needs a mercenary aboard")
+		if not terms.is_empty():
+			_text(page, "%s: %s." % [Career.name_of(ui.data, kind).capitalize(), ", ".join(terms)])
+	if Career.advance(game, "bounty") > 0:
+		_text(page, "An advance has no interest and no date. It comes back out of %d%% of all you earn." % ui.data.rules.career.share)
 	var row := _row(page)
 	for kind in Career.KINDS:
 		if Career.can_take(game, kind):
@@ -1218,10 +1224,14 @@ static func _bar(ui, page: Node) -> void:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
 	_warrants(ui, page)
 	_traces(ui, page)
+	var sites: Array = game.heard.filter(func(id): return id.begins_with("relic:")).map(func(id): return Words.port(ui.data, id.trim_prefix("relic:")))
+	if not sites.is_empty():
+		if game.career.get("id", "") == "relics" or game.known.keys().any(func(id): return Expedition.kind_of_item(ui.data, id) == "relic"):
+			_text(page, "Relics are talked of at: %s." % ", ".join(sites))
+		else:      # not this Captain's trade: one old story at a time
+			_text(page, "Heard of: relics at %s." % sites[game.day() / Notices.TURN_DAYS % sites.size()])
 	for id in game.heard:
-		if id.begins_with("relic:"):
-			_text(page, "Heard of: relics at %s." % Words.port(ui.data, id.trim_prefix("relic:")))
-		elif ui.data.jobs[id].from_port == game.port:
+		if not id.begins_with("relic:") and ui.data.jobs[id].from_port == game.port:
 			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
 
 
@@ -1253,25 +1263,14 @@ static func _traces(ui, page: Node) -> void:
 # Warrants: the one on offer here, the one in hand, and whoever is waiting to be handed over.
 static func _warrants(ui, page: Node) -> void:
 	var game = ui.game
-	var offer := Bounty.offered(game)
-	if not offer.is_empty():
-		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, Bounty.offer_pay(game, offer), offer.get("days", ui.data.bounty.days)], true)
-		var choices := _row(page)
-		if not Bounty.can_hold(game, offer):
-			_text(page, "Nobody will give you this one without a brig. A yard can fit one.")
-		else:
-			if not Pods.has(game, "brig"):
-				_text(page, "With no brig they would ride in the bunk room, and might slip away.")
-			_chip(ui, choices, Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
-		if offer.get("command", false):
-			_text(page, "Command sent you out here. Serving this would be remembered; so would telling them.")
-			_chip(ui, choices, Words.action(game, {"type": "report_warrant"}), {"type": "report_warrant"})
+	for which in Bounty.KINDS:
+		_offer(ui, page, Bounty.offered(game, which))
 	if not game.warrant.is_empty():
 		var w := Bounty.entry(game, game.warrant.id)
 		var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
 		if game.warrant.seen_b != game.warrant.seen_a:
 			seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
-		_text(page, "Wanted: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
+		_text(page, "%s: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [{"": "Wanted", "snatch": "To be taken", "mark": "The mark"}[Bounty.kind(w)], w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
 		if Bounty.can_ask(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
 		if Bounty.can_confront(game):
@@ -1279,9 +1278,37 @@ static func _warrants(ui, page: Node) -> void:
 			_chip(ui, _row(page), Words.action(game, {"type": "seize"}), {"type": "seize"})
 	if not game.prisoner.is_empty():
 		var w := Bounty.entry(game, game.prisoner.id)
-		_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+		if Bounty.kind(w) == "mark":
+			_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
+		else:
+			_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
 		if Bounty.can_deliver(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "deliver"}), {"type": "deliver"})
+
+
+static func _offer(ui, page: Node, offer: Dictionary) -> void:
+	var game = ui.game
+	if offer.is_empty():
+		return
+	var pay: int = Bounty.offer_pay(game, offer)
+	var days: int = offer.get("days", ui.data.bounty.days)
+	var which: String = Bounty.kind(offer)
+	if which == "snatch":
+		_text(page, "Unlawful work: %s, who %s. %d cr to bring them here unharmed, within %d days. It will be seen." % [offer.name, offer.crime, pay, days], true)
+	elif which == "mark":
+		_text(page, "Unlawful work: a death. %s, who %s. %d cr when it is done and claimed here, within %d days." % [offer.name, offer.crime, pay, days], true)
+	else:
+		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, pay, days], true)
+	var choices := _row(page)
+	if not Bounty.can_hold(game, offer):
+		_text(page, "Only with a mercenary aboard." if which == "mark" else "Nobody will give you this one without a brig. A yard can fit one.")
+	else:
+		if which == "" and not Pods.has(game, "brig"):
+			_text(page, "With no brig they would ride in the bunk room, and might slip away.")
+		_chip(ui, choices, Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
+	if offer.get("command", false):
+		_text(page, "Command sent you out here. Serving this would be remembered; so would telling them.")
+		_chip(ui, choices, Words.action(game, {"type": "report_warrant"}), {"type": "report_warrant"})
 
 
 # The blade fight: the map, what each of yours can do, and the rule of who beats whom.

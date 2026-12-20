@@ -7,6 +7,14 @@ const Career = preload("career.gd")
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
 const Fight = preload("fight.gd")
+const Notices = preload("notices.gd")
+
+# Warrants, and the unlawful contracts that run on the same trail (docs/plan-g27-contracts-and-relics.md).
+const KINDS := ["", "snatch", "mark"]
+
+
+static func kind(w: Dictionary) -> String:
+	return w.get("kind", "")
 
 
 # The warrant as it stands now. Once one has been closed, the next to come round is somebody else: a new name, crime
@@ -23,7 +31,7 @@ static func entry(game, id: String) -> Dictionary:
 static func _next(game, w: Dictionary, h: int, n: int) -> Dictionary:
 	var rules: Dictionary = game.data.bounty
 	var out: Dictionary = w.duplicate()
-	var grade: String = "command" if w.get("command", false) else ("petty" if w.pay <= 1000 else ("pirate" if w.again >= 150 else "serious"))
+	var grade: String = kind(w) if kind(w) != "" else "command" if w.get("command", false) else ("petty" if w.pay <= 1000 else ("pirate" if w.again >= 150 else "serious"))
 	out.name = "%s %s" % [rules.first_names[(h * 3 + n * 7) % rules.first_names.size()], rules.last_names[(h * 5 + n * 11) % rules.last_names.size()]]
 	if grade == "command":
 		out.name = "Commander " + out.name
@@ -46,16 +54,26 @@ static func _close(game, id: String) -> void:
 
 # Is the ship fit to hold this one? Anyone worth real money needs a brig.
 static func can_hold(game, w: Dictionary) -> bool:
+	if kind(w) == "mark":
+		return not game.mercs.is_empty()      # nobody else aboard will do that work
 	return not w.get("brig", false) or Pods.has(game, "brig")
 
 
-# The warrant this bar is offering: the best the ship can take, else one it could with a brig. {} if none, or one is in hand.
-static func offered(game) -> Dictionary:
+# What this bar is offering of one kind: the best the ship can take, else one it could with what it lacks. {} if none, or one is in hand.
+static func offered(game, which := "") -> Dictionary:
+	var best := listing(game, which)
+	if best.is_empty() or best.get("command", false) or Notices.shows(game, which):      # Command's own is a choice, never held back
+		return best
+	return {}
+
+
+# What is on this bar's books, whether or not it is being talked of just now.
+static func listing(game, which := "") -> Dictionary:
 	if not Bar.here(game) or not game.warrant.is_empty() or not game.prisoner.is_empty():
 		return {}
 	var best := {}
 	for listed in game.data.bounty.warrants:
-		if listed.from != game.port or game.day() - game.served.get(listed.id, -1000) < listed.again:
+		if kind(listed) != which or listed.from != game.port or game.day() - game.served.get(listed.id, -1000) < listed.again:
 			continue
 		var w := entry(game, listed.id)
 		if not game.lanes_open() and game.data.system_of(w.from) != "grenzstern":
@@ -83,11 +101,15 @@ static func report(game) -> String:
 
 
 static func take(game, id: Variant) -> String:
-	var w := offered(game)
-	if w.is_empty() or w.id != id:
+	var w := {}
+	for which in KINDS:
+		var found := offered(game, which)
+		if not found.is_empty() and found.id == id:
+			w = found
+	if w.is_empty():
 		return "no such warrant is on offer here"
 	if not can_hold(game, w):
-		return "nobody will give you that one without a brig to hold them"
+		return "nobody will give you that one as the ship is"
 	var start: int = game.rng.between("events", 0, w.hides.size() - 1)
 	var other: int = (start + 1 + game.rng.between("events", 0, w.hides.size() - 2)) % w.hides.size()
 	game.warrant = {"id": w.id, "day": game.day(), "start": start, "seen_a": mini(start, other), "seen_b": maxi(start, other)}
@@ -141,7 +163,9 @@ static func after(game, e: Dictionary) -> void:
 	if not game.ending.is_empty() or game.warrant.is_empty():
 		return
 	game.visit.erase("sighted")
-	if e.result == "won":
+	if e.result == "won" and kind(entry(game, game.warrant.id)) != "":
+		_unlawful(game)
+	elif e.result == "won":
 		game.prisoner = {"id": game.warrant.id, "day": game.warrant.day}
 		game.warrant = {}
 		if not Pods.has(game, "brig"):
@@ -152,13 +176,23 @@ static func after(game, e: Dictionary) -> void:
 		game.events.append({"kind": "got_away", "warrant": game.warrant.id, "name": entry(game, game.warrant.id).name})
 
 
+# Taking or killing somebody nobody has a warrant for: it is seen, and the crew do not like it.
+static func _unlawful(game) -> void:
+	var w := entry(game, game.warrant.id)
+	game.prisoner = {"id": game.warrant.id, "day": game.warrant.day}     # for a killing, only a fee waiting to be claimed
+	game.warrant = {}
+	game.change_morale(-1)
+	game.change_standing({game.data.ports[game.port].faction: -1}, true)
+	game.events.append({"kind": "marked" if kind(w) == "mark" else "snatched", "warrant": w.id, "name": w.get("name", entry(game, w.id).name)})
+
+
 static func can_deliver(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and not game.prisoner.is_empty() and entry(game, game.prisoner.id).from == game.port
 
 
 # What a warrant is worth on this game's setting, if delivered in time.
 static func offer_pay(game, w: Dictionary) -> int:
-	return w.pay * game.difficulty.pay / 100 * Career.warrant_percent(game) / 100
+	return w.pay * game.difficulty.pay / 100 * (Career.warrant_percent(game) if kind(w) == "" else Career.kind_percent(game, kind(w))) / 100
 
 
 static func pay_for(game) -> int:
@@ -173,11 +207,12 @@ static func deliver(game) -> String:
 	var id: String = game.prisoner.id
 	var pay := pay_for(game)
 	var who: String = entry(game, id).name
+	var sort: String = "fee_paid" if kind(entry(game, id)) == "mark" else "delivered_up"
 	var command: bool = entry(game, id).get("command", false)
 	game.cash += pay - Career.repay(game, pay)     # the advance, and a brig on payments
 	_close(game, id)
 	game.prisoner = {}
-	game.events.append({"kind": "delivered_up", "warrant": id, "name": who, "amount": pay})
+	game.events.append({"kind": sort, "warrant": id, "name": who, "amount": pay})
 	if command:
 		game.change_standing({"haldmark": -2}, true)      # Command does not forget who sold its officer
 	return ""
@@ -185,7 +220,7 @@ static func deliver(game) -> String:
 
 # On coming into port: someone held in the bunk room, with no brig, may get loose.
 static func arrive(game) -> void:
-	if game.prisoner.is_empty() or Pods.has(game, "brig") or game.roll() > game.data.bounty.escape:
+	if game.prisoner.is_empty() or kind(entry(game, game.prisoner.id)) == "mark" or Pods.has(game, "brig") or game.roll() > game.data.bounty.escape:
 		return
 	var id: String = game.prisoner.id
 	var w := entry(game, id)

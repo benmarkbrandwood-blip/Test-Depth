@@ -85,6 +85,8 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_notices()
+		test_contracts()
 		test_advance_from_all_income()
 		test_tracking()
 		test_resets()
@@ -2332,6 +2334,7 @@ func test_bounty_grades() -> void:
 	var Bounty = load("res://core/bounty.gd")
 	var Expedition = load("res://core/expedition.gd")
 	var game = fresh()
+	game.career = {"id": "bounty", "owed": 0}      # a bounty hunter sees every warrant
 	game.port = "kilnholm"
 	check(Bounty.offered(game).pay == 1000, "with no brig, the petty one")
 	game.pods.append("brig")
@@ -2382,6 +2385,10 @@ func test_careers_travel() -> void:
 		issue += int(s.ports.any(func(p): return data.bounty.warrants.any(func(w): return w.from == p)))
 		grow += int(s.ports.any(func(p): return botany.richness.has(p)))
 		buy += int(s.ports.any(func(p): return botany.buyers.has(data.ports[p].kind)))
+		for which in ["snatch", "mark"]:
+			check(s.ports.any(func(p): return data.bounty.warrants.any(func(w): return w.get("kind", "") == which and w.from == p and data.ports[p].kind in data.bar.kinds)), "a %s job in %s" % [which, s.id])
+		var relic: Dictionary = data.expeditions.kinds.relic
+		check(s.ports.any(func(p): return p in relic.places and not botany.richness.has(p)), "a relic site in " + s.id)
 		check(s.ports.any(func(p): return data.tracking.traces.any(func(t): return t.from == p)), "a ship to follow in " + s.id)
 	check(issue == places.size() and grow == places.size() and buy >= places.size() - 3, "careers reach the systems: %d warrants, %d growing, %d buyers of %d" % [issue, grow, buy, places.size()])
 
@@ -2437,6 +2444,7 @@ func test_tracking() -> void:
 	for n in 60:
 		var game = fresh()
 		game.new_game(n)
+		game.career = {"id": "tracking", "owed": 0}
 		game.port = "haven"
 		check(game.apply({"type": "take_trace", "trace": "ledger"}) == "", "taken")
 		game.port = Tracking.place(game)
@@ -2492,6 +2500,59 @@ func test_advance_from_all_income() -> void:
 	check(game.apply({"type": "sell", "good": "parts", "crates": 2}) == "", "sold")
 	var back: int = maxi(0, price - 100) * data.rules.career.share / 100
 	check(game.cash == cash + price - back and game.career.owed == 1000 - back, "the advance comes out of the profit on any sale: %d" % back)
+
+
+func test_contracts() -> void:
+	var Bounty = load("res://core/bounty.gd")
+	for which in ["snatch", "mark"]:
+		var game = fresh()
+		game.chapter = _closed()
+		var job: Dictionary = data.bounty.warrants.filter(func(w): return w.get("kind", "") == which and data.system_of(w.from) == "grenzstern")[0]
+		game.port = job.from
+		game.visit = game.new_visit()
+		game.career = {"id": {"snatch": "kidnap", "mark": "assassin"}[which], "owed": 0}
+		check(not Bounty.can_hold(game, job), "not without the means: " + which)
+		if which == "snatch":
+			game.pods.append("brig")
+		else:
+			game.mercs.append(data.bar.mercs[0].id)
+		check(game.apply({"type": "take_warrant", "warrant": job.id}) == "", "taken: " + which)
+		var cash_before: int = game.morale
+		var standing: Dictionary = game.standing.duplicate()
+		Bounty.after(game, {"result": "won", "hurt": "", "share": 100})
+		check(game.prisoner.id == job.id and game.morale == cash_before - 1 and game.standing != standing, "done, and it costs: " + which)
+		check(Save.from_text(Save.to_text(game), data).game != null, "saved: " + which)
+		game.port = job.from
+		var cash: int = game.cash
+		check(game.apply({"type": "deliver"}) == "" and game.cash > cash and game.prisoner.is_empty(), "paid: " + which)
+	for kind in ["kidnap", "assassin", "relics"]:
+		var game = fresh()
+		game.chapter = _closed()
+		check(game.apply({"type": "take_career", "career": kind}) == "", "offered: " + kind)
+		if kind == "relics":
+			check(data.expeditions.kinds.relic.places.all(func(p): return "relic:" + p in game.heard), "and Command names the sites")
+
+
+func test_notices() -> void:
+	var Tracking = load("res://core/tracking.gd")
+	var Bounty = load("res://core/bounty.gd")
+	var Notices = load("res://core/notices.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "haven"
+	game.visit = game.new_visit()
+	var seen := {}
+	for turn in 4:
+		game.watch = turn * Notices.TURN_DAYS * game.WATCHES_PER_DAY
+		var shown: Array = Notices.CAREER.keys().filter(func(k): return not (Tracking.offered(game) if k == "trace" else Bounty.offered(game, k)).is_empty())
+		check(shown.size() == 1, "one line of other work at a time: %s" % [shown])
+		if shown.size() == 1:
+			seen[shown[0]] = true
+	check(seen.size() == 4, "and each has its turn: %s" % [seen.keys()])
+	game.career = {"id": "bounty", "owed": 0}
+	check(not Bounty.offered(game).is_empty(), "the Captain's own line always shows")
+	game.served[data.tracking.traces[0].id] = -1000
+	check(Notices.follows(game, "trace") and not Tracking.offered(game).is_empty(), "as does one already tried")
 
 
 func test_career() -> void:

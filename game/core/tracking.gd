@@ -7,6 +7,7 @@ const Money = preload("money.gd")
 const Career = preload("career.gd")
 const Pods = preload("pods.gd")
 const Hunt = preload("hunt.gd")
+const Notices = preload("notices.gd")
 
 
 static func entry(game, id: String) -> Dictionary:
@@ -17,6 +18,11 @@ static func entry(game, id: String) -> Dictionary:
 
 
 static func offered(game) -> Dictionary:
+	var found := listing(game)
+	return found if not found.is_empty() and Notices.shows(game, "trace") else {}
+
+
+static func listing(game) -> Dictionary:
 	if not Bar.here(game) or not game.trace.is_empty():
 		return {}
 	for t in game.data.tracking.traces:

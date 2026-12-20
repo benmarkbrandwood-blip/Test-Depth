@@ -40,7 +40,16 @@
     "verger",
     "tinker",
     "hollow",
-    "slag"
+    "slag",
+    "kilnholm",
+    "bulwark",
+    "kettle",
+    "tally",
+    "sill",
+    "pall",
+    "buoy",
+    "envoy",
+    "beacon"
    ],
    "pod": "lab",
    "noun": "alien relic",
@@ -88,34 +97,35 @@
    ],
    "buyers": {
     "research station": {
-     "raw": 120,
-     "tested": 260
+     "raw": 240,
+     "tested": 520
     },
     "capital city": {
-     "raw": 160,
-     "tested": 320
+     "raw": 320,
+     "tested": 640
     },
     "embassy city": {
-     "raw": 160,
-     "tested": 320
+     "raw": 320,
+     "tested": 640
     },
     "Foundry world": {
-     "raw": 130,
-     "tested": 270
+     "raw": 260,
+     "tested": 540
     },
     "Free Ports hub": {
-     "raw": 140,
-     "tested": 240
+     "raw": 280,
+     "tested": 480
     },
     "smugglers' moon": {
-     "raw": 180,
-     "tested": 220
+     "raw": 360,
+     "tested": 440
     },
     "pleasure city": {
-     "raw": 170,
-     "tested": 250
+     "raw": 340,
+     "tested": 500
     }
-   }
+   },
+   "rest_days": 60
   },
   "botanical": {
    "site": "garden world",

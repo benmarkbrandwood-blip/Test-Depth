@@ -35,6 +35,17 @@ func _init() -> void:
 				for w in data.bounty.warrants:
 					w.pay = w.pay * int(kv[1]) / 100
 			"escape": data.bounty.escape = int(kv[1])
+			"backing":        # Command's advance for the unlawful trades and relics
+				for line in ["kidnap", "assassin", "relics"]:
+					data.rules.career.advance[line] = {"normal": int(kv[1]), "hard": int(kv[1])}
+			"contract":       # percent on kidnapping and killing fees, and relic buyers' prices
+				for w in data.bounty.warrants:
+					if w.has("kind"):
+						w.pay = w.pay * int(kv[1]) / 100
+			"relicpay":
+				for offer in data.expeditions.kinds.relic.buyers.values():
+					offer.raw = offer.raw * int(kv[1]) / 100
+					offer.tested = offer.tested * int(kv[1]) / 100
 			"trace":          # percent on every trace's pay
 				for t in data.tracking.traces:
 					t.pay = t.pay * int(kv[1]) / 100
@@ -212,7 +223,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return wait_to_arrival(game)
 	if game.at != "":
 		return at_station(game, legal)
-	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking"}.get(style, "trade")     # Command's offer, taken at once
+	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics"}.get(style, "trade")     # Command's offer, taken at once
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
@@ -229,6 +240,9 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"botanist": return botany_run(game, legal, pick)
 		"bounty": return bounty_move(game, legal)
 		"tracker": return tracker_move(game, legal)
+		"kidnapper": return contract_move(game, legal, "snatch")
+		"assassin": return contract_move(game, legal, "mark")
+		"relic": return relic_run(game, legal)
 		"mixed": return mixed_move(game, legal, pick)
 		_: return job_run(game, legal, pick)
 
@@ -314,7 +328,7 @@ func bounty_move(game, legal: Array) -> Dictionary:
 	elif not Pods.has(game, "brig") and game.cash >= 1700:
 		goal = data.pods.brig.yards
 	else:
-		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= w.again)
+		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.kind(w) == "" and Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= w.again)
 		var top := 0
 		for w in free:
 			top = maxi(top, w.pay)
@@ -326,8 +340,56 @@ func bounty_move(game, legal: Array) -> Dictionary:
 	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
 
 
+# The unlawful trades: a contract on offer, the trail, the fight, the fee. Hires a mercenary when it needs one.
+func contract_move(game, legal: Array, which: String) -> Dictionary:
+	var mine: Array = legal
+	for a in mine:
+		if a.type == "hire_merc" and game.mercs.is_empty() and (which == "mark" or game.cash >= 2000):
+			return a
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
+	var done := take_quarry(game, mine, which)
+	if not done.is_empty():
+		return done
+	var goal: Array = []
+	if not game.prisoner.is_empty():
+		goal = [Bounty.entry(game, game.prisoner.id).from]
+	elif not game.warrant.is_empty():
+		var w: Dictionary = Bounty.entry(game, game.warrant.id)
+		goal = [w.hides[game.warrant.seen_a], w.hides[game.warrant.seen_b]]
+	else:
+		goal = game.data.bounty.warrants.filter(func(w): return Bounty.kind(w) == which and game.day() - game.served.get(w.id, -1000) >= w.again).map(func(w): return w.from)
+		if which == "mark" and game.mercs.is_empty():
+			goal = data.ports.keys().filter(func(p): return data.ports[p].kind in data.bar.kinds)
+	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
+	var hop: Dictionary = toward(game, mine, goal.filter(func(p): return p != game.port))
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
+# The relic hunter: dig at the sites Command named, sell where it pays.
+func relic_run(game, legal: Array) -> Dictionary:
+	for a in legal:
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
+	for type in ["lab_deal", "test_finds", "sell_finds", "survey"]:
+		if has(legal, type):
+			return first_of(legal, type)
+	var relic: Dictionary = data.expeditions.kinds.relic
+	var buyers: Array = data.ports.keys().filter(func(p): return relic.buyers.has(data.ports[p].kind))
+	var sites: Array = relic.places.filter(func(p): return p != game.port and Expedition.heard_of(game, p) and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
+	var goal: Array = buyers if Expedition.count(game) >= 4 or sites.is_empty() else sites
+	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
+	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
 # Whatever can be done about a warrant where the ship is. A strong party goes after anyone with friends.
-func take_quarry(game, legal: Array) -> Dictionary:
+func take_quarry(game, legal: Array, which := "") -> Dictionary:
+	legal = legal.filter(func(a): return a.type != "take_warrant" or Bounty.kind(Bounty.entry(game, a.warrant)) == which)
 	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
 		if has(legal, type):
 			if type == "seize":

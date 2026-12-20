@@ -182,7 +182,7 @@ static func test(game) -> String:
 static func price(game, id: String, which: String) -> int:
 	var kind: String = kind_of_item(game.data, id)
 	var buys: Dictionary = game.data.expeditions.kinds[kind].buyers.get(game.data.ports[game.port].kind, {})
-	var paid: int = buys.get(which, 0) * item(game.data, id).value / 100
+	var paid: int = buys.get(which, 0) * item(game.data, id).value / 100 * Career.kind_percent(game, kind) / 100      # per setting, where a kind has one
 	var premium: Dictionary = game.data.expeditions.kinds[kind].get("premium", {})     # specialist firms pay what it takes for the scarce ones
 	if game.data.ports[game.port].kind in premium.get("places", []):
 		paid = paid * int(premium.pay.get(tier(game.data, id), 100)) / 100

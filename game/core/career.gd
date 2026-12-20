@@ -4,8 +4,8 @@ extends RefCounted
 
 const Pods = preload("pods.gd")
 
-const KINDS := ["bounty", "botany", "tracking", "trade"]
-const POD := {"bounty": "brig", "tracking": "antenna"}      # what a line of work cannot do without
+const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", "trade"]
+const POD := {"bounty": "brig", "kidnap": "brig", "tracking": "antenna"}      # what a line of work cannot do without
 
 
 static func offered(game) -> bool:
@@ -39,6 +39,14 @@ static func trace_percent(game) -> int:
 	return game.data.rules.career.trace_pay.get(setting(game), 100)
 
 
+static func kind_percent(game, kind: String) -> int:
+	return game.data.rules.career.kind_pay.get(kind, {}).get(setting(game), 100)
+
+
+static func name_of(data, kind: String) -> String:
+	return data.rules.career.names[kind]
+
+
 # What goes back to Command out of `earned`, by whatever means, while anything is owed.
 static func repay(game, earned: int) -> int:
 	var back: int = mini(game.career.get("owed", 0), maxi(0, earned) * game.data.rules.career.share / 100)
@@ -69,5 +77,9 @@ static func take(game, kind: Variant) -> String:
 			owed += game.data.pods[fitted].cost
 	game.cash += money + lent
 	game.career = {"id": kind, "owed": owed}
+	if kind == "relics":      # Command's own files: every site they have talk of
+		for place in game.data.expeditions.kinds.relic.places:
+			if not "relic:" + place in game.heard:
+				game.heard.append("relic:" + place)
 	game.events.append({"kind": "career", "id": kind, "amount": money, "lent": lent, "pod": fitted, "owed": owed})
 	return ""
