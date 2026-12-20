@@ -15,7 +15,10 @@
   "sighting": "The file for Brandt has grown by one line.",
   "told_brandt": "Brandt has what you told them.",
   "shadowing": "There is a ship that keeps our pace. I cannot yet tell which of us is following.",
-  "duel": "A ship has come out in front of us. I have the drive ready."
+  "duel": "A ship has come out in front of us. I have the drive ready.",
+  "blockade_started": "Signals Room: Haldmark has closed the lanes into Halden Gate and Cairn. Run silent to get in.",
+  "blockade_lifted": "Signals Room: the lanes into Halden Gate and Cairn are open again.",
+  "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn."
  },
  "calls": {
   "brief": [

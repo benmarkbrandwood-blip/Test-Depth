@@ -2830,7 +2830,7 @@ func test_waking() -> void:
 		else:
 			at.events = [{"kind": "took", "item": "lampseed", "lost": false}]
 		Waking.settle(at)
-		check(Waking.begun(at), "woken by " + way)
+		check(Waking.begun(at) and at.events.any(func(e): return e.kind == "blockade_started"), "woken by " + way + ", and the blockade is announced")
 	game.watch += data.waking.after_days * game.WATCHES_PER_DAY
 	Waking.settle(game)
 	check(Waking.begun(game) and Voice.status(game).has("Attention: none yet."), "it speaks")
@@ -2892,7 +2892,7 @@ func test_passenger() -> void:
 	game.voyage = {}
 	for i in data.passenger.fates.size():
 		var at = Save.from_text(Save.to_text(game), data).game
-		check(at.apply({"type": "host_fate", "choice": i}) == "" and at.events.any(func(e): return e.kind == "passenger_closed"), "decided %d" % i)
+		check(at.apply({"type": "host_fate", "choice": i}) == "" and at.events.any(func(e): return e.kind == "passenger_closed") and at.events.any(func(e): return e.kind == "blockade_lifted"), "decided %d, and the lanes open" % i)
 		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
 		var back = Save.from_text(Save.to_text(at), data)
 		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
@@ -2906,6 +2906,7 @@ func test_comms() -> void:
 	check(not Bar._told(game, "chapter") and not Bar._told(game, "waking") and Bar._told(game, ""), "no talk of the Moons yet")
 	game.chapter = _closed()
 	check(Bar._told(game, "chapter") and not Bar._told(game, "waking"), "talk of the cold place after the spy")
+	check(not Bar._told(game, "blockade") and not Bar._told(game, "lifted"), "no talk of a blockade before there is one")
 	check(Comms.from_events(data, [{"kind": "drone_heard"}, {"kind": "drone_heard"}, {"kind": "nothing_here"}]).size() == 1, "events become the ship's words, once each")
 	game.dossier = {"brief": "orrey", "seen": []}
 	check(Comms.hint(game).call == "watch" and Comms.hint(game).place == "tollhouse" and not Comms.overdue(game), "the brief names where to go")
@@ -2950,7 +2951,10 @@ func test_blockade() -> void:
 	game.voyage = {}
 	check(game.legal_actions().any(func(a): return a.type == "travel" and a.to == "haven"), "leaving is free")
 	check(game.legal_actions().any(func(a): return a.type == "travel" and a.to == "slipway" and not a.has("dark")), "and so is moving about inside")
+	var Bar = load("res://core/bar.gd")
+	check(Bar._told(game, "blockade") and not Bar._told(game, "lifted"), "talk of the blockade while it lasts")
 	game.passenger = {"done": 0}
+	check(Bar._told(game, "lifted") and not Bar._told(game, "blockade"), "and of its lifting")
 	game.port = "haven"
 	check(into.call(game, false), "once the host is dealt with, the pickets go")
 

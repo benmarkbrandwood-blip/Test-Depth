@@ -133,7 +133,9 @@ static func after(game, e: Dictionary, lay := true) -> void:
 
 # Talk about the Moons starts once the spy chapter is closed, and grows after the Waking.
 static func _told(game, needs: String) -> bool:
-	return needs == "" or (needs == "chapter" and not game.chapter.is_empty()) or (needs == "waking" and game.waking.has("day"))
+	var held: bool = game.waking.has("day") and not game.passenger.has("done")      # the blockade is on
+	return needs == "" or (needs == "chapter" and not game.chapter.is_empty()) or (needs == "waking" and game.waking.has("day")) \
+		or (needs == "blockade" and held) or (needs == "lifted" and game.passenger.has("done"))
 
 
 static func _hear(game) -> void:

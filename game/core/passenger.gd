@@ -131,4 +131,5 @@ static func decide(game, choice: Variant) -> String:
 	game.passenger["done"] = game.day()
 	game.events.append({"kind": "host_gone", "choice": choice})
 	game.events.append({"kind": "passenger_closed"})
+	game.events.append({"kind": "blockade_lifted"})
 	return ""

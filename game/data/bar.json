@@ -80,6 +80,18 @@
   {
    "text": "\"A woken ship, they say, can hear the Moons. I would not like to be the Captain of one.\"",
    "needs": "waking"
+  },
+  {
+   "text": "\"Haldmark's warships sit across every lane into Halden Gate and Cairn. The yards there are starving. A ship that comes in dark is paid very well.\"",
+   "needs": "blockade"
+  },
+  {
+   "text": "\"They say the pickets are thin at Cairn, if you come in with your lamps out. Nobody says it twice.\"",
+   "needs": "blockade"
+  },
+  {
+   "text": "\"The warships have gone from Halden Gate. Everyone is saying it will not last.\"",
+   "needs": "lifted"
   }
  ],
  "merc_fee": 400,

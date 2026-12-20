@@ -587,6 +587,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"blockade_started":
+			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. Only a ship that runs silent will get in. Smugglers are already talking of it."
+		"blockade_lifted":
+			return "Signals Room, on the radio: the pickets are leaving Halden Gate and Cairn. The lanes there are open again."
+		"blockade_returned":
+			return "Signals Room, on the radio: Haldmark's warships are back across the lanes into Halden Gate and Cairn. A ship that runs silent can still get in."
 		"waking":
 			return "The console has started talking. It is on the Dock page."
 		"waking_said":

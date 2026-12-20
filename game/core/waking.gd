@@ -30,6 +30,7 @@ static func settle(game) -> void:
 		return
 	game.waking = {"day": game.day(), "stage": 0, "picked": []}
 	game.events.append({"kind": "waking"})
+	game.events.append({"kind": "blockade_started"})
 
 
 static func answer(game, choice: Variant) -> String:
