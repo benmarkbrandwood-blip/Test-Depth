@@ -114,3 +114,7 @@ Still to do: B4 (the botanist bot and the balance run) and B5 (pictures: five pl
 **Choices for the operator:** botany as a second income beside jobs (measure that); much richer finds or larger hauls; lenders that can be paid from anywhere (this would change the repayment places asked for in G2).
 
 **The wrecked-ship laboratory (built 2026-12-20):** the first plant search comes on a crashed ship whose laboratory can be brought aboard free, given a free bay (one day; once only). The payment plan remains for a captain whose bay was full. Bot, botanist only, day 90: about -44,400 cr (was -53,700 with the payment plan): the free laboratory helps a little, and the running costs and far-off lenders still decide it.
+
+## Made to work (operator, 2026-12-20)
+
+Rare plants are bought for whatever they cost by medical, technology and gene-splicing firms: at research stations, the marine laboratory, capital and embassy cities, Foundry and Haldmark works, a "fine" plant fetches three times the going rate and a "rare" one eight times. Rich finds are commoner (Verge 25%, Canopy 50%). Both lenders can now be repaid from anywhere. Bot, botanist only, 100 games: about -1,000 cr at day 30, +12,000 at day 60, +27,100 at day 90 (job bot: +2,600, +7,200, +11,900). The first month is still lean.

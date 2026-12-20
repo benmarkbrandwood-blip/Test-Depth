@@ -54,8 +54,8 @@
    "pod": "lab",
    "noun": "plant sample",
    "richness": {
-    "verge": 10,
-    "canopy": 40
+    "verge": 25,
+    "canopy": 50
    },
    "items": [
     {
@@ -94,6 +94,10 @@
      "danger": 1
     }
    ],
+   "premium": {
+    "places": ["research station", "marine laboratory", "capital city", "embassy city", "Foundry world", "foundry works", "Haldmark naval yard", "Haldmark deep yard"],
+    "pay": {"fine": 300, "rare": 800}
+   },
    "buyers": {
     "research station": {
      "raw": 130,

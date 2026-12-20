@@ -1167,6 +1167,8 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, ui.data.expeditions.kinds[kind].ground if why == "" else "Exploring: %s." % why)
 		if Expedition.buys_here(game):
 			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
+			if ui.data.expeditions.kinds.values().any(func(k): return ui.data.ports[game.port].kind in k.get("premium", {}).get("places", [])):
+				_text(page, "Gene-splicing, medical and technical firms buy here, and pay whatever it takes for the scarce plants.")
 			var visits: int = game.lab_deal.visits.get(game.port, 0)
 			if not game.pods.has("lab") and visits > 0 and visits < ui.data.expeditions.deal.visits:
 				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])

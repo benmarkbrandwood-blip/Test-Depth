@@ -91,6 +91,7 @@ func _init() -> void:
 		test_lab_deal()
 		test_bar()
 		test_wreck_lab()
+		test_specialist_buyers()
 		test_relics()
 		test_lent_pod()
 		test_faults()
@@ -1396,6 +1397,17 @@ func test_relics() -> void:
 	check(game.apply({"type": "take", "find": 0}) == "", "one taken")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.heard == game.heard, "where they lie is saved")
+
+
+func test_specialist_buyers() -> void:
+	var game = fresh()
+	var value: int = Expedition.item(data, "stillbloom").value
+	var rate: int = data.expeditions.kinds.botanical.buyers["research station"].tested
+	game.port = "seedvault"
+	check(Expedition.price(game, "stillbloom", "tested") == value * rate / 100 * data.expeditions.kinds.botanical.premium.pay.rare / 100, "a firm pays many times over for a rare plant")
+	check(Expedition.price(game, "mosswort", "tested") == Expedition.item(data, "mosswort").value * rate / 100, "and the going rate for a common one")
+	game.port = "gaslight"
+	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.buyers["pleasure city"].tested / 100, "a buyer with no such firm pays the going rate")
 
 
 func test_wreck_lab() -> void:
