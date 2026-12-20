@@ -18,7 +18,9 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 	var ids: Array = ["captain"] + party.filter(func(p): return p != "captain")
 	for i in mini(ids.size(), field.party.size()):
 		var who: Dictionary = r.crew[ids[i]] if r.crew.has(ids[i]) else Losses.merc(game.data, ids[i])
-		units.append(_unit(ids[i], "us", who.style, who.hp, field.party[i]))
+		var rank := rank_of(game, ids[i])
+		units.append(_unit(ids[i], "us", who.style, hp_at(game, ids[i], who.hp, rank), field.party[i]))
+		units[-1]["rank"] = rank
 	for i in clampi(foes, 1, field.foes.size()):
 		var style: String = r.foe.styles[game.rng.between("dice", 0, r.foe.styles.size() - 1)]
 		units.append(_unit("foe%d" % (i + 1), "them", style, r.foe.hp, field.foes[i]))
@@ -35,6 +37,33 @@ static func _unit(id: String, side: String, style: String, hp: int, at: Array) -
 # The person behind a unit, for the telling: a replaced post's holder, else the unit itself.
 static func _name(game, id: String) -> String:
 	return game.hired.get(id, id)
+
+
+# How far a fighter of the ship's has come: fights traded blows in and lived through. A newcomer starts untried.
+static func rank_of(game, id: String) -> int:
+	var skill: Dictionary = rules(game).skill
+	var most: int = skill.merc_most if id in game.mercs else skill.names.size() - 1
+	return mini(game.skill.get(game.hired.get(id, id), 0), most)
+
+
+# Staying power grows evenly with rank toward the same top for everyone, so veterans are all the best sort.
+static func hp_at(game, id: String, base: int, rank: int) -> int:
+	var skill: Dictionary = rules(game).skill
+	var top: int = skill.merc_hp if id in game.mercs else skill.top_hp
+	return base + maxi(0, top - base) * rank / (skill.names.size() - 1)
+
+
+# Those who traded blows and are still alive have learned something. Run after the deaths are known.
+static func learn(game, e: Dictionary) -> void:
+	for id in e.fought:
+		var who: String = Losses.holder(game, id) if game.data.crew.has(id) else id
+		if who == "" or who in game.dead or not game.ending.is_empty():
+			continue
+		var before := rank_of(game, id)
+		game.skill[who] = game.skill.get(who, 0) + 1
+		var now := rank_of(game, id)
+		if now > before:
+			game.events.append({"kind": "skill_up", "who": who, "rank": now})
 
 
 # What the Captain can order now.
@@ -140,8 +169,10 @@ static func force(game, a: Dictionary, b: Dictionary, held: bool) -> int:
 	var n: int = r.strike
 	if r.styles[a.style].beats == b.style:
 		n += 1
-	elif r.styles[b.style].beats == a.style:
+	elif r.styles[b.style].beats == a.style and a.get("rank", 0) < r.skill.master:
 		n -= 1
+	if a.get("rank", 0) >= r.skill.edge:
+		n += 1
 	if tile(game, a.pos) == "h":
 		n += 1
 	if b.style == "guard" and held:
@@ -193,6 +224,8 @@ static func go(game) -> String:
 		var struck: Dictionary = units[hit[1]]
 		var was: bool = up(struck)
 		struck.hp = maxi(0, struck.hp - hit[2])
+		units[hit[0]]["fought"] = 1
+		struck["fought"] = 1
 		game.events.append({"kind": "fight_hit", "who": _name(game, units[hit[0]].id), "whom": _name(game, struck.id), "at": struck.id, "n": hit[2], "down": was and struck.hp == 0})
 	game.fight.turn += 1
 	_judge(game)
@@ -250,8 +283,9 @@ static func _end(game, result: String) -> void:
 			share = float(u.hp) / u.max
 			worst = u.id
 	var why: String = game.fight.why
+	var fought: Array = game.fight.units.filter(func(u): return u.side == "us" and u.has("fought")).map(func(u): return u.id)
 	var party: Array = game.fight.units.filter(func(u): return u.side == "us").map(func(u): return u.id)
 	var down: Array = game.fight.units.filter(func(u): return u.side == "us" and u.hp == 0).map(func(u): return u.id)
 	var hopeless: bool = game.fight.get("hopeless", 0) == 1
 	game.fight = {}
-	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100), "down": down, "party": party, "hopeless": hopeless})
+	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100), "down": down, "party": party, "hopeless": hopeless, "fought": fought})

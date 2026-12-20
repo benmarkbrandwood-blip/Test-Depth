@@ -977,7 +977,7 @@ static func _party_chips(ui, page: Node) -> void:
 	var mates := _row(page)
 	for who in Bar.companions(game):
 		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
-		_chip(ui, mates, "%s (%s)%s" % [Words.holder(game, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
+		_chip(ui, mates, "%s (%s %s)%s" % [Words.holder(game, who), ui.data.fight.skill.names[Fight.rank_of(game, who)], style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
 
 
 # Aboard a Snared ship. Each choice says what it costs before it is made.
@@ -1169,7 +1169,7 @@ static func _bar(ui, page: Node) -> void:
 		var mates := _row(page)
 		for who in Bar.companions(game):
 			var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
-			_chip(ui, mates, "%s (%s)%s" % [Words.holder(game, who), style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
+			_chip(ui, mates, "%s (%s %s)%s" % [Words.holder(game, who), ui.data.fight.skill.names[Fight.rank_of(game, who)], style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
 	if game.legal_actions().has({"type": "bar_round"}):
 		_chip(ui, _row(page), Words.action(game, {"type": "bar_round"}), {"type": "bar_round"})
 	else:
@@ -1216,7 +1216,7 @@ static func _fight(ui, page: Node) -> void:
 			_chip(ui, side, Words.action(game, {"type": "fight_leave", "who": i}), {"type": "fight_leave", "who": i})
 	for u in units:
 		if u.side == "us":
-			_text(side, "%s: %s, %d of %d%s" % [(Words.crew(ui.data, u.id) if u.id == "captain" else Words.holder(game, u.id)).capitalize(), ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
+			_text(side, "%s: %s %s, %d of %d%s" % [(Words.crew(ui.data, u.id) if u.id == "captain" else Words.holder(game, u.id)).capitalize(), ui.data.fight.skill.names[u.get("rank", 0)], ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
 	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green lights mark the doors. G, R and P beside a face give the style.")
 
 
@@ -1474,6 +1474,8 @@ static func _crew(ui, page: Node) -> void:
 		mood = "No longer aboard."
 		if game.hired.get(person, "") != "":
 			mood += " %s holds the post." % Words.candidate(data, person, game.hired[person]).name
+	if not person in game.gone and data.fight.crew.has(person):
+		mood += " In a fight: %s." % data.fight.skill.names[Fight.rank_of(game, person)]
 	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
 	if person in game.gone:
 		_at_post(ui, page, person)

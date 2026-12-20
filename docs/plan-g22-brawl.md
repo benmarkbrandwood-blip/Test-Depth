@@ -70,3 +70,12 @@ The operator: "add the fighting to ship battles; it can be a sometimes thing; so
 - **Raid:** when a hunter wins the duel it may board instead of simply winning (3 to 5 against up to four of yours and the Captain). Beat them off and the loss is avoided.
 - Who goes across is chosen with chips before the boarding; by default the security officer and one other. In a raid everyone aboard fights.
 - Three deck maps: their cargo hold, their forward cabin, your own deck. Injuries at sea cost money but no days.
+
+## Skill, 2026-12-20 (operator)
+
+"Crew that actually fight should be able to advance in skill ... crew that fight and survive all become the best type of fighter."
+
+- A fighter who trades blows and lives gains a rank: untried, blooded, seasoned, veteran.
+- Staying power grows evenly to **12 for everyone**; seasoned strikes 1 harder; a veteran is no longer weak against any style.
+- Skill belongs to the person, so a replacement starts untried. The Captain learns too. Mercenaries stop at seasoned and 8.
+- Strangers do not improve. Save version 27 (`skill`).

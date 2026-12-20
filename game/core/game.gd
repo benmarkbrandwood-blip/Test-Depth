@@ -75,6 +75,7 @@ var vacancy: String = ""          # the post that must be filled before anything
 var hired: Dictionary = {}        # post -> replacement; "" when the holder has died and nobody is signed yet
 var dead: Array = []              # who has died, by person
 var mercs: Array = []             # hired fighters aboard, beside the four posts
+var skill: Dictionary = {}        # person -> fights they have traded blows in and lived through
 var verdict: String = ""          # how it ended: exposed, removed or arrested
 var deadline: int = 0             # after this day the spy gets away
 var ending: Dictionary = {}       # set once the story is over
@@ -178,6 +179,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	hired = {}
 	dead = []
 	mercs = []
+	skill = {}
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
 	ending = {}
@@ -518,6 +520,7 @@ func apply(action: Dictionary) -> String:
 	for e in events.duplicate():
 		if e.kind == "fight_end":
 			Losses.after(self, e)
+			Fight.learn(self, e)
 		if e.kind == "fight_end" and e.why == "ambush":
 			Bar.after(self, e)
 		elif e.kind == "fight_end" and e.why == "boarding":

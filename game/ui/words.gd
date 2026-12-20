@@ -436,6 +436,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "They hold their forward cabin, and you cast off with nothing."
 		"raid_beaten_off":
 			return "The last of them goes back through the lock. They cut loose and are gone."
+		"skill_up":
+			return "%s has learned from that: %s now." % [person(data, e.who).capitalize(), data.fight.skill.names[e.rank]]
 		"died":
 			return ("%s does not get up. The post is empty until you sign someone on at a bar." if e.post != "" else "%s does not get up. That is what the fee was for.") % person(data, e.who).capitalize()
 		"signed":

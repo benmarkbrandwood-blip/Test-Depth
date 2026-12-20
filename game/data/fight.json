@@ -1,6 +1,7 @@
 {
  "strike": 2,
  "dies": 3,
+ "skill": {"names": ["untried", "blooded", "seasoned", "veteran"], "top_hp": 12, "merc_hp": 8, "merc_most": 2, "edge": 2, "master": 3},
  "turns": 12,
  "styles": {
   "guard": {"name": "Guard", "text": "blade and heavy shield; steadier when holding still", "move": 2, "reach": 1, "beats": "runner"},

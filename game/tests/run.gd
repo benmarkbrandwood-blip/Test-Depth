@@ -81,6 +81,7 @@ func _init() -> void:
 		test_collectors()
 		test_losses()
 		test_boarding_fights()
+		test_skill()
 		test_finances()
 		test_ship_voice()
 		test_lane()
@@ -224,7 +225,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 26", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 27", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -238,10 +239,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v26.json")
-	check(Save.to_text(game) == golden, "saving matches the version 26 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v27.json")
+	check(Save.to_text(game) == golden, "saving matches the version 27 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 26 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 27 file loads and saves unchanged")
+	var v26: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v26.json"), data)     # before skill
+	check(v26.game != null and v26.game.skill.is_empty() and _no_ledger(Save.to_text(v26.game)) == _no_ledger(golden), "a version 26 save still loads")
 	var v25: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v25.json"), data)     # before the losses
 	check(v25.game != null and v25.game.dead.is_empty() and v25.game.mercs.is_empty() and _no_ledger(Save.to_text(v25.game)) == _no_ledger(golden), "a version 25 save still loads")
 	var v24: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v24.json"), data)     # before the fight
@@ -1115,7 +1118,7 @@ func test_duel() -> void:
 	game.duel = set_up.duplicate(true)
 	game.duel.you = [2, -1]                          # coming from the side
 	check(game.apply({"type": "jump", "cell": Duel.cell_of(game, [2, 1])}) == "" and game.duel.crippled == 1, "just behind it: the drive fails")
-	check(game.legal_actions().map(func(a): return a.type) == ["board_hunter", "leave_hunter"], "board or leave")
+	check(game.legal_actions().filter(func(a): return a.type != "bring").map(func(a): return a.type) == ["board_hunter", "leave_hunter"], "board or leave")
 	var cash: int = game.cash
 	check(game.apply({"type": "board_hunter"}) == "" and game.duel.is_empty() and game.cash != cash, "boarded: goods or wounds")
 	game = dueling(3)
@@ -1221,6 +1224,7 @@ func _no_ledger(text: String) -> String:
 	state.erase("fight")
 	state.erase("dead")
 	state.erase("mercs")
+	state.erase("skill")
 	state.erase("version")
 	return JSON.stringify(state)
 
@@ -2186,6 +2190,34 @@ func test_boarding_fights() -> void:
 			var expect: String = {"prize": {"won": "duel_boarded", "lost": "prize_lost"}, "raid": {"won": "raid_beaten_off", "lost": "duel_lost"}}[why][result]
 			check(expect in said and (result == "lost" or g.cash >= cash), "%s %s: %s" % [why, result, said])
 	data.rules.board_fight = 0
+
+
+func test_skill() -> void:
+	var Fight = load("res://core/fight.gd")
+	var game = fresh()
+	var base: int = data.fight.crew.teller.hp
+	var seen: Array = []
+	for n in 4:
+		Fight.start(game, "bar", ["teller"], 1, "test")
+		var teller: Dictionary = game.fight.units[1]
+		seen.append([teller.rank, teller.hp])
+		teller["fought"] = 1
+		game.fight.units[2].hp = 0
+		check(game.apply({"type": "fight_go"}) == "" and game.fight.is_empty(), "the fight is won")
+	check(seen == [[0, base], [1, base + 2], [2, base + 4], [3, data.fight.skill.top_hp]], "each fight lived through raises rank, to the same top: %s" % [seen])
+	check(game.skill.teller == 4 and game.skill.get("kovac", 0) == 0, "only those who fought learn")
+	Fight.start(game, "bar", ["teller"], 1, "test")
+	var vet: Dictionary = game.fight.units[1]
+	var foe: Dictionary = game.fight.units[2]
+	foe.style = "runner"         # runner beats pole
+	var green: Dictionary = vet.duplicate()
+	green.rank = 0
+	check(Fight.force(game, vet, foe, false) == Fight.force(game, green, foe, false) + 2, "a veteran pole strikes harder and fears no style")
+	game.fight = {}
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.skill == game.skill, "skill is saved")
+	game.hired["teller"] = "bakker"
+	check(Fight.rank_of(game, "teller") == 0, "a newcomer starts untried")
 
 
 func test_repay_places() -> void:
