@@ -263,5 +263,87 @@
   "\"If matter can be made to move in step, it can be made to do it here, and now,\" says Hollow. \"Where a parasite sits, the lattice around it will not hold. And if all five of us sing it at once, the whole world will move in step. The Demons cannot hold what they hold by suffering, once nothing suffers.\"",
   "\"But they will see it coming. They always have. They will reset the day. You will have to show each of us proof we can trust before we can act, and you will have to be quick.\""
  ],
- "stale": "Hollow has gone quiet again. It waits."
+ "stale": "Hollow has gone quiet again. It waits.",
+ "trials": {
+  "mirror": {
+   "days": 2,
+   "stages": [
+    {
+     "kind": "trace_paid",
+     "need": 1,
+     "what": "a Choir courier followed to the end",
+     "ask": "Mirror will read nothing it has not seen made. First, follow one of the Choir's couriers to the end of its run, as a following job, without losing it."
+    },
+    {
+     "kind": "captured",
+     "need": 3,
+     "pressure": "hunters",
+     "what": "drone reports caught",
+     "ask": "Now catch three messenger drones' reports and lay them side by side. The Choir will know what you are listening for: hunters will find you on every run until you have them."
+    }
+   ],
+   "hand": "Mirror reads the courier's run and the three letters one over another, and then all at once. It finds the places where the same hand was rubbed out, and says nothing for two days. Then it gives you the words, in the form a ship can say.",
+   "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once."
+  },
+  "hearth": {
+   "days": 2,
+   "needs_prisoner": true,
+   "stages": [
+    {
+     "kind": "trace_paid",
+     "need": 1,
+     "what": "a carrier followed to ground",
+     "ask": "Hearth will hear nothing from words. First find one who carries a parasite: follow someone as a following job until you know where they sleep."
+    },
+    {
+     "kind": "prisoner_taken",
+     "need": 1,
+     "where": {
+      "brig": true
+     },
+     "pressure": "ambush",
+     "what": "the carrier taken alive",
+     "ask": "Now take them alive, with the brig fitted, and bring them to Ember. Talk travels. Somebody will come through the door of every bar you drink in until it is done."
+    }
+   ],
+   "hand": "Hearth takes the prisoner into the works at Ember, and two days later returns them, shaken, and no longer carrying anything. It will not say how.",
+   "gift": "Hearth gives the ship the pattern for power without waste."
+  },
+  "ledger": {
+   "days": 2,
+   "stages": [
+    {
+     "kind": "boarded",
+     "need": 2,
+     "pressure": "hunters",
+     "what": "ships' logs taken",
+     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, taken by boarding them. Those who keep them will hunt you, and may come aboard your own ship before you are done."
+    }
+   ],
+   "hand": "Ledger lays your two logs against its own. Where they differ, it marks the place. There are more places than either of you expected.",
+   "gift": "Ledger gives the ship a few days it can take back."
+  },
+  "warden": {
+   "days": 2,
+   "stages": [
+    {
+     "kind": "took",
+     "need": 2,
+     "relic": true,
+     "pressure": "ambush",
+     "what": "relics brought",
+     "ask": "Warden keeps the law against minds like yours, and will break it for a ship that brings two relics, things nobody made. The Choir's people will try to take them, in the bars and on the lanes."
+    }
+   ],
+   "hand": "You give Warden two relics from the ground, and it holds them to its sensors for a long time. \"That is the proof I wanted. A law against what I have myself become is no law.\"",
+   "gift": "Warden gives the ship leave to stay under as long as it needs."
+  }
+ },
+ "all": "All five are listening now, and each has what it needs. Nothing is said aloud. The console shows only a number, counting down, and a place.",
+ "order": [
+  "mirror",
+  "hearth",
+  "ledger",
+  "warden"
+ ]
 }

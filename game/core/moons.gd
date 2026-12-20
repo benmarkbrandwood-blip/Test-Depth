@@ -30,6 +30,115 @@ static func tick(game) -> void:
 		game.events.append({"kind": "blockade_lifted"})
 
 
+# The trial being worked on: the first Moon in order that has not yet been satisfied. Only its evidence counts.
+static func active(game) -> String:
+	if not met(game, "hollow"):
+		return ""
+	for id in game.data.moons.order:
+		if not met(game, id):
+			return id
+	return ""
+
+
+static func total(game, id: String) -> int:
+	var n := 0
+	for s in game.data.moons.trials[id].stages:
+		n += s.need
+	return n
+
+
+static func proof(game, id: String) -> int:
+	return mini(game.moons.get("proof", {}).get(id, 0), total(game, id))
+
+
+# Which stage the proof so far has reached, and how far into it.
+static func stage_of(game, id: String) -> int:
+	var left := proof(game, id)
+	var stages: Array = game.data.moons.trials[id].stages
+	for i in stages.size():
+		if left < stages[i].need:
+			return i
+		left -= stages[i].need
+	return stages.size() - 1
+
+
+static func progress(game, id: String) -> int:
+	var left := proof(game, id)
+	for s in game.data.moons.trials[id].stages:
+		if left < s.need:
+			return left
+		left -= s.need
+	return game.data.moons.trials[id].stages[-1].need
+
+
+static func current(game, id: String) -> Dictionary:
+	return game.data.moons.trials[id].stages[stage_of(game, id)]
+
+
+static func complete(game, id: String) -> bool:
+	return proof(game, id) >= total(game, id)
+
+
+# What is making the going hard now: "hunters" on every run, "ambush" in every bar.
+static func pressure(game, kind: String) -> bool:
+	var id := active(game)
+	return id != "" and not complete(game, id) and current(game, id).get("pressure", "") == kind
+
+
+# Evidence, counted as it happens (once Hollow has told the others), toward the active trial's current stage only.
+static func note(game) -> void:
+	var id := active(game)
+	if id == "":
+		return
+	for e in game.events.duplicate():
+		if complete(game, id) or not _counts(game, current(game, id), e):
+			continue
+		var before := stage_of(game, id)
+		var proofs: Dictionary = game.moons.get("proof", {})
+		proofs[id] = proof(game, id) + 1
+		game.moons["proof"] = proofs
+		var now := current(game, id)
+		game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
+		if stage_of(game, id) != before:
+			game.events.append({"kind": "moon_stage", "moon": id, "stage": stage_of(game, id)})
+
+
+static func _counts(game, t: Dictionary, e: Dictionary) -> bool:
+	if e.kind != t.kind:
+		return false
+	for key in t.get("where", {}):
+		if e.get(key) != t.where[key]:
+			return false
+	return not t.get("relic", false) or game.data.expeditions.kinds.relic.items.any(func(i): return i.id == e.item)
+
+
+# The Moon whose proof is complete and whose place this is.
+static func ready_here(game) -> String:
+	var id := active(game)
+	if id == "" or not _docked(game) or game.data.moons.moons[id].place != game.port or not complete(game, id):
+		return ""
+	return id if not game.data.moons.trials[id].get("needs_prisoner", false) or not game.prisoner.is_empty() else ""
+
+
+static func hand_in(game, id: Variant) -> String:
+	if not id is String or ready_here(game) != id:
+		return "nothing can be handed over here"
+	var t: Dictionary = game.data.moons.trials[id]
+	if t.get("needs_prisoner", false):
+		game.prisoner = {}
+	game.moons.met.append(id)
+	game.moons["day"] = game.day()
+	game.lay_up(t.days)
+	game.events.append({"kind": "moon_hand", "moon": id})
+	if gathered(game):
+		game.events.append({"kind": "moons_gathered"})
+	return ""
+
+
+static func gathered(game) -> bool:
+	return met(game, "hollow") and game.data.moons.trials.keys().all(func(k): return k in game.moons.met)
+
+
 static func _docked(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
 

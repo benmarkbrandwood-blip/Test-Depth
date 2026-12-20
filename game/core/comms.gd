@@ -5,6 +5,7 @@ extends RefCounted
 const Dossier = preload("dossier.gd")
 const Passenger = preload("passenger.gd")
 const Pods = preload("pods.gd")
+const Moons = preload("moons.gd")
 
 
 # The ship's own words for the things that happened in one action.
@@ -49,6 +50,15 @@ static func hint(game) -> Dictionary:
 	if Passenger.done(game):
 		if game.moons.is_empty():
 			return {}
+		if Moons.met(game, "hollow"):
+			var id := Moons.active(game)
+			if id == "":
+				return {"call": "allmoons", "args": []}
+			var m: Dictionary = data.moons.moons[id]
+			if Moons.complete(game, id):
+				return {"call": "hand", "args": [m.name, data.ports[m.place].name, data.systems[data.system_of(m.place)].name], "place": m.place}
+			var now := Moons.current(game, id)
+			return {"call": "gather", "args": [m.name, now.what, Moons.progress(game, id), now.need]}
 		if not game.moons.met.is_empty():
 			return {"call": "others", "args": []}
 		var m: Dictionary = data.moons.moons.hollow

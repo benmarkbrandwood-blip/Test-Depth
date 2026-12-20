@@ -16,7 +16,13 @@ The Moons as data (`game/data/moons.json`), Hollow heard of when the host is gon
 
 Chapter 4's raid (silent arrival and a guard fight), the blockade on Haldmark, two blockade-running jobs.
 
-## Build order
+## Built (second pass, 2026-12-21)
+The four trials, counted from events already in the game, shown on the Dock page under "The Moons", with the ship's hints for each. A saved-game maker for the Hollow page: `game/tests/make_hollow_save.gd`.
+
+## Still to build
+The Choir chain and liturgy phrase, relics unlawful at Choir-held places, the gifts' effects, chapters 6 and 7 (the harmonic and the ending).
+
+## Build order (original)
 1. Moon chatter (bars, ship talk, cargo rumours) from chapter 2.
 2. Comms indicator and Brandt's overdue call.
 3. The ship's line everywhere.

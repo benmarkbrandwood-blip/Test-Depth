@@ -231,6 +231,8 @@ static func action(game, a: Dictionary) -> String:
 		"take_host":
 			var how: Dictionary = data.passenger.ways[a.way]
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
+		"moon_hand":
+			return "Give %s what it asked for" % data.moons.moons[a.moon].name
 		"visit_moon":
 			return "Listen at the cold place"
 		"moon_chime":
@@ -594,6 +596,14 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"moon_proof":
+			return "%s wants: %s. %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
+		"moon_stage":
+			return data.moons.trials[e.moon].stages[e.stage].ask
+		"moon_hand":
+			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
+		"moons_gathered":
+			return data.moons.all
 		"moon_heard":
 			return data.moons.moons[e.moon].heard
 		"moon_visit":

@@ -402,6 +402,21 @@ func brief() -> void:
 			chime.pressed.emit()
 			scan(ui)
 	check(ui.game.moons.met == ["hollow"], "all six lessons seen on screen")
+	ui.refresh()
+	check(_on_screen(ui, "Mirror (language)"), "the other Moons are listed")
+	scan(ui)
+	ui.game.moons["proof"] = {"mirror": 4}
+	ui.game.port = "antiphon"
+	ui.game.voyage = {}
+	ui.game.visit = ui.game.new_visit()
+	ui.refresh()
+	scan(ui)
+	var hand: Button = find_chip({"type": "moon_hand", "moon": "mirror"})
+	check(hand != null, "a chip to give Mirror what it asked for")
+	if hand != null:
+		hand.pressed.emit()
+		scan(ui)
+		check("mirror" in ui.game.moons.met, "and it takes it")
 	ui.game.moons = {}
 	ui.game.passenger = {"asked": 0}
 	ui.game.port = "kilnholm"

@@ -11,6 +11,7 @@ const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
 const Passenger = preload("passenger.gd")
 const World = preload("world.gd")
+const Moons = preload("moons.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 
@@ -103,6 +104,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark and not can_run_dark(game, to):
 		return "the ship cannot run silent on this run"
 	var days: int = data.days_between(game.port, to)
+	if Moons.pressure(game, "hunters") and game.dive_in > 1:
+		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}

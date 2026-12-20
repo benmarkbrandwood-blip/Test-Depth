@@ -2934,9 +2934,63 @@ func test_moons() -> void:
 		check(game.apply({"type": "moon_pick", "choice": data.moons.stages[i].right}) == "", "stage %d" % i)
 	check(not Moons.talking(game) and Moons.met(game, "hollow") and game.moons.heard.size() == 5, "Hollow is met and the other four are known")
 	check(game.events.any(func(e): return e.kind == "blockade_returned") and World.cordon(game, "haven", "bulwark"), "the pickets come back")
-	check(Comms.speaker(game) == 1 and Comms.hint(game).call == "others", "the ship speaks for itself now")
+	check(Comms.speaker(game) == 1 and Comms.hint(game).call == "gather", "the ship speaks for itself now")
 	check(MapView.wanted(game).filter(func(m): return m.colour == MapView.MOON).size() == 4, "four more marks on the map")
 	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and it is all saved")
+	var relic: String = data.expeditions.kinds.relic.items[0].id
+	var plant: String = data.expeditions.kinds.botanical.items[0].id
+	check(Moons.active(game) == "mirror" and Moons.current(game, "mirror").kind == "trace_paid" and not Moons.pressure(game, "hunters"), "Mirror first: follow a courier, and no hunters yet")
+	game.events = [{"kind": "captured"}, {"kind": "boarded"}, {"kind": "took", "item": relic, "lost": false}]
+	Moons.note(game)
+	check(Moons.proof(game, "mirror") == 0, "nothing counts out of its turn")
+	game.events = [{"kind": "trace_paid"}]
+	Moons.note(game)
+	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_stage"), "the courier followed, the next stage opens")
+	check(Moons.pressure(game, "hunters") and not Moons.pressure(game, "ambush"), "and now hunters are on every run")
+	game.port = "haven"
+	game.visit = game.new_visit()
+	game.voyage = {}
+	game.dive_in = 5
+	game.cash = 20000
+	Jobs.travel(game, "greenreach")
+	check(game.dive_in <= 1 or game.voyage.has("hunter"), "a hunter is due on the way")
+	game.voyage = {}
+	game.events = [{"kind": "captured"}, {"kind": "captured"}, {"kind": "captured"}, {"kind": "captured"}]
+	Moons.note(game)
+	check(Moons.complete(game, "mirror") and Moons.proof(game, "mirror") == 4 and not Moons.pressure(game, "hunters"), "three drone reports finish it, and the hunters ease")
+	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "the progress is saved")
+	game.port = "antiphon"
+	game.voyage = {}
+	game.visit = game.new_visit()
+	check(Comms.hint(game).call == "hand" and game.legal_actions().has({"type": "moon_hand", "moon": "mirror"}), "ready to hand over")
+	check(game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "hearth", "Mirror is satisfied, and Hearth is next")
+	game.voyage = {}
+	game.events = [{"kind": "trace_paid"}]
+	Moons.note(game)
+	check(Moons.pressure(game, "ambush") and Bar.wanted(game), "Hearth: hunted in the bars once the carrier is found")
+	game.events = [{"kind": "prisoner_taken", "brig": false}]
+	Moons.note(game)
+	check(not Moons.complete(game, "hearth"), "a prisoner with no brig does not count")
+	game.events = [{"kind": "prisoner_taken", "brig": true}]
+	Moons.note(game)
+	game.port = "ember"
+	game.visit = game.new_visit()
+	check(Moons.complete(game, "hearth") and Moons.ready_here(game) == "", "Hearth wants the person brought, not a rumour of one")
+	game.prisoner = {"id": "pettifer", "day": game.day()}
+	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and game.prisoner.is_empty(), "handed over, and kept")
+	game.voyage = {}
+	game.events = [{"kind": "boarded"}, {"kind": "boarded"}]
+	Moons.note(game)
+	game.port = "fathom"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "moon_hand", "moon": "ledger"}) == "", "Ledger has its two logs")
+	game.voyage = {}
+	game.events = [{"kind": "took", "item": plant, "lost": false}, {"kind": "took", "item": relic, "lost": false}, {"kind": "took", "item": relic, "lost": false}]
+	Moons.note(game)
+	game.port = "beacon"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "", "and Warden its two relics")
+	check(Moons.gathered(game) and Comms.hint(game).call == "allmoons", "all five are listening")
 	game.watch += (data.moons.blockade_days + 1) * game.WATCHES_PER_DAY
 	game.events = []
 	Moons.tick(game)

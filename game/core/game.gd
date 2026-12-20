@@ -399,6 +399,8 @@ func _moves() -> Array:
 			out.append({"type": "take_host", "way": way})
 	if Moons.can_visit(self):
 		out.append({"type": "visit_moon"})
+	if Moons.ready_here(self) != "":
+		out.append({"type": "moon_hand", "moon": Moons.ready_here(self)})
 	if Moons.talking(self) and Moons.docked_at(self):
 		for i in Moons.stage(self).choices.size():
 			out.append({"type": "moon_pick", "choice": i})
@@ -593,6 +595,8 @@ func apply(action: Dictionary) -> String:
 			why = Moons.visit(self)
 		"moon_pick":
 			why = Moons.answer(self, action.get("choice")) if Moons.docked_at(self) else "there is nobody to answer"
+		"moon_hand":
+			why = Moons.hand_in(self, action.get("moon"))
 		"moon_chime":
 			why = Moons.chime(self) if Moons.docked_at(self) else "nobody is here"
 		"assay":
@@ -685,6 +689,7 @@ func apply(action: Dictionary) -> String:
 	Waking.settle(self)
 	Passenger.settle(self)
 	Moons.settle(self)
+	Moons.note(self)
 	Moons.tick(self)
 	Investigate.reports(self)
 	Director.tick(self)

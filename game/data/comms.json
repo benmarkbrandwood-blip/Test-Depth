@@ -21,7 +21,10 @@
   "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn.",
   "moon_heard": "The host spoke of a cold place at Scree, in Ashfall. I have marked it.",
   "moon_visit": "Something at Scree is listening, and it has heard that I am awake.",
-  "moon_met": "Hollow has told the four others. They are listening now."
+  "moon_met": "Hollow has told the four others. They are listening now.",
+  "moon_proof": "Proof for a Moon is in the hold.",
+  "moon_hand": "A Moon has what it asked for.",
+  "moon_stage": "A Moon's trial has moved on."
  },
  "calls": {
   "brief": [
@@ -59,6 +62,18 @@
   "others": [
    "\"The Moons will want proof of their own, Captain. Keep your ears open.\"",
    "Hollow says the others will want proof of their own before they speak. I think we should keep listening, and watch what we are carrying."
+  ],
+  "allmoons": [
+   "\"The five are ready.\"",
+   "All five Moons are listening. I will say when it is time."
+  ],
+  "gather": [
+   "\"%s wants proof, Captain: %s, %d of %d.\"",
+   "%s wants proof: %s, %d of %d."
+  ],
+  "hand": [
+   "\"You have what %s asked for. Take it to %s, in %s.\"",
+   "We have what %s asked for. It is at %s, in %s."
   ]
  },
  "overdue_line": "\"You have been quiet for %d days, Captain.\" ",

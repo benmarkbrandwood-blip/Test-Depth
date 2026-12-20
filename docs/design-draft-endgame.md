@@ -33,15 +33,17 @@ The Moon talks (the local model may write the Moon's side, as on the ship's cons
 
 The operator's rule: **no instant success.** Each trial is done in the field with things the game already has, and it takes time and can go wrong. A trial is passed by gathering **evidence the Moon will accept**, then going to that Moon.
 
-| Moon | Place (agreed 2026-12-21) | Trial |
-|---|---|---|
-| Hollow | Scree, Ashfall | The conversation (§3): **built**, six lessons, and a way for the others to speak if the player is stuck |
-| Mirror | Antiphon, Choir's Vigil | Intercept messenger drones and put the Choir's own letters side by side |
-| Hearth | Ember, Gloam | Take a person who carries a parasite alive, and bring them to the Moon |
-| Ledger | Fathom, Brine | Board a ship and bring back its log |
-| Warden | Beacon, Lantern | Hand over relics and a sample the Moon can read |
+Trials are **hard** (operator, 2026-12-21): chains of stages, with something going wrong on the way. One trial is worked at a time, in order; only its current stage counts evidence; and a stage may bring **pressure**: hunters found on every run, or an attack in every bar.
 
-The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time), Warden (the ban), Mirror (language), Hollow (silence). The trial of each but Hollow is still to be written. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
+| Moon | Place | Trial (built) |
+|---|---|---|
+| Hollow | Scree, Ashfall | The conversation (§3) |
+| Mirror | Antiphon, Choir's Vigil | Follow a Choir courier to the end (a following job), then catch three messenger drones' reports with **hunters on every run** |
+| Hearth | Ember, Gloam | Follow a carrier to ground, then take them alive (brig fitted) with **attacks in every bar**, and bring them in; Hearth keeps them |
+| Ledger | Fathom, Brine | Board two ships and take their logs, with **hunters on every run**, who may come aboard the Captain's own ship |
+| Warden | Beacon, Lantern | Bring two relics from expeditions, with **attacks in the bars**, and give them into its keeping |
+
+The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time), Warden (the ban), Mirror (language), Hollow (silence). Each trial is handed in at the Moon's place and takes two days to be examined. The gifts are words so far; their effects (power without waste, a few days taken back, leave to stay under, the harmonic protocol) are not built. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
 
 ## 5. The five Moons are far apart, and talked of early
 

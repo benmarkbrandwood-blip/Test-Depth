@@ -203,7 +203,7 @@ static func from_text(text: String, data) -> Dictionary:
 		state["moons"] = {}
 	var moons: Variant = state.get("moons")
 	if not (moons is Dictionary and (moons.is_empty() or moons.get("day") is int and moons.get("back") is int and moons.get("heard") is Array and moons.get("met") is Array
-			and moons.heard.all(func(m): return data.moons.moons.has(m)) and moons.met.all(func(m): return data.moons.moons.has(m))
+			and (not moons.has("proof") or moons.proof is Dictionary and moons.proof.keys().all(func(k): return data.moons.trials.has(k)) and moons.proof.values().all(func(v): return v is int)) and moons.heard.all(func(m): return data.moons.moons.has(m)) and moons.met.all(func(m): return data.moons.moons.has(m))
 			and moons.get("talk") is Dictionary and (moons.talk.is_empty() or moons.talk.get("stage") is int and moons.talk.get("misses") is int and moons.talk.stage >= 0 and moons.talk.stage < data.moons.stages.size()))):
 		return _refuse("the save file is damaged: moons")
 	if state.version < 35:

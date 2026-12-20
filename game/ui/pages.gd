@@ -1537,6 +1537,19 @@ static func _moons(ui, page: Node) -> void:
 		_text(page, "Scree is a dead relay and a hull on the ice. Nothing answers a call. Something is listening.")
 		_chip(ui, _row(page), "Listen at the cold place", {"type": "visit_moon"})
 		return
+	if Moons.met(game, "hollow"):
+		_text(page, "The Moons", true)
+		for id in game.data.moons.order:
+			var state := "listening"
+			if not id in game.moons.met:
+				state = "waiting its turn" if id != Moons.active(game) else "%s, %d of %d" % [Moons.current(game, id).what, Moons.progress(game, id), Moons.current(game, id).need] if not Moons.complete(game, id) else "ready: take what it asked for to %s" % Words.port(game.data, game.data.moons.moons[id].place)
+			_text(page, "%s (%s): %s" % [game.data.moons.moons[id].name, game.data.moons.moons[id].domain.to_lower(), state])
+		var on: String = Moons.active(game)
+		if on != "" and not Moons.complete(game, on):
+			_text(page, Moons.current(game, on).ask)
+		var ready: String = Moons.ready_here(game)
+		if ready != "":
+			_chip(ui, _row(page), Words.action(game, {"type": "moon_hand", "moon": ready}), {"type": "moon_hand", "moon": ready})
 	if not (Moons.talking(game) and Moons.docked_at(game)):
 		return
 	var now: Dictionary = Moons.stage(game)

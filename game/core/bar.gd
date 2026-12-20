@@ -5,6 +5,7 @@ extends RefCounted
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Fight = preload("fight.gd")
+const Moons = preload("moons.gd")
 
 
 static func here(game) -> bool:
@@ -70,7 +71,7 @@ static func muster(game) -> void:
 
 
 static func wanted(game) -> bool:
-	return not Money.shark_debts(game).is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary
+	return not Money.shark_debts(game).is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary or Moons.pressure(game, "ambush")
 
 
 static func can_drink(game) -> bool:
@@ -113,7 +114,7 @@ static func drink(game) -> String:
 	Money.pay(game, price(game))
 	game.visit["rounds"] = game.visit.get("rounds", 0) + 1
 	_hear(game)
-	if wanted(game) and game.roll() <= 1:      # talk travels, and somebody comes through the door
+	if wanted(game) and game.roll() <= (2 if Moons.pressure(game, "ambush") else 1):      # talk travels, and somebody comes through the door
 		var foes: int = 1 + Money.shark_debts(game).size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
 		Fight.start(game, room(game), party(game), maxi(2, foes), "ambush")
 	return ""
