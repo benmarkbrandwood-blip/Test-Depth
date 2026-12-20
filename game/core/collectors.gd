@@ -1,5 +1,6 @@
 # The loan sharks' people (docs/plan-g23-lenders.md): once a shark's debt is late they are looking for the Captain.
-# They find them coming into port: mostly a brawl, sometimes a knife with no warning.
+# They find them coming into port. The first meetings are a beating and money taken; after those warnings it may be a
+# knife or worse. Nobody dies at their hands before the spy case is closed.
 extends RefCounted
 
 const Money = preload("money.gd")
@@ -12,12 +13,29 @@ static func looking(game) -> bool:
 	return Money.shark_debts(game).any(func(who): return game.debts[who].has("late"))
 
 
+# How often they have caught up with the Captain over debts still late.
+static func meetings(game) -> int:
+	var most := 0
+	for who in Money.shark_debts(game):
+		most = maxi(most, game.debts[who].get("met", 0))
+	return most
+
+
+# May this meeting, or the one just had, end a life?
+static func deadly(game, met: int) -> bool:
+	return not game.chapter.is_empty() and met >= game.data.rules.shark_hunt.warnings
+
+
 # Run on arrival. True when they have found the Captain.
 static func find(game) -> bool:
 	var hunt: Dictionary = game.data.rules.shark_hunt
 	if not game.ending.is_empty() or not game.deciding.is_empty() or not game.fight.is_empty() or not looking(game) or game.roll() > hunt.found:
 		return false
-	if game.roll() <= hunt.knife:
+	var lethal := deadly(game, meetings(game))
+	for who in Money.shark_debts(game):
+		if game.debts[who].has("late"):
+			game.debts[who]["met"] = game.debts[who].get("met", 0) + 1
+	if lethal and game.roll() <= hunt.knife:
 		if game.roll() <= hunt.killed:
 			Verdict.close(game, "killed")
 		else:
@@ -27,6 +45,8 @@ static func find(game) -> bool:
 		return true
 	var foes: int = hunt.foes + Money.shark_debts(game).size() - 1 + game.rng.between("events", 0, 1)
 	Fight.start(game, Bar.room(game), escort(game), foes, "sharks")
+	if not lethal:
+		game.fight.hopeless = 0      # a warning: they break bones, not necks
 	return true
 
 
@@ -50,7 +70,7 @@ static func after(game, e: Dictionary) -> void:
 	Bar.after(game, e)
 	if e.result != "lost":
 		return
-	if game.roll() <= game.data.rules.shark_hunt.taken:
+	if deadly(game, meetings(game) - 1) and game.roll() <= game.data.rules.shark_hunt.taken:
 		Verdict.close(game, "killed")
 		return
 	for who in Money.shark_debts(game):

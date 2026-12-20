@@ -2104,7 +2104,8 @@ func test_collectors() -> void:
 	for n in 300:
 		var g = fresh()
 		g.new_game(n)
-		g.debts = {"vell": {"owed": 1300, "due": 30, "late": 1}}
+		g.debts = {"vell": {"owed": 1300, "due": 30, "late": 1, "met": data.rules.shark_hunt.warnings}}
+		g.chapter = {"day": 1}
 		if not Collectors.find(g):
 			continue
 		if not g.ending.is_empty():
@@ -2121,7 +2122,25 @@ func test_collectors() -> void:
 				seen["taken"] = g.ending.outcome == "killed"
 		else:
 			seen["wounded"] = true
-	check(seen.keys().size() == 5 and seen.values().all(func(v): return v), "they find a late payer: a brawl or a knife, and either may be the end: %s" % [seen])
+	check(seen.keys().size() == 5 and seen.values().all(func(v): return v), "after two warnings, a brawl or a knife, and either may be the end: %s" % [seen])
+	for case in [{"chapter": {"day": 1}, "met": 0}, {"chapter": {"day": 1}, "met": 1}, {"chapter": {}, "met": 5}]:
+		var deaths := 0
+		var found := 0
+		for n in 200:
+			var g = fresh()
+			g.new_game(n)
+			g.chapter = case.chapter.duplicate()
+			g.debts = {"vell": {"owed": 1300, "due": 30, "late": 1, "met": case.met}}
+			if not Collectors.find(g):
+				continue
+			found += 1
+			check(not g.fight.is_empty() and g.fight.hopeless == 0 and g.debts.vell.met == case.met + 1, "a warning is a beating, and counted")
+			g.fight = {}
+			g.cash = 1000
+			Collectors.after(g, {"kind": "fight_end", "result": "lost", "why": "sharks", "hurt": "captain", "share": 0})
+			if not g.ending.is_empty():
+				deaths += 1
+		check(found > 0 and deaths == 0, "no deaths: %s, %d found" % [case, found])
 
 
 func test_losses() -> void:

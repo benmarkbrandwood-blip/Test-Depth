@@ -49,7 +49,7 @@
  "bank": {"loan": 2000, "repay": 2200, "days": 20, "history": 10, "gain": 500, "warn": 3},
  "board_fight": 3,
  "raid_fight": 2,
- "shark_hunt": {"found": 2, "knife": 1, "killed": 2, "taken": 2, "foes": 3},
+ "shark_hunt": {"warnings": 2, "found": 1, "knife": 1, "killed": 2, "taken": 2, "foes": 3},
  "late_percent": 125,
  "collector_crates": 4,
  "rollover_percent": 135,

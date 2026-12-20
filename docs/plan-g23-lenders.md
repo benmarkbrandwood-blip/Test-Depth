@@ -14,3 +14,7 @@ Add a bank. Banks want to see a profit history, charge less, and allow only one 
 - **Bank unpaid:** warned in the last three days; the day after the due date the ship is impounded and the game ends.
 - **Sharks unpaid:** the debt still grows and collectors still take crates. Each arrival in port there is a chance they find the Captain: mostly a brawl (lose it and it may be the end), sometimes a knife with no warning (which may kill).
 - A shark killing ends the game even before the spy case closes: the operator asked for it here. Deaths in other fights still wait for the case (see `plan-g22-brawl.md`).
+
+## Softened, 2026-12-20 (operator agreed)
+
+The test players died 26 (job work) and 91 (botany) times in 100 games, all at the sharks' hands. Now: they find a late payer 1 arrival in 6 (was 2); the first two meetings are a beating and money taken, with no knife and no death; only from the third can they kill; and before the spy case closes nobody dies at their hands. The count is kept on the debt (`met`), so it starts again with a new loan.

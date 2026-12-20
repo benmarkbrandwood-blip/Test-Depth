@@ -903,9 +903,10 @@ static func departing(ui, box: Node) -> void:
 static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var data = ui.data
 	var who: String = data.crew[end.spy].name
-	if end.outcome in ["impounded", "killed"]:
+	if end.outcome in ["impounded", "killed", "fell"]:
 		_text(box, "THE VOYAGE IS OVER", true)
 		_text(box, {"impounded": "Ledger House was not paid. The ship is impounded at the quay, and the crew are put ashore with what they stand in.",
+			"fell": "You went down in a fight you could not win, and did not get up. The ship lies at the quay with no Captain.",
 			"killed": "You owed the wrong people for too long. They found you, and the ship lies at the quay with no Captain."}[end.outcome])
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
 		return
@@ -1366,6 +1367,7 @@ static func _money(ui, page: Node) -> void:
 		elif trading:
 			_chip(ui, _row(page), "Borrow from Ledger House", {"type": "borrow", "shark": "bank"})
 	_text(page, "Loan sharks", true)
+	_text(page, "Pay late and their people come looking: the first two times a beating and your money, after that it can be your life.")
 	var cheapest := 1 << 30
 	for place in data.ports:
 		if game.can_sail(game.port, place):

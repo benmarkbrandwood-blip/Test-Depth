@@ -644,6 +644,15 @@ func departures() -> void:
 
 
 # The boarding scene on screen: told what each choice costs, and every choice a button.
+func lender_endings() -> void:
+	for outcome in ["impounded", "killed", "fell"]:
+		ui.start(6)
+		load("res://core/verdict.gd").close(ui.game, outcome)
+		ui.look_at("tab", "Dock")
+		await process_frame
+		check(_on_screen(ui, "THE VOYAGE IS OVER"), "%s: the ending is told" % outcome)
+
+
 func boarding() -> void:
 	ui.start(6)
 	ui.game.port = "rafe"
@@ -1320,6 +1329,7 @@ func _run() -> void:
 	await station()
 	await departures()
 	await boarding()
+	await lender_endings()
 	music()
 	await credits()
 	await console()
