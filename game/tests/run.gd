@@ -85,6 +85,7 @@ func _init() -> void:
 		test_bounty()
 		test_bounty_grades()
 		test_career()
+		test_resets()
 		test_careers_travel()
 		test_finances()
 		test_ship_voice()
@@ -229,7 +230,7 @@ func test_saves() -> void:
 	other_two.new_game(2)
 	check(Save.to_text(other) != Save.to_text(other_two), "different seeds differ")
 	var text := Save.to_text(other)
-	for bad in [text.replace("\"version\": 29", "\"version\": 99"), text.substr(0, 40), "[]",
+	for bad in [text.replace("\"version\": 30", "\"version\": 99"), text.substr(0, 40), "[]",
 			text.replace("\"cash\": 1500", "\"cash\": 1500.5"), text.replace("\"haven\"", "\"atlantis\"")]:
 		var result: Dictionary = Save.from_text(bad, data)
 		check(result.game == null and result.error != "", "damaged or unknown save refused")
@@ -243,10 +244,12 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v29.json")
-	check(Save.to_text(game) == golden, "saving matches the version 29 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v30.json")
+	check(Save.to_text(game) == golden, "saving matches the version 30 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 29 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 30 file loads and saves unchanged")
+	var v29: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v29.json"), data)     # before jobs changed on return
+	check(v29.game != null and v29.game.times.is_empty() and _no_ledger(Save.to_text(v29.game)) == _no_ledger(golden), "a version 29 save still loads")
 	var v28: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v28.json"), data)     # before careers
 	check(v28.game != null and v28.game.career.is_empty() and _no_ledger(Save.to_text(v28.game)) == _no_ledger(golden), "a version 28 save still loads")
 	var v27: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v27.json"), data)     # before warrants
@@ -1237,6 +1240,9 @@ func _no_ledger(text: String) -> String:
 	state.erase("prisoner")
 	state.erase("served")
 	state.erase("career")
+	state.erase("times")
+	state.erase("picked")
+	state.erase("glut")
 	state.erase("version")
 	return JSON.stringify(state)
 
@@ -2372,6 +2378,49 @@ func test_careers_travel() -> void:
 		grow += int(s.ports.any(func(p): return botany.richness.has(p)))
 		buy += int(s.ports.any(func(p): return botany.buyers.has(data.ports[p].kind)))
 	check(issue == places.size() and grow == places.size() and buy >= places.size() - 3, "careers reach the systems: %d warrants, %d growing, %d buyers of %d" % [issue, grow, buy, places.size()])
+
+
+func test_resets() -> void:
+	var Bounty = load("res://core/bounty.gd")
+	var Expedition = load("res://core/expedition.gd")
+	var game = fresh()
+	var first: Dictionary = Bounty.entry(game, "redmayne")
+	check(Bounty.entry(game, "pettifer").again < Bounty.entry(game, "harl").again and Bounty.entry(game, "harl").again < first.again, "bigger jobs are slower to come round")
+	var names: Array = [first.name]
+	for n in [1, 2, 3]:
+		game.times["redmayne"] = n
+		var next: Dictionary = Bounty.entry(game, "redmayne")
+		check(not next.name in names and next.pay == first.pay and next.hides.size() == 3 and not next.from in next.hides and next.hides.all(func(p): return data.ports[p].kind in data.bar.kinds), "round %d is somebody else: %s" % [n, next.name])
+		names.append(next.name)
+	game.times = {}
+	game.port = "haven"
+	game.pods.append("brig")
+	game.prisoner = {"id": "ambler", "day": game.day()}
+	check(game.apply({"type": "deliver"}) == "" and game.times.ambler == 1, "closed once")
+	check(Bounty.offered(game).get("id", "") != "ambler", "and not back at once")
+	game.watch += 91 * game.WATCHES_PER_DAY
+	check(Bounty.offered(game).id == "ambler" and Bounty.offered(game).name != "Coll Ambler", "back later, a different person")
+
+	var botany: Dictionary = data.expeditions.kinds.botanical
+	game = fresh()
+	check(Expedition.wild_now(game, botany, "saltmere") and not Expedition.wild_now(game, botany, "sanctum"), "one place a system at a time")
+	game.watch += botany.season_days * game.WATCHES_PER_DAY
+	check(not Expedition.wild_now(game, botany, "saltmere") and Expedition.wild_now(game, botany, "sanctum"), "and it moves with the season")
+	game = fresh()
+	game.port = "canopy"
+	var scarce_seen := 0
+	for n in 12:
+		game.picked["canopy"] = game.day()
+		game.surveyed.clear()
+		game.expedition = {}
+		check(game.apply({"type": "survey"}) == "", "surveyed")
+		scarce_seen += game.expedition.finds.filter(func(id): return Expedition.scarce(data, id)).size()
+	check(scarce_seen == 0, "picked-over ground gives nothing scarce")
+	game = fresh()
+	game.port = "seedvault"
+	var before: int = Expedition.price(game, "stillbloom", "tested")
+	game.glut["seedvault|stillbloom"] = game.day()
+	check(Expedition.price(game, "stillbloom", "tested") == before * botany.glut_percent / 100, "a buyer just supplied pays less")
 
 
 func test_career() -> void:

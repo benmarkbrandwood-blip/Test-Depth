@@ -15,9 +15,26 @@ static func kind_of(game) -> String:
 	var site: String = game.data.ports[game.port].kind
 	for id in game.data.expeditions.kinds:
 		var kind: Dictionary = game.data.expeditions.kinds[id]
-		if kind.get("site", "") == site or game.port in kind.get("wild", []) or game.port in kind.get("places", []) and heard_of(game, game.port):
+		if kind.get("site", "") == site or wild_now(game, kind, game.port) or game.port in kind.get("places", []) and heard_of(game, game.port):
 			return id
 	return ""
+
+
+# A system's wild growth is in one of its places at a time, and moves with the season.
+static func wild_now(game, kind: Dictionary, port: String) -> bool:
+	for spots in kind.get("wild", []):
+		if port in spots:
+			return spots[(game.day() / kind.season_days) % spots.size()] == port
+	return false
+
+
+static func scarce(data, id: String) -> bool:
+	return tier(data, id) in ["fine", "rare"]
+
+
+# Has this ground given up something scarce too lately to have more?
+static func picked_over(game, kind: Dictionary) -> bool:
+	return kind.has("rest_days") and game.day() - game.picked.get(game.port, -1000) < kind.rest_days
 
 
 # Some sites are secret: the only word of where they lie is heard in a bar.
@@ -87,9 +104,17 @@ static func survey(game) -> String:
 		var step: int = game.rng.between("dice", 0, 3)
 		if game.rng.between("dice", 1, 100) <= rich:
 			step += 1
-		found.append(items[mini(step, items.size() - 1)].id)
+		var at: int = mini(step, items.size() - 1)
+		var def: Dictionary = rules.kinds[kind]
+		if def.has("season_days") and at == (rules.kinds[kind].richness.keys().find(game.port) + game.day() / def.season_days) % items.size():
+			at = 1 if at == 0 else at - 1      # that one is not up here this season
+		while picked_over(game, def) and at > 0 and scarce(game.data, items[at].id):
+			at -= 1
+		found.append(items[at].id)
 	_days(game, rules.survey_days)
 	game.surveyed[game.port] = game.day()
+	if rules.kinds[kind].has("rest_days") and found.any(func(id): return scarce(game.data, id)):
+		game.picked[game.port] = game.day()
 	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
 	game.events.append({"kind": "surveyed", "count": found.size()})
 	if kind == "botanical" and not Pods.has(game, "lab") and not game.lab_deal.get("salvaged", false):
@@ -163,6 +188,9 @@ static func price(game, id: String, which: String) -> int:
 		paid = paid * int(premium.pay.get(tier(game.data, id), 100)) / 100
 	if which == "tested" and agents_buy(game, id):     # their agents, anywhere there is a market
 		paid = maxi(paid, int(premium.agent) * item(game.data, id).value / 100 * int(premium.pay[tier(game.data, id)]) / 100)
+	var botany: Dictionary = game.data.expeditions.kinds[kind]
+	if botany.has("glut_percent") and scarce(game.data, id) and game.day() - game.glut.get(game.port + "|" + id, -1000) < botany.rest_days:
+		paid = paid * botany.glut_percent / 100      # they have only just had one
 	return paid
 
 
@@ -206,6 +234,8 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		game.visit.sold["find_counted"] = 1
 		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
 	game.finds[id][which] -= n
+	if scarce(game.data, id):
+		game.glut[game.port + "|" + id] = game.day()
 	var premium: Dictionary = game.data.expeditions.kinds[kind_of_item(game.data, id)].get("premium", {})
 	var new_paper := false
 	if game.data.ports[game.port].kind in premium.get("places", []) and not game.visit.sold.has("find_firm"):

@@ -2,7 +2,6 @@
  "ask": 20,
  "move_days": 10,
  "days": 30,
- "again": 60,
  "escape": 1,
  "warrants": [
   {
@@ -16,7 +15,8 @@
     "saltmere"
    ],
    "with": 1,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "orloff",
@@ -29,7 +29,8 @@
     "rafe"
    ],
    "with": 1,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "brandt",
@@ -42,7 +43,8 @@
     "haven"
    ],
    "with": 2,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "ysolde",
@@ -55,7 +57,8 @@
     "kilnholm"
    ],
    "with": 1,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "dunmore",
@@ -68,7 +71,8 @@
     "haven"
    ],
    "with": 2,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "sorrel",
@@ -81,7 +85,8 @@
     "kilnholm"
    ],
    "with": 1,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "mott",
@@ -94,7 +99,8 @@
     "saltmere"
    ],
    "with": 1,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "vantreight",
@@ -107,7 +113,8 @@
     "greenreach"
    ],
    "with": 2,
-   "pay": 1000
+   "pay": 1000,
+   "again": 30
   },
   {
    "id": "harl",
@@ -122,7 +129,8 @@
    "with": 2,
    "pay": 10000,
    "days": 35,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "petrie",
@@ -137,7 +145,8 @@
    "with": 2,
    "pay": 10000,
    "days": 35,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "ambler",
@@ -152,7 +161,8 @@
    "with": 2,
    "pay": 10000,
    "days": 35,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "redmayne",
@@ -167,7 +177,8 @@
    "with": 3,
    "pay": 24000,
    "days": 50,
-   "brig": true
+   "brig": true,
+   "again": 150
   },
   {
    "id": "quell",
@@ -182,7 +193,8 @@
    "with": 3,
    "pay": 24000,
    "days": 50,
-   "brig": true
+   "brig": true,
+   "again": 150
   },
   {
    "id": "sunder",
@@ -197,7 +209,8 @@
    "with": 3,
    "pay": 24000,
    "days": 50,
-   "brig": true
+   "brig": true,
+   "again": 150
   },
   {
    "id": "varrow",
@@ -213,7 +226,8 @@
    "pay": 36000,
    "days": 50,
    "brig": true,
-   "command": true
+   "command": true,
+   "again": 240
   },
   {
    "id": "lisk",
@@ -227,7 +241,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "corvane",
@@ -242,7 +257,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "febry",
@@ -256,7 +272,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "oste",
@@ -271,7 +288,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "plume",
@@ -285,7 +303,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "gaunt",
@@ -300,7 +319,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "abbet",
@@ -314,7 +334,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "strand",
@@ -329,7 +350,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "nettle",
@@ -343,7 +365,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "hobb",
@@ -358,7 +381,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "swale",
@@ -372,7 +396,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "vesk",
@@ -387,7 +412,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "mirren",
@@ -401,7 +427,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "yarrow",
@@ -416,7 +443,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "callow",
@@ -430,7 +458,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "duclos",
@@ -445,7 +474,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "ferrin",
@@ -459,7 +489,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "oriel",
@@ -474,7 +505,8 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   },
   {
    "id": "tansy",
@@ -488,7 +520,8 @@
    ],
    "with": 1,
    "pay": 1000,
-   "days": 35
+   "days": 35,
+   "again": 30
   },
   {
    "id": "marchbank",
@@ -503,8 +536,83 @@
    "with": 2,
    "pay": 10000,
    "days": 45,
-   "brig": true
+   "brig": true,
+   "again": 90
   }
  ],
- "report": 500
+ "report": 500,
+ "first_names": [
+  "Ada",
+  "Bram",
+  "Cosmo",
+  "Dessa",
+  "Edvard",
+  "Fenn",
+  "Greta",
+  "Hollis",
+  "Ines",
+  "Jarek",
+  "Kit",
+  "Lorne",
+  "Maud",
+  "Nils",
+  "Orla",
+  "Pim",
+  "Quin",
+  "Rasa",
+  "Stellan",
+  "Tove",
+  "Ulric",
+  "Vida",
+  "Wim"
+ ],
+ "last_names": [
+  "Arden",
+  "Brisk",
+  "Calloway",
+  "Drummond",
+  "Eskel",
+  "Farrow",
+  "Gull",
+  "Holm",
+  "Iversen",
+  "Juno",
+  "Kestle",
+  "Lund",
+  "Morrow",
+  "Nyberg",
+  "Oakes",
+  "Pryce",
+  "Rook",
+  "Sable",
+  "Thorne"
+ ],
+ "crimes": {
+  "petty": [
+   "emptied a strike fund box",
+   "sold the same berth to three families",
+   "walked out on a debt at blade point",
+   "passed off reclaimed seals as new",
+   "lifted tools from a shared workshop",
+   "ran a card table with a marked deck",
+   "forged a medical chit"
+  ],
+  "serious": [
+   "sabotaged an air plant for pay",
+   "left a crew locked out in the cold bay",
+   "stabbed a factor over a contract",
+   "ran stolen medicine that was mostly water",
+   "set a fire to cover a theft",
+   "took hostages at a pay office"
+  ],
+  "pirate": [
+   "strips freighters and leaves them drifting",
+   "takes crews for ransom along the fringe",
+   "raids the relief runs",
+   "has burned two waystations"
+  ],
+  "command": [
+   "is a Haldmark Command officer the syndicates want to have words with"
+  ]
+ }
 }

@@ -136,7 +136,19 @@
     "tether": 35,
     "cantor": 35,
     "wick": 35,
-    "dune": 35
+    "dune": 35,
+    "sanctum": 35,
+    "slipway": 35,
+    "anvil": 35,
+    "tollhouse": 35,
+    "oxide": 35,
+    "ember": 35,
+    "slag": 35,
+    "brinehall": 35,
+    "quad": 35,
+    "skerry": 35,
+    "antiphon": 35,
+    "glimmer": 35
    },
    "items": [
     {
@@ -244,20 +256,59 @@
     }
    },
    "wild": [
-    "saltmere",
-    "respite",
-    "tarn",
-    "pennant",
-    "rime",
-    "umbra",
-    "dune",
-    "fathom",
-    "crossing",
-    "tether",
-    "cantor",
-    "wick"
+    [
+     "saltmere",
+     "sanctum"
+    ],
+    [
+     "respite",
+     "slipway"
+    ],
+    [
+     "tarn",
+     "anvil"
+    ],
+    [
+     "pennant",
+     "tollhouse"
+    ],
+    [
+     "rime",
+     "oxide"
+    ],
+    [
+     "umbra",
+     "ember"
+    ],
+    [
+     "dune",
+     "slag"
+    ],
+    [
+     "fathom",
+     "brinehall"
+    ],
+    [
+     "crossing",
+     "quad"
+    ],
+    [
+     "tether",
+     "skerry"
+    ],
+    [
+     "cantor",
+     "antiphon"
+    ],
+    [
+     "wick",
+     "glimmer"
+    ]
    ],
-   "wild_ground": "Away from the people here, things grow that nobody tends and nobody claims."
+   "wild_ground": "Away from the people here, things grow that nobody tends and nobody claims.",
+   "rest_days": 60,
+   "season_days": 90,
+   "glut_percent": 60
   }
  }
 }

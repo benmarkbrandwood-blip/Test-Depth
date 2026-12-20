@@ -1,6 +1,7 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Bounty = preload("res://core/bounty.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Expedition = preload("res://core/expedition.gd")
 
@@ -162,13 +163,13 @@ static func action(game, a: Dictionary) -> String:
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
 		"take_warrant":
-			return "Take the warrant: %s" % wanted(game.data, a.warrant).name
+			return "Take the warrant: %s" % Bounty.entry(game, a.warrant).name
 		"ask_around":
 			return "Ask after them (%d cr)" % game.data.bounty.ask
 		"seize":
-			return "Take %s now" % wanted(game.data, game.warrant.id).name
+			return "Take %s now" % Bounty.entry(game, game.warrant.id).name
 		"deliver":
-			return "Hand over %s" % wanted(game.data, game.prisoner.id).name
+			return "Hand over %s" % Bounty.entry(game, game.prisoner.id).name
 		"sign_on":
 			return "Sign %s on as %s" % [candidate(data, a.post, a.candidate).name, data.crew[a.post].role]
 		"hire_merc":
@@ -288,13 +289,6 @@ static func candidate(data, post: String, id: String) -> Dictionary:
 
 
 # The surname of whoever is meant: a post's first holder, one who came after, or a mercenary.
-static func wanted(data, id: String) -> Dictionary:
-	for w in data.bounty.warrants:
-		if w.id == id:
-			return w
-	return {}
-
-
 static func person(data, id: String) -> String:
 	if id == "captain" or data.crew.has(id):
 		return crew(data, id)
@@ -452,21 +446,21 @@ static func _plain(data, e: Dictionary) -> String:
 		"certified":
 			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
 		"warrant_taken":
-			return "You take the warrant for %s." % wanted(data, e.warrant).name
+			return "You take the warrant for %s." % e.name
 		"sighted":
-			return "They are here: %s was seen in the back not an hour ago." % wanted(data, e.warrant).name
+			return "They are here: %s was seen in the back not an hour ago." % e.name
 		"trail":
-			return "Not here. Word is that %s is at %s now." % [wanted(data, e.warrant).name, port(data, e.place)]
+			return "Not here. Word is that %s is at %s now." % [e.name, port(data, e.place)]
 		"prisoner_taken":
-			return "%s goes down and is taken alive, %s." % [wanted(data, e.warrant).name, "into the brig" if e.brig else "cuffed in the bunk room, which the crew do not care for"]
+			return "%s goes down and is taken alive, %s." % [e.name, "into the brig" if e.brig else "cuffed in the bunk room, which the crew do not care for"]
 		"got_away":
-			return "%s is gone, and will not stay in this place." % wanted(data, e.warrant).name
+			return "%s is gone, and will not stay in this place." % e.name
 		"delivered_up":
-			return "%s is handed over. %d cr." % [wanted(data, e.warrant).name, e.amount]
+			return "%s is handed over. %d cr." % [e.name, e.amount]
 		"escaped":
-			return "%s has slipped the cuffs and is off the ship. A brig would have held them." % wanted(data, e.warrant).name
+			return "%s has slipped the cuffs and is off the ship. A brig would have held them." % e.name
 		"warrant_lapsed":
-			return "The warrant for %s has run out." % wanted(data, e.warrant).name
+			return "The warrant for %s has run out." % e.name
 		"driven_off":
 			return "You are driven back to your own ship, and theirs gets away. The job is lost."
 		"prize_lost":
@@ -533,7 +527,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"backed":
 			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]
 		"warrant_reported":
-			return "You tell Command who wants %s. They thank you, quietly, and pay %d cr. Someone on this moon will have noticed." % [wanted(data, e.warrant).name, e.amount]
+			return "You tell Command who wants %s. They thank you, quietly, and pay %d cr. Someone on this moon will have noticed." % [e.name, e.amount]
 		"lab_deal":
 			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
 		"surveyed":

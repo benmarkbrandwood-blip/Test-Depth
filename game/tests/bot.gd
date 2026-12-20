@@ -277,7 +277,7 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	# A sensible botanist sells to the specialist firms and works the rich worlds; local=1 takes whatever is nearest.
 	var botany: Dictionary = data.expeditions.kinds.botanical
 	var buyers: Array = data.ports.keys().filter(func(p): return botany.buyers.has(data.ports[p].kind) and (local or data.ports[p].kind in botany.premium.places))
-	var gardens: Array = (botany.richness.keys() if local else ["verge", "canopy"]).filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
+	var gardens: Array = (botany.richness.keys().filter(func(p): return p in ["verge", "canopy"] or Expedition.wild_now(game, botany, p)) if local else ["verge", "canopy"]).filter(func(p): return p != game.port and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days)
 	var goal: Array = buyers if Expedition.count(game) >= 6 or gardens.is_empty() else gardens
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):       # the sharks are far off: go back once a debt can be cleared, with the fare to spare
 		if game.cash >= game.debts[who].owed + 600:
@@ -305,7 +305,7 @@ func bounty_move(game, legal: Array) -> Dictionary:
 	elif not Pods.has(game, "brig") and game.cash >= 1700:
 		goal = data.pods.brig.yards
 	else:
-		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= game.data.bounty.again)
+		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= w.again)
 		var top := 0
 		for w in free:
 			top = maxi(top, w.pay)

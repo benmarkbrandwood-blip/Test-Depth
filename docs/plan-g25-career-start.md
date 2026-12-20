@@ -48,3 +48,8 @@ Botany on Easy and job work everywhere stay above target: job work beats it with
 ## Spread across systems, 2026-12-20
 
 Bars, warrants and growing places added so every system offers bounty work and plants. The targets hold for a player who travels (botany 97 / 52 / 35, bounty 81 / 56 / 30). A botanist who only works the nearest site and buyer succeeds 8 / 4 / 4: **staying in one system does not yet pay** for botany.
+
+## Jobs that come round slower and changed, 2026-12-20 (operator)
+
+- Warrants return after 30 days (petty), 90 (serious), 150 (pirate) or 240 (Command), and as somebody new: name, crime, hiding places (`core/bounty.gd` `entry`, save field `times`).
+- Ground that gave something fine or rare gives only common growth for 60 days; each system's wild place moves every 90 days and one plant is missing each season; a buyer just supplied with a scarce plant pays 60% for 60 days. Save version 30.
