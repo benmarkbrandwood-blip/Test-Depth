@@ -39,3 +39,5 @@ Suggested order: A1, A2, A3 (small and seen at once), then B1, B2, M1, M2.
 
 - **A laboratory found, not bought:** while gathering plants on an early job, the landing party may come on a crashed ship with the laboratory pod aboard. Sits well with the planned crash sites and relics.
 - **Pod prices:** lower the laboratory's price, or other pods', where the career they open does not work. Check what a pod debt does to other careers.
+
+**Measured 2026-12-20** (60 games each, sandbox, median net worth at day 90): job bot +11,900; trader +1,900; pod and station bot -30,400 (not investigated; may be the bot's play); botanist with the laboratory **free** -49,500, and -14,000 with late penalties also off. So the laboratory's price is not what sinks botany, and a found laboratory would not fix it either. The pod bot flies Command's lent cargo pod and never buys one, so it says nothing about pod prices. A laboratory on payments touches other careers only by holding the one bay until paid; payments come from plant sales only. No prices changed.
