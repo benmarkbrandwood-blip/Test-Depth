@@ -9,6 +9,8 @@ const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Comms = preload("res://core/comms.gd")
 const Moons = preload("res://core/moons.gd")
+const Jobs = preload("res://core/jobs.gd")
+const World = preload("res://core/world.gd")
 const MoonVoice = preload("res://llm/moon_voice.gd")
 const Pages = preload("pages.gd")
 const Verdict = preload("res://core/verdict.gd")
@@ -35,6 +37,7 @@ var port_pick := ""
 var route_system := ""         # the far system whose places are shown on the course page
 var map_system := ""       # a system being looked at on the Map page; "" for the ship's own
 var map_lanes := false     # the Map page shows the chart of the lanes
+var route_quiet := false          # the last leg of the route is to be run silent
 var route: Array = []          # the stops still to sail, after the leg in hand (not saved: a lost route is only replanned)
 var _routing := false
 var room_pick := "control"
@@ -119,13 +122,21 @@ func start(seed_number: int) -> void:
 
 # Every chip that does something in the game comes here.
 # Sail a planned route: the first leg now, the rest as each stop is reached (act continues it).
-func follow(path: Array) -> void:
+func follow(path: Array, quiet_last := false) -> void:
 	if path.is_empty():
 		return
 	route = path.slice(1)
+	route_quiet = quiet_last
 	_routing = true
-	act({"type": "travel", "to": path[0]})
+	act({"type": "travel", "to": path[0], "dark": _dark_leg(path[0], route.is_empty())})
 	_routing = false
+
+
+# A leg is run silent where the blockade is crossed, or on the last leg if the Captain asked for it and there is a reason.
+func _dark_leg(to: String, last: bool) -> bool:
+	if World.cordon(game, game.port, to):
+		return true
+	return last and route_quiet and Jobs.can_run_dark(game, to) and Jobs.dark_reason(game, to) != ""
 
 
 # Reached a stop on the route with nothing in the way: set off on the next leg. Anything that needs the Captain ends the route.
@@ -138,7 +149,7 @@ func _continue_route() -> void:
 		message += "\n\nThe route is paused: this needs the Captain."
 		return
 	var next: String = route[0]
-	if not game.can_sail(game.port, next):
+	if not game.can_sail(game.port, next, World.cordon(game, game.port, next)):
 		route = []
 		return
 	var fare: int = Pages._fare(game, next)
@@ -149,7 +160,7 @@ func _continue_route() -> void:
 	route.pop_front()
 	var before: String = message
 	_routing = true
-	act({"type": "travel", "to": next})
+	act({"type": "travel", "to": next, "dark": _dark_leg(next, route.is_empty())})
 	_routing = false
 	message = before + "\n\n" + message
 

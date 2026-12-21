@@ -16,6 +16,7 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const World = preload("res://core/world.gd")
 const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
 const Comms = preload("res://core/comms.gd")
@@ -1320,6 +1321,11 @@ static func _selected(ui, page: Node) -> void:
 		var sum: Dictionary = Routes.summary(game, path)
 		_text(page, "Route to %s: %s. %d days, about %d cr in wages, reactant and docking." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
 		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
+		if path.any(func(p): return World.cordon(game, game.port, p)):
+			_text(page, "Haldmark's warships hold the lanes in. The leg that crosses them is run silent on its own.")
+		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed"]:
+			_text(page, "There is a reason to come in unseen at the end.")
+			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
 		return
 	var days: int = ui.data.days_between(game.port, to)
 	_text(page, "%s: %d days, %d cr (wages, reactant and docking)." % [Words.port(ui.data, to), days, _fare(game, to)])
@@ -2127,6 +2133,8 @@ static func _crew(ui, page: Node) -> void:
 # The notes, and nothing else.
 static func _board(ui, page: Node) -> void:
 	var game = ui.game
+	_text(page, "Running silent (coming in unseen)", true)
+	_text(page, "On the Map tab, pick a place. When it is one leg away, a second button under 'Set course' reads 'Run silent to ...'; for a far place, 'Follow the route, and run silent on the last leg'. It appears only when there is a reason: a market closed to you, a smuggling job, contraband, relics bound for Choir's Vigil, someone worth taking, or the blockade. A silent approach is a dive, and being found on the way loses it.")
 	_text(page, "The case", true)
 	var accusable: Array = Verdict.accusable(game)
 	if game.day() < Verdict.first_day(game):

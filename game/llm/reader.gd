@@ -6,6 +6,7 @@ const Dive = preload("res://core/dive.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Money = preload("res://core/money.gd")
+const Routes = preload("res://core/routes.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Market = preload("res://core/market.gd")
@@ -147,6 +148,20 @@ static func _goods(data, line: String) -> Array:
 	return _named(line, aliases)
 
 
+# The place of a Moon that has been heard of, when the order names it ("the cold place", "the mirror").
+static func _moon_port(game, said: String) -> String:
+	if not game.moons.has("heard"):
+		return ""
+	for id in game.moons.heard:
+		var moon: Dictionary = game.data.moons.moons[id]
+		var names: Array = [String(moon.name).to_lower()]
+		if id == "hollow":
+			names.append_array(["cold place", "cold one", "the cold", "quiet one"])
+		if names.any(func(n): return _has(said, n)):
+			return moon.place
+	return ""
+
+
 static func _ports(data, line: String) -> Array:
 	var aliases := {}
 	for id in data.ports:
@@ -260,8 +275,14 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 		return [{"type": "order", "order": word}]
 	match word:
 		"travel":
-			var places: Array = _ports(data, said).filter(func(p): return game.can_sail(game.port, p))     # a journey is one leg
-			if places.is_empty() and _ports(data, said).is_empty():
+			var named: Array = _ports(data, said)
+			var far := _moon_port(game, said)
+			if far != "" and far != game.port and not named.has(far):
+				var path: Array = Routes.plan(game, far)         # "the cold place": the first leg of the way there
+				if not path.is_empty():
+					named = [path[0]]
+			var places: Array = named.filter(func(p): return game.can_sail(game.port, p))     # a journey is one leg
+			if places.is_empty() and named.is_empty():
 				places = data.ports.keys().filter(func(p): return game.can_sail(game.port, p))
 			if _has(said, "silent") or _has(said, "silently") or _has(said, "dark"):
 				return places.map(func(p): return {"type": "travel", "to": p, "dark": true})

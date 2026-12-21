@@ -25,6 +25,7 @@ const Duel = preload("res://core/duel.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Pages = preload("res://ui/pages.gd")
 const Reader = preload("res://llm/reader.gd")
+const ShipVoice = preload("res://llm/ship_voice.gd")
 const Words = preload("res://ui/words.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
@@ -2885,7 +2886,15 @@ func test_passenger() -> void:
 		var lost = Save.from_text(Save.to_text(at), data).game
 		lost.fight.units[0].hp = 0
 		check(lost.apply({"type": "fight_go"}) == "" and lost.fight.is_empty() and not lost.passenger.has("id") and not lost.passenger.has("way") and lost.events.any(func(e): return e.kind == "host_missed"), "driven off, no host: " + way)
-		check(not lost.legal_actions().any(func(a): return a.type == "take_host") and lost.visit.get("black", 0) == 0, "and the way in is shut for this visit")
+		lost.cash = 99999
+		var guard := 0
+		while not lost.legal_actions().any(func(a): return a.type == "take_host") and guard < 40:      # laid up after the fight: wait it out
+			lost.apply({"type": "wait", "watches": 4})
+			guard += 1
+		check(lost.legal_actions().any(func(a): return a.type == "take_host") and lost.visit.get("black", 0) == 1 and lost.passenger.get("alert", 0) == 1, "the way in stays open, and they are ready: " + way)
+		var again: Array = lost.legal_actions().filter(func(a): return a.type == "take_host" and a.way == way)
+		if not again.is_empty() and lost.apply(again[0]) == "":
+			check(lost.fight.units.size() >= 1 + data.passenger.ways[way].guards + 1 and lost.fight.has("mark"), "the second try meets one guard more: " + way)
 		at.fight.units[at.fight.mark].hp = 0
 		check(at.apply({"type": "fight_go"}) == "" and at.passenger.id == "vant" and at.events.any(func(e): return e.kind == "host_taken"), "taken: " + way)
 	check(game.apply({"type": "take_host", "way": "lure"}) == "", "drawn out with a message")
@@ -3048,6 +3057,11 @@ func test_choir() -> void:
 	check(game.apply({"type": "choir_say", "choice": 0}) == "" and game.moons.choir_talk == 1 and Choir.talking(game), "a first answer")
 	check(game.apply({"type": "choir_say", "choice": 1}) == "" and not Choir.talking(game) and game.events.any(func(e): return e.kind == "choir_closed"), "a second, and the elder is done")
 	check(game.apply({"type": "choir_say", "choice": 0}) != "", "and no more")
+	var said: String = ShipVoice.written(game, "where is the cold place?")
+	check(said.contains("Scree") and said.contains("record") and said.contains("go"), "the ship knows the cold place, and a little of why: " + said)
+	check(not Reader.actions(game, "travel", "take us to the cold place", {}).is_empty() and Reader.actions(game, "travel", "take us to the cold place", {}).all(func(x): return x.to == Routes.plan(game, "hollow")[0]), "and 'the cold place' is an order")
+	game.moons.erase("choir")
+	check(ShipVoice.written(game, "where is the cold place").contains("Scree"), "before the Choir it knows only where")
 	dark.apply({"type": "take_courier"})
 	dark.voyage = {"to": "cantor", "from": "haven", "dark": 1}
 	dark.events = []

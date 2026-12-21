@@ -79,8 +79,9 @@ static func take(game, way: Variant) -> String:
 	game.passenger["way"] = way
 	game.passenger["at"] = here(game)
 	Bar.muster(game)
-	Fight.start(game, "home", Bar.party(game), how.guards, "host")
-	game.fight["mark"] = game.fight.units.size() - how.guards      # the first of the guards stands between you and the one you came for
+	var guards: int = mini(how.guards + game.passenger.get("alert", 0), 6)
+	Fight.start(game, "home", Bar.party(game), guards, "host")
+	game.fight["mark"] = game.fight.units.size() - guards      # the first of the guards stands between you and the one you came for
 	return ""
 
 
@@ -88,7 +89,6 @@ static func take(game, way: Variant) -> String:
 static func after(game, e: Dictionary) -> void:
 	Bar.after(game, e)
 	var how: Dictionary = game.data.passenger.ways[game.passenger.way]
-	game.visit.erase("black")
 	if e.result == "won" and game.ending.is_empty():
 		game.notoriety.consortium = mini(4, game.notoriety.consortium + how.notoriety)
 		game.change_morale(how.morale)
@@ -98,6 +98,7 @@ static func after(game, e: Dictionary) -> void:
 		game.events.append({"kind": "host_taken", "leader": game.passenger.id, "way": game.passenger.way})
 	else:
 		game.notoriety.consortium = mini(4, game.notoriety.consortium + 1)
+		game.passenger["alert"] = mini(game.passenger.get("alert", 0) + 1, 3)      # they are ready for the next try
 		game.events.append({"kind": "host_missed", "leader": game.passenger.at})
 	game.passenger.erase("way")
 	game.passenger.erase("at")

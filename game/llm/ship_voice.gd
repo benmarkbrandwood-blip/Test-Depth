@@ -6,6 +6,7 @@ const Reader = preload("reader.gd")
 const Words = preload("res://ui/words.gd")
 const Market = preload("res://core/market.gd")
 const Dive = preload("res://core/dive.gd")
+const Routes = preload("res://core/routes.gd")
 
 const MOST := 160     # characters of a reply
 const PERSONA := """You are the ship Siebenschlaefer, speaking to your Captain. You are the ship's own instrument voice: not an assistant and not a person.
@@ -59,8 +60,35 @@ static func indications(game) -> Array:
 
 
 # The written answer, or "" if this is open talk.
+# Asked about the cold place (or what to do next) once a Moon has been heard of: the ship knows where it is, and, after
+# the Choir's lock, a little of why (the Choir gave its core their record).
+const COLD := ["cold place", "cold one", "the cold", "hollow", "scree", "the quiet", "quiet one", "where should we go", "where do we go", "what now", "what next", "where to next"]
+
+
+static func cold(game, line: String) -> String:
+	if not game.moons.has("heard") or game.moons.heard.is_empty() or not COLD.any(func(w): return Reader._has(line, w)):
+		return ""
+	var data = game.data
+	var where := "%s, in %s" % [data.ports.hollow.name, data.systems[data.system_of("hollow")].name]
+	if "hollow" in game.moons.met:
+		return "The cold place is behind us. The others are not charted. Ask at the docks and in the bars."
+	var here := ""
+	if game.port == "hollow":
+		here = " We are there now. Go to the Moons page and listen."
+	elif game.voyage.is_empty():
+		var path: Array = Routes.plan(game, "hollow")
+		if not path.is_empty():
+			here = " From here it is %d days by the Map." % Routes.summary(game, path).days
+	if game.moons.has("choir"):
+		return "%s is where it is. The Choir loaded their record into my core at the lock: a cold place is a place that takes in every signal and gives back no heat, and that is why it is quiet. It has heard that I am awake. I would like to go.%s" % [where, here]
+	return "The host said %s. I hold no more than that.%s" % [where, here]
+
+
 static func written(game, said: String) -> String:
 	var line: String = Reader.plain(said)
+	var told := cold(game, line)
+	if told != "":
+		return told
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)

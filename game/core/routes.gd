@@ -19,7 +19,7 @@ static func plan(game, to: String) -> Array:
 		if here == to:
 			break
 		for place in data.ports:
-			if not game.can_sail(here, place):
+			if not game.can_sail(here, place, true):
 				continue
 			var days: int = best[here] + data.days_between(here, place)
 			if days < best.get(place, 1 << 30):
