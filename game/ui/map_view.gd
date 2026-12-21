@@ -8,6 +8,7 @@ const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Moons = preload("res://core/moons.gd")
+const Chord = preload("res://core/chord.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
@@ -58,6 +59,9 @@ static func wanted(game) -> Array:
 	for id in game.moons.get("heard", []):     # the Moons, once heard of; the first is not yet named
 		if not Moons.met(game, id):
 			out.append({"port": data.moons.moons[id].place, "text": "the cold place" if id == "hollow" else data.moons.moons[id].name.to_lower(), "colour": MOON})
+	if Chord.begun(game) and not Chord.freed(game):
+		for p in Chord.left(game):
+			out.append({"port": p, "text": "release", "colour": MOON})
 	for who in game.debts:
 		var left: int = game.debts[who].due - game.day()
 		for port in data.rules.repay_at.get(who, []):

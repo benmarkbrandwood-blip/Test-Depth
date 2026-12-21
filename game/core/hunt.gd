@@ -3,6 +3,7 @@
 # destroys it, right behind it disables it; anything else, and it becomes a jump duel from where both ships are.
 extends RefCounted
 
+const Gifts = preload("gifts.gd")
 const Duel = preload("duel.gd")
 const Dive = preload("dive.gd")
 const Tracking = preload("tracking.gd")
@@ -117,7 +118,7 @@ static func _warm(game, by: int) -> void:
 static func _after(game) -> void:
 	if game.hunt.is_empty():
 		return
-	if game.hunt.get("heat", 0) >= game.data.rules.dive.heat_max and not (quiet(game) and near(game) and game.hunt.got + 1 >= game.data.tracking.need):
+	if game.hunt.get("heat", 0) >= Gifts.heat_max(game) and not (quiet(game) and near(game) and game.hunt.got + 1 >= game.data.tracking.need):
 		if quiet(game):
 			game.hunt = {}
 			game.events.append({"kind": "slipped_away"})

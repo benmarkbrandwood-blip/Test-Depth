@@ -26,7 +26,9 @@
   "moon_hand": "A Moon has what it asked for.",
   "moon_stage": "A Moon's trial has moved on.",
   "courier_done": "The Choir has told us a name.",
-  "relics_seized": "Relics were taken at the lock."
+  "relics_seized": "Relics were taken at the lock.",
+  "chord_released": "The note is out. The ones who are not human have felt it.",
+  "chord_failed": "We were found. They know where we were."
  },
  "calls": {
   "brief": [
@@ -80,6 +82,10 @@
   "courier": [
    "\"Take the package to Cantor, Captain. Come in dark to keep it, or plainly to meet them.\"",
    "The package is for Cantor, in Choir's Vigil. Plainly, they will take it. Dark, they will not see us."
+  ],
+  "chord": [
+   "\"The first of the seven worlds is %s, in %s, Captain. %d are done. Come in dark and hold still.\"",
+   "The next world of the chord is %s, in %s. %d done. We must come in unseen and hold still under the hunter."
   ]
  },
  "overdue_line": "\"You have been quiet for %d days, Captain.\" ",

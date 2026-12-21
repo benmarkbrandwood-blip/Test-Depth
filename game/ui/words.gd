@@ -2,6 +2,8 @@
 extends RefCounted
 
 const Moons = preload("res://core/moons.gd")
+const Gifts = preload("res://core/gifts.gd")
+const Chord = preload("res://core/chord.gd")
 const Choir = preload("res://core/choir.gd")
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
@@ -236,6 +238,10 @@ static func action(game, a: Dictionary) -> String:
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
 		"moon_hand":
 			return "Give %s what it asked for" % data.moons.moons[a.moon].name
+		"release":
+			return "Hold the window at %s (%d cr)" % [port(data, game.port), data.chord.cost]
+		"recall":
+			return "Take back %d days (%d left)" % [data.chord.recall_days, Gifts.recalls(game)]
 		"take_courier":
 			return "Take Command's package to Cantor"
 		"choir_say":
@@ -623,7 +629,17 @@ static func _plain(data, e: Dictionary) -> String:
 		"moon_hand":
 			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
 		"moons_gathered":
-			return data.moons.all
+			return data.moons.all + "\n\n" + data.chord.intro
+		"chord_open":
+			return data.chord.opened % port(data, e.world)
+		"chord_released":
+			return data.chord.released % [port(data, e.world), e.n]
+		"chord_failed":
+			return data.chord.failed % port(data, e.world)
+		"chord_free":
+			return data.chord.free
+		"recalled":
+			return data.chord.recall % e.days
 		"moon_heard":
 			return data.moons.moons[e.moon].heard
 		"moon_visit":

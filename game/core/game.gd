@@ -27,6 +27,8 @@ const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
+const Chord = preload("chord.gd")
+const Gifts = preload("gifts.gd")
 const Choir = preload("choir.gd")
 const Duel = preload("duel.gd")
 const Hunt = preload("hunt.gd")
@@ -403,6 +405,10 @@ func _moves() -> Array:
 			out.append({"type": "choir_say", "choice": i})
 	if Choir.can_ask(self):
 		out.append({"type": "take_courier"})
+	if Chord.can_release(self):
+		out.append({"type": "release"})
+	if Gifts.can_recall(self):
+		out.append({"type": "recall"})
 	if Moons.can_visit(self):
 		out.append({"type": "visit_moon"})
 	if Moons.ready_here(self) != "":
@@ -603,6 +609,13 @@ func apply(action: Dictionary) -> String:
 			why = Choir.say(self, action.get("choice"))
 		"visit_moon":
 			why = Moons.visit(self)
+		"release":
+			why = Chord.open(self)
+			if why == "":
+				Dive.start(self)
+				Chord.mark(self)
+		"recall":
+			why = Gifts.recall(self)
 		"moon_pick":
 			why = Moons.answer(self, action.get("choice")) if Moons.docked_at(self) else "there is nobody to answer"
 		"moon_hand":

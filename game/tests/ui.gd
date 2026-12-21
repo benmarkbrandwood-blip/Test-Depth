@@ -424,6 +424,30 @@ func brief() -> void:
 		scan(ui)
 		ui.look_at("card", false)
 		check("mirror" in ui.game.moons.met, "and it takes it")
+	var kept: Dictionary = ui.game.moons.duplicate(true)
+	var kept_cash: int = ui.game.cash
+	ui.game.moons["met"] = ["hollow", "mirror", "hearth", "ledger", "warden"]
+	ui.game.port = "tally"
+	ui.game.voyage = {}
+	ui.game.visit = ui.game.new_visit()
+	ui.game.visit["black"] = 1
+	ui.game.cash = 5000
+	ui.look_at("tab", "Dock")
+	ui.refresh()
+	check(_on_screen(ui, "The seven worlds") and _on_screen(ui, "Attention 0 of 10"), "the seven worlds are listed")
+	scan(ui)
+	var rel: Button = find_chip({"type": "release"})
+	check(rel != null, "a chip to hold the window at a world, unseen")
+	if rel != null:
+		rel.pressed.emit()
+		check(not ui.game.dive.is_empty() and ui.game.dive.has("window"), "the hold is a dive")
+		scan(ui)
+		check(ui.find_child("Under", true, false) != null, "and the bar says the ship is under")
+	ui.game.dive = {}
+	ui.game.moons = kept
+	ui.game.cash = kept_cash
+	ui.game.port = "antiphon"
+	ui.game.visit = ui.game.new_visit()
 	ui.game.moons["courier"] = {"day": 0}
 	ui.look_at("tab", "Jobs")
 	check(_on_screen(ui, "Command's package for Cantor") and _on_screen(ui, "Show Cantor on map"), "the errand is listed on the Jobs tab, with its place")

@@ -23,7 +23,7 @@ The four trials, counted from events already in the game, shown on the Dock page
 The relic law in Choir's Vigil and Command's errand to Cantor (`game/core/choir.gd`, `game/data/choir.json`).
 
 ## Still to build
-The rest of the Choir chain (the phrase is heard once, in the errand, and is not yet used), the gifts' effects, chapters 6 and 7 (the harmonic and the ending).
+The rest of the Choir chain (the phrase is heard once, in the errand, and is not yet used), the ship's consent and the other endings. (Gifts and chapter 6 are built: `plan-g34-harmonic.md`.)
 
 ## Build order (original)
 1. Moon chatter (bars, ship talk, cargo rumours) from chapter 2.

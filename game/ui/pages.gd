@@ -16,6 +16,8 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const Gifts = preload("res://core/gifts.gd")
+const Chord = preload("res://core/chord.gd")
 const World = preload("res://core/world.gd")
 const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
@@ -1001,6 +1003,13 @@ static func _pods(ui, page: Node) -> void:
 
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
+	if ui.game.ending.outcome == "surrendered":
+		var out := _row(box)
+		_button(out, "Main menu", func():
+			ui.game = null
+			ui.message = "Choose a new game or load a saved one."
+			ui.refresh())
+		return
 	if ui.game.pods.has("brig"):
 		_picture(box, "places/brig", 220)
 		_text(box, "Here it ends, in the brig.", true)
@@ -1085,6 +1094,11 @@ static func departing(ui, box: Node) -> void:
 
 static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var data = ui.data
+	if end.outcome == "surrendered":
+		_text(box, "THE DAY IS CLOSED", true)
+		_text(box, data.chord.surrender)
+		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
+		return
 	var who: String = data.crew[end.spy].name
 	if end.outcome in ["impounded", "killed", "fell"]:
 		_text(box, "THE VOYAGE IS OVER", true)
@@ -1323,7 +1337,7 @@ static func _selected(ui, page: Node) -> void:
 		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
 		if path.any(func(p): return World.cordon(game, game.port, p)):
 			_text(page, "Haldmark's warships hold the lanes in. The leg that crosses them is run silent on its own.")
-		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed"]:
+		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window"]:
 			_text(page, "There is a reason to come in unseen at the end.")
 			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
 		return
@@ -1339,6 +1353,7 @@ static func _selected(ui, page: Node) -> void:
 		var told := {"closed": "%s's market is closed to you. A ship that runs silent can reach its black market.", "smuggling": "This job is not one to be seen arriving with. A ship that runs silent to %s is not inspected.",
 			"contraband": "There are goods aboard that an inspector would seize. A ship that runs silent to %s is not inspected.",
 			"taking": "Someone worth taking is kept at %s, behind guards. Nobody can be taken from a ship that docks in the light; run silent and come in unseen.",
+			"window": "%s is one of the seven worlds. The hold can only be made by a ship that arrives unseen: run silent in.",
 			"blockade": "Haldmark's warships hold the way to %s. Only a ship that runs silent gets through.",
 			"choir": "The Choir takes relics at the lock of any place in Choir's Vigil. A ship that runs silent to %s keeps what it carries.",
 			"": "There is nothing to hide at %s. Running silent there would upset the crew and draw hunters."}
@@ -1586,6 +1601,24 @@ static func _moons(ui, page: Node) -> void:
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
 			_chip(ui, _row(page), Words.action(game, {"type": "moon_hand", "moon": ready}), {"type": "moon_hand", "moon": ready})
+		for id in game.moons.met:
+			if game.data.chord.gifts.has(id):
+				var gift: String = game.data.chord.gifts[id]
+				_text(page, gift % ([Gifts.recalls(game), game.data.chord.recall_days] if id == "ledger" else [game.data.chord.heat_more if id == "hearth" else game.data.chord.search_more]) if gift.contains("%d") else gift)
+		if Gifts.can_recall(game):
+			_chip(ui, _row(page), Words.action(game, {"type": "recall"}), {"type": "recall"})
+	if Chord.begun(game):
+		_text(page, "The seven worlds" if not Chord.freed(game) else "The seven worlds: the wave has gone", true)
+		_text(page, "Attention %d of %d. Released %d of 7. A release is a silent hold under a hunter: come in unseen, then hold still." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+		for p in game.data.chord.order:
+			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
+		if Chord.here(game) != "":
+			if game.visit.get("black", 0) == 1:
+				_text(page, game.data.chord.cost_text % game.data.chord.cost)
+				if Chord.can_release(game):
+					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})
+			else:
+				_text(page, "The ship came in plainly. A hold can only be made by a ship that arrived unseen: leave, and come back running silent.")
 	if not (Moons.talking(game) and Moons.docked_at(game)):
 		return
 	var now: Dictionary = Moons.stage(game)

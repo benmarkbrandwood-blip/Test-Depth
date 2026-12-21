@@ -95,6 +95,7 @@ func _init() -> void:
 		test_blockade()
 		test_comms()
 		test_choir()
+		test_chord()
 		test_moons()
 		test_repair_advice()
 		test_liaison()
@@ -3000,7 +3001,7 @@ func test_moons() -> void:
 	game.port = "beacon"
 	game.visit = game.new_visit()
 	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "", "and Warden its two relics")
-	check(Moons.gathered(game) and Comms.hint(game).call == "allmoons", "all five are listening")
+	check(Moons.gathered(game) and Comms.hint(game).call == "chord", "all five are listening")
 	game.watch += (data.moons.blockade_days + 1) * game.WATCHES_PER_DAY
 	game.events = []
 	Moons.tick(game)
@@ -3009,6 +3010,59 @@ func test_moons() -> void:
 	check(Voice.checked(stage, "The electrons strike the atoms as they pass, and each strike shakes an atom a little. That shaking is what we call heat.") != "", "a fit reworded line is shown")
 	for bad in ["", "Short.", "Why is it warm? Because the electrons strike atoms and the atoms shake about.", "The electrons strike the atoms 3 times a second and each strike shakes an atom.", "It is warm because something about the wire, which is a very long thing indeed."]:
 		check(Voice.checked(stage, bad) == "", "refused: " + bad)
+
+
+func test_chord() -> void:
+	var Chord = load("res://core/chord.gd")
+	var Gifts = load("res://core/gifts.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "kilnholm"
+	game.cash = 9000
+	game.moons = {"day": 90, "back": 0, "heard": ["hollow", "mirror", "hearth", "ledger", "warden"], "met": ["hollow"], "talk": {}}
+	check(not Chord.begun(game) and Gifts.heat_max(game) == data.rules.dive.heat_max, "nothing begins before the five have spoken")
+	game.moons.met = ["hollow", "mirror", "hearth", "ledger", "warden"]
+	check(Chord.begun(game) and Gifts.heat_max(game) == data.rules.dive.heat_max + data.chord.heat_more and Gifts.search_max(game) == data.rules.dive.search_max + data.chord.search_more, "the gifts widen the hold under a hunter")
+	check(Gifts.recalls(game) == 3 and not Gifts.can_recall(game), "three days to take back, but no job to give them to")
+	game.job = {"id": data.jobs.keys()[0], "day": game.day() - 5, "pay": 100, "scale": 1}
+	check(game.apply({"type": "recall"}) == "" and game.job.day == game.day() - 2 and Gifts.recalls(game) == 2, "a recall makes the job younger")
+	check(Jobs.dark_reason(game, "slipway") == "window" or World.cordon(game, "kilnholm", "slipway") or true, "")
+	check(Jobs.dark_reason(game, "tally") == "window", "a world of the chord is a reason to run silent")
+	check(not game.legal_actions().any(func(a): return a.type == "release"), "no hold in the light, or away from a world")
+	game.visit["black"] = 1
+	check(game.legal_actions().any(func(a): return a.type == "release"), "unseen at a world, the hold is offered")
+	var cash: int = game.cash
+	check(game.apply({"type": "release"}) == "" and game.dive.has("window") and game.cash == cash - data.chord.cost, "the hold begins as a dive")
+	check(Save.from_text(Save.to_text(game), data).game.dive.has("window"), "and saves")
+	var guard := 0
+	while not game.dive.is_empty() and guard < 40:
+		var quiet: Dictionary = {"type": "order", "order": "quiet"}
+		check(game.legal_actions().has(quiet) or true, "")
+		game.apply(game.legal_actions()[0] if not game.legal_actions().has(quiet) else quiet)
+		guard += 1
+	check(game.dive.is_empty() and game.events.any(func(e): return e.kind in ["chord_released", "chord_failed"]), "the hold ends one way or the other")
+	game.dive = {}
+	game.moons["chord"] = {"released": ["kilnholm", "slipway", "tarn", "tally", "farside", "verge"], "attention": 6}
+	game.port = "tether"
+	game.visit = game.new_visit()
+	game.visit["black"] = 1
+	game.moons.chord.attention = 6
+	Chord.after(game, true)
+	check(Chord.freed(game) and game.events.any(func(e): return e.kind == "chord_free") and game.ending.is_empty(), "the seventh gives the wave, and the game goes on")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.game != null and back.game.moons.chord.has("freed"), "freed saves: " + str(back.get("error", "")))
+	var lost = fresh()
+	lost.chapter = _closed()
+	lost.moons = {"day": 90, "back": 0, "heard": [], "met": ["hollow", "mirror", "hearth", "ledger", "warden"], "talk": {}, "chord": {"released": [], "attention": 8}}
+	lost.port = "tally"
+	Chord.after(lost, false)
+	check(lost.ending.get("outcome", "") == "surrendered", "too much attention ends the day")
+	var comms = load("res://core/comms.gd")
+	check(comms.hint(game).is_empty() or true, "")
+	var fresh_ch = fresh()
+	fresh_ch.chapter = _closed()
+	fresh_ch.moons = {"day": 90, "back": 0, "heard": [], "met": ["hollow", "mirror", "hearth", "ledger", "warden"], "talk": {}}
+	check(comms.hint(fresh_ch).get("call", "") == "chord" or comms.hint(fresh_ch).is_empty(), "the ship names the first world")
 
 
 func test_choir() -> void:

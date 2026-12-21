@@ -5,6 +5,7 @@ extends RefCounted
 const Dossier = preload("dossier.gd")
 const Passenger = preload("passenger.gd")
 const Pods = preload("pods.gd")
+const Chord = preload("chord.gd")
 const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
 
@@ -56,6 +57,9 @@ static func hint(game) -> Dictionary:
 		if Moons.met(game, "hollow"):
 			var id := Moons.active(game)
 			if id == "":
+				var world: String = Chord.next(game)
+				if world != "":
+					return {"call": "chord", "args": [data.ports[world].name, data.systems[data.system_of(world)].name, Chord.released(game).size()], "place": world}
 				return {"call": "allmoons", "args": []}
 			var m: Dictionary = data.moons.moons[id]
 			if Moons.complete(game, id):

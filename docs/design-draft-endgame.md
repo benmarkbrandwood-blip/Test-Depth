@@ -43,7 +43,7 @@ Trials are **hard** (operator, 2026-12-21): chains of stages, with something goi
 | Ledger | Fathom, Brine | Board two ships and take their logs, with **hunters on every run**, who may come aboard the Captain's own ship |
 | Warden | Beacon, Lantern | Bring two relics from expeditions, with **attacks in the bars**, and give them into its keeping |
 
-The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time), Warden (the ban), Mirror (language), Hollow (silence). Each trial is handed in at the Moon's place and takes two days to be examined. The gifts are words so far; their effects (power without waste, a few days taken back, leave to stay under, the harmonic protocol) are not built. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
+The Moons are the primer's five (D4 §7): Hearth (resonance power), Ledger (time), Warden (the ban), Mirror (language), Hollow (silence). Each trial is handed in at the Moon's place and takes two days to be examined. The gifts' effects and chapter 6 (seven releases, Attention, the wave) are built: see `plan-g34-harmonic.md`. Every trial draws on: messenger drones, captured parasite hosts, boarding, relics, the ship's own comms.
 
 ## 5. The five Moons are far apart, and talked of early
 

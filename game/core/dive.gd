@@ -8,6 +8,8 @@ const Duel = preload("duel.gd")
 const Jobs = preload("jobs.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
+const Gifts = preload("gifts.gd")
+const Chord = preload("chord.gd")
 
 
 static func start(game, intercept := false) -> void:
@@ -86,7 +88,7 @@ static func range_of(game, name: String) -> Vector2i:
 static func band(game, name: String) -> String:
 	var rules: Dictionary = game.data.rules.dive
 	var most: int = range_of(game, name).y
-	if most >= 3 or game.dive.search + most >= rules.search_max or game.dive.heat + Faults.order_heat(game, name, rules.orders[name].heat, true) >= rules.heat_max:
+	if most >= 3 or game.dive.search + most >= Gifts.search_max(game) or game.dive.heat + Faults.order_heat(game, name, rules.orders[name].heat, true) >= Gifts.heat_max(game):
 		return "Dangerous"
 	return "Risky" if most >= 1 else "Safe"
 
@@ -118,7 +120,7 @@ static func give(game, name: Variant) -> String:
 	if name == "capture" and game.dive.turn - 1 == game.dive.drone:
 		game.dive.got = 1
 		game.events.append({"kind": "captured"})
-	if game.dive.search >= rules.search_max or game.dive.heat >= rules.heat_max:
+	if game.dive.search >= Gifts.search_max(game) or game.dive.heat >= Gifts.heat_max(game):
 		_finish(game, "found")
 	elif game.dive.turn >= rules.turns:
 		_finish(game, "clean" if game.dive.search <= rules.clean_at_most else "costly")
@@ -128,6 +130,11 @@ static func give(game, name: Variant) -> String:
 # A bad end costs money, spirit and time, never the game.
 static func _finish(game, outcome: String) -> void:
 	var rules: Dictionary = game.data.rules.dive
+	if game.dive.has("window"):          # a hold at a chord world: found, or let out
+		game.dive = {}
+		game.events.append({"kind": "dive_over", "outcome": outcome, "duel": false})
+		Chord.after(game, outcome != "found")
+		return
 	var intercept: bool = game.dive.has("drone")
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
 	game.dive = {}

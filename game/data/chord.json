@@ -1,0 +1,37 @@
+{
+ "limit": 10,
+ "cost": 500,
+ "failed_attention": 2,
+ "tight_at": 3,
+ "recall_days": 3,
+ "recalls": 3,
+ "heat_more": 3,
+ "search_more": 2,
+ "order": ["kilnholm", "slipway", "tarn", "tally", "farside", "verge", "tether"],
+ "worlds": {
+  "kilnholm": "A yard world. Its furnaces ring at a pitch the ship has been tuning to for weeks.",
+  "slipway": "A Haldmark dock under guard. The note is faint here, and the warships are close.",
+  "tarn": "A cold lake of a world in Cairn. The water carries the note a long way.",
+  "tally": "A counting-house world, every ledger in step. The ship says the pattern here is the cleanest.",
+  "farside": "A far rim in Ceder. Nothing answers from there, and the ship says that is the point.",
+  "verge": "A garden world at the edge of Terrace, growing in a rhythm no one planted.",
+  "tether": "A scatter of hulks held together on cables. The cables ring when the ship is near."
+ },
+ "intro": "All five have spoken. Hollow lays the work out through the ship: seven worlds, each with its own pitch. At each one the ship must come in unseen and hold still under a listening hunter while the Moons' note is let out of it. Each release is felt by the ones who are not human, and they begin to look this way. Seven releases, and then the wave.",
+ "cost_text": "The core must be charged for each release: %d cr of reactant and a day of rest.",
+ "opened": "The ship goes under at %s and holds. Every order matters now: it must be silent for nine turns while the note leaves it.",
+ "released": "%s rings. The note leaves the hull, goes out along the lattice of the world, and is gone. Something far off turns its head. That is %d of seven.",
+ "failed": "The ship is found at %s before the note is out. It breaks off, shaking, and the hunters will remember where it was. Nothing was released.",
+ "free": "The seventh note goes, and it is not alone. From five worlds that do not answer, a single chord comes back, and the hull sings with it. Across seven worlds, in the heads of the ones who were never alone in them, something comes apart that could not hold in step. People stop in the street. The ship says, very quietly, \"It worked, Captain. They cannot hold together in it.\" Nothing is reset. The war goes on a little while, and then it begins to end.",
+ "free_title": "THE WAVE",
+ "surrender": "Too many looked this way. The note is lost, and the ones who are not human close the day over you as they have closed it before. The ship's last record reads: \"Attention complete.\"",
+ "gifts": {
+  "hearth": "Hearth's pattern: the ship stands %d more heat under a hunter.",
+  "warden": "Warden's leave: the ship may be searched for %d more before it is found.",
+  "ledger": "Ledger's days: %d left to take back. A job in hand gains %d days.",
+  "mirror": "Mirror's protocol: the ship can speak the note in any tongue.",
+  "hollow": "Hollow's key: the ship knows what silence is made of."
+ },
+ "recall": "Ledger gives back %d days. The job in hand is that much younger.",
+ "pulse": "The ship says, \"The five are with us, Captain. I can feel the note under the hull.\""
+}

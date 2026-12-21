@@ -6,6 +6,8 @@ const Reader = preload("reader.gd")
 const Words = preload("res://ui/words.gd")
 const Market = preload("res://core/market.gd")
 const Dive = preload("res://core/dive.gd")
+const Gifts = preload("res://core/gifts.gd")
+const Chord = preload("res://core/chord.gd")
 const Routes = preload("res://core/routes.gd")
 
 const MOST := 160     # characters of a reply
@@ -38,7 +40,10 @@ static func status(game) -> Array:
 		if id != "recycler" and (game.faults[id].broken or game.faults[id].patched):
 			out.append("%s: %s." % [game.data.faults[id].name, "failed" if game.faults[id].broken else "patched"])
 	if not game.waking.is_empty():
-		out.append("Attention: it has noticed." if game.passenger.has("done") else "Attention: none yet.")
+		if Chord.begun(game):
+			out.append("Attention: %d of %d. Released: %d of 7." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+		else:
+			out.append("Attention: it has noticed." if game.passenger.has("done") else "Attention: none yet.")
 	if game.director.omen != "":                       # the sign that comes before a fault
 		out.append("Note: %s" % game.data.faults[game.director.omen].text.omen)
 	if game.pursuit > 0:
@@ -123,7 +128,7 @@ static func _fact(game, name: String) -> String:
 	var data = game.data
 	match name:
 		"heat":
-			return "Heat %d of %d." % [game.dive.heat, data.rules.dive.heat_max] if not game.dive.is_empty() else "Heat nominal."
+			return "Heat %d of %d." % [game.dive.heat, Gifts.heat_max(game)] if not game.dive.is_empty() else "Heat nominal."
 		"recycler":
 			return "Water recycler: %s." % ("failed" if game.faults.recycler.broken else ("patched" if game.faults.recycler.patched else "working"))
 		"hold":
