@@ -56,11 +56,14 @@ func play_plot(s: int) -> void:
 			break
 		for e in game.events:
 			var key: String = e.kind + (":%d" % e.seen if e.kind == "courier_done" else "")
-			if e.kind in ["bay_added", "fitted", "host_taken", "host_missed", "assayed", "host_gone", "passenger_closed", "courier_taken", "courier_done", "relics_seized", "moon_visit", "moon_met", "blockade_returned", "blockade_lifted", "fight_end", "moon_heard", "choir_closed", "moon_visit"]:
+			if e.kind in ["bay_added", "fitted", "host_taken", "host_missed", "assayed", "host_gone", "passenger_closed", "courier_taken", "courier_done", "relics_seized", "moon_visit", "moon_met", "blockade_returned", "blockade_lifted", "fight_end", "moon_heard", "choir_closed", "chord_released", "chord_failed", "chord_free"]:
 				if not reached.has(key):
 					reached[key] = game.day()
 					last_progress = steps
-		if reached.has("moon_met") and reached.has("choir_closed"):
+		if reached.has("moon_met") and reached.has("choir_closed") and not game.moons.get("met", []).has("warden"):
+			game.moons.met = ["hollow", "mirror", "hearth", "ledger", "warden"]       # the four trials are covered by fixed tests
+			reached["trials_skipped"] = game.day()
+		if reached.has("chord_free") or not game.ending.is_empty():
 			break
 		if steps - last_progress > 1500:
 			trouble.append("seed %d: no progress for 1500 steps, day %d at %s, passenger %s" % [s, game.day(), game.port, game.passenger])
@@ -117,6 +120,14 @@ func move(game, legal: Array, pick) -> Dictionary:
 				return away[0] if not away.is_empty() else {"type": "wait", "watches": 4}
 			return go(game, legal, "citadel", "", {}, true)
 		return {"type": "wait", "watches": 1}
+	if game.moons.get("met", []).has("warden"):
+		var world: String = game.data.chord.order.filter(func(p): return not p in game.moons.get("chord", {}).get("released", []))[0]
+		if game.port == world and has(legal, "release"):
+			return first_of(legal, "release")
+		if game.port == world and game.visit.get("black", 0) != 1:
+			var away: Array = legal.filter(func(a): return a.type == "travel" and not a.get("dark", false))
+			return away[0] if not away.is_empty() else {"type": "wait", "watches": 4}
+		return go(game, legal, world, "", {}, true)
 	if game.moons.has("courier") and not game.moons.courier.has("done"):
 		return go(game, legal, "cantor", "")
 	if game.moons.has("heard") and not game.moons.has("courier"):
