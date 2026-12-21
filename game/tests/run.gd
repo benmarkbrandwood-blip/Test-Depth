@@ -3042,6 +3042,12 @@ func test_choir() -> void:
 	Jobs.arrive(game)
 	check(game.moons.courier.has("done") and game.moons.courier.seen == 1 and game.cash == cash + data.choir.pay and game.moons.choir >= 0 and not Choir.carrying(game), "plainly: seized, and told, and paid")
 	check(game.events.any(func(e): return e.kind == "courier_done" and e.seen == 1) and game.events.any(func(e): return e.kind == "relics_seized" and e.errand == 1), "both scenes are told")
+	check(game.moons.choir_talk == 0 and Choir.talking(game) and game.legal_actions().filter(func(a): return a.type == "choir_say").size() == 2, "the elder talks on at Cantor")
+	game.voyage = {}
+	check(Save.from_text(Save.to_text(game), data).game.moons.choir_talk == 0, "mid-talk saves")
+	check(game.apply({"type": "choir_say", "choice": 0}) == "" and game.moons.choir_talk == 1 and Choir.talking(game), "a first answer")
+	check(game.apply({"type": "choir_say", "choice": 1}) == "" and not Choir.talking(game) and game.events.any(func(e): return e.kind == "choir_closed"), "a second, and the elder is done")
+	check(game.apply({"type": "choir_say", "choice": 0}) != "", "and no more")
 	dark.apply({"type": "take_courier"})
 	dark.voyage = {"to": "cantor", "from": "haven", "dark": 1}
 	dark.events = []

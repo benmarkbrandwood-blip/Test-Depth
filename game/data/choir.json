@@ -25,5 +25,38 @@
   "\"Tell Brandt this much. The ones who turn the day back are listening.\""
  ],
  "relay": "Brandt takes it from you at the next dock without a word, and then says, very quietly: \"So that is the name. Thank you, Captain.\"",
- "seized_note": "Relics are taken at the lock in Choir's Vigil unless you come in unseen."
+ "seized_note": "Relics are taken at the lock in Choir's Vigil unless you come in unseen.",
+ "talk": [
+  {
+   "title": "The elder at Cantor",
+   "lines": [
+    "The elder has not moved from the lock. Behind the grey cloth the face is mostly metal, kindly, and very old.",
+    "\"We are the Cold Choir. People say we pray. We keep a watch. You have been sent by someone who thinks we are a cult, and who is half right.\""
+   ],
+   "choices": [
+    "\"Who do you keep watch for?\"",
+    "\"Why do you take relics?\""
+   ],
+   "replies": [
+    "\"For five, who do not answer us any more. We were told long ago to keep the lamps lit until they did. We do not know if they hear.\"",
+    "\"Because they are not ours to carry about. They are theirs. Something made them for the five, and they are asleep in your hold. Command did not know that. Or did, and sent you anyway.\""
+   ]
+  },
+  {
+   "title": "What is sung",
+   "lines": [
+    "\"Every night we sing the same words,\" says the elder. \"Say them back, if you like. They are why you were let in.\"",
+    "\"What is given to the quiet is not lost.\""
+   ],
+   "choices": [
+    "Say the words back.",
+    "\"What is the quiet?\""
+   ],
+   "replies": [
+    "You say them. The elder is silent a long time. \"Then it is true, what they say of your ship. It listens. Go to the cold place when you are ready. The one there has been waiting longer than we have been singing.\"",
+    "\"The quiet is where the one at Scree went, and where it has been since. It is not empty. Go to it, if your ship will carry you. We cannot. We were never meant to hear it speak.\""
+   ]
+  }
+ ],
+ "close": "The elder turns away, and the lock closes. The console shows nothing. After a moment it says, very quietly: \"I would like to go to the cold place, Captain.\""
 }

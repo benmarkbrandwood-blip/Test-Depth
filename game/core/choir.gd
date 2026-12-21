@@ -52,5 +52,27 @@ static func arrive(game) -> void:
 		game.moons.courier["seen"] = 1 if seen else 0
 		game.cash += game.data.choir.pay
 		game.moons["choir"] = game.day()
+		game.moons["choir_talk"] = 0
 		game.events.append({"kind": "courier_done", "seen": 1 if seen else 0})
 
+
+
+# The elder's talk at Cantor after the errand: two short scenes, two answers each.
+static func talking(game) -> bool:
+	return game.moons.get("choir_talk", -1) >= 0 and game.moons.choir_talk < game.data.choir.talk.size() and game.port == game.data.choir.place \
+		and game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
+
+
+static func stage(game) -> Dictionary:
+	return game.data.choir.talk[game.moons.choir_talk] if talking(game) else {}
+
+
+static func say(game, choice: Variant) -> String:
+	if not talking(game) or not choice is int or choice < 0 or choice >= stage(game).choices.size():
+		return "there is nobody to answer"
+	var at: int = game.moons.choir_talk
+	game.moons["choir_talk"] = at + 1
+	game.events.append({"kind": "choir_said", "stage": at, "choice": choice})
+	if at + 1 >= game.data.choir.talk.size():
+		game.events.append({"kind": "choir_closed"})
+	return ""

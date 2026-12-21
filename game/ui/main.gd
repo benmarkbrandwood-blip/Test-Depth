@@ -19,6 +19,7 @@ const Music = preload("music.gd")
 
 const Bar = preload("res://core/bar.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "moon_visit"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -57,6 +58,7 @@ var setup := false            # the settings page is up
 var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
+var news: Array = []           # what the day brought that must not be missed, told on a card of its own
 var card_kind := "spy"        # which chapter's
 var done: Dictionary = {}     # the job just delivered: its card is up
 var pictures := true          # the tests of other things turn them off
@@ -199,6 +201,14 @@ func act(action: Dictionary) -> void:
 		if game.events.any(func(e): return e.kind == "passenger_closed"):
 			card = true
 			card_kind = "passenger"
+		if not card:
+			news = []
+			for e in game.events:
+				if e.kind in NEWS or e.kind == "moon_proof" and e.done == 1:
+					news.append(Words.event(data, e, game.game_seed + game.history.size()))
+			if not news.is_empty():
+				card = true
+				card_kind = "news"
 		if game.events.any(func(e): return e.kind == "waking"):
 			tab = "Dock"
 		if pictures and had != "":

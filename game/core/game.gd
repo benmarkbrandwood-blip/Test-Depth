@@ -398,6 +398,9 @@ func _moves() -> Array:
 	for way in data.passenger.ways:
 		if Passenger.can_take(self, way):
 			out.append({"type": "take_host", "way": way})
+	if Choir.talking(self):
+		for i in Choir.stage(self).choices.size():
+			out.append({"type": "choir_say", "choice": i})
 	if Choir.can_ask(self):
 		out.append({"type": "take_courier"})
 	if Moons.can_visit(self):
@@ -596,6 +599,8 @@ func apply(action: Dictionary) -> String:
 			why = Passenger.take(self, action.get("way"))
 		"take_courier":
 			why = Choir.ask(self)
+		"choir_say":
+			why = Choir.say(self, action.get("choice"))
 		"visit_moon":
 			why = Moons.visit(self)
 		"moon_pick":

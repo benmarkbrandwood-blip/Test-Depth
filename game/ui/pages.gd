@@ -1015,6 +1015,12 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	if ui.card_kind == "news":
+		_text(box, "ON THE DOCK", true)
+		for line in ui.news:
+			_text(box, line)
+		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		return
 	if ui.card_kind == "passenger":
 		_text(box, ui.data.passenger.close.title, true)
 		for line in ui.data.passenger.close.lines:
@@ -1540,6 +1546,15 @@ static func _courier(ui, page: Node) -> void:
 		_text(page, "A package for the Choir", true)
 		_liaison(ui, page, "face/brandt-cover", ui.data.choir.ask)
 		_chip(ui, _row(page), "Take Command's package to Cantor", {"type": "take_courier"})
+	elif Choir.talking(game):
+		var now: Dictionary = Choir.stage(game)
+		_text(page, now.title, true)
+		for line in now.lines:
+			_text(page, line)
+		var row := _row(page)
+		for a in game.legal_actions():
+			if a.type == "choir_say":
+				_chip(ui, row, now.choices[a.choice], a)
 	elif not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
 		_text(page, "Command's package is in the hold, for Cantor in Choir's Vigil. The Choir takes relics at the lock unless the ship comes in unseen.")
 
@@ -1716,6 +1731,8 @@ static func _plot(ui, page: Node) -> void:
 			else:
 				text += "Run silent into %s and fight through the guard." % Words.port(data, data.dossier.leaders[held[0]].port)
 			items.append({"title": "One of them, alive", "text": text, "port": data.dossier.leaders[held[0]].port if not held.is_empty() else ""})
+	if Choir.courier(game).has("done"):
+		items.append({"title": "What the Choir told you", "text": "%s They sing it every night: \"%s\" The one at Scree has waited longer than they have sung." % [data.choir.told[0], data.choir.phrase], "port": ""})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
 		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)

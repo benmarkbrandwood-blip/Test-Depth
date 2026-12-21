@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Moons = preload("res://core/moons.gd")
+const Choir = preload("res://core/choir.gd")
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
@@ -237,6 +238,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Give %s what it asked for" % data.moons.moons[a.moon].name
 		"take_courier":
 			return "Take Command's package to Cantor"
+		"choir_say":
+			return Choir.stage(game).choices[a.choice]
 		"visit_moon":
 			return "Listen at the cold place"
 		"moon_chime":
@@ -600,6 +603,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You take Brandt's brief. It is on the Jobs tab."
 		"sighting":
 			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+		"choir_said":
+			return data.choir.talk[e.stage].replies[e.choice]
+		"choir_closed":
+			return data.choir.close
 		"courier_taken":
 			return data.choir.taken
 		"relics_seized":

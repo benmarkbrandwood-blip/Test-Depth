@@ -387,6 +387,9 @@ func brief() -> void:
 	check(listen != null, "a chip to listen")
 	if listen != null:
 		listen.pressed.emit()
+		check(ui.card and ui.card_kind == "news" and _on_screen(ui, "ON THE DOCK"), "the cold place is told on a card")
+		scan(ui)
+		ui.look_at("card", false)
 		for i in ui.data.moons.stages.size():
 			check(ui.find_child("Drawing", true, false) != null or ui.data.moons.stages[i].diagram == "none", "a drawing with the lesson: %d" % i)
 			check(ui.find_child("AnswerHollow", true, false) != null, "a box to answer in: %d" % i)
@@ -401,7 +404,9 @@ func brief() -> void:
 			check(chime != null, "the others may speak: %d" % i)
 			chime.pressed.emit()
 			scan(ui)
-	check(ui.game.moons.met == ["hollow"], "all six lessons seen on screen")
+	check(ui.game.moons.met == ["hollow"] and ui.card and ui.card_kind == "news", "all six lessons seen on screen, and the ending told on a card")
+	scan(ui)
+	ui.look_at("card", false)
 	ui.refresh()
 	check(_on_screen(ui, "Mirror (language)"), "the other Moons are listed")
 	scan(ui)
@@ -415,7 +420,9 @@ func brief() -> void:
 	check(hand != null, "a chip to give Mirror what it asked for")
 	if hand != null:
 		hand.pressed.emit()
+		check(ui.card and ui.card_kind == "news", "what a Moon gives is told on a card")
 		scan(ui)
+		ui.look_at("card", false)
 		check("mirror" in ui.game.moons.met, "and it takes it")
 	ui.game.moons["courier"] = {"day": 0}
 	ui.look_at("tab", "Jobs")
