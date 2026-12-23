@@ -1,0 +1,17 @@
+{
+ "voyage/fold-in": {
+  "seed": 3611,
+  "suffix": "curg68.webp",
+  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship nose-first entering a tall narrow vertical tear of pale blue light in black space, the front third of the hull already gone into the tear and stretched thin, the rest of the hull lit amber along the command spar, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos"
+ },
+ "voyage/fold-out": {
+  "seed": 3612,
+  "suffix": "25pm59.webp",
+  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship emerging stern-last out of a tall narrow vertical tear of pale blue light in black space, the back third of the hull still inside the tear and faint, the bow and command spar sharp and lit amber, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos"
+ },
+ "events/scanner-room": {
+  "seed": 3603,
+  "suffix": "cn277t.webp",
+  "prompt": "painted science fiction illustration, a dim control room of a starship, a round green radar scope glowing on a dark console with faint rings and one small bright spot, two crew members in dark coats watching it from behind, warm amber lamps, quiet and tense mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos"
+ }
+}

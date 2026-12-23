@@ -24,7 +24,7 @@
 - Crew interact, make shift reports.
 - Breakable equipment, with repair in port: the long-range scanner, the food dispenser, the EAR array. Repair brings the player to a port bar, which brings them back to the main plot.
 
-## T4. Pictures
+## T4. Pictures (first part built 2026-12-24: fold-in at the start of a dive, fold-out on a silent leg, the scanner room on the Signals panel, intro panel 12 redrawn; prompts in `tools/pictures/t4_prompts.json`. Still to do: broken equipment pictures, per-place docks, markets and bars)
 - Entering and leaving subspace: space folding round the bow, the ship vanishing like a submarine going under. Shown whenever the ship changes subspace state.
 - Long-range scanner, and other broken equipment.
 - **One dock picture is used everywhere; the market and others are the same.** Assess which pictures should differ by place (bars, docks, markets, others) and make a consistent set for each place. Allowance is about 200 pictures a day; spread over days (`docs/skill-images.md`).

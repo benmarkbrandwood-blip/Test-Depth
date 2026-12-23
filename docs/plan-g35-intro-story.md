@@ -63,3 +63,6 @@ Panel 12 is also the first of the subspace pictures asked for in to-do T4 (enter
 - Panel 8: should the player see Haldmark's jump trick shown on screen as a hint that the same trick is the duel in the game?
 - Panel 10's cake: warm detail or too cute?
 - Length: twelve panels is about three minutes. Fewer?
+
+
+**Update 2026-12-24:** panel 12 now uses its own picture (the ship entering a tear of pale light, `tools/pictures/t4_prompts.json`), no longer the subspace copy.

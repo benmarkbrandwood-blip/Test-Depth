@@ -540,6 +540,7 @@ static func _sensors(ui, page: Node) -> bool:
 	if game.voyage.is_empty() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty():
 		return false
 	_text(page, "SIGNALS ROOM: the long-range scanner", true)
+	_picture(page, "events/scanner-room", 220)
 	var c: Dictionary = Scanner.contact(game)
 	var view := RadarView.new()
 	view.bearing = int(c.get("bearing", -1)) if not c.is_empty() else -1
@@ -882,7 +883,9 @@ static func _dock_picture(ui, page: Node) -> void:
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():
-		_picture(page, "voyage/subspace")
+		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else "voyage/subspace")
+	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port:
+		_picture(page, "voyage/fold-out")
 	elif not game.voyage.is_empty() and game.voyage.to != game.port:
 		_picture(page, "voyage/" + VoyageView.pick(ui.data, game.game_seed, game.voyage.get("from", game.port), game.voyage.to))
 	else:
