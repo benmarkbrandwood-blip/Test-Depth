@@ -56,6 +56,11 @@
 			"broken": 0,
 			"in": 1,
 			"patched": 0
+		},
+		"scanner": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
 		}
 	},
 	"fight": {},

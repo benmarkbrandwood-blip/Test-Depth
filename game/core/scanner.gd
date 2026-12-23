@@ -7,6 +7,9 @@ const Rng = preload("rng.gd")
 const World = preload("world.gd")
 const Market = preload("market.gd")
 const Career = preload("career.gd")
+const Money = preload("money.gd")
+const Faults = preload("faults.gd")
+const Losses = preload("losses.gd")
 
 
 static func roll(game, salt: String) -> int:
@@ -15,7 +18,7 @@ static func roll(game, salt: String) -> int:
 
 static func can_scan(game) -> bool:
 	var v: Dictionary = game.voyage
-	return not v.is_empty() and v.has("to") and v.has("left") and not v.has("station") and v.get("from", "") != "wreck" and game.dive.is_empty() and game.hunt.is_empty() \
+	return not Faults.has_effect(game, "scanner_out") and game.cash >= game.data.scanner.cost_cr and not v.is_empty() and v.has("to") and v.has("left") and not v.has("station") and v.get("from", "") != "wreck" and game.dive.is_empty() and game.hunt.is_empty() \
 		and game.duel.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.at == "" and game.deciding.is_empty() and game.vacancy == "" \
 		and game.ending.is_empty() and v.get("scans", 0) < game.data.scanner.max_scans and v.arrive - game.watch > game.data.scanner.cost
 
@@ -69,6 +72,26 @@ static func prize(game, prey: String) -> Dictionary:
 	return out
 
 
+# What searching does to the ship: power and rations, tired crew, a chat on watch, and the rig itself wearing.
+static func _life(game) -> void:
+	var cfg: Dictionary = game.data.scanner
+	Money.pay(game, cfg.cost_cr)
+	if game.voyage.scans == cfg.tired_at:
+		game.change_morale(-1)
+		game.events.append({"kind": "scan_tired"})
+	if roll(game, "talk") <= cfg.report_percent:
+		var lines: Array = game.data.life.remarks
+		var who := ""
+		for post in ["lindqvist", "vass", "marsh", "teller", "okoye", "rauth", "kovac"]:
+			if Losses.holder(game, post) != "":
+				who = Losses.holder(game, post)
+				break
+		if who != "":
+			game.events.append({"kind": "scan_report", "who": who, "line": lines[roll(game, "line") * lines.size() / 101]})
+	if roll(game, "burn") <= cfg.burn_percent and not Faults.is_broken(game, "scanner"):
+		Faults.start(game, "scanner")
+
+
 static func blockaded(game) -> bool:
 	return World.cordon(game, game.voyage.from, game.voyage.to) or World.cordon(game, game.voyage.to, game.voyage.from)
 
@@ -77,6 +100,7 @@ static func blockaded(game) -> bool:
 static func result(game) -> void:
 	var cfg: Dictionary = game.data.scanner
 	game.voyage["scans"] = game.voyage.get("scans", 0) + 1
+	_life(game)
 	_clear(game)
 	if blockaded(game) and roll(game, "picket") <= cfg.picket_chance:
 		game.voyage["picket"] = 1

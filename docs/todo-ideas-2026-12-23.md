@@ -19,7 +19,7 @@
 - Some bounty jobs become pirate hunts, using the scanner method.
 - Too much piracy in one system or lane in a time makes hunters come, then a small patrolling warship: it seeks the player faster, and is harder to damage or destroy by jumping near.
 
-## T3. Ship life on long watches
+## T3. Ship life on long watches (first part built 2026-12-24, see the end of `plan-g38-piracy.md`: scanning costs, tiredness, a breakable scanner, remarks; still to do: food dispenser, EAR array, shift reports, repair via a bar)
 - Searching for ships costs sleep and food (avoidable by "wait until destination").
 - Crew interact, make shift reports.
 - Breakable equipment, with repair in port: the long-range scanner, the food dispenser, the EAR array. Repair brings the player to a port bar, which brings them back to the main plot.

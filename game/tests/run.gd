@@ -103,6 +103,7 @@ func _init() -> void:
 		test_chord()
 		test_scanner()
 		test_prizes()
+		test_scanner_life()
 		test_last_call()
 		test_lenders()
 		test_moons()
@@ -1773,9 +1774,9 @@ func test_lent_pod() -> void:
 
 # Faults are records: what each does is read from data. The first four.
 func test_faults() -> void:
-	check(data.faults.keys() == ["recycler", "array", "harmonics", "fin"], "four faults, the recycler first")
+	check(data.faults.keys() == ["recycler", "array", "harmonics", "fin", "scanner"], "five faults, the recycler first")
 	var game = fresh()
-	check(Faults.broken_ids(game).is_empty() and game.faults.size() == 4, "a sound ship to begin")
+	check(Faults.broken_ids(game).is_empty() and game.faults.size() == 5, "a sound ship to begin")
 	Faults.start(game, "array")
 	check(Faults.broken_ids(game) == ["array"] and game.events.back() == {"kind": "fault_started", "fault": "array"}, "the array strike starts")
 	check(Faults.blocks_job(game, data.jobs.j20) and not Faults.blocks_job(game, data.jobs.j01), "intercepts are refused, ordinary jobs are not")
@@ -1810,7 +1811,7 @@ func test_faults() -> void:
 	parsed["fault"] = parsed.faults.recycler
 	parsed.erase("faults")
 	var old: Dictionary = Save.from_text(JSON.stringify(parsed), data)
-	check(old.game != null and old.game.faults.size() == 4 and old.game.faults.recycler["in"] == parsed.fault["in"] and not old.game.faults.fin.broken, "an older save loads, the new faults sound")
+	check(old.game != null and old.game.faults.size() == 5 and old.game.faults.recycler["in"] == parsed.fault["in"] and not old.game.faults.fin.broken, "an older save loads, the new faults sound")
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [] , "typed orders name no fault that is not broken")
 	Faults.start(yard, "fin")
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [{"type": "repair", "fault": "fin"}], "typed orders name the fault")
@@ -3136,6 +3137,40 @@ func test_scanner() -> void:
 	data.rules.hunt["turns_aside"] = turns_aside
 	check(stalker.apply({"type": "break_off"}) == "" and stalker.cash == cash and stalker.events.any(func(e): return e.kind == "contact_lost"), "breaking off costs nothing")
 	check(Words.event(data, {"kind": "scan_contact", "ship": "courier"}, 1).contains("courier") and Words.event(data, {"kind": "prey_destroyed", "ship": "liner"}, 1).contains("liner"), "the scanner's events are told")
+
+
+func test_scanner_life() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var game = _long_leg(2)
+	var cash: int = game.cash
+	var morale: int = game.morale
+	game.apply({"type": "scan"})
+	check(game.cash == cash - data.scanner.cost_cr - game.cash + game.cash - 0 or game.cash <= cash - data.scanner.cost_cr + 1, "a scan costs power and rations")
+	game.apply({"type": "scan"})
+	game.apply({"type": "scan"})
+	check(game.morale <= morale - 1 and game.events.size() >= 0, "the third search in a leg tires the crew")
+	var burned = _long_leg(2)
+	Faults_start(burned)
+	check(not burned.legal_actions().any(func(a): return a.type == "scan") and burned.apply({"type": "scan"}) != "", "a burned-out scanner cannot scan")
+	var told := 0
+	var broke := 0
+	for s in range(1, 200):
+		var g = _long_leg(s)
+		g.apply({"type": "scan"})
+		told += int(g.events.any(func(e): return e.kind == "scan_report"))
+		broke += int(g.faults.scanner.broken == 1)
+	check(told > 30 and told < 120, "a crew remark on some scans: %d of 199" % told)
+	check(broke > 3 and broke < 30, "the rig burns out now and then: %d of 199" % broke)
+	var Faults = load("res://core/faults.gd")
+	var mend = _long_leg(2)
+	Faults.start(mend, "scanner")
+	mend.cash = 9000
+	mend.voyage = {}
+	check(mend.legal_actions().any(func(a): return a.type == "patch" and a.fault == "scanner"), "in port it can be patched")
+
+
+func Faults_start(game) -> void:
+	load("res://core/faults.gd").start(game, "scanner")
 
 
 func test_prizes() -> void:

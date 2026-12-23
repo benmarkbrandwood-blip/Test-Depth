@@ -549,7 +549,9 @@ static func _sensors(ui, page: Node) -> bool:
 		_text(page, "A wake is on the scope. It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
 	elif view.picket:
 		_text(page, "Pickets of Haldmark are ahead, in real space.")
-	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and mostly finds nothing." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost])
+	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and %d cr of power and rations, wears the rig, and mostly finds nothing. Waiting out the leg costs none of that." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
+	if Faults.has_effect(game, "scanner_out"):
+		_text(page, "The scanner is burned out. A yard must mend it.")
 	var row := _row(page)
 	if Scanner.can_scan(game):
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})

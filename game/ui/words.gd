@@ -685,6 +685,10 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.cash > 0:
 				return t["prize_" + e.ship] % e.cash
 			return t.prize_none
+		"scan_tired":
+			return data.scanner.texts.tired
+		"scan_report":
+			return data.scanner.texts.report % [person(data, e.who), e.line]
 		"stalk_begin":
 			return data.scanner.texts.stalk
 		"contact_lost":

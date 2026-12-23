@@ -11,3 +11,6 @@
 
 ## Not built (kept on the to-do list as T2)
 Raiders that attack the ship like hunters; bounty jobs that become pirate hunts; a piracy career with its own line of work; a patrolling warship that seeks the ship faster and resists the jump duel.
+
+## T3, first part: ship life while scanning (2026-12-24)
+Searching now costs something (`data/scanner.json`): 15 cr of power and rations a scan; the third search in one leg tires the crew (morale -1); a scan has a 6% chance of burning out the rig, a new fault record `scanner` (patch 140 cr, repair 380 cr, in the Signals Room; broken, the scanner cannot be used); and 40% of scans bring a crew remark off the watch (lines from `data/life.json`, spoken by a crew member aboard). Waiting out the leg costs none of it. The golden save was rewritten for the added fault. Still to do for T3: the food dispenser and the EAR array as breakable equipment, crew shift reports as a system, and a repair that sends the Captain to a bar.
