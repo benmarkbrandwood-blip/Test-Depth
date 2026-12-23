@@ -244,6 +244,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Hold the window at %s (%d cr)" % [port(data, game.port), data.chord.cost]
 		"recall":
 			return "Take back %d days (%d left)" % [data.chord.recall_days, Gifts.recalls(game)]
+		"scan":
+			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
+		"stalk":
+			return "Go after the wake"
 		"take_courier":
 			return "Take Command's package to Cantor"
 		"choir_say":
@@ -372,6 +376,13 @@ static func ship(data, id: String) -> String:
 		if t.id == id:
 			return t.ship
 	return "ship"
+
+
+static func _ship_text(data, id: String) -> String:
+	for k in data.scanner.kinds:
+		if k.id == id:
+			return "%s (%s)" % [k.label, k.text]
+	return "a ship"
 
 
 static func person(data, id: String) -> String:
@@ -654,6 +665,20 @@ static func _plain(data, e: Dictionary) -> String:
 			return "\n\n".join(PackedStringArray(data.moons.stages[e.stage].chime))
 		"moon_met":
 			return "\n\n".join(PackedStringArray(data.moons.close)) + "\n\n" + data.moons.learned
+		"scan_empty":
+			return data.scanner.texts.empty
+		"scan_picket":
+			return data.scanner.texts.picket
+		"scan_contact":
+			return data.scanner.texts.contact % _ship_text(data, e.ship)
+		"scan_faint":
+			return data.scanner.texts.faint % _ship_text(data, e.ship)
+		"stalk_begin":
+			return data.scanner.texts.stalk
+		"contact_lost":
+			return data.scanner.texts.lost
+		"prey_destroyed":
+			return data.scanner.texts.spared % _ship_text(data, e.ship)
 		"blockade_run":
 			var navigator: String = person(data, e.who) if e.get("who", "") != "" else "The Navigator"
 			return "%s, on the intercom: \"Captain, Haldmark's pickets hold the way to %s. I have put us under and we are going in silent. If a hunter finds us here, it will not be a friendly one.\"" % [navigator, port(data, e.to)]

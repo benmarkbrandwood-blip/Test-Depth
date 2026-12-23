@@ -97,6 +97,7 @@ func _init() -> void:
 		test_comms()
 		test_choir()
 		test_chord()
+		test_scanner()
 		test_moons()
 		test_repair_advice()
 		test_liaison()
@@ -631,7 +632,7 @@ func test_voyage() -> void:
 	var game = fresh()
 	game.apply({"type": "accept", "job": "j01"})
 	check(game.apply({"type": "travel", "to": "sanctum"}) == "" and game.port == "haven", "departed, not arrived")
-	check(moves(game) == [{"type": "wait", "watches": 1}], "only waiting while under way, apart from looking into things")
+	check(moves(game).filter(func(m): return m.type != "scan") == [{"type": "wait", "watches": 1}], "only waiting (and scanning) while under way, apart from looking into things")
 	check(game.apply({"type": "travel", "to": "rafe"}) != "" and game.apply({"type": "accept", "job": "j02"}) != "", "nothing else under way")
 	var total: int = data.days_between("haven", "sanctum") * 4
 	check(game.apply({"type": "wait", "watches": total + 1}) != "", "cannot wait past the arrival")
@@ -3011,6 +3012,63 @@ func test_moons() -> void:
 	check(Voice.checked(stage, "The electrons strike the atoms as they pass, and each strike shakes an atom a little. That shaking is what we call heat.") != "", "a fit reworded line is shown")
 	for bad in ["", "Short.", "Why is it warm? Because the electrons strike atoms and the atoms shake about.", "The electrons strike the atoms 3 times a second and each strike shakes an atom.", "It is warm because something about the wire, which is a very long thing indeed."]:
 		check(Voice.checked(stage, bad) == "", "refused: " + bad)
+
+
+func _long_leg(seed_number: int):
+	var game = fresh(seed_number)
+	game.chapter = _closed()
+	game.cash = 9000
+	game.port = "haven"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "travel", "to": "kilnholm"}) == "", "a leg to scan")
+	game.voyage["arrive"] = game.watch + 60            # long enough to scan three times
+	return game
+
+
+func test_scanner() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var game = _long_leg(1)
+	check(game.legal_actions().any(func(a): return a.type == "scan") and not game.legal_actions().any(func(a): return a.type == "stalk"), "under way, the scanner may be used; nothing to stalk yet")
+	var states_before: Dictionary = game.rng.states.duplicate()
+	var watch0: int = game.watch
+	check(game.apply({"type": "scan"}) == "" and game.watch == watch0 + data.scanner.cost, "a scan takes its watches")
+	check(game.rng.states == states_before, "and moves no random stream")
+	var found := 0
+	var empty := 0
+	var stalker = null
+	for seed_number in range(1, 160):
+		var g = _long_leg(seed_number)
+		for i in 3:
+			if g.apply({"type": "scan"}) != "":
+				break
+			for e in g.events:
+				if e.kind == "scan_empty":
+					empty += 1
+				elif e.kind == "scan_contact":
+					found += 1
+					if stalker == null:
+						stalker = g
+	check(empty > found * 3 and found > 0, "mostly empty, now and then a wake (%d empty, %d found)" % [empty, found])
+	check(stalker != null and not Scanner.contact(stalker).is_empty() and stalker.legal_actions().any(func(a): return a.type == "stalk"), "a wake may be stalked")
+	var saved = Save.from_text(Save.to_text(stalker), data).game
+	check(saved != null and not Scanner.contact(saved).is_empty(), "and the contact saves")
+	var cash: int = stalker.cash
+	check(stalker.apply({"type": "stalk"}) == "" and stalker.hunt.has("prey") and not stalker.legal_actions().any(func(a): return a.type == "scan"), "stalking is the hunt, with a prey")
+	check(Save.from_text(Save.to_text(stalker), data).game != null, "mid-stalk saves")
+	var turns_aside: int = data.rules.hunt.turns_aside
+	data.rules.hunt["turns_aside"] = 0
+	var kill = Save.from_text(Save.to_text(stalker), data).game
+	var disable = Save.from_text(Save.to_text(stalker), data).game
+	var front: Array = Hunt.targets(kill).filter(func(i): return Hunt.outlook(kill, i) == "destroy")
+	var behind: Array = Hunt.targets(disable).filter(func(i): return Hunt.outlook(disable, i) == "disable")
+	var morale: int = kill.morale
+	if not front.is_empty():
+		check(kill.apply({"type": "surface", "cell": front[0]}) == "" and kill.events.any(func(e): return e.kind == "prey_destroyed") and kill.morale == morale - 1 and kill.hunt.is_empty(), "coming out in front of a freighter costs morale")
+	if not behind.is_empty():
+		check(disable.apply({"type": "surface", "cell": behind[0]}) == "" and not disable.duel.is_empty() and disable.duel.crippled == 1, "behind it, the ship is disabled and may be boarded")
+	data.rules.hunt["turns_aside"] = turns_aside
+	check(stalker.apply({"type": "break_off"}) == "" and stalker.cash == cash and stalker.events.any(func(e): return e.kind == "contact_lost"), "breaking off costs nothing")
+	check(Words.event(data, {"kind": "scan_contact", "ship": "courier"}, 1).contains("courier") and Words.event(data, {"kind": "prey_destroyed", "ship": "liner"}, 1).contains("liner"), "the scanner's events are told")
 
 
 func test_chord() -> void:

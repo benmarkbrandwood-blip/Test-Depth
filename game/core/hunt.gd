@@ -7,6 +7,7 @@ const Gifts = preload("gifts.gd")
 const Duel = preload("duel.gd")
 const Dive = preload("dive.gd")
 const Tracking = preload("tracking.gd")
+const Scanner = preload("scanner.gd")
 const Money = preload("money.gd")
 
 
@@ -29,6 +30,29 @@ static func near(game) -> bool:
 # A hunt can be begun from a hunter's dive on a journey (not a drone wait or a station trip).
 static func offered(game) -> bool:
 	return not game.dive.is_empty() and not game.dive.has("drone") and game.voyage.has("to") and not game.voyage.has("station")
+
+
+# A ship found on the scanner is stalked: the same hunt, but it knows nothing of the ship, never fights back, and losing it costs nothing.
+static func stalk(game) -> String:
+	if not Scanner.can_stalk(game):
+		return "there is nothing to stalk"
+	var c: Dictionary = Scanner.contact(game)
+	Scanner._clear(game)
+	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
+	var it: Array = [x, game.rng.between("events", -3, 3)]
+	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()
+	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "heat": 0, "trail": {}, "prey": c.kind}
+	game.events.append({"kind": "stalk_begin", "ship": c.kind})
+	return ""
+
+
+static func prey(game) -> bool:
+	return game.hunt.has("prey")
+
+
+static func _lose_prey(game) -> void:
+	game.hunt = {}
+	game.events.append({"kind": "contact_lost"})
 
 
 static func start(game) -> String:
@@ -118,6 +142,10 @@ static func _warm(game, by: int) -> void:
 static func _after(game) -> void:
 	if game.hunt.is_empty():
 		return
+	if prey(game):
+		if game.hunt.get("heat", 0) >= Gifts.heat_max(game) or game.hunt.turn >= game.data.rules.hunt.turns:
+			_lose_prey(game)
+		return
 	if game.hunt.get("heat", 0) >= Gifts.heat_max(game) and not (quiet(game) and near(game) and game.hunt.got + 1 >= game.data.tracking.need):
 		if quiet(game):
 			game.hunt = {}
@@ -154,6 +182,9 @@ static func sweep(game) -> String:
 	hunt.way = hunt.heading.duplicate()
 	hunt.alert += 1
 	if hunt.alert >= game.data.rules.hunt.alert_max:
+		if prey(game):
+			_lose_prey(game)
+			return ""
 		if quiet(game):
 			game.hunt = {}
 			Tracking.spotted(game)
@@ -200,14 +231,21 @@ static func surface(game, cell: Variant) -> String:
 	_step(game)
 	var side: String = Duel.side(to, game.hunt.it, game.hunt.heading)     # it never saw us coming
 	if side == "front":
-		game.events.append({"kind": "duel_destroyed"})
-		game.change_morale(1)
+		if prey(game):
+			game.events.append({"kind": "prey_destroyed", "ship": game.hunt.prey})
+			game.change_morale(-1)
+		else:
+			game.events.append({"kind": "duel_destroyed"})
+			game.change_morale(1)
 		game.hunt = {}
 		return ""
 	if side == "behind":
 		game.duel = {"turn": 0, "you": to, "face": face, "it": game.hunt.it, "its_face": game.hunt.heading, "heading": game.hunt.heading, "dist": 0, "crippled": 1}
 		game.events.append({"kind": "duel_crippled"})
 		game.hunt = {}
+		return ""
+	if prey(game):
+		_lose_prey(game)
 		return ""
 	game.events.append({"kind": "hunt_missed"})
 	_fight(game, to, face)
@@ -217,6 +255,9 @@ static func surface(game, cell: Variant) -> String:
 static func break_off(game) -> String:
 	if game.hunt.is_empty():
 		return "there is no hunt to break off"
+	if prey(game):
+		_lose_prey(game)
+		return ""
 	if quiet(game):
 		game.hunt = {}
 		game.events.append({"kind": "slipped_away"})

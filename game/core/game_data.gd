@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -30,6 +30,7 @@ var moons: Dictionary = {}
 var choir: Dictionary = {}
 var chord: Dictionary = {}
 var intro: Dictionary = {}
+var scanner: Dictionary = {}
 var dossier: Dictionary = {}
 var waking: Dictionary = {}
 var passenger: Dictionary = {}
@@ -74,6 +75,7 @@ func load_from(dir: String) -> bool:
 	choir = raw.choir
 	chord = raw.chord
 	intro = raw.intro
+	scanner = raw.scanner
 	dossier = raw.dossier
 	waking = raw.waking
 	passenger = raw.passenger

@@ -28,6 +28,7 @@ const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
 const Chord = preload("chord.gd")
+const Scanner = preload("scanner.gd")
 const Gifts = preload("gifts.gd")
 const Choir = preload("choir.gd")
 const Duel = preload("duel.gd")
@@ -326,6 +327,10 @@ func _moves() -> Array:
 			for id in data.faults:
 				if faults[id].broken:
 					out.append({"type": "patch", "fault": id})
+		if Scanner.can_scan(self):
+			out.append({"type": "scan"})
+		if Scanner.can_stalk(self):
+			out.append({"type": "stalk"})
 		return out
 	if at != "":                   # at a station: only its own business
 		out.append({"type": "leave"})
@@ -496,7 +501,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -509,29 +514,17 @@ func apply(action: Dictionary) -> String:
 			elif not voyage.is_empty() and watches > voyage.arrive - watch:
 				why = "that would pass the arrival"
 			else:
-				var before: int = day()
-				var under_way: bool = not voyage.is_empty()
-				for stop in ["hunter", "deep", "board"]:      # the wait is cut short; refusing would warn of the hunter
-					if voyage.has(stop):
-						watches = mini(watches, voyage[stop] - watch)
-				watch += watches
-				Jobs.expire(self)       # before any arrival: too late is too late
-				if under_way:
-					if voyage.has("board") and watch == voyage.board:
-						voyage.erase("board")
-						if Boarding.due(self, voyage.to):      # the job may have run out this very watch
-							Boarding.start(self)
-					elif voyage.has("deep") and watch == voyage.deep:
-						voyage.erase("deep")
-						if Jobs.intercepting(self, voyage.to):
-							Dive.start(self, true)
-					elif voyage.has("hunter") and watch == voyage.hunter:
-						voyage.erase("hunter")
-						Dive.start(self)
-					elif watch == voyage.arrive:
-						Jobs.arrive(self)
-				elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
-					Money.pay(self, (day() - before) * Money.wage(self))
+				_pass(watches)
+		"scan":
+			if not Scanner.can_scan(self):
+				why = "the scanner has nothing to look at now"
+			else:
+				var at_watch: int = watch
+				_pass(data.scanner.cost)
+				if not voyage.is_empty() and dive.is_empty() and duel.is_empty() and watch == at_watch + data.scanner.cost:
+					Scanner.result(self)
+		"stalk":
+			why = Hunt.stalk(self)
 		"accept":
 			why = Jobs.accept(self, action.get("job"))
 		"travel":
@@ -767,3 +760,29 @@ func change_trust(person: String, by: int) -> void:
 
 func change_morale(by: int) -> void:
 	morale = clampi(morale + by, 0, 5)
+
+# Time passes: a wait, or the watches a scan takes. A hunter, a drone, a boarding or the arrival cuts it short.
+func _pass(watches: int) -> void:
+	var before: int = day()
+	var under_way: bool = not voyage.is_empty()
+	for stop in ["hunter", "deep", "board"]:      # the wait is cut short; refusing would warn of the hunter
+		if voyage.has(stop):
+			watches = mini(watches, voyage[stop] - watch)
+	watch += watches
+	Jobs.expire(self)       # before any arrival: too late is too late
+	if under_way:
+		if voyage.has("board") and watch == voyage.board:
+			voyage.erase("board")
+			if Boarding.due(self, voyage.to):      # the job may have run out this very watch
+				Boarding.start(self)
+		elif voyage.has("deep") and watch == voyage.deep:
+			voyage.erase("deep")
+			if Jobs.intercepting(self, voyage.to):
+				Dive.start(self, true)
+		elif voyage.has("hunter") and watch == voyage.hunter:
+			voyage.erase("hunter")
+			Dive.start(self)
+		elif watch == voyage.arrive:
+			Jobs.arrive(self)
+	elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
+		Money.pay(self, (day() - before) * Money.wage(self))

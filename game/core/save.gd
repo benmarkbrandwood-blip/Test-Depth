@@ -126,7 +126,7 @@ static func from_text(text: String, data) -> Dictionary:
 			if not state.faults.has(id):
 				state.faults[id] = {"broken": 0, "patched": 0, "in": 0}
 	for key in TABLES:
-		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station"], "director": ["omen"]}.get(key, [])
+		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station", "contact_kind"], "director": ["omen"]}.get(key, [])
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
 			return _refuse("the save file is damaged: " + key)
 	if not state.get("notes") is Array or not state.notes.all(func(n): return _good_note(n, data)):
@@ -161,7 +161,7 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: duel")
 	if state.version < 21:
 		state["hunt"] = {}
-	if not state.get("hunt") is Dictionary or not (state.hunt.is_empty() or state.hunt.has_all(["turn", "you", "it", "heading", "seen", "seen_turn", "way", "alert"]) and (state.hunt.has("quiet") or state.get("voyage", {}).has("to"))):
+	if not state.get("hunt") is Dictionary or not (state.hunt.is_empty() or state.hunt.has_all(["turn", "you", "it", "heading", "seen", "seen_turn", "way", "alert"]) and (state.hunt.has("quiet") or state.hunt.has("prey") or state.get("voyage", {}).has("to"))):
 		return _refuse("the save file is damaged: hunt")
 	if state.version < 22:
 		state["ledger"] = []

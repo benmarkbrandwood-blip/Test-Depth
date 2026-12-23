@@ -1,0 +1,38 @@
+{
+ "cost": 2,
+ "max_scans": 3,
+ "stalk_window": 2,
+ "picket_chance": 45,
+ "ship_chance": 12,
+ "lost_at_once": 33,
+ "kinds": [
+  {
+   "id": "freighter",
+   "weight": 60,
+   "label": "a freighter",
+   "text": "a slow wake, heavy, riding low"
+  },
+  {
+   "id": "courier",
+   "weight": 25,
+   "label": "a courier",
+   "text": "a thin fast wake, in a hurry"
+  },
+  {
+   "id": "liner",
+   "weight": 15,
+   "label": "a liner",
+   "text": "a broad wake with many small lights in it"
+  }
+ ],
+ "texts": {
+  "empty": "You listen from the Signals Room for two watches. The scope shows the lane and nothing on it.",
+  "picket": "Two watches on the scope, and then they are there: warships of Haldmark, a line of them in real space ahead, holding the lane. The ship is not seen yet. Silent running will take it past; plainly, it will be stopped and searched.",
+  "contact": "A wake on the scope: %s. It is a few lengths ahead, crossing. If the ship goes after it, it must go now.",
+  "faint": "A wake, then nothing: %s that was, and is gone. The scope holds only the cold trail of it.",
+  "stalk": "The ship slides after the wake. The hunt is on, and this time the hunted knows nothing.",
+  "lost": "The wake is gone. Whatever it was, it has passed on and the ship has lost it. Nothing is owed.",
+  "spared": "The ship comes out in front of %s and it is gone, all of it, with everyone aboard. Nobody speaks on the watch. Morale falls.",
+  "window_over": "The wake has faded from the scope."
+ }
+}

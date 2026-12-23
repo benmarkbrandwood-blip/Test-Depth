@@ -18,6 +18,8 @@ const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
+const Scanner = preload("res://core/scanner.gd")
+const RadarView = preload("res://ui/radar_view.gd")
 const World = preload("res://core/world.gd")
 const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
@@ -532,6 +534,30 @@ static func build(ui, page: Node) -> void:
 
 
 # Says why nothing can be done here now, if so.
+# On a journey: the scanner and its scope. Returns true when a leg is under way and nothing else belongs here.
+static func _sensors(ui, page: Node) -> bool:
+	var game = ui.game
+	if game.voyage.is_empty() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty():
+		return false
+	_text(page, "SIGNALS ROOM: the long-range scanner", true)
+	var c: Dictionary = Scanner.contact(game)
+	var view := RadarView.new()
+	view.bearing = int(c.get("bearing", -1)) if not c.is_empty() else -1
+	view.picket = game.voyage.get("picket", 0) == 1
+	page.add_child(view)
+	if not c.is_empty():
+		_text(page, "A wake is on the scope. It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
+	elif view.picket:
+		_text(page, "Pickets of Haldmark are ahead, in real space.")
+	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and mostly finds nothing." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost])
+	var row := _row(page)
+	if Scanner.can_scan(game):
+		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
+	if Scanner.can_stalk(game):
+		_chip(ui, row, Words.action(game, {"type": "stalk"}), {"type": "stalk"})
+	return false
+
+
 static func _busy(ui, page: Node) -> bool:
 	if ui.game.at != "":
 		_text(page, "The ship is at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
@@ -628,6 +654,8 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "The ship is held at %s until %s. Trade, jobs and the yard wait; your own crew can still patch things." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": game.voyage.arrive - game.watch})
 		_faults(ui, page)
+		return
+	if _sensors(ui, page):
 		return
 	if _busy(ui, page):
 		return

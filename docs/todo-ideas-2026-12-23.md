@@ -3,7 +3,7 @@
 **Librarian type:** plan
 **Status:** a list to build from, one feature at a time, each with its own plan doc first. Written from the operator's notes; nothing here is built. Where a number or a name is mine it is marked (suggested).
 
-## T1. Long-range scanner and radar screen
+## T1. Long-range scanner and radar screen (first part built 2026-12-23: `plan-g36-scanner.md`; scanning, pickets on blockaded legs, stalking and boarding a wake. Still to do: scanning above subspace for smuggling, scanning for Moon tasks)
 - In subspace the ship can read the wake of a ship ahead or behind. Scanning is done during the journey, at different days and watches (a cost: it uses watches and array time).
 - A radar screen, opened from the sensor room during a journey.
 - Realistic: blockade ships show in real space; the odd ship in subspace. Mostly the scanner comes up empty, and a contact can be lost during the search.
@@ -34,7 +34,7 @@
 - Confront one person, or talk to two together to settle it. Success raises morale and cuts low-morale ship troubles.
 - Problems show in crew reports, or sooner if the Captain checks rooms (door timing logs, food dispenser, bunk records). A gentle remark to a crew member in time heads it off, and an active Captain raises morale.
 
-## T6. An intro told in pictures
+## T6. An intro told in pictures (built 2026-12-23: `plan-g35-intro-story.md`)
 - A short series of pictures at the start telling how the war began: Haldmark fighting an unseen enemy "of the people", then declaring war.
 - Tone to study (research, not to be copied): speeches that describe a hidden, ruthless conspiracy that works by infiltration instead of open attack (Kennedy's 27 April 1961 address to the newspaper publishers, [Miller Center text](https://millercenter.org/the-presidency/presidential-speeches/april-27-1961-president-and-press-speech)), and the way the German state of the 1930s and 1940s framed its aggression as self-defence against encirclement. Haldmark's declaration should read like that: a nation certain it is defending itself, naming no enemy it can show. The game gives it its own voice and invented words.
 - Pictures (made with the picture skill; no real person, flag or party mark; no lettering): war breaking out; ships threatening a blockade; many ships flashing out of existence as others open space in front of them (the jump rule of the duel, seen from outside).

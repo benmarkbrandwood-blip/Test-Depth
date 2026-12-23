@@ -151,6 +151,18 @@ func screens() -> void:
 	check(ui.find_child("Under", true, false) == null, "not under in port")
 	ui.act({"type": "travel", "to": "rafe"})
 	check(ui.find_child("Under", true, false) == null, "nor on an ordinary journey")
+	var kept_tab: String = ui.tab
+	ui.look_at("tab", "Dock")
+	ui.refresh()
+	check(ui.find_child("Radar", true, false) != null and _on_screen(ui, "SIGNALS ROOM"), "on a journey the Dock shows the scanner's scope")
+	scan(ui)
+	var scan_chip: Button = find_chip({"type": "scan"})
+	check(scan_chip != null, "a chip to scan")
+	if scan_chip != null:
+		scan_chip.pressed.emit()
+		check(ui.game.voyage.get("scans", 0) == 1, "and it scans")
+		scan(ui)
+	ui.look_at("tab", kept_tab)
 
 	ui.start(6)
 	var Market = load("res://core/market.gd")
