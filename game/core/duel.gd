@@ -6,6 +6,7 @@ extends RefCounted
 const Gifts = preload("gifts.gd")
 const Money = preload("money.gd")
 const Career = preload("career.gd")
+const Scanner = preload("scanner.gd")
 const Fight = preload("fight.gd")
 const Bar = preload("bar.gd")
 const Faults = preload("faults.gd")
@@ -190,11 +191,19 @@ static func board(game) -> String:
 	if game.duel.is_empty() or not game.duel.crippled:
 		return "there is no ship to board"
 	var rules: Dictionary = game.data.rules.duel
+	var prey: String = game.duel.get("prey", "")
+	if prey != "":
+		game.voyage["prey"] = prey
 	if game.data.rules.board_fight > 0 and game.roll() <= game.data.rules.board_fight:
 		game.duel = {}
 		Fight.start(game, "wardroom", Bar.party(game), 3 + game.rng.between("events", 0, 1), "prize")
 		return ""
 	var won: bool = game.roll() >= rules.board_roll
+	if won and prey != "":
+		game.duel = {}
+		game.voyage.erase("prey")
+		game.events.append(_prey_event(game, prey))
+		return ""
 	if won:
 		game.cash += rules.loot - Career.repay(game, rules.loot)
 	else:
@@ -220,7 +229,11 @@ static func after(game, e: Dictionary) -> void:
 	if not game.ending.is_empty():
 		return
 	if e.why == "prize":
-		if e.result == "won":
+		var prey: String = game.voyage.get("prey", "")
+		game.voyage.erase("prey")
+		if e.result == "won" and prey != "":
+			game.events.append(_prey_event(game, prey))
+		elif e.result == "won":
 			game.cash += game.data.rules.duel.loot - Career.repay(game, game.data.rules.duel.loot)
 			game.events.append({"kind": "duel_boarded", "won": true, "amount": game.data.rules.duel.loot})
 		else:
@@ -231,6 +244,12 @@ static func after(game, e: Dictionary) -> void:
 	else:
 		game.events.append({"kind": "duel_lost"})
 		lose(game)
+
+
+static func _prey_event(game, prey: String) -> Dictionary:
+	var got: Dictionary = Scanner.prize(game, prey)
+	got["kind"] = "prey_boarded"
+	return got
 
 
 # Declining the fight costs what losing it costs.

@@ -111,7 +111,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark and not can_run_dark(game, to):
 		return "the ship cannot run silent on this run"
 	var days: int = data.days_between(game.port, to)
-	if (Moons.pressure(game, "hunters") or Chord.tight(game)) and game.dive_in > 1:
+	if (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)

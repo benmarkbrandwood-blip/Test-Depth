@@ -5,6 +5,8 @@ extends RefCounted
 
 const Rng = preload("rng.gd")
 const World = preload("world.gd")
+const Market = preload("market.gd")
+const Career = preload("career.gd")
 
 
 static func roll(game, salt: String) -> int:
@@ -34,6 +36,39 @@ static func can_stalk(game) -> bool:
 	return not contact(game).is_empty() and game.dive.is_empty() and game.hunt.is_empty() and game.duel.is_empty() and game.fight.is_empty() and game.deciding.is_empty()
 
 
+# Raiders work the fringe: a leg that starts or ends in a system of asteroids and wreck.
+static func fringe(game) -> bool:
+	var data = game.data
+	return data.system_of(game.voyage.to) in game.data.scanner.fringe or data.system_of(game.voyage.get("from", game.voyage.to)) in game.data.scanner.fringe
+
+
+# What a boarded ship yields, by kind. Takes piracy on a merchant as a deed against the lane's owner; a raider is bounty.
+static func prize(game, prey: String) -> Dictionary:
+	var cfg: Dictionary = game.data.scanner.prizes.get(prey, {})
+	var out := {"ship": prey, "cash": 0, "goods": {}, "ransom": 0}
+	if cfg.is_empty():
+		return out
+	if cfg.has("crates"):
+		var goods: Array = game.data.goods.keys().filter(func(g): return game.data.goods[g].legal == "legal")
+		goods.sort()
+		var good: String = goods[game.rng.between("dice", 0, goods.size() - 1)]
+		var n: int = mini(game.rng.between("dice", cfg.crates[0], cfg.crates[1]), Market.space(game))
+		if n > 0:
+			game.cargo[good] = game.cargo.get(good, 0) + n
+			game.cargo_cost[good] = game.cargo_cost.get(good, 0)
+			out.goods[good] = n
+	var cash: int = cfg.get("cash", 0) + cfg.get("ransom", 0)
+	if cash > 0:
+		game.cash += cash - Career.repay(game, cash)
+		out.cash = cash
+		out.ransom = cfg.get("ransom", 0)
+	if cfg.has("morale"):
+		game.change_morale(cfg.morale)
+	if not cfg.has("bounty"):                           # a merchant robbed is a deed against whoever holds the lane
+		game.change_standing({game.data.ports[game.voyage.to].faction: -1}, true)
+	return out
+
+
 static func blockaded(game) -> bool:
 	return World.cordon(game, game.voyage.from, game.voyage.to) or World.cordon(game, game.voyage.to, game.voyage.from)
 
@@ -48,13 +83,20 @@ static func result(game) -> void:
 		game.events.append({"kind": "scan_picket"})
 		return
 	if not blockaded(game) and roll(game, "ship") <= cfg.ship_chance:
-		var pick: int = roll(game, "kind") - 1
-		var kind: Dictionary = cfg.kinds[0]
-		var run := 0
+		var kinds: Array = []
+		var total := 0
 		for k in cfg.kinds:
-			run += k.weight
+			var weight: int = cfg.raider_weight if k.id == "raider" and fringe(game) else k.weight
+			if weight > 0:
+				kinds.append([k, weight])
+				total += weight
+		var pick: int = roll(game, "kind") * total / 101
+		var kind: Dictionary = kinds[0][0]
+		var run := 0
+		for pair in kinds:
+			run += pair[1]
 			if pick < run:
-				kind = k
+				kind = pair[0]
 				break
 		if roll(game, "lost") <= cfg.lost_at_once:
 			game.events.append({"kind": "scan_faint", "ship": kind.id})

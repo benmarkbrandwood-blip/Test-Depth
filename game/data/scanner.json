@@ -23,6 +23,12 @@
    "weight": 15,
    "label": "a liner",
    "text": "a broad wake with many small lights in it"
+  },
+  {
+   "id": "raider",
+   "weight": 0,
+   "label": "a raider",
+   "text": "a lean wake with no lights in it"
   }
  ],
  "texts": {
@@ -33,6 +39,35 @@
   "stalk": "The ship slides after the wake. The hunt is on, and this time the hunted knows nothing.",
   "lost": "The wake is gone. Whatever it was, it has passed on and the ship has lost it. Nothing is owed.",
   "spared": "The ship comes out in front of %s and it is gone, all of it, with everyone aboard. Nobody speaks on the watch. Morale falls.",
-  "window_over": "The wake has faded from the scope."
+  "window_over": "The wake has faded from the scope.",
+  "prize_freighter": "You take %d crates off their hold and leave them their air.",
+  "prize_courier": "You take the courier's strongbox, %d cr, and the sealed pouches nobody will ever ask about.",
+  "prize_liner": "The liner's owners pay %d cr for the passengers you hold, and you let them go. Few aboard will forget it.",
+  "prize_raider": "Haldmark and the lanes pay a bounty on raiders: %d cr, and no one asks questions.",
+  "prize_none": "There was nothing worth taking."
+ },
+ "fringe": [
+  "ashfall",
+  "the_scatter"
+ ],
+ "raider_weight": 40,
+ "prizes": {
+  "freighter": {
+   "crates": [
+    3,
+    5
+   ]
+  },
+  "courier": {
+   "cash": 300
+  },
+  "liner": {
+   "ransom": 900,
+   "morale": -1
+  },
+  "raider": {
+   "cash": 450,
+   "bounty": 1
+  }
  }
 }

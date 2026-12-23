@@ -12,7 +12,7 @@
 - Smuggling can use it above and below subspace. Look at where else it fits in the careers (guide-careers.md).
 - Work it into the Moon tasks. (Mirror's gift already improves the dive scanner: the sweep is read from the first turn.)
 
-## T2. Piracy, pirates and patrols
+## T2. Piracy, pirates and patrols (first part built 2026-12-24: `plan-g38-piracy.md`; still to do: raiders attacking, pirate-hunt bounty jobs, a piracy career, a patrol warship)
 - The player can board a disabled ship for cargo, money, or people held for ransom: a piracy career, or part time.
 - Boarding does not always mean a brawl; some ships try to duel.
 - Pirates operate from systems with asteroids (suggested: the Scatter, Ashfall). They attack as hunters do, but only in fringe or contested systems.

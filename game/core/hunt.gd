@@ -241,6 +241,8 @@ static func surface(game, cell: Variant) -> String:
 		return ""
 	if side == "behind":
 		game.duel = {"turn": 0, "you": to, "face": face, "it": game.hunt.it, "its_face": game.hunt.heading, "heading": game.hunt.heading, "dist": 0, "crippled": 1}
+		if prey(game):
+			game.duel["prey"] = game.hunt.prey
 		game.events.append({"kind": "duel_crippled"})
 		game.hunt = {}
 		return ""

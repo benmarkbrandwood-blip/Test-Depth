@@ -102,6 +102,7 @@ func _init() -> void:
 		test_choir()
 		test_chord()
 		test_scanner()
+		test_prizes()
 		test_last_call()
 		test_lenders()
 		test_moons()
@@ -3135,6 +3136,47 @@ func test_scanner() -> void:
 	data.rules.hunt["turns_aside"] = turns_aside
 	check(stalker.apply({"type": "break_off"}) == "" and stalker.cash == cash and stalker.events.any(func(e): return e.kind == "contact_lost"), "breaking off costs nothing")
 	check(Words.event(data, {"kind": "scan_contact", "ship": "courier"}, 1).contains("courier") and Words.event(data, {"kind": "prey_destroyed", "ship": "liner"}, 1).contains("liner"), "the scanner's events are told")
+
+
+func test_prizes() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	for ship in ["freighter", "courier", "liner", "raider"]:
+		var game = _long_leg(5)
+		game.dive_in = 99
+		var faction: String = data.ports[game.voyage.to].faction
+		var before_cash: int = game.cash
+		var before_standing: int = game.standing[faction]
+		var morale: int = game.morale
+		var won := false
+		for tries in 40:                                # the boarding roll must succeed
+			game.duel = {"turn": 0, "you": [0, 0], "face": [1, 0], "it": [1, 0], "its_face": [1, 0], "heading": [1, 0], "dist": 0, "crippled": 1, "prey": ship}
+			game.apply({"type": "board_hunter"})
+			if game.events.any(func(e): return e.kind == "prey_boarded"):
+				won = true
+				break
+		check(won and game.duel.is_empty(), "%s: boarded and taken" % ship)
+		var told: String = Words.event(data, game.events.filter(func(e): return e.kind == "prey_boarded")[0], 1)
+		check(told != "" and not told.contains("%"), "%s: the take is told: %s" % [ship, told])
+		match ship:
+			"freighter":
+				check(game.cargo.values().any(func(n): return n >= 1), "the freighter's crates are in the hold")
+				check(game.standing[faction] == before_standing - 1, "robbing a merchant is a deed against the lane's owner")
+			"courier":
+				check(game.cash >= before_cash + 300, "the courier's strongbox")
+			"liner":
+				check(game.cash >= before_cash + 900 and game.morale == morale - 1, "ransom, at a cost in spirit")
+			"raider":
+				check(game.cash >= before_cash + 450 and game.standing[faction] == before_standing, "a raider is bounty, not a deed")
+	var fringe = _long_leg(5)
+	fringe.voyage["from"] = "gutter"
+	check(Scanner.fringe(fringe), "a leg out of the Scatter is raiders' water")
+	check(not Scanner.fringe(_long_leg(5)), "the home lanes are not")
+	var patrolled = fresh(5)
+	patrolled.chapter = _closed()
+	patrolled.notoriety[data.ports["rafe"].faction] = data.rules.notoriety_wary
+	patrolled.dive_in = 9
+	patrolled.apply({"type": "travel", "to": "rafe"})
+	check(patrolled.dive_in <= 1 or patrolled.voyage.has("hunter"), "a notorious ship is met by hunters sooner")
 
 
 func test_chord() -> void:
