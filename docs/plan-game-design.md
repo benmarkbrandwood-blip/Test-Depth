@@ -298,3 +298,6 @@ _(Append dated results per stage here. A failed stage stays in the record.)_
 | Exception | Money simulator kept in `tools/money-sim/` | 2026-12-13 | Operator approved: a design tool, not game code |
 | D0-D8 | **SIGNED OFF** by the operator, including [PROPOSED] defaults | 2026-12-13 | D5-D7 exist as the play-structure and tech drafts, not the separate files named in section 4. Slice scope: `plan-vertical-slice.md` |
 | Godot trial | PASS, with the model picking only the action (`design-tech-spike.md`) | 2026-12-13 | Godot 4.8. Next: slice feature F1 |
+
+## Status note (2026-12-23)
+Design stages D0 to D8 were signed off on 2026-12-13 and the slice is built: see CLAUDE.md §2 for what exists. The scope risk in §2 was met by making the spy case the spine and the main plot chapters follow it (chapters 2 to 6 built, `design-draft-main-plot.md`, `plan-g34-harmonic.md`); Resets are complete, so the economy is re-earned each Loop by design.

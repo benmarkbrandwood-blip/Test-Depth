@@ -45,3 +45,6 @@ The settings travel with the game: stored in the save (a new save version, with 
 **Measured 2026-12-19** (200 games each, day 60, not ended and not owing more than three times starting cash): Easy 100%, Normal 93%, Hard 56%. No anomalies reported.
 
 Remeasured 2026-12-20 after the jump duel: unchanged. The jobber bot never meets a hunter in sandbox, so these figures say nothing about duels.
+
+## Status note (2026-12-23)
+Update: the survival figure is built as written in this section: `game/data/difficulty_table.json`, made by `tests/bot.gd` for each preset.

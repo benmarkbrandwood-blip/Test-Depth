@@ -405,6 +405,9 @@ func _moves() -> Array:
 			out.append({"type": "choir_say", "choice": i})
 	if Choir.can_ask(self):
 		out.append({"type": "take_courier"})
+	if Chord.can_choose(self):
+		for i in data.chord.last.choices.size():
+			out.append({"type": "last_word", "choice": i})
 	if Chord.can_release(self):
 		out.append({"type": "release"})
 	if Gifts.can_recall(self):
@@ -609,6 +612,8 @@ func apply(action: Dictionary) -> String:
 			why = Choir.say(self, action.get("choice"))
 		"visit_moon":
 			why = Moons.visit(self)
+		"last_word":
+			why = Chord.choose(self, action.get("choice"))
 		"release":
 			why = Chord.open(self)
 			if why == "":

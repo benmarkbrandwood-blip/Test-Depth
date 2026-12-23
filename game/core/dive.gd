@@ -15,6 +15,8 @@ const Chord = preload("chord.gd")
 static func start(game, intercept := false) -> void:
 	var rules: Dictionary = game.data.rules.dive
 	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": game.rng.between("events", 0, rules.cycle - 1), "known": 0}
+	if Gifts.has(game, "mirror"):
+		game.dive["known"] = 1         # Mirror's protocol: the hunter's sweep is read from the first turn
 	if near_sun(game.data, game.voyage.get("from", ""), game.voyage.get("to", "")):
 		game.dive["sun"] = 1       # the sun drowns the array: listening learns nothing
 	if intercept:

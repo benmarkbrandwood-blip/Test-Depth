@@ -1003,7 +1003,7 @@ static func _pods(ui, page: Node) -> void:
 
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
-	if ui.game.ending.outcome == "surrendered":
+	if ui.game.ending.outcome in ui.data.chord.endings:
 		var out := _row(box)
 		_button(out, "Main menu", func():
 			ui.game = null
@@ -1094,9 +1094,9 @@ static func departing(ui, box: Node) -> void:
 
 static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var data = ui.data
-	if end.outcome == "surrendered":
-		_text(box, "THE DAY IS CLOSED", true)
-		_text(box, data.chord.surrender)
+	if data.chord.endings.has(end.outcome):
+		_text(box, data.chord.endings[end.outcome].title, true)
+		_text(box, data.chord.endings[end.outcome].text)
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
 		return
 	var who: String = data.crew[end.spy].name
@@ -1604,7 +1604,8 @@ static func _moons(ui, page: Node) -> void:
 		for id in game.moons.met:
 			if game.data.chord.gifts.has(id):
 				var gift: String = game.data.chord.gifts[id]
-				_text(page, gift % ([Gifts.recalls(game), game.data.chord.recall_days] if id == "ledger" else [game.data.chord.heat_more if id == "hearth" else game.data.chord.search_more]) if gift.contains("%d") else gift)
+				var args := {"ledger": [Gifts.recalls(game), game.data.chord.recall_days], "hearth": [game.data.chord.heat_more], "warden": [game.data.chord.search_more], "hollow": [game.data.chord.skill_less]}
+				_text(page, gift % args[id] if args.has(id) else gift)
 		if Gifts.can_recall(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "recall"}), {"type": "recall"})
 	if Chord.begun(game):
@@ -1613,7 +1614,13 @@ static func _moons(ui, page: Node) -> void:
 		for p in game.data.chord.order:
 			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
 		if Chord.here(game) != "":
-			if game.visit.get("black", 0) == 1:
+			if Chord.can_choose(game):
+				_text(page, game.data.chord.last.title, true)
+				for line in game.data.chord.last.lines:
+					_text(page, line)
+				for i in game.data.chord.last.choices.size():
+					_chip(ui, _row(page), game.data.chord.last.choices[i].label, {"type": "last_word", "choice": i})
+			elif game.visit.get("black", 0) == 1:
 				_text(page, game.data.chord.cost_text % game.data.chord.cost)
 				if Chord.can_release(game):
 					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})

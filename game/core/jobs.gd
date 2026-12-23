@@ -122,6 +122,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage["hunter"] = halfway
 	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
 		var reason := dark_reason(game, to)
+		if World.cordon(game, game.port, to):
+			game.events.append({"kind": "blockade_run", "to": to})
 		game.voyage["dark"] = 1 if reason != "" else 0
 		game.voyage["hunter"] = halfway
 		if reason == "":           # nothing to hide: the crew object, and a ship that hides for no reason is noticed

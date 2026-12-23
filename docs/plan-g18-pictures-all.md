@@ -29,3 +29,6 @@ About 80 pictures in all, at 1 run each (a redo one in six): two days at the 200
 
 ## 4. Checks
 `tests/ui.gd` loads every picture a screen can ask for; adding a place picture needs a line in `tools/pictures/ship_at.py` (its position of the ship) and a run of `tools/pictures/to_game.py`, then `godot --headless --path game --import`.
+
+## Status note (2026-12-23)
+Update 2026-12-23: botanicals now exist as goods (G19, `plan-g19-botanicals.md`); check the table against `game/art/pic/` before relying on it. Open and wanted: the one dock picture is still used in every dock, and the market and other pages share one picture each; see `todo-ideas-2026-12-23.md` T4 for a place-by-place set and the subspace entry and exit pictures.

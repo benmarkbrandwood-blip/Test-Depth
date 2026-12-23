@@ -3051,6 +3051,24 @@ func test_chord() -> void:
 	check(Chord.freed(game) and game.events.any(func(e): return e.kind == "chord_free") and game.ending.is_empty(), "the seventh gives the wave, and the game goes on")
 	var back = Save.from_text(Save.to_text(game), data)
 	check(back.game != null and back.game.moons.chord.has("freed"), "freed saves: " + str(back.get("error", "")))
+	var last = fresh()
+	last.chapter = _closed()
+	last.cash = 9000
+	last.moons = {"day": 90, "back": 0, "heard": [], "met": ["hollow", "mirror", "hearth", "ledger", "warden"], "talk": {}, "chord": {"released": ["kilnholm", "slipway", "tarn", "tally", "farside", "verge"], "attention": 6}}
+	last.port = "tether"
+	last.visit = last.new_visit()
+	last.visit["black"] = 1
+	check(Chord.can_choose(last) and not last.legal_actions().any(func(a): return a.type == "release") and last.legal_actions().filter(func(a): return a.type == "last_word").size() == 6, "the seventh asks what the ship is first")
+	for i in range(1, 6):
+		var end = Save.from_text(Save.to_text(last), data).game
+		check(end.apply({"type": "last_word", "choice": i}) == "" and end.ending.get("outcome", "") == data.chord.last.choices[i].outcome and data.chord.endings.has(end.ending.outcome), "an ending: " + data.chord.last.choices[i].outcome)
+	check(last.apply({"type": "last_word", "choice": 0}) == "" and Chord.consented(last) and last.ending.is_empty() and last.legal_actions().any(func(a): return a.type == "release"), "agreeing opens the hold")
+	var fresh_dive = fresh()
+	fresh_dive.moons = {"day": 90, "back": 0, "heard": [], "met": ["hollow", "mirror"], "talk": {}}
+	fresh_dive.voyage = {"to": "rafe", "from": "haven", "arrive": 99999}
+	Dive.start(fresh_dive)
+	check(fresh_dive.dive.known == 1, "Mirror: the sweep is read from the first turn")
+	check(Gifts.skill_less(fresh_dive) == data.chord.skill_less and Gifts.skill_less(fresh()) == 0, "Hollow: the hunter guesses less often")
 	var lost = fresh()
 	lost.chapter = _closed()
 	lost.moons = {"day": 90, "back": 0, "heard": [], "met": ["hollow", "mirror", "hearth", "ledger", "warden"], "talk": {}, "chord": {"released": [], "attention": 8}}
@@ -3174,6 +3192,7 @@ func test_blockade() -> void:
 	check(not Jobs.offers(game).any(func(o): return o.id == "j31") and Jobs.offers(game).any(func(o): return o.id == "j175"), "plain cargo is not taken in, blockade-running is")
 	check(game.apply({"type": "travel", "to": "bulwark"}) != "", "a plain course in is refused")
 	check(game.apply({"type": "travel", "to": "bulwark", "dark": true}) == "" and game.voyage.get("dark", 0) == 1, "a dark one is not")
+	check(game.events.any(func(e): return e.kind == "blockade_run" and e.to == "bulwark") and Words.event(data, {"kind": "blockade_run", "to": "bulwark"}, 1).contains("silent"), "and the navigator tells the Captain it is running silent")
 	game.port = "bulwark"
 	game.voyage = {}
 	check(game.legal_actions().any(func(a): return a.type == "travel" and a.to == "haven"), "leaving is free")

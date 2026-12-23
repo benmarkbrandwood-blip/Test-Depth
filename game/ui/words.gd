@@ -238,6 +238,8 @@ static func action(game, a: Dictionary) -> String:
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
 		"moon_hand":
 			return "Give %s what it asked for" % data.moons.moons[a.moon].name
+		"last_word":
+			return data.chord.last.choices[a.choice].label
 		"release":
 			return "Hold the window at %s (%d cr)" % [port(data, game.port), data.chord.cost]
 		"recall":
@@ -630,6 +632,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
 		"moons_gathered":
 			return data.moons.all + "\n\n" + data.chord.intro
+		"chord_consent":
+			return data.chord.last.agreed
 		"chord_open":
 			return data.chord.opened % port(data, e.world)
 		"chord_released":
@@ -650,6 +654,9 @@ static func _plain(data, e: Dictionary) -> String:
 			return "\n\n".join(PackedStringArray(data.moons.stages[e.stage].chime))
 		"moon_met":
 			return "\n\n".join(PackedStringArray(data.moons.close)) + "\n\n" + data.moons.learned
+		"blockade_run":
+			var navigator: String = data.crew.kovac.name
+			return "%s, on the intercom: \"Captain, Haldmark's pickets hold the way to %s. I have put us under and we are going in silent. If a hunter finds us here, it will not be a friendly one.\"" % [navigator, port(data, e.to)]
 		"blockade_started":
 			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. Only a ship that runs silent will get in. Smugglers are already talking of it."
 		"blockade_lifted":

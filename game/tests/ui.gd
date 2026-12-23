@@ -444,6 +444,15 @@ func brief() -> void:
 		scan(ui)
 		check(ui.find_child("Under", true, false) != null, "and the bar says the ship is under")
 	ui.game.dive = {}
+	ui.game.moons["chord"] = {"released": ["kilnholm", "slipway", "tarn", "tally", "farside", "verge"], "attention": 6}
+	ui.game.port = "tether"
+	ui.game.visit = ui.game.new_visit()
+	ui.game.visit["black"] = 1
+	ui.look_at("tab", "Dock")
+	ui.refresh()
+	check(_on_screen(ui, "The last world"), "the seventh world asks what the ship is")
+	scan(ui)
+	check(find_chip({"type": "last_word", "choice": 5}) != null, "six answers to give")
 	ui.game.moons = kept
 	ui.game.cash = kept_cash
 	ui.game.port = "antiphon"

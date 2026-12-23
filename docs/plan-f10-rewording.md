@@ -25,3 +25,6 @@ Several wordings of one meaning as examples, then "say the last line in one new 
 
 ## What is in the game
 The model (`qwen3:4b-instruct`) wrote versions of each narration pattern ahead of time. They were read one by one (by Claude, then accepted by the operator) and 37 kept, for 26 patterns, in `game/data/narration.json`. The game picks among them and the original; no model is needed, nothing waits, and the Log repeats what was shown. Dice lines, "Job taken", "En route", sales, charges and the sweep have only the original (a wording for each of the last three was dropped: it lost "confined", did not say bought or sold, or read as being found). Notes and evidence are never reworded.
+
+## Status note (2026-12-23)
+Outcome that stands: other wordings are written by the model ahead of time and checked by hand (`game/data/narration.json`); live rewording stays rejected. The only live model text shown is the ship console's small talk and Hollow's first lesson line, each checked with an authored fallback.

@@ -3,6 +3,7 @@
 # The array reads which way the hunter will jump, not how far (1 or 2 squares); holding still reads that too.
 extends RefCounted
 
+const Gifts = preload("gifts.gd")
 const Money = preload("money.gd")
 const Career = preload("career.gd")
 const Fight = preload("fight.gd")
@@ -142,7 +143,7 @@ static func hold(game) -> String:
 static func _resolve(game, open: Array) -> void:
 	var duel: Dictionary = game.duel
 	var rules: Dictionary = game.data.rules.duel
-	if game.rng.between("events", 1, 100) <= rules.skill:      # it guesses well: catch the ship if it can, else keep out of reach
+	if game.rng.between("events", 1, 100) <= rules.skill - Gifts.skill_less(game):      # it guesses well: catch the ship if it can, else keep out of reach
 		var caught := func(n): return side(_add(duel.it, duel.heading, n), duel.you, duel.face) != ""     # it comes out on us
 		var ours := func(n): return side(duel.you, _add(duel.it, duel.heading, n), duel.heading) != ""    # we are on it
 		var catching: Array = open.filter(func(n): return caught.call(n) and not ours.call(n))

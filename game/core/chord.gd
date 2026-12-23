@@ -47,8 +47,35 @@ static func here(game) -> String:
 	return game.port if world(game, game.port) and game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty() and game.ending.is_empty() else ""
 
 
+static func final(game) -> bool:
+	return released(game).size() == game.data.chord.order.size() - 1
+
+
+static func consented(game) -> bool:
+	return state(game).has("consent")
+
+
+# The seventh world asks the Captain what the ship is to them first.
+static func can_choose(game) -> bool:
+	return here(game) != "" and final(game) and not consented(game) and game.visit.get("black", 0) == 1 and game.deciding.is_empty()
+
+
+static func choose(game, choice: Variant) -> String:
+	if not can_choose(game) or not choice is int or choice < 0 or choice >= game.data.chord.last.choices.size():
+		return "nobody asks"
+	var outcome: String = game.data.chord.last.choices[choice].outcome
+	if outcome == "":
+		var s: Dictionary = state(game).duplicate(true)
+		s["consent"] = game.day()
+		game.moons["chord"] = s
+		game.events.append({"kind": "chord_consent"})
+	else:
+		_close(game, outcome)
+	return ""
+
+
 static func can_release(game) -> bool:
-	return here(game) != "" and game.visit.get("black", 0) == 1 and game.cash >= game.data.chord.cost and game.deciding.is_empty()
+	return here(game) != "" and game.visit.get("black", 0) == 1 and game.cash >= game.data.chord.cost and game.deciding.is_empty() and (not final(game) or consented(game))
 
 
 # The dive is started by the caller (Dive.start); this pays, and marks the dive as a hold.
@@ -87,19 +114,19 @@ static func after(game, ok: bool) -> void:
 		game.moons["chord"] = s
 		game.events.append({"kind": "chord_free"})
 	elif s.attention >= game.data.chord.limit:
-		_surrender(game)
+		_close(game, "surrendered")
 
 
-static func _surrender(game) -> void:
+static func _close(game, outcome: String) -> void:
 	if not game.ending.is_empty():
 		return
 	var owed := 0
 	for debt in game.debts.values():
 		owed += debt.owed
-	game.ending = {"outcome": "surrendered", "day": game.day(), "cash": game.cash, "owed": owed, "morale": game.morale}
+	game.ending = {"outcome": outcome, "day": game.day(), "cash": game.cash, "owed": owed, "morale": game.morale}
 	game.deciding = {}
 	game.fight = {}
 	game.duel = {}
 	game.hunt = {}
 	game.expedition = {}
-	game.events.append({"kind": "ended", "outcome": "surrendered"})
+	game.events.append({"kind": "ended", "outcome": outcome})

@@ -97,7 +97,7 @@ func move(game, legal: Array, pick) -> Dictionary:
 		if has(legal, kind):
 			var right: int = data.moons.stages[game.moons.talk.stage].right
 			return {"type": "moon_pick", "choice": right}
-	for kind in ["visit_moon", "assay", "host_fate", "take_courier", "choir_say"]:
+	for kind in ["visit_moon", "assay", "host_fate", "take_courier", "choir_say", "last_word"]:
 		if has(legal, kind):
 			if kind == "host_fate":
 				return {"type": "host_fate", "choice": 1}

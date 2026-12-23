@@ -150,3 +150,6 @@ Supersedes 3.7 on refinancing and adds to 3.2. Numbers, method and limits: `play
 - **Shortage runs:** six ports pay far above normal for one good each; learnt by visiting or by rumour.
 - **Risk pays:** options needing a roll pay 30% more, and taking one gives +1 on the next.
 - **Run 1 counts as a completed trade-loop test** (operator: the player reached the end).
+
+## Status note (2026-12-23)
+The one-voyage sketch in §3.1 predates cargo pods and lending. Built since: mandate jobs that lend a cargo pod and ask for it back (for example j35; `game/core/pods.gd`), and the full economy of `plan-g5-finances.md`, `plan-g21-life-ashore.md` and `plan-g23-lenders.md`. Read those for what the game does now.

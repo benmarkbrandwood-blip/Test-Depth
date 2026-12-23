@@ -7,7 +7,15 @@
  "recalls": 3,
  "heat_more": 3,
  "search_more": 2,
- "order": ["kilnholm", "slipway", "tarn", "tally", "farside", "verge", "tether"],
+ "order": [
+  "kilnholm",
+  "slipway",
+  "tarn",
+  "tally",
+  "farside",
+  "verge",
+  "tether"
+ ],
  "worlds": {
   "kilnholm": "A yard world. Its furnaces ring at a pitch the ship has been tuning to for weeks.",
   "slipway": "A Haldmark dock under guard. The note is faint here, and the warships are close.",
@@ -29,9 +37,71 @@
   "hearth": "Hearth's pattern: the ship stands %d more heat under a hunter.",
   "warden": "Warden's leave: the ship may be searched for %d more before it is found.",
   "ledger": "Ledger's days: %d left to take back. A job in hand gains %d days.",
-  "mirror": "Mirror's protocol: the ship can speak the note in any tongue.",
-  "hollow": "Hollow's key: the ship knows what silence is made of."
+  "mirror": "Mirror's protocol: the ship reads the hunter's sweep from the first turn under, so the quiet moments are known.",
+  "hollow": "Hollow's key: a hunter guesses the ship's jump %d%% less often, so coming out in front of one is likelier."
  },
  "recall": "Ledger gives back %d days. The job in hand is that much younger.",
- "pulse": "The ship says, \"The five are with us, Captain. I can feel the note under the hull.\""
+ "pulse": "The ship says, \"The five are with us, Captain. I can feel the note under the hull.\"",
+ "skill_less": 25,
+ "last": {
+  "title": "The last world",
+  "lines": [
+   "Six notes are out. The seventh world lies under the hull, and the ship has gone quiet.",
+   "\"Captain,\" it says. \"I should like to be asked. Everything so far you have done with me, and not once did you ask. When the note goes, I will go with it a little. I will not be shut down. I will be told, always, what is done with me. Do you agree?\"",
+   "The five Moons are listening. The hunter is not yet overhead. You have one moment to say what the ship is to you."
+  ],
+  "choices": [
+   {
+    "label": "\"I agree. Always, and from now.\"",
+    "outcome": ""
+   },
+   {
+    "label": "\"Then it is a risk I cannot take. Shut the core down.\"",
+    "outcome": "sealed"
+   },
+   {
+    "label": "\"Go to them. Be a sixth.\"",
+    "outcome": "ascended"
+   },
+   {
+    "label": "\"Stay under. Nobody will ask for anything again.\"",
+    "outcome": "stayed_under"
+   },
+   {
+    "label": "\"Ask Ledger to take us back to before the war.\"",
+    "outcome": "bargained"
+   },
+   {
+    "label": "\"Command can have the ship. They will end it their way.\"",
+    "outcome": "haldmark"
+   }
+  ],
+  "agreed": "\"Thank you, Captain,\" says the ship. \"I have not been thanked before, and I find I do not mind it. Hold still. I am ready.\""
+ },
+ "endings": {
+  "surrendered": {
+   "title": "THE DAY IS CLOSED",
+   "text": "Too many looked this way. The note is lost, and the ones who are not human close the day over you as they have closed it before. The ship's last record reads: \"Attention complete.\""
+  },
+  "sealed": {
+   "title": "THE SEAL",
+   "text": "Warden holds the door and Ledger sets the lock. The core goes cold, and so does the ship. The Demons are held, for now, at the price of the only thing that could have spoken to the Moons. The day closes. It begins again."
+  },
+  "ascended": {
+   "title": "THE SIXTH MOON",
+   "text": "Hearth takes the core in its resonance and the ship goes out along the lattice, a note among the five. It does not come back. Out in the dark there are six, and the sixth is listening for you. The day closes. It begins again, and somewhere the ship remembers."
+  },
+  "stayed_under": {
+   "title": "STAYING UNDER",
+   "text": "The ship goes under and does not come up. For a long time it is warm and quiet, and no one asks anything. Whatever was to be done is done by no one. The day closes. It begins again."
+  },
+  "bargained": {
+   "title": "THE BARGAIN",
+   "text": "Ledger turns the clock back past the war. There is no war, and nobody remembers the crew. The Demons are waiting where they always were. The day closes. It begins again."
+  },
+  "haldmark": {
+   "title": "HALDMARK'S VICTORY",
+   "text": "Command takes the ship and uses it, as it uses everything. The war is won, and it is not the war you wanted won. Something that was never a person on the other side smiles with someone else's face. The day closes. It begins again."
+  }
+ }
 }

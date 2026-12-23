@@ -14,6 +14,11 @@ static func search_max(game) -> int:
 	return game.data.rules.dive.search_max + (game.data.chord.search_more if has(game, "warden") else 0)
 
 
+# How much less often a hunter guesses the ship's jump (Hollow: silence).
+static func skill_less(game) -> int:
+	return game.data.chord.skill_less if has(game, "hollow") else 0
+
+
 static func recalls(game) -> int:
 	return maxi(0, game.data.chord.recalls - game.moons.get("recalled", 0)) if has(game, "ledger") else 0
 
