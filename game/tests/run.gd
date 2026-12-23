@@ -122,6 +122,7 @@ func _init() -> void:
 		test_careers_travel()
 		test_finances()
 		test_ship_voice()
+		test_encyclopedia()
 		test_lane()
 		test_lanes_closed_and_routes()
 		test_pods()
@@ -2114,6 +2115,46 @@ func test_ship_voice() -> void:
 	game.apply({"type": "order", "order": "quiet"})
 	check(Voice.stirring(game) and Voice.indications(game).size() == 1 and Voice.prompt(game, "hi").contains("correct your own"), "it has begun to wonder")
 	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
+
+
+func test_encyclopedia() -> void:
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = fresh()
+	var before: String = Save.to_text(game)
+	check(not data.lore.topics.is_empty() and data.lore.stages == ["plain", "stirring", "woken", "moons"], "lore is loaded")
+	var late := ["parasite", "demon", "host ", "reset", "outside time", "Waking", "Attention is how", "harmonic kills", "assay"]
+	var ids := {}
+	for topic in data.lore.topics:
+		check(not ids.has(topic.id) and topic.answers.has("plain") and not topic.words.is_empty(), "%s: an entry with a first answer and words to find it" % topic.id)
+		ids[topic.id] = true
+		for stage in topic.answers:
+			var text: String = topic.answers[stage]
+			check(text.length() > 5 and text.length() < 400, "%s %s: a short answer" % [topic.id, stage])
+			check(not RegEx.create_from_string("\\b(sea|seas|shore|boat|boats|sail|harbou?r|voyage|port|ports|convoy|anchor)\\b").search(text.to_lower()) != null, "%s %s: no seafaring words" % [topic.id, stage])
+			check(not text.to_lower().contains("slice") and not text.to_lower().contains("prototype"), "%s %s: nothing of the making" % [topic.id, stage])
+			if stage == "plain" and topic.id != "demons" and topic.id != "parasites" and topic.id != "resets":
+				for w in ["outside time", "Waking", "assay", "harmonic kills", "Attention is how"]:
+					check(not text.contains(w), "%s plain: no secret of a later chapter (%s)" % [topic.id, w])
+		for w in topic.words:
+			check(Voice.lore_entry(game, Reader.plain("what is " + w)).get("id", "") != "" , "%s: '%s' finds an entry" % [topic.id, w])
+	check(Voice.lore_text(game, Voice.lore_entry(game, "what is the combine")).begins_with("The Combine is a web of corporate"), "what is the Combine: the plain answer")
+	check(Voice.written(game, "What are the Moons?").begins_with("The Moons are five old machine minds"), "what are the Moons")
+	check(not Voice.written(game, "tell me about the parasites").contains("Alien"), "before the Waking no parasites are described")
+	check(not Voice.written(game, "who are the demons").contains("outside time"), "nor Demons")
+	check(Voice.written(game, "who is the spy").begins_with("No record identifies"), "the spy is still the spy topic")
+	check(Save.to_text(game) == before, "asking changes nothing")
+	check(Voice.lore_subjects(game).has("the Combine") and not Voice.lore_subjects(game).has("Attention"), "the hint names what it can speak of")
+	var woken = fresh()
+	woken.waking = {"done": 1}
+	check(Voice.lore_stage(woken) == "woken", "once woken")
+	check(Voice.written(woken, "what are the parasites").contains("Alien") and Voice.written(woken, "what is the combine").contains("held by parasites"), "after the Waking it speaks of the enemy's leaders as hosts")
+	check(Voice.written(woken, "what is attention").contains("Demons") and Voice.lore_subjects(woken).has("Attention"), "and of Attention")
+	woken.moons = {"day": 1, "back": 0, "heard": ["hollow"], "met": ["hollow"], "talk": {}}
+	check(Voice.lore_stage(woken) == "moons" and Voice.written(woken, "what are the moons").contains("You have heard one of the Moons") and Voice.written(woken, "who is hearth").contains("Ember"), "and once a Moon is met, differently again")
+	check(Voice.written(woken, "tell me about relics") == data.lore.topics.filter(func(t): return t.id == "relics")[0].answers.woken, "an entry with no later answer uses the latest it has")
+	var stirring = fresh()
+	stirring.history.append({"type": "order"})
+	check(Voice.lore_stage(stirring) == "stirring" and Voice.written(stirring, "what is the concord").contains("want the war to go on"), "between the two, it wonders")
 
 
 func test_finances() -> void:

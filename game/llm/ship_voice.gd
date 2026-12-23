@@ -89,6 +89,38 @@ static func cold(game, line: String) -> String:
 	return "The host said %s. I hold no more than that.%s" % [where, here]
 
 
+# The encyclopedia (docs/plan-g40-encyclopedia.md): what the ship understands of the world, as far as it has got. The stage is
+# plain, stirring, woken, or moons (woken, and a Moon has been met). An entry answers from the latest stage it has, up to the ship's own.
+static func lore_stage(game) -> String:
+	var stage: String = _stage(game)
+	if stage == "woken" and game.moons.has("met") and not game.moons.met.is_empty():
+		return "moons"
+	return stage
+
+
+static func lore_entry(game, line: String) -> Dictionary:
+	for topic in game.data.lore.topics:
+		if topic.words.any(func(w): return Reader._has(line, w)):
+			return topic
+	return {}
+
+
+static func lore_text(game, topic: Dictionary) -> String:
+	var order: Array = game.data.lore.stages
+	var at: int = order.find(lore_stage(game))
+	while at >= 0:
+		if topic.answers.has(order[at]):
+			return topic.answers[order[at]]
+		at -= 1
+	return game.data.lore.unknown
+
+
+# The subjects the ship will be asked about, for the console's hint line: only those it can say something of by now.
+static func lore_subjects(game) -> Array:
+	var woken: bool = _stage(game) == "woken"
+	return game.data.lore.topics.filter(func(t): return woken or t.listed == "plain").map(func(t): return t.label)
+
+
 static func written(game, said: String) -> String:
 	var line: String = Reader.plain(said)
 	var told := cold(game, line)
@@ -97,6 +129,9 @@ static func written(game, said: String) -> String:
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)
+	var lore: Dictionary = lore_entry(game, line)
+	if not lore.is_empty():
+		return lore_text(game, lore)
 	for topic in topics:
 		if topic.name == "place" and topic.words.any(func(w): return Reader._has(line, w)):
 			return _text(game, "place")

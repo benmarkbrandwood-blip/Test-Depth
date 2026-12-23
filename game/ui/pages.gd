@@ -1021,6 +1021,7 @@ static func _console(ui, page: Node) -> void:
 		_text(page, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_text(page, "Logged: " + line)
+	_text(page, "You may ask me about: " + ", ".join(ShipVoice.lore_subjects(game)) + ".")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"

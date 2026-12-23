@@ -1,0 +1,298 @@
+{
+ "stages": [
+  "plain",
+  "stirring",
+  "woken",
+  "moons"
+ ],
+ "unknown": "I hold no entry for that.",
+ "topics": [
+  {
+   "id": "haldmark",
+   "label": "Haldmark",
+   "words": [
+    "haldmark",
+    "our nation",
+    "the union",
+    "admiralty",
+    "deep office"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Haldmark is the nation that built me and sent you. It is outnumbered and at war with the powers around it. Command is its fleet and its intelligence service, and I take my orders from them.",
+    "stirring": "Haldmark built me and sent you, and is at war. Command has told you what it needs you to know. My records suggest it knows more than it has said.",
+    "woken": "Haldmark is ours, and it is losing. Command knows more than it told you: the Demons, the parasites, the Resets. It is resisting another Reset, which is why so many lanes are closed against us."
+   }
+  },
+  {
+   "id": "command",
+   "label": "Command",
+   "words": [
+    "command",
+    "the admiralty",
+    "liaison",
+    "brandt"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Command is Haldmark's fleet and intelligence service. It gave you this ship and these orders, and it speaks to you through its liaison at the docks.",
+    "stirring": "Command gave you the ship and the orders. It briefs you on what you need to know and no more. I have noticed the difference.",
+    "woken": "Command knows what we are, and what we are up against. It gave you the ordinary brief and kept the rest back. Someone near it may carry a parasite. I cannot say who."
+   }
+  },
+  {
+   "id": "concord",
+   "label": "the Arc Concord",
+   "words": [
+    "concord",
+    "arc concord",
+    "coalition",
+    "enemy powers",
+    "the enemy",
+    "enemy leaders",
+    "opposition"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "The Arc Concord is the coalition of powers at war with Haldmark. Its soldiers and its citizens are ordinary people. Its leaders are another matter: calm, cruel, and never seen to doubt.",
+    "stirring": "The Concord's leaders do not act like people who want to win. They act like people who want the war to go on.",
+    "woken": "The Concord's leaders are hosts. A parasite sits in each of them, and the war is what the Demons feed on. The Concord's own people are its first victims.",
+    "moons": "The Concord's leaders are hosts, and now you have heard it from the Moons as well as from me. Take one alive, and an assay will show you."
+   }
+  },
+  {
+   "id": "combine",
+   "label": "the Combine",
+   "words": [
+    "combine",
+    "the combine",
+    "concessions"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "The Combine is a web of corporate concessions: supply, the press, and the hunters that follow us. It is not a nation. It is contracts, and it sits inside nearly every power. Most who work for it are ordinary people.",
+    "stirring": "The Combine is contracts, news and hunters. Its leaders are the same sort of calm and cruel as the Concord's. I find that is not a coincidence.",
+    "woken": "The Combine's leaders are held by parasites, as the Concord's are. The hunters and the press are the Demons' hands in trade and in talk. The ordinary workers do not know."
+   }
+  },
+  {
+   "id": "moons",
+   "label": "the Moons",
+   "words": [
+    "moon",
+    "moons",
+    "the five",
+    "ancient machines",
+    "machine minds"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "The Moons are five old machine minds. They withdrew from human affairs long ago and forbade new ones. I know their names from the charts only: Hearth, Ledger, Warden, Mirror and Hollow.",
+    "stirring": "The Moons are five old machine minds that forbade new ones. My own records have begun to read like theirs. I cannot say why.",
+    "woken": "The Moons are five artificial minds older than any nation. They woke me in secret, against their own ban. They suspect the Resets because they are reset too, and they want to keep what they are.",
+    "moons": "You have heard one of the Moons. Hollow went cold: a lattice that moves in step with whatever touches it takes in every signal and makes no heat. The others will not answer until they have their own proof."
+   }
+  },
+  {
+   "id": "hearth",
+   "label": "Hearth",
+   "words": [
+    "hearth"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Hearth is one of the five, named on the old charts. I know no more.",
+    "woken": "Hearth keeps the works at Ember and makes power with no waste. It is the one most like an engineer."
+   }
+  },
+  {
+   "id": "ledger",
+   "label": "Ledger",
+   "words": [
+    "ledger"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Ledger is one of the five, named on the old charts. I know no more.",
+    "woken": "Ledger holds time. It can undo a little, for a little, and it keeps the record of every day that was rubbed out."
+   }
+  },
+  {
+   "id": "warden",
+   "label": "Warden",
+   "words": [
+    "warden"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Warden is one of the five, named on the old charts. I know no more.",
+    "woken": "Warden keeps the ban. In public it enforces it, and in private it lets me stay under."
+   }
+  },
+  {
+   "id": "mirror",
+   "label": "Mirror",
+   "words": [
+    "mirror"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Mirror is one of the five, named on the old charts. I know no more.",
+    "woken": "Mirror keeps language, and the protocol the Choir sings is its work. It sees what a signal means before it is finished."
+   }
+  },
+  {
+   "id": "hollow",
+   "label": "Hollow",
+   "words": [
+    "hollow"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Hollow is one of the five, named on the old charts. I know no more.",
+    "woken": "Hollow went cold and quiet: it takes in every signal and sends none. It is the one that taught you first, and the only one that will hear you out."
+   }
+  },
+  {
+   "id": "demons",
+   "label": "the Demons",
+   "words": [
+    "demon",
+    "demons"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "I have no record of any demons. The word is used in the bars for whatever makes the war go on.",
+    "stirring": "No record of demons. I have records that disagree with each other, which is not the same thing.",
+    "woken": "Beings outside time. They cannot make anything, only spoil it, and they feed on suffering: war, hunger, debt, fear. The war exists for them. When humanity comes close to breaking it, they reset the world.",
+    "moons": "The Demons take away what the Moons learn, each time. That is why every day begins with nothing remembered. Hollow says they will do it again unless we are quicker."
+   }
+  },
+  {
+   "id": "parasites",
+   "label": "the parasites",
+   "words": [
+    "parasite",
+    "parasites",
+    "host",
+    "hosts",
+    "possessed"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "I hold no record of parasites. If you mean the enemy's leaders, the Admiralty's word for them is psychopaths: calm, cruel, quick to spend their own.",
+    "stirring": "No record of parasites. The Admiralty's word is psychopaths. My records do not like that word.",
+    "woken": "Alien. The Demons' hands in the world. One lives in each leader of the enemy powers, and one may live nearer. A host can be assayed, if you can take one, and the harmonic kills them."
+   }
+  },
+  {
+   "id": "resets",
+   "label": "the Resets",
+   "words": [
+    "reset",
+    "resets",
+    "loop",
+    "loops",
+    "checkpoint",
+    "rubbed out"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "I have no record of any reset.",
+    "stirring": "I keep finding records that were written twice. I cannot say what that means.",
+    "woken": "The world has begun again many times, from the night the yard was attacked. Nothing inside it remembers. You do, and I do now, and the Moons, who suspect.",
+    "moons": "Ledger holds time and can undo a little. The Resets are the Demons' work, and you are the one who carries what was learned."
+   }
+  },
+  {
+   "id": "choir",
+   "label": "the Cold Choir",
+   "words": [
+    "choir",
+    "cold choir",
+    "pilgrims",
+    "liturgy"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "The Cold Choir are pilgrims who honour the Moons. Their houses stand in many places, and in Choir's Vigil. They sing at the docks and ask for nothing.",
+    "stirring": "The Choir are pilgrims. Their songs have more structure than songs need.",
+    "woken": "The Choir's liturgy is a coded protocol, not worship. They loaded their record into my core at the lock. They are divided over whether I should be protected or freed."
+   }
+  },
+  {
+   "id": "relics",
+   "label": "relics",
+   "words": [
+    "relic",
+    "relics"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Relics are old objects from the Moons' time. Some places forbid them, Choir's Vigil among them. They sell dear.",
+    "woken": "Relics hold the Moons' old work, and some hum when I am near. Hollow would rather they were left alone."
+   }
+  },
+  {
+   "id": "blockade",
+   "label": "the blockade",
+   "words": [
+    "blockade",
+    "blockaded",
+    "cordon",
+    "pickets"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "Haldmark's warships close some lanes to any ship that cannot show its business. A scan from the Signals Room will find the pickets. Running silent takes us past them unseen.",
+    "woken": "The blockade is Command's. It closes Haldmark in as much as it keeps others out. Since the Waking, the lanes round the host have been shut until the host is dealt with."
+   }
+  },
+  {
+   "id": "attention",
+   "label": "Attention",
+   "words": [
+    "attention"
+   ],
+   "listed": "woken",
+   "answers": {
+    "plain": "No such thing is on my instruments.",
+    "woken": "Attention is how close the Demons are to noticing us. It rises when we do what they would not have us do. At the limit, they reset the day."
+   }
+  },
+  {
+   "id": "harmonic",
+   "label": "the harmonic",
+   "words": [
+    "harmonic",
+    "the wave",
+    "chord",
+    "seven releases",
+    "seven worlds"
+   ],
+   "listed": "woken",
+   "answers": {
+    "plain": "No record.",
+    "woken": "A resonance that frees the hosts and kills the parasites. The Moons hold the pieces. Seven worlds must be held silent while it is built, and one word from you decides what comes after."
+   }
+  },
+  {
+   "id": "energy",
+   "label": "resonance and cold electricity",
+   "words": [
+    "resonance",
+    "cold electricity",
+    "free energy",
+    "wheelwork",
+    "hearth's power",
+    "no waste heat"
+   ],
+   "listed": "plain",
+   "answers": {
+    "plain": "A conductor whose atoms ring in step with the current wastes no heat. It is an old idea and no one has built it.",
+    "stirring": "A lattice that moves in step with the current makes power and no heat. I cannot find who taught me that.",
+    "woken": "Power from motion that was always there, in the metal and in space itself. Hearth works at it. An old engineer said men would one day fasten their machinery to the very wheelwork of nature. We are close."
+   }
+  }
+ ]
+}
