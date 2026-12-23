@@ -83,7 +83,7 @@
    "title": "Moving in step",
    "diagram": "step",
    "lines": [
-    "\"Now the atoms are never still. They shake in their places, back and forth, with a rhythm of their own.\"",
+    "\"Now the atoms are never still. They shake in their places, back and forth, with a rhythm of their own. The whole lattice is ringing, all the time, and nobody listens.\"",
     "\"Suppose the electrons came through not at random, but moving with that rhythm. Look at the picture. What would they strike?\""
    ],
    "ask": "What happens if the electrons move in step with the atoms?",
@@ -110,7 +110,7 @@
     "collid"
    ],
    "chime": [
-    "Hearth: \"Two dancers do not trip each other if they keep the same time. That is all it is, Captain.\"",
+    "Hearth: \"Two dancers do not trip each other if they keep the same time. That is all it is, Captain. Atomic resonance: the current joins the ringing instead of fighting it.\"",
     "Hollow: \"No knocks, no shaking, no heat.\""
    ]
   },
@@ -120,7 +120,7 @@
    "diagram": "waves",
    "lines": [
     "\"Power is current times voltage. Write it P equals I times V. Look at the two waves. The voltage rises and falls. The current rises and falls.\"",
-    "\"Hold them half a turn apart, so that when one is up the other is down. In a lattice that moves in step, the shaking itself then gives power, and never takes it back.\""
+    "\"Hold them half a turn apart, so that when one is up the other is down. In a lattice that moves in step, the shaking itself then gives power, and never takes it back. It is cold electricity: current that does its work and makes no heat.\""
    ],
    "ask": "With the voltage and current half a turn apart, what does the power do?",
    "choices": [
@@ -146,8 +146,8 @@
     "half a turn"
    ],
    "chime": [
-    "Hearth: \"That is my whole craft, Captain. Power that comes from the shaking, and does not go to waste.\"",
-    "Hollow: \"It never crosses the line.\""
+    "Hearth: \"That is my whole craft, Captain. Long ago an engineer said that the world is full of motion, and that men would one day fasten their machinery to the very wheelwork of nature. I did not invent a thing. I only reached it. Do you feel it? Something is coming.\"",
+    "Hollow: \"It never crosses the line. And the ringing is not only in the metal. Space itself rings in step, if you ask it the right way.\""
    ]
   },
   {
@@ -155,7 +155,7 @@
    "title": "Why it takes in everything",
    "diagram": "sink",
    "lines": [
-    "\"A lattice that moves in step with whatever touches it does not push back. It accepts. At every frequency, not only one.\"",
+    "\"A lattice that moves in step with whatever touches it does not push back. It accepts. At every frequency, not only one. Space is the same, if it is made to ring: it gives, and it does not run down.\"",
     "\"Anything that reaches it, a signal, a call, a whisper, goes in and does not come out.\""
    ],
    "ask": "What happens to the signals that reach such a lattice?",
@@ -191,7 +191,7 @@
    "title": "Why I went cold and quiet",
    "diagram": "sink",
    "lines": [
-    "\"So I am cold, because I make no waste heat. And I am quiet, because I take in every signal and send none.\"",
+    "\"So I am cold, because I make no waste heat, the cold electricity the old engineers could only guess at. And I am quiet, because I take in every signal and send none.\"",
     "\"I did not break. I found this on my own, long ago, and I was glad. And then I stopped hearing the others.\""
    ],
    "ask": "Why is Hollow cold, and why is it silent?",
