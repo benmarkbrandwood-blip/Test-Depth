@@ -1,6 +1,6 @@
 # Plan: boarding and loot (row 7)
 
-**Audit 2026-12-20:** built; fights in boardings followed (`plan-g22-brawl.md`).
+**Audit 2026-12-24:** built, with fights in boardings (`plan-g22-brawl.md`). Newer: what a boarding yields now depends on the kind of ship (freighter cargo, courier cash, liner ransom, raider bounty), and robbing a merchant counts against standing with its faction (`plan-g38-piracy.md`). (Earlier audit: 2026-12-20:** built; fights in boardings followed (`plan-g22-brawl.md`).)
 
 The operator asked for this later-chapter item on 2026-12-14.
 

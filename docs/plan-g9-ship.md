@@ -1,6 +1,6 @@
 # Plan: the ship's console (row 14)
 
-**Audit 2026-12-20:** built.
+**Audit 2026-12-24:** built. Newer: the console answers questions about the world (Haldmark, the Combine, the Moons and so on) from authored entries that change as the ship wakes, and shows a hint line of subjects it can speak of (`plan-g40-encyclopedia.md`). Facts and lore are still chosen by code; the model words only small talk. (Earlier audit: 2026-12-20:** built.)
 
 The operator asked for this on 2026-12-14: a ship panel with its own chat panel; the ship may not know it is sentient yet, with some indications in the interface; try to convince the local model it is the ship, otherwise use prepared responses.
 

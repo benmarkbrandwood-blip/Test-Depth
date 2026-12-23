@@ -1,5 +1,7 @@
 # Test Depth — Draft D4: Narrative Spine, Ship Mind, Endings and Voice Cards
 
+**Audit 2026-12-24:** since this draft: the intro told in pictures (`plan-g35-intro-story.md`), the Moons' talk about free energy rewritten (todo T7, `data/moons.json`), and the ship answering questions about the world in its own voice at each stage of its waking (`plan-g40-encyclopedia.md`, `data/lore.json`). The voice cards and endings here are still the design; where the main plot doc differs, it wins.
+
 **Librarian type:** plan
 **Status:** DRAFT proposals for design stage D4. Untested. Written 2026-12-12 from `design-findings-v0.3.md` (Round 3 wins on any conflict).
 Crew **bios and service records live once, in `game-primer.md` §4**. This file holds the voice cards and the mechanics hooks only. Everything marked (suggested) is my invention awaiting your approval.

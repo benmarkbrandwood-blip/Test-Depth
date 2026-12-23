@@ -1,5 +1,7 @@
 # Making pictures for the game
 
+**Audit 2026-12-24:** pictures made since: the twelve-panel intro (`images/intro/`, `tools/pictures/record_intro.py`), the voyage fold-in and fold-out and the scanner room (`tools/pictures/t4_prompts.json`). `tools/pictures/record.py new DEST SUFFIX SEED PROMPT` files a picture (the suffix is the saved filename tail without `.webp`) and `tools/pictures/to_game.py` ships it to `game/art/pic/` with `pictures.json` (387 records). Z-Image Turbo at 1536x864, 8 steps; the day's allowance rule below is unchanged. Pictures that look like the sea are discarded.
+
 **Librarian type:** skill
 
 ## What one day allows

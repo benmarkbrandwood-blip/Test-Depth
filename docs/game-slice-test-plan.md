@@ -1,6 +1,6 @@
 # Game slice test plan: after the first playthrough
 
-**Audit 2026-12-20:** steps G1 to G7 and the rows asked for later are built; the Next/Later column below is from before that.
+**Audit 2026-12-24:** every row and step G1 to G7 is built, and a great deal after them (see CLAUDE.md section 2). The to-do items T1 to T8 each have a first pass (`todo-ideas-2026-12-23.md`); six looks a day on the case; last call to name the spy. The Next/Later column below is old. (Earlier audit: 2026-12-20:** steps G1 to G7 and the rows asked for later are built; the Next/Later column below is from before that.)
 
 **Librarian type:** plan
 **Status:** Steps G1 to G4 approved by the operator, 2026-12-14. Rows 1, 2, 24 and steps G1 to G7 are built, with simple drawn journey pictures (row 11). Rows 7 (boarding and loot, `plan-g8-boarding.md`) and 14 (the ship's console, `plan-g9-ship.md`) were then asked for and built. The drone discovery (`plan-g10-drones.md`) followed on 2026-12-15.

@@ -1,5 +1,7 @@
 # The main plot after the spy: chapters 2 to 6
 
+**Audit 2026-12-24:** chapters 2 to 6 are built (see CLAUDE.md for the files). Added since: the intro (`plan-g35-intro-story.md`), the ship's encyclopedia answers by stage (`plan-g40-encyclopedia.md`), a rewritten Moons' talk (T7), and the last call to name the spy (`plan-g37-lenders-and-last-call.md`). Not built: the ship's consent and the other endings (`design-draft-endgame.md`).
+
 **Librarian type:** plan
 **Status:** the run of chapters is approved by the operator (2026-12-20); the operator has also agreed (2026-12-21): Brandt may be the host in some games; Hollow and the Grey Ledger are renamed Scree and Grey Margin (done); Attention rises as section 5 says. Chapters 2 to 4 are built (`plan-g29-cold-conduct.md`, `plan-g30-waking.md`). Lays chapters over `design-draft-narrative.md` (D4), `game-primer.md` §2 and §5, `design-findings-v0.3.md` Round 3 (wins on conflict) and `design-systems-expansion.md` §12. Everything marked (suggested) is new here.
 

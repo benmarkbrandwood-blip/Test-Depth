@@ -1,5 +1,7 @@
 # Ship rooms and the seven spy cases (draft)
 
+**Audit 2026-12-24:** the evidence was checked by simulation (`game/tests/evidence_sim.gd`, `plan-g37-lenders-and-last-call.md`): with unlimited looks every case is solvable at level 3 against the spy alone, and a budgeted Captain reaches the right accusation by day 15 at six looks a day (raised from five), equally for all four spies. If the deadline passes with nobody named, the Captain is now asked to name the spy (the last call) before the game ends. The cases below are otherwise as drafted.
+
 **Librarian type:** plan
 **Status:** DRAFT, 2026-12-13. **Spoilers for any future paper play.** Untested except where noted. Names marked (new) are suggestions. Builds on Design Bible §3.4 and §9, `design-draft-play-structure.md` §9, `game-primer.md` §4.
 

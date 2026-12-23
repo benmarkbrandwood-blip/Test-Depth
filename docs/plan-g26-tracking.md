@@ -1,5 +1,7 @@
 # G26: tracking and message intercepts
 
+**Audit 2026-12-24:** tracking and listening stand as built. Newer: the long-range scanner finds ships ahead or behind in subspace and lets the Captain stalk a wake (`plan-g36-scanner.md`); tracking a lane residue is still the fallback when a contact is missed.
+
 **Librarian type:** plan
 **Status:** 2026-12-20 the open work is built (`core/tracking.gd`, `data/tracking.json`, save version 31); and the listening game (the subspace scope: stay within 2 squares for 3 turns), the listening rig, Command's offer and a test player. Tuned: 85 / 51 / 33 on Easy / Normal / Hard. Follows `guide-careers.md`. First of the other careers (then kidnapping, assassination, relics as a career of its own).
 
