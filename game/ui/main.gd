@@ -55,6 +55,7 @@ var sound = Music.new()       # the background music: reads the screen, never ch
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
+var story := -1               # the picture story before the orders: the panel shown, or -1
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
 var setup := false            # the settings page is up
@@ -544,6 +545,9 @@ func refresh() -> void:
 		return
 	if game == null:
 		Pages.start(self, rows)
+		return
+	if intro and story >= 0:
+		Pages.story(self, rows)
 		return
 	if intro:
 		Pages.opening(self, rows)

@@ -1028,6 +1028,22 @@ func new_player() -> void:
 	ui.refresh()
 	await process_frame
 	(ui.find_child("New", true, false) as Button).pressed.emit()
+	check(ui.story == 0 and ui.find_child("Next", true, false) != null and ui.find_child("SkipStory", true, false) != null, "a new game begins with the picture story")
+	for panel in ui.data.intro.panels:
+		var told: String = panel.title + " " + " ".join(panel.lines)
+		check(panel.lines.size() >= 2 and panel.lines.size() <= 4 and sea.search(told.to_lower()) == null and not told.to_lower().contains("slice") and not told.to_lower().contains("prototype"), "intro panel reads cleanly: " + panel.title)
+		check(ResourceLoader.exists("res://art/pic/%s.webp" % panel.picture), "intro panel has its picture: " + panel.picture)
+	var seen_panels := 0
+	while ui.story >= 0 and seen_panels < 30:
+		var panel: Dictionary = ui.data.intro.panels[ui.story]
+		check(_on_screen(ui, String(panel.title).to_upper()) and _on_screen(ui, panel.lines[0].substr(0, 20)), "story panel %d is shown" % ui.story)
+		if ui.story == 1:
+			(ui.find_child("Back", true, false) as Button).pressed.emit()
+			check(ui.story == 0, "Back goes back")
+			(ui.find_child("Next", true, false) as Button).pressed.emit()
+		(ui.find_child("Next", true, false) as Button).pressed.emit()
+		seen_panels += 1
+	check(seen_panels == ui.data.intro.panels.size() and ui.find_child("Take", true, false) != null, "the last panel leads to the orders")
 	await process_frame
 	for words in ["asteroid field", "sister ship", "subspace", "Blend in", "spy may be on board"]:
 		check(_on_screen(ui, words), "the story opens the game: " + words)

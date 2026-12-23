@@ -11,6 +11,7 @@ const Ship = preload("ship.gd")
 const Pods = preload("pods.gd")
 const Passenger = preload("passenger.gd")
 const World = preload("world.gd")
+const Losses = preload("losses.gd")
 const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
 const Chord = preload("chord.gd")
@@ -123,7 +124,12 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
 		var reason := dark_reason(game, to)
 		if World.cordon(game, game.port, to):
-			game.events.append({"kind": "blockade_run", "to": to})
+			var speaker := ""        # the navigator's post if filled (whoever holds it now), else the first officer aboard
+			for post in ["kovac", "rauth", "okoye", "teller", "lindqvist", "vass", "marsh"]:
+				if Losses.holder(game, post) != "":
+					speaker = Losses.holder(game, post)
+					break
+			game.events.append({"kind": "blockade_run", "to": to, "who": speaker})
 		game.voyage["dark"] = 1 if reason != "" else 0
 		game.voyage["hunter"] = halfway
 		if reason == "":           # nothing to hide: the crew object, and a ship that hides for no reason is noticed

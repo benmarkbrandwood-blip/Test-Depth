@@ -148,6 +148,7 @@ static func start(ui, box: Node) -> void:
 	_button(row, "New game", func():
 		ui.start(int(ui.seed_text) if ui.seed_text.is_valid_int() else randi())
 		ui.tab = "Help"
+		ui.story = 0
 		ui.look_at("intro", true)).name = "New"
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
@@ -363,6 +364,22 @@ const STORY := [
 	"One thing more, Captain. Command informs you that a spy may be on board.",
 	"The tabs along the top are your tools. The Officers' Mess lists what can be done about the spy and what you have done so far, and later keeps Command's file. The Jobs tab tracks the job in hand. The ship's console will tell you what the ship knows about itself.",
 ]
+
+
+# The war told in pictures, one panel at a time, before the Captain's orders. A panel with no picture yet shows the wreck.
+static func story(ui, box: Node) -> void:
+	var panels: Array = ui.data.intro.panels
+	var at: int = clampi(ui.story, 0, panels.size() - 1)
+	var panel: Dictionary = panels[at]
+	_text(box, panel.title.to_upper(), true)
+	_picture(box, panel.picture if ResourceLoader.exists("res://art/pic/%s.webp" % panel.picture) else "places/wreck", 320)
+	for line in panel.lines:
+		_text(box, line)
+	var row := _row(box)
+	_button(row, "Back", func(): ui.look_at("story", at - 1), at == 0).name = "Back"
+	_button(row, "Next" if at < panels.size() - 1 else "Read your orders", func(): ui.look_at("story", at + 1 if at < panels.size() - 1 else -1)).name = "Next"
+	_button(row, "Skip the story", func(): ui.look_at("story", -1)).name = "SkipStory"
+	_text(box, "%d of %d" % [at + 1, panels.size()])
 
 
 static func opening(ui, box: Node) -> void:

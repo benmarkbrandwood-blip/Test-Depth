@@ -1,0 +1,100 @@
+{
+ "panels": [
+  {
+   "picture": "intro/01-lanes",
+   "title": "The lanes",
+   "lines": [
+    "A thousand years ago the five Moons withdrew from human affairs and banned thinking machines.",
+    "Since then people have lived under rival powers, in a war whose causes no one can quite name."
+   ]
+  },
+  {
+   "picture": "intro/02-ring",
+   "title": "The ring",
+   "lines": [
+    "Haldmark is the smallest of the great powers and the proudest: yards, furnaces, and neighbours who one by one changed.",
+    "Their leaders grew calm, and cold, and sure."
+   ]
+  },
+  {
+   "picture": "intro/03-concord",
+   "title": "The Concord speaks",
+   "lines": [
+    "\"We do not want war. We have never wanted it. But look at the map, citizens. Haldmark has sealed its yards and built in secret a weapon to end the peace.\"",
+    "\"The free peoples are ringed by a power that hides its hand. We will not wait to be struck.\""
+   ]
+  },
+  {
+   "picture": "intro/04-haldmark",
+   "title": "Haldmark speaks",
+   "lines": [
+    "\"We are hunted, and the hunter has no face. It works by whispers and false friends, not by fleets. It is in our yards and our councils.\"",
+    "\"Look about you: it is closing round us. A people that waits to be struck will not be here to wait.\""
+   ]
+  },
+  {
+   "picture": "intro/05-table",
+   "title": "The table",
+   "lines": [
+    "Haldmark's Admiralty had three days. The enemy's fleets were massed at three lane heads, and the new ships were not yet ready.",
+    "Whatever Haldmark did, it would do first, or it would not do at all."
+   ]
+  },
+  {
+   "picture": "intro/06-lanes-closed",
+   "title": "The first move: the lanes",
+   "lines": [
+    "The first order closed the lanes into Halden Gate and Cairn, where the yards are. Every ship was stopped, searched or turned back.",
+    "The Speaker called it a wall for the peace. The Concord called it a blockade. Both were right."
+   ]
+  },
+  {
+   "picture": "intro/07-declaration",
+   "title": "The first move: the declaration",
+   "lines": [
+    "At the sixth hour the Union declared a state of defence. Within the day the Concord declared war in return, saying Haldmark had struck first.",
+    "Each side's papers printed the other's speech beside its own, so that people could see who was lying. Each side's people saw the other."
+   ]
+  },
+  {
+   "picture": "intro/08-jump",
+   "title": "The jump",
+   "lines": [
+    "Haldmark's second move was the oldest trick: come out in front. A ship that surfaces on another's bow collapses space and destroys it; one that surfaces behind it leaves it dead in the dark.",
+    "Nine enemy ships were gone before the first alarm sounded."
+   ]
+  },
+  {
+   "picture": "intro/09-answer",
+   "title": "The answer",
+   "lines": [
+    "The Concord's answer was not a battle. It was a message to every yard in its reach:",
+    "\"Haldmark kills with a weapon that breaks space itself. Find where they make more.\""
+   ]
+  },
+  {
+   "picture": "intro/10-yard",
+   "title": "Yard Night",
+   "lines": [
+    "At a yard deep in an asteroid field, seven new ships waited: hulls that could slip into subspace and hide.",
+    "It was the night shift. Someone had set a table on the gantry, with a cake."
+   ]
+  },
+  {
+   "picture": "intro/11-event",
+   "title": "The Event",
+   "lines": [
+    "Sabotage from inside and bombardment from outside.",
+    "The slips went one after another. Six hulls broke where they stood."
+   ]
+  },
+  {
+   "picture": "intro/12-under",
+   "title": "The Siebenschlaefer",
+   "lines": [
+    "One hull got away. Space folded round its bow and it was gone.",
+    "It carried seven crew and orders it had not yet read."
+   ]
+  }
+ ]
+}

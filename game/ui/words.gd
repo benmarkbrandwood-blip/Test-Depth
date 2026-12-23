@@ -655,7 +655,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"moon_met":
 			return "\n\n".join(PackedStringArray(data.moons.close)) + "\n\n" + data.moons.learned
 		"blockade_run":
-			var navigator: String = data.crew.kovac.name
+			var navigator: String = person(data, e.who) if e.get("who", "") != "" else "The Navigator"
 			return "%s, on the intercom: \"Captain, Haldmark's pickets hold the way to %s. I have put us under and we are going in silent. If a hunter finds us here, it will not be a friendly one.\"" % [navigator, port(data, e.to)]
 		"blockade_started":
 			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. Only a ship that runs silent will get in. Smugglers are already talking of it."

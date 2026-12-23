@@ -1,0 +1,46 @@
+{
+ "01-lanes": {
+  "seed": 3501,
+  "prompt": "painted science fiction illustration, a vast web of thin glowing amber lanes between distant star systems seen from far above, five tiny dark bodies far out on the edge of the map, empty black space, muted deep blue and slate with warm amber lights, soft rim light, calm and lonely mood, clean composition, no text, no lettering, no logos"
+ },
+ "02-ring": {
+  "seed": 3502,
+  "prompt": "painted science fiction illustration, a map of lanes closing in around one small cluster of warm amber lit star systems, many cold blue-white lights massed at the lane heads around it, a sense of encirclement, muted deep blue and slate with warm amber lights, soft rim light, calm and lonely mood, clean composition, no text, no lettering, no logos"
+ },
+ "03-concord": {
+  "seed": 3503,
+  "prompt": "painted science fiction illustration, a vast cold hall with a single lit lectern at the centre and a lone calm speaker seen only as a dark silhouette with the face in shadow, rows upon rows of small silhouetted listeners, cold blue-white light, severe symmetrical architecture, muted deep blue and slate, soft rim light, clean composition, no text, no lettering, no logos"
+ },
+ "04-haldmark": {
+  "seed": 3504,
+  "prompt": "painted science fiction illustration, a smoky industrial hall under a high iron roof, a speaker seen only as a dark silhouette at a lectern with one raised hand, crowds of workers in silhouette below, warm amber lamp light and drifting smoke, muted deep blue and slate with warm amber lights, soft rim light, calm and lonely mood, clean composition, no text, no lettering, no logos"
+ },
+ "05-table": {
+  "seed": 3505,
+  "prompt": "painted science fiction illustration, a dim military chart room, a large glowing table map of lanes with three red marks at lane heads, officers standing round it seen only as dark silhouettes with faces turned away, warm amber lamp light on the map, muted deep blue and slate, soft rim light, clean composition, no text, no lettering, no logos"
+ },
+ "06-lanes-closed": {
+  "seed": 3516,
+  "prompt": "painted science fiction illustration, a row of massive dark angular grey warships hanging in open space across the glowing mouth of a space lane, hulls like blocks of slate with rows of small amber windows, shimmering lane light behind them, dark empty starfield, stern and watchful, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no people, no water, no waves, no text, no lettering, no logos"
+ },
+ "07-declaration": {
+  "seed": 3507,
+  "prompt": "painted science fiction illustration, a great industrial city at night seen from a hillside, every window lit amber, many ships rising from the rooftops into a dark sky streaked with searchlights, urgent and uneasy mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no people in the foreground, no text, no lettering, no logos"
+ },
+ "08-jump": {
+  "seed": 3518,
+  "prompt": "painted science fiction illustration, deep space, a line of pale blue-white angular warships at the head of a lane, the nearest three bursting into blinding white flashes and dissolving into streaks of light, the ship hulls half gone, while dark amber ships tear glowing rifts of folded space open directly in front of them, dramatic and silent, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no people, no water, no text, no lettering, no logos"
+ },
+ "09-answer": {
+  "seed": 3521,
+  "prompt": "painted science fiction illustration, floating in black starry space, a scattered cloud of twisted dark metal wreckage and glowing cooling fragments of broken warships, one scorched amber warship tumbling slowly trailing sparks, faint blue glints, nothing but stars and wreckage in every direction, silent and bleak, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no people, no text, no lettering, no logos"
+ },
+ "10-yard": {
+  "seed": 3520,
+  "prompt": "painted science fiction illustration, a secret shipyard inside an asteroid field at night, seven matte dark grey modular starships each with a long angular faceted spine of flat armoured panels and a low blocky command spar with a row of amber lit windows topped by a wide lattice dish, lying side by side on lit slipway frames, gantries and cranes, a few tiny silhouettes of workers and a small lit table with lanterns on a gantry platform, no wings, no guns, warm amber work lights, muted deep blue and slate, soft rim light, clean composition, no text, no lettering, no logos"
+ },
+ "11-event": {
+  "seed": 3511,
+  "prompt": "painted science fiction illustration, a secret shipyard in an asteroid field in flames at night, long matte black hulls on slipway frames breaking apart and burning, gantries collapsing, bright points of bombardment streaking in from the dark, sparks and wreckage everywhere, warm amber fire against deep blue shadow, muted deep blue and slate, soft rim light, clean composition, no people, no text, no lettering, no logos"
+ }
+}

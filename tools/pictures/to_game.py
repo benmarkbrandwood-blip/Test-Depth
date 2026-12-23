@@ -7,7 +7,7 @@ CREW = ["rauth", "teller", "kovac", "okoye", "haro", "krol", "bakker", "castell"
 WIDE = "960x540>"
 
 wanted = {"ship": ("images/ship/right.webp", WIDE)}
-for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "evidence", "things"]:
+for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "evidence", "things", "intro"]:
     for path in sorted(glob.glob("images/%s/*.webp" % folder, root_dir=ROOT)):
         wanted["%s/%s" % (folder, os.path.basename(path)[:-5])] = (path, WIDE)
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
