@@ -1334,6 +1334,8 @@ func chips(node: Node, out: Array) -> Array:
 
 # The chip for an action, on whichever tab has it, after choosing its person, room and watch.
 func find_chip(action: Dictionary) -> Button:
+	if action.get("type") == "fight_move":
+		ui.fight_pick = action.who
 	for pair in [["person", "person_pick"], ["post", "person_pick"], ["room", "room_pick"], ["watch", "watch_pick"], ["to", "port_pick"]]:
 		if action.has(pair[0]):
 			ui.set(pair[1], action[pair[0]])

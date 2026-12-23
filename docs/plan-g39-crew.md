@@ -13,3 +13,12 @@ Small troubles come up among the crew (`data/matters.json`): taking more than a 
 
 ## Not built
 Talking to two people together to settle a quarrel; checking rooms (door logs, the food dispenser, bunk records) to find a matter before the crew report it; matters that spill into the ship's faults.
+
+## Second part (2026-12-24): hidden troubles, looking over rooms, quarrels
+
+- A trouble now begins **hidden** (`known: false`). The crew report it after `notice_days` (2) days; until then each fester costs morale with only "The ship is ill at ease, and no one will say why." So an active Captain gains by looking.
+- `check_room {post}` (once a day, any post aboard, under way): looks over the room, door log, food count and bunk record. Finds a hidden trouble that involves that person (`matter_found`, with a line per kind) or reports nothing amiss (`room_clear`).
+- A new kind, `quarrel`, involves two people (`with`). A quiet or firm word with either one works poorly (35% / 25%); `bring_together {post}` sits both down and works well (80%, morale +2). All other kinds are unchanged. Failure costs the day; a failed firm word still costs trust with the one spoken to.
+- Old saves: an entry without `known` counts as known.
+- Tests: `test_matters` (hidden trouble offers no word, either party's room finds a quarrel, one look a day, both names in the line, the two together settle it, reports come out in time).
+- Not built: a crew member bringing a quarrel to the Captain unprompted; matters in port.

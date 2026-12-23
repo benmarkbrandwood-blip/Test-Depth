@@ -515,7 +515,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -533,6 +533,10 @@ func apply(action: Dictionary) -> String:
 			why = Matters.talk(self, action.get("post"), action.get("how"))
 		"calm_word":
 			why = Matters.calm_word(self, action.get("post"))
+		"bring_together":
+			why = Matters.bring_together(self, action.get("post"))
+		"check_room":
+			why = Matters.check_room(self, action.get("post"))
 		"scan":
 			if not Scanner.can_scan(self):
 				why = "the scanner has nothing to look at now"

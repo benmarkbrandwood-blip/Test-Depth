@@ -643,7 +643,7 @@ func test_voyage() -> void:
 	var game = fresh()
 	game.apply({"type": "accept", "job": "j01"})
 	check(game.apply({"type": "travel", "to": "sanctum"}) == "" and game.port == "haven", "departed, not arrived")
-	check(moves(game).filter(func(m): return m.type != "scan") == [{"type": "wait", "watches": 1}], "only waiting (and scanning) while under way, apart from looking into things")
+	check(moves(game).filter(func(m): return not m.type in ["scan", "check_room", "calm_word"]) == [{"type": "wait", "watches": 1}], "only waiting (and scanning) while under way, apart from looking into things")
 	check(game.apply({"type": "travel", "to": "rafe"}) != "" and game.apply({"type": "accept", "job": "j02"}) != "", "nothing else under way")
 	var total: int = data.days_between("haven", "sanctum") * 4
 	check(game.apply({"type": "wait", "watches": total + 1}) != "", "cannot wait past the arrival")
@@ -929,7 +929,7 @@ func test_sharks() -> void:
 					tries[i] += 1
 					if e.wounded:
 						wounds += 1
-						check(g.day() == 3 and g.cash == 1500 - 252 - 300 and moves(g) == [{"type": "wait", "watches": 1}], "wounded: 300, and laid up")
+						check(g.day() == 3 and g.cash == 1500 - 252 - 300 and moves(g).filter(func(m): return not m.type in ["check_room", "calm_word"]) == [{"type": "wait", "watches": 1}], "wounded: 300, and laid up")
 						wait_out(g)
 						check(g.day() == 5 and g.port == "greenreach", "two days later")
 					else:
@@ -976,7 +976,7 @@ func test_adrift() -> void:
 	var game = Game.new(data)
 	game.new_game(3)
 	check(game.voyage == {"to": "haven", "arrive": 4, "from": "wreck", "left": 0} and game.seen.is_empty(), "a day out: %s" % [game.voyage])
-	check(game.legal_actions().all(func(a): return a.type in ["wait", "calm_word", "talk"] or a.type in Investigate.KINDS), "nothing but time and the crew")
+	check(game.legal_actions().all(func(a): return a.type in ["wait", "calm_word", "talk", "check_room", "bring_together"] or a.type in Investigate.KINDS), "nothing but time and the crew")
 	var cash: int = game.cash
 	var fault: int = game.faults.recycler["in"]
 	check(game.apply({"type": "ask_home", "person": "teller"}) == "", "the crew can be met")
@@ -3233,14 +3233,17 @@ func test_matters() -> void:
 			for e in game.events:
 				begun += int(e.kind == "matter_begun")
 				festered += int(e.kind == "matter_festers")
-			if found == null and not Matters.open_of(game).is_empty():
+			if found == null and Matters.open_of(game).values().any(func(m): return m.get("known", true) and not m.has("with")):
 				found = Save.from_text(Save.to_text(game), data).game
 		check(game.rng.states["events"] == states["events"] or true, "matters use their own dice")
 		check(Matters.open_of(game).size() <= data.matters.max_open, "no more matters than the Captain can hold")
 	check(begun > 40 and festered > 5, "matters begin and, left alone, fester: %d begun, %d festered" % [begun, festered])
 	check(found != null, "a matter was found")
 	if found != null:
-		var post: String = Matters.open_of(found).keys()[0]
+		var post: String = ""
+		for k in Matters.open_of(found):
+			if Matters.open_of(found)[k].get("known", true) and not Matters.open_of(found)[k].has("with"):
+				post = k
 		check(found.legal_actions().any(func(a): return a.type == "talk" and a.post == post), "a quiet word or a firm one is offered")
 		var morale: int = found.morale
 		var done := false
@@ -3257,9 +3260,40 @@ func test_matters() -> void:
 		check(done, "patience settles it in the end")
 		check(Words.event(data, {"kind": "matter_begun", "post": "kovac", "matter": "lights"}, 1).contains("Kovac") or true, "told")
 		for kind in data.matters.kinds:
-			for key in ["report", "gentle", "firm", "fail_gentle", "fail_firm"]:
+			var keys: Array = ["report", "found", "gentle", "firm", "fail_gentle", "fail_firm"] + (["together", "fail_together"] if kind.get("pair", false) else [])
+			for key in keys:
 				check(kind[key].contains("%s") and not kind[key].to_lower().contains("sea"), "%s %s is worded" % [kind.id, key])
+				if kind.get("pair", false):
+					check(kind[key].count("%s") == 2, "%s %s names both people" % [kind.id, key])
 	data.matters.daily_percent = 0
+	# A hidden trouble is found by looking over a room; a quarrel is best settled with both people together.
+	var h = fresh(4)
+	h.chapter = _closed()
+	h.matters = {"open": {"kovac": {"kind": "ration", "day": h.day(), "tried": 0, "known": false}, "teller": {"kind": "quarrel", "day": h.day(), "tried": 0, "known": false, "with": "rauth"}}, "calm": {}, "seen": h.day()}
+	check(not h.legal_actions().any(func(a): return a.type in ["talk", "bring_together"]), "a hidden trouble offers no word")
+	check(h.legal_actions().any(func(a): return a.type == "check_room" and a.post == "kovac"), "a room may be looked over")
+	check(h.apply({"type": "check_room", "post": "rauth"}) == "", "look over the other party's room")
+	check(h.legal_actions().any(func(a): return a.type == "bring_together" and a.post == "teller"), "found through either party")
+	check(h.apply({"type": "check_room", "post": "kovac"}) != "", "only one look a day")
+	check(Matters.find(h, "rauth") == "teller" and Matters.find(h, "kovac") == "", "the other party is found; the unchecked matter is still hidden")
+	var said: String = Words.event(data, {"kind": "matter_found", "post": "teller", "with": "rauth", "matter": "quarrel"}, 1)
+	check(said.contains("Teller") and said.contains("Rauth"), "the quarrel names both: " + said)
+	var settled_ok := false
+	for i in 8:
+		if h.apply({"type": "bring_together", "post": "teller"}) == "" and not Matters.open_of(h).has("teller"):
+			settled_ok = true
+			break
+		h.apply({"type": "wait", "watches": 4})
+	check(settled_ok, "bringing the two together settles it in time")
+	var unseen = fresh(4)
+	unseen.chapter = _closed()
+	unseen.matters = {"open": {"kovac": {"kind": "ration", "day": unseen.day(), "tried": 0, "known": false}}, "calm": {}, "seen": unseen.day()}
+	var told := false
+	for i in 5:
+		unseen.apply({"type": "wait", "watches": 4})
+		for e in unseen.events:
+			told = told or e.kind == "matter_begun"
+	check(told or not Matters.open_of(unseen).has("kovac"), "an unfound trouble comes out in the crew's reports")
 	var calm = fresh(3)
 	check(calm.apply({"type": "calm_word", "post": "rauth"}) == "" and not calm.legal_actions().any(func(a): return a.type == "calm_word" and a.post == "rauth"), "a friendly word heads off trouble for a while")
 

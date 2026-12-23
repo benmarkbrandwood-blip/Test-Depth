@@ -249,6 +249,11 @@ static func action(game, a: Dictionary) -> String:
 			return (data.matters.texts.gentle_label if a.how == "gentle" else data.matters.texts.firm_label) % crew(data, a.post)
 		"calm_word":
 			return data.matters.texts.calm_label % crew(data, a.post)
+		"check_room":
+			return data.matters.texts.check_label % crew(data, a.post)
+		"bring_together":
+			var pair: Dictionary = game.matters.get("open", {}).get(a.post, {})
+			return data.matters.texts.together_label % [crew(data, a.post), crew(data, pair.get("with", a.post))]
 		"scan":
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
@@ -694,14 +699,20 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.tired
 		"scan_report":
 			return data.scanner.texts.report % [person(data, e.who), e.line]
-		"matter_begun":
-			return Matters.kind_of_data(data, e.matter).report % crew(data, e.post)
+		"matter_begun", "matter_found":
+			return _matter_line(data, e, "report" if e.kind == "matter_begun" else "found")
 		"matter_festers":
+			if e.get("with", "") != "":
+				return data.matters.texts.festers_pair % [crew(data, e.post), crew(data, e.with)]
 			return data.matters.texts.festers % crew(data, e.post)
+		"matter_unease":
+			return data.matters.texts.unease
+		"room_clear":
+			return data.matters.texts.clear % crew(data, e.post)
 		"matter_settled":
-			return Matters.kind_of_data(data, e.matter)[e.how] % crew(data, e.post)
+			return _matter_line(data, e, e.how)
 		"matter_failed":
-			return Matters.kind_of_data(data, e.matter)["fail_" + e.how] % crew(data, e.post)
+			return _matter_line(data, e, "fail_" + e.how)
 		"matter_calmed":
 			return data.matters.texts.calm % crew(data, e.post)
 		"stalk_begin":
@@ -897,3 +908,11 @@ static func _plain(data, e: Dictionary) -> String:
 		"ended":
 			return {"impounded": "The day has passed. Ledger House has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""
+
+
+# One line of a matter's words: the kinds that involve two people take both names, the one spoken to first.
+static func _matter_line(data, e: Dictionary, field: String) -> String:
+	var kind: Dictionary = Matters.kind_of_data(data, e.matter)
+	if kind.get("pair", false):
+		return kind[field] % [crew(data, e.post), crew(data, e.get("with", e.post))]
+	return kind[field] % crew(data, e.post)

@@ -2194,20 +2194,27 @@ static func _at_post(ui, page: Node, person: String) -> void:
 static func _matter(ui, page: Node, person: String) -> void:
 	var game = ui.game
 	var open: Dictionary = Matters.open_of(game)
-	if open.has(person):
-		var kind: Dictionary = Matters.kind_of(game, open[person].kind)
-		_text(page, "A MATTER: " + kind.report % Words.crew(ui.data, person), true)
-		if open[person].tried == game.day():
+	var key: String = Matters.find(game, person)
+	var legal: Array = game.legal_actions()
+	if key != "":
+		var kind: Dictionary = Matters.kind_of(game, open[key].kind)
+		var shown := {"kind": "matter_begun", "post": key, "with": open[key].get("with", ""), "matter": kind.id}
+		_text(page, "A MATTER: " + Words.event(ui.data, shown, 0), true)
+		if open[key].tried == game.day():
 			_text(page, "You have tried today. Give it a day.")
 		var row := _row(page)
 		for how in ["gentle", "firm"]:
 			var action := {"type": "talk", "post": person, "how": how}
-			if action in game.legal_actions():
+			if action in legal:
 				_chip(ui, row, Words.action(game, action), action)
-	else:
-		var action := {"type": "calm_word", "post": person}
-		if action in game.legal_actions():
-			_chip(ui, _row(page), Words.action(game, action), action)
+		var together := {"type": "bring_together", "post": key}
+		if together in legal:
+			_chip(ui, row, Words.action(game, together), together)
+		return
+	var row2 := _row(page)
+	for action in [{"type": "calm_word", "post": person}, {"type": "check_room", "post": person}]:
+		if action in legal:
+			_chip(ui, row2, Words.action(game, action), action)
 
 
 static func _crew(ui, page: Node) -> void:

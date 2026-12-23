@@ -12,7 +12,8 @@
    "gentle": "You mention that the stores are counted for everyone. %s nods, and the extra helpings stop.",
    "firm": "You tell %s plainly that the ration is the ration. It is not argued.",
    "fail_gentle": "%s smiles and says nothing will change. It does not.",
-   "fail_firm": "%s takes it badly, and there is a silence at the next meal."
+   "fail_firm": "%s takes it badly, and there is a silence at the next meal.",
+   "found": "The galley count shows %s has been drawing more than their ration for days."
   },
   {
    "id": "lights",
@@ -20,7 +21,8 @@
    "gentle": "You ask %s, quietly, to use a hand lamp. They do.",
    "firm": "You order %s to put the lights out. They are out that night.",
    "fail_gentle": "%s says they will try. The lights stay on.",
-   "fail_firm": "%s obeys for an hour, then the lights come back on, and the bunk room is angrier than before."
+   "fail_firm": "%s obeys for an hour, then the lights come back on, and the bunk room is angrier than before.",
+   "found": "The bunk room log shows %s's lights burning all night, again and again."
   },
   {
    "id": "cleaning",
@@ -28,7 +30,8 @@
    "gentle": "You offer to go over the rota with %s. By morning the room is scrubbed.",
    "firm": "You read %s the cleaning rota. They scrub the room that watch.",
    "fail_gentle": "%s agrees, and does nothing.",
-   "fail_firm": "%s does it badly, on purpose, and everyone sees."
+   "fail_firm": "%s does it badly, on purpose, and everyone sees.",
+   "found": "The cleaning rota is blank beside %s's name, and the room shows it."
   },
   {
    "id": "upkeep",
@@ -36,7 +39,20 @@
    "gentle": "You walk the rounds once with %s. After that they keep them.",
    "firm": "You tell %s the rounds are not optional. The log fills in again.",
    "fail_gentle": "%s says the rounds are pointless. The log stays empty.",
-   "fail_firm": "%s keeps the rounds to the letter and no further, and the crew can feel it."
+   "fail_firm": "%s keeps the rounds to the letter and no further, and the crew can feel it.",
+   "found": "The maintenance log has no entries from %s for days."
+  },
+  {
+   "id": "quarrel",
+   "pair": true,
+   "report": "%s and %s have fallen out, and the rest of the crew are taking sides.",
+   "found": "The door log and the mess tables say it plainly: %s and %s are keeping apart, and not by chance.",
+   "gentle": "You talk quietly with %s about %s. Some of the heat goes out of it, and they are civil again.",
+   "firm": "You tell %s that the quarrel with %s ends today. It does, on the surface.",
+   "fail_gentle": "%s listens, and then says the trouble with %s is not going anywhere.",
+   "fail_firm": "%s hears you out, and is colder to %s than before.",
+   "together": "You sit %s and %s down together. Each says their piece, and by the end the two of them are almost laughing.",
+   "fail_together": "You sit %s and %s down together. It goes nowhere, and they leave by separate doors."
   }
  ],
  "texts": {
@@ -46,6 +62,18 @@
   "gentle_label": "Have a quiet word with %s",
   "firm_label": "Take %s to task",
   "calm_label": "Have a friendly word with %s, to keep things easy",
-  "fail_trust": "%s will remember it."
+  "fail_trust": "%s will remember it.",
+  "festers_pair": "Nothing has been done about the quarrel between %s and %s, and the ship feels it. Morale falls.",
+  "unease": "The ship is ill at ease, and no one will say why. Morale falls.",
+  "together_label": "Sit %s and %s down together",
+  "check_label": "Look over %s's room and records",
+  "clear": "You look over %s's room and records. Nothing is amiss.",
+  "already": "You have looked at the records today. Leave it until tomorrow."
+ },
+ "notice_days": 2,
+ "quarrel_percent": {
+  "gentle": 35,
+  "firm": 25,
+  "together": 80
  }
 }
