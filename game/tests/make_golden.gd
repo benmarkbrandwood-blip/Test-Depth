@@ -4,6 +4,7 @@ extends "res://tests/run.gd"
 
 func _init() -> void:
 	data.load_from("res://data")
+	data.matters.daily_percent = 0       # as the tests run
 	data.rules.start_adrift = false      # as the tests run
 	var game = Game.new(data)
 	game.new_game(2026)

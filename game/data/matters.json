@@ -1,0 +1,51 @@
+{
+ "daily_percent": 14,
+ "max_open": 2,
+ "fester_every": 3,
+ "gentle_percent": 70,
+ "firm_percent": 55,
+ "calm_days": 10,
+ "kinds": [
+  {
+   "id": "ration",
+   "report": "%s has been taking more than their ration, and the others have noticed.",
+   "gentle": "You mention that the stores are counted for everyone. %s nods, and the extra helpings stop.",
+   "firm": "You tell %s plainly that the ration is the ration. It is not argued.",
+   "fail_gentle": "%s smiles and says nothing will change. It does not.",
+   "fail_firm": "%s takes it badly, and there is a silence at the next meal."
+  },
+  {
+   "id": "lights",
+   "report": "%s keeps the bunk lights on through the night, and the rest of the room cannot sleep.",
+   "gentle": "You ask %s, quietly, to use a hand lamp. They do.",
+   "firm": "You order %s to put the lights out. They are out that night.",
+   "fail_gentle": "%s says they will try. The lights stay on.",
+   "fail_firm": "%s obeys for an hour, then the lights come back on, and the bunk room is angrier than before."
+  },
+  {
+   "id": "cleaning",
+   "report": "%s has let their share of the cleaning slide, and the room they keep has begun to smell.",
+   "gentle": "You offer to go over the rota with %s. By morning the room is scrubbed.",
+   "firm": "You read %s the cleaning rota. They scrub the room that watch.",
+   "fail_gentle": "%s agrees, and does nothing.",
+   "fail_firm": "%s does it badly, on purpose, and everyone sees."
+  },
+  {
+   "id": "upkeep",
+   "report": "%s has been skipping the maintenance rounds, and small faults are piling up.",
+   "gentle": "You walk the rounds once with %s. After that they keep them.",
+   "firm": "You tell %s the rounds are not optional. The log fills in again.",
+   "fail_gentle": "%s says the rounds are pointless. The log stays empty.",
+   "fail_firm": "%s keeps the rounds to the letter and no further, and the crew can feel it."
+  }
+ ],
+ "texts": {
+  "festers": "Nothing has been done about %s, and the ship feels it. Morale falls.",
+  "settled": "The matter with %s is settled. The ship is easier for it.",
+  "calm": "You have a quiet word with %s about nothing in particular. They seem glad of it.",
+  "gentle_label": "Have a quiet word with %s",
+  "firm_label": "Take %s to task",
+  "calm_label": "Have a friendly word with %s, to keep things easy",
+  "fail_trust": "%s will remember it."
+ }
+}

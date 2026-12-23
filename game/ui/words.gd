@@ -4,6 +4,7 @@ extends RefCounted
 const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
+const Matters = preload("res://core/matters.gd")
 const Choir = preload("res://core/choir.gd")
 const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
@@ -244,6 +245,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Hold the window at %s (%d cr)" % [port(data, game.port), data.chord.cost]
 		"recall":
 			return "Take back %d days (%d left)" % [data.chord.recall_days, Gifts.recalls(game)]
+		"talk":
+			return (data.matters.texts.gentle_label if a.how == "gentle" else data.matters.texts.firm_label) % crew(data, a.post)
+		"calm_word":
+			return data.matters.texts.calm_label % crew(data, a.post)
 		"scan":
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
@@ -689,6 +694,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.tired
 		"scan_report":
 			return data.scanner.texts.report % [person(data, e.who), e.line]
+		"matter_begun":
+			return Matters.kind_of_data(data, e.matter).report % crew(data, e.post)
+		"matter_festers":
+			return data.matters.texts.festers % crew(data, e.post)
+		"matter_settled":
+			return Matters.kind_of_data(data, e.matter)[e.how] % crew(data, e.post)
+		"matter_failed":
+			return Matters.kind_of_data(data, e.matter)["fail_" + e.how] % crew(data, e.post)
+		"matter_calmed":
+			return data.matters.texts.calm % crew(data, e.post)
 		"stalk_begin":
 			return data.scanner.texts.stalk
 		"contact_lost":

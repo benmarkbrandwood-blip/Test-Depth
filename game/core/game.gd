@@ -29,6 +29,7 @@ const World = preload("world.gd")
 const Moons = preload("moons.gd")
 const Chord = preload("chord.gd")
 const Scanner = preload("scanner.gd")
+const Matters = preload("matters.gd")
 const Gifts = preload("gifts.gd")
 const Choir = preload("choir.gd")
 const Duel = preload("duel.gd")
@@ -82,6 +83,7 @@ var gone: Array = []              # crew who have left the ship
 var accused: Array = []           # everyone ever charged
 var wrong: Array = []             # those charged who were not the spy
 var held: Dictionary = {}         # the accused awaiting a port: {person, level}
+var matters: Dictionary = {}      # crew matters: see matters.gd
 var vacancy: String = ""          # the post that must be filled before anything else
 var hired: Dictionary = {}        # post -> replacement; "" when the holder has died and nobody is signed yet
 var dead: Array = []              # who has died, by person
@@ -218,6 +220,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	waking = {}
 	passenger = {}
 	moons = {}
+	matters = {}
 	extra_bay = 0
 	verdict = ""
 	deadline = Money.percent(data.rules.case_deadline_day, difficulty.deadline)
@@ -328,6 +331,7 @@ func _moves() -> Array:
 				out.append({"type": "bring", "who": who})
 		return out
 	out.append({"type": "wait", "watches": 1})
+	out.append_array(Matters.moves(self))
 	if not voyage.is_empty():      # under way: nothing but the passing watches, for now
 		if kept_in_port():         # but in port, the crew can still patch
 			for id in data.faults:
@@ -511,7 +515,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -525,6 +529,10 @@ func apply(action: Dictionary) -> String:
 				why = "that would pass the arrival"
 			else:
 				_pass(watches)
+		"talk":
+			why = Matters.talk(self, action.get("post"), action.get("how"))
+		"calm_word":
+			why = Matters.calm_word(self, action.get("post"))
 		"scan":
 			if not Scanner.can_scan(self):
 				why = "the scanner has nothing to look at now"
@@ -720,6 +728,7 @@ func apply(action: Dictionary) -> String:
 		Ship.missed_treats(self)
 		Money.overdue(self)
 	Money.settle_short(self)
+	Matters.settle(self)
 	Verdict.settle(self)
 	Dossier.settle(self)
 	Waking.settle(self)

@@ -189,6 +189,10 @@
 		"day": 1,
 		"n": 0
 	},
+	"matters": {
+		"open": {},
+		"seen": 14
+	},
 	"mercs": [],
 	"moons": {},
 	"morale": 3,

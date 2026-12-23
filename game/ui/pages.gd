@@ -19,6 +19,7 @@ const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
 const Scanner = preload("res://core/scanner.gd")
+const Matters = preload("res://core/matters.gd")
 const RadarView = preload("res://ui/radar_view.gd")
 const World = preload("res://core/world.gd")
 const Choir = preload("res://core/choir.gd")
@@ -2188,6 +2189,26 @@ static func _at_post(ui, page: Node, person: String) -> void:
 		_scene(page, post_room, [holder])
 
 
+# What is wrong between the Captain and this crew member, if anything, and what can be said about it.
+static func _matter(ui, page: Node, person: String) -> void:
+	var game = ui.game
+	var open: Dictionary = Matters.open_of(game)
+	if open.has(person):
+		var kind: Dictionary = Matters.kind_of(game, open[person].kind)
+		_text(page, "A MATTER: " + kind.report % Words.crew(ui.data, person), true)
+		if open[person].tried == game.day():
+			_text(page, "You have tried today. Give it a day.")
+		var row := _row(page)
+		for how in ["gentle", "firm"]:
+			var action := {"type": "talk", "post": person, "how": how}
+			if action in game.legal_actions():
+				_chip(ui, row, Words.action(game, action), action)
+	else:
+		var action := {"type": "calm_word", "post": person}
+		if action in game.legal_actions():
+			_chip(ui, _row(page), Words.action(game, action), action)
+
+
 static func _crew(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
@@ -2213,6 +2234,7 @@ static func _crew(ui, page: Node) -> void:
 	if person in game.gone:
 		_at_post(ui, page, person)
 		return
+	_matter(ui, page, person)
 	var answers: bool = Investigate.will_answer(game, person)
 	for note in game.notes:
 		if note.type in Investigate.FREE and note.person == person:

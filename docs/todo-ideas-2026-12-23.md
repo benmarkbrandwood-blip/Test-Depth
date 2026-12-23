@@ -29,7 +29,7 @@
 - Long-range scanner, and other broken equipment.
 - **One dock picture is used everywhere; the market and others are the same.** Assess which pictures should differ by place (bars, docks, markets, others) and make a consistent set for each place. Allowance is about 200 pictures a day; spread over days (`docs/skill-images.md`).
 
-## T5. Crew management
+## T5. Crew management (first part built 2026-12-24: `plan-g39-crew.md`; still to do: two-person settling, checking rooms to find matters early)
 - The Captain handles crew problems: someone takes more than their ration, keeps bunk lights on, skips cleaning a room or maintenance.
 - Confront one person, or talk to two together to settle it. Success raises morale and cuts low-morale ship troubles.
 - Problems show in crew reports, or sooner if the Captain checks rooms (door timing logs, food dispenser, bunk records). A gentle remark to a crew member in time heads it off, and an active Captain raises morale.

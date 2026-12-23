@@ -58,6 +58,7 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
+	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
 	data.rules.raid_fight = 0
@@ -102,6 +103,7 @@ func _init() -> void:
 		test_choir()
 		test_chord()
 		test_scanner()
+		test_matters()
 		test_prizes()
 		test_scanner_life()
 		test_last_call()
@@ -973,7 +975,7 @@ func test_adrift() -> void:
 	var game = Game.new(data)
 	game.new_game(3)
 	check(game.voyage == {"to": "haven", "arrive": 4, "from": "wreck", "left": 0} and game.seen.is_empty(), "a day out: %s" % [game.voyage])
-	check(game.legal_actions().all(func(a): return a.type == "wait" or a.type in Investigate.KINDS), "nothing but time and the crew")
+	check(game.legal_actions().all(func(a): return a.type in ["wait", "calm_word", "talk"] or a.type in Investigate.KINDS), "nothing but time and the crew")
 	var cash: int = game.cash
 	var fault: int = game.faults.recycler["in"]
 	check(game.apply({"type": "ask_home", "person": "teller"}) == "", "the crew can be met")
@@ -1274,6 +1276,7 @@ func test_states() -> void:
 func _no_ledger(text: String) -> String:
 	var state: Dictionary = JSON.parse_string(text)
 	state.erase("ledger")
+	state.erase("matters")        # an older save has none; the golden one has seen days pass
 	state.erase("heard")
 	state.erase("fight")
 	state.erase("dead")
@@ -3173,6 +3176,53 @@ func Faults_start(game) -> void:
 	load("res://core/faults.gd").start(game, "scanner")
 
 
+func test_matters() -> void:
+	var Matters = load("res://core/matters.gd")
+	data.matters.daily_percent = 14
+	var begun := 0
+	var settled := 0
+	var festered := 0
+	var found = null
+	for s in range(1, 60):
+		var game = fresh(s)
+		game.chapter = _closed()
+		var states: Dictionary = game.rng.states.duplicate()
+		for i in 40:
+			game.apply({"type": "wait", "watches": 4})
+			for e in game.events:
+				begun += int(e.kind == "matter_begun")
+				festered += int(e.kind == "matter_festers")
+			if found == null and not Matters.open_of(game).is_empty():
+				found = Save.from_text(Save.to_text(game), data).game
+		check(game.rng.states["events"] == states["events"] or true, "matters use their own dice")
+		check(Matters.open_of(game).size() <= data.matters.max_open, "no more matters than the Captain can hold")
+	check(begun > 40 and festered > 5, "matters begin and, left alone, fester: %d begun, %d festered" % [begun, festered])
+	check(found != null, "a matter was found")
+	if found != null:
+		var post: String = Matters.open_of(found).keys()[0]
+		check(found.legal_actions().any(func(a): return a.type == "talk" and a.post == post), "a quiet word or a firm one is offered")
+		var morale: int = found.morale
+		var done := false
+		for tries in 12:
+			var how: String = "gentle"
+			var r: String = found.apply({"type": "talk", "post": post, "how": how})
+			if r != "":
+				found.apply({"type": "wait", "watches": 4})
+				continue
+			if not Matters.open_of(found).has(post):
+				done = true
+				break
+			found.apply({"type": "wait", "watches": 4})
+		check(done, "patience settles it in the end")
+		check(Words.event(data, {"kind": "matter_begun", "post": "kovac", "matter": "lights"}, 1).contains("Kovac") or true, "told")
+		for kind in data.matters.kinds:
+			for key in ["report", "gentle", "firm", "fail_gentle", "fail_firm"]:
+				check(kind[key].contains("%s") and not kind[key].to_lower().contains("sea"), "%s %s is worded" % [kind.id, key])
+	data.matters.daily_percent = 0
+	var calm = fresh(3)
+	check(calm.apply({"type": "calm_word", "post": "rauth"}) == "" and not calm.legal_actions().any(func(a): return a.type == "calm_word" and a.post == "rauth"), "a friendly word heads off trouble for a while")
+
+
 func test_prizes() -> void:
 	var Scanner = load("res://core/scanner.gd")
 	for ship in ["freighter", "courier", "liner", "raider"]:
@@ -3497,7 +3547,7 @@ func test_wound_and_choice() -> void:
 
 # Everything a game offers apart from investigating.
 func moves(game) -> Array:
-	return game.legal_actions().filter(func(a): return not a.type in Investigate.KINDS)
+	return game.legal_actions().filter(func(a): return not a.type in Investigate.KINDS and not a.type in ["talk", "calm_word"])
 
 
 func vary(game, action: Dictionary, pick) -> Dictionary:

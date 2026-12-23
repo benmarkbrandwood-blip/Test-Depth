@@ -69,6 +69,7 @@ static func to_text(game) -> String:
 		"waking": game.waking,
 		"passenger": game.passenger,
 		"moons": game.moons,
+		"matters": game.matters,
 		"extra_bay": game.extra_bay,
 		"states_day": game.states_day,
 		"loaned": game.loaned,
@@ -199,6 +200,10 @@ static func from_text(text: String, data) -> Dictionary:
 	for key in ["times", "picked", "glut"]:
 		if not (state.get(key) is Dictionary and state[key].values().all(func(v): return v is int)):
 			return _refuse("the save file is damaged: " + key)
+	if not state.has("matters"):
+		state["matters"] = {}
+	if not state.get("matters") is Dictionary:
+		return _refuse("the save file is damaged: matters")
 	if state.version < 36:
 		state["moons"] = {}
 	var moons: Variant = state.get("moons")
@@ -302,7 +307,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
-	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "moons", "extra_bay"] + PLAIN:
+	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "moons", "matters", "extra_bay"] + PLAIN:
 		game.set(key, state[key])
 	return {"game": game, "error": ""}
 
