@@ -219,6 +219,10 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return dive_order(game, legal)
 	if game.vacancy != "":
 		return legal[0]
+	if legal.any(func(a): return a.type == "name_none"):            # the last call: name whoever the notes point at hardest
+		var named: Array = legal.filter(func(a): return a.type == "name_spy")
+		named.sort_custom(func(a, b): return Strength.level(game.notes, a.person) > Strength.level(game.notes, b.person))
+		return named[0] if not named.is_empty() and Strength.level(game.notes, named[0].person) >= 1 else {"type": "name_none"}
 	if not game.expedition.is_empty():
 		return pick_find(game, legal)
 	if not game.deciding.is_empty():

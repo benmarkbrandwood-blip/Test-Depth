@@ -289,8 +289,14 @@ func legal_actions() -> Array:
 		if Hunt.offered(self):
 			orders.append({"type": "hunt"})
 		return orders
+	if Money.short(self) and deciding.is_empty():
+		return Money.options(self)
 	if vacancy != "" and deciding.is_empty():
 		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
+	if Verdict.asking(self) and deciding.is_empty() and fight.is_empty() and voyage.is_empty():
+		var named: Array = Verdict.nameable(self).map(func(p): return {"type": "name_spy", "person": p})
+		named.append({"type": "name_none"})
+		return named
 	var out := _moves()
 	out.append_array(Investigate.examples(self))
 	for person in Verdict.accusable(self):
@@ -487,8 +493,12 @@ func apply(action: Dictionary) -> String:
 		return "the story is over"
 	if action.get("type") != "hunt" and dive.is_empty() == (action.get("type") == "order"):
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
-	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire":
+	if Money.short(self) and deciding.is_empty() and not Money.busy(self) and not action.get("type") in ["borrow", "sell", "unfit"]:
+		return "the cost is not covered: borrow from someone, or sell something, first"
+	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "a post is empty: choose a replacement first"
+	if Verdict.asking(self) and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
+		return "the time is up: name the spy, or name no one"
 	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring"]:
 		return "a decision is waiting"
 	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
@@ -654,6 +664,10 @@ func apply(action: Dictionary) -> String:
 			why = Verdict.accuse(self, action.get("person"))
 		"hire":
 			why = Verdict.hire(self, action.get("candidate"))
+		"name_spy":
+			why = Verdict.name_spy(self, action.get("person"))
+		"name_none":
+			why = Verdict.name_none(self)
 		"order":
 			why = Dive.give(self, action.get("order"))
 		"hunt":
@@ -705,6 +719,7 @@ func apply(action: Dictionary) -> String:
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)
+	Money.settle_short(self)
 	Verdict.settle(self)
 	Dossier.settle(self)
 	Waking.settle(self)

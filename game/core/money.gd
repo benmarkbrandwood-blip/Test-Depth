@@ -5,11 +5,46 @@ const Market = preload("market.gd")
 const Verdict = preload("verdict.gd")
 
 
-# A cost that must be met. Short of cash, the Captain has to borrow: cash never goes below zero.
+# In port the Captain chooses who to borrow from, or what to sell, when a cost cannot be met (2026-12-24); the tests turn it off.
+static var ask := true
+
+
+# A cost that must be met. Short of cash, in port, the cash stays below zero until the Captain has covered it. Anywhere else
+# (under way, at a station, in a scene) the game borrows from the first lender itself, so cash never stays below zero there.
 static func pay(game, amount: int) -> void:
 	game.cash -= amount
+	if game.cash < 0 and not can_ask(game):
+		cover(game)
+
+
+static func cover(game) -> void:
 	while game.cash < 0:
 		_lend(game, _lender(game))
+
+
+static func can_ask(game) -> bool:
+	return ask and game.voyage.is_empty() and game.at == "" and game.ending.is_empty()
+
+
+static func short(game) -> bool:
+	return game.cash < 0 and can_ask(game)
+
+
+static func busy(game) -> bool:         # a scene, a fight or a hunt first
+	return not (game.deciding.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
+
+
+# What can cover a shortfall now: a loan, cargo sold, a pod sold back at a yard.
+static func options(game) -> Array:
+	return game._moves().filter(func(a): return a.type in ["borrow", "sell", "unfit"])
+
+
+# After every action: a shortfall nobody can ask about, or nobody can cover, is borrowed at once.
+static func settle_short(game) -> void:
+	if game.cash >= 0:
+		return
+	if not can_ask(game) or (not busy(game) and options(game).is_empty()):
+		cover(game)
 
 
 # The first shark not yet owed, else the first, who will always lend once more.

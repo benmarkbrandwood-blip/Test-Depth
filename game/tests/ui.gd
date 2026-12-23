@@ -164,6 +164,30 @@ func screens() -> void:
 		scan(ui)
 	ui.look_at("tab", kept_tab)
 
+	ui.start(6)                                     # a cost the purse cannot meet: who to borrow from
+	var Money = load("res://core/money.gd")
+	Money.ask = true
+	ui.game.cash = 20
+	Money.pay(ui.game, 400)
+	ui.look_at("tab", "Dock")
+	ui.refresh()
+	check(_on_screen(ui, "SHORT OF CASH") and _on_screen(ui, "you get"), "a shortfall asks who to borrow from")
+	var lend_chip: Button = find_chip({"type": "borrow", "shark": ui.data.rules.sharks[0]})
+	check(lend_chip != null and ui.game.debts.is_empty(), "with a chip for each lender, and nothing borrowed yet")
+	if lend_chip != null:
+		lend_chip.pressed.emit()
+		check(ui.game.cash >= 0 and ui.game.debts.has(ui.data.rules.sharks[0]), "the lender chosen lends")
+	Money.ask = false
+
+	ui.start(3)                                     # the last call
+	ui.game.deadline = 1
+	ui.act({"type": "wait", "watches": 8})
+	ui.look_at("tab", "Dock")
+	ui.refresh()
+	check(_on_screen(ui, "THE TIME IS UP") and find_chip({"type": "name_none"}) != null and find_chip({"type": "name_spy", "person": ui.game.case.spy}) != null, "the Captain is asked to name the spy")
+	ui.act({"type": "name_spy", "person": ui.game.case.spy})
+	check(ui.game.case.spy in ui.game.gone and ui.game.ending.is_empty(), "naming them puts them off the ship")
+
 	ui.start(6)
 	var Market = load("res://core/market.gd")
 	for good in ui.data.goods:                       # the usual price, worked out another way
@@ -1383,6 +1407,7 @@ func _init() -> void:
 
 
 func _run() -> void:
+	load("res://core/money.gd").ask = false        # the screens' older tests borrow by themselves; one test turns the question on
 	root.size = Vector2i(1280, 720)
 	ui = load("res://ui/main.tscn").instantiate()
 	stub = Stub.new()                              # no language model is needed here
@@ -1450,7 +1475,9 @@ func _run() -> void:
 			steps += 1
 			var legal: Array = game.legal_actions()
 			var action: Dictionary = legal[0]
-			if game.vacancy == "" and game.dive.is_empty() and game.duel.is_empty():
+			if legal.any(func(a): return a.type == "name_none"):          # the last call: the one who stays silent lets the spy go
+				action = {"type": "name_none"}
+			elif game.vacancy == "" and game.dive.is_empty() and game.duel.is_empty():
 				var charges: Array = legal.filter(func(a): return a.type == "accuse")
 				if not charges.is_empty():
 					action = charges.filter(func(a): return a.person == game.case.spy)[0] if charges.any(func(a): return a.person == game.case.spy) else charges[0]

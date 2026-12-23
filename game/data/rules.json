@@ -61,11 +61,12 @@
  "treat_every": 8,
  "treat_early": 2,
  "accident_cost": 150,
- "looks_per_day": 5,
+ "looks_per_day": 6,
  "trust_start": 3,
  "trust_search_cost": 2,
  "trust_confront_cost": 1,
  "case_deadline_day": 20,
+ "last_call_text": "Your time has run out. Someone aboard means to leave the ship at this dock and report everything. Say who it is now, or let them go.",
  "wrong_leaves_percent": 50,
  "dive": {
   "first_journey": 2, "last_journey": 4,

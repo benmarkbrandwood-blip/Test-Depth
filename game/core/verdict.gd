@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Strength = preload("strength.gd")
+const Money = preload("money.gd")
 
 
 # The first day on which charges can be brought: every watch the case covers is then past,
@@ -26,6 +27,35 @@ static func accuse(game, person: Variant) -> String:
 	return ""
 
 
+# The last call (2026-12-24): when the time is up and the spy has not been named, the Captain is asked once, and may name
+# anyone aboard, strong case or not. A right name removes the spy; a wrong one costs what a wrong charge costs, and then
+# the spy leaves. The verdict reads "asked" while the question stands and "told" once it is answered.
+static func asking(game) -> bool:
+	return game.verdict == "asked" and game.ending.is_empty()
+
+
+static func nameable(game) -> Array:
+	return game.data.crew.keys().filter(func(p): return not p in game.gone and not p in game.accused)
+
+
+static func name_spy(game, person: Variant) -> String:
+	if not asking(game) or not person in nameable(game):
+		return "there is no one to name now"
+	game.accused.append(person)
+	game.held = {"person": person, "level": Strength.level(game.notes, person)}
+	game.verdict = "told"
+	game.events.append({"kind": "accused", "person": person, "brig": game.pods.has("brig")})
+	return ""
+
+
+static func name_none(game) -> String:
+	if not asking(game):
+		return "there is nothing to answer"
+	game.verdict = "told"
+	game.events.append({"kind": "named_no_one"})
+	return ""
+
+
 static func hire(game, candidate: Variant) -> String:
 	if game.vacancy == "" or not game.data.replacements[game.vacancy].candidates.any(func(c): return c.id == candidate):
 		return "no such person is looking for that post"
@@ -44,6 +74,7 @@ static func _leave(game, person: String) -> void:
 static func close(game, outcome: String) -> void:
 	if not game.ending.is_empty():
 		return
+	Money.cover(game)
 	var owed := 0
 	for debt in game.debts.values():
 		owed += debt.owed
@@ -80,7 +111,11 @@ static func settle(game) -> void:
 			else:
 				game.events.append({"kind": "released", "person": person})
 		game.held = {}
-	if game.vacancy == "" and game.held.is_empty() and not spy in game.gone and game.day() > game.deadline:
+	if game.vacancy == "" and game.held.is_empty() and not spy in game.gone and game.day() > game.deadline and game.verdict == "":
+		game.verdict = "asked"            # one last chance to name them before they go
+		game.events.append({"kind": "last_call"})
+		return
+	if game.vacancy == "" and game.held.is_empty() and not spy in game.gone and game.day() > game.deadline and game.verdict == "told":
 		# The spy slips ashore and reports the ship: no post to fill, the story is over.
 		game.verdict = "arrested"
 		game.gone.append(spy)

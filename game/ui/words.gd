@@ -327,6 +327,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Accuse %s (no going back)" % crew(data, a.person)
 		"hire":
 			return "Take on %s" % candidate(data, game.vacancy, a.candidate).name
+		"name_spy":
+			return "Name %s as the spy (no going back)" % crew(data, a.person)
+		"name_none":
+			return "Name no one, and let the spy go"
 		"order":
 			return data.rules.dive.orders[a.order].name
 		"ask_where":
@@ -783,6 +787,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Something has happened aboard: see the Officers' Mess."
 		"accused":
 			return "You charge %s. They are %s until you can put them off the ship." % [crew(data, e.person), "locked in the brig" if e.get("brig", false) else "cuffed in the bunk room"]
+		"last_call":
+			return data.rules.last_call_text
+		"named_no_one":
+			return "You name no one."
 		"handed_over":
 			return "%s is put off the ship. It was the right one." % crew(data, e.person)
 		"released":

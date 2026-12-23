@@ -486,7 +486,7 @@ static func bottom_bar(ui, box: Node) -> void:
 			ship_line(ui, box)
 	var row := _row(box)
 	var under: bool = not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
-	if not under and game.deciding.is_empty() and game.vacancy == "":
+	if not under and game.deciding.is_empty() and game.vacancy == "" and not Verdict.asking(game):
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
 		if not game.voyage.is_empty():
@@ -649,6 +649,12 @@ static func _port(ui, page: Node) -> void:
 		return
 	if game.vacancy != "":
 		_vacancy(ui, page)
+		return
+	if Money.short(game) and game.deciding.is_empty():
+		_short(ui, page)
+		return
+	if Verdict.asking(game):
+		_last_call(ui, page)
 		return
 	if game.kept_in_port():
 		_text(page, "The ship is held at %s until %s. Trade, jobs and the yard wait; your own crew can still patch things." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
@@ -890,6 +896,44 @@ static func due_text(game) -> String:
 	var left: int = Jobs.last_day(game) - game.day()
 	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game), Words.days(left)]
 	return "Due by day %d, then paid less for each day late; %s." % [due, lost]
+
+
+# A cost the purse cannot meet: who to borrow from, or what to sell.
+static func _short(ui, page: Node) -> void:
+	var game = ui.game
+	var rules: Dictionary = ui.data.rules
+	_text(page, "SHORT OF CASH", true)
+	_text(page, "A cost fell due and the purse is %d cr short. Choose how to cover it. Nothing else can be done until it is covered." % -game.cash)
+	var row := _row(page)
+	for a in Money.options(game):
+		if a.type == "borrow":
+			var bank: bool = a.shark == "bank"
+			var got: int = rules.bank.loan if bank else rules.loan_amount
+			var owe: int = Money.bank_repayment(game) if bank else Money.repayment(game)
+			var days: int = rules.bank.days if bank else rules.loan_days
+			_text(page, "%s: you get %d cr and owe %d cr within %d days.%s" % [Words.shark(a.shark), got, owe, days, "" if bank or not game.debts.has(a.shark) else " You already owe them: this is added to it."])
+			_chip(ui, row, Words.action(game, a), a)
+	if not game.debts.has("bank"):
+		var why: String = Money.bank_refuses(game)
+		if why != "":
+			_text(page, "The bank will not lend: %s." % why)
+	var sells: Array = Money.options(game).filter(func(a): return a.type != "borrow")
+	if not sells.is_empty():
+		_text(page, "Or sell something:", true)
+		var srow := _row(page)
+		for a in sells:
+			_chip(ui, srow, Words.action(game, a), a)
+
+
+static func _last_call(ui, page: Node) -> void:
+	_text(page, "THE TIME IS UP", true)
+	_text(page, ui.data.rules.last_call_text)
+	_text(page, "What you have on each of them is on the Board tab. You may name anyone, whatever the notes say; a wrong name costs what a wrong charge costs, and the spy still goes.")
+	for person in Verdict.nameable(ui.game):
+		var support: Array = Strength.support(ui.game.notes, person)
+		_text(page, "%s: %s" % [Words.crew(ui.data, person), "nothing against them" if support.is_empty() else Strength.LEVELS[mini(support.size(), 3)] + " (" + "; ".join(support.map(func(k): return Strength.WORDS[k])) + ")"])
+		_chip(ui, _row(page), Words.action(ui.game, {"type": "name_spy", "person": person}), {"type": "name_spy", "person": person})
+	_chip(ui, _row(page), Words.action(ui.game, {"type": "name_none"}), {"type": "name_none"})
 
 
 static func _vacancy(ui, page: Node) -> void:

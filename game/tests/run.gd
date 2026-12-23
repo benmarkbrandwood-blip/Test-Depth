@@ -57,6 +57,7 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
+	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
 	data.rules.raid_fight = 0
@@ -72,6 +73,9 @@ func _init() -> void:
 		test_golden_case()
 		test_travel_and_jobs()
 		test_random_games()
+		Money.ask = true               # and a few hundred where the Captain chooses the lender
+		test_random_games(300, 7000)
+		Money.ask = false
 		test_voyage()
 		test_job_rules()
 		test_risk_and_choice_pay()
@@ -98,6 +102,8 @@ func _init() -> void:
 		test_choir()
 		test_chord()
 		test_scanner()
+		test_last_call()
+		test_lenders()
 		test_moons()
 		test_repair_advice()
 		test_liaison()
@@ -529,7 +535,7 @@ func test_travel_and_jobs() -> void:
 
 
 # Random play using only the listed actions.
-func test_random_games() -> void:
+func test_random_games(count := 1200, extra := 0) -> void:
 	var refused := 0
 	var replays := 0
 	var broken := {}
@@ -537,7 +543,7 @@ func test_random_games() -> void:
 	var happened := {}
 	var ended := 0
 	var outcomes := {}
-	for s in 1200:
+	for s in range(1 + extra, count + 1 + extra):
 		var game = full_game(s)
 		var pick = Rng.new()
 		pick.setup(s + 500000)
@@ -559,7 +565,7 @@ func test_random_games() -> void:
 			for e in game.events:
 				happened[e.kind] = true
 			step += 1
-			if game.cash < 0:
+			if game.cash < 0 and not Money.short(game):
 				broken["cash below zero"] = s
 			if Market.space(game) < 0:
 				broken["hold overfull"] = s
@@ -584,11 +590,11 @@ func test_random_games() -> void:
 			check(Save.to_text(loaded) == Save.to_text(game), "game %d continues the same after loading" % s)
 	check(broken.is_empty(), "limits held: %s" % [broken])
 	check(refused == 0, "every listed action is accepted (%d refused)" % refused)
-	check(replays == 1200, "every game replays to the same bytes (%d of 1200)" % replays)
+	check(replays == count, "every game replays to the same bytes (%d of %d)" % [replays, count])
 	check(reached.size() >= 13 + Investigate.KINDS.size(), "every kind of action was used: %s" % [reached.keys()])
-	check(ended == 1200 and outcomes.has("arrested"), "every game reaches an ending or closes the chapter: %d, %s" % [ended, outcomes.keys()])
-	for kind in ["hunter", "dive_over", "report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
-			"recycler_failed", "seized", "patched", "repaired"]:
+	check(ended == count and (outcomes.has("arrested") or count < 1200), "every game reaches an ending or closes the chapter: %d, %s" % [ended, outcomes.keys()])
+	for kind in (["hunter", "dive_over", "report", "borrowed", "refinanced", "rolled_over", "overdue", "assassin", "accident", "treat_missed",
+			"recycler_failed", "seized", "patched", "repaired"] if count >= 1200 else ["borrowed"]):
 		check(happened.has(kind), "random games reach: " + kind)
 
 
@@ -3025,6 +3031,66 @@ func _long_leg(seed_number: int):
 	return game
 
 
+func test_lenders() -> void:
+	Money.ask = true
+	var game = fresh(4)
+	game.cash = 50
+	Money.pay(game, 300)
+	check(game.cash == -250 and game.debts.is_empty(), "in port a cost the purse cannot meet is not borrowed for by itself")
+	var legal: Array = game.legal_actions()
+	check(legal.any(func(a): return a.type == "borrow" and a.shark != "bank") and legal.all(func(a): return a.type in ["borrow", "sell", "unfit"]), "only covering it is legal: lenders, sales, a pod back")
+	check(game.apply({"type": "wait", "watches": 1}) != "", "nothing else is accepted")
+	check(Save.from_text(Save.to_text(game), data).game.cash == -250, "the shortfall saves")
+	var shark: String = legal.filter(func(a): return a.type == "borrow")[0].shark
+	check(game.apply({"type": "borrow", "shark": shark}) == "" and game.cash >= 0 and game.debts.has(shark), "the chosen lender lends")
+	check(game.legal_actions().any(func(a): return a.type == "wait"), "and play goes on")
+	var big = fresh(4)                                  # a cost bigger than one loan asks again
+	big.cash = 0
+	Money.pay(big, data.rules.loan_amount + 500)
+	var first: String = big.legal_actions().filter(func(a): return a.type == "borrow")[0].shark
+	big.apply({"type": "borrow", "shark": first})
+	check(big.cash < 0 and not big.legal_actions().any(func(a): return a.type == "borrow" and a.shark == first), "one visit from each lender; still short, the Captain is asked again")
+	var voyage = fresh(4)                               # under way there is no one to ask
+	voyage.apply({"type": "travel", "to": "rafe"})
+	voyage.cash = 0
+	Money.pay(voyage, 100)
+	check(voyage.cash >= 0 and not voyage.debts.is_empty(), "under way the first lender covers it")
+	var banked = fresh(4)                               # the bank is on the list only if it will lend
+	banked.cash = 0
+	Money.pay(banked, 100)
+	check(not banked.legal_actions().any(func(a): return a.type == "borrow" and a.shark == "bank") == (Money.bank_refuses(banked) != ""), "the bank is offered only when it would lend")
+	var ended = fresh(4)
+	ended.cash = 0
+	Money.pay(ended, 100)
+	Verdict.close(ended, "fell")
+	check(ended.cash >= 0 and not ended.debts.is_empty(), "the story ending settles it")
+	Money.ask = false
+
+
+func test_last_call() -> void:
+	var game = fresh(3)
+	game.deadline = 3
+	game.watch = game.WATCHES_PER_DAY * 3
+	var spy: String = game.case.spy
+	game.apply({"type": "wait", "watches": 1})
+	check(game.verdict == "asked" and game.ending.is_empty() and not spy in game.gone, "past the deadline the Captain is asked once, not ended")
+	var legal: Array = game.legal_actions()
+	check(legal.all(func(a): return a.type in ["name_spy", "name_none"]) and legal.any(func(a): return a.type == "name_none") and legal.filter(func(a): return a.type == "name_spy").size() == game.case.crew.size(), "only naming is legal then, anyone aboard")
+	check(game.apply({"type": "wait", "watches": 1}) != "", "nothing else is accepted")
+	check(Save.from_text(Save.to_text(game), data).game.verdict == "asked", "the question saves")
+	var right = Save.from_text(Save.to_text(game), data).game
+	check(right.apply({"type": "name_spy", "person": spy}) == "" and spy in right.gone and right.ending.is_empty() and right.verdict in ["exposed", "removed"], "naming the spy removes them, with no strong case needed")
+	var none = Save.from_text(Save.to_text(game), data).game
+	check(none.apply({"type": "name_none"}) == "" and none.ending.get("outcome", "") == "arrested", "naming no one lets the spy go and ends it")
+	var wrong = Save.from_text(Save.to_text(game), data).game
+	var innocent: String = game.case.crew.filter(func(p): return p != spy)[0]
+	wrong.apply({"type": "name_spy", "person": innocent})
+	while wrong.vacancy != "":
+		wrong.apply({"type": "hire", "candidate": data.replacements[wrong.vacancy].candidates[0].id})
+	check(wrong.wrong.has(innocent) and wrong.ending.get("outcome", "") == "arrested", "a wrong name costs the charge and the spy still goes")
+	check(Words.event(data, {"kind": "last_call"}, 1) != "" and Words.action(game, {"type": "name_spy", "person": spy}).contains("Name"), "the question is worded")
+
+
 func test_scanner() -> void:
 	var Scanner = load("res://core/scanner.gd")
 	var game = _long_leg(1)
@@ -3390,11 +3456,11 @@ func test_notes() -> void:
 	var game = fresh(7)
 	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) != "", "nothing past on day 1")
 	check(game.apply({"type": "inspect", "room": "nowhere"}) != "", "no such room")
-	for n in 5:
+	for n in data.rules.looks_per_day:
 		look(game, {"type": "ask_about", "person": "rauth", "who": "kovac"})
-	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).all(func(a): return a.type in Investigate.FREE), "five a day, though one may still get to know them")
+	check(game.apply({"type": "read_integrity"}) != "" and Investigate.examples(game).all(func(a): return a.type in Investigate.FREE), "the day's looks, though one may still get to know them")
 	game.apply({"type": "wait", "watches": 4})
-	check(Investigate.left_today(game) == 5 and game.notes.back().type == "report", "a new day: five more, and a report")
+	check(Investigate.left_today(game) == data.rules.looks_per_day and game.notes.back().type == "report", "a new day: the looks renewed, and a report")
 	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 4}) != "", "today is not yet on record")
 	check(game.apply({"type": "read_door", "room": "mess", "watch": 0}) != "", "the mess has no door sensor")
 
@@ -3680,7 +3746,9 @@ func test_verdict() -> void:
 	game.apply({"type": "wait", "watches": 76})       # day 20
 	check(game.verdict == "", "still time")
 	game.apply({"type": "wait", "watches": 4})
-	check(game.ending.get("outcome") == "arrested" and game.vacancy == "", "then the ship is found and the story ends at once")
+	check(game.verdict == "asked" and game.ending.is_empty(), "then the Captain is asked to name the spy")
+	game.apply({"type": "name_none"})
+	check(game.ending.get("outcome") == "arrested" and game.vacancy == "", "naming no one: the ship is found and the story ends at once")
 	check(game.case.spy in game.gone and game.legal_actions().is_empty(), "with the spy gone and nothing left to do")
 
 	game = fresh(3)                                  # the deadline passes at sea: the spy waits for the next port
@@ -3689,6 +3757,8 @@ func test_verdict() -> void:
 	game.apply({"type": "wait", "watches": 4})
 	check(game.day() > game.deadline and game.ending.is_empty() and not game.voyage.is_empty(), "no leaving a ship at sea")
 	wait_out(game)
+	check(game.verdict == "asked", "asked at the next port")
+	game.apply({"type": "name_none"})
 	check(game.ending.get("outcome") == "arrested", "gone at the next port")
 
 
