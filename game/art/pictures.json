@@ -2240,17 +2240,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/brig.webp",
-  "seed": 1116,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a small brig cell on a modern starship, a barred steel door seen from outside, a narrow bare bunk inside, one harsh overhead lamp, matte dark grey faceted panels, empty, no people, no text.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/recycler-working.webp",
   "seed": 901,
   "width": 1536,
@@ -4730,17 +4719,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/things/prey-raider.webp",
-  "seed": 3903,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction, a lean dark raider spaceship seen from the side against a starfield, angular patched hull of mismatched plates in matte grey and rust, no lights showing, a few stubby grappling arms along the belly, menacing and silent. No markings. No text, no lettering, no signs, no weapons pointing.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/things/prey-distress.webp",
   "seed": 3904,
   "width": 1536,
@@ -4914,6 +4892,28 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic scene of a pirate hideout dock inside a hollowed asteroid, ragged rough-cut rock walls bolted with scrap steel plates, a battered patched small spacecraft with mismatched hull panels and scorch marks held in a jury-rigged cradle of chains and welded beams, crooked cranes, oil-stained floor, piles of stolen cargo crates under torn tarps, a few hard-looking crew in patched coats hauling crates, bare bulbs and red work lamps, sparks from a welder, grime and smoke, dangerous and rough, no lettering, no weapons",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-raider.webp",
+  "seed": 3953,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a ragged pirate raider spacecraft against a starfield, angular wedge-shaped hull built from scavenged mismatched armour slabs in scorched black, dull orange and faded teal, jagged irregular silhouette with spikes and bent fins, exposed girders and glowing patched engine cores of different sizes bolted on the back, long mechanical grappling claws folded under the front, soot streaks and burn scars, one dim red lamp, brutal and menacing, clearly a spaceship not a boat, no markings, no text, no lettering, no weapons pointing",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/brig.webp",
+  "seed": 3952,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a rough makeshift brig cell on a pirate-worn starship, a heavy barred door of crudely welded steel seen from outside, scratched and rust-streaked, dented plates with mismatched bolts, a bare stained bunk with a thin blanket inside, a single flickering bulb on exposed wires casting hard shadows, grimy floor, scratch marks tallied on the wall without letters, chains hanging, damp and cold, empty, no people, no text",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
