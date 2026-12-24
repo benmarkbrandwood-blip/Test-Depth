@@ -2,6 +2,8 @@
 
 **Audit 2026-12-24:** pictures made since: the twelve-panel intro (`images/intro/`, `tools/pictures/record_intro.py`), the voyage fold-in and fold-out and the scanner room (`tools/pictures/t4_prompts.json`). `tools/pictures/record.py new DEST SUFFIX SEED PROMPT` files a picture (the suffix is the saved filename tail without `.webp`) and `tools/pictures/to_game.py` ships it to `game/art/pic/` with `pictures.json` (387 records). Z-Image Turbo at 1536x864, 8 steps; the day's allowance rule below is unchanged. Pictures that look like the sea are discarded.
 
+**Audit 2026-12-24 (later):** markets and docks now differ by faction: `images/places/market-<faction>.webp` and `dock-<faction>.webp` for the seven factions (brokers, guild, consortium, union, syndicates, choir, haldmark), shipped by `tools/pictures/to_game.py` and chosen in `ui/pages.gd` (`_place_picture`) by who holds the port, with the plain `market` and `dock` as the fallback. Broken-equipment pictures: `events/scanner-broken`, `events/dispenser-broken`. `pictures.json` has 403 records.
+
 **Librarian type:** skill
 
 ## What one day allows

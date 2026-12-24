@@ -1,5 +1,7 @@
 # Jobs, careers and trade (draft)
 
+**Audit 2026-12-24 (later):** robbing merchants (boarding a disabled freighter, courier or liner) now pays by ship kind and counts as a deed against the lane's owner; raiders pay a bounty. A piracy career as such, and pirate-hunt bounty jobs, are still not built (`plan-g38-piracy.md`). The rest of this draft is as written.
+
 **Librarian type:** plan
 **Status:** DRAFT, 2026-12-13. Nothing here is playtested. Builds on `Test Depth  Economy, Jobs and Money (v0.2).md` ("doc 03", left intact) and `design-findings-v0.3.md` §4. Where this differs from doc 03, this is the newer proposal.
 

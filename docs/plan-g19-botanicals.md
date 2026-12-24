@@ -2,6 +2,8 @@
 
 **Audit 2026-12-24:** still accurate. B5, the pictures of finds, is not made. Related and newer: the scanner and prizes (`plan-g36-scanner.md`, `plan-g38-piracy.md`) share the Signals Room. (Earlier audit: 2026-12-20:** B1 to B4 done (the botanist bot and its results are below). B5, the pictures of finds, is not made.)
 
+**Audit 2026-12-24 (later):** rechecked: still accurate. B5, the pictures of finds, is not made.
+
 **Librarian type:** plan
 **Status:** built (B1 to B3b, 2026-12-17: the expedition recipe, garden worlds, lab pod, tests and selling). Still to do: B4 the player-bot botanist and balance run, B5 pictures. Written 2026-12-17. Asked for by the operator on 2026-12-17: "botanicals can be a career; travelling to far off planets and collecting bio samples then selling for $$ to industrial tech type worlds."
 **Design reference:** `design-systems-expansion.md` rules B5 and B6, body L4 (garden world), L13 (research station), pod P3 (science lab), job J12 (biosample collection), the bio chain in section 6. This file is how to build it. Follows `staged_implementation.md`: one stage at a time, tests green, commit.

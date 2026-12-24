@@ -1,5 +1,7 @@
 # G18: pictures for everything (plan)
 
+**Audit 2026-12-24 (later):** since this plan: faction markets and docks and two broken-equipment pictures were added (see `skill-images.md`). The per-port system pictures here are unchanged.
+
 Asked for by the operator (2026-12-17): "making images for all the locations, jobs, events (ship etc), including botanicals". This is the working list for stage E10 of `docs/plan-g15-expansion.md`. How a picture is made and filed is in `docs/skill-images.md`. Nothing here changes the game's rules.
 
 ## 1. Rules for every picture

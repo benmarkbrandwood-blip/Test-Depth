@@ -1,5 +1,7 @@
 # G36: the long-range scanner (to-do T1)
 
+**Audit 2026-12-24 (later):** built as written. Added since: contacts can be raiders on fringe legs (they ambush as hunters; see `plan-g38-piracy.md`), a patrol warship comes at the highest notoriety, and the scanner can be mended in a bar as well as at a yard.
+
 **Librarian type:** plan
 **Status:** being built 2026-12-23. Numbers are my picks (suggested). T2 (pirates, loot, patrols), T3 (breakable scanner) and T4 (pictures) build on this and are not in it.
 

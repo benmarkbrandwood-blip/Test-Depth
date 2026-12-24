@@ -1,5 +1,7 @@
 # Rewording narration with the local model
 
+**Audit 2026-12-24 (later):** narration wordings are unchanged. Newer text (the scanner, crew matters, the encyclopedia, raiders) is authored in data files and chosen by code; none of it is model-worded.
+
 **Librarian type:** plan
 **Status:** live rewording rejected on test; wordings written ahead by the model are in, accepted by the operator, 2026-12-14. How to make more: `skill-alternate-wording.md`. Asked for by the operator ("tested and if successful put in").
 

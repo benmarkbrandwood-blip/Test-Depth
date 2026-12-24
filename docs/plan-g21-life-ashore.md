@@ -2,6 +2,8 @@
 
 **Audit 2026-12-24:** A1 to A3, B1 and B2 stand as built; M1, injuries and the medic, is still not built. Newer: lenders are now chosen by the Captain when cash runs short, with sales of stock or a pod where there is a yard (`plan-g37-lenders-and-last-call.md`), and small crew troubles and the Captain's words with the crew are in `plan-g39-crew.md`. (Earlier audit: 2026-12-20:** A1 to A3 and B1 built; B2 (the brawl) built as G22; M2 (death and new crew) built in `core/losses.gd`. M1, injuries and the medic, is not built.)
 
+**Audit 2026-12-24 (later):** rechecked: as the earlier audit line says. The bar now also mends the scanner, the array and the food dispenser for a price (`plan-g38-piracy.md`).
+
 **Librarian type:** plan
 **Status:** written 2026-12-20 from the operator's notes. A1 (money chart), A2 (pods on the Ship map), A3 (botanist start, results in `plan-g19-botanicals.md`) and B1 (the bar, with relic sites) are built; the rest is not. One stage at a time, each with tests, following `staged_implementation.md`.
 **Related:** `plan-g19-botanicals.md` (botanist balance), `design-systems-expansion.md` (venues, pod P2 medibay), `plan-g8-boarding.md` (the fight this reuses).

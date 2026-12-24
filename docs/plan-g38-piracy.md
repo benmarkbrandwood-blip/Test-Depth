@@ -1,5 +1,7 @@
 # G38: piracy, raiders and patrols (to-do T2, first part)
 
+**Audit 2026-12-24 (later):** this plan now has two parts: prizes (above), then raiders that attack, the patrol, the food dispenser and mending in a bar (the last section). Not built: pirate-hunt bounty jobs, a piracy career.
+
 **Librarian type:** plan
 **Status:** first part built 2026-12-24. Builds on `plan-g36-scanner.md`.
 

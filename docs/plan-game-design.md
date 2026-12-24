@@ -1,5 +1,7 @@
 # PLAN: Test Depth — Design Completion Plan (no code until Stage 8 sign-off)
 
+**Audit 2026-12-24 (later):** the staged design D0 to D8 stands. The game has since grown well beyond the slice it describes; CLAUDE.md section 2 lists what is built.
+
 **Librarian type:** plan
 **Status:** Stage D0/D1 drafted in `design-findings-v0.3.md`; D2/D3/D5 drafted in `design-draft-play-structure.md`; D6/D7 drafted in `design-draft-tech-and-budget.md`. Awaiting your sign-off on D0–D1, then answers to the new questions (findings §7, tech §6).
 **Started:** 2026-12-12

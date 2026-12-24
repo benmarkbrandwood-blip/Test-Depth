@@ -1,5 +1,7 @@
 # G15 E6: the other eleven systems, as data
 
+**Audit 2026-12-24 (later):** the fringe systems (the Scatter, Ashfall) are where raiders now lie in wait (`plan-g38-piracy.md`); their ports each have a market and a dock picture by faction.
+
 **Status:** started 2026-12-17. Part of `docs/plan-g15-expansion.md`. Follows the bot run (`docs/plan-g16-bot.md`), as the operator asked.
 
 ## 1. What this builds
