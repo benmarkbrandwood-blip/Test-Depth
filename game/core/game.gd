@@ -483,7 +483,7 @@ func _moves() -> Array:
 	for id in data.faults:
 		if faults[id].broken:
 			out.append({"type": "patch", "fault": id})
-		if port == data.rules.repair_port and (faults[id].broken or faults[id].patched):
+		if (faults[id].broken or faults[id].patched) and Faults.repair_cost(self, id) >= 0:
 			out.append({"type": "repair", "fault": id})
 	return out
 
@@ -671,7 +671,10 @@ func apply(action: Dictionary) -> String:
 		"patch":
 			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":
+			var at_yard: bool = port == data.rules.repair_port
 			why = Faults.repair(self, action.get("fault", "recycler"))
+			if why == "" and not at_yard:
+				Bar.after_repair(self, action.get("fault", "recycler"))
 		"accuse":
 			why = Verdict.accuse(self, action.get("person"))
 		"hire":

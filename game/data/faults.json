@@ -69,6 +69,9 @@
   "picture": {
    "broken": "events/array-broken",
    "patched": "events/array-patched"
+  },
+  "bar_repair": {
+   "cost": 280
   }
  },
  {
@@ -162,8 +165,46 @@
   },
   "events": {},
   "picture": {
-   "broken": "events/array-broken",
-   "patched": "events/array-patched"
+   "broken": "events/scanner-broken",
+   "patched": "events/scanner-broken"
+  },
+  "bar_repair": {
+   "cost": 300
+  }
+ },
+ {
+  "id": "dispenser",
+  "name": "Food dispenser",
+  "where": "mess",
+  "wear": 0,
+  "start_morale": 0,
+  "text": {
+   "omen": "The food dispenser jams on one tray, and the mess smells of scorched starch.",
+   "started": "The food dispenser has failed. Meals are being doled out by hand, and tempers are short.",
+   "patched": "The dispenser is patched with a bent spoon and tape. It will not last.",
+   "repaired": "The food dispenser is repaired.",
+   "sign": "Food dispenser: failed; rations are served by hand.",
+   "patch_failed": "The patch does not take."
+  },
+  "effects": {
+   "arrival_morale": -1,
+   "ration_trouble": 12
+  },
+  "patch": {
+   "cost": 90,
+   "journeys": 3,
+   "roll": 0
+  },
+  "repair": {
+   "cost": 300
+  },
+  "bar_repair": {
+   "cost": 240
+  },
+  "events": {},
+  "picture": {
+   "broken": "events/dispenser-broken",
+   "patched": "events/dispenser-broken"
   }
  }
 ]

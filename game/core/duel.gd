@@ -16,6 +16,8 @@ const DIRS := [[1, 0], [0, 1], [-1, 0], [0, -1]]
 static func start(game) -> void:
 	var at: Array = [game.rng.between("events", 2, 3), game.rng.between("events", -2, 2)]     # where the hunter is, from the ship
 	game.duel = {"turn": 0, "you": [0, 0], "face": [1, 0], "it": at, "its_face": [-1, 0], "heading": [-1, 0], "dist": 0, "crippled": 0}
+	if game.voyage.has("raider"):
+		game.duel["prey"] = "raider"          # beaten and boarded, it pays its bounty
 	_plan(game)
 	game.events.append({"kind": "duel"})
 
@@ -144,7 +146,7 @@ static func hold(game) -> String:
 static func _resolve(game, open: Array) -> void:
 	var duel: Dictionary = game.duel
 	var rules: Dictionary = game.data.rules.duel
-	if game.rng.between("events", 1, 100) <= rules.skill - Gifts.skill_less(game):      # it guesses well: catch the ship if it can, else keep out of reach
+	if game.rng.between("events", 1, 100) <= rules.skill - Gifts.skill_less(game) + (game.data.scanner.patrol_skill_more if Scanner.patrolled(game) else 0):      # it guesses well: catch the ship if it can, else keep out of reach
 		var caught := func(n): return side(_add(duel.it, duel.heading, n), duel.you, duel.face) != ""     # it comes out on us
 		var ours := func(n): return side(duel.you, _add(duel.it, duel.heading, n), duel.heading) != ""    # we are on it
 		var catching: Array = open.filter(func(n): return caught.call(n) and not ours.call(n))
@@ -157,7 +159,7 @@ static func _resolve(game, open: Array) -> void:
 	var ours: String = side(duel.you, duel.it, duel.its_face)       # where the ship came out, against the hunter
 	var theirs: String = side(duel.it, duel.you, duel.face)
 	if ours != "" and theirs == "":
-		if ours == "front":
+		if ours == "front" and not Scanner.patrolled(game):          # a patrol is shielded: it is disabled, not destroyed
 			game.events.append({"kind": "duel_destroyed"})
 			game.change_morale(1)
 			game.duel = {}
@@ -266,6 +268,8 @@ static func lose(game) -> void:
 	var rules: Dictionary = game.data.rules.dive
 	Money.pay(game, rules.found_cost + rules.found_days * (Money.wage(game) + Money.fuel(game, game.port)))
 	game.change_morale(-1)
+	if game.voyage.has("raider"):
+		Scanner.rob(game)
 	game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY
 	var to: String = game.voyage.to
 	var places: Array = game.data.systems[game.data.system_of(to)].ports.filter(func(p): return p != to and p != game.port)

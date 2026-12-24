@@ -104,6 +104,8 @@ func _init() -> void:
 		test_chord()
 		test_scanner()
 		test_matters()
+		test_bar_repairs()
+		test_raiders()
 		test_prizes()
 		test_scanner_life()
 		test_last_call()
@@ -1778,9 +1780,9 @@ func test_lent_pod() -> void:
 
 # Faults are records: what each does is read from data. The first four.
 func test_faults() -> void:
-	check(data.faults.keys() == ["recycler", "array", "harmonics", "fin", "scanner"], "five faults, the recycler first")
+	check(data.faults.keys() == ["recycler", "array", "harmonics", "fin", "scanner", "dispenser"], "six faults, the recycler first")
 	var game = fresh()
-	check(Faults.broken_ids(game).is_empty() and game.faults.size() == 5, "a sound ship to begin")
+	check(Faults.broken_ids(game).is_empty() and game.faults.size() == 6, "a sound ship to begin")
 	Faults.start(game, "array")
 	check(Faults.broken_ids(game) == ["array"] and game.events.back() == {"kind": "fault_started", "fault": "array"}, "the array strike starts")
 	check(Faults.blocks_job(game, data.jobs.j20) and not Faults.blocks_job(game, data.jobs.j01), "intercepts are refused, ordinary jobs are not")
@@ -1815,7 +1817,7 @@ func test_faults() -> void:
 	parsed["fault"] = parsed.faults.recycler
 	parsed.erase("faults")
 	var old: Dictionary = Save.from_text(JSON.stringify(parsed), data)
-	check(old.game != null and old.game.faults.size() == 5 and old.game.faults.recycler["in"] == parsed.fault["in"] and not old.game.faults.fin.broken, "an older save loads, the new faults sound")
+	check(old.game != null and old.game.faults.size() == 6 and old.game.faults.recycler["in"] == parsed.fault["in"] and not old.game.faults.fin.broken, "an older save loads, the new faults sound")
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [] , "typed orders name no fault that is not broken")
 	Faults.start(yard, "fin")
 	check(Reader.actions(yard, "repair", "fix the radiator fin") == [{"type": "repair", "fault": "fin"}], "typed orders name the fault")
@@ -3296,6 +3298,82 @@ func test_matters() -> void:
 	check(told or not Matters.open_of(unseen).has("kovac"), "an unfound trouble comes out in the crew's reports")
 	var calm = fresh(3)
 	check(calm.apply({"type": "calm_word", "post": "rauth"}) == "" and not calm.legal_actions().any(func(a): return a.type == "calm_word" and a.post == "rauth"), "a friendly word heads off trouble for a while")
+
+
+func test_bar_repairs() -> void:
+	var Faults = load("res://core/faults.gd")
+	var port := ""
+	for p in data.ports:
+		if data.ports[p].kind in data.bar.kinds and p != data.rules.repair_port:
+			port = p
+			break
+	check(port != "", "a port with a bar and no yard exists")
+	for id in ["scanner", "dispenser", "array"]:
+		var game = fresh(6)
+		game.chapter = _closed()
+		game.port = port
+		game.at = ""
+		game.voyage = {}
+		game.cash = 2000
+		Faults.start(game, id)
+		var repair := {"type": "repair", "fault": id}
+		check(repair in game.legal_actions(), "%s can be mended in a bar" % id)
+		check(Words.action(game, repair).contains(str(data.faults[id].bar_repair.cost)), "the bar's price is shown")
+		game.events = []
+		var cash: int = game.cash
+		check(game.apply(repair) == "" and not game.faults[id].broken and game.cash == cash - data.faults[id].bar_repair.cost, "%s mended for the bar's price" % id)
+		check(game.events.any(func(e): return e.kind == "bar_repair") and game.events.any(func(e): return e.kind in ["bar_lead", "bar_job", "bar_tip", "bar_relic", "bar_nothing"]), "the mechanic talks while mending")
+		check(Words.event(data, {"kind": "bar_repair", "fault": id}, 1) != "", "the talk is worded")
+	var no_bar = fresh(6)
+	no_bar.faults["recycler"] = {"broken": 1, "patched": 0, "in": 0}
+	check(not no_bar.legal_actions().any(func(a): return a.type == "repair"), "the recycler is a yard's job")
+	var galley = fresh(6)
+	Faults.start(galley, "dispenser")
+	check(Faults.total(galley, "ration_trouble") == 12, "a failed dispenser breeds ration trouble")
+
+
+func test_raiders() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var Gifts = load("res://core/gifts.gd")
+	var game = fresh(7)
+	game.chapter = _closed()
+	game.voyage = {"from": "haven", "to": "gutter", "left": 0, "arrive": 99}
+	var hits := 0
+	for left in 400:
+		game.voyage["left"] = left
+		hits += int(Scanner.ambush(game))
+	check(hits > 40 and hits < 120, "a raider waits on some fringe legs: %d of 400" % hits)
+	game.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
+	check(not Scanner.ambush(game), "not on the home lanes")
+	var faction: String = data.ports["kilnholm"].faction
+	var seen := 0
+	game.notoriety[faction] = 3
+	for left in 200:
+		game.voyage["left"] = left
+		seen += int(Scanner.patrol(game))
+	check(seen == 0, "a merely wary lane sends no warship")
+	game.notoriety[faction] = data.scanner.patrol_at
+	for left in 200:
+		game.voyage["left"] = left
+		seen += int(Scanner.patrol(game))
+	check(seen > 80, "a lane robbed too often sends a patrol: %d of 200" % seen)
+	var plain: int = Gifts.search_max(game)
+	game.voyage["patrol"] = 1
+	check(Gifts.search_max(game) == plain - data.scanner.patrol_search_less, "a patrol finds the ship sooner")
+	game.voyage.erase("patrol")
+	game.voyage["raider"] = 1
+	game.cargo = {"staples": 10}
+	game.cargo_cost = {"staples": 100}
+	game.cash = 1000
+	game.events = []
+	game.duel = {"turn": 0, "you": [0, 0], "face": [1, 0], "it": [3, 0], "its_face": [-1, 0], "heading": [-1, 0], "dist": 0, "crippled": 0}
+	game.voyage["arrive"] = game.watch + 20
+	game.voyage["to"] = "kilnholm"
+	load("res://core/duel.gd").lose(game)
+	var told: Array = game.events.filter(func(e): return e.kind == "raided")
+	check(told.size() == 1 and game.cargo.get("staples", 0) == 7 and game.cash < 1000, "a raider that wins takes a share of the hold and the strongbox")
+	check(Words.event(data, told[0], 1).contains("3"), "the robbery is told")
+	check(Words.event(data, {"kind": "raider"}, 1) != "" and Words.event(data, {"kind": "patrol"}, 1) != "", "raider and patrol are worded")
 
 
 func test_prizes() -> void:

@@ -5,6 +5,7 @@ extends RefCounted
 
 const Rng = preload("rng.gd")
 const Losses = preload("losses.gd")
+const Faults = preload("faults.gd")
 
 
 static func roll(game, salt: String, day: int) -> int:
@@ -62,7 +63,7 @@ static func settle(game) -> void:
 					game.events.append({"kind": "matter_festers", "post": post, "with": m.get("with", ""), "matter": m.kind})
 				else:
 					game.events.append({"kind": "matter_unease"})
-		if open.size() < cfg.max_open and roll(game, "new", d) <= cfg.daily_percent:
+		if open.size() < cfg.max_open and roll(game, "new", d) <= cfg.daily_percent + Faults.total(game, "ration_trouble"):
 			var calm: Dictionary = _writable(game, "calm")
 			var busy: Array = _involved(game)
 			var posts: Array = aboard(game).filter(func(p): return not p in busy and calm.get(p, 0) < d)

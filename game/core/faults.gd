@@ -96,14 +96,29 @@ static func patch(game, id: Variant) -> String:
 	return ""
 
 
+# Where a fault can be mended and for what: the yard mends all; some are also mended by a mechanic drinking in a bar.
+static func repair_cost(game, id: String) -> int:
+	var record: Dictionary = game.data.faults[id]
+	if game.port == game.data.rules.repair_port and game.voyage.is_empty():
+		return record.repair.cost
+	if record.has("bar_repair") and in_bar(game):
+		return record.bar_repair.cost
+	return -1
+
+
+static func in_bar(game) -> bool:
+	return game.voyage.is_empty() and game.at == "" and game.data.ports[game.port].kind in game.data.bar.kinds
+
+
 static func repair(game, id: Variant) -> String:
-	if game.port != game.data.rules.repair_port:
-		return "no one here can do that"
 	if not id is String or not game.data.faults.has(id) or not (game.faults[id].broken or game.faults[id].patched):
 		return "nothing needs repair"
+	var cost: int = repair_cost(game, id)
+	if cost < 0:
+		return "no one here can do that"
 	var record: Dictionary = game.data.faults[id]
 	game.faults[id] = blank()
-	Money.pay(game, record.repair.cost)
+	Money.pay(game, cost)
 	game.events.append(_event(record, "repaired", id))
 	return ""
 

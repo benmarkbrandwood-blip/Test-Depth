@@ -553,7 +553,7 @@ static func _sensors(ui, page: Node) -> bool:
 		_text(page, "Pickets of Haldmark are ahead, in real space.")
 	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and %d cr of power and rations, wears the rig, and mostly finds nothing. Waiting out the leg costs none of that." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
 	if Faults.has_effect(game, "scanner_out"):
-		_text(page, "The scanner is burned out. A yard must mend it.")
+		_text(page, "The scanner is burned out. A yard, or a good mechanic in a bar, can mend it.")
 	var row := _row(page)
 	if Scanner.can_scan(game):
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
@@ -893,7 +893,7 @@ static func _dock_picture(ui, page: Node) -> void:
 		var row := HBoxContainer.new()
 		page.add_child(row)
 		_picture(row, "ship-at/" + game.port, 220)
-		_picture(row, "places/dock", 220)
+		_picture(row, _place_picture(ui.data, "dock", game.port), 220)
 
 
 # When the job in hand falls due, and when it is lost.
@@ -1461,11 +1461,17 @@ static func _fare(game, to: String) -> int:
 	return game.data.days_between(game.port, to) * Jobs._day_cost(game, game.port) + Money.mooring(game, to)
 
 
+# The dock or market picture of the faction that holds the port; the plain one where there is none.
+static func _place_picture(data, kind: String, port: String) -> String:
+	var own: String = "places/%s-%s" % [kind, data.ports.get(port, {}).get("faction", "")]
+	return own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "places/" + kind
+
+
 static func _market(ui, page: Node) -> void:
 	var game = ui.game
 	if _busy(ui, page):
 		return
-	_picture(page, "places/market", 220)
+	_picture(page, _place_picture(ui.data, "market", game.port), 220)
 	if not Market.is_open(game):
 		_text(page, "No one here will trade with you.")
 		return
@@ -1523,6 +1529,9 @@ static func _bar(ui, page: Node) -> void:
 		_text(page, "A mercenary is looking for work: %s. %s Not the equal of your crew." % [offer.name, offer.about])
 		if game.cash >= ui.data.bar.merc_fee:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
+	for id in Bar.mendable(game):
+		_text(page, "%s: %s. Someone here would mend it, for a price." % [ui.data.faults[id].name, "BROKEN" if game.faults[id].broken else "patched, and will fail again"])
+		_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
 	_warrants(ui, page)
 	_traces(ui, page)
 	var sites: Array = game.heard.filter(func(id): return id.begins_with("relic:")).map(func(id): return Words.port(ui.data, id.trim_prefix("relic:")))
@@ -2210,7 +2219,6 @@ static func _matter(ui, page: Node, person: String) -> void:
 		var together := {"type": "bring_together", "post": key}
 		if together in legal:
 			_chip(ui, row, Words.action(game, together), together)
-		return
 	var row2 := _row(page)
 	for action in [{"type": "calm_word", "post": person}, {"type": "check_room", "post": person}]:
 		if action in legal:
@@ -2240,6 +2248,8 @@ static func _crew(ui, page: Node) -> void:
 		mood += " In a fight: %s." % data.fight.skill.names[Fight.rank_of(game, person)]
 	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
 	if person in game.gone:
+		if holder != "":
+			_matter(ui, page, person)       # a replacement holds the post and is the crew's to look after
 		_at_post(ui, page, person)
 		return
 	_matter(ui, page, person)

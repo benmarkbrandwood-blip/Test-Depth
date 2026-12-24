@@ -90,6 +90,8 @@ static func _life(game) -> void:
 			game.events.append({"kind": "scan_report", "who": who, "line": lines[roll(game, "line") * lines.size() / 101]})
 	if roll(game, "burn") <= cfg.burn_percent and not Faults.is_broken(game, "scanner"):
 		Faults.start(game, "scanner")
+	elif roll(game, "dispenser") <= cfg.dispenser_percent and not Faults.is_broken(game, "dispenser"):
+		Faults.start(game, "dispenser")
 
 
 static func blockaded(game) -> bool:
@@ -131,3 +133,34 @@ static func result(game) -> void:
 		game.events.append({"kind": "scan_contact", "ship": kind.id})
 		return
 	game.events.append({"kind": "scan_empty"})
+
+
+# A raider lies in wait on a fringe leg that has no hunter due.
+static func ambush(game) -> bool:
+	return fringe(game) and roll(game, "ambush") <= game.data.scanner.ambush_percent
+
+
+# Too much robbery of one faction's ships brings a small warship from that faction after the ship.
+static func patrol(game) -> bool:
+	var faction: String = game.data.ports[game.voyage.to].faction
+	return game.notoriety.get(faction, 0) >= game.data.scanner.patrol_at and roll(game, "patrol") <= game.data.scanner.patrol_percent
+
+
+static func patrolled(game) -> bool:
+	return game.voyage.has("patrol")
+
+
+# A raider wins: a share of the hold and the strongbox goes. Whatever the Captain carries for a job is left alone.
+static func rob(game) -> void:
+	var cfg: Dictionary = game.data.scanner.raid
+	var goods := {}
+	var held: Array = game.cargo.keys()
+	held.sort()
+	for good in held:
+		var take: int = game.cargo[good] * cfg.crates_percent / 100
+		if take > 0:
+			Market.remove(game, good, take)
+			goods[good] = take
+	var cash: int = maxi(0, game.cash) * cfg.cash_percent / 100
+	game.cash -= cash
+	game.events.append({"kind": "raided", "goods": goods, "cash": cash})

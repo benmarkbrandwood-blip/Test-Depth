@@ -17,6 +17,7 @@ const Choir = preload("choir.gd")
 const Chord = preload("chord.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
+const Scanner = preload("scanner.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -144,6 +145,13 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage.erase("hunter")
 			game.dive_in = 1
 		game.voyage["board"] = halfway
+	if not dark and not game.voyage.has("hunter") and not game.voyage.has("deep") and not game.voyage.has("board"):
+		if Scanner.patrol(game):                  # robbed too often: a warship comes
+			game.voyage["hunter"] = halfway
+			game.voyage["patrol"] = 1
+		elif Scanner.ambush(game):                # a raider in the fringe
+			game.voyage["hunter"] = halfway
+			game.voyage["raider"] = 1
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
 

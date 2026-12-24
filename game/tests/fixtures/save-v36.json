@@ -42,6 +42,11 @@
 			"in": 0,
 			"patched": 0
 		},
+		"dispenser": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
 		"fin": {
 			"broken": 0,
 			"in": 0,

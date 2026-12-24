@@ -24,7 +24,7 @@ static func start(game, intercept := false) -> void:
 		game.dive["got"] = 0
 		game.events.append({"kind": "deep"})
 	else:
-		game.events.append({"kind": "hunter"})
+		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else "hunter")})
 
 
 # The heat after each turn under, for the graph. Keys are "0", "1", ... in order.

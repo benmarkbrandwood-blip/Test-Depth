@@ -12,24 +12,24 @@
 - Smuggling can use it above and below subspace. Look at where else it fits in the careers (guide-careers.md).
 - Work it into the Moon tasks. (Mirror's gift already improves the dive scanner: the sweep is read from the first turn.)
 
-## T2. Piracy, pirates and patrols (first part built 2026-12-24: `plan-g38-piracy.md`; still to do: raiders attacking, pirate-hunt bounty jobs, a piracy career, a patrol warship)
+## T2. Piracy, pirates and patrols (built 2026-12-24: `plan-g38-piracy.md`, first and second parts: prizes, raiders that attack on fringe legs, a patrol warship at top notoriety. Still to do: pirate-hunt bounty jobs, a piracy career)
 - The player can board a disabled ship for cargo, money, or people held for ransom: a piracy career, or part time.
 - Boarding does not always mean a brawl; some ships try to duel.
 - Pirates operate from systems with asteroids (suggested: the Scatter, Ashfall). They attack as hunters do, but only in fringe or contested systems.
 - Some bounty jobs become pirate hunts, using the scanner method.
 - Too much piracy in one system or lane in a time makes hunters come, then a small patrolling warship: it seeks the player faster, and is harder to damage or destroy by jumping near.
 
-## T3. Ship life on long watches (first part built 2026-12-24, see the end of `plan-g38-piracy.md`: scanning costs, tiredness, a breakable scanner, remarks; still to do: food dispenser, EAR array, shift reports, repair via a bar)
+## T3. Ship life on long watches (built 2026-12-24, see `plan-g38-piracy.md`: scanning costs, tiredness, a breakable scanner, a food dispenser that breaks, the array already breakable, mending in a bar that points back to the plot. Still to do: shift reports as their own system)
 - Searching for ships costs sleep and food (avoidable by "wait until destination").
 - Crew interact, make shift reports.
 - Breakable equipment, with repair in port: the long-range scanner, the food dispenser, the EAR array. Repair brings the player to a port bar, which brings them back to the main plot.
 
-## T4. Pictures (first part built 2026-12-24: fold-in at the start of a dive, fold-out on a silent leg, the scanner room on the Signals panel, intro panel 12 redrawn; prompts in `tools/pictures/t4_prompts.json`. Still to do: broken equipment pictures, per-place docks, markets and bars)
+## T4. Pictures (first part built 2026-12-24: fold-in at the start of a dive, fold-out on a silent leg, the scanner room on the Signals panel, intro panel 12 redrawn; prompts in `tools/pictures/t4_prompts.json`. Second part 2026-12-24: pictures of the broken scanner and dispenser, and a market and a dock for each of the seven factions, chosen by who holds the port. Still to do: bar pictures by place, per-port pictures beyond the faction)
 - Entering and leaving subspace: space folding round the bow, the ship vanishing like a submarine going under. Shown whenever the ship changes subspace state.
 - Long-range scanner, and other broken equipment.
 - **One dock picture is used everywhere; the market and others are the same.** Assess which pictures should differ by place (bars, docks, markets, others) and make a consistent set for each place. Allowance is about 200 pictures a day; spread over days (`docs/skill-images.md`).
 
-## T5. Crew management (first part built 2026-12-24: `plan-g39-crew.md`; still to do: two-person settling, checking rooms to find matters early)
+## T5. Crew management (built 2026-12-24: `plan-g39-crew.md`, both parts: troubles begin hidden, rooms can be looked over, quarrels settled with both people together. Still to do: crew bringing troubles unprompted)
 - The Captain handles crew problems: someone takes more than their ration, keeps bunk lights on, skips cleaning a room or maintenance.
 - Confront one person, or talk to two together to settle it. Success raises morale and cuts low-morale ship troubles.
 - Problems show in crew reports, or sooner if the Captain checks rooms (door timing logs, food dispenser, bunk records). A gentle remark to a crew member in time heads it off, and an active Captain raises morale.

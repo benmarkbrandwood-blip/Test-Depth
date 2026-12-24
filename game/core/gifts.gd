@@ -11,7 +11,7 @@ static func heat_max(game) -> int:
 
 
 static func search_max(game) -> int:
-	return game.data.rules.dive.search_max + (game.data.chord.search_more if has(game, "warden") else 0)
+	return game.data.rules.dive.search_max + (game.data.chord.search_more if has(game, "warden") else 0) - (game.data.scanner.patrol_search_less if game.voyage.has("patrol") else 0)
 
 
 # How much less often a hunter guesses the ship's jump (Hollow: silence).

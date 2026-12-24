@@ -6,6 +6,7 @@ const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Fight = preload("fight.gd")
 const Moons = preload("moons.gd")
+const Faults = preload("faults.gd")
 
 
 static func here(game) -> bool:
@@ -162,3 +163,17 @@ static func _hear(game) -> void:
 		game.events.append({"kind": "bar_relic", "place": place})
 	else:
 		game.events.append({"kind": "bar_nothing"})
+
+
+# A mechanic who mends something over a drink talks while working, and the talk turns, if it can, to what is going on in the world.
+static func after_repair(game, fault: String) -> void:
+	game.events.append({"kind": "bar_repair", "fault": fault})
+	var leads: Array = game.data.bar.leads.filter(func(l): return l.get("needs", "") != "" and (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
+	if leads.is_empty():
+		_hear(game)
+	else:
+		game.events.append({"kind": "bar_lead", "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})
+
+
+static func mendable(game) -> Array:
+	return game.data.faults.keys().filter(func(id): return (game.faults[id].broken or game.faults[id].patched) and game.data.faults[id].has("bar_repair") and Faults.in_bar(game))

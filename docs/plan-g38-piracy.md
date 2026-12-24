@@ -14,3 +14,17 @@ Raiders that attack the ship like hunters; bounty jobs that become pirate hunts;
 
 ## T3, first part: ship life while scanning (2026-12-24)
 Searching now costs something (`data/scanner.json`): 15 cr of power and rations a scan; the third search in one leg tires the crew (morale -1); a scan has a 6% chance of burning out the rig, a new fault record `scanner` (patch 140 cr, repair 380 cr, in the Signals Room; broken, the scanner cannot be used); and 40% of scans bring a crew remark off the watch (lines from `data/life.json`, spoken by a crew member aboard). Waiting out the leg costs none of it. The golden save was rewritten for the added fault. Still to do for T3: the food dispenser and the EAR array as breakable equipment, crew shift reports as a system, and a repair that sends the Captain to a bar.
+
+## Second part (2026-12-24): raiders that attack, a patrol, a food dispenser, mending in a bar
+
+**Raiders (T2).** On a leg that starts or ends in a fringe system (`scanner.json` `fringe`), a departure that has no hunter due has an 18% chance (`ambush_percent`) of a raider. It is a hunter in every way: it comes at the halfway point as a silent-running search (`voyage.raider`, event `raider`), and if it finds the ship the jump duel follows. Beat it and board it and it pays its bounty (`duel.prey = "raider"`). Lose to it and the usual cost applies **and** the raiders strip a share of the hold (30% of each good) and of the strongbox (10%): `Scanner.rob`, event `raided`. The roll is a pure function of seed, leg and watch, so no random stream moves.
+
+**Patrol (T2).** Robbing merchants of one faction already adds to notoriety with it (a deed). At the highest notoriety (`patrol_at` 4) a departure to that faction's port has a 60% chance of a patrol warship instead of an ordinary hunter (`voyage.patrol`, event `patrol`): the dive's search limit is one lower (it finds the ship sooner), the duel's hunter guesses better (+20), and a ship that comes out in front of it is disabled, not destroyed.
+
+**Food dispenser (T3).** A new fault `dispenser` (the mess). Each scan has a 4% chance of breaking it. While broken it costs morale on each docking and raises the daily chance of a crew trouble by 12 points (`ration_trouble`). Patch 90 cr, yard repair 300 cr. It starts with no morale cost of its own, so the duel's "found" test is unchanged. The EAR array is the existing `array` fault.
+
+**Mending in a bar (T3).** The scanner, the array and the dispenser can also be mended in any port with a bar (`bar_repair` in `faults.json`, each a little cheaper than the yard: scanner 300 against 380, array 280 against 350, dispenser 240 against 300). The recycler, the fin and the harmonics stay yard jobs. A mechanic who mends something over a drink talks while working: `Bar.after_repair` gives a lead about the world (a story lead when one is told, else the ordinary bar talk). That sends the Captain back toward the main plot.
+
+**Not built:** pirate-hunt bounty jobs, a piracy career, shift reports as their own system, a raider that boards.
+
+Tests: `test_raiders`, `test_bar_repairs`, and the fault tests now count six faults.

@@ -332,7 +332,7 @@ static func action(game, a: Dictionary) -> String:
 		"patch":
 			return "Patch the %s (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].patch.cost]
 		"repair":
-			return "Repair the %s properly (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].repair.cost]
+			return "Repair the %s properly (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].repair.cost if game.port == data.rules.repair_port else data.faults[a.get("fault", "recycler")].bar_repair.cost]
 		"accuse":
 			return "Accuse %s (no going back)" % crew(data, a.person)
 		"hire":
@@ -626,6 +626,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "A prospector, well into the bottle: \"Things nobody made, at %s in %s. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
 		"bar_lead":
 			return "Someone at the bar says: %s" % e.text
+		"bar_repair":
+			return "Whoever mends the %s talks while they work." % data.faults[e.fault].name.to_lower()
 		"bar_nothing":
 			return "Much talk and nothing in it."
 		"wreck_lab":
@@ -883,6 +885,17 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The crew object: there is nothing to hide at %s, and a ship running silent for no reason draws attention. Hunters will take note." % port(data, e.to)
 		"hunter":
 			return "A hunter is overhead. Silent running."
+		"raider":
+			return data.scanner.texts.raider_dive
+		"patrol":
+			return data.scanner.texts.patrol_dive
+		"raided":
+			var parts: Array = []
+			for good in e.goods:
+				parts.append("%d %s" % [e.goods[good], data.goods[good].name.to_lower()])
+			if parts.is_empty():
+				return data.scanner.texts.raided_none % e.cash
+			return data.scanner.texts.raided % [", ".join(parts), e.cash]
 		"swept":
 			return "The sweep passes over you. Search %d, heat %d." % [e.search, e.heat]
 		"silence":
