@@ -96,7 +96,7 @@ The video model tracks a scene by **clear flat planes and distinct separate obje
 - **No air in space:** every building on an airless world or in open space is under a dome or inside a hull (`citadel`, `slag`, `cinder`).
 - **Camera:** for a spheroid or a body without planes, **do not rotate or pan; slowly zoom in with a small slow shift**. Rotating wheels with spokes: no rotation, move the camera.
 - Results 2026-12-25: tollhouse, verger, spindrift, umbra, slag and anvil arrivals were good; gutter (round rock), cinder (rough terrain) and crossing (stacked rings) were poor and were redrawn.
-- Ambient loops: render 97 frames and **boomerang** them (forward then reversed) to get 8 s that starts and ends on the still.
+- Ambient loops: render **193 frames, one direction only** (about 8 s). Never boomerang a clip with people in it: they visibly walk backward (operator, 2026-12-25). Boomerang is fine only for things with no walking (a plant swaying). Window scenery gets its own motion in the prompt (a car passing, a planet turning). The player should fade between plays rather than rewind.
 
 ## 9. Open tests
 - **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**

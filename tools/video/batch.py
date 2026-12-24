@@ -51,7 +51,7 @@ for pid in (want if sys.argv[1] == "arrivals" else []):
     print("made", out, flush=True)
 
 
-# ---- ambient loops (people move, camera locked): 97 frames then boomerang (forward + reversed) = about 8 s that starts and ends on the still
+# ---- ambient loops (people move, camera locked): 193 frames (about 8 s), played one way only: people never walk backward
 LOOPS = {
     "dock": "dock workers in yellow vests walk and carry crates, steam drifts from a pipe, lamps flicker slightly",
     "dock-guild": "a worker pushes a cart of green produce, a few people walk, lamps glow steadily",
@@ -62,9 +62,9 @@ LOOPS = {
     "market-union": "workers browse the stalls, a stallholder weighs goods, steam drifts from a pipe",
     "market-palengke-1": "hawkers call and wave, shoppers browse the stalls, paper lanterns sway slightly",
     "bar-transit": "people at the bar drink and talk quietly, a bartender wipes the counter, a ship drifts slowly outside the window",
-    "bar-city": "the bartender polishes a glass and pours a drink, guests chat quietly, city lights twinkle outside the window",
+    "bar-city": "the bartender polishes a glass and pours a drink, guests chat quietly, a flying car glides past the window, city lights twinkle",
     "bar-garden": "plants sway very slightly, a gardener sweeps the path, steam drifts",
-    "bar-watch": "the officers sit and talk, a planet turns very slowly outside the window",
+    "bar-watch": "the officers sit and talk, the planet outside the window turns slowly, its clouds drifting",
 }
 SHIPS = {
     "prey-freighter": "a huge cargo freighter", "prey-liner": "a long white passenger liner", "prey-raider": "a spiked scavenger raider ship",
@@ -85,10 +85,8 @@ if sys.argv[1] == "loops":
         pic = "%s/images/places/%s.webp" % (ROOT, name)
         if os.path.exists(out) or not os.path.exists(pic):
             continue
-        raw = out.replace(".mp4", "_fwd.mp4")
-        render(pic, "%s/loop_%s.png" % (KEYS, name), raw, 97,
-               "Static tripod shot, the camera does not move at all. Only the people and small things move: %s. Everything else stays fixed and sharp." % what)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-filter_complex", "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]", "-map", "[v]", out], check=True)
+        render(pic, "%s/loop_%s.png" % (KEYS, name), out, 193,
+               "Static tripod shot, the camera does not move at all. People walk forward and always face the way they walk. Only the people and small things move: %s. Everything else stays fixed and sharp." % what)
         print("made", out, flush=True)
 if sys.argv[1] == "ships":
     for name, what in SHIPS.items():
