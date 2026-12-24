@@ -4314,17 +4314,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/citadel.webp",
-  "seed": 4103,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Hyper realistic photograph of a domed capital city on a barren airless world seen from orbit: a huge transparent glass dome covering white towers, green terraces and a central domed hall, dome sealed to a rocky circular rim, a blue planet low in the frame, sharp focus, black sky, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/slag.webp",
   "seed": 4104,
   "width": 1536,
@@ -4344,6 +4333,17 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Hyper realistic photograph of a research outpost on a flat plain of dark red rock on an airless world: a low grey pressurised dome and two small flat-roofed modules joined by a straight corridor, level ground with a few scattered rocks, a huge red giant star low in the sky, sharp focus, black sky, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/citadel.webp",
+  "seed": 4121,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of an orbital capital city floating alone in space far above a planet: a wide flat circular steel platform with a clear glass dome over white towers, green terraces and a central domed hall, thrusters and docking arms under the platform, black space all around, a blue planet far below in the lower left corner, sharp focus, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {

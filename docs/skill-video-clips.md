@@ -92,6 +92,7 @@ The video model tracks a scene by **clear flat planes and distinct separate obje
 - **Prefer flat planes, straight edges and separate blocks** (market blocks and arms for a station; flat ground, not multifaceted terrain, for a surface place: `cinder`, `slag`).
 - **Irregular shapes track better than round ones:** an asteroid is a lumpy kidney or peanut with a flat ledge and a cliff face, not a ball.
 - **A cluster of similar objects helps**: the relation between several domes (`spindrift`) lets the model keep track; one lone detail-covered thing does not.
+- **Scale and perspective:** a city or station drawn on a planet's surface reads as half the planet's size. A place meant to float must be **small against the planet and clearly far above it** (empty black gap, planet in a corner), not sitting on its surface (`citadel` redrawn as a platform city in orbit).
 - **No air in space:** every building on an airless world or in open space is under a dome or inside a hull (`citadel`, `slag`, `cinder`).
 - **Camera:** for a spheroid or a body without planes, **do not rotate or pan; slowly zoom in with a small slow shift**. Rotating wheels with spokes: no rotation, move the camera.
 - Results 2026-12-25: tollhouse, verger, spindrift, umbra, slag and anvil arrivals were good; gutter (round rock), cinder (rough terrain) and crossing (stacked rings) were poor and were redrawn.
