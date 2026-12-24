@@ -4464,5 +4464,181 @@
   "shift": 3,
   "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship nose-first entering a tall narrow vertical tear of pale blue light in black space, the front third of the hull already gone into the tear and stretched thin, the rest of the hull lit amber along the command spar, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/scanner-broken.webp",
+  "seed": 3701,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a starship signals room, a long-range scanner console with a cracked dark screen, burnt black scorch marks on the panel, a loose cable trailing, a thin curl of smoke, dim amber emergency light, matte dark grey faceted panels, empty, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/dispenser-broken.webp",
+  "seed": 3702,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a starship mess room, a wall food dispenser with its hatch jammed half open, a tray of grey food spilled on the floor, a dark dead indicator panel, a bare table with a few plain trays, dim warm lamp, matte dark grey faceted panels, empty, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-brokers.webp",
+  "seed": 3711,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a lively free-port market inside a space station, mixed stalls under patched colourful plain awnings, crates and barrels from many worlds, traders bargaining, strings of warm lamps, steel girders overhead. Everything plain and unmarked: blank awnings, blank crates, blank barrels. No text, no lettering, no signs, no banners, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-guild.webp",
+  "seed": 3712,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a growers' market inside a space station, long tables heaped with fresh vegetables, fruit, grain sacks and seedling trays under green glass skylights, soft daylight, a few growers in plain work clothes. Everything plain and unmarked: blank crates, blank sacks. No text, no lettering, no signs, no banners, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-consortium.webp",
+  "seed": 3713,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a formal trading hall inside a space station, polished pale floor, tall columns, orderly counters with brass scales and neat stacks of sealed crates, clerks in grey suits, cool white light with gold accents. Everything plain and unmarked. No text, no lettering, no signs, no banners, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-union.webp",
+  "seed": 3714,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a rough workers' market inside a space station, ore sacks, tool racks, drums of coolant and stacks of machine parts on bare steel tables, miners and hauliers in dusty overalls, harsh white work lights, exposed pipes. Everything plain and unmarked. No text, no lettering, no signs, no banners, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-syndicates.webp",
+  "seed": 3715,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a cramped back-room market in a hidden space station, goods on blankets and under a tarpaulin, a few hooded figures in shadow, a single dim green lamp and some mismatched coloured bulbs, welded scrap walls. Everything plain and unmarked. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-choir.webp",
+  "seed": 3716,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a quiet austere market hall in a cold monastery station, a few plain wooden tables with bread, candles, wool cloth and small clay jars, pale grey stone-like walls, tall narrow windows with blue starlight, a couple of robed figures. Everything plain and unmarked. No text, no lettering, no signs, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-haldmark.webp",
+  "seed": 3717,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a regimented supply hall inside a military space station, rows of identical grey-green crates stacked in perfect lines, a long counter where ration packs are issued, a few uniformed quartermasters standing straight, cold flat light, bare steel walls. Everything plain and unmarked. No text, no lettering, no signs, no banners, no flags, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-brokers.webp",
+  "seed": 3721,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a busy free-port space station dock, a wide hangar bay with mismatched small spacecraft of many shapes, hanging lamps and string lights, cargo carts, dockhands in patchwork clothes, an open bay door showing stars. Everything plain and unmarked. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-guild.webp",
+  "seed": 3722,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a farming space station dock, a bright hangar bay with green glass roof panels, stacks of plain grain containers and crates of produce on loading pallets, a small spacecraft docked, a worker with a cart, soft daylight, an open bay door showing stars. Everything plain and unmarked. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-consortium.webp",
+  "seed": 3723,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a formal customs dock of a space station, a clean pale hangar with tall columns and gold trim, neat lines of sealed containers, officials in grey suits with tablets inspecting a docked spacecraft, cool white light, an open bay door showing stars. Everything plain and unmarked. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-union.webp",
+  "seed": 3724,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a rough mining station dock, a dusty hangar bay with ore haulers, heavy loaders, bulk ore hoppers and orange work lights, miners in dusty overalls at a distance, a large open bay door showing stars and a cratered rock. Everything plain and unmarked. No text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-syndicates.webp",
+  "seed": 3725,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a hidden smugglers' dock carved into rock, a low cavern bay lit by a few mismatched coloured lamps, a patched small spacecraft on rough blocks, scrap plates, crooked cranes, stacked unmarked crates under a tarpaulin, deep shadows. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-choir.webp",
+  "seed": 3726,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a quiet monastery station dock, a small pale grey stone-like landing bay with a single docked spacecraft, a few lanterns, tall narrow arched windows with blue starlight, two robed figures at a distance, still and austere. No text, no lettering, no signs, no symbols.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-haldmark.webp",
+  "seed": 3728,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a military space station dock, a vast grey-green hangar bay with several small angular armoured spacecraft with thruster pods parked in exact lines on the deck, gantries, blank armoured bulkheads, amber floodlights, an open bay door showing stars, no wheels, no vehicles, no people. Everything plain and unmarked. No text, no lettering, no signs, no flags.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

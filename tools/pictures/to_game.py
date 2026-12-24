@@ -11,7 +11,8 @@ for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "ev
     for path in sorted(glob.glob("images/%s/*.webp" % folder, root_dir=ROOT)):
         wanted["%s/%s" % (folder, os.path.basename(path)[:-5])] = (path, WIDE)
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
-for name in ["dock", "market", "brig", "wreck", "relay"]:
+FACTIONS = ["brokers", "guild", "consortium", "union", "syndicates", "choir", "haldmark"]
+for name in ["dock", "market", "brig", "wreck", "relay"] + ["%s-%s" % (kind, f) for kind in ["dock", "market"] for f in FACTIONS]:
     wanted["places/" + name] = ("images/places/%s.webp" % name, WIDE)
 for pod, file in {"cargo": "p1-cargo", "medibay": "p2-medibay", "lab": "p3-lab", "brig": "p4-brig", "antenna": "p5-antenna", "decryption": "p6-decryption",
                   "mining": "p7-mining", "void_liner": "p8-void-liner", "skimmer": "p9-skimmer", "berths": "p10-berths"}.items():
