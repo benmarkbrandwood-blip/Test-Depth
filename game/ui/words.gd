@@ -223,7 +223,7 @@ static func action(game, a: Dictionary) -> String:
 			return bar.venue_info(game).round % bar.price(game)
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
-			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
+			return "%s %s" % [holder(game, a.who), "is coming: leave behind" if coming else ": bring along"]
 		"take_warrant":
 			var job: Dictionary = Bounty.entry(game, a.warrant)
 			return {"": "Take the warrant: %s", "snatch": "Take the job: bring %s in", "mark": "Take the contract on %s"}[Bounty.kind(job)] % job.name
@@ -240,11 +240,11 @@ static func action(game, a: Dictionary) -> String:
 		"hire_merc":
 			return "Hire %s, mercenary (%d cr)" % [candidate(data, "rauth", a.who).name, data.bar.merc_fee]
 		"fight_move":
-			return "Move %s" % crew(data, game.fight.units[a.who].id)
+			return "Move %s" % holder(game, game.fight.units[a.who].id)
 		"fight_go":
 			return "Carry out the orders"
 		"fight_leave":
-			return "%s slips out by the door" % crew(data, game.fight.units[a.who].id).capitalize()
+			return "%s slips out by the door" % holder(game, game.fight.units[a.who].id).capitalize()
 		"salvage_lab":
 			return "Bring the wrecked ship's laboratory aboard"
 		"take_backing":
@@ -277,14 +277,14 @@ static func action(game, a: Dictionary) -> String:
 		"recall":
 			return "Take back %d days (%d left)" % [data.chord.recall_days, Gifts.recalls(game)]
 		"talk":
-			return (data.matters.texts.gentle_label if a.how == "gentle" else data.matters.texts.firm_label) % crew(data, a.post)
+			return (data.matters.texts.gentle_label if a.how == "gentle" else data.matters.texts.firm_label) % holder(game, a.post)
 		"calm_word":
-			return data.matters.texts.calm_label % crew(data, a.post)
+			return data.matters.texts.calm_label % holder(game, a.post)
 		"check_room":
-			return data.matters.texts.check_label % crew(data, a.post)
+			return data.matters.texts.check_label % holder(game, a.post)
 		"bring_together":
 			var pair: Dictionary = game.matters.get("open", {}).get(a.post, {})
-			return data.matters.texts.together_label % [crew(data, a.post), crew(data, pair.get("with", a.post))]
+			return data.matters.texts.together_label % [holder(game, a.post), holder(game, pair.get("with", a.post))]
 		"scan":
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
@@ -438,6 +438,16 @@ static func person(data, id: String) -> String:
 		if not c.is_empty():
 			return c.name.split(" ")[-1]
 	return id
+
+
+# Who holds each post now, as the screen last knew it; set from the game before text is made (events carry no game).
+static var hired_now: Dictionary = {}
+
+
+# A post's present holder by surname, for lines about now (matters, moods); old events keep the old name.
+static func now(data, post: String) -> String:
+	var id: String = hired_now.get(post, post)
+	return person(data, id if id != "" else post)
 
 
 # Who is at a post now, by surname.
@@ -748,18 +758,18 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.matters.texts.brought + _matter_line(data, e, "report")
 		"matter_festers":
 			if e.get("with", "") != "":
-				return data.matters.texts.festers_pair % [crew(data, e.post), crew(data, e.with)]
-			return data.matters.texts.festers % crew(data, e.post)
+				return data.matters.texts.festers_pair % [now(data, e.post), now(data, e.with)]
+			return data.matters.texts.festers % now(data, e.post)
 		"matter_unease":
 			return data.matters.texts.unease
 		"room_clear":
-			return data.matters.texts.clear % crew(data, e.post)
+			return data.matters.texts.clear % now(data, e.post)
 		"matter_settled":
 			return _matter_line(data, e, e.how)
 		"matter_failed":
 			return _matter_line(data, e, "fail_" + e.how)
 		"matter_calmed":
-			return data.matters.texts.calm % crew(data, e.post)
+			return data.matters.texts.calm % now(data, e.post)
 		"stalk_begin":
 			return data.scanner.texts.stalk
 		"contact_lost":
@@ -972,5 +982,5 @@ static func _plain(data, e: Dictionary) -> String:
 static func _matter_line(data, e: Dictionary, field: String) -> String:
 	var kind: Dictionary = Matters.kind_of_data(data, e.matter)
 	if kind.get("pair", false):
-		return kind[field] % [crew(data, e.post), crew(data, e.get("with", e.post))]
-	return kind[field] % crew(data, e.post)
+		return kind[field] % [now(data, e.post), now(data, e.get("with", e.post))]
+	return kind[field] % now(data, e.post)

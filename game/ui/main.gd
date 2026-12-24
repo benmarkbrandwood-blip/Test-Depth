@@ -187,8 +187,10 @@ func act(action: Dictionary) -> void:
 			fight_hit_at = Time.get_ticks_msec()
 		elif game.events.any(func(e): return e.kind == "fight_start"):
 			fight_hits = []
+		Words.hired_now = game.hired
 		sound.react(game.events)
-		comms.append_array(Comms.from_events(data, game.events))
+		for line in Comms.from_events(data, game.events):
+			comms.append(Words.watch(game.watch) + ": " + line)
 		for i in game.events.size():
 			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
 		for note in game.notes.slice(notes):
@@ -430,7 +432,7 @@ func speak(line: String) -> void:
 		return
 	draft = ""
 	var said: String = line.strip_edges().left(200)
-	var entry := {"you": said, "ship": ShipVoice.written(game, said)}
+	var entry := {"you": said, "ship": ShipVoice.written(game, said), "at": Words.watch(game.watch) if game.watch >= 0 else ""}
 	talk.append(entry)
 	if entry.ship != "" or not game.dive.is_empty():     # under, the model is not asked
 		if entry.ship == "":
@@ -517,6 +519,8 @@ func look_at(what: String, value: Variant) -> void:
 
 
 func refresh() -> void:
+	if game != null:
+		Words.hired_now = game.hired
 	if game != null and not tab in tabs():
 		tab = "Dock"
 	var page_was := find_child("Page", true, false) as ScrollContainer

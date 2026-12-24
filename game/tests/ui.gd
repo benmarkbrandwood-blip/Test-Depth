@@ -3,6 +3,7 @@ extends SceneTree
 
 const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
+const Words = preload("res://ui/words.gd")
 const Investigate = preload("res://core/investigate.gd")
 
 var checks := 0
@@ -1061,10 +1062,20 @@ func console() -> void:
 		var got: String = ui.talk.back().ship
 		check(got.begins_with(pair[2]) if pair[2] != "" else got in ui.data.ship_voice.open.plain, "%s -> %s" % [pair[0], got])
 		check(_on_screen(ui, "Captain: " + pair[0]) and _on_screen(ui, "Ship: " + got), "on screen")
+		check(ui.talk.back().at == Words.watch(ui.game.watch) and _on_screen(ui, "[" + ui.talk.back().at + "] Ship: "), "the console's lines carry a time")
 		scan(ui)
 	check(Save.to_text(ui.game) == before, "talk changes nothing")
 	ui.start(6)
 	check(ui.talk.is_empty(), "a new game, a fresh console")
+	ui.game.voyage = {}
+	ui.game.gone.append("rauth")                  # a replacement holds the post: buttons and pages name them
+	ui.game.hired["rauth"] = ui.data.replacements.rauth.candidates[0].id
+	var newcomer: String = ui.data.replacements.rauth.candidates[0].name
+	ui.refresh()
+	ui.look_at("tab", "Crew")
+	await process_frame
+	check(_on_screen(ui, newcomer.split(" ")[-1]) and not _on_screen(ui, "Rauth"), "the Crew tab names the replacement, not the one who left")
+	check(Words.now(ui.data, "rauth") == newcomer.split(" ")[-1], "lines about now use the replacement's name")
 
 
 func new_player() -> void:

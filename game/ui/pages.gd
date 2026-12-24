@@ -1115,8 +1115,9 @@ static func _console(ui, page: Node) -> void:
 	var recent: Array = ui.talk.slice(-8)
 	recent.reverse()                  # the newest stays in view, under the box
 	for entry in recent:
-		_text(page, "Captain: %s" % entry.you)
-		_text(page, "Ship: %s" % entry.ship, true)
+		var stamp: String = ("[%s] " % entry.at) if entry.get("at", "") != "" else ""
+		_text(page, "%sCaptain: %s" % [stamp, entry.you])
+		_text(page, "%sShip: %s" % [stamp, entry.ship], true)
 
 
 static func _notes(ui, page: Node) -> void:
@@ -1760,7 +1761,7 @@ static func _waking(ui, page: Node) -> void:
 	for id in now.get("voices", {}):
 		var holder: String = _holder(game, id)
 		if holder == id:
-			_text(page, now.voices[id] % Words.crew(ui.data, id))
+			_text(page, now.voices[id] % Words.holder(game, id))
 		elif holder != "":       # a newcomer does not speak of what only the first crew saw
 			_text(page, now.newcomers[id] % Words.candidate(ui.data, id, holder).name)
 	var row := _row(page)
@@ -2339,7 +2340,7 @@ static func _crew(ui, page: Node) -> void:
 			_text(page, data.shifts.head % [Words.holder(game, keeper), line])
 	var row := _row(page)
 	for person in data.crew:
-		_pick(ui, row, Words.crew(data, person), "person_pick", person)
+		_pick(ui, row, Words.holder(game, person), "person_pick", person)
 	if not game.mercs.is_empty():
 		_text(page, "Mercenaries aboard: %s." % ", ".join(game.mercs.map(func(m): return Losses.merc(data, m).name)))
 	var person: String = ui.person_pick
@@ -2355,7 +2356,11 @@ static func _crew(ui, page: Node) -> void:
 			mood += " %s holds the post." % Words.candidate(data, person, game.hired[person]).name
 	if not person in game.gone and data.fight.crew.has(person):
 		mood += " In a fight: %s." % data.fight.skill.names[Fight.rank_of(game, person)]
-	_text(head, "%s\n%s\n%s" % [data.crew[person].name, data.crew[person].role, mood], true)
+	var full: String = data.crew[person].name
+	if game.hired.get(person, "") != "":
+		full = Words.candidate(data, person, game.hired[person]).name
+		mood = Words.candidate(data, person, game.hired[person]).about
+	_text(head, "%s\n%s\n%s" % [full, data.crew[person].role, mood], true)
 	if person in game.gone:
 		if holder != "":
 			_matter(ui, page, person)       # a replacement holds the post and is the crew's to look after
@@ -2382,7 +2387,7 @@ static func _crew(ui, page: Node) -> void:
 		row = _row(page)
 		for other in data.crew:
 			if other != person:
-				_chip(ui, row, "What gives %s away?" % Words.crew(data, other), {"type": "ask_about", "person": person, "who": other})
+				_chip(ui, row, "What gives %s away?" % Words.holder(game, other), {"type": "ask_about", "person": person, "who": other})
 	var searches: Array = game.notes.filter(func(n): return n.type == "search" and n.person == person)
 	var shown: Array = ["lockers/closed"]
 	if not searches.is_empty():
@@ -2439,7 +2444,7 @@ static func _board(ui, page: Node) -> void:
 	_pick(ui, row, "Everything", "board_pick", "")
 	_pick(ui, row, "Reports", "board_pick", "reports")
 	for person in ui.data.crew:
-		_pick(ui, row, Words.crew(ui.data, person), "board_pick", person)
+		_pick(ui, row, Words.holder(game, person), "board_pick", person)
 	var shown := 0
 	for note in ui.game.notes:
 		if ui.board_pick == "reports" and note.type != "report":
