@@ -3978,17 +3978,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/things/prey-freighter.webp",
-  "seed": 3901,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction, a heavy slow bulk freighter spaceship seen from the side against a starfield, long boxy hull of stacked cargo containers in faded orange and grey, a small bridge at the front, running lights glowing warm, dusty and well used. Bare hull, blank containers, no markings. No text, no lettering, no signs, no weapons.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/things/prey-liner.webp",
   "seed": 3905,
   "width": 1536,
@@ -4344,6 +4333,17 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Hyper realistic photograph of an orbital capital city floating alone in space far above a planet: a wide flat circular steel platform with a clear glass dome over white towers, green terraces and a central domed hall, thrusters and docking arms under the platform, black space all around, a blue planet far below in the lower left corner, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-freighter.webp",
+  "seed": 4202,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, deep space, black starfield all around, nothing below or behind. A string of eight separate plain rectangular freight crates floating in a line, faded orange and grey, flat sides and sharp edges, each crate linked to the next by two thin taut steel cables, no wheels, no rails, no ground. At the front two small stocky yellow tug craft with glowing work lamps tow the line. The crates have no engines and no cockpit. Dusty, well used, seen from the side. No text, no lettering, no signs, no weapons.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
