@@ -50,6 +50,7 @@ tools/video/to_game.sh out.mp4 clips/
 ## 6. Shot types and what to expect
 | Shot | Recipe | Result so far |
 |---|---|---|
+| **Fold-out** (ship leaves the vortex nose first, fading in) | 5 composed keys (`compose_exit.py`), vortex on the left | **Works** (`c2_foldout`) |
 | **Fold-in** (ship into the vortex) | 5 composed keys, 145 frames, linked | **Works well** (`compose_fold.py`) |
 | **Ship turning** | 3 keys: two neighbouring angles and the stern, middle key 0.6, "rigid" prompt, 50 steps | **Works**; a small ripple remains (a light `tmix` blend helps) |
 | Ship drifting / engines | One key, strong motion words | Works; slow words give a still picture |
@@ -74,8 +75,11 @@ Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libth
 - Block-level offloading of the text encoder, `HF_HUB_OFFLINE`, and diffusers from source (see §2).
 - Asking for a colour in words alone ("less purple") (the key picture's colour decides).
 
+- **Arrival with only the place picture as the LAST key** (`d_arrive_haven`): the station was a melted, different wheel until the last frame snapped into the real one. **A key at the end does not hold the earlier frames; the first key is what holds the design.**
+- Gesture/arrival ideas that need the first key to be the true picture: for an arrival, render **first key = the place's still, camera drifting away, then reverse the clip with ffmpeg (`-vf reverse`)**, so it ends exactly on the still (test queued: `d2_haven`, `d2_kilnholm`).
+
 ## 9. Open tests
-- **Resolution:** upscale 2x on this computer (ffmpeg or a model) against rendering natively at 832x480.
+- **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**
 - Three-key gesture with a drawn middle pose; politician references; the parasite scene (shown at a distance and in shadow; try anyway).
 
 ## 10. Licence and credits
