@@ -12,14 +12,14 @@
 - Smuggling can use it above and below subspace. Look at where else it fits in the careers (guide-careers.md).
 - Work it into the Moon tasks. (Mirror's gift already improves the dive scanner: the sweep is read from the first turn.)
 
-## T2. Piracy, pirates and patrols (built 2026-12-24: `plan-g38-piracy.md`, first and second parts: prizes, raiders that attack on fringe legs, a patrol warship at top notoriety. Still to do: pirate-hunt bounty jobs, a piracy career)
+## T2. Piracy, pirates and patrols (built 2026-12-24: `plan-g38-piracy.md`, first and second parts: prizes, raiders that attack on fringe legs, a patrol warship at top notoriety. Third part 2026-12-24, `plan-g40-playtest-fixes.md`: pirate-hunt jobs, a piracy career, raiders more common and certain on a first run. Still to do: raiders that board)
 - The player can board a disabled ship for cargo, money, or people held for ransom: a piracy career, or part time.
 - Boarding does not always mean a brawl; some ships try to duel.
 - Pirates operate from systems with asteroids (suggested: the Scatter, Ashfall). They attack as hunters do, but only in fringe or contested systems.
 - Some bounty jobs become pirate hunts, using the scanner method.
 - Too much piracy in one system or lane in a time makes hunters come, then a small patrolling warship: it seeks the player faster, and is harder to damage or destroy by jumping near.
 
-## T3. Ship life on long watches (built 2026-12-24, see `plan-g38-piracy.md`: scanning costs, tiredness, a breakable scanner, a food dispenser that breaks, the array already breakable, mending in a bar that points back to the plot. Still to do: shift reports as their own system)
+## T3. Ship life on long watches (built 2026-12-24, see `plan-g38-piracy.md`: scanning costs, tiredness, a breakable scanner, a food dispenser that breaks, the array already breakable, mending in a bar that points back to the plot. Shift reports on the Crew tab, `plan-g40-playtest-fixes.md`. Nothing left)
 - Searching for ships costs sleep and food (avoidable by "wait until destination").
 - Crew interact, make shift reports.
 - Breakable equipment, with repair in port: the long-range scanner, the food dispenser, the EAR array. Repair brings the player to a port bar, which brings them back to the main plot.

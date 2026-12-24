@@ -40,6 +40,7 @@ const Fight = preload("res://core/fight.gd")
 const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
+const Shifts = preload("res://core/shifts.gd")
 const Stations = preload("res://core/stations.gd")
 const Investigate = preload("res://core/investigate.gd")
 const MapView = preload("map_view.gd")
@@ -657,6 +658,8 @@ static func _career(ui, page: Node) -> void:
 			terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
 		if kind == "assassin":
 			terms.append("needs a mercenary aboard")
+		if kind == "piracy":
+			terms.append("boarded merchant ships pay a third more, and raiders let a ship pass that they take for their own; the lanes' owners will not forgive it")
 		if kind == "freelance":
 			_text(page, "Freelance: no money from Command and no loan to repay. Buy a pod when you can, and any of the lines of work above is still open to you.")
 		elif not terms.is_empty():
@@ -728,6 +731,8 @@ static func _port(ui, page: Node) -> void:
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
+		if offer.get("hunt", "") != "":
+			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.")
 		if offer.has("boarding"):
 			_text(page, "Halfway there, the Navigator jumps across the bow of %s, stopping its drive. No guns: the crew go over, and you choose what is done." % offer.boarding.target)
 		if offer.get("intercept", false):
@@ -894,6 +899,8 @@ static func _jobs(ui, page: Node) -> void:
 			lines.append("You are alongside the ship you stopped.")
 		else:
 			lines.append("Halfway there the Navigator jumps across the bow of %s. You choose what is done." % entry.boarding.target)
+	elif entry.get("hunt", "") != "":
+		lines.append("A raider has been boarded. Deliver the proof." if game.job.has("got") else "No raider boarded yet. Find one on the scanner, or let it find you.")
 	elif entry.get("intercept", false):
 		lines.append("Halfway there the ship goes under to wait for the messenger drone. Miss it and the job is lost." if not game.job.has("got") else "The drone's report is in hand.")
 	elif entry.has("decision"):
@@ -2266,6 +2273,11 @@ static func _matter(ui, page: Node, person: String) -> void:
 static func _crew(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
+	var keeper: String = Shifts.keeper(game)
+	if keeper != "":
+		_text(page, data.shifts.title, true)
+		for line in Shifts.lines(game):
+			_text(page, data.shifts.head % [Words.holder(game, keeper), line])
 	var row := _row(page)
 	for person in data.crew:
 		_pick(ui, row, Words.crew(data, person), "person_pick", person)

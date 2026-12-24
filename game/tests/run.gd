@@ -106,6 +106,7 @@ func _init() -> void:
 		test_matters()
 		test_bar_repairs()
 		test_raiders()
+		test_hunts_and_reports()
 		test_prizes()
 		test_scanner_life()
 		test_last_call()
@@ -173,7 +174,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 152, "152 jobs")
+	check(data.jobs.size() == 157, "157 jobs")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 24, "24 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -3388,6 +3389,76 @@ func test_raiders() -> void:
 	check(told.size() == 1 and game.cargo.get("staples", 0) == 7 and game.cash < 1000, "a raider that wins takes a share of the hold and the strongbox")
 	check(Words.event(data, told[0], 1).contains("3"), "the robbery is told")
 	check(Words.event(data, {"kind": "raider"}, 1) != "" and Words.event(data, {"kind": "patrol"}, 1) != "", "raider and patrol are worded")
+
+
+func test_hunts_and_reports() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var Shifts = load("res://core/shifts.gd")
+	var Career = load("res://core/career.gd")
+	var game = fresh(7)
+	game.chapter = _closed()
+	game.port = "tether"
+	game.matters["runs"] = {"the_scatter": 1}
+	check(Jobs.offers(game).any(func(o): return o.id == "j177"), "a pirate hunt is on offer in the Scatter")
+	game.job = {"id": "j177", "day": game.day(), "pay": 900, "scale": 100000}
+	game.voyage = {"from": "tether", "to": "skerry", "left": 0, "arrive": game.watch + 8}
+	check(Scanner.hunting(game), "with the hunt in hand the raiders are sought")
+	var hits := 0
+	for left in 300:
+		game.voyage["left"] = left
+		hits += int(Scanner.ambush(game))
+	check(hits > 140, "and come on most legs: %d of 300" % hits)
+	game.cash = 100
+	var got: Dictionary = Scanner.prize(game, "raider")
+	check(got.get("hunt", 0) == 1 and game.job.get("got", 0) == 1 and not Scanner.hunting(game), "boarding a raider counts for the hunt")
+	check(Words.event(data, {"kind": "prey_boarded", "ship": "raider", "cash": 450, "goods": {}, "hunt": 1}, 1).contains("450"), "and is told")
+	var before: int = game.cash
+	game.port = "tether"
+	Jobs.arrive(game_with(game, "skerry"))
+	check(game.job.is_empty() and game.cash > before, "delivered, the hunt is paid")
+	var empty = fresh(7)
+	empty.chapter = _closed()
+	empty.port = "tether"
+	empty.job = {"id": "j177", "day": empty.day(), "pay": 900, "scale": 100000}
+	var cash: int = empty.cash
+	Jobs.arrive(game_with(empty, "skerry"))
+	check(empty.job.is_empty() and empty.events.any(func(e): return e.kind == "hunt_empty") and empty.cash <= cash, "with no raider boarded there is no pay")
+	check(Words.event(data, {"kind": "hunt_empty"}, 1) != "", "and it is told")
+	# piracy pays more, and freelance asks for nothing
+	var pirate = fresh(8)
+	pirate.chapter = _closed()
+	pirate.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
+	var plain: Dictionary = Scanner.prize(pirate, "courier")
+	var other = fresh(8)
+	other.chapter = _closed()
+	other.career = {"id": "piracy", "owed": 0}
+	other.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
+	var more: Dictionary = Scanner.prize(other, "courier")
+	check(more.cash > plain.cash, "a pirate's prizes are worth more: %d against %d" % [more.cash, plain.cash])
+	var free = fresh(9)
+	free.chapter = _closed()
+	var cash0: int = free.cash
+	check(Career.can_take(free, "freelance") and Career.take(free, "freelance") == "" and free.cash == cash0 and free.career.id == "freelance" and free.career.owed == 0, "freelance takes nothing and owes nothing")
+	var ship = fresh(10)
+	ship.chapter = _closed()
+	check(Career.can_take(ship, "piracy") and Career.take(ship, "piracy") == "" and ship.career.id == "piracy", "piracy can be taken")
+	# shift reports
+	var crew = fresh(11)
+	check(Shifts.keeper(crew) != "" and not Shifts.lines(crew).is_empty(), "someone has the watch and says something")
+	crew.faults["dispenser"].broken = true
+	check(Shifts.lines(crew).has(data.faults["dispenser"].text.sign), "a broken thing is in the report")
+	var wake: Array = []
+	for w in 12:
+		crew.watch += 1
+		wake.append(Shifts.keeper(crew))
+	check(wake.any(func(k): return k != wake[0]), "the watch changes hands")
+	for line in Shifts.lines(crew):
+		check(not "slice" in line.to_lower(), "the report speaks as the ship would")
+
+
+func game_with(game, to: String):
+	game.voyage = {"from": game.port, "to": to, "left": 0, "arrive": game.watch}
+	return game
 
 
 func test_prizes() -> void:

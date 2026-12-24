@@ -1,0 +1,19 @@
+{
+ "hint_percent": 45,
+ "hints": {
+  "ration": "The stores are drawing down faster than the meal count explains.",
+  "lights": "A bunk light has burned all night, more than once.",
+  "cleaning": "A room has gone uncleaned for longer than the roster allows.",
+  "upkeep": "A maintenance round was signed off and nobody remembers doing it.",
+  "quarrel": "Two of the crew have stopped sharing a table."
+ },
+ "morale": {
+  "high": "Spirits are good. The watch is easy.",
+  "middle": "A quiet watch. Nobody is complaining.",
+  "low": "Tempers are short below decks. It is not a happy ship."
+ },
+ "thin": "The strongbox is thin. The next payday will pinch.",
+ "clear": "Nothing else to report.",
+ "head": "%s, on watch: \"%s\"",
+ "title": "Shift report"
+}

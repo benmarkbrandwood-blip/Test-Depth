@@ -1,7 +1,7 @@
 # G40: fixes from the operator's play-through, 2026-12-24
 
 **Librarian type:** plan
-**Status:** first batch built 2026-12-24 (below); the pirate hunts, piracy career and shift reports follow in the second part.
+**Status:** built 2026-12-24 in two parts (below).
 
 ## First batch (built)
 - **Signals tab.** The long-range scanner has its own tab, shown only while the ship is under way (`Pages.signals_on`). The Dock page keeps one line pointing to it.
@@ -12,3 +12,12 @@
 - **Freelance.** Command's offer gains a seventh choice: no money, no loan, nothing owed. A pod bought later still opens any line of work (`Career.KINDS` "freelance").
 - **Night out in the bar.** The existing night on the town (`treat`) is also a chip on the Bar page.
 - **Raiders.** The first run into the Scatter or Ashfall always meets a raider (recorded in `matters.runs`, no save change); after that 30% (was 18%). A ship the raiders know (kidnapping or killing for hire as a career, Syndicates notoriety 2, or notoriety 3 with any faction) meets one 4% of the time.
+
+## Second part (built): pirate hunts, a piracy career, shift reports
+- **Pirate-hunt jobs** (`"hunt": "raider"` in `data/jobs.json`, type "hunt", j177 to j181): a short job inside the Scatter or Ashfall (j179 is told only in a bar). While one is in hand and not done, `Scanner.hunting` is true: a raider ambush is 60% on every fringe leg whoever you are (`hunt_percent`), and raiders weigh 120 on the scanner (`hunt_weight`). Boarding a raider (`Scanner.prize`) marks the job `got` and says so; delivering the job then pays it, on top of the raider's own bounty. Arriving with no raider boarded closes the job with nothing paid (event `hunt_empty`).
+- **Piracy career** (`Career.KINDS` "piracy"): Command's list gains it, with 3000 cr at Easy or an advance of 2500 cr at the other settings. While it is the career, prizes from boarded ships are worth a third more (`piracy_percent` 133), and raiders let the ship pass (it counts as known to them). Robbing merchants is still a deed against the lane's owner.
+- **Shift reports** (`core/shifts.gd`, `data/shifts.json`): the Crew tab opens with the report of whoever has the watch now (it changes every watch, chosen by seed and watch). It lists broken equipment and any omen, a hint of a crew trouble not yet reported (45% on a given day, a pure function of seed and day), the mood, and a thin strongbox. It only reads; nothing is stored.
+- Tests: `test_hunts_and_reports`.
+
+## Still not built
+A raider that boards the ship; crew bringing troubles unprompted; bar pictures by place.

@@ -699,12 +699,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.faint % _ship_text(data, e.ship)
 		"prey_boarded":
 			var t: Dictionary = data.scanner.texts
+			if e.get("hunt", 0) == 1:
+				return data.scanner.texts.hunt_done % e.cash
 			if e.ship == "freighter" and not e.goods.is_empty():
 				var good_id: String = e.goods.keys()[0]
 				return t.prize_freighter % e.goods[good_id] + " (%s)" % good(data, good_id).to_lower()
 			if e.cash > 0:
 				return t["prize_" + e.ship] % e.cash
 			return t.prize_none
+		"hunt_empty":
+			return data.scanner.texts.hunt_empty
 		"scan_tired":
 			return data.scanner.texts.tired
 		"scan_report":

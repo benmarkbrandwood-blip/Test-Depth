@@ -234,7 +234,7 @@ static func overdue(game) -> void:
 			continue
 		while game.day() > debt.due:
 			debt["late"] = 1
-			debt.owed = _part(debt.owed, rules.late_percent)
+			debt.owed = maxi(debt.owed, _part(debt.owed, rules.late_percent))      # rounding must never wipe out a tiny debt
 			debt.due += rules.loan_days
 			var left: int = rules.collector_crates
 			for good in game.data.goods:

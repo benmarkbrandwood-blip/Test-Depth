@@ -49,22 +49,26 @@ static func fringe(game) -> bool:
 static func prize(game, prey: String) -> Dictionary:
 	var cfg: Dictionary = game.data.scanner.prizes.get(prey, {})
 	var out := {"ship": prey, "cash": 0, "goods": {}, "ransom": 0}
+	if prey == "raider" and hunting(game):
+		game.job["got"] = 1
+		out["hunt"] = 1
 	if cfg.is_empty():
 		return out
+	var more: int = game.data.scanner.piracy_percent if game.career.get("id", "") == "piracy" else 100
 	if cfg.has("crates"):
 		var goods: Array = game.data.goods.keys().filter(func(g): return game.data.goods[g].legal == "legal")
 		goods.sort()
 		var good: String = goods[game.rng.between("dice", 0, goods.size() - 1)]
-		var n: int = mini(game.rng.between("dice", cfg.crates[0], cfg.crates[1]), Market.space(game))
+		var n: int = mini(game.rng.between("dice", cfg.crates[0], cfg.crates[1]) * more / 100, Market.space(game))
 		if n > 0:
 			game.cargo[good] = game.cargo.get(good, 0) + n
 			game.cargo_cost[good] = game.cargo_cost.get(good, 0)
 			out.goods[good] = n
-	var cash: int = cfg.get("cash", 0) + cfg.get("ransom", 0)
+	var cash: int = (cfg.get("cash", 0) + cfg.get("ransom", 0)) * more / 100
 	if cash > 0:
 		game.cash += cash - Career.repay(game, cash)
 		out.cash = cash
-		out.ransom = cfg.get("ransom", 0)
+		out.ransom = cfg.get("ransom", 0) * more / 100
 	if cfg.has("morale"):
 		game.change_morale(cfg.morale)
 	if not cfg.has("bounty"):                           # a merchant robbed is a deed against whoever holds the lane
@@ -112,7 +116,7 @@ static func result(game) -> void:
 		var kinds: Array = []
 		var total := 0
 		for k in cfg.kinds:
-			var weight: int = cfg.raider_weight if k.id == "raider" and fringe(game) else k.weight
+			var weight: int = (cfg.hunt_weight if hunting(game) else cfg.raider_weight) if k.id == "raider" and fringe(game) else k.weight
 			if weight > 0:
 				kinds.append([k, weight])
 				total += weight
@@ -141,9 +145,16 @@ static func ambush(game) -> bool:
 	if not fringe(game):
 		return false
 	var cfg: Dictionary = game.data.scanner
+	if hunting(game):
+		return roll(game, "ambush") <= cfg.hunt_percent
 	if known_to_raiders(game):
 		return roll(game, "ambush") <= cfg.ambush_known_percent
 	return first_run(game) or roll(game, "ambush") <= cfg.ambush_percent
+
+
+# A pirate-hunt job in hand and not yet done: the raiders are sought, and come more often.
+static func hunting(game) -> bool:
+	return not game.job.is_empty() and game.data.jobs[game.job.id].get("hunt", "") == "raider" and not game.job.has("got")
 
 
 # Raiders let their own pass: those who work kidnapping or killing for hire, deal with the Syndicates, or are feared by any faction.

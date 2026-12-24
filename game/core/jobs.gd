@@ -218,7 +218,10 @@ static func arrive(game) -> void:
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
 		var late: int = maxi(0, game.day() - game.job.day - entry.days_allowed)
-		if entry.has("decision"):
+		if entry.get("hunt", "") != "" and not game.job.has("got"):      # no raider boarded: nothing to show for it
+			game.job = {}
+			game.events.append({"kind": "hunt_empty"})
+		elif entry.has("decision"):
 			game.deciding = {"late": late}
 			game.events.append({"kind": "decision", "job": entry.id})
 		else:
