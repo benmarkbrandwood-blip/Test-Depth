@@ -21,3 +21,8 @@
 
 ## Still not built
 A raider that boards the ship; crew bringing troubles unprompted; bar pictures by place.
+
+## Third part (built 2026-12-24, from the review): see `review-2026-12-24.md` and `todo-review-2026-12-24.md`
+- **Rooms to sit in** (`Bar.venue`, `data/bar.json` "venues", "venue_of"): every place has one. Bars stay where they were; monasteries have a **garden**, research stations a **watch room** with a great window, every other place a **cafe**. They share the bar's mechanics (rounds or gifts for rumours, jobs told only there, hiring, tracking and warrants, mending) with their own words, pictures and four extra leads each. The tab is still the Bar tab in the same place; only its label changes.
+- **Letter of marque** replaces the piracy career (`Scanner.lawful`). **Night out brawl** (`Bar.trouble`). **Raiders**: first run 85%, boarding 90% less 8 a fight survived.
+- Liaison reminders, mood lines and crew remarks widened and picked by hash.

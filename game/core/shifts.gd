@@ -31,7 +31,9 @@ static func lines(game) -> Array:
 		var m: Dictionary = open[post]
 		if not m.get("known", true) and m.has("kind") and cfg.hints.has(m.kind) and Matters.roll(game, "shift:" + str(post), game.day()) <= cfg.hint_percent:
 			out.append(cfg.hints[m.kind])
-	out.append(cfg.morale.high if game.morale >= 4 else (cfg.morale.middle if game.morale == 3 else cfg.morale.low))
+	var mood: Array = cfg.morale.high if game.morale >= 4 else (cfg.morale.middle if game.morale == 3 else cfg.morale.low)
+	var turn: int = game.day() * 4 + game.watch_of_day()
+	out.append(mood[Rng._fnv1a("%d:mood:%d" % [game.game_seed, turn]) % mood.size()])
 	if game.cash < Money.wage(game) * 3:
 		out.append(cfg.thin)
 	return out

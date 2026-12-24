@@ -40,6 +40,7 @@ const Fight = preload("res://core/fight.gd")
 const FightView = preload("res://ui/fight_view.gd")
 const Routes = preload("res://core/routes.gd")
 const Faults = preload("res://core/faults.gd")
+const Rng = preload("res://core/rng.gd")
 const Shifts = preload("res://core/shifts.gd")
 const Stations = preload("res://core/stations.gd")
 const Investigate = preload("res://core/investigate.gd")
@@ -628,6 +629,14 @@ static func brandt_calls(game, offers: Array) -> bool:
 	return offers.any(func(o): return commands(game.data, o)) or turn % 4 == 0
 
 
+# Which reminder: chosen from the seed and the turn, never the same one twice running.
+static func liaison_line(game, count: int) -> int:
+	var turn: int = game.day() / game.data.liaison.every
+	var pick: int = Rng._fnv1a("%d:liaison:%d" % [game.game_seed, turn]) % count
+	var before: int = Rng._fnv1a("%d:liaison:%d" % [game.game_seed, turn - 1]) % count
+	return (pick + 1) % count if pick == before else pick
+
+
 static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
 	var across := HBoxContainer.new()
 	page.add_child(across)
@@ -640,6 +649,17 @@ static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
 		_text(said, line)
 
 
+# Once the case against someone is strong, a reminder of where to name them.
+static func _case_pointer(ui, page: Node) -> void:
+	var game = ui.game
+	if game.verdict != "" or not Investigate.open(game):
+		return
+	for person in Verdict.accusable(game):
+		if Strength.support(game.notes, person).size() >= 3:
+			_text(page, "You could name the spy in the Officers' Mess.", true)
+			return
+
+
 # Command's one suggestion of a line of work, until it is taken.
 static func _career(ui, page: Node) -> void:
 	var game = ui.game
@@ -649,28 +669,33 @@ static func _career(ui, page: Node) -> void:
 	_liaison(ui, page, "face/brandt", ui.data.liaison.offer)
 	var given := Career.grant(game, "trade") > 0
 	_text(page, "Any one of these, with its backing. It stops you doing none of the others.")
-	for kind in Career.KINDS:
-		var terms := PackedStringArray()
-		if Career.grant(game, kind) > 0:
-			terms.append("%d cr toward it" % Career.grant(game, kind))
-		if Career.advance(game, kind) > 0:
-			terms.append("%d cr advanced" % Career.advance(game, kind))
-		if Career.POD.has(kind):
-			terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
-		if kind == "assassin":
-			terms.append("needs a mercenary aboard")
-		if kind == "piracy":
-			terms.append("boarded merchant ships pay a third more, and raiders let a ship pass that they take for their own; the lanes' owners will not forgive it")
-		if kind == "freelance":
-			_text(page, "Freelance: no money from Command and no loan to repay. Buy a pod when you can, and any of the lines of work above is still open to you.")
-		elif not terms.is_empty():
-			_text(page, "%s: %s." % [Career.name_of(ui.data, kind).capitalize(), ", ".join(terms)])
+	var groups := [["Trade and independence", ["trade", "freelance"]], ["Work that needs a fitted pod", ["bounty", "kidnap", "tracking"]],
+		["Work in the field", ["botany", "relics"]], ["Sworn and dark work", ["marque", "assassin"]]]
+	for group in groups:
+		_text(page, group[0], true)
+		for kind in group[1]:
+			var terms := PackedStringArray()
+			if Career.grant(game, kind) > 0:
+				terms.append("%d cr toward it" % Career.grant(game, kind))
+			if Career.advance(game, kind) > 0:
+				terms.append("%d cr advanced" % Career.advance(game, kind))
+			if Career.POD.has(kind):
+				terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
+			if kind == "assassin":
+				terms.append("needs a mercenary aboard")
+			if kind == "marque":
+				terms.append("Haldmark's letter makes ships of the Arc Concord and the Meridian Reaches lawful prizes: boarding one pays a third more, destroying one earns %d cr, and no lane takes it amiss. Everyone else's ships are not covered" % ui.data.scanner.marque_bounty)
+			if kind == "freelance":
+				_text(page, "Freelance: no money from Command and no loan to repay. Buy a pod when you can, and any of the lines of work is still open to you.")
+			elif not terms.is_empty():
+				_text(page, "%s: %s." % [Career.name_of(ui.data, kind).capitalize(), ", ".join(terms)])
 	if Career.advance(game, "bounty") > 0:
 		_text(page, "An advance has no interest and no date. It comes back out of %d%% of all you earn." % ui.data.rules.career.share)
 	var row := _row(page)
-	for kind in Career.KINDS:
-		if Career.can_take(game, kind):
-			_chip(ui, row, Words.action(game, {"type": "take_career", "career": kind}), {"type": "take_career", "career": kind})
+	for group in groups:
+		for kind in group[1]:
+			if Career.can_take(game, kind):
+				_chip(ui, row, Words.action(game, {"type": "take_career", "career": kind}), {"type": "take_career", "career": kind})
 
 
 static func _port(ui, page: Node) -> void:
@@ -712,17 +737,21 @@ static func _port(ui, page: Node) -> void:
 	_courier(ui, page)
 	_moons(ui, page)
 	_career(ui, page)
+	_case_pointer(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
 	if Comms.speaker(game) == 0 and Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
 		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
 	elif not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
-		_liaison(ui, page, "face/brandt-cover", [lines[game.day() / ui.data.liaison.every % lines.size()]])
+		_liaison(ui, page, "face/brandt-cover", [lines[liaison_line(game, lines.size())]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
 		_samples(ui, page)        # planetside from the dock too; the market has it as well
 	_text(page, "Jobs on offer", true)
-	offers.sort_custom(func(a, b): return commands(data, a) and not commands(data, b))      # Command's first
+	offers.sort_custom(func(a, b):      # Command's first, then by kind of work
+		if commands(data, a) != commands(data, b):
+			return commands(data, a)
+		return a.type < b.type if a.type != b.type else a.id < b.id)
 	if offers.is_empty():
 		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
 	for offer in offers:
@@ -733,7 +762,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
 		if offer.get("hunt", "") != "":
-			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.")
+			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.%s" % (" The scanner is burned out; mend it first, or the raiders will have to find you." if Faults.has_effect(game, "scanner_out") else ""))
 		if offer.has("boarding"):
 			_text(page, "Halfway there, the Navigator jumps across the bow of %s, stopping its drive. No guns: the crew go over, and you choose what is done." % offer.boarding.target)
 		if offer.get("intercept", false):
@@ -902,6 +931,8 @@ static func _jobs(ui, page: Node) -> void:
 			lines.append("Halfway there the Navigator jumps across the bow of %s. You choose what is done." % entry.boarding.target)
 	elif entry.get("hunt", "") != "":
 		lines.append("A raider has been boarded. Deliver the proof." if game.job.has("got") else "No raider boarded yet. Find one on the scanner, or let it find you.")
+		if not game.job.has("got") and Faults.has_effect(game, "scanner_out"):
+			lines.append("The scanner is burned out, so the hunt is harder: the raiders will have to find you. A yard, or a good mechanic in a bar, can mend it.")
 	elif entry.get("intercept", false):
 		lines.append("Halfway there the ship goes under to wait for the messenger drone. Miss it and the job is lost." if not game.job.has("got") else "The drone's report is in hand.")
 	elif entry.has("decision"):
@@ -1242,7 +1273,7 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	var who: String = data.crew[end.spy].name
 	if end.outcome in ["impounded", "killed", "fell"]:
 		_text(box, "THE VOYAGE IS OVER", true)
-		_text(box, {"impounded": "Ledger House was not paid. The ship is impounded at the quay, and the crew are put ashore with what they stand in.",
+		_text(box, {"impounded": "Quillon Bank was not paid. The ship is impounded at the quay, and the crew are put ashore with what they stand in.",
 			"fell": "You went down in a fight you could not win, and did not get up. The ship lies at the quay with no Captain.",
 			"killed": "You owed the wrong people for too long. They found you, and the ship lies at the quay with no Captain."}[end.outcome])
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
@@ -1570,13 +1601,14 @@ static func _market(ui, page: Node) -> void:
 # The bar: a round at a time, and the jobs heard of here.
 static func _bar(ui, page: Node) -> void:
 	var game = ui.game
-	_text(page, "The bar at %s" % Words.port(ui.data, game.port), true)
-	var look: String = ui.data.bar.styles.get(ui.data.ports[game.port].kind, "")
+	var venue: Dictionary = Bar.venue_info(game)
+	_text(page, venue.title % Words.port(ui.data, game.port), true)
+	var look: String = ui.data.bar.styles.get(ui.data.ports[game.port].kind, "") if Bar.venue(game) == "bar" else Bar.venue(game)
 	if look != "" and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % look):
 		_picture(page, "places/bar-" + look, 220)
-	_text(page, "A round buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels, so anyone looking for the ship may hear of it too.")
+	_text(page, venue.intro)
 	if Bar.can_drink(game):
-		_text(page, "Who drinks with you? Each one adds %d cr to a round, and stands beside you if trouble comes. You are always there." % ui.data.bar.round_each)
+		_text(page, venue.who % ui.data.bar.round_each)
 		var mates := _row(page)
 		for who in Bar.companions(game):
 			var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
@@ -2131,16 +2163,16 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "The bank", true)
 	var bank: Dictionary = rules.bank
 	if game.debts.has("bank"):
-		_text(page, "You owe Ledger House %d cr by day %d, paid from anywhere. The day after, it takes the ship." % [game.debts.bank.owed, game.debts.bank.due])
+		_text(page, "You owe Quillon Bank %d cr by day %d, paid from anywhere. The day after, it takes the ship." % [game.debts.bank.owed, game.debts.bank.due])
 		if trading and game.cash >= game.debts.bank.owed:
 			_chip(ui, _row(page), "Repay: leaves %d cr" % (game.cash - game.debts.bank.owed), {"type": "repay", "shark": "bank"})
 	else:
-		_text(page, "Ledger House lends %d cr against %d cr within %d days, paid from anywhere. An unpaid loan loses you the ship." % [bank.loan, Money.bank_repayment(game), bank.days])
+		_text(page, "Quillon Bank lends %d cr against %d cr within %d days, paid from anywhere. An unpaid loan loses you the ship." % [bank.loan, Money.bank_repayment(game), bank.days])
 		var why: String = Money.bank_refuses(game)
 		if why != "":
 			_text(page, "Not now: %s." % why)
 		elif trading:
-			_chip(ui, _row(page), "Borrow from Ledger House", {"type": "borrow", "shark": "bank"})
+			_chip(ui, _row(page), "Borrow from Quillon Bank", {"type": "borrow", "shark": "bank"})
 	if game.lab_deal.get("loan", 0) > 0:
 		_text(page, "Owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
 	if game.career.get("owed", 0) > 0:

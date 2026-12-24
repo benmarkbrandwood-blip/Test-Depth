@@ -636,7 +636,9 @@ func adrift() -> void:
 	await process_frame
 	check(ui.tabs().has("Bar") and _on_screen(ui, "The bar at Haven"), "Haven has a Bar tab")
 	ui.game.port = "sanctum"
-	check(not ui.tabs().has("Bar"), "the monastery has none")
+	ui.look_at("tab", "Bar")
+	await process_frame
+	check(ui.tabs().has("Bar") and _on_screen(ui, "The garden at") and ui.find_child("TabBar", true, false).text == "Garden", "the monastery has a garden, on the same tab")
 
 	ui.start(4)                                    # a fight: the map, a pick, a square, the orders carried out
 	ui.game.voyage = {}

@@ -11,7 +11,19 @@ const Rng = preload("rng.gd")
 
 
 static func here(game) -> bool:
-	return game.voyage.is_empty() and game.at == "" and game.data.ports[game.port].kind in game.data.bar.kinds
+	return game.voyage.is_empty() and game.at == "" and game.data.ports.has(game.port)
+
+
+# What the place has for the Captain to sit in: a bar, a garden at a monastery, a watch room at a research station, else a cafe.
+static func venue(game) -> String:
+	var kind: String = game.data.ports[game.port].kind
+	if kind in game.data.bar.kinds:
+		return "bar"
+	return game.data.bar.venue_of.get(kind, "cafe")
+
+
+static func venue_info(game) -> Dictionary:
+	return game.data.bar.venues[venue(game)]
 
 
 # Who may come along: every post that is filled.
@@ -73,7 +85,12 @@ static func muster(game) -> void:
 
 
 static func wanted(game) -> bool:
-	return not Money.shark_debts(game).is_empty() or game.notoriety.haldmark >= game.data.rules.notoriety_wary or Moons.pressure(game, "ambush")
+	return not Money.shark_debts(game).is_empty() or notorious(game) or Moons.pressure(game, "ambush")
+
+
+# Notoriety with any faction at the wary level: somebody remembers the ship.
+static func notorious(game) -> bool:
+	return game.notoriety.values().any(func(n): return n >= game.data.rules.notoriety_wary)
 
 
 static func can_drink(game) -> bool:
@@ -169,10 +186,15 @@ static func drink(game) -> String:
 	Money.pay(game, price(game))
 	game.visit["rounds"] = game.visit.get("rounds", 0) + 1
 	_hear(game)
-	if wanted(game) and game.roll() <= (2 if Moons.pressure(game, "ambush") else 1):      # talk travels, and somebody comes through the door
-		var foes: int = 1 + Money.shark_debts(game).size() + (2 if game.notoriety.haldmark >= game.data.rules.notoriety_wary else 0) + game.rng.between("events", 0, 2)
-		Fight.start(game, room(game), party(game), maxi(2, foes), "ambush")
+	trouble(game, party(game))
 	return ""
+
+
+# Talk travels, and somebody comes through the door: a brawl, when the ship is wanted for debt or known to a faction.
+static func trouble(game, with: Array) -> void:
+	if here(game) and wanted(game) and game.roll() <= (2 if Moons.pressure(game, "ambush") else 1):
+		var foes: int = 1 + Money.shark_debts(game).size() + (2 if notorious(game) else 0) + game.rng.between("events", 0, 2)
+		Fight.start(game, room(game), with, maxi(2, foes), "ambush")
 
 
 # What a bar fight costs: a badly hurt fighter is patched at the Captain's expense, and a beating costs the crew's heart.
@@ -207,10 +229,10 @@ static func _hear(game) -> void:
 		found["from"] = game.port
 		game.events.append(found)
 		return
-	var leads: Array = game.data.bar.leads.filter(func(l): return (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
+	var leads: Array = game.data.bar.leads.filter(func(l): return l.get("venue", venue(game)) == venue(game) and (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
 	var sites: Array = unfound(game)
 	if die <= 5 or die == 6 and sites.is_empty() and game.rng.between("events", 1, 2) == 1:
-		game.events.append({"kind": "bar_lead", "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})
+		game.events.append({"kind": "bar_lead", "where": venue(game), "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})
 	elif not sites.is_empty():
 		var place: String = sites[game.rng.between("events", 0, sites.size() - 1)]
 		game.heard.append("relic:" + place)
@@ -222,11 +244,11 @@ static func _hear(game) -> void:
 # A mechanic who mends something over a drink talks while working, and the talk turns, if it can, to what is going on in the world.
 static func after_repair(game, fault: String) -> void:
 	game.events.append({"kind": "bar_repair", "fault": fault})
-	var leads: Array = game.data.bar.leads.filter(func(l): return l.get("needs", "") != "" and (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
+	var leads: Array = game.data.bar.leads.filter(func(l): return l.get("venue", venue(game)) == venue(game) and l.get("needs", "") != "" and (game.lanes_open() or not l.get("needs_lanes", false)) and _told(game, l.get("needs", "")))
 	if leads.is_empty():
 		_hear(game)
 	else:
-		game.events.append({"kind": "bar_lead", "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})
+		game.events.append({"kind": "bar_lead", "where": venue(game), "text": leads[game.rng.between("events", 0, leads.size() - 1)].text})
 
 
 static func mendable(game) -> Array:

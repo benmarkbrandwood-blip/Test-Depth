@@ -4706,5 +4706,38 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a crowded transit bar at a busy space waystation, travellers with bags and spacers in mixed work clothes at small round tables, a long bar with bottles, a wide window onto a starfield and docked ships, cool blue light mixed with warm lamps. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-garden.webp",
+  "seed": 3811,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a quiet monastery garden inside a space habitat, stone paths between raised beds of pale moss, herbs and small trees under a high glass dome, a stone bench, a robed monk raking gravel in the distance, soft cold light, still and peaceful. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-watch.webp",
+  "seed": 3812,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a watch room at a space research station, a very wide curved viewing window filling one wall and showing a vast starfield and a distant pale planet, rows of low armchairs, a few researchers in lab coats sitting with tea and notebooks, dim blue room light, instruments on small tables. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-cafe.webp",
+  "seed": 3814,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small cafe in a space station concourse, a few round tables with cups and plates, a steaming coffee machine on a plain steel counter, a friendly owner in an apron, locals and travellers chatting, warm hanging lamps, plain bare metal walls with nothing hung on them. Everything plain and unmarked, blank walls, no menu boards, no screens. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

@@ -17,7 +17,7 @@ const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Expedition = preload("res://core/expedition.gd")
 
-const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Ledger House"}
+const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Quillon Bank"}
 
 
 # Where the crew would have the ship put right for good: the yard, and how far it is.
@@ -197,7 +197,8 @@ static func action(game, a: Dictionary) -> String:
 		"hunt":
 			return "Turn and hunt it"
 		"bar_round":
-			return "Buy a round (%d cr) and listen" % load("res://core/bar.gd").price(game)
+			var bar = load("res://core/bar.gd")
+			return bar.venue_info(game).round % bar.price(game)
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [crew(data, a.who), "is coming: leave behind" if coming else ": bring along"]
@@ -558,7 +559,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"fault_patch_failed":
 			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
 		"bank_warning":
-			return "Ledger House reminds you: %d cr by day %d, or it takes the ship." % [e.owed, e.due]
+			return "Quillon Bank reminds you: %d cr by day %d, or it takes the ship." % [e.owed, e.due]
 		"seized":
 			return "%s's people take %d cr off you, toward what you owe." % [shark(e.shark), e.cost]
 		"certified":
@@ -624,16 +625,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s is badly hurt. Patching up costs %d cr and two days." % [person(data, e.who).capitalize(), e.cost]
 		"bar_job":
 			var entry: Dictionary = data.jobs[e.job]
-			return "A quiet word over the second glass: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
+			return "A quiet word: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
 		"bar_tip":
 			var where: String = port(data, e.to)
 			if data.system_of(e.to) != data.system_of(e.from):
 				where += ", in %s" % data.systems[data.system_of(e.to)].name
 			return "A trader's tip: %s is %d cr a crate here and fetches %d cr at %s." % [data.goods[e.good].name.to_lower(), e.buy, e.sell, where]
 		"bar_relic":
-			return "A prospector, well into the bottle: \"Things nobody made, at %s in %s. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
+			return "A prospector, talkative: \"Things nobody made, at %s in %s. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
 		"bar_lead":
-			return "Someone at the bar says: %s" % e.text
+			return "Someone in %s says: %s" % [data.bar.venues[e.get("where", "bar")].said, e.text]
 		"bar_repair":
 			return "Whoever mends the %s talks while they work." % data.faults[e.fault].name.to_lower()
 		"bar_nothing":
@@ -711,6 +712,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.raiders_board
 		"raiders_beaten":
 			return data.scanner.texts.raiders_beaten % e.amount
+		"marque_bounty":
+			return "Command's letter covers it, and Haldmark pays %d cr for the ship you destroyed." % e.amount
 		"hunt_empty":
 			return data.scanner.texts.hunt_empty
 		"scan_tired":
@@ -939,7 +942,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"chapter":
 			return "Command: the agent is off your ship."
 		"ended":
-			return {"impounded": "The day has passed. Ledger House has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
+			return {"impounded": "The day has passed. Quillon Bank has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""
 
 

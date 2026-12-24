@@ -162,6 +162,10 @@ static func _resolve(game, open: Array) -> void:
 		if ours == "front" and not Scanner.patrolled(game):          # a patrol is shielded: it is disabled, not destroyed
 			game.events.append({"kind": "duel_destroyed"})
 			game.change_morale(1)
+			if Scanner.lawful(game):
+				var pay: int = game.data.scanner.marque_bounty
+				game.cash += pay - Career.repay(game, pay)
+				game.events.append({"kind": "marque_bounty", "amount": pay})
 			game.duel = {}
 		else:
 			duel.crippled = 1

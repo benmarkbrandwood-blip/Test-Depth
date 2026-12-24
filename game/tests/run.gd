@@ -107,6 +107,7 @@ func _init() -> void:
 		test_bar_repairs()
 		test_raiders()
 		test_hunts_and_reports()
+		test_wording()
 		test_prizes()
 		test_scanner_life()
 		test_last_call()
@@ -1482,7 +1483,7 @@ func test_bar() -> void:
 	game.debts = {}
 	game.port = "sanctum"
 	game.voyage = {}
-	check(not Bar.here(game) and game.apply({"type": "bar_round"}) != "", "no bar at the monastery")
+	check(Bar.here(game) and Bar.venue(game) == "garden", "a garden, not a bar, at the monastery")
 
 
 func test_relics() -> void:
@@ -3345,7 +3346,11 @@ func test_raiders() -> void:
 	game.chapter = _closed()
 	game.voyage = {"from": "haven", "to": "gutter", "left": 0, "arrive": 99}
 	var hits := 0
-	check(Scanner.first_run(game) and Scanner.ambush(game), "the first run into the Scatter always meets a raider")
+	var firsts := 0
+	for left in 100:
+		game.voyage["left"] = left
+		firsts += int(Scanner.ambush(game))
+	check(Scanner.first_run(game) and firsts > 80 and firsts < 100, "the first run into the Scatter very likely meets a raider: %d of 100" % firsts)
 	Scanner.note_run(game)
 	check(not Scanner.first_run(game), "and only the first")
 	for left in 400:
@@ -3401,7 +3406,9 @@ func test_raiders() -> void:
 	load("res://core/duel.gd").after(boarded, {"kind": "fight_end", "result": "won", "why": "raid", "hurt": "", "share": 100})
 	check(boarded.cash == 500 + data.scanner.raiders_spoil and boarded.events.any(func(e): return e.kind == "raiders_beaten"), "raiders who board and are beaten leave their spoil")
 	check(Words.event(data, {"kind": "raiders_board"}, 1) != "" and Words.event(data, {"kind": "raiders_beaten", "amount": 200}, 1).contains("200"), "and it is told")
-	check(Scanner.raiders_board(boarded), "a raider that wins always comes across")
+	check(Scanner.board_percent(boarded) == data.scanner.raiders_board_percent, "a raider is boldest against a crew that has not fought")
+	boarded.skill = {"rauth": 2, "teller": 3}
+	check(Scanner.board_percent(boarded) == data.scanner.raiders_board_percent - 5 * data.scanner.raiders_board_less, "and cooler against one that has")
 
 
 func test_hunts_and_reports() -> void:
@@ -3437,28 +3444,64 @@ func test_hunts_and_reports() -> void:
 	Jobs.arrive(game_with(empty, "skerry"))
 	check(empty.job.is_empty() and empty.events.any(func(e): return e.kind == "hunt_empty") and empty.cash <= cash, "with no raider boarded there is no pay")
 	check(Words.event(data, {"kind": "hunt_empty"}, 1) != "", "and it is told")
-	# piracy pays more, and freelance asks for nothing
+	# a letter of marque pays more against the opposition, and freelance asks for nothing
 	var pirate = fresh(8)
 	pirate.chapter = _closed()
-	pirate.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
+	var enemy: String = data.systems["vossens_gap"].ports[0]
+	pirate.voyage = {"from": "haven", "to": enemy, "left": 0, "arrive": 99}
 	var plain: Dictionary = Scanner.prize(pirate, "courier")
 	var other = fresh(8)
 	other.chapter = _closed()
-	other.career = {"id": "piracy", "owed": 0}
-	other.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
+	other.career = {"id": "marque", "owed": 0}
+	other.voyage = {"from": "haven", "to": enemy, "left": 0, "arrive": 99}
 	var more: Dictionary = Scanner.prize(other, "courier")
-	check(more.cash > plain.cash, "a pirate's prizes are worth more: %d against %d" % [more.cash, plain.cash])
+	check(more.cash > plain.cash, "a letter of marque makes prizes from the opposition worth more: %d against %d" % [more.cash, plain.cash])
 	var free = fresh(9)
 	free.chapter = _closed()
 	var cash0: int = free.cash
 	check(Career.can_take(free, "freelance") and Career.take(free, "freelance") == "" and free.cash == cash0 and free.career.id == "freelance" and free.career.owed == 0, "freelance takes nothing and owes nothing")
 	var ship = fresh(10)
 	ship.chapter = _closed()
-	check(Career.can_take(ship, "piracy") and Career.take(ship, "piracy") == "" and ship.career.id == "piracy", "piracy can be taken")
+	check(Career.can_take(ship, "marque") and Career.take(ship, "marque") == "" and ship.career.id == "marque", "piracy can be taken")
+	# rooms to sit in, and a night out that is noticed
+	for id in data.ports:
+		var here = fresh(1)
+		here.port = id
+		check(Bar.here(here) and data.bar.venues.has(Bar.venue(here)) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % (data.bar.styles.get(data.ports[id].kind, "") if Bar.venue(here) == "bar" else Bar.venue(here))), "every place has a room to sit in, with a picture: " + id)
+	var monk = fresh(1)
+	var lab = fresh(1)
+	for id in data.ports:
+		if data.ports[id].kind == "research station":
+			lab.port = id
+	check(Bar.venue(lab) == "watch" and data.ports[lab.port].kind == "research station", "a research station has a watch room")
+	for id in data.ports:
+		if data.ports[id].kind in ["monastery", "Cold Choir monastery"]:
+			monk.port = id
+	check(Bar.venue(monk) == "garden", "a monastery has a garden")
+	var brawls := 0
+	var quiet := 0
+	for s in range(1, 60):
+		var night = fresh(s)
+		night.chapter = _closed()
+		night.cash = 3000
+		night.morale = 3
+		night.debts = {"vell": {"owed": 500, "due": night.day() + 9}}
+		if night.legal_actions().has({"type": "treat"}) and night.apply({"type": "treat"}) == "":
+			brawls += int(not night.fight.is_empty())
+		var clean = fresh(s)
+		clean.chapter = _closed()
+		clean.cash = 3000
+		clean.morale = 3
+		if clean.legal_actions().has({"type": "treat"}) and clean.apply({"type": "treat"}) == "":
+			quiet += int(not clean.fight.is_empty())
+	check(brawls > 0 and quiet == 0, "a night out brings a brawl on a ship wanted for debt, and none on a clean one: %d and %d" % [brawls, quiet])
+	var famous = fresh(5)
+	famous.chapter = _closed()
+	famous.notoriety["guild"] = data.rules.notoriety_wary
+	check(Bar.wanted(famous), "notoriety with any faction makes the ship wanted")
 	# a trader's round
 	var trade = fresh(12)
 	trade.chapter = _closed()
-	var Bar = load("res://core/bar.gd")
 	var found := 0
 	for seed_n in range(1, 15):
 		var t = fresh(seed_n)
@@ -3488,6 +3531,34 @@ func test_hunts_and_reports() -> void:
 	check(wake.any(func(k): return k != wake[0]), "the watch changes hands")
 	for line in Shifts.lines(crew):
 		check(not "slice" in line.to_lower(), "the report speaks as the ship would")
+
+
+# No text the player can meet may use a seafaring word or speak of the making of the game (the screens are checked in tests/ui.gd;
+# this reads every string in the data, which reaches the lines no screen test visits).
+func test_wording() -> void:
+	var banned := RegEx.create_from_string("\\b(shore|ashore|offshore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|cutter\\w*|bosun|drydock|moor\\w*|anchor\\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy|slice|prototype|placeholder)\\b")
+	var skip := ["id", "words", "kinds", "styles", "name", "kind", "text_key", "type", "mooring", "from_port", "to_port"]
+	var dir := DirAccess.open("res://data")
+	var bad: Array = []
+	for file in dir.get_files():
+		if not file.ends_with(".json") or file in ["ports.json", "systems.json", "credits.json", "difficulty_table.json"]:
+			continue
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/" + file))
+		_scan_words(parsed, file, banned, skip, bad)
+	check(bad.is_empty(), "no seafaring or making-of words in any data text: %s" % [bad.slice(0, 8)])
+
+
+func _scan_words(node, path: String, banned: RegEx, skip: Array, bad: Array) -> void:
+	if node is String:
+		if banned.search(node.to_lower().replace("free ports", "free lanes")) != null:
+			bad.append("%s: %s" % [path, node.left(60)])
+	elif node is Dictionary:
+		for key in node:
+			if not key in skip:
+				_scan_words(node[key], path + "/" + str(key), banned, skip, bad)
+	elif node is Array:
+		for i in node.size():
+			_scan_words(node[i], path + "/%d" % i, banned, skip, bad)
 
 
 func game_with(game, to: String):

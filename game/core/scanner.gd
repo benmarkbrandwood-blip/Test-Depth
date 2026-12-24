@@ -54,7 +54,7 @@ static func prize(game, prey: String) -> Dictionary:
 		out["hunt"] = 1
 	if cfg.is_empty():
 		return out
-	var more: int = game.data.scanner.piracy_percent if game.career.get("id", "") == "piracy" else 100
+	var more: int = game.data.scanner.marque_percent if lawful(game) else 100
 	if cfg.has("crates"):
 		var goods: Array = game.data.goods.keys().filter(func(g): return game.data.goods[g].legal == "legal")
 		goods.sort()
@@ -71,7 +71,7 @@ static func prize(game, prey: String) -> Dictionary:
 		out.ransom = cfg.get("ransom", 0) * more / 100
 	if cfg.has("morale"):
 		game.change_morale(cfg.morale)
-	if not cfg.has("bounty"):                           # a merchant robbed is a deed against whoever holds the lane
+	if not cfg.has("bounty") and not lawful(game):      # a merchant robbed is a deed against whoever holds the lane, unless Command's letter covers it
 		game.change_standing({game.data.ports[game.voyage.to].faction: -1}, true)
 	return out
 
@@ -140,7 +140,7 @@ static func result(game) -> void:
 
 
 # A raider lies in wait on a fringe leg that has no hunter due.
-# The first run into a fringe system always meets one; after that it is likely, and rare for a ship the raiders know.
+# The first run into a fringe system very likely meets one; after that it is likely, and rare for a ship the raiders know.
 static func ambush(game) -> bool:
 	if not fringe(game):
 		return false
@@ -149,7 +149,18 @@ static func ambush(game) -> bool:
 		return roll(game, "ambush") <= cfg.hunt_percent
 	if known_to_raiders(game):
 		return roll(game, "ambush") <= cfg.ambush_known_percent
-	return first_run(game) or roll(game, "ambush") <= cfg.ambush_percent
+	return (first_run(game) and roll(game, "first") <= cfg.first_run_percent) or roll(game, "ambush") <= cfg.ambush_percent
+
+
+# Haldmark's letter of marque covers ships of the opposition: a leg that starts or ends in the lands of an enemy nation.
+static func lawful(game) -> bool:
+	if game.career.get("id", "") != "marque" or not game.voyage.has("to"):
+		return false
+	var data = game.data
+	for place in [game.voyage.to, game.voyage.get("from", game.voyage.to)]:
+		if data.ports.has(place) and data.systems[data.system_of(place)].sovereign in data.scanner.marque_sovereigns:
+			return true
+	return false
 
 
 # A pirate-hunt job in hand and not yet done: the raiders are sought, and come more often.
@@ -195,7 +206,16 @@ static func patrol(game) -> bool:
 
 # A raider that wins the duel always comes across the lock.
 static func raiders_board(game) -> bool:
-	return game.data.scanner.raiders_board_percent >= 100 or roll(game, "board") <= game.data.scanner.raiders_board_percent
+	return roll(game, "board") <= board_percent(game)
+
+
+# A raider is bolder against a crew that has never been in a fight; every fight the crew have lived through (up to six) cools it.
+static func board_percent(game) -> int:
+	var cfg: Dictionary = game.data.scanner
+	var fights := 0
+	for n in game.skill.values():
+		fights += n
+	return maxi(cfg.raiders_board_least, cfg.raiders_board_percent - cfg.raiders_board_less * mini(fights, 6))
 
 
 static func patrolled(game) -> bool:

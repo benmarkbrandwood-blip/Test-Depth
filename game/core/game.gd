@@ -565,6 +565,8 @@ func apply(action: Dictionary) -> String:
 			why = Money.rollover(self)
 		"treat":
 			why = Ship.treat(self)
+			if why == "":
+				Bar.trouble(self, Bar.companions(self).slice(0, 4))      # a night out is seen: the whole crew goes
 		"go_station":
 			why = Stations.go(self, action.get("station"))
 		"claim":

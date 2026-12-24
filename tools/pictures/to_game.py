@@ -12,7 +12,7 @@ for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "ev
         wanted["%s/%s" % (folder, os.path.basename(path)[:-5])] = (path, WIDE)
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 FACTIONS = ["brokers", "guild", "consortium", "union", "syndicates", "choir", "haldmark"]
-BARS = ["hall", "city", "den", "cellar", "farm", "transit"]
+BARS = ["hall", "city", "den", "cellar", "farm", "transit", "garden", "watch", "cafe"]
 for name in ["dock", "market", "brig", "wreck", "relay"] + ["bar-" + b for b in BARS] + ["%s-%s" % (kind, f) for kind in ["dock", "market"] for f in FACTIONS]:
     wanted["places/" + name] = ("images/places/%s.webp" % name, WIDE)
 for pod, file in {"cargo": "p1-cargo", "medibay": "p2-medibay", "lab": "p3-lab", "brig": "p4-brig", "antenna": "p5-antenna", "decryption": "p6-decryption",

@@ -8,9 +8,30 @@
   "quarrel": "Two of the crew have stopped sharing a table."
  },
  "morale": {
-  "high": "Spirits are good. The watch is easy.",
-  "middle": "A quiet watch. Nobody is complaining.",
-  "low": "Tempers are short below decks. It is not a happy ship."
+  "high": [
+   "Spirits are good. The watch is easy.",
+   "The watch is cheerful. Someone is whistling in the mess.",
+   "Good humour all round. The galley even has some left over.",
+   "The crew are easy with one another tonight.",
+   "A calm watch, and a contented ship.",
+   "People are sleeping well, and it shows."
+  ],
+  "middle": [
+   "A quiet watch. Nobody is complaining.",
+   "Nothing out of place. The ship hums along.",
+   "An ordinary watch. A few grumbles, nothing more.",
+   "The watch passes without incident.",
+   "Everyone is where they should be, doing what they should.",
+   "A plain, steady watch."
+  ],
+  "low": [
+   "Tempers are short below decks. It is not a happy ship.",
+   "The watch is sullen. People speak only when they must.",
+   "The mess was quiet at supper, and not the good kind of quiet.",
+   "Short words and long faces. The ship needs a lift.",
+   "Somebody slammed a hatch tonight. Nobody would say who.",
+   "The crew are tired and it shows. They want something to look forward to."
+  ]
  },
  "thin": "The strongbox is thin. The next payday will pinch.",
  "clear": "Nothing else to report.",

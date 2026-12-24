@@ -92,6 +92,54 @@
   {
    "text": "\"The warships have gone from Halden Gate. Everyone is saying it will not last.\"",
    "needs": "lifted"
+  },
+  {
+   "text": "\"The brothers keep a ledger of who comes to hide here. Ships that pay to have a passenger forgotten, a week at a time. Somebody pays more to find them.\"",
+   "venue": "garden"
+  },
+  {
+   "text": "\"A ship was here that never left its berth lights on. We were asked to say nothing. We say nothing, to you least of all, and yet.\"",
+   "venue": "garden"
+  },
+  {
+   "text": "\"The old ones say there are people who are very calm and very kind and have never once been sorry. Be careful whom you trust to be gentle.\"",
+   "venue": "garden"
+  },
+  {
+   "text": "\"Relics are carried through here for blessing, and sometimes for sale. Ask at the gate which houses have lost one.\"",
+   "venue": "garden"
+  },
+  {
+   "text": "\"We track a ship that comes into the lane from nowhere, stays three days, and goes out again. Someone paid us to log it, and then did not come back.\"",
+   "venue": "watch"
+  },
+  {
+   "text": "\"Our instruments read a patch of the lane that is wrong. Not empty. Wrong. Ships that cross it are never quite on time afterward.\"",
+   "venue": "watch"
+  },
+  {
+   "text": "\"A man was here asking after a certain captain, who owes somebody a great deal. He said the pay for the right information would be handsome.\"",
+   "venue": "watch"
+  },
+  {
+   "text": "\"If you want to follow a ship, do not follow its drive. Follow what it leaves behind. The lane remembers.\"",
+   "venue": "watch"
+  },
+  {
+   "text": "\"There is a woman at the next table who has been watching the dock all morning. She says she is waiting for someone worth a good deal to somebody.\"",
+   "venue": "cafe"
+  },
+  {
+   "text": "\"Mind the work that pays too well. The best-paid jobs are the ones where somebody will want you to forget you took them.\"",
+   "venue": "cafe"
+  },
+  {
+   "text": "\"Warrants come round again, you know. The same names, a few weeks later, with a little more on them.\"",
+   "venue": "cafe"
+  },
+  {
+   "text": "\"The owner here hears everything and says half of it. Buy a second round and ask about the lane.\"",
+   "venue": "cafe"
   }
  ],
  "merc_fee": 400,
@@ -151,5 +199,44 @@
   "ice moon station": "transit",
   "listening post": "transit"
  },
- "traveller_percent": 60
+ "traveller_percent": 60,
+ "venue_of": {
+  "Cold Choir monastery": "garden",
+  "monastery": "garden",
+  "research station": "watch"
+ },
+ "venues": {
+  "bar": {
+   "label": "Bar",
+   "title": "The bar at %s",
+   "intro": "A round buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels, so anyone looking for the ship may hear of it too.",
+   "who": "Who drinks with you? Each one adds %d cr to a round, and stands beside you if trouble comes. You are always there.",
+   "round": "Buy a round (%d cr) and listen",
+   "said": "the bar"
+  },
+  "garden": {
+   "label": "Garden",
+   "title": "The garden at %s",
+   "intro": "Gravel paths, beds of moss and a bench in the quiet. Somebody always has time to talk. A gift to the house buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels here too.",
+   "who": "Who walks with you? Each one adds %d cr to a gift, and stands beside you if trouble comes. You are always there.",
+   "round": "Make a gift to the house (%d cr) and listen",
+   "said": "the garden"
+  },
+  "watch": {
+   "label": "Watch room",
+   "title": "The watch room at %s",
+   "intro": "A long room with one great window onto the dark, where the off-shift researchers sit with their tea and their notebooks. They see a good deal and like to talk of it. A pot of tea buys an ear. Talk travels.",
+   "who": "Who sits with you? Each one adds %d cr to the pot, and stands beside you if trouble comes. You are always there.",
+   "round": "Stand a pot of tea (%d cr) and listen",
+   "said": "the watch room"
+  },
+  "cafe": {
+   "label": "Cafe",
+   "title": "The cafe at %s",
+   "intro": "Small tables, a loud coffee machine and the whole place's news. A round of coffee buys an ear. Talk travels.",
+   "who": "Who joins you? Each one adds %d cr to the round, and stands beside you if trouble comes. You are always there.",
+   "round": "Buy a round of coffee (%d cr) and listen",
+   "said": "the cafe"
+  }
+ }
 }

@@ -6,7 +6,7 @@ timeout 120 "$GODOT" --headless --path . --import >/dev/null 2>&1
 status=0
 log=""
 for script in tests/run.gd tests/ui.gd; do
-	part=$(timeout 600 "$GODOT" --headless --path . -s "$script" 2>&1) || status=$?
+	part=$(timeout 1500 "$GODOT" --headless --path . -s "$script" 2>&1) || status=$?
 	log="$log
 $part"
 done

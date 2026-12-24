@@ -2,6 +2,7 @@
 # The only state kept is what is being looked at. The page is rebuilt after every click.
 extends Control
 
+const Rng = preload("res://core/rng.gd")
 const GameData = preload("res://core/game_data.gd")
 const Game = preload("res://core/game.gd")
 const Save = preload("res://core/save.gd")
@@ -279,7 +280,11 @@ func remark() -> String:
 	var post: String = aboard[(day * 3 + game.game_seed % aboard.size()) % aboard.size()]
 	var who: String = Words.candidate(data, post, game.hired[post]).name if game.hired.has(post) else Words.crew(data, post)
 	var lines: Array = data.life.remarks
-	return "%s: \"%s\"" % [who, lines[(day / 2 + game.game_seed % lines.size()) % lines.size()]]
+	var pick: int = Rng._fnv1a("%d:remark:%d" % [game.game_seed, day]) % lines.size()
+	var before: int = Rng._fnv1a("%d:remark:%d" % [game.game_seed, day - 2]) % lines.size()
+	if pick == before:
+		pick = (pick + 1) % lines.size()
+	return "%s: \"%s\"" % [who, lines[pick]]
 
 
 func save_path(slot: int) -> String:
@@ -575,7 +580,7 @@ func refresh() -> void:
 	middle.add_child(tabs)
 	for name in tabs():
 		var button := Button.new()
-		button.text = name + (" *" if name == "Console" and comms.size() > comms_read and tab != "Console" else "")
+		button.text = (Bar.venue_info(game).label if name == "Bar" else name) + (" *" if name == "Console" and comms.size() > comms_read and tab != "Console" else "")
 		button.name = "Tab" + name
 		button.disabled = name == tab
 		button.pressed.connect(look_at.bind("tab", name))
