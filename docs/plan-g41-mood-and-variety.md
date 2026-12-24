@@ -11,7 +11,7 @@
 - [ ] A4. **Recurring clients (E).** A client who remembers: a job finished well can bring a follow-up from the same client with a different name and a better offer; a job failed or forfeited makes that client cold for a time.
 
 ## B. Room music (second)
-- [ ] B1. In the Bar tab the music follows the kind of room: bars the liveliest of the existing tracks, cafes lighter, gardens and watch rooms the calmest. Existing tracks first; any new track is asked about before it is made (`docs/skill-music.md`), and goes in `credits.json`.
+- [x] B1. In the Bar tab the music follows the kind of room: bars the liveliest of the existing tracks, cafes lighter, gardens and watch rooms the calmest. Existing tracks first; any new track is asked about before it is made (`docs/skill-music.md`), and goes in `credits.json`.
 
 ## C. The mood (third)
 - [ ] C1. **Writing.** Weary, plain noir narration for job briefs, bar leads and the crew's remarks: lone workers, clients who give no name, a bartender who has seen too much. No jargon, no sea words, nothing about the making of the game.

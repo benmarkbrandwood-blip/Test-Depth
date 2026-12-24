@@ -6,6 +6,10 @@ const DIR := "res://audio/"
 const FADE := 2.5          # seconds to cross from one track to the next
 const DUCK_DB := -9.0      # the bed sits lower under a short sound
 const Boarding = preload("res://core/boarding.gd")
+const Bar = preload("res://core/bar.gd")
+
+# The room in the Bar tab picks the mood: the bar is the liveliest, the cafe lighter, the garden and the watch room the calmest.
+const ROOMS := {"bar": "market", "cafe": "jobs", "garden": "crew_bed", "watch": "bridge_idle"}
 
 # What happened -> which short sound. Several events at once play the first one listed.
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",
@@ -95,6 +99,8 @@ static func mood_for(ui) -> String:
 	match ui.tab:
 		"Map":
 			return "warp_map"
+		"Bar":
+			return "risk" if trouble else ROOMS.get(Bar.venue(game), "jobs")
 		"Market":
 			return "risk" if trouble else "market"
 		"Jobs":

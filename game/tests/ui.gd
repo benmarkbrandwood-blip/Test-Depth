@@ -1011,6 +1011,13 @@ func music() -> void:
 	check(Music.mood_for(ui) == "warp_map", "the map has the map music")
 	ui.tab = "Market"
 	check(Music.mood_for(ui) == "market", "the market has the market music")
+	ui.game.voyage = {}
+	ui.game.port = "haven"
+	ui.tab = "Bar"
+	check(Music.mood_for(ui) == "market", "a bar has the lively music")
+	ui.game.port = "sanctum"
+	check(Music.mood_for(ui) == "crew_bed", "a garden has the calm music")
+	ui.game.port = "haven"
 	ui.tab = "Crew"
 	check(Music.mood_for(ui) == "crew_bed", "the crew pages are quiet")
 	ui.tab = "Ship"
