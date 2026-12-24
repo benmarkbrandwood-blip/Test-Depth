@@ -47,3 +47,6 @@ Where it plays: **A** before the intro (mood), **B** inside the intro, **C** at 
 
 ## Test notes (2026-12-24)
 First three clips made; results in `docs/skill-video.md`. Image to video keeps the ship's design; motion needs strong prompts. Clips are 2 to 3 seconds at 576x320, 77 to 130 seconds each, and fit the 8 GB card easily. Next: S6 from the real keyframe at a larger size, then S3 and S1 (V4), and cut the text encoder to a saved prompt file once the scene prompts are settled.
+
+## Shot rule (operator, 2026-12-24)
+A wide scene holds nearly still (slow or locked camera, small ambient motion). Big movement by a person is a cut to them, with many linking keyframes. One kind of motion per shot. Keyframes must be sharp and free of malformed people. Details and test results: `docs/skill-video.md`.
