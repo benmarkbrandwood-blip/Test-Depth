@@ -25,6 +25,12 @@
    "text": "a broad wake with many small lights in it"
   },
   {
+   "id": "distress",
+   "weight": 14,
+   "label": "a distress call",
+   "text": "a thin call repeating on the open band, asking for anyone at all"
+  },
+  {
    "id": "raider",
    "weight": 0,
    "label": "a raider",
@@ -54,7 +60,11 @@
   "raided": "The raiders strip the hold: %s, and %d cr from the strongbox.",
   "raiders_board": "The raiders have jammed the drive and are coming through the lock, blades out.",
   "raiders_beaten": "The raiders are thrown back out of the lock. What they brought aboard is yours: %d cr, and a good deal of heart for the crew.",
-  "raided_none": "The raiders find little worth taking, and %d cr from the strongbox."
+  "raided_none": "The raiders find little worth taking, and %d cr from the strongbox.",
+  "contact_distress": "The scope picks up %s. It will not go on repeating for long.",
+  "faint_distress": "A call, then silence: %s that was, and is gone.",
+  "distress_real": "You answer, and they are real: a small crew with a failing drive and a hold of good things. They press %d cr on you and a basket of fruit, and the whole crew of the little ship lines the rail to wave you off. Morale rises.",
+  "distress_trick": "You answer, and it is a lure. Lights come on in the dark, a hook finds the hull, and the raiders strip the hold before you can cast off. They leave you with a laugh."
  },
  "fringe": [
   "ashfall",
@@ -88,9 +98,15 @@
  "ambush_percent": 30,
  "ambush_known_percent": 4,
  "known_notoriety": 3,
- "known_careers": ["kidnap", "assassin"],
+ "known_careers": [
+  "kidnap",
+  "assassin"
+ ],
  "marque_percent": 133,
- "marque_sovereigns": ["Arc Concord", "Meridian Reaches"],
+ "marque_sovereigns": [
+  "Arc Concord",
+  "Meridian Reaches"
+ ],
  "marque_bounty": 300,
  "hunt_percent": 60,
  "raiders_board_percent": 90,
@@ -106,5 +122,7 @@
  "raid": {
   "crates_percent": 30,
   "cash_percent": 10
- }
+ },
+ "distress_real_percent": 60,
+ "distress_reward": 350
 }

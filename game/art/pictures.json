@@ -4739,5 +4739,71 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a small cafe in a space station concourse, a few round tables with cups and plates, a steaming coffee machine on a plain steel counter, a friendly owner in an apron, locals and travellers chatting, warm hanging lamps, plain bare metal walls with nothing hung on them. Everything plain and unmarked, blank walls, no menu boards, no screens. No weapons, no text, no lettering, no signs.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-freighter.webp",
+  "seed": 3901,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a heavy slow bulk freighter spaceship seen from the side against a starfield, long boxy hull of stacked cargo containers in faded orange and grey, a small bridge at the front, running lights glowing warm, dusty and well used. Bare hull, blank containers, no markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-liner.webp",
+  "seed": 3905,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a graceful passenger liner spaceship seen against a starfield, a slim white spindle hull with a wide slowly turning ring of lit windows around its middle, smooth curved surfaces, soft warm light, calm and elegant, nothing like a boat. Bare hull, no markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-raider.webp",
+  "seed": 3903,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a lean dark raider spaceship seen from the side against a starfield, angular patched hull of mismatched plates in matte grey and rust, no lights showing, a few stubby grappling arms along the belly, menacing and silent. No markings. No text, no lettering, no signs, no weapons pointing.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-distress.webp",
+  "seed": 3904,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small battered patched spaceship drifting alone in the dark with one beacon light blinking on its hull, a dented hull with one dim window, a thin trail of venting vapour, starfield behind, lonely and hopeful. No markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/handover.webp",
+  "seed": 3908,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene on a space station dock, a tired man with his wrists loosely tied in front of him stands beside a ship's captain, facing two officials in plain grey long coats with no badges or belts, a clerk holding a sealed pouch of payment, the airlock open behind them, steady warm light, a few onlookers. Everything plain and unmarked. No weapons, no holsters, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/kidnap-taking.webp",
+  "seed": 3907,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene in a dim service corridor of a space station at night, two figures in dark coats quietly guiding a third person with a cloth hood over their head toward a side hatch, pools of blue light on the floor, pipes along the walls, tense and silent. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

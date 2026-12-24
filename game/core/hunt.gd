@@ -38,6 +38,8 @@ static func stalk(game) -> String:
 		return "there is nothing to stalk"
 	var c: Dictionary = Scanner.contact(game)
 	Scanner._clear(game)
+	if c.kind == "distress":
+		return Scanner.answer(game)
 	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
 	var it: Array = [x, game.rng.between("events", -3, 3)]
 	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()

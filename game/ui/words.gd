@@ -16,6 +16,7 @@ const Faults = preload("res://core/faults.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Scanner = preload("res://core/scanner.gd")
 const Expedition = preload("res://core/expedition.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Quillon Bank"}
@@ -292,7 +293,7 @@ static func action(game, a: Dictionary) -> String:
 		"scan":
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
-			return "Go after the wake"
+			return "Answer the call" if Scanner.contact(game).get("kind", "") == "distress" else "Go after the wake"
 		"take_courier":
 			return "Take Command's package to Cantor"
 		"choir_say":
@@ -731,9 +732,13 @@ static func _plain(data, e: Dictionary) -> String:
 		"scan_picket":
 			return data.scanner.texts.picket
 		"scan_contact":
-			return data.scanner.texts.contact % _ship_text(data, e.ship)
+			return (data.scanner.texts.contact_distress if e.ship == "distress" else data.scanner.texts.contact) % _ship_text(data, e.ship)
 		"scan_faint":
-			return data.scanner.texts.faint % _ship_text(data, e.ship)
+			return (data.scanner.texts.faint_distress if e.ship == "distress" else data.scanner.texts.faint) % _ship_text(data, e.ship)
+		"distress_real":
+			return data.scanner.texts.distress_real % e.cash
+		"distress_trick":
+			return data.scanner.texts.distress_trick
 		"prey_boarded":
 			var t: Dictionary = data.scanner.texts
 			if e.get("hunt", 0) == 1:

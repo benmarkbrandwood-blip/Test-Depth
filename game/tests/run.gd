@@ -109,6 +109,7 @@ func _init() -> void:
 		test_hunts_and_reports()
 		test_job_names()
 		test_clients()
+		test_distress()
 		test_wording()
 		test_prizes()
 		test_scanner_life()
@@ -3430,6 +3431,32 @@ func test_job_names() -> void:
 	for id in data.jobs:
 		var entry: Dictionary = data.jobs[id]
 		check(data.linked(entry.from_port, entry.to_port) or data.system_of(entry.from_port) != data.system_of(entry.to_port), "a job can be flown: " + id)
+
+
+func test_distress() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var real := 0
+	var tricks := 0
+	for s in 80:
+		var game = fresh(s)
+		game.apply({"type": "travel", "to": "greenreach"})
+		game.cash = 1000
+		game.cargo = {data.goods.keys()[0]: 4}
+		game.cargo_cost = {data.goods.keys()[0]: 40}
+		game.voyage["contact_kind"] = "distress"
+		game.voyage["contact_until"] = game.watch + 3
+		game.voyage["contact_bearing"] = 90
+		check(Scanner.can_stalk(game) and Words.action(game, {"type": "stalk"}) == "Answer the call", "a call can be answered")
+		var before: int = game.cash
+		game.events = []
+		check(game.apply({"type": "stalk"}) == "" and game.hunt.is_empty(), "answering does not start a hunt")
+		if game.events.any(func(e): return e.kind == "distress_real"):
+			real += 1
+			check(game.cash == before + data.scanner.distress_reward, "real: paid")
+		else:
+			tricks += 1
+			check(game.events.any(func(e): return e.kind == "distress_trick") and game.events.any(func(e): return e.kind == "raided"), "a lure: the ship is robbed")
+	check(real > 30 and tricks > 15, "most calls are real, some are lures: %d, %d" % [real, tricks])
 
 
 func test_clients() -> void:

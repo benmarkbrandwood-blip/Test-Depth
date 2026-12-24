@@ -33,12 +33,12 @@
 ## F. More from the operator, 2026-12-24
 - [ ] F1. **Loose tongues.** A Captain carrying more than 15,000 cr is talked about in bars by crew who drink; sometimes a fake job is offered to lure the ship, and sometimes the ship is boarded and robbed. Numbers in data; a warning when wealth first passes the line; crew morale or a quiet hold lowers the chance.
 - [ ] F2. **Better equipment to buy:** a water recycler that does not break, a better scanner array, and other upgrades at the shipyard. Each replaces a fault-prone part.
-- [ ] F3. **Distress signals** met while scanning the lanes: sometimes a real call for help that pays or rewards (standing, morale, a gift); sometimes a trick, and the ship is boarded and robbed.
+- [x] F3. **Distress signals** met while scanning the lanes: sometimes a real call for help that pays or rewards (standing, morale, a gift); sometimes a trick, and the ship is boarded and robbed.
 - [x] F4. Vendor cries on the Market page and guides offering their services at docks (part of C1).
 
 ## G. More pictures, from the operator, 2026-12-24
-- [ ] G1. Prisoner and bounty handovers (the hand-over at the dock, the cell, the reward).
-- [ ] G2. Kidnapping scenes (the taking, the safe house, the delivery).
-- [ ] G3. More kinds of ship to capture or be assaulted by in the lanes: hauler, tanker, ferry, patrol cutter, raider skiff, salvage tug, relief ship, yacht of the rich.
+- [x] G1. Prisoner and bounty handovers (the hand-over at the dock, the cell, the reward).
+- [x] G2. Kidnapping scenes (the taking, the safe house, the delivery).
+- [~] G3 (freighter, liner, raider and distress ship done; tanker, ferry, patrol cutter, salvage tug and relief ship still to make). More kinds of ship to capture or be assaulted by in the lanes: hauler, tanker, ferry, patrol cutter, raider skiff, salvage tug, relief ship, yacht of the rich.
 - [ ] G4. Night and rain variants of dock, market and bars (see C4); a market of stalls and lanterns; guides and vendors.
 Each is made with the recipe in `docs/skill-images.md`, filed with `tools/pictures/record.py`, within about 200 runs a day.

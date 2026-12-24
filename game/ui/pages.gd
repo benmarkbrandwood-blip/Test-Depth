@@ -597,12 +597,14 @@ static func _signals(ui, page: Node) -> void:
 	_text(page, "SIGNALS ROOM: the long-range scanner", true)
 	_picture(page, "events/scanner-room", 220)
 	var c: Dictionary = Scanner.contact(game)
+	if not c.is_empty() and ResourceLoader.exists("res://art/pic/things/prey-%s.webp" % c.kind):
+		_picture(page, "things/prey-" + c.kind, 200)
 	var view := RadarView.new()
 	view.bearing = int(c.get("bearing", -1)) if not c.is_empty() else -1
 	view.picket = game.voyage.get("picket", 0) == 1
 	page.add_child(view)
 	if not c.is_empty():
-		_text(page, "A wake is on the scope. It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
+		_text(page, ("A call is on the open band." if c.kind == "distress" else "A wake is on the scope.") + " It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
 	elif view.picket:
 		_text(page, "Pickets of Haldmark are ahead, in real space.")
 	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and %d cr of power and rations, wears the rig, and mostly finds nothing. Waiting out the leg costs none of that." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
@@ -1775,6 +1777,8 @@ static func _warrant_in_hand(ui, page: Node) -> void:
 static func _prisoner_in_hand(ui, page: Node) -> void:
 	var game = ui.game
 	var w := Bounty.entry(game, game.prisoner.id)
+	if Bounty.kind(w) != "mark":
+		_picture(page, "events/kidnap-taking" if Bounty.kind(w) == "snatch" else "events/handover", 200)
 	if Bounty.kind(w) == "mark":
 		_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
 	else:

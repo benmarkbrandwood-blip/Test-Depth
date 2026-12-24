@@ -279,3 +279,29 @@ tracks:
       - "hard electronic war rhythm, throbbing sequenced bass, metallic hits, cat and mouse, sharp and tense"
       - "tight snare march with low booming drums, cold rising synth, closing in for the strike"
       - "frantic pulse, alarm-like synth motif, heavy percussion, desperate manoeuvring"
+
+  # ---- rooms to sit in (2026-12-24): the bar upbeat, the cafe light, the garden and watch room calm ----
+  room_bar:
+    state: room_bar
+    minutes: 2
+    prompts:
+      - "upbeat warm bazaar mood in space, bright plucked strings and marimba-like synth, cheerful lively groove, friendly crowd feeling, hopeful"
+      - "bright playful plucked synth melody, bouncing bass, warm and festive, people laughing in the distance, uplifting"
+  room_cafe:
+    state: room_cafe
+    minutes: 2
+    prompts:
+      - "light gentle morning cafe mood in space, soft bells and warm electric piano, relaxed and friendly, unhurried, hopeful"
+      - "easy warm pads with small bright plucked notes, quiet chatter feeling, kind and calm"
+  room_garden:
+    state: room_garden
+    minutes: 2
+    prompts:
+      - "serene garden under glass, slow soft pads, gentle wind chime tones, birdsong-like high synth, peaceful and green"
+      - "very calm warm drone with sparse bell notes, quiet hope, rain on leaves feeling"
+  room_watch:
+    state: room_watch
+    minutes: 2
+    prompts:
+      - "quiet observatory mood, slow vast pad, a few soft glassy notes far apart, wonder at the stars, warm and awed"
+      - "gentle spacious ambient with slow rising shimmer, calm awe, a window onto the night sky"

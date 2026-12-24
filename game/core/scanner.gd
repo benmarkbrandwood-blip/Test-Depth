@@ -139,6 +139,19 @@ static func result(game) -> void:
 	game.events.append({"kind": "scan_empty"})
 
 
+# A call for help on the open band: usually from people who need it and are grateful, sometimes bait for a raider.
+static func answer(game) -> String:
+	var cfg: Dictionary = game.data.scanner
+	if roll(game, "distress") <= cfg.distress_real_percent:
+		game.cash += cfg.distress_reward
+		game.change_morale(1)
+		game.events.append({"kind": "distress_real", "cash": cfg.distress_reward})
+	else:
+		game.events.append({"kind": "distress_trick"})
+		rob(game)
+	return ""
+
+
 # A raider lies in wait on a fringe leg that has no hunter due.
 # The first run into a fringe system very likely meets one; after that it is likely, and rare for a ship the raiders know.
 static func ambush(game) -> bool:
