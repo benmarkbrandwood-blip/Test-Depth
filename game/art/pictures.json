@@ -2405,17 +2405,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/citadel.webp",
-  "seed": 2004,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a capital city in orbit: a vast terraced ring station of white towers, green roof parks under glass and wide avenues of light, orbiting a blue and green world, elegant and orderly, placed on the right half of the frame, open black starfield on the left, no sea, muted white, gold and green, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/harrow.webp",
   "seed": 2005,
   "width": 1536,
@@ -2424,17 +2413,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a farm world orbital station: a rotating wheel of glass greenhouse domes full of golden grain and green terraces, long docking spokes and silo tanks, a green and gold planet below in the background, the station on the right half of the frame, open black starfield on the left, no ground under it, no horizon fields, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/slag.webp",
-  "seed": 2007,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a grey-brown rocky moon with a mining base and an ore smelter glowing orange, conveyor gantries and landing pads, a huge banded gas giant with faint rings filling the sky behind it, placed on the right half of the frame, open black starfield on the left, no sea, no clouds, muted grey, rust and orange, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2457,17 +2435,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a small dim waystation in deep space: a squat ring of dull hull plates with a few dim red and amber lamps, faintly lit by the red glow of a large dim red dwarf star behind it, rust-red light on the hull edges, quiet and watchful, placed on the right half of the frame, open starfield on the left, no ground, no horizon, no sea, deep maroon and charcoal, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/gutter.webp",
-  "seed": 2013,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a smugglers' hideout carved into a small battered grey moon: hollowed dock caves with a patched spacecraft, welded scrap plates, crooked cranes and a few mismatched coloured lamps, a drifting field of rubble around it, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no ships with a keel or funnel, muted grey, rust and sickly green, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -2623,17 +2590,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, an ice moon station: a small pressurised base of white domes and tunnels on a bright blue-white ice moon, a pale distant sun and a ringed giant planet in the sky, cold white and pale blue, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/cinder.webp",
-  "seed": 2112,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a hot rock outpost on a small glowing-hot rocky world very close to a dim red sun: a low armoured mining base under sun shields, red light, black rock, red and charcoal, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4292,17 +4248,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/crossing.webp",
-  "seed": 4012,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Hyper realistic photograph of a space station market in orbit seen from outside: a stack of steel habitat rings joined by a central spine, lit market galleries glowing warm gold, small cargo shuttles docked at its arms, a small distant sun, black starfield, no boats, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/sill.webp",
   "seed": 4003,
   "width": 1536,
@@ -4344,6 +4289,61 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Hyper realistic photograph of a compact passenger shuttle spacecraft against a starfield, rounded modular hull of cream and blue panels with round lit portholes, small thrusters at the back, docking collar at the front, real metal seams, sharp focus, no railings, no decks, no markings, no text, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/gutter.webp",
+  "seed": 4111,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a lumpy dark grey kidney-bean asteroid, one bulbous swollen end and a narrower end, rough rock with craters, flat cliff faces and a broad flat ledge, a small mining outpost of grey pressurised modules and a crane on the ledge with a small ship docked, sharp focus, black starfield, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/crossing.webp",
+  "seed": 4102,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a free market space station seen from outside: an irregular cluster of grey rectangular cargo modules and flat-roofed market blocks joined by straight docking arms with small shuttles, lit windows glowing warm gold, flat solar panels, clear straight edges, a small distant sun, black starfield, no rings, no spheres, no cylinders, no people, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/citadel.webp",
+  "seed": 4103,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a domed capital city on a barren airless world seen from orbit: a huge transparent glass dome covering white towers, green terraces and a central domed hall, dome sealed to a rocky circular rim, a blue planet low in the frame, sharp focus, black sky, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/slag.webp",
+  "seed": 4104,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a mining settlement on a flat grey airless moon: a drilling derrick with a glowing furnace and low grey buildings, the buildings enclosed under clear glass domes, flat level ground with a metal rail track, a ringed gas giant in the sky, sharp focus, black sky, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/cinder.webp",
+  "seed": 4105,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a research outpost on a flat plain of dark red rock on an airless world: a low grey pressurised dome and two small flat-roofed modules joined by a straight corridor, level ground with a few scattered rocks, a huge red giant star low in the sky, sharp focus, black sky, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4441,9 +4441,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/citadel.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 360,
+  "width": 340,
   "left": 40,
-  "top": 420,
+  "top": 50,
   "brightness": 100
  },
  {
@@ -4471,9 +4471,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/slag.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 380,
+  "width": 340,
   "left": 40,
-  "top": 440,
+  "top": 50,
   "brightness": 100
  },
  {
@@ -4491,9 +4491,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/crossing.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 380,
-  "left": 60,
-  "top": 380,
+  "width": 300,
+  "left": 30,
+  "top": 20,
   "brightness": 100
  },
  {
@@ -4501,9 +4501,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/gutter.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 400,
-  "left": 40,
-  "top": 420,
+  "width": 380,
+  "left": 30,
+  "top": 700,
   "brightness": 100
  },
  {
@@ -4573,7 +4573,7 @@
   "ship": "images/ship/cutout-right.png",
   "width": 340,
   "left": 40,
-  "top": 260,
+  "top": 50,
   "brightness": 100
  },
  {

@@ -20,7 +20,14 @@ def picture(pid):
             return f
 
 
+OVERRIDE = {  # per place: bodies without planes get a slow zoom and a small shift, never a rotation or a pan
+    "gutter": "The camera very slowly zooms in on the lumpy asteroid with a small slow shift, no pan, no rotation, the rock does not change shape, every ledge and cliff stays fixed and sharp, rigid, steady smooth motion",
+}
+
+
 def prompt(pid):
+    if pid in OVERRIDE:
+        return OVERRIDE[pid]
     k = ports.get(pid, {}).get("kind", "").lower()
     sub = "a place in space" if any(w in k for w in SPACE) else "a world and its settlement"
     return ("The camera glides slowly away from %s, it does not rotate and does not change shape, every detail stays fixed and sharp, "

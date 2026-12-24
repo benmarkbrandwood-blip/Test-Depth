@@ -85,6 +85,18 @@ Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libth
 
 - **Arrival result (2026-12-24):** first key = the place's still, "camera glides away, does not rotate or change shape", 73 frames, then **reversed** with ffmpeg so it ends exactly on the still: **works** for Haven (spokes stay sharp when the wheel does not spin) and Kilnholm station. Ambient loops from one key (dock, bar) move only slightly: fine as ambient, they cross-fade back to the still. Batch runner: `tools/video/batch.py arrivals`.
 
+
+## 8b. Picture design rules for anything that will become a clip (operator, 2026-12-25)
+The video model tracks a scene by **clear flat planes and distinct separate objects**. Design (or redraw) the still with that in mind:
+- **Avoid regular ovals, spheres and cylinders carrying complex detail that has no anchor** (a ringed or spiral stack, a ball covered in domes or honeycomb). They rotate badly and melt (`gutter` as a round rock, `crossing` as stacked rings).
+- **Prefer flat planes, straight edges and separate blocks** (market blocks and arms for a station; flat ground, not multifaceted terrain, for a surface place: `cinder`, `slag`).
+- **Irregular shapes track better than round ones:** an asteroid is a lumpy kidney or peanut with a flat ledge and a cliff face, not a ball.
+- **A cluster of similar objects helps**: the relation between several domes (`spindrift`) lets the model keep track; one lone detail-covered thing does not.
+- **No air in space:** every building on an airless world or in open space is under a dome or inside a hull (`citadel`, `slag`, `cinder`).
+- **Camera:** for a spheroid or a body without planes, **do not rotate or pan; slowly zoom in with a small slow shift**. Rotating wheels with spokes: no rotation, move the camera.
+- Results 2026-12-25: tollhouse, verger, spindrift, umbra, slag and anvil arrivals were good; gutter (round rock), cinder (rough terrain) and crossing (stacked rings) were poor and were redrawn.
+- Ambient loops: render 97 frames and **boomerang** them (forward then reversed) to get 8 s that starts and ends on the still.
+
 ## 9. Open tests
 - **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**
 - Three-key gesture with a drawn middle pose; politician references; the parasite scene (shown at a distance and in shadow; try anyway).
