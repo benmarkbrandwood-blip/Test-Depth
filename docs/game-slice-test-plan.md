@@ -1,5 +1,7 @@
 # Game slice test plan: after the first playthrough
 
+**Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24:** every row and step G1 to G7 is built, and a great deal after them (see CLAUDE.md section 2). The to-do items T1 to T8 each have a first pass (`todo-ideas-2026-12-23.md`); six looks a day on the case; last call to name the spy. The Next/Later column below is old. (Earlier audit: 2026-12-20:** steps G1 to G7 and the rows asked for later are built; the Next/Later column below is from before that.)

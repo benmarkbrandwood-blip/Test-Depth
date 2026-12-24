@@ -1,5 +1,7 @@
 # G26: tracking and message intercepts
 
+**Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (evening):** Command's career list now also offers piracy and a freelance choice with no loan (`plan-g40-playtest-fixes.md`); tracking itself is unchanged.
 
 **Audit 2026-12-24:** tracking and listening stand as built. Newer: the long-range scanner finds ships ahead or behind in subspace and lets the Captain stalk a wake (`plan-g36-scanner.md`); tracking a lane residue is still the fallback when a contact is missed.

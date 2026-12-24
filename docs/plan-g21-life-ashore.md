@@ -1,5 +1,7 @@
 # G21: Life ashore: money trend, pods on the map, the bar, injuries and the medic, the botanist's start
 
+**Audit 2026-12-24 (night):** every place now has a room to sit in (bar, garden at a monastery, watch room at a research station, cafe elsewhere), with the bar's mechanics and its own leads.
+
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24:** A1 to A3, B1 and B2 stand as built; M1, injuries and the medic, is still not built. Newer: lenders are now chosen by the Captain when cash runs short, with sales of stock or a pod where there is a yard (`plan-g37-lenders-and-last-call.md`), and small crew troubles and the Captain's words with the crew are in `plan-g39-crew.md`. (Earlier audit: 2026-12-20:** A1 to A3 and B1 built; B2 (the brawl) built as G22; M2 (death and new crew) built in `core/losses.gd`. M1, injuries and the medic, is not built.)

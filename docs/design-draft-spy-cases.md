@@ -1,5 +1,7 @@
 # Ship rooms and the seven spy cases (draft)
 
+**Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24:** the evidence was checked by simulation (`game/tests/evidence_sim.gd`, `plan-g37-lenders-and-last-call.md`): with unlimited looks every case is solvable at level 3 against the spy alone, and a budgeted Captain reaches the right accusation by day 15 at six looks a day (raised from five), equally for all four spies. If the deadline passes with nobody named, the Captain is now asked to name the spy (the last call) before the game ends. The cases below are otherwise as drafted.

@@ -1,5 +1,7 @@
 # PLAN: Test Depth — Design Completion Plan (no code until Stage 8 sign-off)
 
+**Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24 (later):** the staged design D0 to D8 stands. The game has since grown well beyond the slice it describes; CLAUDE.md section 2 lists what is built.
