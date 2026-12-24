@@ -4,6 +4,7 @@ extends SceneTree
 const Save = preload("res://core/save.gd")
 const Rng = preload("res://core/rng.gd")
 const Words = preload("res://ui/words.gd")
+const Jobs = preload("res://core/jobs.gd")
 const Pages = preload("res://ui/pages.gd")
 const Investigate = preload("res://core/investigate.gd")
 
@@ -1085,6 +1086,11 @@ func console() -> void:
 	check(Pages.badge(ui, "Jobs"), "a star on Jobs when the job in hand is nearly due")
 	ui.game.job = {}
 	ui.game.voyage = {}
+	ui.game.at = ""
+	ui.jobs_seen = ""
+	check(Pages.badge(ui, "Jobs") == not Jobs.offers(ui.game).is_empty(), "a star on Jobs when there is work waiting at the dock")
+	ui.jobs_seen = "%s:%d" % [ui.game.port, ui.game.day()]
+	check(not Pages.badge(ui, "Jobs"), "and none once it has been looked at")
 	ui.game.gone.append("rauth")                  # a replacement holds the post: buttons and pages name them
 	ui.game.hired["rauth"] = ui.data.replacements.rauth.candidates[0].id
 	var newcomer: String = ui.data.replacements.rauth.candidates[0].name

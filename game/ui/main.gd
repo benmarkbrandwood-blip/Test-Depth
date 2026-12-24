@@ -75,6 +75,7 @@ var draft := ""               # half-typed to the ship: kept across a redraw
 var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
+var jobs_seen := ""               # "port:day" when the Jobs tab was last looked at: the star on it means new work
 var speaking := false         # keep the cursor in the console box
 
 
@@ -604,6 +605,8 @@ func refresh() -> void:
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(page)
 	Pages.build(self, page)
+	if tab == "Jobs" and game != null:
+		jobs_seen = "%s:%d" % [game.port, game.day()]
 	if tab == "Console":
 		comms_read = comms.size()
 	var told := RichTextLabel.new()

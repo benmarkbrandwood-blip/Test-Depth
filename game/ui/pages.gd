@@ -701,7 +701,9 @@ static func badge(ui, name: String) -> bool:
 		"Officers' Mess":
 			return case_ready(game)
 		"Jobs":
-			return not game.job.is_empty() and Jobs.last_day(game) - game.day() <= 1
+			if game.job.is_empty():      # jobs waiting at this dock, until the Jobs tab has been looked at today
+				return game.voyage.is_empty() and game.at == "" and ui.jobs_seen != "%s:%d" % [game.port, game.day()] and not Jobs.offers(game).is_empty()
+			return Jobs.last_day(game) - game.day() <= 1
 		"Signals":
 			return signals_on(game) and not Scanner.contact(game).is_empty()
 	return false
