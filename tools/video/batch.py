@@ -35,7 +35,7 @@ def prompt(pid):
 
 
 want = sys.argv[2:] or [s["ports"][0] for s in systems]
-for pid in want:
+for pid in (want if sys.argv[1] == "arrivals" else []):
     pic = picture(pid)
     if not pic:
         print("no picture for", pid); continue
@@ -49,3 +49,53 @@ for pid in want:
                     "--steps", "40", "--seed", "3", "--out", raw, "--prompt", prompt(pid)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "reverse", out], check=True)
     print("made", out, flush=True)
+
+
+# ---- ambient loops (people move, camera locked): 97 frames then boomerang (forward + reversed) = about 8 s that starts and ends on the still
+LOOPS = {
+    "dock": "dock workers in yellow vests walk and carry crates, steam drifts from a pipe, lamps flicker slightly",
+    "dock-guild": "a worker pushes a cart of green produce, a few people walk, lamps glow steadily",
+    "dock-union": "two workers walk beside the loaders, dust drifts, lamps flicker slightly",
+    "dock-syndicates": "welding sparks flicker, workers move slowly around the hull, smoke drifts",
+    "market": "traders at their stalls talk and hand over goods, shoppers walk by, lamps sway slightly",
+    "market-guild": "vendors arrange vegetables, shoppers walk slowly along the aisle, steam drifts",
+    "market-union": "workers browse the stalls, a stallholder weighs goods, steam drifts from a pipe",
+    "market-palengke-1": "hawkers call and wave, shoppers browse the stalls, paper lanterns sway slightly",
+    "bar-transit": "people at the bar drink and talk quietly, a bartender wipes the counter, a ship drifts slowly outside the window",
+    "bar-city": "the bartender polishes a glass and pours a drink, guests chat quietly, city lights twinkle outside the window",
+    "bar-garden": "plants sway very slightly, a gardener sweeps the path, steam drifts",
+    "bar-watch": "the officers sit and talk, a planet turns very slowly outside the window",
+}
+SHIPS = {
+    "prey-freighter": "a huge cargo freighter", "prey-liner": "a long white passenger liner", "prey-raider": "a spiked scavenger raider ship",
+    "prey-patrol": "a grey patrol cutter", "prey-tanker": "a fuel tanker", "prey-ferry": "a compact passenger shuttle", "prey-tug": "a yellow salvage tug",
+    "ore-carrier": "an ore carrier", "relief-ship": "a white relief ship",
+}
+
+
+def render(pic, key, out, frames, prompt):
+    subprocess.run(["convert", pic, "-resize", "576x320!", key], check=True)
+    subprocess.run([ROOT + "/tools/video/run.sh", "gen_clip.py", "--image", key, "--width", "576", "--height", "320", "--frames", str(frames),
+                    "--steps", "40", "--seed", "3", "--out", out, "--prompt", prompt], check=True)
+
+
+if sys.argv[1] == "loops":
+    for name, what in LOOPS.items():
+        out = "%s/loop_%s.mp4" % (OUT, name)
+        pic = "%s/images/places/%s.webp" % (ROOT, name)
+        if os.path.exists(out) or not os.path.exists(pic):
+            continue
+        raw = out.replace(".mp4", "_fwd.mp4")
+        render(pic, "%s/loop_%s.png" % (KEYS, name), raw, 97,
+               "Static tripod shot, the camera does not move at all. Only the people and small things move: %s. Everything else stays fixed and sharp." % what)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-filter_complex", "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]", "-map", "[v]", out], check=True)
+        print("made", out, flush=True)
+if sys.argv[1] == "ships":
+    for name, what in SHIPS.items():
+        out = "%s/ship_%s.mp4" % (OUT, name)
+        pic = "%s/images/things/%s.webp" % (ROOT, name)
+        if os.path.exists(out) or not os.path.exists(pic):
+            continue
+        render(pic, "%s/ship_%s.png" % (KEYS, name), out, 73,
+               "The camera holds steady while %s glides slowly forward in space, the hull is rigid and does not change shape or colour, every panel stays fixed and sharp, stars, steady smooth motion" % what)
+        print("made", out, flush=True)
