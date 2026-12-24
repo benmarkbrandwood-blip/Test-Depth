@@ -8,7 +8,7 @@
 - [x] A1. **Reworded jobs.** Each kind of job has several titles and several short client lines, chosen by a hash of the job, the place and the renewal period, so a job that comes back reads differently but is the same job underneath. The job in hand keeps its title until it is done.
 - [x] A2. **New kinds of job**, each reusing an existing mechanic (a choice on arrival, pay, standing, morale) with a new name and tone: relief (food, water, medicine), medical runs against the clock, passage (people wanting a quiet lift), sealed couriers, salvage claims, witnesses to deliver, and small trade favours.
 - [x] A3. **Humanitarian work** among them: pays less, raises standing with the people helped and the crew's morale, and sometimes opens a later job (see E).
-- [ ] A4. **Recurring clients (E).** A client who remembers: a job finished well can bring a follow-up from the same client with a different name and a better offer; a job failed or forfeited makes that client cold for a time.
+- [x] A4. **Recurring clients (E).** A client who remembers: a job finished well can bring a follow-up from the same client with a different name and a better offer; a job failed or forfeited makes that client cold for a time.
 
 ## B. Room music (second)
 - [x] B1. In the Bar tab the music follows the kind of room: bars the liveliest of the existing tracks, cafes lighter, gardens and watch rooms the calmest. Existing tracks first; any new track is asked about before it is made (`docs/skill-music.md`), and goes in `credits.json`.

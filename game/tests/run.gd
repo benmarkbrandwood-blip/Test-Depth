@@ -108,6 +108,7 @@ func _init() -> void:
 		test_raiders()
 		test_hunts_and_reports()
 		test_job_names()
+		test_clients()
 		test_wording()
 		test_prizes()
 		test_scanner_life()
@@ -506,6 +507,7 @@ func test_travel_and_jobs() -> void:
 	sail(game, "haven")
 	check(not Jobs.offers(game).any(func(o): return o.id == "j01"), "a taken job is not back after 4 days")
 	game.apply({"type": "wait", "watches": 20})
+	game.matters.erase("clients")           # the client's memory is tested on its own (test_clients)
 	var again: Array = Jobs.offers(game).filter(func(o): return o.id == "j01")
 	check(again.size() == 1 and again[0].pay in [470, 520, 570], "it returns after 8 days at 90, 100 or 110%")
 
@@ -794,6 +796,7 @@ func test_risk_and_choice_pay() -> void:
 		g.apply({"type": "decide", "option": 0})
 		sail(g, "haven")
 		g.apply({"type": "wait", "watches": 32})
+		g.matters.erase("clients")
 		g.apply({"type": "accept", "job": "j02"})
 		var offered: int = g.job.pay
 		sail(g, "kilnholm")
@@ -3427,6 +3430,25 @@ func test_job_names() -> void:
 	for id in data.jobs:
 		var entry: Dictionary = data.jobs[id]
 		check(data.linked(entry.from_port, entry.to_port) or data.system_of(entry.from_port) != data.system_of(entry.to_port), "a job can be flown: " + id)
+
+
+func test_clients() -> void:
+	var game = fresh()
+	game.port = "haven"
+	game.job = {}
+	var plain: Dictionary = {}
+	for o in Jobs.offers(game):
+		plain[o.id] = o.pay
+	check(not plain.is_empty(), "jobs are on offer at Haven")
+	Jobs.remember_client(game, "haven", true)
+	var warm := Jobs.offers(game)
+	check(warm.all(func(o): return o.pay >= plain[o.id]) and warm.any(func(o): return o.pay > plain[o.id] and o.client == "warm"), "a client who was served pays a little more")
+	game.watch += 4 * (data.rules.client_warm_days + 1)
+	check(Jobs.client_percent(game, "haven") == 100, "and forgets in time")
+	Jobs.remember_client(game, "haven", false)
+	check(Jobs.offers(game).any(func(o): return o.client == "cold" and o.pay < plain[o.id]), "a client let down pays less")
+	var text: String = Words.brief(game, Jobs.offers(game)[0].id)
+	check(text.contains("not forgotten"), "and the offer says so")
 
 
 func test_hunts_and_reports() -> void:

@@ -174,5 +174,9 @@
    "You are told it is nothing. It does not feel like nothing.",
    "Pay is what it is. The thank-you is the real pay."
   ]
+ },
+ "client": {
+  "warm": "They remember the last job you did for them, and the offer shows it.",
+  "cold": "They have not forgotten the last job you let slide, and the offer shows it."
  }
 }

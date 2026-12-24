@@ -117,7 +117,11 @@ static func _period(game, id: String) -> int:
 # A line from the client, chosen the same way.
 static func brief(game, id: String) -> String:
 	var lines: Array = game.data.flavour.briefs.get(game.data.jobs[id].type, [])
-	return "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
+	var line: String = "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
+	var memory: int = Jobs.client_percent(game, game.data.jobs[id].from_port)
+	if game.job.is_empty() and memory != 100:
+		line = game.data.flavour.client[("warm" if memory > 100 else "cold")] + " " + line
+	return line
 
 
 static func _names(data, ids: Array) -> String:

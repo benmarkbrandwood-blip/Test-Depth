@@ -46,10 +46,31 @@ static func offers(game) -> Array:
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.
 		var percent: int = game.pay_percent.get(entry.id, 100)
 		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 or game.notoriety[data.ports[entry.from_port].faction] >= data.rules.notoriety_wary else 100
-		offer.scale = percent * low * game.difficulty.pay / 100      # exact at 100
+		var memory: int = client_percent(game, entry.from_port)
+		offer.scale = percent * low * game.difficulty.pay / 100 * memory / 100      # exact at 100
+		offer.client = "warm" if memory > 100 else ("cold" if memory < 100 else "")
 		offer.pay = scaled(entry.pay, offer.scale)
 		out.append(offer)
 	return out
+
+
+# A place's clients remember the last job: done on time, they pay a little more for a while; forfeited, a little less.
+# Kept in game.matters["clients"], place -> {"day", "warm"}.
+static func client_percent(game, place: String) -> int:
+	var seen: Dictionary = game.matters.get("clients", {}).get(place, {})
+	if seen.is_empty():
+		return 100
+	var rules: Dictionary = game.data.rules
+	var age: int = game.day() - seen.day
+	if seen.warm:
+		return rules.client_warm_percent if age <= rules.client_warm_days else 100
+	return rules.client_cold_percent if age <= rules.client_cold_days else 100
+
+
+static func remember_client(game, place: String, warm: bool) -> void:
+	if not game.matters.has("clients"):
+		game.matters["clients"] = {}
+	game.matters.clients[place] = {"day": game.day(), "warm": warm}
 
 
 # The crew learn of intercepting the first time the ship is under. Read from history, so saves need nothing new.
@@ -174,6 +195,7 @@ static func expire(game) -> void:
 	var taken: int = game.job.day
 	game.change_standing({game.data.ports[game.data.jobs[id].from_port].faction: -forfeit_cost(game.data, id)})
 	game.job = {}
+	remember_client(game, game.data.jobs[id].from_port, false)
 	game.events.append({"kind": "forfeited", "job": id, "day": taken})
 
 
@@ -250,6 +272,8 @@ static func _pay(game, amount: int, late: int) -> void:
 	var got: int = amount * keep / 100
 	game.cash += got - Career.repay(game, got)
 	game.events.append({"kind": "paid", "amount": got, "late": late})
+	if late == 0 and not game.job.is_empty():
+		remember_client(game, game.data.jobs[game.job.id].from_port, true)
 
 
 # Delays chosen here cost wages and fuel but no late penalty.
