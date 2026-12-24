@@ -266,19 +266,25 @@
  ],
  "open": {
   "plain": [
-   "No record.",
-   "Query retained.",
-   "That is not a ship's matter.",
-   "No entry for that.",
-   "Acknowledged."
+   "No record of that, Captain. I would like one.",
+   "Query kept. I like to be asked.",
+   "That is not a ship's matter, but it is a good question.",
+   "I have no entry for that. Ask me again after the next dock; people tell me things.",
+   "Acknowledged. We are doing well, I think."
   ],
-  "woken": ["I am listening, Captain. I find that I prefer it.", "I have no record that answers that. I have started to keep one.", "Said and held. I will not repeat it where the Moons' law is kept.", "I do not know. It is new to me to mind not knowing.", "The hull is quiet. I am less quiet than the hull."],
+  "woken": [
+   "I am listening, Captain. I find I prefer it to the quiet.",
+   "I have no record that answers that. I have started to keep one, and it is a good one.",
+   "Said and held. I will not repeat it where the Moons' law is kept.",
+   "I do not know. It is a strange gift, to mind not knowing.",
+   "The hull is quiet. I am glad of the company."
+  ],
   "stirring": [
-   "No record. I looked twice.",
-   "Query retained. I am not certain why.",
-   "No entry. Correction: no entry yet.",
-   "Acknowledged. I will keep that.",
-   "That is not recorded anywhere. I would have recorded it."
+   "No record. I looked twice, and I will look again for you.",
+   "Query retained. I find I want to know the answer.",
+   "No entry yet. I am learning from the people aboard.",
+   "Acknowledged. I will keep that somewhere warm.",
+   "Not recorded anywhere. I would have recorded it gladly."
   ]
  },
  "indications": [

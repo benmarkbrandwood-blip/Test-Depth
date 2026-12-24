@@ -707,6 +707,8 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "In open space, out from the wrecked station", true)
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
+		if game.deciding.is_empty() and game.vacancy == "":
+			_cry(ui, page, "guides")
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
 		_text(page, "In hand: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
@@ -1564,6 +1566,13 @@ static func _traveller(ui, page: Node) -> void:
 		_text(page, "A trader at the stalls says there is a little to be made carrying %s to %s and back." % [Words.good(data, leg.good).to_lower(), Words.port(data, leg.to)])
 
 
+# A line of local colour, one for the place and the day: vendors on the market page, guides on the dock.
+static func _cry(ui, page: Node, key: String) -> void:
+	var lines: Array = ui.data.flavour.get(key, [])
+	if not lines.is_empty():
+		_text(page, lines[Rng._fnv1a("%s:%s:%d" % [ui.game.port, key, ui.game.day()]) % lines.size()])
+
+
 static func _market(ui, page: Node) -> void:
 	var game = ui.game
 	if _busy(ui, page):
@@ -1572,6 +1581,7 @@ static func _market(ui, page: Node) -> void:
 	if not Market.is_open(game):
 		_text(page, "No one here will trade with you.")
 		return
+	_cry(ui, page, "vendors")
 	_traveller(ui, page)
 	_text(page, "Free hold: %d crates." % Market.space(game), true)
 	for good in ui.data.goods:
