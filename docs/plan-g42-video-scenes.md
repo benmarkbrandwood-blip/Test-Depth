@@ -38,9 +38,12 @@ Where it plays: **A** before the intro (mood), **B** inside the intro, **C** at 
 4. If the clips are usable, stitch them with ffmpeg and plan the screen that plays them (a video node, skippable, with a setting to turn it off).
 
 ## Ticks
-- [ ] V1. Environment set up (venv, model downloaded to `/mnt/windows`).
-- [ ] V2. Text-to-video test clip.
-- [ ] V3. Image-to-video test clip.
+- [x] V1. Environment set up (venv, model downloaded to `/mnt/windows`).
+- [x] V2. Text-to-video test clip.
+- [x] V3. Image-to-video test clip.
 - [ ] V4. S6, S3 and S1 made and judged.
 - [ ] V5. Operator's choice of scenes; plan for the player screen, the skip button and the setting.
 - [ ] V6. Credits updated for the video model.
+
+## Test notes (2026-12-24)
+First three clips made; results in `docs/skill-video.md`. Image to video keeps the ship's design; motion needs strong prompts. Clips are 2 to 3 seconds at 576x320, 77 to 130 seconds each, and fit the 8 GB card easily. Next: S6 from the real keyframe at a larger size, then S3 and S1 (V4), and cut the text encoder to a saved prompt file once the scene prompts are settled.
