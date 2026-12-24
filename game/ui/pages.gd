@@ -90,7 +90,27 @@ static func _button(box: Node, words: String, pressed: Callable, off := false) -
 static func _chip(ui, box: Node, words: String, action: Dictionary) -> Button:
 	var button := _button(box, words, ui.act.bind(action))
 	button.set_meta("action", action)
+	if action.get("type", "") in RISKY:
+		_tint(button, Color(0.40, 0.15, 0.12), Color(0.55, 0.2, 0.15))
+	elif action.get("type", "") in GAIN:
+		_tint(button, Color(0.13, 0.32, 0.20), Color(0.18, 0.45, 0.28))
 	return button
+
+
+# Chips that cannot be taken back or put the ship at risk are red; chips that bring money in are green.
+const RISKY := ["accuse", "name_spy", "fight_go", "confront", "seize", "borrow", "rollover", "break_off", "board_hunter"]
+const GAIN := ["accept", "sell", "deliver", "claim", "sell_finds", "repay"]
+
+
+static func _tint(button: Button, normal: Color, hover: Color) -> void:
+	for pair in [["normal", normal], ["hover", hover], ["pressed", hover.lightened(0.15)]]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = pair[1]
+		box.set_corner_radius_all(8)
+		box.set_content_margin_all(6)
+		box.border_color = Color(0.85, 0.62, 0.22, 0.55)
+		box.set_border_width_all(1)
+		button.add_theme_stylebox_override(pair[0], box)
 
 
 # A button that only changes what is being looked at.
@@ -651,13 +671,37 @@ static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
 
 # Once the case against someone is strong, a reminder of where to name them.
 static func _case_pointer(ui, page: Node) -> void:
-	var game = ui.game
+	if case_ready(ui.game):
+		_text(page, "You could name the spy in the Officers' Mess.", true)
+
+
+# A strong enough case against someone, with no verdict yet.
+static func case_ready(game) -> bool:
 	if game.verdict != "" or not Investigate.open(game):
-		return
+		return false
 	for person in Verdict.accusable(game):
 		if Strength.support(game.notes, person).size() >= 3:
-			_text(page, "You could name the spy in the Officers' Mess.", true)
-			return
+			return true
+	return false
+
+
+# A star on a tab when something there is waiting for the Captain.
+static func badge(ui, name: String) -> bool:
+	var game = ui.game
+	if game == null or name == ui.tab:
+		return false
+	match name:
+		"Console":
+			return ui.comms.size() > ui.comms_read
+		"Crew":
+			return not Matters.open_of(game).is_empty()
+		"Officers' Mess":
+			return case_ready(game)
+		"Jobs":
+			return not game.job.is_empty() and Jobs.last_day(game) - game.day() <= 1
+		"Signals":
+			return signals_on(game) and not Scanner.contact(game).is_empty()
+	return false
 
 
 # Command's one suggestion of a line of work, until it is taken.

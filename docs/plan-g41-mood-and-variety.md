@@ -17,9 +17,9 @@
 ## C. The mood (third)
 - [x] C1. **Writing.** Warm, determined narration for job briefs, bar leads and the crew's remarks: vendors calling out, guides offering their services, small kindnesses, stubborn good humour, with the rich and the poor side by side. A little noir at the edges. No jargon, no sea words, nothing about the making of the game.
 - [x] C2. **Ship voice.** The console's small talk and fallbacks lean a little more noir (the model only writes within the existing checks).
-- [ ] C3. **Interface.** One Godot theme: darker panels with amber and teal accents, rounded chips that colour by consequence (red or amber for no going back or risk, green for money in), checked against the 10 px minimum in the UI tests.
+- [x] C3. **Interface.** One Godot theme: darker panels with amber and teal accents, rounded chips that colour by consequence (red or amber for no going back or risk, green for money in), checked against the 10 px minimum in the UI tests.
 - [ ] C4. **Pictures.** Night and rain variants of the dock, market and bar pictures, in the same recipe as the others (`docs/skill-images.md`), within the daily allowance and asking before going over it. No lettering, no real marks, nothing hinting at the spy.
-- [ ] C5. **Tab badges** (a star) on Crew, Officers' Mess, Jobs and Signals when something new is waiting, as the Console already has.
+- [x] C5. **Tab badges** (a star) on Crew, Officers' Mess, Jobs and Signals when something new is waiting, as the Console already has.
 - [ ] C6. **Short stings** (fold-in, a raider's alarm, a payment chime), only if the music tool can make them; asked about first.
 
 ## D. Checks

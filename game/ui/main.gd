@@ -81,14 +81,20 @@ var speaking := false         # keep the cursor in the console box
 # Buttons that stand out from the dark backdrop.
 static func _look() -> Theme:
 	var look := Theme.new()
-	var colours := {"normal": Color(0.2, 0.27, 0.38), "hover": Color(0.27, 0.36, 0.5), "pressed": Color(0.35, 0.45, 0.6), "disabled": Color(0.12, 0.14, 0.18)}
+	# Dusk colours: deep blue-green panels, warm amber when something is under the hand.
+	var colours := {"normal": Color(0.12, 0.23, 0.27), "hover": Color(0.17, 0.36, 0.40), "pressed": Color(0.62, 0.42, 0.13), "disabled": Color(0.09, 0.12, 0.15)}
 	for type in ["Button", "OptionButton"]:
 		for state in colours:
 			var box := StyleBoxFlat.new()
 			box.bg_color = colours[state]
-			box.set_corner_radius_all(4)
-			box.set_content_margin_all(5)
+			box.set_corner_radius_all(8)
+			box.set_content_margin_all(6)
+			box.border_color = Color(0.85, 0.62, 0.22, 0.55) if state == "hover" else Color(0.3, 0.62, 0.62, 0.35)
+			box.set_border_width_all(1)
 			look.set_stylebox(state, type, box)
+		look.set_color("font_color", type, Color(0.93, 0.9, 0.82))
+		look.set_color("font_hover_color", type, Color(1.0, 0.86, 0.5))
+		look.set_color("font_disabled_color", type, Color(0.58, 0.62, 0.62))
 	return look
 
 
@@ -537,7 +543,7 @@ func refresh() -> void:
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()
-	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.07, 0.09, 0.13)
+	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.05, 0.08, 0.11)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
@@ -584,7 +590,7 @@ func refresh() -> void:
 	middle.add_child(tabs)
 	for name in tabs():
 		var button := Button.new()
-		button.text = (Bar.venue_info(game).label if name == "Bar" else name) + (" *" if name == "Console" and comms.size() > comms_read and tab != "Console" else "")
+		button.text = (Bar.venue_info(game).label if name == "Bar" else name) + (" *" if Pages.badge(self, name) else "")
 		button.name = "Tab" + name
 		button.disabled = name == tab
 		button.pressed.connect(look_at.bind("tab", name))
