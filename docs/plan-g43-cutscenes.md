@@ -169,3 +169,8 @@ Each batch ends with: judge every clip against `skill-video.md` rules; keep the 
 - [ ] P5 ambient loops
 - [ ] P6 Tier 2
 - [ ] P7 player screen, setting, credits
+
+## 8. Findings that change the plan (2026-12-24, after the first tests)
+- A gesture or action by a person needs **a key for the middle pose**, so people clips cost more keys (3 for a simple gesture).
+- A locked camera is not guaranteed on pictures with strong converging lines; choose keys with that in mind, or link a matching last key.
+- Source stills with malformed people cannot be rescued by the video; the picture audit (P0) is the first job.
