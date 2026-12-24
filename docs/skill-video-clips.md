@@ -54,6 +54,7 @@ tools/video/to_game.sh out.mp4 clips/
 | **Fold-in** (ship into the vortex) | 5 composed keys, 145 frames, linked | **Works well** (`compose_fold.py`) |
 | **Ship turning** | 3 keys: two neighbouring angles and the stern, middle key 0.6, "rigid" prompt, 50 steps | **Works**; a small ripple remains (a light `tmix` blend helps) |
 | Ship drifting / engines | One key, strong motion words | Works; slow words give a still picture |
+| **Arrival at a place** | first key = the still, camera glides away (no rotation), reverse the clip | **Works** (`batch.py arrivals`) |
 | **Landscape / place** | One key, a clear amount of camera push | Stable about 3 s, then haze |
 | **People moving (camera locked)** | One clean key, "static tripod shot, only the people move" | Works if the key is clean; strong converging lines can pull the camera forward |
 | **Camera moving (people still)** | One key, "everyone frozen, only the camera moves" | Works until something near the lens warps: the near foreground must be clean |
@@ -81,6 +82,8 @@ Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libth
 - **Layering (operator, 2026-12-24):** in composed keys a nearer object must **hide** the farther one (alpha-over), never blend through it. My first fold keys screen-blended the vortex over the ship, so the vortex showed through the hull. Both compose scripts now draw the ship over the vortex.
 
 - **Wheel stations with spokes (Haven) must not rotate** (operator, 2026-12-24): turning spokes blur and warp. Say "does not rotate, every spoke fixed and sharp" and move the **camera** (sideways glide) instead; if it still blurs, change the view along another axis (up/down or a slow push-in).
+
+- **Arrival result (2026-12-24):** first key = the place's still, "camera glides away, does not rotate or change shape", 73 frames, then **reversed** with ffmpeg so it ends exactly on the still: **works** for Haven (spokes stay sharp when the wheel does not spin) and Kilnholm station. Ambient loops from one key (dock, bar) move only slightly: fine as ambient, they cross-fade back to the still. Batch runner: `tools/video/batch.py arrivals`.
 
 ## 9. Open tests
 - **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**
