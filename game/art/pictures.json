@@ -4915,5 +4915,55 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a rough makeshift brig cell on a pirate-worn starship, a heavy barred door of crudely welded steel seen from outside, scratched and rust-streaked, dented plates with mismatched bolts, a bare stained bunk with a thin blanket inside, a single flickering bulb on exposed wires casting hard shadows, grimy floor, scratch marks tallied on the wall without letters, chains hanging, damp and cold, empty, no people, no text",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/video/ship-turn-m45.webp",
+  "seed": 2661,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": -45
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/video/ship-turn-p45.webp",
+  "seed": 2651,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/right.webp",
+  "camera": {
+   "rotate_deg": 45
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/video/ship-turn-p135.webp",
+  "seed": 2653,
+  "width": 1344,
+  "height": 768,
+  "model": "Qwen-Image-Edit-2509 + dx8152 Multiple-angles (Apache 2.0)",
+  "steps": 4,
+  "source": "images/ship/rear.webp",
+  "camera": {
+   "rotate_deg": 45
+  },
+  "tool": "Space mcp-tools/Qwen-Image-Edit-Angles, infer_camera_edit"
+ },
+ {
+  "file": "images/video/vortex.webp",
+  "seed": 3961,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A bright circular wormhole portal opening in black starry space seen from the side at a slight angle, a glowing ring of intense white light with pale cyan and soft blue swirling energy inside, a deep tunnel of white-blue light at its centre, thin sparks of light around the rim, centred in frame, plain black background with a few stars, cinematic, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
