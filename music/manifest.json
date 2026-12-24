@@ -714,5 +714,49 @@
    "03.wav"
   ],
   "lufs": -18
+ },
+ "sting_coins_1": {
+  "file": "out/sting_coins_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_fold_1": {
+  "file": "out/sting_fold_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_distress_1": {
+  "file": "out/sting_distress_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_lure_1": {
+  "file": "out/sting_lure_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
  }
 }

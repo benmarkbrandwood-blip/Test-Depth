@@ -15,7 +15,8 @@ const ROOMS := {"bar": "room_bar", "cafe": "room_cafe", "garden": "room_garden",
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",
 	"assassin": "alert", "overdue": "alert", "looted": "discover", "handed_over": "objective_progress", "repaid": "objective_progress",
 	"captured": "objective_solved", "duel": "alert", "fight_start": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
-	"duel_lost": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat"}
+	"duel_lost": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat",
+	"paid": "coins", "distress_real": "coins", "distress_trick": "lure", "lure_sprung": "lure", "thief": "lure", "stalk_begin": "fold"}
 
 var on := true                      # the player's switch; kept in user://music.cfg
 var volume_db := -6.0
@@ -157,6 +158,9 @@ func play(mood: String, salt: int = 0) -> void:
 # The short sound for what has just happened.
 func react(events: Array) -> void:
 	if not on or plan.is_empty():
+		return
+	if events.any(func(e): return e.get("kind", "") == "scan_contact" and e.get("ship", "") == "distress"):
+		sting("distress")
 		return
 	for kind in STINGS:
 		if events.any(func(e): return e.get("kind", "") == kind):

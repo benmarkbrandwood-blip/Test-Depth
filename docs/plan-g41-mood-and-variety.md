@@ -20,10 +20,10 @@
 - [x] C3. **Interface.** One Godot theme: darker panels with amber and teal accents, rounded chips that colour by consequence (red or amber for no going back or risk, green for money in), checked against the 10 px minimum in the UI tests.
 - [x] C4. **Pictures.** Night and rain variants of the dock, market and bar pictures, in the same recipe as the others (`docs/skill-images.md`), within the daily allowance and asking before going over it. No lettering, no real marks, nothing hinting at the spy.
 - [x] C5. **Tab badges** (a star) on Crew, Officers' Mess, Jobs and Signals when something new is waiting, as the Console already has.
-- [ ] C6. **Short stings** (fold-in, a raider's alarm, a payment chime), only if the music tool can make them; asked about first.
+- [x] C6. (payment chime, fold-in, distress call and trap sprung made 2026-12-24, trimmed to 5 to 9 seconds so the music is not muted long) **Short stings** (fold-in, a raider's alarm, a payment chime), only if the music tool can make them; asked about first.
 
 ## D. Checks
-- [ ] D1. Tests: every new job passes the data tests; titles and briefs pass the banned-word test; no title is empty; the same job and period always give the same title.
+- [x] D1. Tests: every new job passes the data tests; titles and briefs pass the banned-word test; no title is empty; the same job and period always give the same title.
 - [ ] D2. A play-through checkpoint with the operator after A and B.
 
 ## E. Fixes from play, 2026-12-24

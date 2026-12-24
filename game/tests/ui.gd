@@ -1004,6 +1004,8 @@ func credits() -> void:
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
+	var made: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://audio/music.json"))
+	check(Music.STINGS.values().all(func(n): return made.has("sting_" + n)) and made.has("sting_distress"), "every sound named for an event has been made")
 	ui.game = null
 	check(Music.mood_for(ui) == "title", "the first page has the title music")
 	ui.start(6)
