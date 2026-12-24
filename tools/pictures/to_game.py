@@ -13,7 +13,7 @@ for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "ev
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 FACTIONS = ["brokers", "guild", "consortium", "union", "syndicates", "choir", "haldmark"]
 BARS = ["hall", "city", "den", "cellar", "farm", "transit", "garden", "watch", "cafe"]
-for name in ["dock", "market", "brig", "wreck", "relay"] + ["bar-" + b for b in BARS] + ["%s-%s" % (kind, f) for kind in ["dock", "market"] for f in FACTIONS]:
+for name in ["dock", "market", "brig", "wreck", "relay", "dock-night", "market-night", "bar-night", "market-palengke-1", "market-palengke-2"] + ["bar-" + b for b in BARS] + ["%s-%s" % (kind, f) for kind in ["dock", "market"] for f in FACTIONS]:
     wanted["places/" + name] = ("images/places/%s.webp" % name, WIDE)
 for pod, file in {"cargo": "p1-cargo", "medibay": "p2-medibay", "lab": "p3-lab", "brig": "p4-brig", "antenna": "p5-antenna", "decryption": "p6-decryption",
                   "mining": "p7-mining", "void_liner": "p8-void-liner", "skimmer": "p9-skimmer", "berths": "p10-berths"}.items():

@@ -1016,7 +1016,7 @@ static func _dock_picture(ui, page: Node) -> void:
 		if ResourceLoader.exists("res://art/pic/%s.webp" % own):
 			_picture(page, own)
 		else:
-			_picture(page, "things/ore-carrier" if game.job.id == "j22" else "things/courier")
+			_picture(page, "things/ore-carrier" if game.job.id == "j22" else ("things/relief-ship" if game.data.jobs[game.job.id].type in ["relief", "medical"] else "things/courier"))
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():
@@ -1029,7 +1029,7 @@ static func _dock_picture(ui, page: Node) -> void:
 		var row := HBoxContainer.new()
 		page.add_child(row)
 		_picture(row, "ship-at/" + game.port, 220)
-		_picture(row, _place_picture(ui.data, "dock", game.port), 220)
+		_picture(row, _place_picture(ui.data, "dock", game.port, game), 220)
 
 
 # When the job in hand falls due, and when it is lost.
@@ -1099,7 +1099,7 @@ static func _helm(ui, page: Node) -> void:
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
 	page.add_child(row)
-	_picture(row, "things/drone" if game.dive.has("drone") else "things/hunter", 200)
+	_picture(row, "things/drone" if game.dive.has("drone") else ("things/prey-patrol" if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
 	_scene(row, "signals", [_holder(game, post)], 200)
 	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text(page, "On the EAR (Emission Array Receiver, the ship's only sense while under): %s. The crew take turns." % who)
@@ -1601,9 +1601,18 @@ static func _fare(game, to: String) -> int:
 
 
 # The dock or market picture of the faction that holds the port; the plain one where there is none.
-static func _place_picture(data, kind: String, port: String) -> String:
+static func _place_picture(data, kind: String, port: String, game = null) -> String:
+	if game != null and is_night(game) and ResourceLoader.exists("res://art/pic/places/%s-night.webp" % kind):
+		return "places/%s-night" % kind
+	if kind == "market" and Rng._fnv1a("palengke:" + port) % 3 == 0:      # a few markets are pop-up stalls on the dock
+		return "places/market-palengke-%d" % (1 + Rng._fnv1a("pal:" + port) % 2)
 	var own: String = "places/%s-%s" % [kind, data.ports.get(port, {}).get("faction", "")]
 	return own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "places/" + kind
+
+
+# The last watch of the day: low red light on the docks.
+static func is_night(game) -> bool:
+	return game.watch % 4 == 3
 
 
 # A trader or traveller at the stalls who tells the Captain where the money is, from today's prices.
@@ -1636,7 +1645,7 @@ static func _market(ui, page: Node) -> void:
 	var game = ui.game
 	if _busy(ui, page):
 		return
-	_picture(page, _place_picture(ui.data, "market", game.port), 220)
+	_picture(page, _place_picture(ui.data, "market", game.port, game), 220)
 	if not Market.is_open(game):
 		_text(page, "No one here will trade with you.")
 		return
@@ -1676,6 +1685,8 @@ static func _bar(ui, page: Node) -> void:
 	var venue: Dictionary = Bar.venue_info(game)
 	_text(page, venue.title % Words.port(ui.data, game.port), true)
 	var look: String = ui.data.bar.styles.get(ui.data.ports[game.port].kind, "") if Bar.venue(game) == "bar" else Bar.venue(game)
+	if look != "" and is_night(game) and Bar.venue(game) == "bar" and ResourceLoader.exists("res://art/pic/places/bar-night.webp"):
+		look = "night"
 	if look != "" and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % look):
 		_picture(page, "places/bar-" + look, 220)
 	_text(page, venue.intro)

@@ -18,7 +18,7 @@
 - [x] C1. **Writing.** Warm, determined narration for job briefs, bar leads and the crew's remarks: vendors calling out, guides offering their services, small kindnesses, stubborn good humour, with the rich and the poor side by side. A little noir at the edges. No jargon, no sea words, nothing about the making of the game.
 - [x] C2. **Ship voice.** The console's small talk and fallbacks lean a little more noir (the model only writes within the existing checks).
 - [x] C3. **Interface.** One Godot theme: darker panels with amber and teal accents, rounded chips that colour by consequence (red or amber for no going back or risk, green for money in), checked against the 10 px minimum in the UI tests.
-- [ ] C4. **Pictures.** Night and rain variants of the dock, market and bar pictures, in the same recipe as the others (`docs/skill-images.md`), within the daily allowance and asking before going over it. No lettering, no real marks, nothing hinting at the spy.
+- [x] C4. **Pictures.** Night and rain variants of the dock, market and bar pictures, in the same recipe as the others (`docs/skill-images.md`), within the daily allowance and asking before going over it. No lettering, no real marks, nothing hinting at the spy.
 - [x] C5. **Tab badges** (a star) on Crew, Officers' Mess, Jobs and Signals when something new is waiting, as the Console already has.
 - [ ] C6. **Short stings** (fold-in, a raider's alarm, a payment chime), only if the music tool can make them; asked about first.
 
@@ -39,6 +39,6 @@
 ## G. More pictures, from the operator, 2026-12-24
 - [x] G1. Prisoner and bounty handovers (the hand-over at the dock, the cell, the reward).
 - [x] G2. Kidnapping scenes (the taking, the safe house, the delivery).
-- [~] G3 (freighter, liner, raider and distress ship done; tanker, ferry, patrol cutter, salvage tug and relief ship still to make). More kinds of ship to capture or be assaulted by in the lanes: hauler, tanker, ferry, patrol cutter, raider skiff, salvage tug, relief ship, yacht of the rich.
-- [ ] G4. Night and rain variants of dock, market and bars (see C4); a market of stalls and lanterns; guides and vendors.
+- [x] G3. Freighter, liner, raider, distress ship, tanker, ferry (a shuttle-bus), salvage tug, patrol cutter and relief ship, shown on the Signals page, in dives and on relief jobs; tanker, ferry and tug are new ships on the scope with their own prizes.
+- [x] G4. Night and rain variants of dock, market and bars (see C4); a market of stalls and lanterns; guides and vendors.
 Each is made with the recipe in `docs/skill-images.md`, filed with `tools/pictures/record.py`, within about 200 runs a day.

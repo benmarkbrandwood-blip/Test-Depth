@@ -305,3 +305,29 @@ tracks:
     prompts:
       - "quiet observatory mood, slow vast pad, a few soft glassy notes far apart, wonder at the stars, warm and awed"
       - "gentle spacious ambient with slow rising shimmer, calm awe, a window onto the night sky"
+
+  # ---- new short sounds, 2026-12-24 ----
+  sting_coins_1:
+    state: sting_coins
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "bright pleasant payment chime, three quick rising glassy bell notes, a small coin-like sparkle, cheerful and short, then silence"
+  sting_fold_1:
+    state: sting_fold
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "a deep soft whoosh swelling and then dropping into hush, a ship folding into subspace, low rumble fading to a quiet pad"
+  sting_distress_1:
+    state: sting_distress
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "a thin repeating electronic call on the open band, three faint beeps and static, lonely and hopeful, fading away"
+  sting_lure_1:
+    state: sting_lure
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "a sudden dark low hit and a metallic clang of a hook catching a hull, a short ominous swell, trap sprung"

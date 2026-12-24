@@ -4805,5 +4805,115 @@
   "shift": 3,
   "prompt": "Cinematic realistic scene in a dim service corridor of a space station at night, two figures in dark coats quietly guiding a third person with a cloth hood over their head toward a side hatch, pools of blue light on the floor, pipes along the walls, tense and silent. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-tanker.webp",
+  "seed": 3911,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a heavy fuel tanker spaceship seen from the side against a starfield, a long cylinder of rounded pressure tanks bound together in pale grey with a small cabin at the front, dusty and worn, soft warm running lights. Bare hull, no markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-ferry.webp",
+  "seed": 3921,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a compact passenger shuttle-bus spacecraft against a starfield, a rounded modular hull of cream and blue panels with round porthole windows glowing warm, small thrusters at the back, a docking collar at the front, smooth with no railings and no decks, everyday and friendly. Bare hull, no markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-patrol.webp",
+  "seed": 3913,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small fast patrol cutter spaceship seen against a starfield, a sleek wedge-shaped hull in plain dark blue-grey with a bright searchlight on its nose, tidy and official, cold light. Bare hull, no markings, no flags. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/prey-tug.webp",
+  "seed": 3922,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a small industrial salvage spacecraft against a starfield, a compact angular yellow hull with thruster pods, two long robotic grabber arms holding a torn piece of metal plating, bright floodlights on the front, scuffed and hardworking, no railings, no deck, no mast. Bare hull, no markings. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/relief-ship.webp",
+  "seed": 3915,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a relief supply ship in space, a broad white hull with a wide band of plain green around it and large soft round cargo pods clustered along its back, kindly and sturdy, warm golden light on its side, starfield behind. Bare hull, no markings, no symbols. No text, no lettering, no signs, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-night.webp",
+  "seed": 3923,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a space station dock at night, the ship berths in deep shadow lit only by low red emergency strip lights along the floor and a few amber work lamps, long dark gantries, a lone dockworker with a lantern, quiet and moody, dry and clean air. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-night.webp",
+  "seed": 3924,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a space station market at night, a few late stalls still open under strings of small warm bulbs and deep red wall lights, vendors tidying crates and sharing food, pools of low amber and red light, long shadows, quiet and human. Everything plain and unmarked, blank canopies. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-night.webp",
+  "seed": 3925,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a small bar on a space station late at night, low red and amber lighting, a few regulars at a worn counter sharing a laugh, a bartender wiping a glass, shadows and glowing bottles, warm and a little mysterious. Everything plain and unmarked, blank walls. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-palengke-1.webp",
+  "seed": 3926,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic daytime scene on the dock of a space station, a lively pop-up market of makeshift stalls with patched tarp canopies in bright colours, crates of fruit and vegetables, hand-painted blank boards, strings of paper lanterns, smiling vendors calling out, children running, a guide in a bright shirt waving, warm sunlight from tall windows, crowded and joyful. Everything plain and unmarked, no lettering. No weapons, no text, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-palengke-2.webp",
+  "seed": 3927,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic daytime scene in a space station concourse, a cheerful row of tiny shop stalls built from scrap panels and bright plastic crates, a woman selling bags of dried fruit from a small counter, hanging bunches of herbs and little lamps, a vendor handing a cup of tea to a customer, a stray dog asleep, warm light, crowded and friendly. Everything plain and unmarked, no lettering. No weapons, no text, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

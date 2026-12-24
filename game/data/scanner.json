@@ -25,6 +25,24 @@
    "text": "a broad wake with many small lights in it"
   },
   {
+   "id": "tanker",
+   "weight": 18,
+   "label": "a tanker",
+   "text": "a long slow wake, heavy with fuel"
+  },
+  {
+   "id": "ferry",
+   "weight": 10,
+   "label": "a ferry",
+   "text": "a short busy wake with many small lights"
+  },
+  {
+   "id": "tug",
+   "weight": 8,
+   "label": "a salvage tug",
+   "text": "a scrappy wake with something towed behind it"
+  },
+  {
    "id": "distress",
    "weight": 14,
    "label": "a distress call",
@@ -64,7 +82,9 @@
   "contact_distress": "The scope picks up %s. It will not go on repeating for long.",
   "faint_distress": "A call, then silence: %s that was, and is gone.",
   "distress_real": "You answer, and they are real: a small crew with a failing drive and a hold of good things. They press %d cr on you and a basket of fruit, and the whole crew of the little ship lines the rail to wave you off. Morale rises.",
-  "distress_trick": "You answer, and it is a lure. Lights come on in the dark, a hook finds the hull, and the raiders strip the hold before you can cast off. They leave you with a laugh."
+  "distress_trick": "You answer, and it is a lure. Lights come on in the dark, a hook finds the hull, and the raiders strip the hold before you can cast off. They leave you with a laugh.",
+  "prize_ferry": "The ferry's owners pay %d cr to have their passengers back, and you let them go. They will tell the story for years.",
+  "prize_tug": "You take the tug's strongbox, %d cr, and leave it its tow."
  },
  "fringe": [
   "ashfall",
@@ -88,6 +108,19 @@
   "raider": {
    "cash": 450,
    "bounty": 1
+  },
+  "tanker": {
+   "crates": [
+    4,
+    6
+   ]
+  },
+  "ferry": {
+   "ransom": 600,
+   "morale": -1
+  },
+  "tug": {
+   "cash": 250
   }
  },
  "cost_cr": 15,
