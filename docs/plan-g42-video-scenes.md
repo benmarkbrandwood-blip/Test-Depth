@@ -1,7 +1,7 @@
 # G42: short video scenes (a first test)
 
 **Librarian type:** plan
-**Status:** begun 2026-12-24. The first job is a test of whether the local video model (`docs/skill-video.md`) can make clips worth keeping. Nothing here goes into the game until the operator has seen the test clips.
+**Status:** begun 2026-12-24. The full catalogue is now in `plan-g43-cutscenes.md`. The first job is a test of whether the local video model (`docs/skill-video.md`) can make clips worth keeping. Nothing here goes into the game until the operator has seen the test clips.
 **Why:** the intro is twelve still pictures (`docs/plan-g35-intro-story.md`). A few moving scenes, 2 to 6 seconds each, would set the mood before the intro and mark the pivotal moments. The mood is the one in `plan-g41-mood-and-variety.md`: determined humanity, a market of stalls and guides, the fortunate beside the destitute, and a cold, bright, strange sky above it.
 
 ## Rules for every scene
