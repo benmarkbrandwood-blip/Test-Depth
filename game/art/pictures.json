@@ -4510,17 +4510,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/market-consortium.webp",
-  "seed": 3713,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic scene of a formal trading hall inside a space station, polished pale floor, tall columns, orderly counters with brass scales and neat stacks of sealed crates, clerks in grey suits, cool white light with gold accents. Everything plain and unmarked. No text, no lettering, no signs, no banners, no symbols.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/market-union.webp",
   "seed": 3714,
   "width": 1536,
@@ -4529,17 +4518,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic scene of a rough workers' market inside a space station, ore sacks, tool racks, drums of coolant and stacks of machine parts on bare steel tables, miners and hauliers in dusty overalls, harsh white work lights, exposed pipes. Everything plain and unmarked. No text, no lettering, no signs, no banners, no symbols.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/market-syndicates.webp",
-  "seed": 3715,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic scene of a cramped back-room market in a hidden space station, goods on blankets and under a tarpaulin, a few hooded figures in shadow, a single dim green lamp and some mismatched coloured bulbs, welded scrap walls. Everything plain and unmarked. No text, no lettering, no signs, no weapons.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4606,17 +4584,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic interior of a rough mining station dock, a dusty hangar bay with ore haulers, heavy loaders, bulk ore hoppers and orange work lights, miners in dusty overalls at a distance, a large open bay door showing stars and a cratered rock. Everything plain and unmarked. No text, no lettering, no signs.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/dock-syndicates.webp",
-  "seed": 3725,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic interior of a hidden smugglers' dock carved into rock, a low cavern bay lit by a few mismatched coloured lamps, a patched small spacecraft on rough blocks, scrap plates, crooked cranes, stacked unmarked crates under a tarpaulin, deep shadows. No text, no lettering, no signs, no weapons.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4914,6 +4881,39 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic daytime scene in a space station concourse, a cheerful row of tiny shop stalls built from scrap panels and bright plastic crates, a woman selling bags of dried fruit from a small counter, hanging bunches of herbs and little lamps, a vendor handing a cup of tea to a customer, a stray dog asleep, warm light, crowded and friendly. Everything plain and unmarked, no lettering. No weapons, no text, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-consortium.webp",
+  "seed": 3933,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of an orderly merchants' market in a wide curved space station arcade, ribbed pale steel arches with gold trim and cool white light strips, matching dark blue canopies over identical neat stalls, goods arranged in tidy rows: fresh fruit and vegetables in graded wooden crates, bolts of cloth, brass hand scales, stacked sealed boxes, vendors in clean aprons and waistcoats standing attentively, well-dressed shoppers browsing with baskets, polished reflective floor, a few warm lamps, calm and prosperous, still lively, no lettering, no signs",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/market-syndicates.webp",
+  "seed": 3941,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a lawless black market in a pirate space station, narrow crooked passage of welded scrap plate and rusted girders, makeshift stalls of dented barrels and cargo crates with loot piled on them: salvaged machine parts, tangled cables, mismatched helmets, stolen goods under torn tarps, flickering bare bulbs and a sodium-orange lamp, smoke and steam, graffiti-like smears of paint without letters, rough hard-faced people in patched coats and scarves bargaining, shadows and grime, dripping pipes, dangerous and gritty, no lettering, no weapons",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dock-syndicates.webp",
+  "seed": 3942,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic scene of a pirate hideout dock inside a hollowed asteroid, ragged rough-cut rock walls bolted with scrap steel plates, a battered patched small spacecraft with mismatched hull panels and scorch marks held in a jury-rigged cradle of chains and welded beams, crooked cranes, oil-stained floor, piles of stolen cargo crates under torn tarps, a few hard-looking crew in patched coats hauling crates, bare bulbs and red work lamps, sparks from a welder, grime and smoke, dangerous and rough, no lettering, no weapons",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
