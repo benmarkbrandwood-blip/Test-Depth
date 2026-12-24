@@ -73,7 +73,7 @@ static func accept(game, id: Variant) -> String:
 			game.taken[offer.id] = game.day()
 			var percents: Array = game.data.rules.job_renew_pay_percents
 			game.pay_percent[offer.id] = percents[game.rng.between("market", 0, percents.size() - 1)]
-			game.events.append({"kind": "accepted", "job": offer.id, "pay": offer.pay})
+			game.events.append({"kind": "accepted", "job": offer.id, "pay": offer.pay, "day": game.day()})
 			Pods.lend(game, offer)
 			return ""
 	return "that job is not on offer here"
@@ -171,9 +171,10 @@ static func expire(game) -> void:
 	if game.job.is_empty() or not game.deciding.is_empty() or game.day() <= last_day(game):
 		return
 	var id: String = game.job.id
+	var taken: int = game.job.day
 	game.change_standing({game.data.ports[game.data.jobs[id].from_port].faction: -forfeit_cost(game.data, id)})
 	game.job = {}
-	game.events.append({"kind": "forfeited", "job": id})
+	game.events.append({"kind": "forfeited", "job": id, "day": taken})
 
 
 static func intercepting(game, to: String) -> bool:

@@ -311,151 +311,3984 @@
   "pay": 520,
   "crates": 6
  },
- {"id": "j20", "from_port": "haven", "to_port": "rafe", "type": "intercept", "days_allowed": 6, "pay": 900, "crates": 0, "intercept": true},
- {"id": "j21", "from_port": "kilnholm", "to_port": "saltmere", "type": "intercept", "days_allowed": 7, "pay": 950, "crates": 0, "intercept": true},
- {"id": "j22", "from_port": "rafe", "to_port": "haven", "type": "snare", "days_allowed": 8, "pay": 600, "crates": 0, "boarding": {"crew": 5, "target": "a Consortium ore carrier with a ledger the Union wants", "victim": "consortium", "hold": {"alloys": 6, "parts": 4}}},
- {"id": "j23", "from_port": "saltmere", "to_port": "rafe", "type": "snare", "days_allowed": 8, "pay": 650, "crates": 0, "boarding": {"crew": 3, "target": "a Guild courier with a sealed case the Syndicates want", "victim": "guild", "hold": {"medicine": 4, "water": 6}}},
- {"id": "j32", "from_port": "slipway", "to_port": "bulwark", "type": "cargo", "days_allowed": 3, "pay": 300, "crates": 4},
- {"id": "j33", "faction_job": true, "from_port": "respite", "to_port": "bulwark", "type": "rescue", "days_allowed": 4, "pay": 700, "crates": 2, "decision": {"situation": "Families from a lost colony, waiting at the camp for a berth. The fortress will take a few under Mandate seal. The camp has more than that.", "options": [{"text": "Carry the sealed families, as the Mandate asks", "pay": 700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"haldmark": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Take more than the seal allows. On a fail the fortress fines you 250 and keeps the cargo", "pay": 950, "roll_needed": 3, "fail_cost": 250, "standing_pass": {"haldmark": -1}, "standing_fail": {"haldmark": -1}, "morale": 1, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Bribe the quartermaster 150 to look away from the extras", "pay": 950, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"haldmark": -1}, "standing_fail": {}, "morale": 1, "extra_days": 0, "up_front_cost": 150, "paid_on_fail": false}]}},
- {"id": "j34", "from_port": "bulwark", "to_port": "slipway", "type": "cargo", "days_allowed": 3, "pay": 320, "crates": 6},
- {"id": "j30", "reveals": "relay", "from_port": "bulwark", "to_port": "haven", "type": "cargo", "days_allowed": 6, "pay": 820, "crates": 6},
- {"id": "j35", "faction_job": true, "lends": "cargo", "from_port": "bulwark", "to_port": "respite", "type": "cargo", "days_allowed": 4, "pay": 600, "crates": 22},
- {"id": "j31", "from_port": "haven", "to_port": "bulwark", "type": "cargo", "days_allowed": 6, "pay": 860, "crates": 8},
- {"id": "j40", "from_port": "anvil", "to_port": "kettle", "type": "cargo", "days_allowed": 6, "pay": 780, "crates": 7},
- {"id": "j41", "from_port": "anvil", "to_port": "skimmer", "type": "cargo", "days_allowed": 8, "pay": 1240, "crates": 7},
- {"id": "j42", "from_port": "kettle", "to_port": "tarn", "type": "cargo", "days_allowed": 5, "pay": 600, "crates": 7},
- {"id": "j43", "from_port": "kettle", "to_port": "skimmer", "type": "cargo", "days_allowed": 7, "pay": 1080, "crates": 8},
- {"id": "j44", "from_port": "tarn", "to_port": "kettle", "type": "cargo", "days_allowed": 5, "pay": 620, "crates": 5},
- {"id": "j45", "from_port": "tarn", "to_port": "anvil", "type": "cargo", "days_allowed": 7, "pay": 1250, "crates": 4},
- {"id": "j46", "from_port": "skimmer", "to_port": "tarn", "type": "cargo", "days_allowed": 6, "pay": 870, "crates": 6},
- {"id": "j47", "from_port": "skimmer", "to_port": "anvil", "type": "cargo", "days_allowed": 8, "pay": 1410, "crates": 4},
- {"id": "j48", "from_port": "kettle", "to_port": "skimmer", "type": "cargo", "days_allowed": 8, "pay": 900, "crates": 6, "decision": {"situation": "Sealed coolant and rig parts from the yard, for the platform's overdue skimmers. The yard seal says: no stops, no sales. The platform foreman says the rigs are closing one by one.", "options": [{"text": "Deliver it sealed, as the yard asks", "pay": 900, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"haldmark": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Sell the foreman half at his price. On a fail the yard fines you 250", "pay": 1150, "roll_needed": 3, "fail_cost": 250, "standing_pass": {"union": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Break the seal and lend the rigs a day's fuel (1 extra day)", "pay": 1000, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1, "haldmark": -1}, "standing_fail": {}, "morale": 1, "extra_days": 1, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j49", "from_port": "bulwark", "to_port": "kettle", "type": "cargo", "days_allowed": 7, "pay": 1120, "crates": 6},
- {"id": "j50", "from_port": "kettle", "to_port": "bulwark", "type": "cargo", "days_allowed": 7, "pay": 1080, "crates": 6},
- {"id": "j51", "from_port": "tollhouse", "to_port": "tally", "type": "cargo", "days_allowed": 4, "pay": 360, "crates": 6},
- {"id": "j52", "from_port": "tollhouse", "to_port": "pennant", "type": "cargo", "days_allowed": 5, "pay": 540, "crates": 8},
- {"id": "j53", "from_port": "tally", "to_port": "tollhouse", "type": "cargo", "days_allowed": 4, "pay": 390, "crates": 7},
- {"id": "j54", "from_port": "tally", "to_port": "pennant", "type": "cargo", "days_allowed": 5, "pay": 510, "crates": 6},
- {"id": "j55", "from_port": "pennant", "to_port": "tally", "type": "cargo", "days_allowed": 5, "pay": 640, "crates": 4},
- {"id": "j56", "from_port": "pennant", "to_port": "tollhouse", "type": "cargo", "days_allowed": 5, "pay": 600, "crates": 5},
- {"id": "j57", "from_port": "tally", "to_port": "tollhouse", "type": "cargo", "days_allowed": 6, "pay": 450, "crates": 4, "decision": {"situation": "Four crates for the customs gate, marked as spares. The packing list says electronics. The gate officer reads every list twice.", "options": [{"text": "Declare it as it is and pay the duty (100)", "pay": 450, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"consortium": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 100, "paid_on_fail": false}, {"text": "Let the 'spares' stand. On a fail the gate keeps the cargo and fines you 300", "pay": 580, "roll_needed": 3, "fail_cost": 300, "standing_pass": {}, "standing_fail": {"consortium": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay the officer 150 to read it once", "pay": 580, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"consortium": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 150, "paid_on_fail": false}]}},
- {"id": "j58", "from_port": "kilnholm", "to_port": "tollhouse", "type": "cargo", "days_allowed": 7, "pay": 1100, "crates": 6},
- {"id": "j59", "from_port": "tollhouse", "to_port": "kilnholm", "type": "cargo", "days_allowed": 7, "pay": 1000, "crates": 6},
- {"id": "j60", "from_port": "citadel", "to_port": "oxide", "type": "cargo", "days_allowed": 4, "pay": 350, "crates": 8},
- {"id": "j61", "from_port": "citadel", "to_port": "rime", "type": "cargo", "days_allowed": 7, "pay": 970, "crates": 8},
- {"id": "j62", "from_port": "oxide", "to_port": "citadel", "type": "cargo", "days_allowed": 4, "pay": 360, "crates": 8},
- {"id": "j63", "from_port": "oxide", "to_port": "rime", "type": "cargo", "days_allowed": 6, "pay": 870, "crates": 4},
- {"id": "j64", "from_port": "tinker", "to_port": "citadel", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 8},
- {"id": "j65", "from_port": "tinker", "to_port": "rime", "type": "cargo", "days_allowed": 6, "pay": 870, "crates": 7},
- {"id": "j66", "from_port": "farside", "to_port": "citadel", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 4},
- {"id": "j67", "from_port": "farside", "to_port": "tinker", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 7},
- {"id": "j68", "from_port": "rime", "to_port": "farside", "type": "cargo", "days_allowed": 5, "pay": 570, "crates": 7},
- {"id": "j69", "from_port": "rime", "to_port": "citadel", "type": "cargo", "days_allowed": 7, "pay": 1150, "crates": 6},
- {"id": "j70", "from_port": "citadel", "to_port": "rime", "type": "espionage", "days_allowed": 9, "pay": 1100, "crates": 2, "decision": {"situation": "A sealed ledger from the Combine's capital offices, for a quiet station far out. A clerk presses it into your hands and does not say why it must leave the city on a free ship.", "options": [{"text": "Carry it to Rime unopened", "pay": 1100, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"consortium": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Copy it first. On a fail the clerk's watchers take the ship's papers and fine you 300", "pay": 1500, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"consortium": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Let the Syndicates' man on the dock look first, for a fee", "pay": 700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1, "consortium": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j71", "from_port": "tollhouse", "to_port": "citadel", "type": "cargo", "days_allowed": 7, "pay": 1200, "crates": 6},
- {"id": "j72", "from_port": "citadel", "to_port": "tollhouse", "type": "cargo", "days_allowed": 7, "pay": 1040, "crates": 6},
- {"id": "j73", "from_port": "cinder", "to_port": "sill", "type": "cargo", "days_allowed": 4, "pay": 320, "crates": 6},
- {"id": "j74", "from_port": "cinder", "to_port": "harrow", "type": "cargo", "days_allowed": 7, "pay": 1270, "crates": 6},
- {"id": "j75", "from_port": "sill", "to_port": "cinder", "type": "cargo", "days_allowed": 4, "pay": 290, "crates": 6},
- {"id": "j76", "from_port": "sill", "to_port": "harrow", "type": "cargo", "days_allowed": 6, "pay": 920, "crates": 4},
- {"id": "j77", "from_port": "seedvault", "to_port": "cinder", "type": "cargo", "days_allowed": 5, "pay": 540, "crates": 6},
- {"id": "j78", "from_port": "seedvault", "to_port": "sill", "type": "cargo", "days_allowed": 5, "pay": 510, "crates": 6},
- {"id": "j79", "from_port": "harrow", "to_port": "seedvault", "type": "cargo", "days_allowed": 5, "pay": 550, "crates": 4},
- {"id": "j80", "from_port": "harrow", "to_port": "cinder", "type": "cargo", "days_allowed": 7, "pay": 1060, "crates": 4},
- {"id": "j81", "from_port": "harrow", "to_port": "sill", "type": "rescue", "days_allowed": 7, "pay": 640, "crates": 5, "decision": {"situation": "Grain for the relief station, with the quota stamped on every crate. The station queue is longer than the quota, and a trader on the dock is offering twice the price for the same crates.", "options": [{"text": "Deliver the full quota to the station", "pay": 640, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"guild": 1}, "standing_fail": {}, "morale": 1, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Sell the trader two crates. On a fail the Guild stamps your papers and fines you 200", "pay": 900, "roll_needed": 3, "fail_cost": 200, "standing_pass": {"guild": -1}, "standing_fail": {"guild": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Hold back a crate for the station's clinic, off the books", "pay": 640, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"guild": 1}, "standing_fail": {}, "morale": 1, "extra_days": 1, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j82", "from_port": "greenreach", "to_port": "harrow", "type": "cargo", "days_allowed": 8, "pay": 1430, "crates": 6},
- {"id": "j83", "from_port": "harrow", "to_port": "greenreach", "type": "cargo", "days_allowed": 8, "pay": 1240, "crates": 6},
- {"id": "j84", "from_port": "umbra", "to_port": "ember", "type": "cargo", "days_allowed": 4, "pay": 290, "crates": 5},
- {"id": "j85", "from_port": "umbra", "to_port": "hush", "type": "cargo", "days_allowed": 6, "pay": 890, "crates": 5},
- {"id": "j86", "from_port": "ember", "to_port": "pall", "type": "cargo", "days_allowed": 4, "pay": 280, "crates": 8},
- {"id": "j87", "from_port": "ember", "to_port": "hush", "type": "cargo", "days_allowed": 5, "pay": 590, "crates": 4},
- {"id": "j88", "from_port": "pall", "to_port": "ember", "type": "cargo", "days_allowed": 4, "pay": 330, "crates": 5},
- {"id": "j89", "from_port": "pall", "to_port": "umbra", "type": "cargo", "days_allowed": 5, "pay": 510, "crates": 6},
- {"id": "j90", "from_port": "hush", "to_port": "ember", "type": "cargo", "days_allowed": 5, "pay": 520, "crates": 7},
- {"id": "j91", "from_port": "hush", "to_port": "umbra", "type": "cargo", "days_allowed": 6, "pay": 780, "crates": 8},
- {"id": "j92", "from_port": "ember", "to_port": "hush", "type": "espionage", "days_allowed": 7, "pay": 700, "crates": 3, "decision": {"situation": "Ceramic cases for the listening post. The Deepfolk ask that the ship runs unlit, and the post asks that it arrives on time. Both cannot be had, and the post's people are watching the lane for the ship's heat.", "options": [{"text": "Run unlit and slow (2 extra days)", "pay": 700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 2, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Run on time and warm. On a fail the post turns you away and the Deepfolk think less of you", "pay": 900, "roll_needed": 3, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {"union": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Dive and drift in. The cases are fine; the crew grumble", "pay": 700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": -1, "extra_days": 1, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j93", "from_port": "rafe", "to_port": "pall", "type": "cargo", "days_allowed": 9, "pay": 1790, "crates": 6},
- {"id": "j94", "from_port": "pall", "to_port": "rafe", "type": "cargo", "days_allowed": 9, "pay": 1400, "crates": 6},
- {"id": "j95", "from_port": "slag", "to_port": "dune", "type": "cargo", "days_allowed": 4, "pay": 310, "crates": 7},
- {"id": "j96", "from_port": "slag", "to_port": "hollow", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 4},
- {"id": "j97", "from_port": "dune", "to_port": "rigg", "type": "cargo", "days_allowed": 4, "pay": 310, "crates": 5},
- {"id": "j98", "from_port": "dune", "to_port": "hollow", "type": "cargo", "days_allowed": 5, "pay": 640, "crates": 8},
- {"id": "j99", "from_port": "rigg", "to_port": "dune", "type": "cargo", "days_allowed": 4, "pay": 330, "crates": 6},
- {"id": "j100", "from_port": "rigg", "to_port": "hollow", "type": "cargo", "days_allowed": 5, "pay": 560, "crates": 8},
- {"id": "j101", "from_port": "hollow", "to_port": "dune", "type": "cargo", "days_allowed": 5, "pay": 660, "crates": 4},
- {"id": "j102", "from_port": "hollow", "to_port": "slag", "type": "cargo", "days_allowed": 5, "pay": 520, "crates": 5},
- {"id": "j103", "from_port": "dune", "to_port": "rigg", "type": "cargo", "days_allowed": 5, "pay": 430, "crates": 6, "decision": {"situation": "The pickers on Dune are out on strike. The platform at Rigg needs its parts and its water. The clan on the dock says no ship moves a crate until the strike ends; the platform says they will pay double.", "options": [{"text": "Honour the picket and wait out two days", "pay": 430, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 2, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Slip out in the night. On a fail the pickets mark the ship and fine you 250", "pay": 600, "roll_needed": 3, "fail_cost": 250, "standing_pass": {"union": -1}, "standing_fail": {"union": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay the strike fund 100 for the right to go", "pay": 430, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 100, "paid_on_fail": false}]}},
- {"id": "j104", "from_port": "rafe", "to_port": "slag", "type": "cargo", "days_allowed": 8, "pay": 1280, "crates": 6},
- {"id": "j105", "from_port": "slag", "to_port": "rafe", "type": "cargo", "days_allowed": 8, "pay": 1440, "crates": 6},
- {"id": "j106", "from_port": "spindrift", "to_port": "brinehall", "type": "cargo", "days_allowed": 4, "pay": 290, "crates": 7},
- {"id": "j107", "from_port": "spindrift", "to_port": "fathom", "type": "cargo", "days_allowed": 5, "pay": 540, "crates": 6},
- {"id": "j108", "from_port": "brinehall", "to_port": "buoy", "type": "cargo", "days_allowed": 4, "pay": 310, "crates": 8},
- {"id": "j109", "from_port": "brinehall", "to_port": "spindrift", "type": "cargo", "days_allowed": 4, "pay": 350, "crates": 8},
- {"id": "j110", "from_port": "fathom", "to_port": "brinehall", "type": "cargo", "days_allowed": 4, "pay": 310, "crates": 7},
- {"id": "j111", "from_port": "fathom", "to_port": "spindrift", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 8},
- {"id": "j112", "from_port": "buoy", "to_port": "brinehall", "type": "cargo", "days_allowed": 4, "pay": 300, "crates": 5},
- {"id": "j113", "from_port": "buoy", "to_port": "spindrift", "type": "cargo", "days_allowed": 5, "pay": 630, "crates": 6},
- {"id": "j114", "from_port": "spindrift", "to_port": "brinehall", "type": "smuggling", "days_allowed": 5, "pay": 550, "crates": 4, "decision": {"situation": "Elixir for a buyer in the habitats, packed as medicine. The Tidal dock wardens search every ship that comes in loaded. The buyer is already waiting.", "options": [{"text": "Run it past the wardens. On a fail they seize the crates and fine you 300", "pay": 800, "roll_needed": 4, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"syndicates": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Hand it to the dens' own runner and take a small fee", "pay": 330, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Carry only the medicine and leave the elixir on the dock", "pay": 330, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j115", "from_port": "haven", "to_port": "brinehall", "type": "cargo", "days_allowed": 7, "pay": 1100, "crates": 6},
- {"id": "j116", "from_port": "brinehall", "to_port": "haven", "type": "cargo", "days_allowed": 7, "pay": 1150, "crates": 6},
- {"id": "j117", "from_port": "crossing", "to_port": "envoy", "type": "cargo", "days_allowed": 4, "pay": 350, "crates": 7},
- {"id": "j118", "from_port": "crossing", "to_port": "quad", "type": "cargo", "days_allowed": 7, "pay": 1060, "crates": 6},
- {"id": "j119", "from_port": "envoy", "to_port": "crossing", "type": "cargo", "days_allowed": 4, "pay": 310, "crates": 6},
- {"id": "j120", "from_port": "envoy", "to_port": "quad", "type": "cargo", "days_allowed": 7, "pay": 1140, "crates": 7},
- {"id": "j121", "from_port": "quad", "to_port": "crossing", "type": "cargo", "days_allowed": 7, "pay": 1120, "crates": 8},
- {"id": "j122", "from_port": "quad", "to_port": "envoy", "type": "cargo", "days_allowed": 7, "pay": 1190, "crates": 8},
- {"id": "j123", "from_port": "crossing", "to_port": "envoy", "type": "cargo", "days_allowed": 4, "pay": 450, "crates": 1, "decision": {"situation": "A sealed letter for the embassy. Two courtiers asked you to carry one each: one from the Haldmark side, one from the Arc side. Both pay, and both say theirs must arrive first.", "options": [{"text": "Carry the Haldmark letter", "pay": 450, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"haldmark": 1, "consortium": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Carry the Arc letter", "pay": 450, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"consortium": 1, "haldmark": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Carry both and deliver them at once. On a fail neither side forgives it", "pay": 700, "roll_needed": 4, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {"haldmark": -1, "consortium": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j124", "from_port": "haven", "to_port": "crossing", "type": "cargo", "days_allowed": 8, "pay": 1430, "crates": 6},
- {"id": "j125", "from_port": "crossing", "to_port": "haven", "type": "cargo", "days_allowed": 8, "pay": 1450, "crates": 6},
- {"id": "j126", "from_port": "gutter", "to_port": "hulk", "type": "cargo", "days_allowed": 5, "pay": 540, "crates": 8},
- {"id": "j127", "from_port": "gutter", "to_port": "skerry", "type": "cargo", "days_allowed": 6, "pay": 740, "crates": 5},
- {"id": "j128", "from_port": "hulk", "to_port": "tether", "type": "cargo", "days_allowed": 4, "pay": 330, "crates": 4},
- {"id": "j129", "from_port": "hulk", "to_port": "skerry", "type": "cargo", "days_allowed": 5, "pay": 570, "crates": 6},
- {"id": "j130", "from_port": "tether", "to_port": "hulk", "type": "cargo", "days_allowed": 4, "pay": 270, "crates": 7},
- {"id": "j131", "from_port": "tether", "to_port": "skerry", "type": "cargo", "days_allowed": 5, "pay": 520, "crates": 8},
- {"id": "j132", "from_port": "skerry", "to_port": "hulk", "type": "cargo", "days_allowed": 5, "pay": 590, "crates": 4},
- {"id": "j133", "from_port": "skerry", "to_port": "gutter", "type": "cargo", "days_allowed": 6, "pay": 760, "crates": 5},
- {"id": "j134", "from_port": "tether", "to_port": "gutter", "type": "rescue", "days_allowed": 8, "pay": 600, "crates": 6, "decision": {"situation": "The colony's contract workers ask passage out. The colony says they are bound for another two years. The ship has room for a few, and the gate watch is lazy.", "options": [{"text": "Refuse, and take the colony's own cargo to Gutter", "pay": 600, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"consortium": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Carry the workers out. On a fail the colony takes the ship's papers and fines you 300", "pay": 900, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"consortium": -1}, "morale": 1, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Carry them and the cargo, and bribe the watch 150", "pay": 900, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 1, "extra_days": 0, "up_front_cost": 150, "paid_on_fail": false}]}},
- {"id": "j135", "from_port": "rafe", "to_port": "gutter", "type": "cargo", "days_allowed": 9, "pay": 1430, "crates": 6},
- {"id": "j136", "from_port": "gutter", "to_port": "rafe", "type": "cargo", "days_allowed": 9, "pay": 1840, "crates": 6},
- {"id": "j137", "from_port": "verger", "to_port": "cantor", "type": "cargo", "days_allowed": 4, "pay": 280, "crates": 5},
- {"id": "j138", "from_port": "verger", "to_port": "reliquary", "type": "cargo", "days_allowed": 6, "pay": 860, "crates": 7},
- {"id": "j139", "from_port": "cantor", "to_port": "verger", "type": "cargo", "days_allowed": 4, "pay": 300, "crates": 8},
- {"id": "j140", "from_port": "cantor", "to_port": "reliquary", "type": "cargo", "days_allowed": 6, "pay": 940, "crates": 7},
- {"id": "j141", "from_port": "antiphon", "to_port": "cantor", "type": "cargo", "days_allowed": 5, "pay": 620, "crates": 8},
- {"id": "j142", "from_port": "antiphon", "to_port": "verger", "type": "cargo", "days_allowed": 5, "pay": 540, "crates": 7},
- {"id": "j143", "from_port": "reliquary", "to_port": "antiphon", "type": "cargo", "days_allowed": 5, "pay": 560, "crates": 4},
- {"id": "j144", "from_port": "reliquary", "to_port": "verger", "type": "cargo", "days_allowed": 6, "pay": 840, "crates": 8},
- {"id": "j145", "from_port": "cantor", "to_port": "reliquary", "type": "cargo", "days_allowed": 10, "pay": 900, "crates": 2, "decision": {"situation": "Two sealed boxes of liturgy for the relic site at the edge of the system. A buyer on the dock offers triple, no questions, for what is in them.", "options": [{"text": "Deliver them sealed", "pay": 900, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"choir": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Sell one to the buyer. On a fail the Choir learns of it", "pay": 1500, "roll_needed": 3, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {"choir": -2}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Deliver them and stay for the vigil (2 extra days)", "pay": 900, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"choir": 1}, "standing_fail": {}, "morale": 1, "extra_days": 2, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j146", "from_port": "sanctum", "to_port": "cantor", "type": "cargo", "days_allowed": 10, "pay": 1860, "crates": 6},
- {"id": "j147", "from_port": "cantor", "to_port": "sanctum", "type": "cargo", "days_allowed": 10, "pay": 1740, "crates": 6},
- {"id": "j148", "from_port": "beacon", "to_port": "gaslight", "type": "cargo", "days_allowed": 5, "pay": 590, "crates": 4},
- {"id": "j149", "from_port": "beacon", "to_port": "wick", "type": "cargo", "days_allowed": 5, "pay": 590, "crates": 7},
- {"id": "j150", "from_port": "gaslight", "to_port": "glimmer", "type": "cargo", "days_allowed": 4, "pay": 300, "crates": 7},
- {"id": "j151", "from_port": "gaslight", "to_port": "wick", "type": "cargo", "days_allowed": 5, "pay": 500, "crates": 4},
- {"id": "j152", "from_port": "glimmer", "to_port": "gaslight", "type": "cargo", "days_allowed": 4, "pay": 350, "crates": 7},
- {"id": "j153", "from_port": "glimmer", "to_port": "wick", "type": "cargo", "days_allowed": 5, "pay": 500, "crates": 7},
- {"id": "j154", "from_port": "wick", "to_port": "beacon", "type": "cargo", "days_allowed": 5, "pay": 600, "crates": 8},
- {"id": "j155", "from_port": "wick", "to_port": "glimmer", "type": "cargo", "days_allowed": 5, "pay": 580, "crates": 4},
- {"id": "j156", "from_port": "gaslight", "to_port": "beacon", "type": "cargo", "days_allowed": 4, "pay": 650, "crates": 1, "decision": {"situation": "A stranger in the bar slides over a sealed envelope. 'For the hub's dock office. Say nothing of who gave it to you.' He pays well and he looks over his shoulder.", "options": [{"text": "Deliver it to the dock office", "pay": 650, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Read it first. On a fail the stranger's friends find you", "pay": 850, "roll_needed": 3, "fail_cost": 200, "standing_pass": {"syndicates": 1}, "standing_fail": {"brokers": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Turn it in to the dock office unopened, with the stranger's description", "pay": 350, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"brokers": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}]}},
- {"id": "j157", "from_port": "haven", "to_port": "beacon", "type": "cargo", "days_allowed": 7, "pay": 1160, "crates": 6},
- {"id": "j158", "from_port": "beacon", "to_port": "haven", "type": "cargo", "days_allowed": 7, "pay": 1150, "crates": 6},
- {"id": "j159", "from_port": "verge", "to_port": "seedvault", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
- {"id": "j160", "from_port": "canopy", "to_port": "harrow", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
- {"id": "j161", "from_port": "seedvault", "to_port": "verge", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
- {"id": "j162", "from_port": "harrow", "to_port": "canopy", "type": "cargo", "days_allowed": 4, "pay": 160, "crates": 5},
- {"id": "j163", "from_port": "verge", "to_port": "canopy", "type": "cargo", "days_allowed": 5, "pay": 260, "crates": 6},
- {"id": "j164", "from_port": "canopy", "to_port": "verge", "type": "cargo", "days_allowed": 5, "pay": 260, "crates": 6},
- {"id": "j170", "bar": true, "from_port": "haven", "to_port": "saltmere", "type": "smuggling", "days_allowed": 4, "pay": 1000, "crates": 4, "decision": {"situation": "A dockside fixer has crates that are to reach Saltmere without a manifest.", "options": [{"text": "Slip it past the inspectors. On a fail they seize it and fine you 300", "pay": 1000, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay a clerk 200 to stamp it through", "pay": 1000, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 200, "paid_on_fail": false}]}},
- {"id": "j171", "bar": true, "from_port": "kilnholm", "to_port": "rafe", "type": "smuggling", "days_allowed": 4, "pay": 900, "crates": 4, "decision": {"situation": "Rig parts that left the Foundry by the back door. The buyer at Rafe asks no questions.", "options": [{"text": "Slip it past the inspectors. On a fail they seize it and fine you 300", "pay": 900, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay a clerk 200 to stamp it through", "pay": 900, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 200, "paid_on_fail": false}]}},
- {"id": "j172", "bar": true, "from_port": "rafe", "to_port": "sanctum", "type": "smuggling", "days_allowed": 4, "pay": 950, "crates": 3, "decision": {"situation": "Stimulants for someone inside the monastery walls, packed as candle wax.", "options": [{"text": "Slip it past the inspectors. On a fail they seize it and fine you 300", "pay": 950, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay a clerk 200 to stamp it through", "pay": 950, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 200, "paid_on_fail": false}]}},
- {"id": "j173", "bar": true, "from_port": "saltmere", "to_port": "greenreach", "type": "smuggling", "days_allowed": 5, "pay": 1050, "crates": 3, "decision": {"situation": "A sealed case for a farm on Greenreach. The seller will not say what is in it, and nor will the case.", "options": [{"text": "Slip it past the inspectors. On a fail they seize it and fine you 300", "pay": 1050, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay a clerk 200 to stamp it through", "pay": 1050, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 200, "paid_on_fail": false}]}},
- {"id": "j174", "bar": true, "from_port": "greenreach", "to_port": "kilnholm", "type": "smuggling", "days_allowed": 5, "pay": 880, "crates": 5, "decision": {"situation": "Seed stock the Compact has not licensed, for a grower who pays in cash.", "options": [{"text": "Slip it past the inspectors. On a fail they seize it and fine you 300", "pay": 880, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"syndicates": 1}, "standing_fail": {"haldmark": -1}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay a clerk 200 to stamp it through", "pay": 880, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"syndicates": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 200, "paid_on_fail": false}]}},
- {"id": "j175", "from_port": "haven", "to_port": "bulwark", "type": "smuggling", "days_allowed": 6, "pay": 1800, "crates": 4, "decision": {"situation": "Sealed medicine for the besieged yards. Haldmark's pickets sit across every lane in; only a ship that comes in dark will not be boarded.", "options": [{"text": "Dive and wait it out (2 extra days)", "pay": 1800, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 2, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Bluff. On a fail the cargo is lost and you are fined 300", "pay": 2340, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay the patrol 400", "pay": 1800, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1, "syndicates": 1, "brokers": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 400, "paid_on_fail": false}]}},
- {"id": "j176", "from_port": "kilnholm", "to_port": "slipway", "type": "smuggling", "days_allowed": 6, "pay": 1700, "crates": 4, "decision": {"situation": "Parts for a yard the blockade has starved. The customer pays double for a ship that does not appear on any picket's log.", "options": [{"text": "Dive and wait it out (2 extra days)", "pay": 1700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 2, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Bluff. On a fail the cargo is lost and you are fined 300", "pay": 2210, "roll_needed": 3, "fail_cost": 300, "standing_pass": {"union": 1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 0, "paid_on_fail": false}, {"text": "Pay the patrol 400", "pay": 1700, "roll_needed": 0, "fail_cost": 0, "standing_pass": {"union": 1, "syndicates": 1, "brokers": -1}, "standing_fail": {}, "morale": 0, "extra_days": 0, "up_front_cost": 400, "paid_on_fail": false}]}},
- {"id": "j177", "from_port": "tether", "to_port": "skerry", "type": "hunt", "days_allowed": 7, "pay": 900, "crates": 0, "hunt": "raider"},
- {"id": "j178", "from_port": "hulk", "to_port": "gutter", "type": "hunt", "days_allowed": 7, "pay": 950, "crates": 0, "hunt": "raider"},
- {"id": "j179", "from_port": "gutter", "to_port": "tether", "type": "hunt", "days_allowed": 7, "pay": 1100, "crates": 0, "hunt": "raider", "bar": true},
- {"id": "j180", "from_port": "slag", "to_port": "dune", "type": "hunt", "days_allowed": 7, "pay": 900, "crates": 0, "hunt": "raider"},
- {"id": "j181", "from_port": "rigg", "to_port": "slag", "type": "hunt", "days_allowed": 7, "pay": 950, "crates": 0, "hunt": "raider"}
+ {
+  "id": "j20",
+  "from_port": "haven",
+  "to_port": "rafe",
+  "type": "intercept",
+  "days_allowed": 6,
+  "pay": 900,
+  "crates": 0,
+  "intercept": true
+ },
+ {
+  "id": "j21",
+  "from_port": "kilnholm",
+  "to_port": "saltmere",
+  "type": "intercept",
+  "days_allowed": 7,
+  "pay": 950,
+  "crates": 0,
+  "intercept": true
+ },
+ {
+  "id": "j22",
+  "from_port": "rafe",
+  "to_port": "haven",
+  "type": "snare",
+  "days_allowed": 8,
+  "pay": 600,
+  "crates": 0,
+  "boarding": {
+   "crew": 5,
+   "target": "a Consortium ore carrier with a ledger the Union wants",
+   "victim": "consortium",
+   "hold": {
+    "alloys": 6,
+    "parts": 4
+   }
+  }
+ },
+ {
+  "id": "j23",
+  "from_port": "saltmere",
+  "to_port": "rafe",
+  "type": "snare",
+  "days_allowed": 8,
+  "pay": 650,
+  "crates": 0,
+  "boarding": {
+   "crew": 3,
+   "target": "a Guild courier with a sealed case the Syndicates want",
+   "victim": "guild",
+   "hold": {
+    "medicine": 4,
+    "water": 6
+   }
+  }
+ },
+ {
+  "id": "j32",
+  "from_port": "slipway",
+  "to_port": "bulwark",
+  "type": "cargo",
+  "days_allowed": 3,
+  "pay": 300,
+  "crates": 4
+ },
+ {
+  "id": "j33",
+  "faction_job": true,
+  "from_port": "respite",
+  "to_port": "bulwark",
+  "type": "rescue",
+  "days_allowed": 4,
+  "pay": 700,
+  "crates": 2,
+  "decision": {
+   "situation": "Families from a lost colony, waiting at the camp for a berth. The fortress will take a few under Mandate seal. The camp has more than that.",
+   "options": [
+    {
+     "text": "Carry the sealed families, as the Mandate asks",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take more than the seal allows. On a fail the fortress fines you 250 and keeps the cargo",
+     "pay": 950,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {
+      "haldmark": -1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Bribe the quartermaster 150 to look away from the extras",
+     "pay": 950,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": -1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 150,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j34",
+  "from_port": "bulwark",
+  "to_port": "slipway",
+  "type": "cargo",
+  "days_allowed": 3,
+  "pay": 320,
+  "crates": 6
+ },
+ {
+  "id": "j30",
+  "reveals": "relay",
+  "from_port": "bulwark",
+  "to_port": "haven",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 820,
+  "crates": 6
+ },
+ {
+  "id": "j35",
+  "faction_job": true,
+  "lends": "cargo",
+  "from_port": "bulwark",
+  "to_port": "respite",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 600,
+  "crates": 22
+ },
+ {
+  "id": "j31",
+  "from_port": "haven",
+  "to_port": "bulwark",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 860,
+  "crates": 8
+ },
+ {
+  "id": "j40",
+  "from_port": "anvil",
+  "to_port": "kettle",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 780,
+  "crates": 7
+ },
+ {
+  "id": "j41",
+  "from_port": "anvil",
+  "to_port": "skimmer",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1240,
+  "crates": 7
+ },
+ {
+  "id": "j42",
+  "from_port": "kettle",
+  "to_port": "tarn",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 600,
+  "crates": 7
+ },
+ {
+  "id": "j43",
+  "from_port": "kettle",
+  "to_port": "skimmer",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1080,
+  "crates": 8
+ },
+ {
+  "id": "j44",
+  "from_port": "tarn",
+  "to_port": "kettle",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 620,
+  "crates": 5
+ },
+ {
+  "id": "j45",
+  "from_port": "tarn",
+  "to_port": "anvil",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1250,
+  "crates": 4
+ },
+ {
+  "id": "j46",
+  "from_port": "skimmer",
+  "to_port": "tarn",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 870,
+  "crates": 6
+ },
+ {
+  "id": "j47",
+  "from_port": "skimmer",
+  "to_port": "anvil",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1410,
+  "crates": 4
+ },
+ {
+  "id": "j48",
+  "from_port": "kettle",
+  "to_port": "skimmer",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 900,
+  "crates": 6,
+  "decision": {
+   "situation": "Sealed coolant and rig parts from the yard, for the platform's overdue skimmers. The yard seal says: no stops, no sales. The platform foreman says the rigs are closing one by one.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as the yard asks",
+     "pay": 900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell the foreman half at his price. On a fail the yard fines you 250",
+     "pay": 1150,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Break the seal and lend the rigs a day's fuel (1 extra day)",
+     "pay": 1000,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1,
+      "haldmark": -1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j49",
+  "from_port": "bulwark",
+  "to_port": "kettle",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1120,
+  "crates": 6
+ },
+ {
+  "id": "j50",
+  "from_port": "kettle",
+  "to_port": "bulwark",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1080,
+  "crates": 6
+ },
+ {
+  "id": "j51",
+  "from_port": "tollhouse",
+  "to_port": "tally",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 360,
+  "crates": 6
+ },
+ {
+  "id": "j52",
+  "from_port": "tollhouse",
+  "to_port": "pennant",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 540,
+  "crates": 8
+ },
+ {
+  "id": "j53",
+  "from_port": "tally",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 390,
+  "crates": 7
+ },
+ {
+  "id": "j54",
+  "from_port": "tally",
+  "to_port": "pennant",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 510,
+  "crates": 6
+ },
+ {
+  "id": "j55",
+  "from_port": "pennant",
+  "to_port": "tally",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 640,
+  "crates": 4
+ },
+ {
+  "id": "j56",
+  "from_port": "pennant",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 600,
+  "crates": 5
+ },
+ {
+  "id": "j57",
+  "from_port": "tally",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 450,
+  "crates": 4,
+  "decision": {
+   "situation": "Four crates for the customs gate, marked as spares. The packing list says electronics. The gate officer reads every list twice.",
+   "options": [
+    {
+     "text": "Declare it as it is and pay the duty (100)",
+     "pay": 450,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 100,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Let the 'spares' stand. On a fail the gate keeps the cargo and fines you 300",
+     "pay": 580,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {},
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay the officer 150 to read it once",
+     "pay": 580,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 150,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j58",
+  "from_port": "kilnholm",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1100,
+  "crates": 6
+ },
+ {
+  "id": "j59",
+  "from_port": "tollhouse",
+  "to_port": "kilnholm",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1000,
+  "crates": 6
+ },
+ {
+  "id": "j60",
+  "from_port": "citadel",
+  "to_port": "oxide",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 350,
+  "crates": 8
+ },
+ {
+  "id": "j61",
+  "from_port": "citadel",
+  "to_port": "rime",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 970,
+  "crates": 8
+ },
+ {
+  "id": "j62",
+  "from_port": "oxide",
+  "to_port": "citadel",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 360,
+  "crates": 8
+ },
+ {
+  "id": "j63",
+  "from_port": "oxide",
+  "to_port": "rime",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 870,
+  "crates": 4
+ },
+ {
+  "id": "j64",
+  "from_port": "tinker",
+  "to_port": "citadel",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 8
+ },
+ {
+  "id": "j65",
+  "from_port": "tinker",
+  "to_port": "rime",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 870,
+  "crates": 7
+ },
+ {
+  "id": "j66",
+  "from_port": "farside",
+  "to_port": "citadel",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 4
+ },
+ {
+  "id": "j67",
+  "from_port": "farside",
+  "to_port": "tinker",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 7
+ },
+ {
+  "id": "j68",
+  "from_port": "rime",
+  "to_port": "farside",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 570,
+  "crates": 7
+ },
+ {
+  "id": "j69",
+  "from_port": "rime",
+  "to_port": "citadel",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1150,
+  "crates": 6
+ },
+ {
+  "id": "j70",
+  "from_port": "citadel",
+  "to_port": "rime",
+  "type": "espionage",
+  "days_allowed": 9,
+  "pay": 1100,
+  "crates": 2,
+  "decision": {
+   "situation": "A sealed ledger from the Combine's capital offices, for a quiet station far out. A clerk presses it into your hands and does not say why it must leave the city on a free ship.",
+   "options": [
+    {
+     "text": "Carry it to Rime unopened",
+     "pay": 1100,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Copy it first. On a fail the clerk's watchers take the ship's papers and fine you 300",
+     "pay": 1500,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Let the Syndicates' man on the dock look first, for a fee",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1,
+      "consortium": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j71",
+  "from_port": "tollhouse",
+  "to_port": "citadel",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1200,
+  "crates": 6
+ },
+ {
+  "id": "j72",
+  "from_port": "citadel",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1040,
+  "crates": 6
+ },
+ {
+  "id": "j73",
+  "from_port": "cinder",
+  "to_port": "sill",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 320,
+  "crates": 6
+ },
+ {
+  "id": "j74",
+  "from_port": "cinder",
+  "to_port": "harrow",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1270,
+  "crates": 6
+ },
+ {
+  "id": "j75",
+  "from_port": "sill",
+  "to_port": "cinder",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 290,
+  "crates": 6
+ },
+ {
+  "id": "j76",
+  "from_port": "sill",
+  "to_port": "harrow",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 920,
+  "crates": 4
+ },
+ {
+  "id": "j77",
+  "from_port": "seedvault",
+  "to_port": "cinder",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 540,
+  "crates": 6
+ },
+ {
+  "id": "j78",
+  "from_port": "seedvault",
+  "to_port": "sill",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 510,
+  "crates": 6
+ },
+ {
+  "id": "j79",
+  "from_port": "harrow",
+  "to_port": "seedvault",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 550,
+  "crates": 4
+ },
+ {
+  "id": "j80",
+  "from_port": "harrow",
+  "to_port": "cinder",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1060,
+  "crates": 4
+ },
+ {
+  "id": "j81",
+  "from_port": "harrow",
+  "to_port": "sill",
+  "type": "rescue",
+  "days_allowed": 7,
+  "pay": 640,
+  "crates": 5,
+  "decision": {
+   "situation": "Grain for the relief station, with the quota stamped on every crate. The station queue is longer than the quota, and a trader on the dock is offering twice the price for the same crates.",
+   "options": [
+    {
+     "text": "Deliver the full quota to the station",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell the trader two crates. On a fail the Guild stamps your papers and fines you 200",
+     "pay": 900,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "guild": -1
+     },
+     "standing_fail": {
+      "guild": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold back a crate for the station's clinic, off the books",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j82",
+  "from_port": "greenreach",
+  "to_port": "harrow",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1430,
+  "crates": 6
+ },
+ {
+  "id": "j83",
+  "from_port": "harrow",
+  "to_port": "greenreach",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1240,
+  "crates": 6
+ },
+ {
+  "id": "j84",
+  "from_port": "umbra",
+  "to_port": "ember",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 290,
+  "crates": 5
+ },
+ {
+  "id": "j85",
+  "from_port": "umbra",
+  "to_port": "hush",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 890,
+  "crates": 5
+ },
+ {
+  "id": "j86",
+  "from_port": "ember",
+  "to_port": "pall",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 280,
+  "crates": 8
+ },
+ {
+  "id": "j87",
+  "from_port": "ember",
+  "to_port": "hush",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 590,
+  "crates": 4
+ },
+ {
+  "id": "j88",
+  "from_port": "pall",
+  "to_port": "ember",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 330,
+  "crates": 5
+ },
+ {
+  "id": "j89",
+  "from_port": "pall",
+  "to_port": "umbra",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 510,
+  "crates": 6
+ },
+ {
+  "id": "j90",
+  "from_port": "hush",
+  "to_port": "ember",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 520,
+  "crates": 7
+ },
+ {
+  "id": "j91",
+  "from_port": "hush",
+  "to_port": "umbra",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 780,
+  "crates": 8
+ },
+ {
+  "id": "j92",
+  "from_port": "ember",
+  "to_port": "hush",
+  "type": "espionage",
+  "days_allowed": 7,
+  "pay": 700,
+  "crates": 3,
+  "decision": {
+   "situation": "Ceramic cases for the listening post. The Deepfolk ask that the ship runs unlit, and the post asks that it arrives on time. Both cannot be had, and the post's people are watching the lane for the ship's heat.",
+   "options": [
+    {
+     "text": "Run unlit and slow (2 extra days)",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run on time and warm. On a fail the post turns you away and the Deepfolk think less of you",
+     "pay": 900,
+     "roll_needed": 3,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Dive and drift in. The cases are fine; the crew grumble",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j93",
+  "from_port": "rafe",
+  "to_port": "pall",
+  "type": "cargo",
+  "days_allowed": 9,
+  "pay": 1790,
+  "crates": 6
+ },
+ {
+  "id": "j94",
+  "from_port": "pall",
+  "to_port": "rafe",
+  "type": "cargo",
+  "days_allowed": 9,
+  "pay": 1400,
+  "crates": 6
+ },
+ {
+  "id": "j95",
+  "from_port": "slag",
+  "to_port": "dune",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 310,
+  "crates": 7
+ },
+ {
+  "id": "j96",
+  "from_port": "slag",
+  "to_port": "hollow",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 4
+ },
+ {
+  "id": "j97",
+  "from_port": "dune",
+  "to_port": "rigg",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 310,
+  "crates": 5
+ },
+ {
+  "id": "j98",
+  "from_port": "dune",
+  "to_port": "hollow",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 640,
+  "crates": 8
+ },
+ {
+  "id": "j99",
+  "from_port": "rigg",
+  "to_port": "dune",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 330,
+  "crates": 6
+ },
+ {
+  "id": "j100",
+  "from_port": "rigg",
+  "to_port": "hollow",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 560,
+  "crates": 8
+ },
+ {
+  "id": "j101",
+  "from_port": "hollow",
+  "to_port": "dune",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 660,
+  "crates": 4
+ },
+ {
+  "id": "j102",
+  "from_port": "hollow",
+  "to_port": "slag",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 520,
+  "crates": 5
+ },
+ {
+  "id": "j103",
+  "from_port": "dune",
+  "to_port": "rigg",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 430,
+  "crates": 6,
+  "decision": {
+   "situation": "The pickers on Dune are out on strike. The platform at Rigg needs its parts and its water. The clan on the dock says no ship moves a crate until the strike ends; the platform says they will pay double.",
+   "options": [
+    {
+     "text": "Honour the picket and wait out two days",
+     "pay": 430,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Slip out in the night. On a fail the pickets mark the ship and fine you 250",
+     "pay": 600,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {
+      "union": -1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay the strike fund 100 for the right to go",
+     "pay": 430,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 100,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j104",
+  "from_port": "rafe",
+  "to_port": "slag",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1280,
+  "crates": 6
+ },
+ {
+  "id": "j105",
+  "from_port": "slag",
+  "to_port": "rafe",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1440,
+  "crates": 6
+ },
+ {
+  "id": "j106",
+  "from_port": "spindrift",
+  "to_port": "brinehall",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 290,
+  "crates": 7
+ },
+ {
+  "id": "j107",
+  "from_port": "spindrift",
+  "to_port": "fathom",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 540,
+  "crates": 6
+ },
+ {
+  "id": "j108",
+  "from_port": "brinehall",
+  "to_port": "buoy",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 310,
+  "crates": 8
+ },
+ {
+  "id": "j109",
+  "from_port": "brinehall",
+  "to_port": "spindrift",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 350,
+  "crates": 8
+ },
+ {
+  "id": "j110",
+  "from_port": "fathom",
+  "to_port": "brinehall",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 310,
+  "crates": 7
+ },
+ {
+  "id": "j111",
+  "from_port": "fathom",
+  "to_port": "spindrift",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 8
+ },
+ {
+  "id": "j112",
+  "from_port": "buoy",
+  "to_port": "brinehall",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 300,
+  "crates": 5
+ },
+ {
+  "id": "j113",
+  "from_port": "buoy",
+  "to_port": "spindrift",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 630,
+  "crates": 6
+ },
+ {
+  "id": "j114",
+  "from_port": "spindrift",
+  "to_port": "brinehall",
+  "type": "smuggling",
+  "days_allowed": 5,
+  "pay": 550,
+  "crates": 4,
+  "decision": {
+   "situation": "Elixir for a buyer in the habitats, packed as medicine. The Tidal dock wardens search every ship that comes in loaded. The buyer is already waiting.",
+   "options": [
+    {
+     "text": "Run it past the wardens. On a fail they seize the crates and fine you 300",
+     "pay": 800,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hand it to the dens' own runner and take a small fee",
+     "pay": 330,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Carry only the medicine and leave the elixir on the dock",
+     "pay": 330,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j115",
+  "from_port": "haven",
+  "to_port": "brinehall",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1100,
+  "crates": 6
+ },
+ {
+  "id": "j116",
+  "from_port": "brinehall",
+  "to_port": "haven",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1150,
+  "crates": 6
+ },
+ {
+  "id": "j117",
+  "from_port": "crossing",
+  "to_port": "envoy",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 350,
+  "crates": 7
+ },
+ {
+  "id": "j118",
+  "from_port": "crossing",
+  "to_port": "quad",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1060,
+  "crates": 6
+ },
+ {
+  "id": "j119",
+  "from_port": "envoy",
+  "to_port": "crossing",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 310,
+  "crates": 6
+ },
+ {
+  "id": "j120",
+  "from_port": "envoy",
+  "to_port": "quad",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1140,
+  "crates": 7
+ },
+ {
+  "id": "j121",
+  "from_port": "quad",
+  "to_port": "crossing",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1120,
+  "crates": 8
+ },
+ {
+  "id": "j122",
+  "from_port": "quad",
+  "to_port": "envoy",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1190,
+  "crates": 8
+ },
+ {
+  "id": "j123",
+  "from_port": "crossing",
+  "to_port": "envoy",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 450,
+  "crates": 1,
+  "decision": {
+   "situation": "A sealed letter for the embassy. Two courtiers asked you to carry one each: one from the Haldmark side, one from the Arc side. Both pay, and both say theirs must arrive first.",
+   "options": [
+    {
+     "text": "Carry the Haldmark letter",
+     "pay": 450,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1,
+      "consortium": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Carry the Arc letter",
+     "pay": 450,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1,
+      "haldmark": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Carry both and deliver them at once. On a fail neither side forgives it",
+     "pay": 700,
+     "roll_needed": 4,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "haldmark": -1,
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j124",
+  "from_port": "haven",
+  "to_port": "crossing",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1430,
+  "crates": 6
+ },
+ {
+  "id": "j125",
+  "from_port": "crossing",
+  "to_port": "haven",
+  "type": "cargo",
+  "days_allowed": 8,
+  "pay": 1450,
+  "crates": 6
+ },
+ {
+  "id": "j126",
+  "from_port": "gutter",
+  "to_port": "hulk",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 540,
+  "crates": 8
+ },
+ {
+  "id": "j127",
+  "from_port": "gutter",
+  "to_port": "skerry",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 740,
+  "crates": 5
+ },
+ {
+  "id": "j128",
+  "from_port": "hulk",
+  "to_port": "tether",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 330,
+  "crates": 4
+ },
+ {
+  "id": "j129",
+  "from_port": "hulk",
+  "to_port": "skerry",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 570,
+  "crates": 6
+ },
+ {
+  "id": "j130",
+  "from_port": "tether",
+  "to_port": "hulk",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 270,
+  "crates": 7
+ },
+ {
+  "id": "j131",
+  "from_port": "tether",
+  "to_port": "skerry",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 520,
+  "crates": 8
+ },
+ {
+  "id": "j132",
+  "from_port": "skerry",
+  "to_port": "hulk",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 590,
+  "crates": 4
+ },
+ {
+  "id": "j133",
+  "from_port": "skerry",
+  "to_port": "gutter",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 760,
+  "crates": 5
+ },
+ {
+  "id": "j134",
+  "from_port": "tether",
+  "to_port": "gutter",
+  "type": "rescue",
+  "days_allowed": 8,
+  "pay": 600,
+  "crates": 6,
+  "decision": {
+   "situation": "The colony's contract workers ask passage out. The colony says they are bound for another two years. The ship has room for a few, and the gate watch is lazy.",
+   "options": [
+    {
+     "text": "Refuse, and take the colony's own cargo to Gutter",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Carry the workers out. On a fail the colony takes the ship's papers and fines you 300",
+     "pay": 900,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Carry them and the cargo, and bribe the watch 150",
+     "pay": 900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 150,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j135",
+  "from_port": "rafe",
+  "to_port": "gutter",
+  "type": "cargo",
+  "days_allowed": 9,
+  "pay": 1430,
+  "crates": 6
+ },
+ {
+  "id": "j136",
+  "from_port": "gutter",
+  "to_port": "rafe",
+  "type": "cargo",
+  "days_allowed": 9,
+  "pay": 1840,
+  "crates": 6
+ },
+ {
+  "id": "j137",
+  "from_port": "verger",
+  "to_port": "cantor",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 280,
+  "crates": 5
+ },
+ {
+  "id": "j138",
+  "from_port": "verger",
+  "to_port": "reliquary",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 860,
+  "crates": 7
+ },
+ {
+  "id": "j139",
+  "from_port": "cantor",
+  "to_port": "verger",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 300,
+  "crates": 8
+ },
+ {
+  "id": "j140",
+  "from_port": "cantor",
+  "to_port": "reliquary",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 940,
+  "crates": 7
+ },
+ {
+  "id": "j141",
+  "from_port": "antiphon",
+  "to_port": "cantor",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 620,
+  "crates": 8
+ },
+ {
+  "id": "j142",
+  "from_port": "antiphon",
+  "to_port": "verger",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 540,
+  "crates": 7
+ },
+ {
+  "id": "j143",
+  "from_port": "reliquary",
+  "to_port": "antiphon",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 560,
+  "crates": 4
+ },
+ {
+  "id": "j144",
+  "from_port": "reliquary",
+  "to_port": "verger",
+  "type": "cargo",
+  "days_allowed": 6,
+  "pay": 840,
+  "crates": 8
+ },
+ {
+  "id": "j145",
+  "from_port": "cantor",
+  "to_port": "reliquary",
+  "type": "cargo",
+  "days_allowed": 10,
+  "pay": 900,
+  "crates": 2,
+  "decision": {
+   "situation": "Two sealed boxes of liturgy for the relic site at the edge of the system. A buyer on the dock offers triple, no questions, for what is in them.",
+   "options": [
+    {
+     "text": "Deliver them sealed",
+     "pay": 900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell one to the buyer. On a fail the Choir learns of it",
+     "pay": 1500,
+     "roll_needed": 3,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "choir": -2
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Deliver them and stay for the vigil (2 extra days)",
+     "pay": 900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j146",
+  "from_port": "sanctum",
+  "to_port": "cantor",
+  "type": "cargo",
+  "days_allowed": 10,
+  "pay": 1860,
+  "crates": 6
+ },
+ {
+  "id": "j147",
+  "from_port": "cantor",
+  "to_port": "sanctum",
+  "type": "cargo",
+  "days_allowed": 10,
+  "pay": 1740,
+  "crates": 6
+ },
+ {
+  "id": "j148",
+  "from_port": "beacon",
+  "to_port": "gaslight",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 590,
+  "crates": 4
+ },
+ {
+  "id": "j149",
+  "from_port": "beacon",
+  "to_port": "wick",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 590,
+  "crates": 7
+ },
+ {
+  "id": "j150",
+  "from_port": "gaslight",
+  "to_port": "glimmer",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 300,
+  "crates": 7
+ },
+ {
+  "id": "j151",
+  "from_port": "gaslight",
+  "to_port": "wick",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 500,
+  "crates": 4
+ },
+ {
+  "id": "j152",
+  "from_port": "glimmer",
+  "to_port": "gaslight",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 350,
+  "crates": 7
+ },
+ {
+  "id": "j153",
+  "from_port": "glimmer",
+  "to_port": "wick",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 500,
+  "crates": 7
+ },
+ {
+  "id": "j154",
+  "from_port": "wick",
+  "to_port": "beacon",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 600,
+  "crates": 8
+ },
+ {
+  "id": "j155",
+  "from_port": "wick",
+  "to_port": "glimmer",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 580,
+  "crates": 4
+ },
+ {
+  "id": "j156",
+  "from_port": "gaslight",
+  "to_port": "beacon",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 650,
+  "crates": 1,
+  "decision": {
+   "situation": "A stranger in the bar slides over a sealed envelope. 'For the hub's dock office. Say nothing of who gave it to you.' He pays well and he looks over his shoulder.",
+   "options": [
+    {
+     "text": "Deliver it to the dock office",
+     "pay": 650,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Read it first. On a fail the stranger's friends find you",
+     "pay": 850,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Turn it in to the dock office unopened, with the stranger's description",
+     "pay": 350,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j157",
+  "from_port": "haven",
+  "to_port": "beacon",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1160,
+  "crates": 6
+ },
+ {
+  "id": "j158",
+  "from_port": "beacon",
+  "to_port": "haven",
+  "type": "cargo",
+  "days_allowed": 7,
+  "pay": 1150,
+  "crates": 6
+ },
+ {
+  "id": "j159",
+  "from_port": "verge",
+  "to_port": "seedvault",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 160,
+  "crates": 5
+ },
+ {
+  "id": "j160",
+  "from_port": "canopy",
+  "to_port": "harrow",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 160,
+  "crates": 5
+ },
+ {
+  "id": "j161",
+  "from_port": "seedvault",
+  "to_port": "verge",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 160,
+  "crates": 5
+ },
+ {
+  "id": "j162",
+  "from_port": "harrow",
+  "to_port": "canopy",
+  "type": "cargo",
+  "days_allowed": 4,
+  "pay": 160,
+  "crates": 5
+ },
+ {
+  "id": "j163",
+  "from_port": "verge",
+  "to_port": "canopy",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 260,
+  "crates": 6
+ },
+ {
+  "id": "j164",
+  "from_port": "canopy",
+  "to_port": "verge",
+  "type": "cargo",
+  "days_allowed": 5,
+  "pay": 260,
+  "crates": 6
+ },
+ {
+  "id": "j170",
+  "bar": true,
+  "from_port": "haven",
+  "to_port": "saltmere",
+  "type": "smuggling",
+  "days_allowed": 4,
+  "pay": 1000,
+  "crates": 4,
+  "decision": {
+   "situation": "A dockside fixer has crates that are to reach Saltmere without a manifest.",
+   "options": [
+    {
+     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "pay": 1000,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay a clerk 200 to stamp it through",
+     "pay": 1000,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 200,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j171",
+  "bar": true,
+  "from_port": "kilnholm",
+  "to_port": "rafe",
+  "type": "smuggling",
+  "days_allowed": 4,
+  "pay": 900,
+  "crates": 4,
+  "decision": {
+   "situation": "Rig parts that left the Foundry by the back door. The buyer at Rafe asks no questions.",
+   "options": [
+    {
+     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "pay": 900,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay a clerk 200 to stamp it through",
+     "pay": 900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 200,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j172",
+  "bar": true,
+  "from_port": "rafe",
+  "to_port": "sanctum",
+  "type": "smuggling",
+  "days_allowed": 4,
+  "pay": 950,
+  "crates": 3,
+  "decision": {
+   "situation": "Stimulants for someone inside the monastery walls, packed as candle wax.",
+   "options": [
+    {
+     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "pay": 950,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay a clerk 200 to stamp it through",
+     "pay": 950,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 200,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j173",
+  "bar": true,
+  "from_port": "saltmere",
+  "to_port": "greenreach",
+  "type": "smuggling",
+  "days_allowed": 5,
+  "pay": 1050,
+  "crates": 3,
+  "decision": {
+   "situation": "A sealed case for a farm on Greenreach. The seller will not say what is in it, and nor will the case.",
+   "options": [
+    {
+     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "pay": 1050,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay a clerk 200 to stamp it through",
+     "pay": 1050,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 200,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j174",
+  "bar": true,
+  "from_port": "greenreach",
+  "to_port": "kilnholm",
+  "type": "smuggling",
+  "days_allowed": 5,
+  "pay": 880,
+  "crates": 5,
+  "decision": {
+   "situation": "Seed stock the Compact has not licensed, for a grower who pays in cash.",
+   "options": [
+    {
+     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "pay": 880,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay a clerk 200 to stamp it through",
+     "pay": 880,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 200,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j175",
+  "from_port": "haven",
+  "to_port": "bulwark",
+  "type": "smuggling",
+  "days_allowed": 6,
+  "pay": 1800,
+  "crates": 4,
+  "decision": {
+   "situation": "Sealed medicine for the besieged yards. Haldmark's pickets sit across every lane in; only a ship that comes in dark will not be boarded.",
+   "options": [
+    {
+     "text": "Dive and wait it out (2 extra days)",
+     "pay": 1800,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "pay": 2340,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay the patrol 400",
+     "pay": 1800,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1,
+      "syndicates": 1,
+      "brokers": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 400,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j176",
+  "from_port": "kilnholm",
+  "to_port": "slipway",
+  "type": "smuggling",
+  "days_allowed": 6,
+  "pay": 1700,
+  "crates": 4,
+  "decision": {
+   "situation": "Parts for a yard the blockade has starved. The customer pays double for a ship that does not appear on any picket's log.",
+   "options": [
+    {
+     "text": "Dive and wait it out (2 extra days)",
+     "pay": 1700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "pay": 2210,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay the patrol 400",
+     "pay": 1700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1,
+      "syndicates": 1,
+      "brokers": -1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 400,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j177",
+  "from_port": "tether",
+  "to_port": "skerry",
+  "type": "hunt",
+  "days_allowed": 7,
+  "pay": 900,
+  "crates": 0,
+  "hunt": "raider"
+ },
+ {
+  "id": "j178",
+  "from_port": "hulk",
+  "to_port": "gutter",
+  "type": "hunt",
+  "days_allowed": 7,
+  "pay": 950,
+  "crates": 0,
+  "hunt": "raider"
+ },
+ {
+  "id": "j179",
+  "from_port": "gutter",
+  "to_port": "tether",
+  "type": "hunt",
+  "days_allowed": 7,
+  "pay": 1100,
+  "crates": 0,
+  "hunt": "raider",
+  "bar": true
+ },
+ {
+  "id": "j180",
+  "from_port": "slag",
+  "to_port": "dune",
+  "type": "hunt",
+  "days_allowed": 7,
+  "pay": 900,
+  "crates": 0,
+  "hunt": "raider"
+ },
+ {
+  "id": "j181",
+  "from_port": "rigg",
+  "to_port": "slag",
+  "type": "hunt",
+  "days_allowed": 7,
+  "pay": 950,
+  "crates": 0,
+  "hunt": "raider"
+ },
+ {
+  "id": "j182",
+  "from_port": "harrow",
+  "to_port": "sill",
+  "type": "relief",
+  "days_allowed": 8,
+  "pay": 520,
+  "crates": 10,
+  "decision": {
+   "situation": "Grain and water for the relief station. The queue at the gate is longer than the stock, and a trader on the dock is offering double for the same crates.",
+   "options": [
+    {
+     "text": "Deliver every crate to the people waiting",
+     "pay": 520,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "pay": 702,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "guild": -1
+     },
+     "standing_fail": {
+      "guild": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day and help unload by hand",
+     "pay": 520,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 2
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j183",
+  "from_port": "bulwark",
+  "to_port": "respite",
+  "type": "relief",
+  "days_allowed": 7,
+  "pay": 500,
+  "crates": 9,
+  "decision": {
+   "situation": "Blankets, water and ration packs for the refugee habitat. A quartermaster would like to know why they cannot be sold on instead.",
+   "options": [
+    {
+     "text": "Deliver every crate to the people waiting",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "pay": 675,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "haldmark": -1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day and help unload by hand",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 2
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j184",
+  "from_port": "buoy",
+  "to_port": "brinehall",
+  "type": "relief",
+  "days_allowed": 6,
+  "pay": 480,
+  "crates": 8,
+  "decision": {
+   "situation": "Staples for the sealed habitats, where the stores ran short in the last blockade. The hatch-keeper wants every crate counted twice.",
+   "options": [
+    {
+     "text": "Deliver every crate to the people waiting",
+     "pay": 480,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "pay": 648,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "brokers": -1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day and help unload by hand",
+     "pay": 480,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 2
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j185",
+  "from_port": "skerry",
+  "to_port": "tether",
+  "type": "relief",
+  "days_allowed": 7,
+  "pay": 540,
+  "crates": 9,
+  "decision": {
+   "situation": "A hold of staples for the colony. The warden would rather they stayed hungry and quiet, and says so.",
+   "options": [
+    {
+     "text": "Deliver every crate to the people waiting",
+     "pay": 540,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "pay": 729,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "brokers": -1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day and help unload by hand",
+     "pay": 540,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 2
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j186",
+  "from_port": "antiphon",
+  "to_port": "verger",
+  "type": "relief",
+  "days_allowed": 7,
+  "pay": 500,
+  "crates": 8,
+  "decision": {
+   "situation": "Food and water for the belt hands, left a month without a ship. The foreman has stopped asking when.",
+   "options": [
+    {
+     "text": "Deliver every crate to the people waiting",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "pay": 675,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "consortium": -1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day and help unload by hand",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 2
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j187",
+  "from_port": "pall",
+  "to_port": "umbra",
+  "type": "medical",
+  "days_allowed": 5,
+  "pay": 640,
+  "crates": 3,
+  "decision": {
+   "situation": "Fever serum for the deep mine. The chilled case must stay chilled, and the clock on it is not a long one.",
+   "options": [
+    {
+     "text": "Go straight through at the usual pace",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "pay": 896,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stop for a stranded crew on the way (2 days)",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j188",
+  "from_port": "citadel",
+  "to_port": "rime",
+  "type": "medical",
+  "days_allowed": 7,
+  "pay": 700,
+  "crates": 3,
+  "decision": {
+   "situation": "Clinic stock for an ice-moon station where the doctor is also the cook. She does not say what the sickness is.",
+   "options": [
+    {
+     "text": "Go straight through at the usual pace",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "pay": 979,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stop for a stranded crew on the way (2 days)",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j189",
+  "from_port": "tarn",
+  "to_port": "skimmer",
+  "type": "medical",
+  "days_allowed": 6,
+  "pay": 620,
+  "crates": 4,
+  "decision": {
+   "situation": "Antibiotics for the gas platform. A man on the dock offers a good price for half the case.",
+   "options": [
+    {
+     "text": "Go straight through at the usual pace",
+     "pay": 620,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "pay": 868,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stop for a stranded crew on the way (2 days)",
+     "pay": 620,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j190",
+  "from_port": "hollow",
+  "to_port": "slag",
+  "type": "medical",
+  "days_allowed": 5,
+  "pay": 660,
+  "crates": 3,
+  "decision": {
+   "situation": "Medicine for the miners at Slag. The foreman signs the paper and does not look at the crates.",
+   "options": [
+    {
+     "text": "Go straight through at the usual pace",
+     "pay": 660,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "pay": 923,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stop for a stranded crew on the way (2 days)",
+     "pay": 660,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j191",
+  "from_port": "spindrift",
+  "to_port": "fathom",
+  "type": "medical",
+  "days_allowed": 5,
+  "pay": 600,
+  "crates": 3,
+  "decision": {
+   "situation": "Reagents for the marine laboratory, and a letter that is to be handed to nobody else.",
+   "options": [
+    {
+     "text": "Go straight through at the usual pace",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "pay": 840,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stop for a stranded crew on the way (2 days)",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j192",
+  "from_port": "gutter",
+  "to_port": "skerry",
+  "type": "passage",
+  "days_allowed": 8,
+  "pay": 520,
+  "crates": 0,
+  "decision": {
+   "situation": "Four people with one bag each want a quiet lift, and ask that nobody check their papers.",
+   "options": [
+    {
+     "text": "Carry them openly, with their papers as they are",
+     "pay": 520,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "pay": 728,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Refuse the passengers and take the cargo only",
+     "pay": 260,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j193",
+  "from_port": "spindrift",
+  "to_port": "buoy",
+  "type": "passage",
+  "days_allowed": 7,
+  "pay": 480,
+  "crates": 0,
+  "decision": {
+   "situation": "A family wants out of Spindrift before a debt is called. They pay in small coin, all at once.",
+   "options": [
+    {
+     "text": "Carry them openly, with their papers as they are",
+     "pay": 480,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "pay": 672,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Refuse the passengers and take the cargo only",
+     "pay": 240,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j194",
+  "from_port": "crossing",
+  "to_port": "quad",
+  "type": "passage",
+  "days_allowed": 9,
+  "pay": 540,
+  "crates": 0,
+  "decision": {
+   "situation": "A researcher and her assistant wish to reach Quad without the embassy hearing of it.",
+   "options": [
+    {
+     "text": "Carry them openly, with their papers as they are",
+     "pay": 540,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "pay": 756,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Refuse the passengers and take the cargo only",
+     "pay": 270,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j195",
+  "from_port": "gaslight",
+  "to_port": "wick",
+  "type": "passage",
+  "days_allowed": 7,
+  "pay": 500,
+  "crates": 0,
+  "decision": {
+   "situation": "Three musicians who have worn out their welcome ask for a berth. One of them is not what he says.",
+   "options": [
+    {
+     "text": "Carry them openly, with their papers as they are",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "pay": 700,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Refuse the passengers and take the cargo only",
+     "pay": 250,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j196",
+  "from_port": "pall",
+  "to_port": "hush",
+  "type": "passage",
+  "days_allowed": 7,
+  "pay": 560,
+  "crates": 0,
+  "decision": {
+   "situation": "A man who says he is a clerk and carries a very expensive coat asks for passage to Hush and a closed door.",
+   "options": [
+    {
+     "text": "Carry them openly, with their papers as they are",
+     "pay": 560,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "pay": 784,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Refuse the passengers and take the cargo only",
+     "pay": 280,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j197",
+  "from_port": "citadel",
+  "to_port": "tinker",
+  "type": "courier",
+  "days_allowed": 7,
+  "pay": 620,
+  "crates": 1,
+  "decision": {
+   "situation": "A cold sealed case with a lock you have not seen before. The sender watches you board and keeps watching.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as asked",
+     "pay": 620,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "pay": 930,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell it to a stranger who offers more",
+     "pay": 744,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j198",
+  "from_port": "beacon",
+  "to_port": "glimmer",
+  "type": "courier",
+  "days_allowed": 7,
+  "pay": 580,
+  "crates": 1,
+  "decision": {
+   "situation": "One package from the hub's records office to the research station. It is light, and it hums faintly.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as asked",
+     "pay": 580,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "pay": 870,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell it to a stranger who offers more",
+     "pay": 696,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j199",
+  "from_port": "envoy",
+  "to_port": "quad",
+  "type": "courier",
+  "days_allowed": 9,
+  "pay": 660,
+  "crates": 1,
+  "decision": {
+   "situation": "Diplomatic bag, unsealed on one side. You are told not to look. You are told twice.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as asked",
+     "pay": 660,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "pay": 990,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell it to a stranger who offers more",
+     "pay": 792,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j200",
+  "from_port": "tollhouse",
+  "to_port": "tally",
+  "type": "courier",
+  "days_allowed": 6,
+  "pay": 560,
+  "crates": 1,
+  "decision": {
+   "situation": "A ledger page, folded small, that the customs master would very much like not to leave the gate.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as asked",
+     "pay": 560,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "pay": 840,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell it to a stranger who offers more",
+     "pay": 672,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j201",
+  "from_port": "kettle",
+  "to_port": "anvil",
+  "type": "courier",
+  "days_allowed": 8,
+  "pay": 640,
+  "crates": 1,
+  "decision": {
+   "situation": "A drive core's service record from the deep yard. The yard says it is routine. The yard has never said that before.",
+   "options": [
+    {
+     "text": "Deliver it sealed, as asked",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "pay": 960,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell it to a stranger who offers more",
+     "pay": 768,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j202",
+  "from_port": "hulk",
+  "to_port": "gutter",
+  "type": "salvage",
+  "days_allowed": 7,
+  "pay": 600,
+  "crates": 4,
+  "decision": {
+   "situation": "A derelict hull claim, three days out. The map shows where the wreck is, and says nothing of who has been there.",
+   "options": [
+    {
+     "text": "Take the claim in the open, as filed",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "pay": 840,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {},
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave the sealed cabin as it is, and report it",
+     "pay": 420,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j203",
+  "from_port": "dune",
+  "to_port": "rigg",
+  "type": "salvage",
+  "days_allowed": 6,
+  "pay": 580,
+  "crates": 4,
+  "decision": {
+   "situation": "Stripped plating from a dead hauler, and a quiet ask: the cabin must not be opened until Rigg.",
+   "options": [
+    {
+     "text": "Take the claim in the open, as filed",
+     "pay": 580,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "pay": 812,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {},
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave the sealed cabin as it is, and report it",
+     "pay": 406,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j204",
+  "from_port": "cinder",
+  "to_port": "verge",
+  "type": "salvage",
+  "days_allowed": 8,
+  "pay": 560,
+  "crates": 3,
+  "decision": {
+   "situation": "A crashed seed-ship's laboratory glass, to be delivered with a claim form that is not quite filled in.",
+   "options": [
+    {
+     "text": "Take the claim in the open, as filed",
+     "pay": 560,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "pay": 784,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {},
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave the sealed cabin as it is, and report it",
+     "pay": 392,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j205",
+  "from_port": "skerry",
+  "to_port": "hulk",
+  "type": "salvage",
+  "days_allowed": 7,
+  "pay": 590,
+  "crates": 4,
+  "decision": {
+   "situation": "Parts from a wreck the yard says it never lost.",
+   "options": [
+    {
+     "text": "Take the claim in the open, as filed",
+     "pay": 590,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "pay": 826,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {},
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave the sealed cabin as it is, and report it",
+     "pay": 413,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j206",
+  "from_port": "cantor",
+  "to_port": "verger",
+  "type": "witness",
+  "days_allowed": 6,
+  "pay": 640,
+  "crates": 0,
+  "decision": {
+   "situation": "A woman who saw something at the monastery wishes to give her account at Verger. Someone would like her not to arrive.",
+   "options": [
+    {
+     "text": "Deliver them safely, by the direct lane",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "pay": 640,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Accept a fat envelope from someone who wants them kept away",
+     "pay": 1024,
+     "roll_needed": 3,
+     "fail_cost": 350,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "choir": -1
+     },
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j207",
+  "from_port": "gaslight",
+  "to_port": "beacon",
+  "type": "witness",
+  "days_allowed": 7,
+  "pay": 680,
+  "crates": 0,
+  "decision": {
+   "situation": "A bartender who has seen too much must be at the magistrate's door by the end of the week.",
+   "options": [
+    {
+     "text": "Deliver them safely, by the direct lane",
+     "pay": 680,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "pay": 680,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Accept a fat envelope from someone who wants them kept away",
+     "pay": 1088,
+     "roll_needed": 3,
+     "fail_cost": 350,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j208",
+  "from_port": "tally",
+  "to_port": "pennant",
+  "type": "witness",
+  "days_allowed": 7,
+  "pay": 600,
+  "crates": 0,
+  "decision": {
+   "situation": "A clerk who kept a second set of books. The first set's owner has been asking after him.",
+   "options": [
+    {
+     "text": "Deliver them safely, by the direct lane",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "pay": 600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Accept a fat envelope from someone who wants them kept away",
+     "pay": 960,
+     "roll_needed": 3,
+     "fail_cost": 350,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j209",
+  "from_port": "slipway",
+  "to_port": "bulwark",
+  "type": "witness",
+  "days_allowed": 6,
+  "pay": 700,
+  "crates": 0,
+  "decision": {
+   "situation": "A yard hand who knows which weld failed on the last launch. Command wants the answer, and nobody else does.",
+   "options": [
+    {
+     "text": "Deliver them safely, by the direct lane",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "pay": 700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Accept a fat envelope from someone who wants them kept away",
+     "pay": 1120,
+     "roll_needed": 3,
+     "fail_cost": 350,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j210",
+  "from_port": "haven",
+  "to_port": "kilnholm",
+  "type": "favour",
+  "days_allowed": 7,
+  "pay": 500,
+  "crates": 2,
+  "decision": {
+   "situation": "A friend of a friend needs something small delivered to the foundry, and a polite word said on arrival.",
+   "options": [
+    {
+     "text": "Deliver it and say the polite word",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Wait for the reply they asked for (1 day)",
+     "pay": 500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "pay": 625,
+     "roll_needed": 3,
+     "fail_cost": 150,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j211",
+  "from_port": "greenreach",
+  "to_port": "saltmere",
+  "type": "favour",
+  "days_allowed": 7,
+  "pay": 520,
+  "crates": 2,
+  "decision": {
+   "situation": "Seedlings in a heated case, for a woman in Saltmere who will not say what they are for.",
+   "options": [
+    {
+     "text": "Deliver it and say the polite word",
+     "pay": 520,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Wait for the reply they asked for (1 day)",
+     "pay": 520,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "pay": 650,
+     "roll_needed": 3,
+     "fail_cost": 150,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j212",
+  "from_port": "rafe",
+  "to_port": "haven",
+  "type": "favour",
+  "days_allowed": 8,
+  "pay": 480,
+  "crates": 2,
+  "decision": {
+   "situation": "A package from the mining office to a man at the Haven brokers. The miners ask you to wait for his reply.",
+   "options": [
+    {
+     "text": "Deliver it and say the polite word",
+     "pay": 480,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Wait for the reply they asked for (1 day)",
+     "pay": 480,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "pay": 600,
+     "roll_needed": 3,
+     "fail_cost": 150,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ }
 ]

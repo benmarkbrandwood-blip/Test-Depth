@@ -709,7 +709,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
-		_text(page, "In hand: %s, %d crates. %s" % [Words.job(data, game.job.id), entry.crates, due_text(game)])
+		_text(page, "In hand: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
 	_dock_picture(ui, page)
 	if not game.deciding.is_empty():
 		_choice(ui, page)
@@ -759,8 +759,9 @@ static func _port(ui, page: Node) -> void:
 			_text(page, "Command's job", true)
 		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
-		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job(data, offer.id), offer.days_allowed,
+		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
+		_text(page, Words.brief(game, offer.id))
 		if offer.get("hunt", "") != "":
 			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.%s" % (" The scanner is burned out; mend it first, or the raiders will have to find you." if Faults.has_effect(game, "scanner_out") else ""))
 		if offer.has("boarding"):
@@ -906,7 +907,8 @@ static func _jobs(ui, page: Node) -> void:
 		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
-	_text(page, "%s%s." % [Words.job(data, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
+	_text(page, "%s%s." % [Words.job_name(game, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
+	_text(page, Words.brief(game, game.job.id))
 	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
 	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") else "%d cr" % game.job.pay
 	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
@@ -1454,7 +1456,7 @@ static func _map(ui, page: Node) -> void:
 	_course(ui, page)
 	_text(page, "White: your ship. Orange: where the job in hand goes. Green: bar work. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
 	if not game.job.is_empty():
-		_text(page, "%s. %s" % [Words.job(ui.data, game.job.id), due_text(game)])
+		_text(page, "%s. %s" % [Words.job_name(game, game.job.id), due_text(game)])
 	for who in game.debts:
 		var where: String = "anywhere" if who == "bank" else "at " + Words.places(ui.data, ui.data.rules.repay_at[who])
 		_text(page, "%s: %d cr by day %d, paid %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, where])

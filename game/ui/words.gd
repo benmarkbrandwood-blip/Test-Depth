@@ -10,6 +10,7 @@ const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Pods = preload("res://core/pods.gd")
+const Rng = preload("res://core/rng.gd")
 const Faults = preload("res://core/faults.gd")
 
 const Bounty = preload("res://core/bounty.gd")
@@ -93,9 +94,30 @@ static func watch(w: int) -> String:
 	return "day %d watch %d" % [1 + w / 4, w % 4 + 1]
 
 
-static func job(data, id: String) -> String:
+# A job's name: one of several for its kind, chosen from the job and the renewal period, so a job that comes back reads differently.
+static func job(data, id: String, period := 0) -> String:
 	var entry: Dictionary = data.jobs[id]
-	return "%s from %s to %s" % [entry.type.capitalize(), port(data, entry.from_port), port(data, entry.to_port)]
+	var titles: Array = data.flavour.titles.get(entry.type, [])
+	if titles.is_empty():
+		return "%s from %s to %s" % [entry.type.capitalize(), port(data, entry.from_port), port(data, entry.to_port)]
+	var pick: String = titles[Rng._fnv1a("%s:title:%d" % [id, period]) % titles.size()]
+	return pick.replace("{from}", port(data, entry.from_port)).replace("{to}", port(data, entry.to_port))
+
+
+# The same, for a job the Captain is looking at today, or has in hand since the day it was taken.
+static func job_name(game, id: String) -> String:
+	return job(game.data, id, _period(game, id))
+
+
+static func _period(game, id: String) -> int:
+	var day: int = game.job.day if not game.job.is_empty() and game.job.id == id else game.day()
+	return day / game.data.rules.job_renew_days
+
+
+# A line from the client, chosen the same way.
+static func brief(game, id: String) -> String:
+	var lines: Array = game.data.flavour.briefs.get(game.data.jobs[id].type, [])
+	return "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
 
 
 static func _names(data, ids: Array) -> String:
@@ -171,7 +193,7 @@ static func action(game, a: Dictionary) -> String:
 			var late: String = " (past your deadline)" if game.verdict == "" and 1 + until / 4 > game.deadline else ""
 			return "Wait %d watch%s, until %s%s" % [a.watches, "" if a.watches == 1 else "es", watch(until), late]
 		"accept":
-			return "Take the job: %s" % job(data, a.job)
+			return "Take the job: %s" % job_name(game, a.job)
 		"decide":
 			return Jobs.scene(game).options[a.option].text
 		"buy", "sell":
@@ -476,7 +498,7 @@ static func _parts(data, e: Dictionary) -> Dictionary:
 static func _plain(data, e: Dictionary) -> String:
 	match e.kind:
 		"accepted":
-			return "Job taken: %s." % job(data, e.job)
+			return "Job taken: %s." % job(data, e.job, e.get("day", 0) / data.rules.job_renew_days)
 		"departed":
 			return "En route to %s: %d days, %d cr (wages, reactant and docking)." % [port(data, e.to), e.days, e.cost]
 		"arrived":
@@ -521,7 +543,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"treat":
 			return "You give the crew a night on the town."
 		"forfeited":
-			return "The job %s is forfeit: its cargo is taken back, and %s think less of you." % [job(data, e.job), faction(data.ports[data.jobs[e.job].from_port].faction)]
+			return "The job %s is forfeit: its cargo is taken back, and %s think less of you." % [job(data, e.job, e.get("day", 0) / data.rules.job_renew_days), faction(data.ports[data.jobs[e.job].from_port].faction)]
 		"treat_missed":
 			return "The crew expected a night on the town. Morale falls."
 		"accident":

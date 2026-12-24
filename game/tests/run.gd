@@ -107,6 +107,7 @@ func _init() -> void:
 		test_bar_repairs()
 		test_raiders()
 		test_hunts_and_reports()
+		test_job_names()
 		test_wording()
 		test_prizes()
 		test_scanner_life()
@@ -175,9 +176,9 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 157, "157 jobs")
+	check(data.jobs.size() == 188, "188 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 24, "24 jobs with a decision")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 55, "55 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -3409,6 +3410,23 @@ func test_raiders() -> void:
 	check(Scanner.board_percent(boarded) == data.scanner.raiders_board_percent, "a raider is boldest against a crew that has not fought")
 	boarded.skill = {"rauth": 2, "teller": 3}
 	check(Scanner.board_percent(boarded) == data.scanner.raiders_board_percent - 5 * data.scanner.raiders_board_less, "and cooler against one that has")
+
+
+func test_job_names() -> void:
+	var names := {}
+	for id in data.jobs:
+		var a: String = Words.job(data, id, 3)
+		check(a != "" and a == Words.job(data, id, 3), "a job's name is steady for its period: " + id)
+		names[Words.job(data, id, 0)] = true
+		var varied := {}
+		for period in 12:
+			varied[Words.job(data, id, period)] = true
+		check(varied.size() >= 2, "a job comes back under other names: " + id)
+	for type in data.jobs.values().map(func(j): return j.type):
+		check(data.flavour.titles.has(type) and data.flavour.briefs.has(type), "titles and briefs for " + type)
+	for id in data.jobs:
+		var entry: Dictionary = data.jobs[id]
+		check(data.linked(entry.from_port, entry.to_port) or data.system_of(entry.from_port) != data.system_of(entry.to_port), "a job can be flown: " + id)
 
 
 func test_hunts_and_reports() -> void:

@@ -1,0 +1,178 @@
+{
+ "titles": {
+  "cargo": [
+   "Cargo, {from} to {to}",
+   "Haulage from {from} to {to}",
+   "A hold to fill: {from} for {to}",
+   "Freight for {to}, out of {from}",
+   "The {from} run to {to}",
+   "Crates from {from}, bound for {to}"
+  ],
+  "smuggling": [
+   "A quiet run, {from} to {to}",
+   "Off the books: {from} to {to}",
+   "Goods that do not appear on the manifest, {from} to {to}",
+   "Under the lamp: {from} for {to}",
+   "A run nobody will ask about, {from} to {to}"
+  ],
+  "rescue": [
+   "Relief for {to}, out of {from}",
+   "Help wanted at {to}: a run from {from}",
+   "A rescue run, {from} to {to}",
+   "They are waiting at {to}: leave {from} quickly"
+  ],
+  "espionage": [
+   "A sealed errand, {from} to {to}",
+   "Papers for {to}, from {from}",
+   "Something that must not be opened, {from} to {to}",
+   "A quiet courier job, {from} for {to}"
+  ],
+  "intercept": [
+   "Catch a drone off {from} for {to}",
+   "A message to be caught: {from} to {to}",
+   "Listen in the dark, {from} to {to}"
+  ],
+  "snare": [
+   "Stop a ship between {from} and {to}",
+   "A boarding on the way from {from} to {to}",
+   "Jump ahead of someone, {from} to {to}"
+  ],
+  "hunt": [
+   "A raider to find, {from} to {to}",
+   "Bounty on a raider: {from} to {to}",
+   "Hunt on the {from} lanes, ending at {to}"
+  ],
+  "relief": [
+   "Food and water for {to}, out of {from}",
+   "Relief stores, {from} to {to}",
+   "They are short at {to}: a run from {from}",
+   "A hold of staples for {to}"
+  ],
+  "medical": [
+   "Medicine against the clock, {from} to {to}",
+   "Clinic stock for {to}, from {from}",
+   "Fever supplies, {from} to {to}",
+   "Antibiotics for {to}: do not stop at {from}"
+  ],
+  "passage": [
+   "Passengers wanted at {to}, from {from}",
+   "A quiet berth, {from} to {to}",
+   "They need a lift: {from} to {to}",
+   "People who would rather not be seen, {from} to {to}"
+  ],
+  "courier": [
+   "A sealed case, {from} to {to}",
+   "Courier work, {from} to {to}",
+   "One package, {from} to {to}, no questions",
+   "A hand-off at {to}, out of {from}"
+  ],
+  "salvage": [
+   "A salvage claim near {to}, papers from {from}",
+   "Wreckage to be collected, {from} to {to}",
+   "Strip a derelict: {from}, then {to}"
+  ],
+  "witness": [
+   "A witness to deliver, {from} to {to}",
+   "Take a woman to testify at {to}, from {from}",
+   "Someone is wanted at {to}: collect them at {from}"
+  ],
+  "favour": [
+   "A favour for a friend, {from} to {to}",
+   "Small trade, {from} to {to}",
+   "A little something for {to}, out of {from}",
+   "An errand, {from} to {to}"
+  ]
+ },
+ "briefs": {
+  "cargo": [
+   "The client pays on arrival and does not give a name.",
+   "The crates are plain and heavier than they look.",
+   "The dock foreman says they have been sitting for a week.",
+   "Someone wants this moved before the weather turns.",
+   "Nothing exciting. That is the point.",
+   "The ticket is stamped twice, by two different offices.",
+   "A tired clerk counts the crates twice and signs without looking up.",
+   "The paperwork is clean. It is a little too clean."
+  ],
+  "smuggling": [
+   "Do not stop in the middle of the lane.",
+   "The man at the dock watches the door, not you.",
+   "Everyone says it is just parts. Nobody says whose.",
+   "If a patrol hails you, you have never met him.",
+   "The pay is good. That is the warning.",
+   "He pays in used notes and does not say thank you.",
+   "It was never here, and it was never loaded."
+  ],
+  "rescue": [
+   "They have been waiting longer than they should have.",
+   "The message is short and badly spelled, which means it is true.",
+   "Nobody at the station asked for a price. That is worse.",
+   "The dock is quiet in the wrong way.",
+   "There is a queue, and it is not getting shorter."
+  ],
+  "espionage": [
+   "It is sealed. It will stay sealed, or you will be the one asked why.",
+   "The client wears a coat too good for this dock.",
+   "You are told not to read it. You are told twice.",
+   "The courier before you did not arrive.",
+   "Someone has already asked about it. You were not told who."
+  ],
+  "intercept": [
+   "The mail travels faster than light, and a little of it stops for you.",
+   "It will pass in a handful of minutes, and not again.",
+   "Patience. It takes patience and a quiet ship."
+  ],
+  "snare": [
+   "The target does not know it is the target.",
+   "A clean jump, a dead drive, and everyone goes home.",
+   "Nobody gets hurt, they say. They say that a lot."
+  ],
+  "hunt": [
+   "The raiders know the lanes better than the lanes know themselves.",
+   "The last captain who took this came back without his scanner.",
+   "Haldmark wants them gone. Haldmark has no ships to send."
+  ],
+  "relief": [
+   "The people at the other end have not eaten properly in days.",
+   "Somebody has chalked a tally on the door. It is long.",
+   "The warehouse boss says to hurry, and means it.",
+   "This is the sort of job nobody argues about."
+  ],
+  "medical": [
+   "There is a fever in the lower decks and a clock on it.",
+   "The crates are cold to the touch and must stay that way.",
+   "The doctor does not say what it is. That is not a good sign.",
+   "They say to go, and do not stop to count the pay."
+  ],
+  "passage": [
+   "They carry one bag each and speak to no one.",
+   "A child asks if the ship is fast. Then asks if it is safe.",
+   "Their papers are not quite in order, and not quite not.",
+   "They pay in small coin, all at once, and do not haggle."
+  ],
+  "courier": [
+   "The case is cold, and light, and has a lock you have not seen before.",
+   "You sign, and your name goes nowhere you can find.",
+   "The sender watches you board, and keeps watching.",
+   "Do not open it. Do not leave it. Do not be late."
+  ],
+  "salvage": [
+   "The claim is real, and so are the other claimants.",
+   "It has been dead for years. Something is still keeping the lights faint.",
+   "Strip what is worth taking and leave the rest to the dark.",
+   "The map shows where the wreck is, and nothing about who got there first."
+  ],
+  "witness": [
+   "She has not slept in two days and does not look at the door.",
+   "Someone would like her not to arrive.",
+   "The magistrate pays. The people who do not want her there pay more.",
+   "He says very little, and all of it matters."
+  ],
+  "favour": [
+   "It is small, and the favour is not.",
+   "An old friend. An old debt. A small, odd package.",
+   "You are told it is nothing. It does not feel like nothing.",
+   "Pay is what it is. The thank-you is the real pay."
+  ]
+ }
+}
