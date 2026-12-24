@@ -14,6 +14,7 @@ const Collectors = preload("collectors.gd")
 const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
+const Upgrades = preload("upgrades.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
@@ -296,7 +297,7 @@ func legal_actions() -> Array:
 		return Money.options(self)
 	if vacancy != "" and deciding.is_empty():
 		return data.replacements[vacancy].candidates.map(func(c): return {"type": "hire", "candidate": c.id})
-	if Verdict.asking(self) and deciding.is_empty() and fight.is_empty() and voyage.is_empty():
+	if Verdict.asking(self) and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and at == "":
 		var named: Array = Verdict.nameable(self).map(func(p): return {"type": "name_spy", "person": p})
 		named.append({"type": "name_none"})
 		return named
@@ -456,6 +457,9 @@ func _moves() -> Array:
 		out.append({"type": "rollover"})
 	if cash >= data.rules.treat_cost and (Ship.treat_is_due(self) or (visit.extra_treat == 0 and morale < 5)):
 		out.append({"type": "treat"})
+	for id in data.rules.upgrades:
+		if Upgrades.offered(self, id) and cash >= data.rules.upgrades[id].cost:
+			out.append({"type": "upgrade", "part": id})
 	for id in data.pods:
 		if Pods.yard_offers(self, id) and Pods.can_fit(self, id) == "":
 			out.append({"type": "fit", "pod": id})
@@ -501,7 +505,7 @@ func apply(action: Dictionary) -> String:
 		return "the cost is not covered: borrow from someone, or sell something, first"
 	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "a post is empty: choose a replacement first"
-	if Verdict.asking(self) and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
+	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "the time is up: name the spy, or name no one"
 	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring"]:
 		return "a decision is waiting"
@@ -577,6 +581,8 @@ func apply(action: Dictionary) -> String:
 			why = Stations.fetch(self, action.get("good"), action.get("crates"))
 		"leave":
 			why = Stations.leave(self)
+		"upgrade":
+			why = Upgrades.buy(self, action.get("part"))
 		"fit":
 			why = Pods.fit(self, action.get("pod"))
 		"unfit":

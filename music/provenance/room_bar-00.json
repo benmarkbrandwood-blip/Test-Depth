@@ -1,0 +1,13 @@
+{
+ "file": "raw/room_bar/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "upbeat warm bazaar mood in space, bright plucked strings and marimba-like synth, cheerful lively groove, friendly crowd feeling, hopeful, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 144000,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-24T17:54:32",
+ "human_editing": "none yet"
+}

@@ -110,6 +110,7 @@ func _init() -> void:
 		test_job_names()
 		test_clients()
 		test_loose_tongues()
+		test_upgrades()
 		test_distress()
 		test_wording()
 		test_prizes()
@@ -3458,6 +3459,25 @@ func test_distress() -> void:
 			tricks += 1
 			check(game.events.any(func(e): return e.kind == "distress_trick") and game.events.any(func(e): return e.kind == "raided"), "a lure: the ship is robbed")
 	check(real > 30 and tricks > 15, "most calls are real, some are lures: %d, %d" % [real, tricks])
+
+
+func test_upgrades() -> void:
+	var game = fresh()
+	game.port = data.rules.repair_port
+	game.voyage = {}
+	game.cash = 5000
+	check(game.legal_actions().any(func(a): return a.type == "upgrade" and a.part == "sealed_recycler"), "the yard offers a sealed recycler")
+	Faults.start(game, "recycler")
+	check(Faults.is_broken(game, "recycler"), "a recycler can fail")
+	var before: int = game.cash
+	check(game.apply({"type": "upgrade", "part": "sealed_recycler"}) == "" and game.cash == before - data.rules.upgrades.sealed_recycler.cost, "the part is bought")
+	check(not Faults.is_broken(game, "recycler"), "and it replaces the broken one")
+	Faults.start(game, "recycler")
+	check(not Faults.is_broken(game, "recycler"), "the new recycler never fails")
+	check(not game.legal_actions().any(func(a): return a.type == "upgrade" and a.part == "sealed_recycler"), "it is not offered twice")
+	game.port = "haven"
+	check(game.apply({"type": "upgrade", "part": "hardened_array"}) != "", "only the yard fits parts")
+	check(Save.from_text(Save.to_text(game), data).game.matters.upgrades == ["sealed_recycler"], "and the part is saved")
 
 
 func test_loose_tongues() -> void:

@@ -9,7 +9,7 @@ const Boarding = preload("res://core/boarding.gd")
 const Bar = preload("res://core/bar.gd")
 
 # The room in the Bar tab picks the mood: the bar is the liveliest, the cafe lighter, the garden and the watch room the calmest.
-const ROOMS := {"bar": "market", "cafe": "jobs", "garden": "crew_bed", "watch": "bridge_idle"}
+const ROOMS := {"bar": "room_bar", "cafe": "room_cafe", "garden": "room_garden", "watch": "room_watch"}
 
 # What happened -> which short sound. Several events at once play the first one listed.
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",

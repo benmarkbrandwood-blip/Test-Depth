@@ -658,5 +658,61 @@
    "05.wav"
   ],
   "lufs": -18
+ },
+ "room_bar": {
+  "file": "out/room_bar.ogg",
+  "seconds": 109.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav"
+  ],
+  "lufs": -18
+ },
+ "room_cafe": {
+  "file": "out/room_cafe.ogg",
+  "seconds": 102.0,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav"
+  ],
+  "lufs": -18
+ },
+ "room_garden": {
+  "file": "out/room_garden.ogg",
+  "seconds": 83.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav"
+  ],
+  "lufs": -18
+ },
+ "room_watch": {
+  "file": "out/room_watch.ogg",
+  "seconds": 88.5,
+  "loops": true,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav",
+   "01.wav",
+   "02.wav",
+   "03.wav"
+  ],
+  "lufs": -18
  }
 }

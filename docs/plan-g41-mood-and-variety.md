@@ -12,7 +12,7 @@
 - [x] A4. **Recurring clients (E).** A client who remembers: a job finished well can bring a follow-up from the same client with a different name and a better offer; a job failed or forfeited makes that client cold for a time.
 
 ## B. Room music (second)
-- [x] B1. In the Bar tab the music follows the kind of room: bars the liveliest of the existing tracks, cafes lighter, gardens and watch rooms the calmest. Existing tracks first; any new track is asked about before it is made (`docs/skill-music.md`), and goes in `credits.json`.
+- [x] B1. (Own tracks made 2026-12-24: room_bar, room_cafe, room_garden, room_watch, about two minutes each, same Stable Audio Open model, so the credits are unchanged. The operator should listen to each before release.) In the Bar tab the music follows the kind of room: bars the liveliest of the existing tracks, cafes lighter, gardens and watch rooms the calmest. Existing tracks first; any new track is asked about before it is made (`docs/skill-music.md`), and goes in `credits.json`.
 
 ## C. The mood (third)
 - [x] C1. **Writing.** Warm, determined narration for job briefs, bar leads and the crew's remarks: vendors calling out, guides offering their services, small kindnesses, stubborn good humour, with the rich and the poor side by side. A little noir at the edges. No jargon, no sea words, nothing about the making of the game.
@@ -32,7 +32,7 @@
 
 ## F. More from the operator, 2026-12-24
 - [x] F1. **Loose tongues.** A Captain carrying more than 15,000 cr is talked about in bars by crew who drink; sometimes a fake job is offered to lure the ship, and sometimes the ship is boarded and robbed. Numbers in data; a warning when wealth first passes the line; crew morale or a quiet hold lowers the chance.
-- [ ] F2. **Better equipment to buy:** a water recycler that does not break, a better scanner array, and other upgrades at the shipyard. Each replaces a fault-prone part.
+- [x] F2. **Better equipment to buy:** a water recycler that does not break, a better scanner array, and other upgrades at the shipyard. Each replaces a fault-prone part.
 - [x] F3. **Distress signals** met while scanning the lanes: sometimes a real call for help that pays or rewards (standing, morale, a gift); sometimes a trick, and the ship is boarded and robbed.
 - [x] F4. Vendor cries on the Market page and guides offering their services at docks (part of C1).
 

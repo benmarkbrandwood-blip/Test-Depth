@@ -9,6 +9,7 @@ const Market = preload("market.gd")
 const Career = preload("career.gd")
 const Money = preload("money.gd")
 const Faults = preload("faults.gd")
+const Upgrades = preload("upgrades.gd")
 const Losses = preload("losses.gd")
 
 
@@ -128,7 +129,7 @@ static func result(game) -> void:
 			if pick < run:
 				kind = pair[0]
 				break
-		if roll(game, "lost") <= cfg.lost_at_once:
+		if roll(game, "lost") <= cfg.lost_at_once - (game.data.rules.deep_scanner_lost if Upgrades.has(game, "deep_scanner") else 0):
 			game.events.append({"kind": "scan_faint", "ship": kind.id})
 			return
 		game.voyage["contact_kind"] = kind.id

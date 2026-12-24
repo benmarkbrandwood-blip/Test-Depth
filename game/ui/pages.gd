@@ -26,6 +26,7 @@ const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
 const Comms = preload("res://core/comms.gd")
 const Pods = preload("res://core/pods.gd")
+const Upgrades = preload("res://core/upgrades.gd")
 const Expedition = preload("res://core/expedition.gd")
 const Bar = preload("res://core/bar.gd")
 const Bounty = preload("res://core/bounty.gd")
@@ -896,6 +897,18 @@ static func _shipyard(ui, page: Node) -> void:
 				_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
 		if not any:
 			_text(page, "Nothing aboard needs the yard's tools.")
+	if game.port == data.rules.repair_port:
+		_text(page, "Better parts", true)
+		for id in data.rules.upgrades:
+			var part: Dictionary = data.rules.upgrades[id]
+			if Upgrades.has(game, id):
+				_text(page, "%s: fitted." % part.name)
+				continue
+			_text(page, "%s: %s" % [part.name, part.text])
+			if {"type": "upgrade", "part": id} in game.legal_actions():
+				_chip(ui, _row(page), Words.action(game, {"type": "upgrade", "part": id}), {"type": "upgrade", "part": id})
+			else:
+				_text(page, "It costs %d cr." % part.cost)
 	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards or Pods.is_return_place(game, id))
 	if game.port in data.rules.command_return_at:
 		_text(page, "Command's yard. Pods Command has lent can be handed back here.")

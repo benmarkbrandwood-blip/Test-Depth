@@ -1,0 +1,13 @@
+{
+ "file": "raw/room_garden/00.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "serene garden under glass, slow soft pads, gentle wind chime tones, birdsong-like high synth, peaceful and green, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 146000,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-24T18:06:18",
+ "human_editing": "none yet"
+}

@@ -1,0 +1,13 @@
+{
+ "file": "raw/room_garden/03.wav",
+ "model": "stabilityai/stable-audio-open-1.0",
+ "revision": "see model download log",
+ "prompt": "very calm warm drone with sparse bell notes, quiet hope, rain on leaves feeling, instrumental, ambient, no vocals, no speech, no drums, D minor, 70 bpm",
+ "negative_prompt": "vocals, singing, speech, drums, percussion, distortion, low quality, noise, clipping",
+ "seed": 146003,
+ "steps": 100,
+ "seconds": 36.0,
+ "sample_rate": 44100,
+ "generated": "2026-12-24T18:10:53",
+ "human_editing": "none yet"
+}

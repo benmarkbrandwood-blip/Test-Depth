@@ -360,6 +360,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Sell %d %s %s (%d cr)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which)]
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), Pods.price(game, a.pod), data.pods[a.pod].days]
+		"upgrade":
+			return "Fit the %s (%d cr)" % [data.rules.upgrades[a.part].name.to_lower(), data.rules.upgrades[a.part].cost]
 		"unfit":
 			if a.pod in game.loaned:
 				var name: String = data.pods[a.pod].name.to_lower()
@@ -737,6 +739,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return (data.scanner.texts.contact_distress if e.ship == "distress" else data.scanner.texts.contact) % _ship_text(data, e.ship)
 		"scan_faint":
 			return (data.scanner.texts.faint_distress if e.ship == "distress" else data.scanner.texts.faint) % _ship_text(data, e.ship)
+		"upgraded":
+			return "The yard fits the %s. That part will not trouble the ship again." % data.rules.upgrades[e.part].name.to_lower()
 		"rich_warning":
 			return data.flavour.texts.rich_warning
 		"thief":

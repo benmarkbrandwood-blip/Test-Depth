@@ -5,6 +5,7 @@
 #   array_weak (listening learns nothing). tools/world/dive_faults.py checks that a dive can still be survived.
 # "wear": journeys until it first fails by itself (0: it only starts when something starts it, such as the director).
 extends RefCounted
+const Upgrades = preload("upgrades.gd")
 
 const Money = preload("money.gd")
 
@@ -71,6 +72,8 @@ static func on_arrival(game) -> void:
 
 # The fault begins: from wear, or from the director, or a test.
 static func start(game, id: String) -> void:
+	if Upgrades.proofed(game, id):
+		return
 	var record: Dictionary = game.data.faults[id]
 	game.faults[id] = {"broken": 1, "patched": 0, "in": 0}
 	game.change_morale(int(record.start_morale))

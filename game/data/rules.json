@@ -1,27 +1,143 @@
 {
  "start_cash": 1500,
- "boarding": {"steps": [{"situation": "The Navigator has jumped across their bow and their drive is dead. The lock is shut. How do you get in?", "options": [{"text": "Talk them into opening", "roll_needed": 4, "fail_watches": 4}, {"text": "Cut through the lock", "watches": 4}, {"text": "Let them go", "abort": true}]}, {"situation": "You are aboard. Their crew wait in the forward cabin, unhurt. What do you take?", "options": [{"text": "Only what you came for"}, {"text": "What you came for, and fill your hold", "loot": true, "victim": true, "morale": -1}]}, {"situation": "Time to go. How do you leave them?", "options": [{"text": "With air and a working beacon", "pursuit": true, "morale": 1}, {"text": "Silent: take the beacon too", "victim": true, "morale": -1}]}]},
+ "boarding": {
+  "steps": [
+   {
+    "situation": "The Navigator has jumped across their bow and their drive is dead. The lock is shut. How do you get in?",
+    "options": [
+     {
+      "text": "Talk them into opening",
+      "roll_needed": 4,
+      "fail_watches": 4
+     },
+     {
+      "text": "Cut through the lock",
+      "watches": 4
+     },
+     {
+      "text": "Let them go",
+      "abort": true
+     }
+    ]
+   },
+   {
+    "situation": "You are aboard. Their crew wait in the forward cabin, unhurt. What do you take?",
+    "options": [
+     {
+      "text": "Only what you came for"
+     },
+     {
+      "text": "What you came for, and fill your hold",
+      "loot": true,
+      "victim": true,
+      "morale": -1
+     }
+    ]
+   },
+   {
+    "situation": "Time to go. How do you leave them?",
+    "options": [
+     {
+      "text": "With air and a working beacon",
+      "pursuit": true,
+      "morale": 1
+     },
+     {
+      "text": "Silent: take the beacon too",
+      "victim": true,
+      "morale": -1
+     }
+    ]
+   }
+  ]
+ },
  "start_adrift": true,
  "adrift_watches": 4,
  "pursuit_limit": 3,
  "wage_per_day": 70,
  "hold_crates": 16,
  "bays": 1,
- "difficulty": {"order": ["pay", "costs", "faults", "cash", "deadline", "loan"], "min": 50, "max": 200, "step": 10,
-  "presets": {"easy": {"pay": 120, "costs": 80, "faults": 60, "cash": 150, "deadline": 150, "loan": 70},
-   "normal": {"pay": 100, "costs": 100, "faults": 100, "cash": 100, "deadline": 100, "loan": 100},
-   "hard": {"pay": 90, "costs": 120, "faults": 150, "cash": 70, "deadline": 80, "loan": 130}}},
- "hunt": {"turns": 8, "alert_max": 3, "turns_aside": 25},
- "duel": {"view": 4, "range": 3, "turns": 6, "skill": 35, "loot": 500, "board_roll": 3},
- "states": {"chance": 8, "at_once": 2},
- "director": {"first_day": 6, "young_until": 14, "young_gap": 14, "young_chance": 20, "gap": 16, "chance": 15, "chance_step": 5, "chance_max": 50, "omen_days": 1},
+ "difficulty": {
+  "order": [
+   "pay",
+   "costs",
+   "faults",
+   "cash",
+   "deadline",
+   "loan"
+  ],
+  "min": 50,
+  "max": 200,
+  "step": 10,
+  "presets": {
+   "easy": {
+    "pay": 120,
+    "costs": 80,
+    "faults": 60,
+    "cash": 150,
+    "deadline": 150,
+    "loan": 70
+   },
+   "normal": {
+    "pay": 100,
+    "costs": 100,
+    "faults": 100,
+    "cash": 100,
+    "deadline": 100,
+    "loan": 100
+   },
+   "hard": {
+    "pay": 90,
+    "costs": 120,
+    "faults": 150,
+    "cash": 70,
+    "deadline": 80,
+    "loan": 130
+   }
+  }
+ },
+ "hunt": {
+  "turns": 8,
+  "alert_max": 3,
+  "turns_aside": 25
+ },
+ "duel": {
+  "view": 4,
+  "range": 3,
+  "turns": 6,
+  "skill": 35,
+  "loot": 500,
+  "board_roll": 3
+ },
+ "states": {
+  "chance": 8,
+  "at_once": 2
+ },
+ "director": {
+  "first_day": 6,
+  "young_until": 14,
+  "young_gap": 14,
+  "young_chance": 20,
+  "gap": 16,
+  "chance": 15,
+  "chance_step": 5,
+  "chance_max": 50,
+  "omen_days": 1
+ },
  "unfit_refund_percent": 50,
- "command_return_at": ["bulwark", "slipway"],
+ "command_return_at": [
+  "bulwark",
+  "slipway"
+ ],
  "pod_return_standing": 1,
  "pod_sale_standing": 1,
  "start_morale": 4,
  "job_renew_days": 8,
- "job_renew_pay_percents": [90, 100, 110],
+ "job_renew_pay_percents": [
+  90,
+  100,
+  110
+ ],
  "late_percent_per_day": 10,
  "low_standing_pay_percent": 80,
  "rich_cash": 15000,
@@ -48,18 +164,118 @@
  "elixir_port": "rafe",
  "elixir_hide_roll": 3,
  "elixir_fine": 300,
- "sharks": ["vell", "dace"],
+ "sharks": [
+  "vell",
+  "dace"
+ ],
  "job_grace_days": 3,
  "forfeit_standing": 1,
  "faction_forfeit_standing": 2,
  "loan_amount": 1000,
  "loan_repay": 1300,
  "loan_days": 8,
- "bank": {"loan": 2000, "repay": 2200, "days": 20, "history": 10, "gain": 500, "warn": 3},
+ "bank": {
+  "loan": 2000,
+  "repay": 2200,
+  "days": 20,
+  "history": 10,
+  "gain": 500,
+  "warn": 3
+ },
  "board_fight": 3,
  "raid_fight": 2,
- "career": {"grant": {"bounty": 5000, "botany": 2500, "tracking": 4000, "kidnap": 5000, "assassin": 4000, "relics": 2500, "trade": 1000, "marque": 3000, "freelance": 0}, "advance": {"bounty": {"normal": 5000, "hard": 4000}, "botany": {"normal": 2000, "hard": 2300}, "tracking": {"normal": 3000, "hard": 3000}, "kidnap": {"normal": 5000, "hard": 4000}, "assassin": {"normal": 3000, "hard": 3000}, "relics": {"normal": 2000, "hard": 2300}, "trade": {"normal": 0, "hard": 0}, "marque": {"normal": 2500, "hard": 2500}, "freelance": {"normal": 0, "hard": 0}}, "warrant_pay": {"normal": 115}, "trace_pay": {"easy": 70, "hard": 90}, "kind_pay": {"snatch": {"easy": 90, "hard": 77}, "mark": {"easy": 95, "hard": 85}, "relic": {"easy": 80, "hard": 102}}, "names": {"bounty": "bounty hunting", "botany": "botany", "tracking": "tracking", "kidnap": "kidnapping", "assassin": "killing for hire", "relics": "relic hunting", "trade": "trade", "marque": "a letter of marque", "freelance": "freelance work"}, "share": 40},
- "shark_hunt": {"warnings": 2, "found": 1, "knife": 1, "killed": 2, "taken": 2, "foes": 3},
+ "career": {
+  "grant": {
+   "bounty": 5000,
+   "botany": 2500,
+   "tracking": 4000,
+   "kidnap": 5000,
+   "assassin": 4000,
+   "relics": 2500,
+   "trade": 1000,
+   "marque": 3000,
+   "freelance": 0
+  },
+  "advance": {
+   "bounty": {
+    "normal": 5000,
+    "hard": 4000
+   },
+   "botany": {
+    "normal": 2000,
+    "hard": 2300
+   },
+   "tracking": {
+    "normal": 3000,
+    "hard": 3000
+   },
+   "kidnap": {
+    "normal": 5000,
+    "hard": 4000
+   },
+   "assassin": {
+    "normal": 3000,
+    "hard": 3000
+   },
+   "relics": {
+    "normal": 2000,
+    "hard": 2300
+   },
+   "trade": {
+    "normal": 0,
+    "hard": 0
+   },
+   "marque": {
+    "normal": 2500,
+    "hard": 2500
+   },
+   "freelance": {
+    "normal": 0,
+    "hard": 0
+   }
+  },
+  "warrant_pay": {
+   "normal": 115
+  },
+  "trace_pay": {
+   "easy": 70,
+   "hard": 90
+  },
+  "kind_pay": {
+   "snatch": {
+    "easy": 90,
+    "hard": 77
+   },
+   "mark": {
+    "easy": 95,
+    "hard": 85
+   },
+   "relic": {
+    "easy": 80,
+    "hard": 102
+   }
+  },
+  "names": {
+   "bounty": "bounty hunting",
+   "botany": "botany",
+   "tracking": "tracking",
+   "kidnap": "kidnapping",
+   "assassin": "killing for hire",
+   "relics": "relic hunting",
+   "trade": "trade",
+   "marque": "a letter of marque",
+   "freelance": "freelance work"
+  },
+  "share": 40
+ },
+ "shark_hunt": {
+  "warnings": 2,
+  "found": 1,
+  "knife": 1,
+  "killed": 2,
+  "taken": 2,
+  "foes": 3
+ },
  "late_percent": 125,
  "collector_crates": 4,
  "rollover_percent": 135,
@@ -78,16 +294,88 @@
  "last_call_text": "Your time has run out. Someone aboard means to leave the ship at this dock and report everything. Say who it is now, or let them go.",
  "wrong_leaves_percent": 50,
  "dive": {
-  "first_journey": 2, "last_journey": 4,
-  "turns": 9, "cycle": 3, "search_max": 10, "heat_max": 10, "clean_at_most": 2,
-  "costly_repairs": 150, "found_cost": 400, "found_days": 2,
+  "first_journey": 2,
+  "last_journey": 4,
+  "turns": 9,
+  "cycle": 3,
+  "search_max": 10,
+  "heat_max": 10,
+  "clean_at_most": 2,
+  "costly_repairs": 150,
+  "found_cost": 400,
+  "found_days": 2,
   "orders": {
-   "quiet":  {"name": "Run quiet",    "heat": 1,  "gap": 0,  "sweep": 1, "spread": 0},
-   "listen": {"name": "Listen",       "heat": 1,  "gap": 0,  "sweep": 2, "spread": 0},
-   "drift":  {"name": "Drift away",   "heat": 2,  "gap": -1, "sweep": 3, "spread": 1},
-   "vent":   {"name": "Vent heat",    "heat": -4, "gap": 0,  "sweep": 4, "spread": 1},
-   "active": {"name": "Active search", "heat": 1, "gap": 1,  "sweep": 3, "spread": 0, "only": "sun"},
-   "capture": {"name": "Capture the drone", "heat": 1, "gap": 2, "sweep": 3, "spread": 0, "only": "intercept"}
+   "quiet": {
+    "name": "Run quiet",
+    "heat": 1,
+    "gap": 0,
+    "sweep": 1,
+    "spread": 0
+   },
+   "listen": {
+    "name": "Listen",
+    "heat": 1,
+    "gap": 0,
+    "sweep": 2,
+    "spread": 0
+   },
+   "drift": {
+    "name": "Drift away",
+    "heat": 2,
+    "gap": -1,
+    "sweep": 3,
+    "spread": 1
+   },
+   "vent": {
+    "name": "Vent heat",
+    "heat": -4,
+    "gap": 0,
+    "sweep": 4,
+    "spread": 1
+   },
+   "active": {
+    "name": "Active search",
+    "heat": 1,
+    "gap": 1,
+    "sweep": 3,
+    "spread": 0,
+    "only": "sun"
+   },
+   "capture": {
+    "name": "Capture the drone",
+    "heat": 1,
+    "gap": 2,
+    "sweep": 3,
+    "spread": 0,
+    "only": "intercept"
+   }
   }
- }
+ },
+ "upgrades": {
+  "sealed_recycler": {
+   "name": "Sealed water recycler",
+   "fault": "recycler",
+   "cost": 900,
+   "text": "A recycler with a sealed core and hardened pumps. It does not fail, and the yard fits it in a day."
+  },
+  "hardened_array": {
+   "name": "Hardened sensor array",
+   "fault": "array",
+   "cost": 800,
+   "text": "A better array on a stiffer mast. It rides out the shocks that crack the old one."
+  },
+  "deep_scanner": {
+   "name": "Deep scanner rig",
+   "fault": "scanner",
+   "cost": 1200,
+   "text": "A new long-range rig that does not burn out, and loses fewer of the wakes it finds."
+  },
+  "steady_dispenser": {
+   "name": "Steady ration dispenser",
+   "fault": "dispenser",
+   "cost": 600,
+   "text": "A dispenser with a proper feed, which does not jam."
+  }
+ },
+ "deep_scanner_lost": 15
 }
