@@ -7,6 +7,7 @@ const Money = preload("money.gd")
 const Fight = preload("fight.gd")
 const Moons = preload("moons.gd")
 const Faults = preload("faults.gd")
+const Rng = preload("rng.gd")
 
 
 static func here(game) -> bool:
@@ -107,6 +108,59 @@ static func tip(game, far := false) -> Dictionary:
 				margin = sell - buy
 				best = {"good": good, "to": port, "buy": buy, "sell": sell}
 	return best
+
+
+# A round trip within this system, from today's prices, of two to four stops that ends where it began and pays on every leg.
+# {} if none does. Each leg carries the legal good that pays most; the best loop is the one that earns most a day.
+static func round_trip(game, longest := 4) -> Dictionary:
+	var data = game.data
+	var places: Array = data.systems[data.system_of(game.port)].ports
+	var best := {}
+	var best_rate := 0.0
+	var stack: Array = [[game.port]]
+	while not stack.is_empty():
+		var path: Array = stack.pop_back()
+		for next in places:
+			var last: String = path[-1]
+			if next == last or not data.linked(last, next) or data.days_between(last, next) <= 0:
+				continue
+			if next == game.port and path.size() >= 2:
+				var done := _loop(game, path + [game.port])
+				if not done.is_empty():
+					var rate: float = float(done.per_crate) / done.days * (1.3 if path.size() >= 3 else 1.0)      # a longer round is the more interesting
+					if rate > best_rate:
+						best = done
+						best_rate = rate
+			elif not next in path and path.size() < longest:
+				stack.append(path + [next])
+	return best
+
+
+static func _loop(game, path: Array) -> Dictionary:
+	var legs: Array = []
+	var total := 0
+	var days := 0
+	for i in range(path.size() - 1):
+		var pick := {}
+		var margin := 0
+		for good in game.data.goods:
+			if game.data.goods[good].legal != "legal":
+				continue
+			var gain: int = Market.price(game, good, "sell", path[i + 1]) - Market.price(game, good, "buy", path[i])
+			if gain > margin:
+				margin = gain
+				pick = {"from": path[i], "to": path[i + 1], "good": good, "buy": Market.price(game, good, "buy", path[i]), "sell": Market.price(game, good, "sell", path[i + 1])}
+		if pick.is_empty():
+			return {}
+		legs.append(pick)
+		total += margin
+		days += game.data.days_between(path[i], path[i + 1])
+	return {"legs": legs, "per_crate": total, "days": days}
+
+
+# Somebody at the stalls who knows the lanes, on some days: a pure function of the seed, the place and the day.
+static func traveller(game) -> bool:
+	return Rng._fnv1a("%d:traveller:%s:%d" % [game.game_seed, game.port, game.day()]) % 100 < game.data.bar.traveller_percent
 
 
 static func drink(game) -> String:

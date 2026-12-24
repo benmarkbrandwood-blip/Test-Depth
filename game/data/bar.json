@@ -58,7 +58,7 @@
    "text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""
   },
   {
-   "text": "\"There is a place nobody sails to. They say it went cold, and the instruments there read nothing at all.\"",
+   "text": "\"There is a place nobody flies to. They say it went cold, and the instruments there read nothing at all.\"",
    "needs": "chapter"
   },
   {
@@ -125,5 +125,31 @@
    "style": "runner",
    "hp": 4
   }
- ]
+ ],
+ "styles": {
+  "mining station": "hall",
+  "belt outpost": "hall",
+  "Foundry world": "hall",
+  "ceramics works": "hall",
+  "gas platform": "hall",
+  "capital city": "city",
+  "embassy city": "city",
+  "pleasure city": "den",
+  "elixir dens": "den",
+  "smugglers' moon": "cellar",
+  "unlit waystation": "cellar",
+  "free market": "cellar",
+  "free trade post": "cellar",
+  "Verdant farm world": "farm",
+  "farm world": "farm",
+  "refugee habitat": "farm",
+  "relief station": "farm",
+  "Free Ports hub": "transit",
+  "waystation": "transit",
+  "fuel waystation": "transit",
+  "Tidal Reach water world": "transit",
+  "ice moon station": "transit",
+  "listening post": "transit"
+ },
+ "traveller_percent": 60
 }

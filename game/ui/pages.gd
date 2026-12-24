@@ -267,6 +267,7 @@ static func hunt(ui, page: Node) -> void:
 	var game = ui.game
 	var state: Dictionary = game.hunt
 	_text(page, "LISTENING IN SUBSPACE" if Hunt.quiet(game) else "THE HUNT IN SUBSPACE", true)
+	_picture(page, "voyage/subspace", 160)
 	var split := HBoxContainer.new()
 	page.add_child(split)
 	var scope := DuelScope.new()
@@ -999,6 +1000,7 @@ static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
+	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else "voyage/subspace", 220)      # the ship going under, seen on the page the Captain is on
 	var post: String = Dive.on_array(game)
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
@@ -1509,6 +1511,25 @@ static func _place_picture(data, kind: String, port: String) -> String:
 	return own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "places/" + kind
 
 
+# A trader or traveller at the stalls who tells the Captain where the money is, from today's prices.
+static func _traveller(ui, page: Node) -> void:
+	var game = ui.game
+	if not Bar.traveller(game):
+		return
+	var data = ui.data
+	var loop: Dictionary = Bar.round_trip(game)
+	if not loop.is_empty() and loop.legs.size() >= 3:
+		var steps: Array = loop.legs.map(func(l): return "%s from %s to %s" % [Words.good(data, l.good).to_lower(), Words.port(data, l.from), Words.port(data, l.to)])
+		_text(page, "A trader at the stalls leans over: \"There is a round here that pays. Take %s. About %d cr a crate over the whole round, in %d days, if prices hold.\"" % [", then ".join(steps), loop.per_crate, loop.days])
+		return
+	var tip: Dictionary = Bar.tip(game)
+	if not tip.is_empty():
+		_text(page, "A traveller at the stalls says: \"%s fetches more at %s than it costs here: %d against %d a crate, if prices hold.\"" % [Words.good(data, tip.good), Words.port(data, tip.to), tip.sell, tip.buy])
+	elif not loop.is_empty():
+		var leg: Dictionary = loop.legs[0]
+		_text(page, "A trader at the stalls says there is a little to be made carrying %s to %s and back." % [Words.good(data, leg.good).to_lower(), Words.port(data, leg.to)])
+
+
 static func _market(ui, page: Node) -> void:
 	var game = ui.game
 	if _busy(ui, page):
@@ -1517,6 +1538,7 @@ static func _market(ui, page: Node) -> void:
 	if not Market.is_open(game):
 		_text(page, "No one here will trade with you.")
 		return
+	_traveller(ui, page)
 	_text(page, "Free hold: %d crates." % Market.space(game), true)
 	for good in ui.data.goods:
 		var held: int = game.cargo.get(good, 0)
@@ -1549,6 +1571,9 @@ static func _market(ui, page: Node) -> void:
 static func _bar(ui, page: Node) -> void:
 	var game = ui.game
 	_text(page, "The bar at %s" % Words.port(ui.data, game.port), true)
+	var look: String = ui.data.bar.styles.get(ui.data.ports[game.port].kind, "")
+	if look != "" and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % look):
+		_picture(page, "places/bar-" + look, 220)
 	_text(page, "A round buys an ear: a price worth knowing, a line of work, sometimes a job that is on no board. Talk travels, so anyone looking for the ship may hear of it too.")
 	if Bar.can_drink(game):
 		_text(page, "Who drinks with you? Each one adds %d cr to a round, and stands beside you if trouble comes. You are always there." % ui.data.bar.round_each)

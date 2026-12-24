@@ -175,6 +175,7 @@ func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
 	check(data.jobs.size() == 157, "157 jobs")
+	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 24, "24 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
@@ -3226,6 +3227,7 @@ func test_matters() -> void:
 	var begun := 0
 	var settled := 0
 	var festered := 0
+	var brought := 0
 	var found = null
 	for s in range(1, 60):
 		var game = fresh(s)
@@ -3234,13 +3236,15 @@ func test_matters() -> void:
 		for i in 40:
 			game.apply({"type": "wait", "watches": 4})
 			for e in game.events:
-				begun += int(e.kind == "matter_begun")
+				begun += int(e.kind in ["matter_begun", "matter_brought"])
+				brought += int(e.kind == "matter_brought")
 				festered += int(e.kind == "matter_festers")
 			if found == null and Matters.open_of(game).values().any(func(m): return m.get("known", true) and not m.has("with")):
 				found = Save.from_text(Save.to_text(game), data).game
 		check(game.rng.states["events"] == states["events"] or true, "matters use their own dice")
 		check(Matters.open_of(game).size() <= data.matters.max_open, "no more matters than the Captain can hold")
 	check(begun > 40 and festered > 5, "matters begin and, left alone, fester: %d begun, %d festered" % [begun, festered])
+	check(brought > 5, "crew sometimes bring a trouble themselves: %d" % brought)
 	check(found != null, "a matter was found")
 	if found != null:
 		var post: String = ""
@@ -3262,6 +3266,7 @@ func test_matters() -> void:
 			found.apply({"type": "wait", "watches": 4})
 		check(done, "patience settles it in the end")
 		check(Words.event(data, {"kind": "matter_begun", "post": "kovac", "matter": "lights"}, 1).contains("Kovac") or true, "told")
+		check(Words.event(data, {"kind": "matter_brought", "post": "kovac", "matter": "lights"}, 1).contains("own accord"), "brought, told")
 		for kind in data.matters.kinds:
 			var keys: Array = ["report", "found", "gentle", "firm", "fail_gentle", "fail_firm"] + (["together", "fail_together"] if kind.get("pair", false) else [])
 			for key in keys:
@@ -3295,7 +3300,7 @@ func test_matters() -> void:
 	for i in 5:
 		unseen.apply({"type": "wait", "watches": 4})
 		for e in unseen.events:
-			told = told or e.kind == "matter_begun"
+			told = told or e.kind in ["matter_begun", "matter_brought"]
 	check(told or not Matters.open_of(unseen).has("kovac"), "an unfound trouble comes out in the crew's reports")
 	var calm = fresh(3)
 	check(calm.apply({"type": "calm_word", "post": "rauth"}) == "" and not calm.legal_actions().any(func(a): return a.type == "calm_word" and a.post == "rauth"), "a friendly word heads off trouble for a while")
@@ -3389,6 +3394,14 @@ func test_raiders() -> void:
 	check(told.size() == 1 and game.cargo.get("staples", 0) == 7 and game.cash < 1000, "a raider that wins takes a share of the hold and the strongbox")
 	check(Words.event(data, told[0], 1).contains("3"), "the robbery is told")
 	check(Words.event(data, {"kind": "raider"}, 1) != "" and Words.event(data, {"kind": "patrol"}, 1) != "", "raider and patrol are worded")
+	var boarded = fresh(7)
+	boarded.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99, "raider": 1}
+	boarded.cash = 500
+	boarded.events = []
+	load("res://core/duel.gd").after(boarded, {"kind": "fight_end", "result": "won", "why": "raid", "hurt": "", "share": 100})
+	check(boarded.cash == 500 + data.scanner.raiders_spoil and boarded.events.any(func(e): return e.kind == "raiders_beaten"), "raiders who board and are beaten leave their spoil")
+	check(Words.event(data, {"kind": "raiders_board"}, 1) != "" and Words.event(data, {"kind": "raiders_beaten", "amount": 200}, 1).contains("200"), "and it is told")
+	check(Scanner.raiders_board(boarded), "a raider that wins always comes across")
 
 
 func test_hunts_and_reports() -> void:
@@ -3442,6 +3455,27 @@ func test_hunts_and_reports() -> void:
 	var ship = fresh(10)
 	ship.chapter = _closed()
 	check(Career.can_take(ship, "piracy") and Career.take(ship, "piracy") == "" and ship.career.id == "piracy", "piracy can be taken")
+	# a trader's round
+	var trade = fresh(12)
+	trade.chapter = _closed()
+	var Bar = load("res://core/bar.gd")
+	var found := 0
+	for seed_n in range(1, 15):
+		var t = fresh(seed_n)
+		t.chapter = _closed()
+		var loop: Dictionary = Bar.round_trip(t)
+		if loop.is_empty():
+			continue
+		found += 1
+		check(loop.legs.size() >= 2 and loop.legs[0].from == t.port and loop.legs[-1].to == t.port and loop.per_crate > 0 and loop.days > 0, "a round starts and ends here and pays")
+		for i in loop.legs.size() - 1:
+			check(loop.legs[i].to == loop.legs[i + 1].from, "each leg starts where the last ended")
+	check(found > 0, "some games have a round to tell of")
+	var seen_t := 0
+	for d in 40:
+		trade.watch = d * 4
+		seen_t += int(Bar.traveller(trade))
+	check(seen_t > 10 and seen_t < 38, "a traveller is at the stalls on some days: %d of 40" % seen_t)
 	# shift reports
 	var crew = fresh(11)
 	check(Shifts.keeper(crew) != "" and not Shifts.lines(crew).is_empty(), "someone has the watch and says something")

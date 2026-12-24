@@ -707,6 +707,10 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.cash > 0:
 				return t["prize_" + e.ship] % e.cash
 			return t.prize_none
+		"raiders_board":
+			return data.scanner.texts.raiders_board
+		"raiders_beaten":
+			return data.scanner.texts.raiders_beaten % e.amount
 		"hunt_empty":
 			return data.scanner.texts.hunt_empty
 		"scan_tired":
@@ -715,6 +719,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.report % [person(data, e.who), e.line]
 		"matter_begun", "matter_found":
 			return _matter_line(data, e, "report" if e.kind == "matter_begun" else "found")
+		"matter_brought":
+			return data.matters.texts.brought + _matter_line(data, e, "report")
 		"matter_festers":
 			if e.get("with", "") != "":
 				return data.matters.texts.festers_pair % [crew(data, e.post), crew(data, e.with)]

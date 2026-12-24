@@ -193,6 +193,11 @@ static func patrol(game) -> bool:
 	return game.notoriety.get(faction, 0) >= game.data.scanner.patrol_at and roll(game, "patrol") <= game.data.scanner.patrol_percent
 
 
+# A raider that wins the duel always comes across the lock.
+static func raiders_board(game) -> bool:
+	return game.data.scanner.raiders_board_percent >= 100 or roll(game, "board") <= game.data.scanner.raiders_board_percent
+
+
 static func patrolled(game) -> bool:
 	return game.voyage.has("patrol")
 

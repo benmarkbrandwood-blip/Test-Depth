@@ -56,6 +56,7 @@
   }
  ],
  "texts": {
+  "brought": "Someone comes to the Captain's door of their own accord, before it can grow. ",
   "festers": "Nothing has been done about %s, and the ship feels it. Morale falls.",
   "settled": "The matter with %s is settled. The ship is easier for it.",
   "calm": "You have a quiet word with %s about nothing in particular. They seem glad of it.",
@@ -70,6 +71,7 @@
   "clear": "You look over %s's room and records. Nothing is amiss.",
   "already": "You have looked at the records today. Leave it until tomorrow."
  },
+ "come_percent": 30,
  "notice_days": 2,
  "quarrel_percent": {
   "gentle": 35,

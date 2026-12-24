@@ -170,8 +170,11 @@ static func _resolve(game, open: Array) -> void:
 				Bar.muster(game)
 		return
 	if theirs != "" and ours == "":
-		if game.data.rules.raid_fight > 0 and game.roll() <= game.data.rules.raid_fight:      # they come across to finish it
+		var raiders: bool = game.voyage.has("raider") and Scanner.raiders_board(game)
+		if raiders or game.data.rules.raid_fight > 0 and game.roll() <= game.data.rules.raid_fight:      # they come across to finish it
 			game.duel = {}
+			if raiders:
+				game.events.append({"kind": "raiders_board"})
 			var aboard: Array = Bar.companions(game)
 			Fight.start(game, "home", aboard.slice(0, 4), 3 + game.rng.between("events", 0, 2), "raid")
 			return
@@ -240,6 +243,11 @@ static func after(game, e: Dictionary) -> void:
 			game.events.append({"kind": "duel_boarded", "won": true, "amount": game.data.rules.duel.loot})
 		else:
 			game.events.append({"kind": "prize_lost"})
+	elif e.result == "won" and game.voyage.has("raider"):      # the raiders who came aboard are beaten, and what they brought is kept
+		var spoil: int = game.data.scanner.raiders_spoil
+		game.cash += spoil - Career.repay(game, spoil)
+		game.change_morale(1)
+		game.events.append({"kind": "raiders_beaten", "amount": spoil})
 	elif e.result == "won":
 		game.change_morale(1)
 		game.events.append({"kind": "raid_beaten_off"})

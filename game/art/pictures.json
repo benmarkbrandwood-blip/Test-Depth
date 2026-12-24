@@ -4640,5 +4640,71 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a military space station dock, a vast grey-green hangar bay with several small angular armoured spacecraft with thruster pods parked in exact lines on the deck, gantries, blank armoured bulkheads, amber floodlights, an open bay door showing stars, no wheels, no vehicles, no people. Everything plain and unmarked. No text, no lettering, no signs, no flags.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-hall.webp",
+  "seed": 3801,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a workers' canteen bar on an industrial space station, a long scuffed steel counter, mismatched stools, hanging work lamps, a few tired workers in dusty overalls drinking at the counter, pipes and ducts overhead, a small viewport showing stars. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-city.webp",
+  "seed": 3802,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a refined lounge bar in a capital city on a space habitat, polished dark wood and brass, leather armchairs, low amber lamps, a bartender in a pressed waistcoat behind a gleaming counter, a few well dressed patrons in quiet conversation, tall windows onto a lit city and stars. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-den.webp",
+  "seed": 3803,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a dim pleasure den bar on a space station, deep red cushioned booths, low lanterns casting warm pools of light, curling smoke, glass bottles glowing on a back shelf, a few relaxed patrons lounging, velvet curtains. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-cellar.webp",
+  "seed": 3804,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a low cellar bar in a smugglers' hideout inside an asteroid, rough rock walls, stacked crates and barrels as tables, a single hanging bulb, shadowy figures in coats hunched over a corner table, a bartender wiping a mug. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-farm.webp",
+  "seed": 3805,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a long communal hall bar on a farming space habitat, rough wooden trestle tables and benches, bowls of bread and fruit, farmers and families sharing food and drink, green glass skylights letting in soft daylight, a simple plank counter. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/bar-transit.webp",
+  "seed": 3806,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic interior of a crowded transit bar at a busy space waystation, travellers with bags and spacers in mixed work clothes at small round tables, a long bar with bottles, a wide window onto a starfield and docked ships, cool blue light mixed with warm lamps. Everything plain and unmarked. No weapons, no text, no lettering, no signs.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

@@ -52,6 +52,8 @@
   "raider_dive": "A raider has found the ship's wake and is searching for it. Silent running.",
   "patrol_dive": "A patrol warship is overhead, small and fast and sent for this ship by name. Silent running.",
   "raided": "The raiders strip the hold: %s, and %d cr from the strongbox.",
+  "raiders_board": "The raiders have jammed the drive and are coming through the lock, blades out.",
+  "raiders_beaten": "The raiders are thrown back out of the lock. What they brought aboard is yours: %d cr, and a good deal of heart for the crew.",
   "raided_none": "The raiders find little worth taking, and %d cr from the strongbox."
  },
  "fringe": [
@@ -89,6 +91,8 @@
  "known_careers": ["kidnap", "assassin", "piracy"],
  "piracy_percent": 133,
  "hunt_percent": 60,
+ "raiders_board_percent": 100,
+ "raiders_spoil": 200,
  "hunt_weight": 120,
  "patrol_at": 4,
  "patrol_percent": 60,

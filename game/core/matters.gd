@@ -54,7 +54,12 @@ static func settle(game) -> void:
 	for d in range(maxi(last + 1, day - 8), day + 1):
 		for post in open.keys():
 			var m: Dictionary = open[post]
-			if not m.get("known", true) and d - m.day >= cfg.notice_days:
+			if not m.get("known", true) and d - m.day >= 1 and d - m.day < cfg.notice_days and roll(game, "come:" + str(post), d) <= cfg.come_percent:
+				m["known"] = true              # they bring it themselves, and the clock on it starts again
+				m["day"] = d
+				m["brought"] = 1
+				game.events.append({"kind": "matter_brought", "post": post, "with": m.get("with", ""), "matter": m.kind})
+			elif not m.get("known", true) and d - m.day >= cfg.notice_days:
 				m["known"] = true
 				game.events.append({"kind": "matter_begun", "post": post, "with": m.get("with", ""), "matter": m.kind})
 			if (d - m.day) % cfg.fester_every == 0 and d > m.day:
