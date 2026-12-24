@@ -1,5 +1,7 @@
 # G17: a settings page with difficulty (plan only, not built)
 
+**Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-20:** built 2026-12-19, though the title below says plan only.
 
 **Status:** built 2026-12-19. The preset numbers are placeholders for the operator to confirm.

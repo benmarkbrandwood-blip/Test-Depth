@@ -1,5 +1,7 @@
 # Rewording narration with the local model
 
+**Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (later):** narration wordings are unchanged. Newer text (the scanner, crew matters, the encyclopedia, raiders) is authored in data files and chosen by code; none of it is model-worded.
 
 **Librarian type:** plan

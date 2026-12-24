@@ -1,5 +1,7 @@
 # The main plot after the spy: chapters 2 to 6
 
+**Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24:** chapters 2 to 6 are built (see CLAUDE.md for the files). Added since: the intro (`plan-g35-intro-story.md`), the ship's encyclopedia answers by stage (`plan-g40-encyclopedia.md`), a rewritten Moons' talk (T7), and the last call to name the spy (`plan-g37-lenders-and-last-call.md`). Not built: the ship's consent and the other endings (`design-draft-endgame.md`).
 
 **Librarian type:** plan

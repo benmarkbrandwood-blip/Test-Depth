@@ -1,5 +1,7 @@
 # Test Depth — Draft D4: Narrative Spine, Ship Mind, Endings and Voice Cards
 
+**Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24:** since this draft: the intro told in pictures (`plan-g35-intro-story.md`), the Moons' talk about free energy rewritten (todo T7, `data/moons.json`), and the ship answering questions about the world in its own voice at each stage of its waking (`plan-g40-encyclopedia.md`, `data/lore.json`). The voice cards and endings here are still the design; where the main plot doc differs, it wins.
 
 **Librarian type:** plan

@@ -1,5 +1,7 @@
 # Jobs, careers and trade (draft)
 
+**Audit 2026-12-24 (evening):** Command's offer gains piracy and a freelance choice; any career is still open by buying its pod (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (later):** robbing merchants (boarding a disabled freighter, courier or liner) now pays by ship kind and counts as a deed against the lane's owner; raiders pay a bounty. A piracy career as such, and pirate-hunt bounty jobs, are still not built (`plan-g38-piracy.md`). The rest of this draft is as written.
 
 **Librarian type:** plan

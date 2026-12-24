@@ -1,5 +1,7 @@
 # G19: Botanicals, the biosample career
 
+**Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24:** still accurate. B5, the pictures of finds, is not made. Related and newer: the scanner and prizes (`plan-g36-scanner.md`, `plan-g38-piracy.md`) share the Signals Room. (Earlier audit: 2026-12-20:** B1 to B4 done (the botanist bot and its results are below). B5, the pictures of finds, is not made.)
 
 **Audit 2026-12-24 (later):** rechecked: still accurate. B5, the pictures of finds, is not made.

@@ -1,5 +1,7 @@
 # G36: the long-range scanner (to-do T1)
 
+**Audit 2026-12-24 (evening):** the long-range scanner now has its own Signals tab (not the Dock), pirate-hunt jobs raise the raider's weight on the scope, and the Crew tab carries shift reports (`plan-g40-playtest-fixes.md`).
+
 **Audit 2026-12-24 (later):** built as written. Added since: contacts can be raiders on fringe legs (they ambush as hunters; see `plan-g38-piracy.md`), a patrol warship comes at the highest notoriety, and the scanner can be mended in a bar as well as at a yard.
 
 **Librarian type:** plan
