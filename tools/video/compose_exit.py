@@ -17,13 +17,14 @@ h, w = sa.shape[:2]
 def frame(prow_x, vscale, vopa, fade, name):
     """prow_x: x of the ship's nose; the hull exists only right of the vortex plane (VCX+40); fade = overall opacity of the part out."""
     x0 = int(prow_x - w); y0 = int(H * 0.5 - h * 0.55)
-    base = np.zeros((H, W, 3))
+    base = np.zeros((H, W, 3)); alpha = np.zeros((H, W))
     xs = np.arange(w) + x0
-    a = sa[..., 3] * np.clip((xs - (VCX + 40)) / 90.0, 0, 1)[None, :] * fade   # hull appears out of the plane, soft edge
+    a = sa[..., 3] * np.clip((xs - (VCX + 40)) / 90.0, 0, 1)[None, :] * max(fade, 0.9)   # hull appears out of the plane, soft edge
     lo, hi = max(x0, 0), min(x0 + w, W)
     if hi > lo:
         for c in range(3):
             canvas = np.zeros((H, W)); canvas[y0:y0 + h, lo:hi] = (sa[..., c] * a)[:, lo - x0:hi - x0]; base[..., c] = canvas
+    if hi > lo: alpha[y0:y0 + h, lo:hi] = a[:, lo - x0:hi - x0]
     vw, vh = int(W * vscale), int(H * vscale)
     v = np.asarray(vort.resize((vw, vh), Image.LANCZOS)).astype(float) / 255
     yy, xx = np.mgrid[0:vh, 0:vw]
@@ -32,7 +33,7 @@ def frame(prow_x, vscale, vopa, fade, name):
     vc = np.zeros((H, W, 3)); cx, cy = int(VCX - vw / 2), int(H * 0.5 - vh / 2)
     xa, ya, xb, yb = max(cx, 0), max(cy, 0), min(cx + vw, W), min(cy + vh, H)
     vc[ya:yb, xa:xb] = v[ya - cy:yb - cy, xa - cx:xb - cx]
-    out = 1 - (1 - base) * (1 - vc)
+    out = vc * (1 - alpha[..., None]) + base      # the ship is nearer than the vortex and hides it
     Image.fromarray((out * 255).astype(np.uint8)).save(OUT + "/" + name)
 
 

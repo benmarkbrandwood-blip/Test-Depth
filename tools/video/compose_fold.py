@@ -19,7 +19,7 @@ def screen(a, b):
 
 
 def frame(shift, vscale, vopa, cutx, name):
-    base = np.zeros((H, W, 3))
+    base = np.zeros((H, W, 3)); alpha = np.zeros((H, W))
     sa = np.asarray(ship).astype(float) / 255
     h, w = sa.shape[:2]
     x0, y0 = int(40 + shift), int(H * 0.5 - h * 0.55)
@@ -30,6 +30,7 @@ def frame(shift, vscale, vopa, cutx, name):
         canvas = np.zeros((H, W))
         canvas[y0:y0 + h, lo:hi] = (sa[..., c] * a)[:, lo - x0:hi - x0]
         base[..., c] = canvas
+    alpha[y0:y0 + h, lo:hi] = a[:, lo - x0:hi - x0]
     vw, vh = int(W * vscale), int(H * vscale)
     v = np.asarray(vort.resize((vw, vh), Image.LANCZOS)).astype(float) / 255
     yy, xx = np.mgrid[0:vh, 0:vw]
@@ -39,7 +40,9 @@ def frame(shift, vscale, vopa, cutx, name):
     cx, cy = int(VCX - vw / 2), int(H * 0.5 - vh / 2)
     xa, ya, xb, yb = max(cx, 0), max(cy, 0), min(cx + vw, W), min(cy + vh, H)
     vc[ya:yb, xa:xb] = v[ya - cy:yb - cy, xa - cx:xb - cx]
-    Image.fromarray((screen(base, vc) * 255).astype(np.uint8)).save(OUT + "/" + name)
+    # the ship is nearer than the vortex: it hides the vortex wherever it is drawn (base is already premultiplied by alpha)
+    out = vc * (1 - alpha[..., None]) + base
+    Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(OUT + "/" + name)
 
 
 frame(0, 0.34, 0.4, 10000, "fold_0.png")

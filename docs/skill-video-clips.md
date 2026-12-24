@@ -78,6 +78,8 @@ Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libth
 - **Arrival with only the place picture as the LAST key** (`d_arrive_haven`): the station was a melted, different wheel until the last frame snapped into the real one. **A key at the end does not hold the earlier frames; the first key is what holds the design.**
 - Gesture/arrival ideas that need the first key to be the true picture: for an arrival, render **first key = the place's still, camera drifting away, then reverse the clip with ffmpeg (`-vf reverse`)**, so it ends exactly on the still (test queued: `d2_haven`, `d2_kilnholm`).
 
+- **Layering (operator, 2026-12-24):** in composed keys a nearer object must **hide** the farther one (alpha-over), never blend through it. My first fold keys screen-blended the vortex over the ship, so the vortex showed through the hull. Both compose scripts now draw the ship over the vortex.
+
 ## 9. Open tests
 - **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**
 - Three-key gesture with a drawn middle pose; politician references; the parasite scene (shown at a distance and in shadow; try anyway).
