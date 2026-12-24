@@ -31,7 +31,7 @@
 - [x] E2. A replacement's name shows on the Crew tab, in matter and fight buttons and in present-tense lines, not the name of the one who left (`Words.holder`, `Words.now`).
 
 ## F. More from the operator, 2026-12-24
-- [ ] F1. **Loose tongues.** A Captain carrying more than 15,000 cr is talked about in bars by crew who drink; sometimes a fake job is offered to lure the ship, and sometimes the ship is boarded and robbed. Numbers in data; a warning when wealth first passes the line; crew morale or a quiet hold lowers the chance.
+- [x] F1. **Loose tongues.** A Captain carrying more than 15,000 cr is talked about in bars by crew who drink; sometimes a fake job is offered to lure the ship, and sometimes the ship is boarded and robbed. Numbers in data; a warning when wealth first passes the line; crew morale or a quiet hold lowers the chance.
 - [ ] F2. **Better equipment to buy:** a water recycler that does not break, a better scanner array, and other upgrades at the shipyard. Each replaces a fault-prone part.
 - [x] F3. **Distress signals** met while scanning the lanes: sometimes a real call for help that pays or rewards (standing, morale, a gift); sometimes a trick, and the ship is boarded and robbed.
 - [x] F4. Vendor cries on the Market page and guides offering their services at docks (part of C1).

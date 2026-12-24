@@ -18,6 +18,7 @@ const Chord = preload("chord.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 const Scanner = preload("scanner.gd")
+const Rng = preload("rng.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -47,11 +48,38 @@ static func offers(game) -> Array:
 		var percent: int = game.pay_percent.get(entry.id, 100)
 		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 or game.notoriety[data.ports[entry.from_port].faction] >= data.rules.notoriety_wary else 100
 		var memory: int = client_percent(game, entry.from_port)
+		var lured: bool = lure(game, entry)
 		offer.scale = percent * low * game.difficulty.pay / 100 * memory / 100      # exact at 100
 		offer.client = "warm" if memory > 100 else ("cold" if memory < 100 else "")
-		offer.pay = scaled(entry.pay, offer.scale)
+		offer.pay = scaled(entry.pay, offer.scale * (game.data.rules.lure_pay_percent if lured else 100) / 100)
+		offer.lure = lured
 		out.append(offer)
 	return out
+
+
+# A word is dropped in a bar: the first time the ship is rich, a warning; after that, now and then, a thief.
+static func _loose_tongues(game) -> void:
+	if not rich(game):
+		return
+	var rules: Dictionary = game.data.rules
+	if not game.matters.get("rich_warned", 0):
+		game.matters["rich_warned"] = 1
+		game.events.append({"kind": "rich_warning"})
+	elif Rng._fnv1a("%d:thief:%d" % [game.game_seed, game.watch]) % 100 < rules.thief_percent:
+		var took: int = game.cash * rules.thief_take_percent / 100
+		game.cash -= took
+		game.events.append({"kind": "thief", "cash": took})
+
+
+# A ship known to carry a fortune is talked about in bars, and the talk draws traps: a cargo job that pays far too well, and the odd thief.
+static func rich(game) -> bool:
+	return game.cash >= game.data.rules.rich_cash
+
+
+static func lure(game, entry: Dictionary) -> bool:
+	if not rich(game) or entry.type != "cargo" or game.job.has("lure"):
+		return false
+	return Rng._fnv1a("%d:lure:%s:%d" % [game.game_seed, entry.id, game.day() / game.data.rules.job_renew_days]) % 100 < game.data.rules.lure_percent
 
 
 # A place's clients remember the last job: done on time, they pay a little more for a while; forfeited, a little less.
@@ -91,6 +119,8 @@ static func accept(game, id: Variant) -> String:
 	for offer in offers(game):
 		if offer.id == id:
 			game.job = {"id": offer.id, "day": game.day(), "pay": offer.pay, "scale": offer.scale}
+			if offer.get("lure", false):
+				game.job["lure"] = 1
 			game.taken[offer.id] = game.day()
 			var percents: Array = game.data.rules.job_renew_pay_percents
 			game.pay_percent[offer.id] = percents[game.rng.between("market", 0, percents.size() - 1)]
@@ -238,10 +268,15 @@ static func arrive(game) -> void:
 	Choir.arrive(game)
 	Market.look(game)
 	Ship.inspect_and_wear(game)
+	_loose_tongues(game)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
 		var late: int = maxi(0, game.day() - game.job.day - entry.days_allowed)
-		if entry.get("hunt", "") != "" and not game.job.has("got"):      # no raider boarded: nothing to show for it
+		if game.job.has("lure"):         # the trap: the client never existed, and the ship is boarded as it docks
+			game.job = {}
+			game.events.append({"kind": "lure_sprung"})
+			Scanner.rob(game)
+		elif entry.get("hunt", "") != "" and not game.job.has("got"):      # no raider boarded: nothing to show for it
 			game.job = {}
 			game.events.append({"kind": "hunt_empty"})
 		elif entry.has("decision"):

@@ -109,6 +109,7 @@ func _init() -> void:
 		test_hunts_and_reports()
 		test_job_names()
 		test_clients()
+		test_loose_tongues()
 		test_distress()
 		test_wording()
 		test_prizes()
@@ -3457,6 +3458,42 @@ func test_distress() -> void:
 			tricks += 1
 			check(game.events.any(func(e): return e.kind == "distress_trick") and game.events.any(func(e): return e.kind == "raided"), "a lure: the ship is robbed")
 	check(real > 30 and tricks > 15, "most calls are real, some are lures: %d, %d" % [real, tricks])
+
+
+func test_loose_tongues() -> void:
+	var game = fresh()
+	game.port = "haven"
+	game.job = {}
+	game.cash = 1000
+	check(Jobs.offers(game).all(func(o): return not o.lure), "a modest ship is offered no lures")
+	game.cash = data.rules.rich_cash + 100
+	var lured := 0
+	for day in 30:
+		game.watch += 4 * data.rules.job_renew_days
+		lured += Jobs.offers(game).filter(func(o): return o.lure).size()
+	check(lured > 0, "a rich ship is offered lures: %d" % lured)
+	var offer = null
+	for day in 60:
+		game.watch += 4 * data.rules.job_renew_days
+		for o in Jobs.offers(game):
+			if o.lure:
+				offer = o
+				break
+		if offer != null:
+			break
+	check(offer != null and offer.pay >= data.jobs[offer.id].pay * 2 and Words.brief(game, offer.id).contains("generous beyond"), "a lure pays far too well, and says something odd")
+	game.apply({"type": "accept", "job": offer.id})
+	check(game.job.has("lure"), "taking it marks the job")
+	game.cargo = {data.goods.keys()[0]: 5}
+	game.cargo_cost = {data.goods.keys()[0]: 50}
+	game.events = []
+	var before: int = game.cash
+	sail(game, data.jobs[offer.id].to_port)
+	check(game.events.any(func(e): return e.kind == "lure_sprung") and game.job.is_empty() and game.cash < before, "at the far end the ship is robbed and nothing is paid")
+	var warned = fresh()
+	warned.cash = data.rules.rich_cash + 1
+	Jobs._loose_tongues(warned)
+	check(warned.events.any(func(e): return e.kind == "rich_warning"), "the first time, a warning")
 
 
 func test_clients() -> void:

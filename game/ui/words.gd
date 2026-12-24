@@ -120,6 +120,8 @@ static func brief(game, id: String) -> String:
 	var lines: Array = game.data.flavour.briefs.get(game.data.jobs[id].type, [])
 	var line: String = "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
 	var memory: int = Jobs.client_percent(game, game.data.jobs[id].from_port)
+	if game.job.is_empty() and Jobs.lure(game, game.data.jobs[id]):
+		line = game.data.flavour.lure + " " + line
 	if game.job.is_empty() and memory != 100:
 		line = game.data.flavour.client[("warm" if memory > 100 else "cold")] + " " + line
 	return line
@@ -735,6 +737,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return (data.scanner.texts.contact_distress if e.ship == "distress" else data.scanner.texts.contact) % _ship_text(data, e.ship)
 		"scan_faint":
 			return (data.scanner.texts.faint_distress if e.ship == "distress" else data.scanner.texts.faint) % _ship_text(data, e.ship)
+		"rich_warning":
+			return data.flavour.texts.rich_warning
+		"thief":
+			return data.flavour.texts.thief % e.cash
+		"lure_sprung":
+			return data.flavour.texts.lure_sprung
 		"distress_real":
 			return data.scanner.texts.distress_real % e.cash
 		"distress_trick":

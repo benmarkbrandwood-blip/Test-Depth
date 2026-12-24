@@ -196,5 +196,11 @@
   "A retired pilot sits at the rail with a flask: \"Ask me anything. The lanes, the weather, the people. First answer free.\"",
   "A girl with a handwritten sign says she will take you anywhere on the dock, and tell you which stalls cheat.",
   "A guide in a hat with a small flag collects tourists, strays, and stray Captains, and keeps them all out of trouble."
- ]
+ ],
+ "lure": "The client is generous beyond all reason, and knows exactly what your hold can carry.",
+ "texts": {
+  "rich_warning": "There is talk on the dock about a ship with a full strongbox. Your crew are proud of you, and drink too freely in front of strangers. Careful who you carry for, and keep your hold close.",
+  "thief": "Someone who had heard too much in the bar has been in the strongbox: %d cr gone while the crew were out at the stalls.",
+  "lure_sprung": "The client at the other end is not there. Instead, a ship is waiting on the lane, and its crew come aboard before the lines are made fast. They knew what you carried, because your crew told them."
+ }
 }
