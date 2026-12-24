@@ -80,6 +80,8 @@ Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libth
 
 - **Layering (operator, 2026-12-24):** in composed keys a nearer object must **hide** the farther one (alpha-over), never blend through it. My first fold keys screen-blended the vortex over the ship, so the vortex showed through the hull. Both compose scripts now draw the ship over the vortex.
 
+- **Wheel stations with spokes (Haven) must not rotate** (operator, 2026-12-24): turning spokes blur and warp. Say "does not rotate, every spoke fixed and sharp" and move the **camera** (sideways glide) instead; if it still blurs, change the view along another axis (up/down or a slow push-in).
+
 ## 9. Open tests
 - **Resolution (done 2026-12-24):** native 832x480 is only slightly sharper than 576x320 upscaled with Lanczos; **render at 576x320 and upscale; native 832x480 (about 2x the time) only for hero clips.**
 - Three-key gesture with a drawn middle pose; politician references; the parasite scene (shown at a distance and in shadow; try anyway).
