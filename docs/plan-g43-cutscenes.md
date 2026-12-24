@@ -144,7 +144,7 @@ Credits backdrop and a loading moment (the title loop is A7).
 6. **P5: Ambient loops** (E, F) as people-move, camera-locked clips on well-drawn keys.
 7. **P6: Tier 2 batches**, each with a review before the next.
 8. **P7: The player screen** (below).
-Each batch ends with: judge every clip against `skill-video.md` rules; keep the failures and why in that file.
+Each batch ends with: judge every clip against `skill-video-clips.md` rules; keep the failures and why in that file.
 
 ## 6. How the game plays them (design to confirm)
 - **Format:** Godot 4 plays **Ogg Theora (`.ogv`)**. Clips are made as MP4 and converted with ffmpeg (`libtheora` is present). A small file for each: about 0.3 to 0.8 MB, so even Tier 3 is under 200 MB. To test: that a 576x320 clip scales cleanly to the picture area (about 400 px wide today); a 2x upscale on this computer if it looks soft.
@@ -174,3 +174,17 @@ Each batch ends with: judge every clip against `skill-video.md` rules; keep the 
 - A gesture or action by a person needs **a key for the middle pose**, so people clips cost more keys (3 for a simple gesture).
 - A locked camera is not guaranteed on pictures with strong converging lines; choose keys with that in mind, or link a matching last key.
 - Source stills with malformed people cannot be rescued by the video; the picture audit (P0) is the first job.
+
+## 9. Operator's decisions (2026-12-24)
+1. **Resolution:** test an upscaled version first (2x on this computer against a native larger render).
+2. **Arrival clips play at every arrival**, with a **Videos setting: always / first time only / off**. (This replaces the "first time only" suggestion in section 6.)
+3. **The parasite scene:** it may not work well; try it anyway, best effort, shown at a distance and in shadow.
+4. **Politicians may show faces**; if they do, **their face and body are recorded first as a reference sheet** (front, side, rear, face close-up) and reused in every later clip.
+5. The video skill is `docs/skill-video-clips.md` (the operator's first sheet was deleted at their request).
+6. Order: **audit the existing pictures for realism and ratios, then start the core clips (Tier 1).**
+
+## 10. Picture audit result (2026-12-24, P0)
+- **Ratios:** all 268 source pictures are 16:9 (1536x864) and shipped ones 960x540; people are 2:3 portraits, fight tiles square by design. Nothing needed fixing.
+- **Realism review** (contact sheets of every place, ship-at, thing, event, voyage, locker picture): most are sound. Redrawn in photographic prompting (seeds 4001 to 4014): `places/greenreach` (fields at true scale), `places/crossing` (real steel rings), `places/sill` (a real relief station), `places/canopy` (real rainforest, the old one was cartoonish), `places/dock-brokers` (spaceships, the old ones looked like aircraft), `things/prey-ferry`. The ship-at and voyage composites were rebuilt.
+- **Left as is (stylised on purpose or acceptable):** verge (the great tree is the point), citadel, gaslight, envoy, brinehall, spindrift (fantasy places), ship-at overlays (small ship in a corner by design).
+- **Still to check person by person** before they are used as keys: the market and bar pictures with crowds (people at a distance are soft in a few); look at each at full size when its clip is made.
