@@ -155,6 +155,7 @@
   },
   {
    "id": "demons",
+   "hinted": false,
    "label": "the Demons",
    "words": [
     "demon",
@@ -170,6 +171,7 @@
   },
   {
    "id": "parasites",
+   "hinted": false,
    "label": "the parasites",
    "words": [
     "parasite",
@@ -187,6 +189,7 @@
   },
   {
    "id": "resets",
+   "hinted": false,
    "label": "the Resets",
    "words": [
     "reset",

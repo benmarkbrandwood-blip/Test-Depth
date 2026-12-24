@@ -456,6 +456,8 @@ func tabs() -> Array:
 		out.insert(out.find("Jobs"), "Bar")
 	if game != null and game.at != "" and game.voyage.is_empty():
 		out.insert(1, "Station")
+	if game != null and Pages.signals_on(game):
+		out.insert(1, "Signals")
 	if game != null and not game.fight.is_empty():
 		out.insert(0, "Fight")
 	return (["Helm"] if game != null and not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty()) else []) + out

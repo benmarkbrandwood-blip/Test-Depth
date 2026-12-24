@@ -10,6 +10,7 @@ const Routes = preload("res://core/routes.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Pods = preload("res://core/pods.gd")
+const Faults = preload("res://core/faults.gd")
 
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -21,6 +22,13 @@ const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Ledger House"}
 
 # Where the crew would have the ship put right for good: the yard, and how far it is.
 static func repair_advice(game) -> String:
+	var said := _yard_advice(game)
+	if Faults.active_ids(game).any(func(id): return game.data.faults[id].has("bar_repair")):
+		said += "\n" + "The crew: \"For the scanner, the array or the food dispenser, a mechanic in a bar will often do it for less. Try the Bar tab wherever there is one.\""
+	return said
+
+
+static func _yard_advice(game) -> String:
 	var yard: String = game.data.rules.repair_port
 	if game.port == yard and game.voyage.is_empty():
 		return "The crew: \"The yard here can put it right for good. It is on the Shipyard tab.\""
@@ -788,6 +796,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"trace_lapsed":
 			return "The %s is long gone; your client has stopped waiting." % ship(data, e.trace)
 		"career":
+			if e.id == "freelance":
+				return "You tell Command you will go your own way: no money from them and nothing owed. Any line of work is still open to you, once the ship is fitted for it."
 			var line: String = data.rules.career.names[e.id]
 			var out: String = "Command notes that you have taken up %s." % line
 			if e.amount > 0:

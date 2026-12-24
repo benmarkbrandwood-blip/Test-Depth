@@ -432,8 +432,26 @@ static func top_bar(ui, box: Node) -> void:
 		var rules: Dictionary = ui.data.rules.dive
 		var under := _text(box, "UNDER: the ship is in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
 			"Waiting for the drone" if game.dive.has("drone") else "Silent running", game.dive.turn + 1, rules.turns, game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
-		under.add_theme_color_override("font_color", Color(0.78, 0.6, 1.0))
+		under.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 		under.name = "Under"
+		_flash(under)
+	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port and game.at == "":
+		var quiet := _text(box, "SILENT RUNNING: the ship is hidden in subspace until it arrives. Choose \"Wait until arrival\" below; the other pages open once it has docked.")
+		quiet.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
+		quiet.name = "Under"
+		_flash(quiet)
+
+
+# A slow pulse, small but plain to see.
+static func _flash(node: Control) -> void:
+	var start := func():
+		var tween := node.create_tween().set_loops()
+		tween.tween_property(node, "modulate:a", 0.35, 0.7)
+		tween.tween_property(node, "modulate:a", 1.0, 0.7)
+	if node.is_inside_tree():
+		start.call()
+	else:
+		node.tree_entered.connect(start, CONNECT_ONE_SHOT)
 
 
 # The order box, and under it whatever the last order could mean.
@@ -519,6 +537,7 @@ static func build(ui, page: Node) -> void:
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
+		"Signals": _signals(ui, page)
 		"Bar": _bar(ui, page)
 		"Fight": _fight(ui, page)
 		"Shipyard": _shipyard(ui, page)
@@ -536,10 +555,22 @@ static func build(ui, page: Node) -> void:
 
 # Says why nothing can be done here now, if so.
 # On a journey: the scanner and its scope. Returns true when a leg is under way and nothing else belongs here.
+static func signals_on(game) -> bool:
+	return not (game.voyage.is_empty() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty())
+
+
+# On the Dock page, a pointer only: the scanner itself is in the Signals room.
 static func _sensors(ui, page: Node) -> bool:
+	if signals_on(ui.game):
+		_text(page, "The long-range scanner is in the Signals room (the Signals tab).")
+	return false
+
+
+static func _signals(ui, page: Node) -> void:
 	var game = ui.game
-	if game.voyage.is_empty() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty():
-		return false
+	if not signals_on(game):
+		_text(page, "The signals room has nothing to listen to until the ship is under way.")
+		return
 	_text(page, "SIGNALS ROOM: the long-range scanner", true)
 	_picture(page, "events/scanner-room", 220)
 	var c: Dictionary = Scanner.contact(game)
@@ -559,7 +590,6 @@ static func _sensors(ui, page: Node) -> bool:
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
 	if Scanner.can_stalk(game):
 		_chip(ui, row, Words.action(game, {"type": "stalk"}), {"type": "stalk"})
-	return false
 
 
 static func _busy(ui, page: Node) -> bool:
@@ -567,6 +597,8 @@ static func _busy(ui, page: Node) -> bool:
 		_text(page, "The ship is at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
 	elif not ui.game.deciding.is_empty():
 		_text(page, "Settle the choice on the Dock page first.")
+	elif not ui.game.voyage.is_empty() and ui.game.voyage.get("dark", 0) == 1:
+		_text(page, "The ship is running silent in subspace, hidden until it arrives. Choose \"Wait until arrival\" in the bar below; the pages open once it has docked.")
 	elif not ui.game.voyage.is_empty():
 		_text(page, "Not possible until the ship has docked and you are on your feet.")
 	else:
@@ -625,7 +657,9 @@ static func _career(ui, page: Node) -> void:
 			terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
 		if kind == "assassin":
 			terms.append("needs a mercenary aboard")
-		if not terms.is_empty():
+		if kind == "freelance":
+			_text(page, "Freelance: no money from Command and no loan to repay. Buy a pod when you can, and any of the lines of work above is still open to you.")
+		elif not terms.is_empty():
 			_text(page, "%s: %s." % [Career.name_of(ui.data, kind).capitalize(), ", ".join(terms)])
 	if Career.advance(game, "bounty") > 0:
 		_text(page, "An advance has no interest and no date. It comes back out of %d%% of all you earn." % ui.data.rules.career.share)
@@ -1021,7 +1055,7 @@ static func _console(ui, page: Node) -> void:
 		_text(page, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_text(page, "Logged: " + line)
-	_text(page, "You may ask me about: " + ", ".join(ShipVoice.lore_subjects(game)) + ".")
+	_text(page, "You may ask me about the powers, places and people we have met, and what we have found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -1151,6 +1185,7 @@ static func closed(ui, box: Node) -> void:
 	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
 	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. Trade and jobs go on, and Command will be in touch.")
+	_text(box, "From here you are to manage the ship and its crew yourself, paying them, feeding them and keeping them in good heart, while you look into the enemy on Haldmark Command's behalf. Command will tell you what it needs; the rest is your own affair.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 
 
@@ -1529,6 +1564,9 @@ static func _bar(ui, page: Node) -> void:
 		_text(page, "A mercenary is looking for work: %s. %s Not the equal of your crew." % [offer.name, offer.about])
 		if game.cash >= ui.data.bar.merc_fee:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
+	if game.legal_actions().has({"type": "treat"}):
+		_text(page, "The crew would take well to a night out, on you.")
+		_chip(ui, _row(page), "Shout the crew a night out (%d cr): lifts spirits and mends trust" % ui.data.rules.treat_cost, {"type": "treat"})
 	for id in Bar.mendable(game):
 		_text(page, "%s: %s. Someone here would mend it, for a price." % [ui.data.faults[id].name, "BROKEN" if game.faults[id].broken else "patched, and will fail again"])
 		_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})

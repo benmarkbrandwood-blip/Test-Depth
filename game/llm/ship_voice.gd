@@ -118,7 +118,7 @@ static func lore_text(game, topic: Dictionary) -> String:
 # The subjects the ship will be asked about, for the console's hint line: only those it can say something of by now.
 static func lore_subjects(game) -> Array:
 	var woken: bool = _stage(game) == "woken"
-	return game.data.lore.topics.filter(func(t): return woken or t.listed == "plain").map(func(t): return t.label)
+	return game.data.lore.topics.filter(func(t): return t.get("hinted", true) and (woken or t.listed == "plain")).map(func(t): return t.label)
 
 
 static func written(game, said: String) -> String:

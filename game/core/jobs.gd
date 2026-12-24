@@ -152,6 +152,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 		elif Scanner.ambush(game):                # a raider in the fringe
 			game.voyage["hunter"] = halfway
 			game.voyage["raider"] = 1
+			Scanner.note_run(game)
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	return ""
 

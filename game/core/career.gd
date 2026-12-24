@@ -4,7 +4,7 @@ extends RefCounted
 
 const Pods = preload("pods.gd")
 
-const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", "trade"]
+const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", "trade", "freelance"]
 const POD := {"bounty": "brig", "kidnap": "brig", "tracking": "antenna"}      # what a line of work cannot do without
 
 

@@ -3339,10 +3339,24 @@ func test_raiders() -> void:
 	game.chapter = _closed()
 	game.voyage = {"from": "haven", "to": "gutter", "left": 0, "arrive": 99}
 	var hits := 0
+	check(Scanner.first_run(game) and Scanner.ambush(game), "the first run into the Scatter always meets a raider")
+	Scanner.note_run(game)
+	check(not Scanner.first_run(game), "and only the first")
 	for left in 400:
 		game.voyage["left"] = left
 		hits += int(Scanner.ambush(game))
-	check(hits > 40 and hits < 120, "a raider waits on some fringe legs: %d of 400" % hits)
+	check(hits > 80 and hits < 170, "a raider waits on many fringe legs after that: %d of 400" % hits)
+	game.notoriety["guild"] = 3
+	hits = 0
+	for left in 400:
+		game.voyage["left"] = left
+		hits += int(Scanner.ambush(game))
+	check(Scanner.known_to_raiders(game) and hits < 50, "a ship the raiders fear is mostly left alone: %d of 400" % hits)
+	game.notoriety["guild"] = 0
+	game.career = {"id": "kidnap", "owed": 0}
+	check(Scanner.known_to_raiders(game), "so is one in kidnapping")
+	game.career = {}
+	check(not Scanner.known_to_raiders(game), "an ordinary ship is not known")
 	game.voyage = {"from": "haven", "to": "kilnholm", "left": 0, "arrive": 99}
 	check(not Scanner.ambush(game), "not on the home lanes")
 	var faction: String = data.ports["kilnholm"].faction

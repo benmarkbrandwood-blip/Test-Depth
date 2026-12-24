@@ -136,8 +136,44 @@ static func result(game) -> void:
 
 
 # A raider lies in wait on a fringe leg that has no hunter due.
+# The first run into a fringe system always meets one; after that it is likely, and rare for a ship the raiders know.
 static func ambush(game) -> bool:
-	return fringe(game) and roll(game, "ambush") <= game.data.scanner.ambush_percent
+	if not fringe(game):
+		return false
+	var cfg: Dictionary = game.data.scanner
+	if known_to_raiders(game):
+		return roll(game, "ambush") <= cfg.ambush_known_percent
+	return first_run(game) or roll(game, "ambush") <= cfg.ambush_percent
+
+
+# Raiders let their own pass: those who work kidnapping or killing for hire, deal with the Syndicates, or are feared by any faction.
+static func known_to_raiders(game) -> bool:
+	var cfg: Dictionary = game.data.scanner
+	return game.career.get("id", "") in cfg.known_careers or game.notoriety.get("syndicates", 0) >= 2 \
+		or game.notoriety.values().any(func(n): return n >= cfg.known_notoriety)
+
+
+# The fringe system this leg runs into (or out of), and whether the ship has not been run at there before.
+static func run_system(game) -> String:
+	var data = game.data
+	for place in [game.voyage.to, game.voyage.get("from", game.voyage.to)]:
+		if data.system_of(place) in data.scanner.fringe:
+			return data.system_of(place)
+	return ""
+
+
+static func first_run(game) -> bool:
+	return run_system(game) != "" and not game.matters.get("runs", {}).has(run_system(game))
+
+
+# Called once the raider is set: this system has had its welcome.
+static func note_run(game) -> void:
+	var sys := run_system(game)
+	if sys == "":
+		return
+	var runs: Dictionary = game.matters.get("runs", {})
+	runs[sys] = 1
+	game.matters["runs"] = runs
 
 
 # Too much robbery of one faction's ships brings a small warship from that faction after the ship.
