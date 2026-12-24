@@ -1,7 +1,7 @@
 # G43: the cut-scene catalogue (short video clips for the whole game)
 
 **Librarian type:** plan
-**Status:** drafted 2026-12-24 from the operator's ideas and a pass through the game's data and plot documents. Supersedes the 12-row table in `plan-g42-video-scenes.md` (that file stays as the record of the first tests). **How the clips are made, and what fails:** `docs/skill-video.md`. Nothing here is built into the game yet.
+**Status:** drafted 2026-12-24 from the operator's ideas and a pass through the game's data and plot documents. Supersedes the 12-row table in `plan-g42-video-scenes.md` (that file stays as the record of the first tests). **How the clips are made, and what fails:** `docs/skill-video-clips.md`. Nothing here is built into the game yet.
 
 ## 1. The idea in one paragraph
 The game stays picture-led. A clip plays for two to six seconds at a moment that matters or that repeats, then the game **goes back to the still picture it already uses**. So a clip should **end on the still** (or begin on it): the last keyframe of an arrival clip is the place's own picture, so the cut back is invisible. Clips are silent; the music and the short sounds carry on underneath.

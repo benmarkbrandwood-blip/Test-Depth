@@ -1,0 +1,82 @@
+# Making short video clips for the game (how-to and what fails)
+
+**Librarian type:** skill
+**Written:** 2026-12-24, from the first day of tests. Plan and catalogue of clips: `docs/plan-g43-cutscenes.md`. Pictures that become keyframes: `docs/skill-images.md`. Scripts: `tools/video/`. Supersedes the first instruction sheet `docs/skill-video.md` (deleted; its content is here).
+
+## 1. What a clip is
+A silent clip of 2 to 6 seconds, made on this computer from **keyframe pictures** that are the game's own pictures (or composed from them), played in the game and followed by the still picture the game already uses. The video model invents motion; the keyframes hold the design. **Never trust the model to hold a design on its own.**
+
+## 2. Environment (done once; already set up on this computer)
+- Folder `~/spaceship_test/` (venv `.venv`, Python 3.10). Packages: torch 2.11 (cu128), **diffusers 0.41 from PyPI** (the newest source needs Python 3.11), transformers 5.20, accelerate, sentencepiece, imageio, imageio-ffmpeg, protobuf, numpy, Pillow.
+- Models in `/mnt/windows/hf-video-cache` (set `HF_HOME` to it; about 33 GB, 120 GB was free): `Lightricks/LTX-Video` (transformer 7.2 GB, text encoder 18 GB, VAE 1.6 GB) and `Lightricks/LTX-Video-0.9.5` (transformer 3.6 GB, VAE 2.5 GB; **it takes keyframes at any frame; use it for linked clips**, with the text encoder of the first).
+- **Run only when the graphics card is free** (under 1.5 GB used; Ollama and the librarian hold 5 GB): `tools/video/run.sh gen_link.py ...` waits for it and takes the shared lock `~/.cache/llm-gpu.lock`.
+- Model-loading fixes that matter: `torch_dtype=` (not `dtype=`); text encoder with `offload_type="leaf_level"` (block level ran out of memory); `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`; do **not** set `HF_HUB_OFFLINE=1` with a model in several pieces (load from the local snapshot folder to go offline).
+
+## 3. Commands
+```
+# one picture to video (first frame fixed)
+tools/video/run.sh gen_clip.py --image key.png --width 576 --height 320 --frames 97 --steps 40 --seed 3 --out out.mp4 --prompt "..."
+# several keyframes at chosen frames, each key "path:frame:strength"
+tools/video/run.sh gen_link.py --keys a.png:0,b.png:72:0.8,c.png:144 --frames 145 --steps 40 --seed 9 --out out.mp4 --prompt "..."
+# the fold keys from the game's pictures
+python tools/video/compose_fold.py keyframes/
+# to the game's format and a check sheet
+tools/video/to_game.sh out.mp4 clips/
+```
+- Frames must be 8n+1 (49, 73, 97, 145 = 2, 3, 4, 6 seconds at 24 fps); width and height multiples of 32 (576x320, 384x576, 832x480).
+- Timing at 576x320: 97 frames 2.5 to 4 min; 145 frames 4.5 to 5 min with 40 to 50 steps; peak graphics memory 1 to 3 GB (8 GB card is plenty).
+- `gen_link.py` has a stronger "rigid, no morphing" negative prompt built in.
+
+## 4. The method (do these in order)
+1. **Choose the shot type** (§6). Decide the one motion.
+2. **Make the keyframes** from true game pictures: existing stills, the angle views of the master (`images/ship/`), or compositing with Pillow (the ship's cut-out over a backdrop). New pictures: `docs/skill-images.md`, prompted "hyper realistic photograph, sharp focus, no motion blur, everything in focus".
+3. **Inspect every key at full size.** Reject: blur, malformed people, hands or faces, wrong scale, text, a weapon on a person, anything that looks like the sea, rain on a station. Redraw before rendering.
+4. **Write the prompt:** the subject, what moves, how fast, where it ends; one action; say "rigid" for ships; say "static tripod shot" for a locked camera.
+5. **Render**, then look at a sheet of frames (`to_game.sh`), then play it. Judge against the rules in §5.
+6. **File**: keys under `images/video/` with recipes (`tools/pictures/record.py`), the clip under `clips/` when the player screen exists. Record what failed and why in §8.
+
+## 5. Rules (from the tests)
+1. Keys come from the game's true pictures; the model changes the picture it is given a little but does not remember a design.
+2. **One kind of motion per shot: the people move (camera locked) or the camera moves (people still), never both.**
+3. **Wide scenes hold almost still.** Big movement by a person is a **cut to that person** with a key for each pose (a simple gesture is three keys: start, middle pose, end).
+4. **Keys must be sharp and well drawn.** A blurred key reads as movement and is warped to fit; malformed people in the key are amplified by the video. Real blur appears by itself in motion.
+5. **No talking faces.** Ships, places, hands, objects, people gesturing, people at a distance. Faces only wide or full-body. A person who will appear in more than one clip needs a **reference sheet first** (front, side, rear, face close-up; `docs/skill-images.md`), and every clip's keys are cut from it.
+6. **Ship fixed rules:** the prow is on the right; the prow enters a vortex first; it leaves one **nose first, fading into full form**; the vortex is **white and pale cyan, little purple**; ships are rigid.
+7. Same rules as the pictures: no lettering, no real marks, no weapons on people, nothing that looks like a sea, no rain on stations (low red light for night). Gore by reaction, not by the creature.
+8. **How many keys:** one every 1 to 1.5 s where something changes; for a turn, two to three seconds apart; a plain drift needs one; a loop uses one picture as first and last key (a loop with the same first and last key and no middle key stays still: add a middle pose if it must move).
+9. Keys must agree in shape. Pictures made separately (the angle tool's views of the same ship) disagree on details; keep neighbouring angles (45 degrees apart) and few of them; make the **middle key soft (strength 0.6 to 0.8)**.
+10. Short: 6 s is the longest; landscapes fade into haze after about 3 s unless pinned with an end key.
+
+## 6. Shot types and what to expect
+| Shot | Recipe | Result so far |
+|---|---|---|
+| **Fold-in** (ship into the vortex) | 5 composed keys, 145 frames, linked | **Works well** (`compose_fold.py`) |
+| **Ship turning** | 3 keys: two neighbouring angles and the stern, middle key 0.6, "rigid" prompt, 50 steps | **Works**; a small ripple remains (a light `tmix` blend helps) |
+| Ship drifting / engines | One key, strong motion words | Works; slow words give a still picture |
+| **Landscape / place** | One key, a clear amount of camera push | Stable about 3 s, then haze |
+| **People moving (camera locked)** | One clean key, "static tripod shot, only the people move" | Works if the key is clean; strong converging lines can pull the camera forward |
+| **Camera moving (people still)** | One key, "everyone frozen, only the camera moves" | Works until something near the lens warps: the near foreground must be clean |
+| **Gesture by one person** | Three keys: reference, middle pose, reference; full-body | Face holds with pinned ends; the middle key is needed or she stays still |
+| Crowd and camera both moving | | **Fails** (distorted) |
+| Text only, no key | | **Fails** (the design changes) |
+| One key for a big change of state (a fold, a collapse) | | **Fails** (cuts to a tunnel, or melts the hull) |
+
+## 7. Playing them (design; not built)
+Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libtheora` is present). Each clip is 0.3 to 0.8 MB. A skippable overlay, music continues, no sound in the clip. `game/data/videos.json` maps an event or place to a clip with the still as the fallback. **Setting: Videos: always / first time only / off.** **Arrival clips play at every arrival** (operator, 2026-12-24) and obey that setting. Resolution test pending (§9).
+
+## 8. What did not work (log; keep adding)
+- Text-only ship clip: a different design, small, almost no motion (`ship_t2v`).
+- One key plus "folds into haze": a still picture, or a cut to a purple tunnel with no ship, or the camera pushing into the hull until it melted and went to grey fog (`ship_s6`, `ship_s6b`).
+- Five angle keys for a turn: neighbouring keys almost identical and the master and its edits disagree on the hull; it wobbled like rubber (`link_turn`).
+- A walking camera through a market from a picture whose people were already malformed: very distorted (`market_i2v`).
+- The same picture as first and last key for a gesture: perfect but frozen (`brandt_pinned`).
+- A "locked camera" in a picture with strong arches: the camera still drifted forward (`arcade_i2v_people`).
+- Block-level offloading of the text encoder, `HF_HUB_OFFLINE`, and diffusers from source (see §2).
+- Asking for a colour in words alone ("less purple") (the key picture's colour decides).
+
+## 9. Open tests
+- **Resolution:** upscale 2x on this computer (ffmpeg or a model) against rendering natively at 832x480.
+- Three-key gesture with a drawn middle pose; politician references; the parasite scene (shown at a distance and in shadow; try anyway).
+
+## 10. Licence and credits
+Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs may be used commercially; licence text: `ltx-video-2b-v0.9.5.license.txt` in the model's repository). Text encoder: Google T5-XXL (Apache 2.0). **Both go in `game/data/credits.json` before any clip ships**; the operator reads and confirms the licence. No text in the game says how clips are made.

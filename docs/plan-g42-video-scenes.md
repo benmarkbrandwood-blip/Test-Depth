@@ -1,7 +1,7 @@
 # G42: short video scenes (a first test)
 
 **Librarian type:** plan
-**Status:** begun 2026-12-24. The full catalogue is now in `plan-g43-cutscenes.md`. The first job is a test of whether the local video model (`docs/skill-video.md`) can make clips worth keeping. Nothing here goes into the game until the operator has seen the test clips.
+**Status:** begun 2026-12-24. The full catalogue is now in `plan-g43-cutscenes.md`. The first job is a test of whether the local video model (`docs/skill-video-clips.md`) can make clips worth keeping. Nothing here goes into the game until the operator has seen the test clips.
 **Why:** the intro is twelve still pictures (`docs/plan-g35-intro-story.md`). A few moving scenes, 2 to 6 seconds each, would set the mood before the intro and mark the pivotal moments. The mood is the one in `plan-g41-mood-and-variety.md`: determined humanity, a market of stalls and guides, the fortunate beside the destitute, and a cold, bright, strange sky above it.
 
 ## Rules for every scene
@@ -32,9 +32,9 @@ Where it plays: **A** before the intro (mood), **B** inside the intro, **C** at 
 | S12 | **Docking.** The ship settles into a berth under work lamps; a gantry swings; vendors look up. | 4 s | D (first arrival at a dock) | `ship-at/haven` | Warm. |
 
 ## The test (first)
-1. Run the recipe in `docs/skill-video.md` as it stands: a text-to-video clip of the ship in space, then an image-to-video clip from a keyframe.
+1. Run the recipe in `docs/skill-video-clips.md` as it stands: a text-to-video clip of the ship in space, then an image-to-video clip from a keyframe.
 2. Then three real scenes, in this order, because each is a different kind of test: **S6** (the ship, from a keyframe), **S3** (a crowd), **S1** (flashes).
-3. Record the exact commands, peak memory and time per clip in `docs/skill-video.md`, and judge each clip against the rules above.
+3. Record the exact commands, peak memory and time per clip in `docs/skill-video-clips.md`, and judge each clip against the rules above.
 4. If the clips are usable, stitch them with ffmpeg and plan the screen that plays them (a video node, skippable, with a setting to turn it off).
 
 ## Ticks
@@ -46,7 +46,7 @@ Where it plays: **A** before the intro (mood), **B** inside the intro, **C** at 
 - [ ] V6. Credits updated for the video model.
 
 ## Test notes (2026-12-24)
-First three clips made; results in `docs/skill-video.md`. Image to video keeps the ship's design; motion needs strong prompts. Clips are 2 to 3 seconds at 576x320, 77 to 130 seconds each, and fit the 8 GB card easily. Next: S6 from the real keyframe at a larger size, then S3 and S1 (V4), and cut the text encoder to a saved prompt file once the scene prompts are settled.
+First three clips made; results in `docs/skill-video-clips.md`. Image to video keeps the ship's design; motion needs strong prompts. Clips are 2 to 3 seconds at 576x320, 77 to 130 seconds each, and fit the 8 GB card easily. Next: S6 from the real keyframe at a larger size, then S3 and S1 (V4), and cut the text encoder to a saved prompt file once the scene prompts are settled.
 
 ## Shot rule (operator, 2026-12-24)
-A wide scene holds nearly still (slow or locked camera, small ambient motion). Big movement by a person is a cut to them, with many linking keyframes. One kind of motion per shot. Keyframes must be sharp and free of malformed people. Details and test results: `docs/skill-video.md`.
+A wide scene holds nearly still (slow or locked camera, small ambient motion). Big movement by a person is a cut to them, with many linking keyframes. One kind of motion per shot. Keyframes must be sharp and free of malformed people. Details and test results: `docs/skill-video-clips.md`.
