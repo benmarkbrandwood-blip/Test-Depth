@@ -1,11 +1,19 @@
 {
  "panels": [
   {
-   "picture": "intro/01-lanes",
-   "title": "The lanes",
+   "picture": "intro/01-moon",
+   "title": "The Moons",
    "lines": [
     "A thousand years ago the five Moons withdrew from human affairs and banned thinking machines.",
-    "Since then people have lived under rival powers, in a war whose causes no one can quite name."
+    "They left the lanes behind them, and the people on the lanes."
+   ]
+  },
+  {
+   "picture": "intro/01-world",
+   "title": "The lanes",
+   "lines": [
+    "Since then people have lived under rival powers, in a war whose causes no one can quite name.",
+    "Every lane is a border now."
    ]
   },
   {

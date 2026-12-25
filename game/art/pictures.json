@@ -3615,17 +3615,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/intro/08-jump.webp",
-  "seed": 3518,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "painted science fiction illustration, deep space, a line of pale blue-white angular warships at the head of a lane, the nearest three bursting into blinding white flashes and dissolving into streaks of light, the ship hulls half gone, while dark amber ships tear glowing rifts of folded space open directly in front of them, dramatic and silent, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no people, no water, no text, no lettering, no logos",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/intro/09-answer.webp",
   "seed": 3521,
   "width": 1536,
@@ -5155,6 +5144,63 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a serene elderly person, gentle lined face, clean-shaven head covered by a soft pale hood, plain undyed linen robe with a rope belt, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/intro/01-moon.webp",
+  "seed": 4407,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, irregular patches of dark metal plating, branching veins of glowing cyan circuitry running across it, clusters of tiny white city lights, forests of antenna masts and flat tower blocks, no single band or trench, no regular grid, cold and silent, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "copy_of": "images/mood/cyber-moon.webp"
+ },
+ {
+  "file": "images/intro/01-world.webp",
+  "seed": 4402,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of an earthlike planet seen from space, large and sitting in the lower right of the frame, blue oceans, green and brown continents, white clouds, a thin glowing atmosphere, a soft sunrise on its edge, empty black starfield on the left and above, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate",
+  "copy_of": "images/mood/earthlike.webp"
+ },
+ {
+  "file": "images/intro/08-jump.webp",
+  "seed": 3611,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship nose-first entering a tall narrow vertical tear of pale blue light in black space, the front third of the hull already gone into the tear and stretched thin, the rest of the hull lit amber along the command spar, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/haldmark-world.webp",
+  "seed": 4605,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a whole barren planet floating in space, the entire sphere visible in the lower right of the frame: rust-brown and charcoal surface, a thick amber smog haze round its edge, long glowing orange furnace lines and clusters of city lights on its dark side, no oceans, no clouds of water, empty black starfield on the left and above, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/warship.webp",
+  "seed": 4604,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a heavy armoured space warship in side view, a long wedge-shaped slab of dark grey armour plates with flat faces and sharp angles, rows of recessed gun bays and glowing blue engine nozzles at the rear, no masts, no funnels, no deck, no water, centred on a pure plain black background, nothing else in the frame, sharp focus, no text, no lettering, no markings.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

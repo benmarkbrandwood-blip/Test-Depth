@@ -4,7 +4,7 @@ Usage: passages.py MODE OUT.mp4 [picture]
   scan     C3 scanner wake: slow push-in on the scanner room, pale rings pulse out of the scope.        (default picture images/events/scanner-room.webp)
   snare    C5 snare: a ring of light closes in on the ship.                                              (default images/things/prey-raider.webp)
   grapple  C7 raider grapple: two cables reach from the raider out to the player's ship and go taut.    (default images/things/prey-raider.webp)
-  blockade C9 blockade: warships arrive in flashes in a ring round a world and settle.                  (images/ship/cutout-right.png copies over images/mood/earthlike.webp)
+  blockade C9 blockade: warships arrive in flashes in a ring round a world and settle.                  (ten copies of images/things/warship.webp over images/mood/haldmark-world.webp)
   lanes    C10 lanes open: a wave of light runs across the lane map, lighting it up.                     (default images/events/lanes-open.webp)"""
 import subprocess, sys
 import numpy as np
@@ -13,7 +13,7 @@ W, H, N = 960, 540, 120
 ROOT = __file__.rsplit("/tools/", 1)[0] + "/"
 mode, out = sys.argv[1], sys.argv[2]
 DEF = {"scan": "images/events/scanner-room.webp", "snare": "images/things/prey-raider.webp", "grapple": "images/things/prey-raider.webp",
-       "blockade": "images/mood/earthlike.webp", "lanes": "images/events/lanes-open.webp"}
+       "blockade": "images/mood/haldmark-world.webp", "lanes": "images/events/lanes-open.webp"}
 pic = sys.argv[3] if len(sys.argv) > 3 else ROOT + DEF[mode]
 bg = np.asarray(Image.open(pic).convert("RGB").resize((int(W * 1.12), int(H * 1.12)), Image.LANCZOS)).astype(float)
 yy, xx = np.mgrid[0:H, 0:W]
@@ -38,10 +38,16 @@ def glow(f, cx, cy, r, colour, k):
 
 
 if mode == "blockade":
-    sprite = Image.open(ROOT + "images/ship/cutout-right.png").convert("RGBA")      # warships of the blockade: the same class as the player's ship
+    from scipy import ndimage as ndi        # the warship is drawn on pure black: keep the one big lit shape, fill its holes
+    sa = np.asarray(Image.open(ROOT + "images/things/warship.webp").convert("RGB")).astype(float)
+    m0 = ndi.binary_closing(sa.mean(axis=2) / 255 > 0.05, iterations=5)
+    lab, n = ndi.label(m0)
+    big = ndi.binary_fill_holes(lab == (1 + int(np.argmax(ndi.sum(m0, lab, range(1, n + 1))))))
+    sal = ndi.gaussian_filter(big.astype(float), 1.2)
+    sprite = Image.fromarray(np.dstack([sa, sal * 255]).astype(np.uint8))
     sprite = sprite.crop(sprite.getbbox())
     rng = np.random.default_rng(9)
-    spots = [(0.66 + 0.40 * np.cos(a), 0.52 + 0.38 * np.sin(a), 0.05 + 0.5 * i / 14, 0.07 + 0.03 * (np.sin(a) > 0)) for i, a in enumerate(np.linspace(-0.4, 5.9, 14))]
+    spots = [(0.60 + 0.34 * np.cos(a), 0.50 + 0.38 * np.sin(a), 0.05 + 0.5 * i / 14, 0.09 + 0.03 * (np.sin(a) > 0)) for i, a in enumerate(np.linspace(-0.4, 5.9, 14))]
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", "24", "-i", "-",
                          "-c:v", "libx264", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 for i in range(N):

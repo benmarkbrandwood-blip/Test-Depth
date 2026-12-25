@@ -148,7 +148,7 @@ if sys.argv[1] == "intro":
         out = "%s/intro_%s.mp4" % (OUT, name)
         if not os.path.exists("%s/intro_%s_zoom.mp4" % (OUT, name)):
             subprocess.run([ROOT + "/tools/video/zoom_still.sh", pic, "%s/intro_%s_zoom.mp4" % (OUT, name), "1.15", "97"], check=True)
-        if os.path.exists(out):
+        if os.path.exists(out) or name in ("01-moon", "01-world"):     # the moon pictures are spheres: push-in and intro_01a/01b only
             continue
         key = "%s/intro_%s.png" % (KEYS, name)
         raw = out.replace(".mp4", "_fwd.mp4")
@@ -172,6 +172,10 @@ if sys.argv[1] == "speakers":
         print("made", out, flush=True)
 
 # ---- the 17 job pictures (J): arrival method (glide away, reversed); the push-in variants are made by zoom_all.sh things
+JOBOVR = {  # operator review: the forward clip pans (it is reversed, so the finished clip pans the other way)
+    "job-j02": "The camera pans a little, slowly and steadily to the left, no zoom, no rotation, nothing changes shape, every object stays fixed and sharp, rigid, steady smooth motion",
+    "job-j03": "The camera pans a little, slowly and steadily to the right, no zoom, no rotation, nothing changes shape, every object stays fixed and sharp, rigid, steady smooth motion",
+}
 if sys.argv[1] == "jobs":
     import glob
     for pic in sorted(glob.glob("%s/images/things/job-j*.webp" % ROOT)):
@@ -180,7 +184,7 @@ if sys.argv[1] == "jobs":
         if os.path.exists(out):
             continue
         raw = out.replace(".mp4", "_fwd.mp4")
-        render(pic, "%s/%s.png" % (KEYS, name), raw, 73, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame")
+        render(pic, "%s/%s.png" % (KEYS, name), raw, 73, JOBOVR.get(name, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame"))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "reverse", out], check=True)
         print("made", out, flush=True)
 if sys.argv[1] == "ships":
