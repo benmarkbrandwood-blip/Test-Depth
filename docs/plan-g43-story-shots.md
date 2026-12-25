@@ -20,3 +20,5 @@ Written 2026-12-25. Method names are those in `docs/skill-video-clips.md`. A "st
 Other open clips: C11 stalking (a faint wake behind another ship: push-in on a ship picture with a trailing glow), C12 heat vent (glow along the hull), C13 patrol appears (flash-in, the reverse of `flash_out.sh`), C14 hunter closing, C15 drone, C16 the ship going under (the fold-in again, fading). The title loop `title_loop.mp4` and berth `passage_berth.mp4` are done.
 
 Next: the Moon pictures from the cyber-moon prompt, the table scene for Brandt, the parasite stills.
+
+**2026-12-25 later:** berth redone (the ship stays small, fades in inside the dock doorway, drifts right and down, grows only slightly). `story_terminal.mp4` (`tools/video/terminal.py`): a monitor in a dark room, code lines turning into plain words as the ship's mind wakes ("I am here"). Use it for the Waking (chapter 3) and the ship console; not yet mapped to a picture in `videos.json`.

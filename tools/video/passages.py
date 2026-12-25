@@ -95,20 +95,18 @@ for i in range(N):
                     if q > 0:
                         f = ring(f, px, py, q * 900, 6, (120, 200, 255), max(0.0, 0.9 - q * 0.9))
     elif mode == "berth":
-        f = crop(t, 0.5, 0.5, 1.0, 1.04)
-        e = 1 - (1 - min(1, t / 0.85)) ** 2.2                    # slows to a stop
-        cx, cy = 0.60 - 0.12 * e, 0.47 + 0.15 * e
-        size = int(W * (0.07 + 0.25 * e))
+        f = crop(t, 0.5, 0.5, 1.0, 1.03)
+        e = 1 - (1 - t) ** 2.0                                     # slows to a stop in the doorway
+        cx, cy = 0.70 + 0.02 * e, 0.60 + 0.04 * e                  # right and down, inside the opening
+        size = int(W * (0.085 + 0.015 * e))                        # only very slightly larger
         sp = fs.resize((size, int(size * fs.height / fs.width)), Image.LANCZOS)
         arr = np.asarray(sp).astype(float)
-        sh = np.clip(1 - np.hypot((xx - cx * W) / (size * 0.7), (yy - (cy * H + size * 0.55)) / (size * 0.12)), 0, 1)
-        f = f * (1 - 0.55 * (sh * e)[..., None])                 # its shadow on the floor
         x0, y0 = int(cx * W - arr.shape[1] / 2), int(cy * H - arr.shape[0] / 2)
         x1, y1, x2, y2 = max(0, x0), max(0, y0), min(W, x0 + arr.shape[1]), min(H, y0 + arr.shape[0])
         if x2 > x1 and y2 > y1:
-            al = arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, 3:4] / 255
-            f[y1:y2, x1:x2] = f[y1:y2, x1:x2] * (1 - al) + arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, :3] * al
-        f = glow(f, cx, cy + 0.12, 300, (255, 170, 80), 0.16 * e)
+            fade = min(1.0, t / 0.25)                              # comes out of the dark of the doorway
+            al = arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, 3:4] / 255 * fade
+            f[y1:y2, x1:x2] = f[y1:y2, x1:x2] * (1 - al) + arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, :3] * 0.8 * al
     else:   # blockade
         f = crop(t, 0.5, 0.5, 1.0, 1.04)
         for (px, py, t0, sz) in spots:
