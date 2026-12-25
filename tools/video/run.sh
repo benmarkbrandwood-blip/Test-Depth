@@ -8,4 +8,4 @@ source "$HOME_DIR/.venv/bin/activate"
 export HF_HOME=/mnt/windows/hf-video-cache PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 until [ "$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)" -lt 1500 ]; do sleep 15; done
 script="$1"; shift
-flock -x ~/.cache/llm-gpu.lock python "$HERE/$script" "$@"
+flock -x ~/.cache/llm-gpu.lock timeout 900 python "$HERE/$script" "$@"

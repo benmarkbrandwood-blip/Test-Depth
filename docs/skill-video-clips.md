@@ -115,3 +115,4 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - **The main building must stay in frame the whole clip.** Rime warped when the building entered the frame during the glide. Use a zoom that keeps it centred.
 - **Ambient loops: no boomerang** (people walk backward). See the ambient loop entry.
 - **Ship passes:** a freighter must not look like one hull; draw a string of crates towed by tugs.
+- **Fallback for places the model cannot track:** `tools/video/zoom_still.sh picture out.mp4 [end_zoom] [frames]` makes a slow push-in on the still with ffmpeg (no video model, so nothing warps). Envoy (a floating city of many thin spires) warped twice with the model, even with a plain zoom; the programmatic push-in is clean. Use it for spire-heavy or soft-ground places; accept the loss of parallax.
