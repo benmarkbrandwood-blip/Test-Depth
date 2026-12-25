@@ -139,6 +139,21 @@ if sys.argv[1] == "rooms":
         render(pic, "%s/room_%s.png" % (KEYS, name), out, 145,
                "Static tripod shot, the camera does not move at all. There are no people. Only lights, screens and small things move: %s. Everything else stays fixed and sharp." % what)
         print("made", out, flush=True)
+
+# ---- the opening, told in pictures (B): arrival method (first key = the panel, glide away, reverse) plus a programmatic push-in variant for alternating
+if sys.argv[1] == "intro":
+    import glob
+    for pic in sorted(glob.glob("%s/images/intro/*.webp" % ROOT)):
+        name = os.path.basename(pic)[:-5]
+        out = "%s/intro_%s.mp4" % (OUT, name)
+        subprocess.run([ROOT + "/tools/video/zoom_still.sh", pic, "%s/intro_%s_zoom.mp4" % (OUT, name), "1.15", "97"], check=True)
+        if os.path.exists(out):
+            continue
+        key = "%s/intro_%s.png" % (KEYS, name)
+        raw = out.replace(".mp4", "_fwd.mp4")
+        render(pic, key, raw, 73, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "reverse", out], check=True)
+        print("made", out, flush=True)
 if sys.argv[1] == "ships":
     for name, what in SHIPS.items():
         out = "%s/ship_%s.mp4" % (OUT, name)
