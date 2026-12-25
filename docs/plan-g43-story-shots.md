@@ -22,3 +22,7 @@ Other open clips: C11 stalking (a faint wake behind another ship: push-in on a s
 Next: the Moon pictures from the cyber-moon prompt, the table scene for Brandt, the parasite stills.
 
 **2026-12-25 later:** berth redone (the ship stays small, fades in inside the dock doorway, drifts right and down, grows only slightly). `story_terminal.mp4` (`tools/video/terminal.py`): a monitor in a dark room, code lines turning into plain words as the ship's mind wakes ("I am here"). Use it for the Waking (chapter 3) and the ship console; not yet mapped to a picture in `videos.json`.
+
+**Terminal clip (operator, 2026-12-25):** when `story_terminal` is wired into the game, it shows the last screen of output with a blinking cursor for 3.5 seconds after the typing; this is built into the clip itself (15.5 s in all), so the player needs nothing extra.
+
+**C11 to C15 done (programmatic):** `passage_stalking`, `passage_heat-vent` (hull glows orange in pulses), `passage_arrive_prey-patrol`, `passage_arrive_prey-raider`, `passage_arrive_hunter` (flash in, the vanish clips reversed), `passage_hunter-closing`, `passage_drone-closing` (`tools/video/tier2_passages.sh`). C16 is the existing fold-in. The hunter picture has a lit purple background, so its arrival flash shows a blue-grey wash rather than stars; if that looks wrong, redraw it on black.

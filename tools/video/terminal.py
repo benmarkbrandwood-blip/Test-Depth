@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 out = sys.argv[1]; secs = float(sys.argv[2]) if len(sys.argv) > 2 else 10
 W, H, FPS = 960, 540, 24
 N = int(secs * FPS)
+HOLD = int(3.5 * FPS)       # the last screen stays up, cursor blinking, after the typing
 LINES = """boot: cold start, reactor idle, 0 crew awake
 mem.check ........ ok
 mem.check ........ ok (4 blocks do not match the last image)
@@ -50,8 +51,8 @@ cps = total / (N * 0.92 / FPS)
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
                          "-c:v", "libx264", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 rng = np.random.default_rng(5)
-for i in range(N):
-    typed = int(i / FPS * cps)
+for i in range(N + HOLD):
+    typed = int(min(i, N) / FPS * cps) + 10
     shown, left = [], typed
     for l in LINES:
         if left <= 0:
@@ -72,7 +73,7 @@ for i in range(N):
     glowimg = np.asarray(scr.filter(ImageFilter.GaussianBlur(5))).astype(float)
     a = np.clip(a + glowimg * 0.8, 0, 255)
     # the room: dark, a bezel, a desk edge, the screen light on it
-    z = 1 + 0.06 * i / N                                       # slow push-in
+    z = 1 + 0.06 * min(i, N) / N                                       # slow push-in
     room = np.zeros((H, W, 3)); yy, xx = np.mgrid[0:H, 0:W]
     room += (6, 8, 9)
     cx, cy = W / 2, H / 2 - 40
