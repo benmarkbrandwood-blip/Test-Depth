@@ -95,6 +95,28 @@ if sys.argv[1] == "loops":
         render(pic, "%s/loop_%s.png" % (KEYS, name), out, 193,
                "Static tripod shot, the camera does not move at all. People walk forward and always face the way they walk. Only the people and small things move: %s. Everything else stays fixed and sharp." % what)
         print("made", out, flush=True)
+
+# ---- ship rooms (no people): locked camera, lights and screens and small things move, one direction, 145 frames
+ROOMS = {
+    "control": "the instrument screens flicker and scroll, small indicator lights blink, a soft glow pulses on the main console",
+    "chart": "the holographic lane map above the table pulses gently, thin light lines shimmer, small lights blink",
+    "signals": "the scope screens sweep with a pulsing ring, small lights blink, readouts scroll",
+    "keel": "steam drifts slowly from a pipe, indicator lights blink, a soft glow pulses in the machinery",
+    "cargo": "dust drifts in the work lamps, a single lamp flickers slightly, a strap sways gently",
+    "mess": "steam rises from a pot, a light flickers slightly, the status light on the dispenser blinks",
+    "bunks": "a night light glows softly, a curtain sways very slightly, a status light blinks",
+    "captain": "the lamp glows steadily, small lights blink on the console, dust drifts through the lamplight",
+    "rec": "a screen flickers softly, a lamp sways slightly, small lights blink",
+}
+if sys.argv[1] == "rooms":
+    for name, what in ROOMS.items():
+        out = "%s/room_%s.mp4" % (OUT, name)
+        pic = "%s/images/rooms/%s.webp" % (ROOT, name)
+        if os.path.exists(out) or not os.path.exists(pic):
+            continue
+        render(pic, "%s/room_%s.png" % (KEYS, name), out, 145,
+               "Static tripod shot, the camera does not move at all. There are no people. Only lights, screens and small things move: %s. Everything else stays fixed and sharp." % what)
+        print("made", out, flush=True)
 if sys.argv[1] == "ships":
     for name, what in SHIPS.items():
         out = "%s/ship_%s.mp4" % (OUT, name)
