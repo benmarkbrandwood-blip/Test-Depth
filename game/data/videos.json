@@ -1,5 +1,8 @@
 {
  "clips": {
+  "backdrops/galaxy": [
+   "still_backdrops_galaxy"
+  ],
   "events/array-broken": [
    "still_events_array-broken"
   ],
@@ -102,6 +105,81 @@
    "passage_scan",
    "still_events_scanner-room"
   ],
+  "evidence/item-graphite": [
+   "still_evidence_item-graphite"
+  ],
+  "evidence/item-polish": [
+   "still_evidence_item-polish"
+  ],
+  "evidence/item-sealant": [
+   "still_evidence_item-sealant"
+  ],
+  "evidence/item-solvent": [
+   "still_evidence_item-solvent"
+  ],
+  "evidence/trace-graphite": [
+   "still_evidence_trace-graphite"
+  ],
+  "evidence/trace-polish": [
+   "still_evidence_trace-polish"
+  ],
+  "evidence/trace-sealant": [
+   "still_evidence_trace-sealant"
+  ],
+  "evidence/trace-solvent": [
+   "still_evidence_trace-solvent"
+  ],
+  "fight/barrel": [
+   "still_fight_barrel"
+  ],
+  "fight/captain": [
+   "still_fight_captain"
+  ],
+  "fight/counter": [
+   "still_fight_counter"
+  ],
+  "fight/crate": [
+   "still_fight_crate"
+  ],
+  "fight/door": [
+   "still_fight_door"
+  ],
+  "fight/felt": [
+   "still_fight_felt"
+  ],
+  "fight/floor": [
+   "still_fight_floor"
+  ],
+  "fight/foe1": [
+   "still_fight_foe1"
+  ],
+  "fight/foe2": [
+   "still_fight_foe2"
+  ],
+  "fight/foe3": [
+   "still_fight_foe3"
+  ],
+  "fight/foe4": [
+   "still_fight_foe4"
+  ],
+  "fight/grate": [
+   "still_fight_grate"
+  ],
+  "fight/pipes": [
+   "still_fight_pipes"
+  ],
+  "fight/planks": [
+   "still_fight_planks"
+  ],
+  "fight/rock": [
+   "still_fight_rock"
+  ],
+  "fight/rockface": [
+   "still_fight_rockface"
+  ],
+  "fight/table": [
+   "still_fight_table"
+  ],
   "intro/01-lanes": [
    "intro_01-lanes",
    "intro_01-lanes_zoom"
@@ -158,122 +236,185 @@
    "intro_12-under",
    "intro_12-under_zoom"
   ],
+  "lockers/closed": [
+   "still_lockers_closed"
+  ],
+  "lockers/kovac": [
+   "still_lockers_kovac"
+  ],
+  "lockers/okoye": [
+   "still_lockers_okoye"
+  ],
+  "lockers/rauth": [
+   "still_lockers_rauth"
+  ],
+  "lockers/teller": [
+   "still_lockers_teller"
+  ],
   "places/bar-cafe": [
-   "loop_bar-cafe"
+   "loop_bar-cafe",
+   "still_places_bar-cafe"
   ],
   "places/bar-cellar": [
-   "loop_bar-cellar"
+   "loop_bar-cellar",
+   "still_places_bar-cellar"
   ],
   "places/bar-city": [
-   "loop_bar-city"
+   "loop_bar-city",
+   "still_places_bar-city"
   ],
   "places/bar-den": [
-   "loop_bar-den"
+   "loop_bar-den",
+   "still_places_bar-den"
   ],
   "places/bar-farm": [
-   "loop_bar-farm"
+   "loop_bar-farm",
+   "still_places_bar-farm"
   ],
   "places/bar-garden": [
-   "loop_bar-garden"
+   "loop_bar-garden",
+   "still_places_bar-garden"
   ],
   "places/bar-hall": [
-   "loop_bar-hall"
+   "loop_bar-hall",
+   "still_places_bar-hall"
   ],
   "places/bar-night": [
-   "loop_bar-night"
+   "loop_bar-night",
+   "still_places_bar-night"
   ],
   "places/bar-transit": [
-   "loop_bar-transit"
+   "loop_bar-transit",
+   "still_places_bar-transit"
   ],
   "places/bar-watch": [
-   "loop_bar-watch"
+   "loop_bar-watch",
+   "still_places_bar-watch"
+  ],
+  "places/brig": [
+   "still_places_brig"
   ],
   "places/dock": [
-   "loop_dock"
+   "loop_dock",
+   "still_places_dock"
   ],
   "places/dock-brokers": [
-   "loop_dock-brokers"
+   "loop_dock-brokers",
+   "still_places_dock-brokers"
   ],
   "places/dock-choir": [
-   "loop_dock-choir"
+   "loop_dock-choir",
+   "still_places_dock-choir"
   ],
   "places/dock-consortium": [
-   "loop_dock-consortium"
+   "loop_dock-consortium",
+   "still_places_dock-consortium"
   ],
   "places/dock-guild": [
-   "loop_dock-guild"
+   "loop_dock-guild",
+   "still_places_dock-guild"
   ],
   "places/dock-haldmark": [
-   "loop_dock-haldmark"
+   "loop_dock-haldmark",
+   "still_places_dock-haldmark"
   ],
   "places/dock-night": [
-   "loop_dock-night"
+   "loop_dock-night",
+   "still_places_dock-night"
   ],
   "places/dock-syndicates": [
-   "loop_dock-syndicates"
+   "loop_dock-syndicates",
+   "still_places_dock-syndicates"
   ],
   "places/dock-union": [
-   "loop_dock-union"
+   "loop_dock-union",
+   "still_places_dock-union"
   ],
   "places/market": [
-   "loop_market"
+   "loop_market",
+   "still_places_market"
   ],
   "places/market-brokers": [
-   "loop_market-brokers"
+   "loop_market-brokers",
+   "still_places_market-brokers"
   ],
   "places/market-choir": [
-   "loop_market-choir"
+   "loop_market-choir",
+   "still_places_market-choir"
   ],
   "places/market-consortium": [
-   "loop_market-consortium"
+   "loop_market-consortium",
+   "still_places_market-consortium"
   ],
   "places/market-guild": [
-   "loop_market-guild"
+   "loop_market-guild",
+   "still_places_market-guild"
   ],
   "places/market-haldmark": [
-   "loop_market-haldmark"
+   "loop_market-haldmark",
+   "still_places_market-haldmark"
   ],
   "places/market-night": [
-   "loop_market-night"
+   "loop_market-night",
+   "still_places_market-night"
   ],
   "places/market-palengke-1": [
-   "loop_market-palengke-1"
+   "loop_market-palengke-1",
+   "still_places_market-palengke-1"
   ],
   "places/market-palengke-2": [
-   "loop_market-palengke-2"
+   "loop_market-palengke-2",
+   "still_places_market-palengke-2"
   ],
   "places/market-syndicates": [
-   "loop_market-syndicates"
+   "loop_market-syndicates",
+   "still_places_market-syndicates"
   ],
   "places/market-union": [
-   "loop_market-union"
+   "loop_market-union",
+   "still_places_market-union"
+  ],
+  "places/relay": [
+   "still_places_relay"
+  ],
+  "places/wreck": [
+   "still_places_wreck"
   ],
   "rooms/bunks": [
-   "room_bunks"
+   "room_bunks",
+   "still_rooms_bunks"
   ],
   "rooms/captain": [
-   "room_captain"
+   "room_captain",
+   "still_rooms_captain"
   ],
   "rooms/cargo": [
-   "room_cargo"
+   "room_cargo",
+   "still_rooms_cargo"
   ],
   "rooms/chart": [
-   "room_chart"
+   "room_chart",
+   "still_rooms_chart"
   ],
   "rooms/control": [
-   "room_control"
+   "room_control",
+   "still_rooms_control"
   ],
   "rooms/keel": [
-   "room_keel"
+   "room_keel",
+   "still_rooms_keel"
   ],
   "rooms/mess": [
-   "room_mess"
+   "room_mess",
+   "still_rooms_mess"
   ],
   "rooms/rec": [
-   "room_rec"
+   "room_rec",
+   "still_rooms_rec"
   ],
   "rooms/signals": [
-   "room_signals"
+   "room_signals",
+   "still_rooms_signals"
   ],
   "ship-at/antiphon": [
    "arrive_antiphon"

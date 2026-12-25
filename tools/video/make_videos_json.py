@@ -44,6 +44,7 @@ add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
 add("events/duel-destroyed", "passage_collapse_prey-raider", True)
 add("events/duel-disabled", "passage_vanish_prey-raider", True)
+m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k + ".webp"))}   # only pictures the game has
 out = os.path.join(ROOT, "game/data/videos.json")
 json.dump({"clips": dict(sorted(m.items()))}, open(out, "w"), indent=1)
 print("%d pictures, %d clips mapped" % (len(m), sum(len(v) for v in m.values())))
