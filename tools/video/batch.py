@@ -71,12 +71,30 @@ LOOPS = {
     "bar-transit": "people at the bar drink and talk quietly, a bartender wipes the counter, a ship drifts slowly outside the window",
     "bar-city": "the bartender polishes a glass and pours a drink, guests chat quietly, a flying car glides past the window, city lights twinkle",
     "bar-garden": "plants sway very slightly, a gardener sweeps the path, steam drifts",
+    "dock-brokers": "clerks walk along the quay with cases, a crane arm swings slowly, lamps glow steadily",
+    "dock-choir": "a few robed figures walk slowly along the quay, lantern light flickers gently, mist drifts",
+    "dock-consortium": "workers in grey walk beside the loaders, a crane swings slowly, lamps glow steadily",
+    "dock-haldmark": "soldiers walk a slow patrol along the quay, a crane swings slowly, flags stir slightly",
+    "dock-night": "workers carry crates under red low work lamps, steam drifts from a pipe, lamps flicker slightly",
+    "market-brokers": "clerks and shoppers walk the aisle, a stallholder weighs goods, lamps sway slightly",
+    "market-choir": "shoppers walk slowly between candle-lit stalls, candles flicker, incense smoke drifts",
+    "market-consortium": "shoppers walk the aisle, vendors arrange goods, steam drifts from a pipe",
+    "market-haldmark": "shoppers walk past the stalls, a guard stands and watches, banners stir slightly",
+    "market-night": "shoppers walk between stalls under low red lamps, steam drifts, a lamp flickers slightly",
+    "market-palengke-2": "hawkers call and wave, shoppers browse the stalls, paper lanterns sway slightly",
+    "market-syndicates": "traders talk and hand over goods, shoppers walk by, smoke drifts, lamps sway slightly",
+    "bar-cafe": "a barista pours a drink, guests talk quietly, steam rises from the cups",
+    "bar-cellar": "a bartender pours a drink, guests talk quietly, a lamp sways slightly, smoke drifts",
+    "bar-den": "guests talk quietly in the dim light, smoke drifts, a lamp flickers slightly",
+    "bar-farm": "a server carries a tray, guests talk quietly, a ceiling fan turns slowly",
+    "bar-hall": "guests talk and drink at long tables, a server walks by, lamps glow steadily",
+    "bar-night": "the bartender wipes the counter, guests talk quietly under low red lamps, smoke drifts",
     "bar-watch": "the officers sit and talk, the planet outside the window turns slowly, its clouds drifting",
 }
 SHIPS = {
     "prey-freighter": "a huge cargo freighter", "prey-liner": "a long white passenger liner", "prey-raider": "a spiked scavenger raider ship",
     "prey-patrol": "a grey patrol cutter", "prey-tanker": "a fuel tanker", "prey-ferry": "a compact passenger shuttle", "prey-tug": "a yellow salvage tug",
-    "ore-carrier": "an ore carrier", "relief-ship": "a white relief ship",
+    "ore-carrier": "an ore carrier", "courier": "a small fast courier ship", "drone": "a small drone", "hunter": "a sleek hunter ship", "prey-distress": "a damaged ship with flickering lights", "relief-ship": "a white relief ship",
 }
 
 
@@ -106,12 +124,16 @@ ROOMS = {
     "mess": "steam rises from a pot, a light flickers slightly, the status light on the dispenser blinks",
     "bunks": "a night light glows softly, a curtain sways very slightly, a status light blinks",
     "captain": "the lamp glows steadily, small lights blink on the console, dust drifts through the lamplight",
+    "new-chart": "the holographic lane map pulses gently, thin light lines shimmer, small lights blink",
+    "new-control": "the instrument screens flicker and scroll, small indicator lights blink",
+    "new-mess": "steam rises from a pot, a light flickers slightly, the status light blinks",
+    "new-signals": "the scope screens sweep with a pulsing ring, small lights blink, readouts scroll",
     "rec": "a screen flickers softly, a lamp sways slightly, small lights blink",
 }
 if sys.argv[1] == "rooms":
     for name, what in ROOMS.items():
         out = "%s/room_%s.mp4" % (OUT, name)
-        pic = "%s/images/rooms/%s.webp" % (ROOT, name)
+        pic = "%s/images/rooms/%s.webp" % (ROOT, name.replace("new-", "new/"))
         if os.path.exists(out) or not os.path.exists(pic):
             continue
         render(pic, "%s/room_%s.png" % (KEYS, name), out, 145,
