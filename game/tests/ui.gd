@@ -953,7 +953,7 @@ func videos() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/videos.json"))
 	var bad: Array = []
 	for pic in data.clips:
-		if not ResourceLoader.exists("res://art/pic/%s.webp" % pic):
+		if not ResourceLoader.exists("res://art/pic/%s.webp" % pic.split("@")[0]):
 			bad.append(pic)
 	check(bad.is_empty(), "every clip belongs to a picture the game has: " + str(bad.slice(0, 6)))
 	var files: Array = Array(DirAccess.get_files_at("res://art/video/"))

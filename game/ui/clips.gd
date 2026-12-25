@@ -80,7 +80,7 @@ static func clips_for(art_name: String) -> Array:
 
 
 # Put a clip over a picture, if it has one and the player wants it.
-static func attach(view: TextureRect, art_name: String) -> void:
+static func attach(view: Control, art_name: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var list := clips_for(art_name)

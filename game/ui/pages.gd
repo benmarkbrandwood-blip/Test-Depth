@@ -153,6 +153,7 @@ static func _scene(box: Node, room: String, people: Array, height := 260) -> voi
 	view.custom_minimum_size.y = height
 	view.clip_contents = true
 	box.add_child(view)
+	Clips.attach(view, "rooms/" + room)
 
 
 # Who holds a post now: the one hired, the one who started, or nobody.
@@ -1030,7 +1031,7 @@ static func _dock_picture(ui, page: Node) -> void:
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():
-		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if game.dive.get("last", "") == "vent" else "voyage/subspace"))
+		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"))
 	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port:
 		_picture(page, "voyage/fold-out")
 	elif not game.voyage.is_empty() and game.voyage.to != game.port:
@@ -1104,7 +1105,7 @@ static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
-	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if game.dive.get("last", "") == "vent" else "voyage/subspace"), 220)      # the ship going under, or venting heat while under
+	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"), 220)      # the ship going under, or venting heat while under
 	var post: String = Dive.on_array(game)
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
@@ -2422,6 +2423,20 @@ static func _matter(ui, page: Node, person: String) -> void:
 			_chip(ui, row2, Words.action(game, action), action)
 
 
+# Which film clip a crew member's face shows, if a particular one: angry when they will not speak (wrongly accused), a nod when a
+# cleaning matter has just been settled with them, a smile when morale is high, curt when it is low; "" for the ordinary clips.
+static func _face_look(game, person: String) -> String:
+	if game.trust[person] == 0:
+		return "angry"
+	if game.events.any(func(e): return e.get("kind", "") == "matter_settled" and e.get("matter", "") == "cleaning" and e.get("post", "") == person):
+		return "nod"
+	if game.morale > 3:
+		return "smile"
+	if game.morale <= 1:
+		return "terse"
+	return ""
+
+
 static func _crew(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
@@ -2440,7 +2455,13 @@ static func _crew(ui, page: Node) -> void:
 	page.add_child(head)
 	var holder: String = _holder(game, person)
 	if holder != "" or not game.hired.has(person):
-		_picture(head, "face/" + (holder if holder != "" else person), 210, 150)
+		var shown: String = holder if holder != "" else person
+		var face := _picture(head, "face/" + shown, 210, 150)
+		var look := _face_look(game, person)
+		if look != "":                               # a particular look: it replaces the ordinary ones
+			if face.has_node("Clip"):
+				face.get_node("Clip").free()
+			Clips.attach(face, "face/%s@%s" % [shown, look])
 	var mood: String = ["Will not speak to you.", "Barely civil.", "Wary.", "Speaks freely."][game.trust[person]]
 	if person in game.gone:
 		mood = "No longer aboard."

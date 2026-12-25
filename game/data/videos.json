@@ -129,6 +129,75 @@
   "evidence/trace-solvent": [
    "still_evidence_trace-solvent"
   ],
+  "face/anand": [
+   "face_anand_chin",
+   "face_anand_turn"
+  ],
+  "face/bakker": [
+   "face_bakker_chin",
+   "face_bakker_turn"
+  ],
+  "face/brandt": [
+   "face_brandt_chin",
+   "face_brandt_turn"
+  ],
+  "face/brandt-cover": [
+   "face_brandt-cover_chin",
+   "face_brandt-cover_turn"
+  ],
+  "face/brun": [
+   "face_brun_chin",
+   "face_brun_turn"
+  ],
+  "face/castell": [
+   "face_castell_chin",
+   "face_castell_turn"
+  ],
+  "face/dace": [
+   "face_dace_chin",
+   "face_dace_turn"
+  ],
+  "face/ferro": [
+   "face_ferro_chin",
+   "face_ferro_turn"
+  ],
+  "face/haro": [
+   "face_haro_chin",
+   "face_haro_turn"
+  ],
+  "face/kovac": [
+   "face_kovac_turn"
+  ],
+  "face/krol": [
+   "face_krol_turn"
+  ],
+  "face/okoye": [
+   "face_okoye_turn"
+  ],
+  "face/oyelaran": [
+   "face_oyelaran_turn"
+  ],
+  "face/quist": [
+   "face_quist_turn"
+  ],
+  "face/rauth": [
+   "face_rauth_turn"
+  ],
+  "face/rennick": [
+   "face_rennick_turn"
+  ],
+  "face/sato": [
+   "face_sato_turn"
+  ],
+  "face/teller": [
+   "face_teller_turn"
+  ],
+  "face/varga": [
+   "face_varga_turn"
+  ],
+  "face/vell": [
+   "face_vell_turn"
+  ],
   "fight/barrel": [
    "still_fight_barrel"
   ],
@@ -205,7 +274,6 @@
    "intro_04-haldmark_zoom"
   ],
   "intro/05-table": [
-   "intro_05-table",
    "intro_05-table_zoom"
   ],
   "intro/06-lanes-closed": [
@@ -229,7 +297,6 @@
    "intro_10-yard_zoom"
   ],
   "intro/11-event": [
-   "intro_11-event",
    "intro_11-event_zoom"
   ],
   "intro/12-under": [
@@ -394,10 +461,12 @@
   ],
   "rooms/chart": [
    "room_chart",
+   "room_new-chart",
    "still_rooms_chart"
   ],
   "rooms/control": [
    "room_control",
+   "room_new-control",
    "still_rooms_control"
   ],
   "rooms/keel": [
@@ -406,6 +475,7 @@
   ],
   "rooms/mess": [
    "room_mess",
+   "room_new-mess",
    "still_rooms_mess"
   ],
   "rooms/rec": [
@@ -413,6 +483,7 @@
    "still_rooms_rec"
   ],
   "rooms/signals": [
+   "room_new-signals",
    "room_signals",
    "still_rooms_signals"
   ],

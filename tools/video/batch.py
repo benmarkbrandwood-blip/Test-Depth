@@ -197,3 +197,35 @@ if sys.argv[1] == "ships":
         render(pic, "%s/ship_%s.png" % (KEYS, name), out, 73,
                "The camera holds steady while %s glides slowly forward in space, the hull is rigid and does not change shape or colour, every panel stays fixed and sharp, stars, steady smooth motion" % what)
         print("made", out, flush=True)
+
+# ---- the crew and other faces (portrait 320x480): five little performances each, camera locked.
+FACE_ACTS = {
+    "turn": "Static tripod shot, the camera does not move. The person starts with the head turned slightly away, then turns their head slowly toward the camera, settles into a calm direct look, and holds still. The face, hair and clothes stay the same and sharp.",
+    "chin": "Static tripod shot, the camera does not move. The person raises one hand and scratches their chin thoughtfully, looks aside for a moment, then lowers the hand. The face, hair and clothes stay the same and sharp.",
+    "brow": "Static tripod shot, the camera does not move. The person looks tired, rubs one eyebrow with a finger, blinks slowly, then lowers the hand and looks at the camera. The face, hair and clothes stay the same and sharp.",
+    "wry": "Static tripod shot, the camera does not move. The person looks at the camera, a small wry smile slowly appears, they glance aside and back, and the smile fades. The face, hair and clothes stay the same and sharp.",
+    "angry": "Static tripod shot, the camera does not move. The person glares angrily at the camera with a tight jaw and a deep frown, the nostrils flare, then they look away with contempt and stay silent, refusing to speak. The face, hair and clothes stay the same and sharp.",
+    # mood and answers (operator, 2026-12-25): shown when addressed about cleaning, when morale is high, when morale is low
+    "nod": "Static tripod shot, the camera does not move. The person listens, then nods slowly and clearly twice in agreement, looking at the camera, with a small apologetic look. The face, hair and clothes stay the same and sharp.",
+    "smile": "Static tripod shot, the camera does not move. The person looks at the camera and breaks into a warm, relaxed smile, eyes bright and cheerful, and holds the smile. The face, hair and clothes stay the same and sharp.",
+    "terse": "Static tripod shot, the camera does not move. The person looks at the camera with a flat, tight-lipped, weary expression, the mouth a thin line, gives a short curt look and holds it. The face, hair and clothes stay the same and sharp.",
+}
+if sys.argv[1] == "faces":
+    import glob
+    ids = sorted(os.path.basename(f)[:-5] for f in glob.glob("%s/game/art/pic/face/*.webp" % ROOT))
+    for act in FACE_ACTS:                       # one act at a time across everyone, so a stopped run still has whole sets
+        for pid in ids:
+            out = "%s/face_%s_%s.mp4" % (OUT, pid, act)
+            if os.path.exists(out):
+                continue
+            src = None
+            for cand in ["images/crew/%s/face.webp", "images/people/%s/face.webp", "images/people/%s.webp"]:
+                if os.path.exists(ROOT + "/" + cand % pid):
+                    src = ROOT + "/" + cand % pid; break
+            if src is None:
+                src = "%s/game/art/pic/face/%s.webp" % (ROOT, pid)
+            key = "%s/face_%s.png" % (KEYS, pid)
+            subprocess.run(["convert", src, "-resize", "320x480!", key], check=True)
+            subprocess.run([ROOT + "/tools/video/run.sh", "gen_clip.py", "--image", key, "--width", "320", "--height", "480", "--frames", "73",
+                            "--steps", "40", "--seed", "3", "--out", out, "--prompt", FACE_ACTS[act]], check=True)
+            print("made", out, flush=True)

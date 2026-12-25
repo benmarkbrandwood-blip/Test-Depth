@@ -23,8 +23,11 @@ for n in names:
         add("ship-at/" + n[7:], n + ("+come_" + n[7:] if "come_" + n[7:] in names else ""))
     elif n.startswith("loop_"):
         add("places/" + n[5:], n)
-    elif n.startswith("room_") and not n.startswith("room_new-"):
-        add("rooms/" + n[5:], n)
+    elif n.startswith("room_"):
+        add("rooms/" + n[5:].replace("new-", ""), n)       # room_new-X is the same picture as rooms/X (the modern rooms)
+    elif n.startswith("face_"):
+        who, act = n[5:].rsplit("_", 1)
+        add("face/" + who + ("@" + act if act in ("angry", "nod", "smile", "terse") else ""), n)
     elif n.startswith("ship_"):
         add("things/" + n[5:], n)
     elif re.match(r"job_j\d+$", n):
@@ -34,6 +37,8 @@ for n in names:
         add("%s/%s" % (kind, rest), n)
     elif n.startswith("repair_"):
         add("events/" + n[7:] + ("" if n.endswith("-working") else "-patched"), n)
+    elif re.match(r"intro_(05|11)-[a-z-]+$", n):
+        pass          # operator: the model clips for panels 5 and 11 are bad; only their push-ins play
     elif re.match(r"intro_\d\d-[a-z-]+(_zoom)?$", n):
         add("intro/" + n[6:].replace("_zoom", ""), n)
 add("voyage/vent", "passage_heat-vent", True)
@@ -47,7 +52,7 @@ add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
 add("events/duel-destroyed", "passage_collapse_prey-raider", True)
 add("events/duel-disabled", "passage_vanish_prey-raider", True)
-m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k + ".webp"))}   # only pictures the game has
+m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k.split("@")[0] + ".webp"))}   # only pictures the game has
 out = os.path.join(ROOT, "game/data/videos.json")
 json.dump({"clips": dict(sorted(m.items()))}, open(out, "w"), indent=1)
 print("%d pictures, %d clips mapped" % (len(m), sum(len(v) for v in m.values())))

@@ -56,6 +56,7 @@ var sound = Music.new()       # the background music: reads the screen, never ch
 var model = Model.new()       # anything with ask(prompt) and warm(); tests put a stand-in here
 var proposals: Array = []     # what the last typed order could mean
 var typing := false           # keep the cursor in the order box
+var dive_last := ""          # the last order given while under (not saved): the page shows the ship venting after Vent heat
 var story := -1               # the picture story before the orders: the panel shown, or -1
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
@@ -185,6 +186,10 @@ func act(action: Dictionary) -> void:
 	done = {}
 	var sound_before: Array = data.faults.keys().filter(func(id): return game.faults[id].broken)
 	var why: String = game.apply(action)
+	if action.get("type") == "order" and why == "":
+		dive_last = String(action.get("order", ""))
+	if game.dive.is_empty():
+		dive_last = ""
 	if why != "":
 		message = "Not possible: %s." % why
 	else:

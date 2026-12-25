@@ -26,9 +26,13 @@ func _process(_delta: float) -> void:
 	var box := get_parent() as Control
 	if box == null:
 		return
-	var fit := Vector2(box.size.x, box.size.x * 9.0 / 16.0)
+	var ratio := 16.0 / 9.0                          # wide clips for scenes, tall ones for faces
+	var frame := get_video_texture()
+	if frame != null and frame.get_height() > 0:
+		ratio = float(frame.get_width()) / frame.get_height()
+	var fit := Vector2(box.size.x, box.size.x / ratio)
 	if fit.y > box.size.y:
-		fit = Vector2(box.size.y * 16.0 / 9.0, box.size.y)
+		fit = Vector2(box.size.y * ratio, box.size.y)
 	size = fit
 	position = (box.size - fit) / 2
 	var shown := _on_screen(box)
@@ -42,6 +46,7 @@ func _process(_delta: float) -> void:
 					Clips.seen[part] = true
 				Clips.seen[clip] = true
 				Clips.save_settings()
+				_hide_people(true)
 				play()
 		"done":
 			if not shown:
@@ -58,11 +63,19 @@ func _next() -> void:
 		_end()
 
 
+func _hide_people(on: bool) -> void:
+	var box := get_parent()
+	if box != null and "hide_people" in box:
+		box.hide_people = on
+		box.queue_redraw()
+
+
 func _end() -> void:
 	if state != "playing":
 		return
 	stop()
 	visible = false
+	_hide_people(false)
 	state = "done"
 	if Clips.current == self:
 		Clips.current = null
