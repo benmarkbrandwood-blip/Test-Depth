@@ -3659,28 +3659,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/voyage/fold-in.webp",
-  "seed": 3611,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship nose-first entering a tall narrow vertical tear of pale blue light in black space, the front third of the hull already gone into the tear and stretched thin, the rest of the hull lit amber along the command spar, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/voyage/fold-out.webp",
-  "seed": 3612,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship emerging stern-last out of a tall narrow vertical tear of pale blue light in black space, the back third of the hull still inside the tear and faint, the bow and command spar sharp and lit amber, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/scanner-room.webp",
   "seed": 3603,
   "width": 1536,
@@ -3689,17 +3667,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "painted science fiction illustration, a dim control room of a starship, a round green radar scope glowing on a dark console with faint rings and one small bright spot, two crew members in dark coats watching it from behind, warm amber lamps, quiet and tense mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/intro/12-under.webp",
-  "seed": 3611,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "painted science fiction illustration, a matte dark grey angular faceted starship nose-first entering a tall narrow vertical tear of pale blue light in black space, the front third of the hull already gone into the tear and stretched thin, the rest of the hull lit amber along the command spar, stars around, calm and lonely mood, muted deep blue and slate with warm amber lights, soft rim light, clean composition, no text, no lettering, no logos",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4965,5 +4932,53 @@
   "left": 450,
   "top": 300,
   "brightness": 60
+ },
+ {
+  "file": "images/voyage/fold-in.webp",
+  "tool": "tools/pictures/fold_stills.py (the ship's cut-out over a drawn vortex)",
+  "source": "fold_2.png"
+ },
+ {
+  "file": "images/voyage/fold-out.webp",
+  "tool": "tools/pictures/fold_stills.py (the ship's cut-out over a drawn vortex)",
+  "source": "exit_2.png"
+ },
+ {
+  "file": "images/intro/12-under.webp",
+  "tool": "tools/pictures/fold_stills.py (the ship's cut-out over a drawn vortex)",
+  "source": "fold_1.png"
+ },
+ {
+  "file": "images/mood/cyber-moon.webp",
+  "seed": 4407,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, irregular patches of dark metal plating, branching veins of glowing cyan circuitry running across it, clusters of tiny white city lights, forests of antenna masts and flat tower blocks, no single band or trench, no regular grid, cold and silent, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/earthlike.webp",
+  "seed": 4402,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of an earthlike planet seen from space, large and sitting in the lower right of the frame, blue oceans, green and brown continents, white clouds, a thin glowing atmosphere, a soft sunrise on its edge, empty black starfield on the left and above, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/city-dusk.webp",
+  "seed": 4403,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a bright futuristic city at dusk seen from above, tall white towers with green terraced gardens, warm lights coming on, a glowing orange and violet sky, many small sleek anti-gravity cars flying in lanes between the towers, flat wide avenues, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

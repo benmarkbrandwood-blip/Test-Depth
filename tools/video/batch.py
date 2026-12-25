@@ -146,7 +146,8 @@ if sys.argv[1] == "intro":
     for pic in sorted(glob.glob("%s/images/intro/*.webp" % ROOT)):
         name = os.path.basename(pic)[:-5]
         out = "%s/intro_%s.mp4" % (OUT, name)
-        subprocess.run([ROOT + "/tools/video/zoom_still.sh", pic, "%s/intro_%s_zoom.mp4" % (OUT, name), "1.15", "97"], check=True)
+        if not os.path.exists("%s/intro_%s_zoom.mp4" % (OUT, name)):
+            subprocess.run([ROOT + "/tools/video/zoom_still.sh", pic, "%s/intro_%s_zoom.mp4" % (OUT, name), "1.15", "97"], check=True)
         if os.path.exists(out):
             continue
         key = "%s/intro_%s.png" % (KEYS, name)

@@ -65,6 +65,27 @@
    ]
   },
   {
+   "heading": "Moving pictures",
+   "lines": [
+    "The short film clips were made from the game's own pictures with the models below, run on the developers' own computer, and chosen and corrected by the developers.",
+    "LTX-Video 0.9.5 is released under the Open RAIL-M licence, which allows use of its outputs, including commercial use, within its stated use restrictions."
+   ],
+   "models": [
+    {
+     "id": "Lightricks/LTX-Video",
+     "name": "LTX-Video 0.9.5",
+     "by": "Lightricks",
+     "licence": "Open RAIL-M License"
+    },
+    {
+     "id": "google/t5-v1_1-xxl",
+     "name": "T5-XXL text encoder",
+     "by": "Google",
+     "licence": "Apache License 2.0"
+    }
+   ]
+  },
+  {
    "heading": "Words on the ship's console",
    "lines": [
     "Typed orders and the ship's small talk run on a model on your own machine, through Ollama. The game's own code decides every fact; the model only picks an order and, on the console, wording that passes checks."
@@ -101,7 +122,7 @@
   {
    "heading": "Tools used to make the game",
    "lines": [
-    "Hugging Face (hosting for the models above), Python, PyTorch and Diffusers (music), ffmpeg (audio files), pyloudnorm (loudness). None of these is part of the game you run."
+    "Hugging Face (hosting for the models above), Python, PyTorch and Diffusers (music), ffmpeg (audio and video files), pyloudnorm (loudness). None of these is part of the game you run."
    ]
   },
   {

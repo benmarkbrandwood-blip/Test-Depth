@@ -153,6 +153,9 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - **Data:** `game/data/videos.json` maps an event or place to a clip and a fallback still; if a file is missing the game shows the still (as it does now).
 - **Credits and licence:** the video model is **LTX-Video 0.9.5 under the Open RAIL-M licence** (use restrictions, outputs may be used commercially; the licence text is the file `ltx-video-2b-v0.9.5.license.txt` in the model's repository); the text encoder is Google's T5-XXL (Apache 2.0). Add both to `game/data/credits.json` **before any clip ships**; the operator to read the licence and confirm.
 - **Variants (operator, 2026-12-25):** a room, dock, market or bar may have **more than one clip** (for example a lights-coming-on clip and a model loop). The game **alternates** between them on each visit (a `variants` list in `videos.json`; pick the next one in turn, kept in the save or simply random without repeating the last). Clips named `room_<name>.mp4`, `room_<name>_b.mp4` and so on. Loops are one-way; between plays the player fades rather than rewinds.
+- **Before implementing (operator, 2026-12-25):** first **copy the finished clips from `~/spaceship_test/outputs/clips/` into the game's directories** (convert with `tools/video/to_game.sh`; an `art/video/` folder in `game/`), because the game cannot play files outside its project.
+- **Screens with two pictures:** play **one clip at a time** (the one in view first; the second only when the first has ended). If a picture is only reached by **scrolling**, play its clip **only when the player scrolls to it**. **Scrolling back up to a clip replays it: a setting, default off.**
+- **Credits (done 2026-12-25):** the operator read the LTX-Video licence and confirmed; `game/data/credits.json` has a "Moving pictures" section naming LTX-Video 0.9.5 (Open RAIL-M) and the T5-XXL text encoder (Apache 2.0).
 - **Wording:** no text in game or on screen mentions how the clips are made.
 
 ## 7. Open questions
@@ -200,4 +203,11 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - **Baseline push-ins** (`still_<folder>_<name>.mp4`) for the 9 voyage pictures, 31 event pictures (scanner room, lanes open, duel outcomes, handover, cuffed, kidnap) and 13 system pictures.
 - **Still to make (Tier 1):** passages C3 to C7, C9, C10 with composed keys; mood reel A (needs two new city and moon pictures); story beats K (needs the face and body reference sheets for the politicians); job signature shots J.
 - **Still to build in the game:** P7 (player screen, `videos.json` with `variants`, the Videos setting, credits entry, `.ogv` conversion with `tools/video/to_game.sh`).
+
+## 12. Changes from the operator's review (2026-12-25)
+- **The game ship must be the ship in every clip and picture of the player's ship.** `voyage/fold-in`, `voyage/fold-out` and `intro/12-under` showed another, dark angular ship. Redrawn as composites of the real ship's cut-out over the vortex (`tools/pictures/fold_stills.py`).
+- **Silent running** holds the red light for 4 s at the end. **Intro 04** (Haldmark speaks) zooms slower.
+- **Intro panel 01 (the lanes) is replaced** by two clips about the five Moons leaving: (1) a cybernetic moon from close-up to far, (2) the moon shooting off into space, leaving an earthlike planet behind. The AI moons leaving humanity. The panel text stays ("the five Moons withdrew from human affairs"). Needs new stills; the lanes picture remains for the Course page.
+- **Politicians for every faction**, each dressed and drawn to suit the faction (Haldmark, Concord/Guild, Union, Syndicates, Brokers, Choir, Consortium): face and body reference sheets first (`images/people/<faction>-speaker/`), reused in every clip that shows them.
+- **Always some motion:** no static scenes (a push-in, a pan, or something small moving).
 
