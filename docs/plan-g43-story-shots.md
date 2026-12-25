@@ -1,0 +1,22 @@
+# G43: the story beats as scripted shots (K), and the other open clips
+
+Written 2026-12-25. Method names are those in `docs/skill-video-clips.md`. A "still" is a picture that must be made (picture allowance: about 200 runs a day; today about 45 used). Status: done / ready (the stills exist) / needs stills.
+
+**Consistency (operator, 2026-12-25):** the AI Moons shown later in the game (Hollow, Hearth, Ledger, Warden, Mirror, and the Moon meetings in chapter 5) must look like the cybernetic moon of the intro (`images/mood/cyber-moon.webp`, seed 4407): grey rock overgrown with plated machinery, branching cyan circuitry, small clusters of white lights, antenna masts. Use that prompt as the base for every Moon picture, changing only the details that make each Moon its own.
+
+| Beat | Shots | Method | Status |
+|---|---|---|---|
+| Ch1 close: Orla Brandt sits down with the Captain | 1. an empty chair at a table, a folder; 2. Brandt's hands set down the folder (no face); 3. slow push-in on the folder | stills for table and folder, a 3-key clip with a middle pose, or push-in on a still | needs stills (table scene; `images/people/brandt` exists for the face) |
+| Ch2 Cold Conduct: the file thickening | a wall of papers and pins, a new page pinned | still + push-in, a page overlaid by a script | needs a still |
+| Ch3 The Waking | the ship's lights come on room by room: control, chart, signals | `lights_on.sh` joined | **done** `story_waking.mp4` |
+| Ch4 The Passenger | 1. the arrival (passage_fold-out); 2. **the parasite**: a person grips their throat, a shape at the lip, then still, eyes empty, in shadow, at a distance; 3. the assay in the laboratory; 4. the freed host | 2 and 4 need stills and probably do not work with the model (best effort, per the operator); 3 push-in on `pods/lab` | partly: 3 exists as a push-in |
+| Ch5 The Five: the five Moons | Hollow, Hearth at Ember, Ledger at Fathom, Warden at Beacon, Mirror at Antiphon, each its own arrival, in the style of the intro moon | the arrivals exist for the places; the Moon pictures themselves are still to make from the cyber-moon prompt | arrivals done; Moon stills needed |
+| The four trials | one signature shot each | | Tier 3 |
+| Ch6 Seven Worlds | the seven releases (Kilnholm, Slipway, Tarn, Tally, Farside, Verge, Tether), the note leaving the hull | arrivals exist for each place; the note leaving needs a still | arrivals done |
+| **The wave** | pale rings spread from five points across the stars and meet | `passages.py wave` | **done** `story_wave.mp4` |
+| Endings (surrendered, sealed, ascended, stayed under, bargained, Haldmark) | one clip each | stayed under: the fold-in; the others need stills | fold-in exists; five need stills |
+| The speakers (Haldmark, Concord, Brokers, Guild, Consortium, Union, Syndicates, Choir) | each standing, breathing | model, portrait | **done** `speaker_<faction>.mp4`; for speeches: compose with the audience pictures |
+
+Other open clips: C11 stalking (a faint wake behind another ship: push-in on a ship picture with a trailing glow), C12 heat vent (glow along the hull), C13 patrol appears (flash-in, the reverse of `flash_out.sh`), C14 hunter closing, C15 drone, C16 the ship going under (the fold-in again, fading). The title loop `title_loop.mp4` and berth `passage_berth.mp4` are done.
+
+Next: the Moon pictures from the cyber-moon prompt, the table scene for Brandt, the parasite stills.

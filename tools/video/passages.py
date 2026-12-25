@@ -6,6 +6,7 @@ Usage: passages.py MODE OUT.mp4 [picture]
   grapple  C7 raider grapple: two cables reach from the raider out to the player's ship and go taut.    (default images/things/prey-raider.webp)
   blockade C9 blockade: warships arrive in flashes in a ring round a world and settle.                  (ten copies of images/things/warship.webp over images/mood/haldmark-world.webp)
   berth    A6 the ship settles into its berth: it comes in through the hangar opening and stops, work lamps warm.   (images/places/dock.webp, images/ship/cutout-front.png)
+  wave     K the wave: pale rings spread from five points across the stars, one for each Moon, and meet.     (no picture: a field of stars)
   lanes    C10 lanes open: a wave of light runs across the lane map, lighting it up.                     (default images/events/lanes-open.webp)"""
 import subprocess, sys
 import numpy as np
@@ -14,7 +15,7 @@ W, H, N = 960, 540, 120
 ROOT = __file__.rsplit("/tools/", 1)[0] + "/"
 mode, out = sys.argv[1], sys.argv[2]
 DEF = {"scan": "images/events/scanner-room.webp", "snare": "images/things/prey-raider.webp", "grapple": "images/things/prey-raider.webp",
-       "blockade": "images/mood/haldmark-world.webp", "lanes": "images/events/lanes-open.webp", "berth": "images/places/dock.webp"}
+       "blockade": "images/mood/haldmark-world.webp", "lanes": "images/events/lanes-open.webp", "berth": "images/places/dock.webp", "wave": "tools/video/plate.png"}
 pic = sys.argv[3] if len(sys.argv) > 3 else ROOT + DEF[mode]
 bg = np.asarray(Image.open(pic).convert("RGB").resize((int(W * 1.12), int(H * 1.12)), Image.LANCZOS)).astype(float)
 yy, xx = np.mgrid[0:H, 0:W]
@@ -83,6 +84,16 @@ for i in range(N):
         pos = -0.2 + 1.4 * t
         band = np.exp(-((xx / W - pos) / 0.12) ** 2)
         f = f * (0.55 + 0.45 * np.clip((pos - xx / W) * 6 + 0.5, 0, 1)[..., None]) + (np.array([255, 190, 90]) * (band * 0.45)[..., None])
+    elif mode == "wave":
+        f = crop(t, 0.5, 0.5, 1.0, 1.0) * 0.9
+        for k, (px, py) in enumerate([(0.18, 0.30), (0.34, 0.72), (0.52, 0.28), (0.70, 0.70), (0.86, 0.34)]):
+            ph = max(0.0, t * 1.5 - 0.10 * k)
+            if ph > 0:
+                f = glow(f, px, py, 26, (200, 235, 255), 1.0 * min(1, ph * 4))
+                for r in range(3):
+                    q = ph - r * 0.18
+                    if q > 0:
+                        f = ring(f, px, py, q * 900, 6, (120, 200, 255), max(0.0, 0.9 - q * 0.9))
     elif mode == "berth":
         f = crop(t, 0.5, 0.5, 1.0, 1.04)
         e = 1 - (1 - min(1, t / 0.85)) ** 2.2                    # slows to a stop

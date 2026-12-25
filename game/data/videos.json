@@ -1,0 +1,616 @@
+{
+ "clips": {
+  "events/array-broken": [
+   "still_events_array-broken"
+  ],
+  "events/array-patched": [
+   "repair_array",
+   "still_events_array-patched"
+  ],
+  "events/captain-log-read": [
+   "still_events_captain-log-read"
+  ],
+  "events/captain-safe": [
+   "still_events_captain-safe"
+  ],
+  "events/cargo-armoury-cage": [
+   "still_events_cargo-armoury-cage"
+  ],
+  "events/cargo-beacon": [
+   "still_events_cargo-beacon"
+  ],
+  "events/chart-door-sensor": [
+   "still_events_chart-door-sensor"
+  ],
+  "events/chart-route-moved": [
+   "still_events_chart-route-moved"
+  ],
+  "events/control-order-slate": [
+   "still_events_control-order-slate"
+  ],
+  "events/control-override-key": [
+   "still_events_control-override-key"
+  ],
+  "events/cuffed": [
+   "still_events_cuffed"
+  ],
+  "events/dispenser-broken": [
+   "still_events_dispenser-broken"
+  ],
+  "events/duel-destroyed": [
+   "passage_collapse_prey-raider",
+   "still_events_duel-destroyed"
+  ],
+  "events/duel-disabled": [
+   "passage_vanish_prey-raider",
+   "still_events_duel-disabled"
+  ],
+  "events/duel-lost": [
+   "still_events_duel-lost"
+  ],
+  "events/fin-broken": [
+   "still_events_fin-broken"
+  ],
+  "events/fin-patched": [
+   "repair_fin",
+   "still_events_fin-patched"
+  ],
+  "events/handover": [
+   "still_events_handover"
+  ],
+  "events/harmonics-broken": [
+   "still_events_harmonics-broken"
+  ],
+  "events/harmonics-patched": [
+   "repair_harmonics",
+   "still_events_harmonics-patched"
+  ],
+  "events/keel-cartridge-gone": [
+   "still_events_keel-cartridge-gone"
+  ],
+  "events/keel-heat-sensor": [
+   "still_events_keel-heat-sensor"
+  ],
+  "events/kidnap-taking": [
+   "still_events_kidnap-taking"
+  ],
+  "events/lanes-open": [
+   "passage_lanes",
+   "still_events_lanes-open"
+  ],
+  "events/rec-card-box": [
+   "still_events_rec-card-box"
+  ],
+  "events/rec-games-case": [
+   "still_events_rec-games-case"
+  ],
+  "events/recycler-broken": [
+   "still_events_recycler-broken"
+  ],
+  "events/recycler-patched": [
+   "repair_recycler",
+   "still_events_recycler-patched"
+  ],
+  "events/recycler-working": [
+   "repair_recycler-working",
+   "still_events_recycler-working"
+  ],
+  "events/scanner-broken": [
+   "still_events_scanner-broken"
+  ],
+  "events/scanner-room": [
+   "passage_scan",
+   "still_events_scanner-room"
+  ],
+  "intro/01-lanes": [
+   "intro_01-lanes",
+   "intro_01-lanes_zoom"
+  ],
+  "intro/01-moon": [
+   "intro_01a_moon-far",
+   "intro_01-moon_zoom"
+  ],
+  "intro/01-world": [
+   "intro_01b_moon-leaves",
+   "intro_01-world_zoom"
+  ],
+  "intro/02-ring": [
+   "intro_02-ring",
+   "intro_02-ring_zoom"
+  ],
+  "intro/03-concord": [
+   "intro_03-concord",
+   "intro_03-concord_zoom"
+  ],
+  "intro/04-haldmark": [
+   "intro_04-haldmark",
+   "intro_04-haldmark_zoom"
+  ],
+  "intro/05-table": [
+   "intro_05-table",
+   "intro_05-table_zoom"
+  ],
+  "intro/06-lanes-closed": [
+   "intro_06-lanes-closed",
+   "intro_06-lanes-closed_zoom"
+  ],
+  "intro/07-declaration": [
+   "intro_07-declaration",
+   "intro_07-declaration_zoom"
+  ],
+  "intro/08-jump": [
+   "intro_08-jump",
+   "intro_08-jump_zoom"
+  ],
+  "intro/09-answer": [
+   "intro_09-answer",
+   "intro_09-answer_zoom"
+  ],
+  "intro/10-yard": [
+   "intro_10-yard",
+   "intro_10-yard_zoom"
+  ],
+  "intro/11-event": [
+   "intro_11-event",
+   "intro_11-event_zoom"
+  ],
+  "intro/12-under": [
+   "intro_12-under",
+   "intro_12-under_zoom"
+  ],
+  "places/bar-cafe": [
+   "loop_bar-cafe"
+  ],
+  "places/bar-cellar": [
+   "loop_bar-cellar"
+  ],
+  "places/bar-city": [
+   "loop_bar-city"
+  ],
+  "places/bar-den": [
+   "loop_bar-den"
+  ],
+  "places/bar-farm": [
+   "loop_bar-farm"
+  ],
+  "places/bar-garden": [
+   "loop_bar-garden"
+  ],
+  "places/bar-hall": [
+   "loop_bar-hall"
+  ],
+  "places/bar-night": [
+   "loop_bar-night"
+  ],
+  "places/bar-transit": [
+   "loop_bar-transit"
+  ],
+  "places/bar-watch": [
+   "loop_bar-watch"
+  ],
+  "places/dock": [
+   "loop_dock"
+  ],
+  "places/dock-brokers": [
+   "loop_dock-brokers"
+  ],
+  "places/dock-choir": [
+   "loop_dock-choir"
+  ],
+  "places/dock-consortium": [
+   "loop_dock-consortium"
+  ],
+  "places/dock-guild": [
+   "loop_dock-guild"
+  ],
+  "places/dock-haldmark": [
+   "loop_dock-haldmark"
+  ],
+  "places/dock-night": [
+   "loop_dock-night"
+  ],
+  "places/dock-syndicates": [
+   "loop_dock-syndicates"
+  ],
+  "places/dock-union": [
+   "loop_dock-union"
+  ],
+  "places/market": [
+   "loop_market"
+  ],
+  "places/market-brokers": [
+   "loop_market-brokers"
+  ],
+  "places/market-choir": [
+   "loop_market-choir"
+  ],
+  "places/market-consortium": [
+   "loop_market-consortium"
+  ],
+  "places/market-guild": [
+   "loop_market-guild"
+  ],
+  "places/market-haldmark": [
+   "loop_market-haldmark"
+  ],
+  "places/market-night": [
+   "loop_market-night"
+  ],
+  "places/market-palengke-1": [
+   "loop_market-palengke-1"
+  ],
+  "places/market-palengke-2": [
+   "loop_market-palengke-2"
+  ],
+  "places/market-syndicates": [
+   "loop_market-syndicates"
+  ],
+  "places/market-union": [
+   "loop_market-union"
+  ],
+  "rooms/bunks": [
+   "room_bunks"
+  ],
+  "rooms/captain": [
+   "room_captain"
+  ],
+  "rooms/cargo": [
+   "room_cargo"
+  ],
+  "rooms/chart": [
+   "room_chart"
+  ],
+  "rooms/control": [
+   "room_control"
+  ],
+  "rooms/keel": [
+   "room_keel"
+  ],
+  "rooms/mess": [
+   "room_mess"
+  ],
+  "rooms/rec": [
+   "room_rec"
+  ],
+  "rooms/signals": [
+   "room_signals"
+  ],
+  "ship-at/antiphon": [
+   "arrive_antiphon"
+  ],
+  "ship-at/anvil": [
+   "arrive_anvil"
+  ],
+  "ship-at/beacon": [
+   "arrive_beacon"
+  ],
+  "ship-at/brinehall": [
+   "arrive_brinehall"
+  ],
+  "ship-at/bulwark": [
+   "arrive_bulwark"
+  ],
+  "ship-at/buoy": [
+   "arrive_buoy"
+  ],
+  "ship-at/canopy": [
+   "arrive_canopy"
+  ],
+  "ship-at/cantor": [
+   "arrive_cantor"
+  ],
+  "ship-at/cinder": [
+   "arrive_cinder"
+  ],
+  "ship-at/citadel": [
+   "arrive_citadel"
+  ],
+  "ship-at/crossing": [
+   "arrive_crossing"
+  ],
+  "ship-at/dune": [
+   "arrive_dune"
+  ],
+  "ship-at/ember": [
+   "arrive_ember"
+  ],
+  "ship-at/envoy": [
+   "arrive_envoy"
+  ],
+  "ship-at/farside": [
+   "arrive_farside"
+  ],
+  "ship-at/fathom": [
+   "arrive_fathom"
+  ],
+  "ship-at/gaslight": [
+   "arrive_gaslight"
+  ],
+  "ship-at/glimmer": [
+   "arrive_glimmer"
+  ],
+  "ship-at/greenreach": [
+   "arrive_greenreach"
+  ],
+  "ship-at/gutter": [
+   "arrive_gutter"
+  ],
+  "ship-at/harrow": [
+   "arrive_harrow"
+  ],
+  "ship-at/haven": [
+   "arrive_haven"
+  ],
+  "ship-at/hollow": [
+   "arrive_hollow"
+  ],
+  "ship-at/hulk": [
+   "arrive_hulk"
+  ],
+  "ship-at/hush": [
+   "arrive_hush"
+  ],
+  "ship-at/kettle": [
+   "arrive_kettle"
+  ],
+  "ship-at/kilnholm": [
+   "arrive_kilnholm"
+  ],
+  "ship-at/oxide": [
+   "arrive_oxide"
+  ],
+  "ship-at/pall": [
+   "arrive_pall"
+  ],
+  "ship-at/pennant": [
+   "arrive_pennant"
+  ],
+  "ship-at/quad": [
+   "arrive_quad"
+  ],
+  "ship-at/rafe": [
+   "arrive_rafe"
+  ],
+  "ship-at/reliquary": [
+   "arrive_reliquary"
+  ],
+  "ship-at/respite": [
+   "arrive_respite"
+  ],
+  "ship-at/rigg": [
+   "arrive_rigg"
+  ],
+  "ship-at/rime": [
+   "arrive_rime"
+  ],
+  "ship-at/saltmere": [
+   "arrive_saltmere"
+  ],
+  "ship-at/sanctum": [
+   "arrive_sanctum"
+  ],
+  "ship-at/seedvault": [
+   "arrive_seedvault"
+  ],
+  "ship-at/sill": [
+   "arrive_sill"
+  ],
+  "ship-at/skerry": [
+   "arrive_skerry"
+  ],
+  "ship-at/skimmer": [
+   "arrive_skimmer"
+  ],
+  "ship-at/slag": [
+   "arrive_slag"
+  ],
+  "ship-at/slipway": [
+   "arrive_slipway"
+  ],
+  "ship-at/spindrift": [
+   "arrive_spindrift"
+  ],
+  "ship-at/tally": [
+   "arrive_tally"
+  ],
+  "ship-at/tarn": [
+   "arrive_tarn"
+  ],
+  "ship-at/tether": [
+   "arrive_tether"
+  ],
+  "ship-at/tinker": [
+   "arrive_tinker"
+  ],
+  "ship-at/tollhouse": [
+   "arrive_tollhouse"
+  ],
+  "ship-at/umbra": [
+   "arrive_umbra"
+  ],
+  "ship-at/verge": [
+   "arrive_verge"
+  ],
+  "ship-at/verger": [
+   "arrive_verger"
+  ],
+  "ship-at/wick": [
+   "arrive_wick"
+  ],
+  "systems/ashfall": [
+   "still_systems_ashfall"
+  ],
+  "systems/brine": [
+   "still_systems_brine"
+  ],
+  "systems/cairn": [
+   "still_systems_cairn"
+  ],
+  "systems/ceder": [
+   "still_systems_ceder"
+  ],
+  "systems/choirs_vigil": [
+   "still_systems_choirs_vigil"
+  ],
+  "systems/gloam": [
+   "still_systems_gloam"
+  ],
+  "systems/grenzstern": [
+   "still_systems_grenzstern"
+  ],
+  "systems/halden_gate": [
+   "still_systems_halden_gate"
+  ],
+  "systems/lantern": [
+   "still_systems_lantern"
+  ],
+  "systems/meridian_cross": [
+   "still_systems_meridian_cross"
+  ],
+  "systems/terrace": [
+   "still_systems_terrace"
+  ],
+  "systems/the_scatter": [
+   "still_systems_the_scatter"
+  ],
+  "systems/vossens_gap": [
+   "still_systems_vossens_gap"
+  ],
+  "things/courier": [
+   "ship_courier"
+  ],
+  "things/drone": [
+   "ship_drone"
+  ],
+  "things/hunter": [
+   "ship_hunter"
+  ],
+  "things/job-j02": [
+   "job_j02",
+   "still_things_job-j02"
+  ],
+  "things/job-j03": [
+   "job_j03",
+   "still_things_job-j03"
+  ],
+  "things/job-j05": [
+   "job_j05",
+   "still_things_job-j05"
+  ],
+  "things/job-j08": [
+   "job_j08",
+   "still_things_job-j08"
+  ],
+  "things/job-j103": [
+   "job_j103",
+   "still_things_job-j103"
+  ],
+  "things/job-j11": [
+   "job_j11",
+   "still_things_job-j11"
+  ],
+  "things/job-j114": [
+   "job_j114",
+   "still_things_job-j114"
+  ],
+  "things/job-j123": [
+   "job_j123",
+   "still_things_job-j123"
+  ],
+  "things/job-j134": [
+   "job_j134",
+   "still_things_job-j134"
+  ],
+  "things/job-j145": [
+   "job_j145",
+   "still_things_job-j145"
+  ],
+  "things/job-j156": [
+   "job_j156",
+   "still_things_job-j156"
+  ],
+  "things/job-j33": [
+   "job_j33",
+   "still_things_job-j33"
+  ],
+  "things/job-j48": [
+   "job_j48",
+   "still_things_job-j48"
+  ],
+  "things/job-j57": [
+   "job_j57",
+   "still_things_job-j57"
+  ],
+  "things/job-j70": [
+   "job_j70",
+   "still_things_job-j70"
+  ],
+  "things/job-j81": [
+   "job_j81",
+   "still_things_job-j81"
+  ],
+  "things/job-j92": [
+   "job_j92",
+   "still_things_job-j92"
+  ],
+  "things/ore-carrier": [
+   "ship_ore-carrier"
+  ],
+  "things/prey-distress": [
+   "ship_prey-distress"
+  ],
+  "things/prey-ferry": [
+   "ship_prey-ferry"
+  ],
+  "things/prey-freighter": [
+   "ship_prey-freighter"
+  ],
+  "things/prey-liner": [
+   "ship_prey-liner"
+  ],
+  "things/prey-patrol": [
+   "ship_prey-patrol"
+  ],
+  "things/prey-raider": [
+   "ship_prey-raider"
+  ],
+  "things/prey-tanker": [
+   "ship_prey-tanker"
+  ],
+  "things/prey-tug": [
+   "ship_prey-tug"
+  ],
+  "things/relief-ship": [
+   "ship_relief-ship"
+  ],
+  "voyage/fold-in": [
+   "passage_fold-in",
+   "still_voyage_fold-in"
+  ],
+  "voyage/fold-out": [
+   "passage_fold-out",
+   "still_voyage_fold-out"
+  ],
+  "voyage/lane": [
+   "still_voyage_lane"
+  ],
+  "voyage/nebula": [
+   "still_voyage_nebula"
+  ],
+  "voyage/planet": [
+   "still_voyage_planet"
+  ],
+  "voyage/rocks": [
+   "still_voyage_rocks"
+  ],
+  "voyage/station": [
+   "still_voyage_station"
+  ],
+  "voyage/subspace": [
+   "still_voyage_subspace"
+  ],
+  "voyage/sun": [
+   "still_voyage_sun"
+  ]
+ }
+}

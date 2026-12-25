@@ -6,6 +6,7 @@ const Rng = preload("res://core/rng.gd")
 const Words = preload("res://ui/words.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Pages = preload("res://ui/pages.gd")
+const Clips = preload("res://ui/clips.gd")
 const Investigate = preload("res://core/investigate.gd")
 
 var checks := 0
@@ -944,6 +945,31 @@ func boarding() -> void:
 	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
 
 
+# Film clips over pictures (plan-g43): which clip comes next, the Videos setting, and that every clip belongs to a picture the game has.
+func videos() -> void:
+	var c := ["a", "b", "c"]
+	check(Clips.choose(c, -1, {}, "always") == "a" and Clips.choose(c, 0, {}, "always") == "b" and Clips.choose(c, 2, {}, "always") == "a", "the clips of one picture are shown in turn")
+	check(Clips.choose(c, -1, {"a": true}, "first") == "b" and Clips.choose(c, -1, {"a": true, "b": true, "c": true}, "first") == "" and Clips.choose(c, -1, {}, "off") == "", "First time only skips the seen, Off shows none")
+	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/videos.json"))
+	var bad: Array = []
+	for pic in data.clips:
+		if not ResourceLoader.exists("res://art/pic/%s.webp" % pic):
+			bad.append(pic)
+	check(bad.is_empty(), "every clip belongs to a picture the game has: " + str(bad.slice(0, 6)))
+	var files: Array = Array(DirAccess.get_files_at("res://art/video/"))
+	var listed: Array = []
+	for pic in data.clips:
+		listed.append_array(data.clips[pic])
+	check(files.all(func(f): return not f.ends_with(".ogv") or f.trim_suffix(".ogv") in listed), "every clip file is listed in videos.json")
+	ui.game = null
+	ui.setup = true
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("VideosAlways", true, false) != null and ui.find_child("VideosFirsttimeonly", true, false) != null and ui.find_child("VideosOff", true, false) != null, "the settings page has the Videos choice")
+	check(ui.find_child("VideosReplay", true, false) != null and not Clips.replay, "replaying on scroll-back is a setting and is off by default")
+	ui.setup = false
+
+
 # The credits name every model the game was made with, and show the Stability AI line and the licence texts.
 # The game keeps its own rests: the newest five, one per place and day.
 func autosave() -> void:
@@ -1642,6 +1668,7 @@ func _run() -> void:
 	await boarding()
 	await lender_endings()
 	music()
+	await videos()
 	await credits()
 	await console()
 	await other_wordings()

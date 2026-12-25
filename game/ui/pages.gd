@@ -3,6 +3,7 @@ extends RefCounted
 
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
+const Clips = preload("clips.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
@@ -137,6 +138,7 @@ static func _picture(box: Node, name: String, height := 260, width := 0) -> Text
 	if width == 0:
 		view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(view)
+	Clips.attach(view, name)
 	return view
 
 
@@ -224,6 +226,12 @@ static func settings(ui, box: Node) -> void:
 			_button(row, "-" if step < 0 else "+", func(): put.call(values), fixed).name = "%s%s" % [key, "Less" if step < 0 else "More"]
 		_text(row, "%s: %d%%" % [SETTING_NAMES[key], value])
 	_text(box, _survival(matched))
+	_text(box, "VIDEOS", true)
+	Clips.load_all()
+	var modes := _row(box)
+	for pair in [["always", "Always"], ["first", "First time only"], ["off", "Off"]]:
+		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
+	_button(box, "Play again when you scroll back to a picture: " + ("On" if Clips.replay else "Off"), func(): Clips.set_replay(not Clips.replay); ui.refresh()).name = "VideosReplay"
 
 
 # What the player bot managed at these settings (data/difficulty_table.json, made with tests/bot.gd).

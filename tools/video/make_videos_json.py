@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Make game/data/videos.json (which picture plays which clips) from the clip files, and convert the chosen clips for the game.
+Usage: make_videos_json.py                 writes the map only (the game plays a clip only if its .ogv is in game/art/video/)
+       make_videos_json.py --convert NAME...   also converts those clips (names without .mp4) to game/art/video/NAME.ogv (Ogg Theora)
+       make_videos_json.py --convert-all       converts every mapped clip
+Clips are read from ~/spaceship_test/outputs/clips (or $VIDEO_HOME/outputs/clips)."""
+import json, os, re, subprocess, sys
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CLIPS = os.path.join(os.environ.get("VIDEO_HOME", os.path.expanduser("~/spaceship_test")), "outputs", "clips")
+names = sorted(f[:-4] for f in os.listdir(CLIPS) if f.endswith(".mp4") and not f.endswith("_fwd.mp4"))
+m = {}
+
+
+def add(pic, clip, first=False):
+    if clip in names:
+        m.setdefault(pic, [])
+        if clip not in m[pic]:
+            m[pic].insert(0, clip) if first else m[pic].append(clip)
+
+
+for n in names:
+    if n.startswith("arrive_"):
+        add("ship-at/" + n[7:], n)
+    elif n.startswith("loop_"):
+        add("places/" + n[5:], n)
+    elif n.startswith("room_") and not n.startswith("room_new-"):
+        add("rooms/" + n[5:], n)
+    elif n.startswith("ship_"):
+        add("things/" + n[5:], n)
+    elif re.match(r"job_j\d+$", n):
+        add("things/job-" + n[4:], n)
+    elif n.startswith("still_"):
+        kind, rest = n[6:].split("_", 1)
+        add("%s/%s" % (kind, rest), n)
+    elif n.startswith("repair_"):
+        add("events/" + n[7:] + ("" if n.endswith("-working") else "-patched"), n)
+    elif re.match(r"intro_\d\d-[a-z-]+(_zoom)?$", n):
+        add("intro/" + n[6:].replace("_zoom", ""), n)
+add("intro/01-moon", "intro_01a_moon-far", True)
+add("intro/01-world", "intro_01b_moon-leaves", True)
+add("voyage/fold-in", "passage_fold-in", True)
+add("voyage/fold-out", "passage_fold-out", True)
+add("events/scanner-room", "passage_scan", True)
+add("events/lanes-open", "passage_lanes", True)
+add("events/duel-destroyed", "passage_collapse_prey-raider", True)
+add("events/duel-disabled", "passage_vanish_prey-raider", True)
+out = os.path.join(ROOT, "game/data/videos.json")
+json.dump({"clips": dict(sorted(m.items()))}, open(out, "w"), indent=1)
+print("%d pictures, %d clips mapped" % (len(m), sum(len(v) for v in m.values())))
+if "--convert" in sys.argv or "--convert-all" in sys.argv:
+    dest = os.path.join(ROOT, "game/art/video"); os.makedirs(dest, exist_ok=True)
+    want = sorted({c for v in m.values() for c in v}) if "--convert-all" in sys.argv else sys.argv[sys.argv.index("--convert") + 1:]
+    for c in want:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(CLIPS, c + ".mp4"), "-vf", "scale=960:540", "-c:v", "libtheora", "-q:v", "6", "-an", os.path.join(dest, c + ".ogv")], check=True)
+    print("converted", len(want))
