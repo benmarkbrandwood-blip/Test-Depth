@@ -5221,5 +5221,60 @@
   "tool": "tools/video/heat_vent.py out.webp --still (the first frame of the heat vent clip)",
   "background": "drawn grey subspace pocket",
   "ship": "images/ship/cutout-right.png"
+ },
+ {
+  "file": "images/mood/moon-hollow.webp",
+  "seed": 4801,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, irregular patches of dark metal plating, branching veins of glowing cyan circuitry, only a few tiny white lights, most of it dark and frosted with ice, forests of antenna masts, no single band or trench, no regular grid, deeply silent, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/moon-hearth.webp",
+  "seed": 4802,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, branching veins of glowing cyan circuitry mixed with veins of warm orange glow like power conduits, huge cooling towers, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/moon-ledger.webp",
+  "seed": 4803,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, stacked terraced layers like archives, cyan circuitry, tiny pale gold lights, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/moon-warden.webp",
+  "seed": 4804,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, heavy angular fortress-like armoured plating, cyan circuitry, a few red lights, sentinel masts, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/mood/moon-mirror.webp",
+  "seed": 4805,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic render of a moon-sized cybernetic world in black space, centred and fully visible: a rocky grey moon surface overgrown with machinery, polished mirror-like facets, cyan and pale violet circuitry, antenna dishes pointing outward, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
