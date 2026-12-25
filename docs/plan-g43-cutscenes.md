@@ -167,7 +167,7 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - [ ] P2 passages C1 to C10
 - [x] P3 arrivals: all 54 places rendered (review notes in the skill doc 8c, 8d)
 - [ ] P4 opening and pivotal story clips
-- [~] P5 ambient loops: 12 docks/markets/bars + 9 room loops done; more queued
+- [x] P5 ambient loops (30 loops, 13 rooms)
 - [ ] P6 Tier 2
 - [ ] P7 player screen, setting, credits
 
@@ -189,3 +189,15 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - **Realism review** (contact sheets of every place, ship-at, thing, event, voyage, locker picture): most are sound. Redrawn in photographic prompting (seeds 4001 to 4014): `places/greenreach` (fields at true scale), `places/crossing` (real steel rings), `places/sill` (a real relief station), `places/canopy` (real rainforest, the old one was cartoonish), `places/dock-brokers` (spaceships, the old ones looked like aircraft), `things/prey-ferry`. The ship-at and voyage composites were rebuilt.
 - **Left as is (stylised on purpose or acceptable):** verge (the great tree is the point), citadel, gaslight, envoy, brinehall, spindrift (fantasy places), ship-at overlays (small ship in a corner by design).
 - **Still to check person by person** before they are used as keys: the market and bar pictures with crowds (people at a distance are soft in a few); look at each at full size when its clip is made.
+
+## 11. What exists (2026-12-25, 13:45; clips are in `~/spaceship_test/outputs/clips/`, not in the repo)
+- **Arrivals (D):** all 54 places (`arrive_<place>.mp4`). Envoy, buoy, fathom and glimmer are programmatic push-ins; the rest are model glides, reversed.
+- **Loops (E):** 30 clips for docks, markets and bars (`loop_*.mp4`); dock-brokers, dock-haldmark and dock-night are push-ins with a distant ship's lights.
+- **Ship rooms (F):** 13 (`room_*.mp4`): lights-on clips for the empty rooms; model loops for control and chart.
+- **Ships (I):** 13 passes (`ship_*.mp4`).
+- **Opening (B):** all 12 panels, each as a model clip (`intro_NN-name.mp4`) and a push-in (`intro_NN-name_zoom.mp4`) so the game can alternate.
+- **Passages (C):** fold-in, fold-out, silent running (`passage_silent-running.mp4`).
+- **Baseline push-ins** (`still_<folder>_<name>.mp4`) for the 9 voyage pictures, 31 event pictures (scanner room, lanes open, duel outcomes, handover, cuffed, kidnap) and 13 system pictures.
+- **Still to make (Tier 1):** passages C3 to C7, C9, C10 with composed keys; mood reel A (needs two new city and moon pictures); story beats K (needs the face and body reference sheets for the politicians); job signature shots J.
+- **Still to build in the game:** P7 (player screen, `videos.json` with `variants`, the Videos setting, credits entry, `.ogv` conversion with `tools/video/to_game.sh`).
+
