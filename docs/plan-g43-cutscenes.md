@@ -152,6 +152,7 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - **When:** first time only for each place and passage (kept in the save), then the quick 2 s version or just the still; story beats always once. A **setting: Videos: all / first time only / off**.
 - **Data:** `game/data/videos.json` maps an event or place to a clip and a fallback still; if a file is missing the game shows the still (as it does now).
 - **Credits and licence:** the video model is **LTX-Video 0.9.5 under the Open RAIL-M licence** (use restrictions, outputs may be used commercially; the licence text is the file `ltx-video-2b-v0.9.5.license.txt` in the model's repository); the text encoder is Google's T5-XXL (Apache 2.0). Add both to `game/data/credits.json` **before any clip ships**; the operator to read the licence and confirm.
+- **Variants (operator, 2026-12-25):** a room, dock, market or bar may have **more than one clip** (for example a lights-coming-on clip and a model loop). The game **alternates** between them on each visit (a `variants` list in `videos.json`; pick the next one in turn, kept in the save or simply random without repeating the last). Clips named `room_<name>.mp4`, `room_<name>_b.mp4` and so on. Loops are one-way; between plays the player fades rather than rewinds.
 - **Wording:** no text in game or on screen mentions how the clips are made.
 
 ## 7. Open questions
@@ -161,12 +162,12 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 4. The politicians (B 03, 04, 07): hands, backs and crowds only, or a face at distance?
 
 ## Ticks
-- [ ] P0 picture audit
+- [x] P0 picture audit (11 redraws, 2026-12-24 to 25)
 - [ ] P1 ship masters for each kind
 - [ ] P2 passages C1 to C10
-- [ ] P3 arrivals (13)
+- [x] P3 arrivals: all 54 places rendered (review notes in the skill doc 8c, 8d)
 - [ ] P4 opening and pivotal story clips
-- [ ] P5 ambient loops
+- [~] P5 ambient loops: 12 docks/markets/bars + 9 room loops done; more queued
 - [ ] P6 Tier 2
 - [ ] P7 player screen, setting, credits
 
