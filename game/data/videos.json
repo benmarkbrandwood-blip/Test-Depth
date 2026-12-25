@@ -733,26 +733,35 @@
    "still_voyage_fold-out"
   ],
   "voyage/lane": [
+   "come_voyage-lane",
    "still_voyage_lane"
   ],
   "voyage/nebula": [
+   "come_voyage-nebula",
    "still_voyage_nebula"
   ],
   "voyage/planet": [
+   "come_voyage-planet",
    "still_voyage_planet"
   ],
   "voyage/rocks": [
+   "come_voyage-rocks",
    "still_voyage_rocks"
   ],
   "voyage/station": [
+   "come_voyage-station",
    "still_voyage_station"
   ],
   "voyage/subspace": [
-   "passage_heat-vent",
+   "come_voyage-subspace",
    "still_voyage_subspace"
   ],
   "voyage/sun": [
+   "come_voyage-sun",
    "still_voyage_sun"
+  ],
+  "voyage/vent": [
+   "passage_heat-vent"
   ]
  }
 }

@@ -1030,7 +1030,7 @@ static func _dock_picture(ui, page: Node) -> void:
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():
-		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else "voyage/subspace")
+		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if game.dive.get("last", "") == "vent" else "voyage/subspace"))
 	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port:
 		_picture(page, "voyage/fold-out")
 	elif not game.voyage.is_empty() and game.voyage.to != game.port:
@@ -1104,7 +1104,7 @@ static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
-	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else "voyage/subspace", 220)      # the ship going under, seen on the page the Captain is on
+	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if game.dive.get("last", "") == "vent" else "voyage/subspace"), 220)      # the ship going under, or venting heat while under
 	var post: String = Dive.on_array(game)
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()

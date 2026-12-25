@@ -36,7 +36,9 @@ for n in names:
         add("events/" + n[7:] + ("" if n.endswith("-working") else "-patched"), n)
     elif re.match(r"intro_\d\d-[a-z-]+(_zoom)?$", n):
         add("intro/" + n[6:].replace("_zoom", ""), n)
-add("voyage/subspace", "passage_heat-vent", True)
+add("voyage/vent", "passage_heat-vent", True)
+for v in ["planet", "station", "rocks", "nebula", "sun", "lane", "subspace"]:
+    add("voyage/" + v, "come_voyage-" + v, True)
 add("intro/01-moon", "intro_01a_moon-far", True)
 add("intro/01-world", "intro_01b_moon-leaves", True)
 add("voyage/fold-in", "passage_fold-in", True)
@@ -53,5 +55,7 @@ if "--convert" in sys.argv or "--convert-all" in sys.argv:
     dest = os.path.join(ROOT, "game/art/video"); os.makedirs(dest, exist_ok=True)
     want = sorted({p for v in m.values() for c in v for p in c.split("+")}) if "--convert-all" in sys.argv else [p for c in sys.argv[sys.argv.index("--convert") + 1:] for p in c.split("+")]
     for c in want:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(CLIPS, c + ".mp4"), "-vf", "scale=960:540", "-c:v", "libtheora", "-q:v", "6", "-an", os.path.join(dest, c + ".ogv")], check=True)
+        if os.path.exists(os.path.join(dest, c + ".ogv")) and "--force" not in sys.argv:
+            continue          # already converted
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(CLIPS, c + ".mp4"), "-vf", "scale=768:432", "-c:v", "libtheora", "-q:v", "4", "-an", os.path.join(dest, c + ".ogv")], check=True)
     print("converted", len(want))

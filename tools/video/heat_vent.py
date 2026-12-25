@@ -6,6 +6,7 @@ import subprocess, sys, numpy as np
 from PIL import Image, ImageFilter
 ROOT = __file__.rsplit("/tools/", 1)[0] + "/"
 out = sys.argv[1]
+STILL = len(sys.argv) > 2 and sys.argv[2] == "--still"      # write the first frame only, as a picture (images/voyage/vent.webp)
 W, H, N = 960, 540, 144
 ship = Image.open(ROOT + "images/ship/cutout-right.png").convert("RGBA")
 ship_full = ship.resize((int(W * 1.0), int(H * 1.0)), Image.LANCZOS)
@@ -16,7 +17,7 @@ stars = np.zeros((H, W, 3)); m = rng.random((H, W)) > 0.9975; stars[m] = rng.int
 big = rng.random((H // 12 + 2, W // 12 + 2)); mid = rng.random((H // 40 + 2, W // 40 + 2))
 base = np.asarray(Image.fromarray((big * 255).astype(np.uint8)).resize((W + 120, H + 120), Image.BICUBIC)).astype(float) / 255 * 0.5 \
     + np.asarray(Image.fromarray((mid * 255).astype(np.uint8)).resize((W + 120, H + 120), Image.BICUBIC)).astype(float) / 255 * 0.5
-proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", "24", "-i", "-",
+proc = None if STILL else subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", "24", "-i", "-",
                          "-c:v", "libx264", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 cx, cy, R = 0.80 * W, 0.22 * H, 0.17 * W
 for i in range(N):
@@ -55,5 +56,8 @@ for i in range(N):
     f = f * (1 - alpha) + hull * alpha
     f += halo[..., None] * (np.array([230, 40, 12]) * (1 - pulse) + np.array([255, 190, 120]) * pulse) * 0.5
     f = np.clip(f + rng.normal(0, 1.5, f.shape), 0, 255)
+    if STILL:
+        Image.fromarray(f.astype(np.uint8)).resize((1536, 864), Image.LANCZOS).save(out, quality=90); sys.exit()
     proc.stdin.write(f.astype(np.uint8).tobytes())
-proc.stdin.close(); proc.wait()
+if proc:
+    proc.stdin.close(); proc.wait()

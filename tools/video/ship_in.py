@@ -10,8 +10,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(os.environ.get("VIDEO_HOME", os.path.expanduser("~/spaceship_test")), "outputs", "clips")
 src = open(os.path.join(ROOT, "tools/pictures/ship_at.py")).read()
 SHOTS = {}
-for m in re.finditer(r'"ship-at/([a-z-]+)": \(P % "([a-z-]+)", "(\w+)", (\d+), (\d+), (\d+), (\d+)\)', src):
-    SHOTS[m.group(1)] = (m.group(2), m.group(3), int(m.group(4)), int(m.group(5)), int(m.group(6)), int(m.group(7)))
+for m in re.finditer(r'"(ship-at|voyage)/([a-z-]+)": \((P|D) % "([a-z-]+)", "(\w+)", (\d+), (\d+), (\d+), (\d+)\)', src):
+    key = m.group(2) if m.group(1) == "ship-at" else "voyage-" + m.group(2)        # voyage pictures: come_voyage-sun and so on
+    SHOTS[key] = (("places/" if m.group(3) == "P" else "backdrops/") + m.group(4), m.group(5), int(m.group(6)), int(m.group(7)), int(m.group(8)), int(m.group(9)))
 W, H, K = 960, 540, 960 / 1536
 HOLD = 12
 
@@ -20,16 +21,19 @@ def ease(x):
     return 1 - (1 - x) ** 2.4
 
 
+FORCE = {"voyage-sun": "slide", "voyage-lane": "slide", "voyage-rocks": "slide"}   # the ship moves across the screen
+
+
 def make(place, way=None):
     back, view, width, left, top, light = SHOTS[place]
-    bg = np.asarray(Image.open(os.path.join(ROOT, "images/places/%s.webp" % back)).convert("RGB").resize((W, H), Image.LANCZOS)).astype(float)
+    bg = np.asarray(Image.open(os.path.join(ROOT, "images/%s.webp" % back)).convert("RGB").resize((W, H), Image.LANCZOS)).astype(float)
     ship = Image.open(os.path.join(ROOT, "images/ship/cutout-%s.png" % view)).convert("RGBA")
     ship = ship.crop(ship.getbbox())
     w = int(width * K); h = int(w * ship.height / ship.width)
     sp = ship.resize((w, h), Image.LANCZOS)
     fx, fy = left * K, top * K                      # final top left
-    way = way or ["slide", "rise", "far"][zlib.crc32(place.encode()) % 3]
-    if way == "slide" and fx + w / 2 > W / 2:
+    way = way or FORCE.get(place) or ["slide", "rise", "far"][zlib.crc32(place.encode()) % 3]
+    if way == "slide" and fx + w / 2 > W / 2 and not place.startswith("voyage"):
         side = 1                                    # the ship ends on the right, so it comes from the right
     else:
         side = -1

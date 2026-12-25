@@ -5213,5 +5213,13 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a sinister grey-white hunter spaceship alone on a pure black background with no haze, three-quarter view, long blade-like sensor booms spread like feelers, a single pale searchlight cone, the whole ship fully visible and complete, no markings, no weapons visible, no text.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/voyage/vent.webp",
+  "width": 1536,
+  "height": 864,
+  "tool": "tools/video/heat_vent.py out.webp --still (the first frame of the heat vent clip)",
+  "background": "drawn grey subspace pocket",
+  "ship": "images/ship/cutout-right.png"
  }
 ]
