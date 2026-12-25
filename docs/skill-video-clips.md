@@ -127,3 +127,16 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - **Docks (2026-12-25 review):** Dock-brokers (several ships and people to relocate) and dock-haldmark (a ship partly leaving the frame) broke the model: anything that moves between hull, frame edge and people gets reshaped. Dock-night did not move at all. All three are now `tools/video/lights_zoom.sh`: a slow push-in with the flashing navigation lights of a distant ship crossing a dark gap in the hangar. Avoid static scenes: every clip needs at least a slow push-in or something small moving. The lights are small; make them larger if they do not read on a big screen.
 - **C8 silent running** is `lights_on.sh` on the control room, reversed (normal light fades through a flicker to dim red). `passage_silent-running.mp4`.
 
+### 8e. Programmatic methods added 2026-12-25 (no video model, so nothing can warp)
+| Script | Makes |
+|---|---|
+| `tools/video/zoom_still.sh` | slow push-in on a still (leans with cx, cy); reverse it for a pull-back |
+| `tools/video/zoom_all.sh dir...` | a push-in for every picture in `images/<dir>` (`still_<dir>_<name>.mp4`) |
+| `tools/video/lights_on.sh` | empty room: dim red, flicker, normal light; reversed = silent running (add `tpad` to hold the red 4 s) |
+| `tools/video/lights_zoom.sh` | push-in with a distant ship's flashing lights crossing a dark gap |
+| `tools/video/flash_out.sh` | a ship lost in a flash: `collapse` (white, silent) or `vanish` (pale blue), then empty stars; `passage_collapse_<ship>`, `passage_vanish_<ship>` |
+| `tools/video/moon_leaves.py` | intro panel 1b: the cybernetic moon speeds away into space and leaves the earthlike planet (moon cut from its black sky, drawn frame by frame) |
+| `tools/pictures/fold_stills.py` | the game ship in the vortex for `voyage/fold-in`, `fold-out`, `intro/12-under` |
+- **The faction speakers** (`images/people/speakers/<faction>-body.webp` and `-face.webp`, seeds 4501 to 4515): Haldmark (iron-grey officer in a dark green coat), the Arc Concord (a calm silver-haired leader in a pale grey robe), Brokers (a sleek financier in a charcoal suit), the Guild (a weathered grower in a green work coat), the Consortium (a polished executive in white and pale blue), the Union (a bearded worker in an orange jacket), the Syndicates (a smiling boss in a dark red coat) and the Choir (a serene elder in a pale hood and linen). The body picture and the face portrait share a seed so the two look alike. Reuse these in every clip that shows a politician. Standing-and-breathing clips: `speaker_<faction>.mp4` (portrait, 320x480).
+- **Image models draw the real Moon and the real Earth** unless told "machine" and "invented"; the cybernetic moon needed a 4th try (`images/mood/cyber-moon.webp`, seed 4407). The earthlike planet is `images/mood/earthlike.webp`.
+

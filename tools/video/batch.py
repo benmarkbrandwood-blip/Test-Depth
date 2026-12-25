@@ -155,6 +155,21 @@ if sys.argv[1] == "intro":
         render(pic, key, raw, 73, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "reverse", out], check=True)
         print("made", out, flush=True)
+
+# ---- the faction speakers (reference sheets in images/people/speakers/): the person stands and breathes, camera locked, portrait clip
+SPEAKERS = ["haldmark", "concord", "brokers", "guild", "consortium", "union", "syndicates", "choir"]
+if sys.argv[1] == "speakers":
+    for name in SPEAKERS:
+        out = "%s/speaker_%s.mp4" % (OUT, name)
+        pic = "%s/images/people/speakers/%s-body.webp" % (ROOT, name)
+        if os.path.exists(out):
+            continue
+        key = "%s/speaker_%s.png" % (KEYS, name)
+        subprocess.run(["convert", pic, "-resize", "320x480!", key], check=True)
+        subprocess.run([ROOT + "/tools/video/run.sh", "gen_clip.py", "--image", key, "--width", "320", "--height", "480", "--frames", "97",
+                        "--steps", "40", "--seed", "3", "--out", out, "--prompt",
+                        "Static tripod shot, the camera does not move. The person stands still and breathes slowly, blinks, and makes a very small movement of the head and hands. The background and clothes stay fixed and sharp."], check=True)
+        print("made", out, flush=True)
 if sys.argv[1] == "ships":
     for name, what in SHIPS.items():
         out = "%s/ship_%s.mp4" % (OUT, name)

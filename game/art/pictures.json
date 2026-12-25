@@ -4980,5 +4980,181 @@
   "shift": 3,
   "prompt": "Hyper realistic photograph of a bright futuristic city at dusk seen from above, tall white towers with green terraced gardens, warm lights coming on, a glowing orange and violet sky, many small sleek anti-gravity cars flying in lanes between the towers, flat wide avenues, sharp focus, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/haldmark-body.webp",
+  "seed": 4501,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a stern man of about fifty-five, short iron-grey hair, weathered square face, standing straight with hands at his sides, wearing a high-collared dark industrial green coat with plain brass buttons, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/concord-body.webp",
+  "seed": 4503,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a calm woman of about fifty, smooth pale composed face, silver-white hair swept back, standing straight with hands folded, wearing a long pale grey tailored robe with a high collar, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/brokers-body.webp",
+  "seed": 4505,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a sleek man of about forty-five, neat dark hair, sharp clean-shaven face, standing straight, wearing a tailored charcoal suit with a silver waistcoat and a dark tie, holding a thin tablet, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/guild-body.webp",
+  "seed": 4507,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a weathered woman of about sixty, sun-lined kind but firm face, grey hair in a braid, standing straight, wearing a green canvas work coat over a cream shirt and sturdy boots, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/consortium-body.webp",
+  "seed": 4509,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a polished woman of about forty, hair in a neat bun, confident smile, standing straight, wearing an immaculate white and pale blue tailored suit and holding a slim tablet, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/union-body.webp",
+  "seed": 4511,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a broad-shouldered man of about fifty, short dark beard, strong tired friendly face, standing straight with sleeves rolled up, wearing a worn orange work jacket over a grey shirt, work trousers and heavy boots, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/syndicates-body.webp",
+  "seed": 4513,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a smiling man of about forty-eight, slicked-back black hair, a thin scar on his cheek, relaxed confident stance, wearing a long dark red coat over a black shirt, black leather gloves and polished boots, several gold rings, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/choir-body.webp",
+  "seed": 4515,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, full body front view of a serene elderly person, gentle lined face, clean-shaven head covered by a soft pale hood, standing straight with hands in wide sleeves, wearing a plain long undyed linen robe with a rope belt and bare simple sandals, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/haldmark-face.webp",
+  "seed": 4501,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a stern man of about fifty-five, short iron-grey hair, weathered square face, high-collared dark industrial green coat with plain brass buttons, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/concord-face.webp",
+  "seed": 4503,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a calm woman of about fifty, smooth pale composed face, silver-white hair swept back, long pale grey tailored robe with a high collar, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/brokers-face.webp",
+  "seed": 4505,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a sleek man of about forty-five, neat dark hair, sharp clean-shaven face, tailored charcoal suit with a silver waistcoat and a dark tie, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/guild-face.webp",
+  "seed": 4507,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a weathered woman of about sixty, sun-lined kind but firm face, grey hair in a braid, green canvas work coat over a cream shirt, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/consortium-face.webp",
+  "seed": 4509,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a polished woman of about forty, hair in a neat bun, confident smile, immaculate white and pale blue tailored suit, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/union-face.webp",
+  "seed": 4511,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a broad-shouldered man of about fifty, short dark beard, strong tired friendly face, worn orange work jacket over a grey shirt, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/syndicates-face.webp",
+  "seed": 4513,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a smiling man of about forty-eight, slicked-back black hair, a thin scar on his cheek, long dark red coat over a black shirt, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/people/speakers/choir-face.webp",
+  "seed": 4515,
+  "width": 832,
+  "height": 1248,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, close-up head and shoulders portrait of a serene elderly person, gentle lined face, clean-shaven head covered by a soft pale hood, plain undyed linen robe with a rope belt, plain grey studio background, sharp focus, no insignia, no flag, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

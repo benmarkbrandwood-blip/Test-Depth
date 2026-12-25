@@ -211,3 +211,10 @@ Each batch ends with: judge every clip against `skill-video-clips.md` rules; kee
 - **Politicians for every faction**, each dressed and drawn to suit the faction (Haldmark, Concord/Guild, Union, Syndicates, Brokers, Choir, Consortium): face and body reference sheets first (`images/people/<faction>-speaker/`), reused in every clip that shows them.
 - **Always some motion:** no static scenes (a push-in, a pan, or something small moving).
 
+## 13. Added 2026-12-25 evening
+- **Passages:** collapse and vanish for 7 prey ships (`passage_collapse_*`, `passage_vanish_*`, programmatic flash); silent running. Still to do: scanner wake (C3, push-in on `events/scanner-room` exists), snare (C5), raider grapple (C7), blockade arrival (C9), lanes open (C10, push-in on `events/lanes-open` exists), jump in front of a foe (C4, needs the ship's cut-out against a foe).
+- **Mood reel (A):** city at dusk and cybernetic moon as push-ins (`mood_city-dusk`, `mood_cyber-moon`). The title loop and the berth settling are still to do.
+- **Intro:** panel 1 becomes two clips, `intro_01a_moon-far` (close-up pulling back) and `intro_01b_moon-leaves` (the moon speeds away and leaves the earthlike planet). Game change still to do: `intro.json` panel 1 needs two pictures (the moon, then the planet) and the lanes picture moves to the Course page.
+- **Politicians:** eight speakers with body and face pictures (see the skill, 8e); clips `speaker_<faction>.mp4`.
+- **Job signature shots (J):** push-ins for all 17 job pictures (`still_things_job-j*.mp4`); model clips to do after review.
+
