@@ -201,8 +201,8 @@ if sys.argv[1] == "ships":
 # ---- the crew and other faces (portrait 320x480): five little performances each, camera locked.
 FACE_ACTS = {
     "turn": "Static tripod shot, the camera does not move. The person starts with the head turned slightly away, then turns their head slowly toward the camera, settles into a calm direct look, and holds still. The face, hair and clothes stay the same and sharp.",
-    "chin": "Static tripod shot, the camera does not move. The person raises one hand and scratches their chin thoughtfully, looks aside for a moment, then lowers the hand. The face, hair and clothes stay the same and sharp.",
-    "brow": "Static tripod shot, the camera does not move. The person looks tired, rubs one eyebrow with a finger, blinks slowly, then lowers the hand and looks at the camera. The face, hair and clothes stay the same and sharp.",
+    "chin": "Static tripod shot, the camera does not move. The person looks thoughtful: their eyes drift up and to one side as if thinking, the head tilts very slightly, a small considering expression, then the eyes return to the camera. No hands are visible. The face, hair and clothes stay the same and sharp.",
+    "brow": "Static tripod shot, the camera does not move. The person looks tired, slowly raises both eyebrows, lets out a slow breath, blinks slowly and looks at the camera. No hands are visible. The face, hair and clothes stay the same and sharp.",
     "wry": "Static tripod shot, the camera does not move. The person looks at the camera, a small wry smile slowly appears, they glance aside and back, and the smile fades. The face, hair and clothes stay the same and sharp.",
     "angry": "Static tripod shot, the camera does not move. The person glares angrily at the camera with a tight jaw and a deep frown, the nostrils flare, then they look away with contempt and stay silent, refusing to speak. The face, hair and clothes stay the same and sharp.",
     # mood and answers (operator, 2026-12-25): shown when addressed about cleaning, when morale is high, when morale is low
