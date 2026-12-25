@@ -959,7 +959,8 @@ func videos() -> void:
 	var files: Array = Array(DirAccess.get_files_at("res://art/video/"))
 	var listed: Array = []
 	for pic in data.clips:
-		listed.append_array(data.clips[pic])
+		for name in data.clips[pic]:
+			listed.append_array(Array(name.split("+")))
 	check(files.all(func(f): return not f.ends_with(".ogv") or f.trim_suffix(".ogv") in listed), "every clip file is listed in videos.json")
 	ui.game = null
 	ui.setup = true

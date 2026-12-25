@@ -12,7 +12,7 @@ m = {}
 
 
 def add(pic, clip, first=False):
-    if clip in names:
+    if all(part in names for part in clip.split("+")):
         m.setdefault(pic, [])
         if clip not in m[pic]:
             m[pic].insert(0, clip) if first else m[pic].append(clip)
@@ -20,7 +20,7 @@ def add(pic, clip, first=False):
 
 for n in names:
     if n.startswith("arrive_"):
-        add("ship-at/" + n[7:], n)
+        add("ship-at/" + n[7:], n + ("+come_" + n[7:] if "come_" + n[7:] in names else ""))
     elif n.startswith("loop_"):
         add("places/" + n[5:], n)
     elif n.startswith("room_") and not n.startswith("room_new-"):
@@ -36,6 +36,7 @@ for n in names:
         add("events/" + n[7:] + ("" if n.endswith("-working") else "-patched"), n)
     elif re.match(r"intro_\d\d-[a-z-]+(_zoom)?$", n):
         add("intro/" + n[6:].replace("_zoom", ""), n)
+add("voyage/subspace", "passage_heat-vent", True)
 add("intro/01-moon", "intro_01a_moon-far", True)
 add("intro/01-world", "intro_01b_moon-leaves", True)
 add("voyage/fold-in", "passage_fold-in", True)
@@ -50,7 +51,7 @@ json.dump({"clips": dict(sorted(m.items()))}, open(out, "w"), indent=1)
 print("%d pictures, %d clips mapped" % (len(m), sum(len(v) for v in m.values())))
 if "--convert" in sys.argv or "--convert-all" in sys.argv:
     dest = os.path.join(ROOT, "game/art/video"); os.makedirs(dest, exist_ok=True)
-    want = sorted({c for v in m.values() for c in v}) if "--convert-all" in sys.argv else sys.argv[sys.argv.index("--convert") + 1:]
+    want = sorted({p for v in m.values() for c in v for p in c.split("+")}) if "--convert-all" in sys.argv else [p for c in sys.argv[sys.argv.index("--convert") + 1:] for p in c.split("+")]
     for c in want:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(CLIPS, c + ".mp4"), "-vf", "scale=960:540", "-c:v", "libtheora", "-q:v", "6", "-an", os.path.join(dest, c + ".ogv")], check=True)
     print("converted", len(want))

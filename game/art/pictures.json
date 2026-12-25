@@ -5202,5 +5202,16 @@
   "shift": 3,
   "prompt": "Hyper realistic render of a heavy armoured space warship in side view, a long wedge-shaped slab of dark grey armour plates with flat faces and sharp angles, rows of recessed gun bays and glowing blue engine nozzles at the rear, no masts, no funnels, no deck, no water, centred on a pure plain black background, nothing else in the frame, sharp focus, no text, no lettering, no markings.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/hunter-black.webp",
+  "seed": 4701,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a sinister grey-white hunter spaceship alone on a pure black background with no haze, three-quarter view, long blade-like sensor booms spread like feelers, a single pale searchlight cone, the whole ship fully visible and complete, no markings, no weapons visible, no text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

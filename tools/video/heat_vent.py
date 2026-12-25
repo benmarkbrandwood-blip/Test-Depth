@@ -9,7 +9,7 @@ out = sys.argv[1]
 W, H, N = 960, 540, 144
 ship = Image.open(ROOT + "images/ship/cutout-right.png").convert("RGBA")
 ship_full = ship.resize((int(W * 1.0), int(H * 1.0)), Image.LANCZOS)
-VENT = (0.098, 0.30, 0.075, 0.075)         # centre x, y and half-width, half-height, as fractions of the picture
+VENT = (0.160, 0.350, 0.050, 0.045)         # centre x, y and half-width, half-height, as fractions of the picture
 yy, xx = np.mgrid[0:H, 0:W]
 rng = np.random.default_rng(11)
 stars = np.zeros((H, W, 3)); m = rng.random((H, W)) > 0.9975; stars[m] = rng.integers(120, 255, (m.sum(), 1))
@@ -41,17 +41,19 @@ for i in range(N):
     a = np.asarray(sh).astype(float)
     alpha = a[..., 3:4] / 255
     hull = a[..., :3]
-    # the vents: a hot orange wash on the radiator box only, pulsing, with a soft halo
+    # the vents: a hot wash on the radiator box only: one pulse, red rising to white hot and cooling again, with a soft halo
     vx, vy = (VENT[0] - 0.5) * z + 0.5, (VENT[1] - 0.5) * z + 0.5
-    mask = np.clip(1 - np.hypot((xx / W - vx) / (VENT[2] * z), (yy / H - vy) / (VENT[3] * z)), 0, 1) ** 0.6
-    pulse = 0.55 + 0.45 * np.sin(t * 2 * np.pi * 3) ** 2
+    mask = np.clip(1.4 - np.hypot((xx / W - vx) / (VENT[2] * z), (yy / H - vy) / (VENT[3] * z)), 0, 1).clip(0, 1) ** 0.5
+    pulse = np.sin(np.pi * min(1.0, t * 1.05)) ** 1.5          # one pulse: rises, peaks near the middle, cools
     heat = (mask * alpha[..., 0])[..., None]
     lum = hull.mean(-1, keepdims=True) / 255
-    hot = np.array([255, 120, 25]) * (0.35 + 1.1 * lum)
+    white = pulse ** 1.4
+    colour = np.array([210, 25, 8]) * (1 - white) + np.array([255, 245, 225]) * white     # red to white hot
+    hot = colour * (0.55 + 0.7 * lum)
     hull = hull * (1 - heat * pulse * 0.85) + hot * heat * pulse * 0.85
     halo = np.asarray(Image.fromarray(np.clip(mask * 255 * pulse, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))).astype(float) / 255
     f = f * (1 - alpha) + hull * alpha
-    f += halo[..., None] * np.array([255, 110, 30]) * 0.55
+    f += halo[..., None] * (np.array([230, 40, 12]) * (1 - pulse) + np.array([255, 190, 120]) * pulse) * 0.5
     f = np.clip(f + rng.normal(0, 1.5, f.shape), 0, 255)
     proc.stdin.write(f.astype(np.uint8).tobytes())
 proc.stdin.close(); proc.wait()

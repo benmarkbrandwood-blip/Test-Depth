@@ -74,7 +74,7 @@ static func clips_for(art_name: String) -> Array:
 	load_all()
 	var found: Array = []
 	for name in _map.get(art_name, []):
-		if ResourceLoader.exists(FOLDER + name + ".ogv"):
+		if Array(name.split("+")).all(func(part): return ResourceLoader.exists(FOLDER + part + ".ogv")):       # "a+b": a, then b
 			found.append(name)
 	return found
 

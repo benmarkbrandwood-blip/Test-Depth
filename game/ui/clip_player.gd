@@ -4,15 +4,17 @@ extends VideoStreamPlayer
 const Clips = preload("clips.gd")
 
 
-var clip := ""
+var clip := ""                  # one clip, or several joined by "+", played one after the other
+var parts: Array = []
 var state := "waiting"          # waiting, playing, done, away (finished and out of view)
 
 func _ready() -> void:
-	stream = load(Clips.FOLDER + clip + ".ogv")
+	parts = Array(clip.split("+"))
+	stream = load(Clips.FOLDER + parts.pop_front() + ".ogv")
 	expand = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: _end())
-	finished.connect(_end)
+	finished.connect(_next)
 	visible = false
 	name = "Clip"
 
@@ -36,6 +38,8 @@ func _process(_delta: float) -> void:
 				Clips.current = self
 				state = "playing"
 				visible = true
+				for part in clip.split("+"):
+					Clips.seen[part] = true
 				Clips.seen[clip] = true
 				Clips.save_settings()
 				play()
@@ -45,6 +49,14 @@ func _process(_delta: float) -> void:
 		"away":
 			if shown and Clips.replay and Clips.current == null:
 				state = "waiting"
+
+func _next() -> void:
+	if state == "playing" and not parts.is_empty():
+		stream = load(Clips.FOLDER + parts.pop_front() + ".ogv")
+		play()
+	else:
+		_end()
+
 
 func _end() -> void:
 	if state != "playing":
