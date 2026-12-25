@@ -116,3 +116,12 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - **Ambient loops: no boomerang** (people walk backward). See the ambient loop entry.
 - **Ship passes:** a freighter must not look like one hull; draw a string of crates towed by tugs.
 - **Fallback for places the model cannot track:** `tools/video/zoom_still.sh picture out.mp4 [end_zoom] [frames]` makes a slow push-in on the still with ffmpeg (no video model, so nothing warps). Envoy (a floating city of many thin spires) warped twice with the model, even with a plain zoom; the programmatic push-in is clean. Use it for spire-heavy or soft-ground places; accept the loss of parallax.
+
+### 8d. More findings, 2026-12-25 (third pass)
+
+- **Nothing can arrive part way through a clip.** The model only links the keys it is given; it cannot predict what comes before or after them. A thing that enters the frame during the clip (a ship, a building, a crowd edge) gets mangled (Cantor's left side; Rime's building earlier). Everything in the clip must already be in the first key.
+- **A planet changes face in a second if it is the thing the camera works on.** Buoy's planet spun very fast and Glimmer's planet changed its whole face. When a planet is in shot, do not use the model: push in or pan on the station with `zoom_still.sh` (cx, cy lean the push toward the station).
+- **A cylinder or ring with fine detail breaks up** (Fathom's central module). Zoom in only, programmatic.
+- **Empty rooms: do not just show a static screen, and do not ask the model to invent people.** Cargo grew a ghost. Use `tools/video/lights_on.sh`: dim red emergency light, flicker, then normal light fully on (signals, cargo, mess, bunks, captain, rec, keel, and the four modern rooms). Control and chart keep their model loops (screens and hologram move).
+- **Choosing the method by place:** model glide for ground and station scenes with clear flat planes (most arrivals); `zoom_still.sh` for spires, soft ground, planets in shot, detailed cylinders, rings; `lights_on.sh` for empty rooms.
+
