@@ -172,6 +172,7 @@ if sys.argv[1] == "speakers":
         print("made", out, flush=True)
 
 # ---- the 17 job pictures (J): arrival method (glide away, reversed); the push-in variants are made by zoom_all.sh things
+PROGRAMMATIC_JOBS = {"job-j02": "right", "job-j114": "in", "job-j123": "left"}   # model morphs these; tools/video/pan_still.sh instead
 JOBOVR = {  # operator review: the forward clip pans (it is reversed, so the finished clip pans the other way)
     "job-j02": "The camera pans a little, slowly and steadily to the left, no zoom, no rotation, nothing changes shape, every object stays fixed and sharp, rigid, steady smooth motion",
     "job-j03": "The camera pans a little, slowly and steadily to the right, no zoom, no rotation, nothing changes shape, every object stays fixed and sharp, rigid, steady smooth motion",
@@ -181,7 +182,7 @@ if sys.argv[1] == "jobs":
     for pic in sorted(glob.glob("%s/images/things/job-j*.webp" % ROOT)):
         name = os.path.basename(pic)[:-5]
         out = "%s/%s.mp4" % (OUT, name.replace("job-", "job_"))
-        if os.path.exists(out):
+        if os.path.exists(out) or name in PROGRAMMATIC_JOBS:
             continue
         raw = out.replace(".mp4", "_fwd.mp4")
         render(pic, "%s/%s.png" % (KEYS, name), raw, 73, JOBOVR.get(name, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame"))

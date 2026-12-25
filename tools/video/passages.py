@@ -5,6 +5,7 @@ Usage: passages.py MODE OUT.mp4 [picture]
   snare    C5 snare: a ring of light closes in on the ship.                                              (default images/things/prey-raider.webp)
   grapple  C7 raider grapple: two cables reach from the raider out to the player's ship and go taut.    (default images/things/prey-raider.webp)
   blockade C9 blockade: warships arrive in flashes in a ring round a world and settle.                  (ten copies of images/things/warship.webp over images/mood/haldmark-world.webp)
+  berth    A6 the ship settles into its berth: it comes in through the hangar opening and stops, work lamps warm.   (images/places/dock.webp, images/ship/cutout-front.png)
   lanes    C10 lanes open: a wave of light runs across the lane map, lighting it up.                     (default images/events/lanes-open.webp)"""
 import subprocess, sys
 import numpy as np
@@ -13,7 +14,7 @@ W, H, N = 960, 540, 120
 ROOT = __file__.rsplit("/tools/", 1)[0] + "/"
 mode, out = sys.argv[1], sys.argv[2]
 DEF = {"scan": "images/events/scanner-room.webp", "snare": "images/things/prey-raider.webp", "grapple": "images/things/prey-raider.webp",
-       "blockade": "images/mood/haldmark-world.webp", "lanes": "images/events/lanes-open.webp"}
+       "blockade": "images/mood/haldmark-world.webp", "lanes": "images/events/lanes-open.webp", "berth": "images/places/dock.webp"}
 pic = sys.argv[3] if len(sys.argv) > 3 else ROOT + DEF[mode]
 bg = np.asarray(Image.open(pic).convert("RGB").resize((int(W * 1.12), int(H * 1.12)), Image.LANCZOS)).astype(float)
 yy, xx = np.mgrid[0:H, 0:W]
@@ -48,6 +49,9 @@ if mode == "blockade":
     sprite = sprite.crop(sprite.getbbox())
     rng = np.random.default_rng(9)
     spots = [(0.60 + 0.34 * np.cos(a), 0.50 + 0.38 * np.sin(a), 0.05 + 0.5 * i / 14, 0.09 + 0.03 * (np.sin(a) > 0)) for i, a in enumerate(np.linspace(-0.4, 5.9, 14))]
+if mode == "berth":
+    fs = Image.open(ROOT + "images/ship/cutout-front.png").convert("RGBA")
+    fs = fs.crop(fs.getbbox())
 proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", "24", "-i", "-",
                          "-c:v", "libx264", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 for i in range(N):
@@ -79,6 +83,21 @@ for i in range(N):
         pos = -0.2 + 1.4 * t
         band = np.exp(-((xx / W - pos) / 0.12) ** 2)
         f = f * (0.55 + 0.45 * np.clip((pos - xx / W) * 6 + 0.5, 0, 1)[..., None]) + (np.array([255, 190, 90]) * (band * 0.45)[..., None])
+    elif mode == "berth":
+        f = crop(t, 0.5, 0.5, 1.0, 1.04)
+        e = 1 - (1 - min(1, t / 0.85)) ** 2.2                    # slows to a stop
+        cx, cy = 0.60 - 0.12 * e, 0.47 + 0.15 * e
+        size = int(W * (0.07 + 0.25 * e))
+        sp = fs.resize((size, int(size * fs.height / fs.width)), Image.LANCZOS)
+        arr = np.asarray(sp).astype(float)
+        sh = np.clip(1 - np.hypot((xx - cx * W) / (size * 0.7), (yy - (cy * H + size * 0.55)) / (size * 0.12)), 0, 1)
+        f = f * (1 - 0.55 * (sh * e)[..., None])                 # its shadow on the floor
+        x0, y0 = int(cx * W - arr.shape[1] / 2), int(cy * H - arr.shape[0] / 2)
+        x1, y1, x2, y2 = max(0, x0), max(0, y0), min(W, x0 + arr.shape[1]), min(H, y0 + arr.shape[0])
+        if x2 > x1 and y2 > y1:
+            al = arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, 3:4] / 255
+            f[y1:y2, x1:x2] = f[y1:y2, x1:x2] * (1 - al) + arr[y1 - y0:y2 - y0, x1 - x0:x2 - x0, :3] * al
+        f = glow(f, cx, cy + 0.12, 300, (255, 170, 80), 0.16 * e)
     else:   # blockade
         f = crop(t, 0.5, 0.5, 1.0, 1.04)
         for (px, py, t0, sz) in spots:
