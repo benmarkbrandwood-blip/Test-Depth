@@ -170,6 +170,19 @@ if sys.argv[1] == "speakers":
                         "--steps", "40", "--seed", "3", "--out", out, "--prompt",
                         "Static tripod shot, the camera does not move. The person stands still and breathes slowly, blinks, and makes a very small movement of the head and hands. The background and clothes stay fixed and sharp."], check=True)
         print("made", out, flush=True)
+
+# ---- the 17 job pictures (J): arrival method (glide away, reversed); the push-in variants are made by zoom_all.sh things
+if sys.argv[1] == "jobs":
+    import glob
+    for pic in sorted(glob.glob("%s/images/things/job-j*.webp" % ROOT)):
+        name = os.path.basename(pic)[:-5]
+        out = "%s/%s.mp4" % (OUT, name.replace("job-", "job_"))
+        if os.path.exists(out):
+            continue
+        raw = out.replace(".mp4", "_fwd.mp4")
+        render(pic, "%s/%s.png" % (KEYS, name), raw, 73, "The camera glides slowly back from the scene, it does not rotate and does not change shape, every detail stays fixed and sharp, rigid, steady smooth motion, nothing new enters the frame")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "reverse", out], check=True)
+        print("made", out, flush=True)
 if sys.argv[1] == "ships":
     for name, what in SHIPS.items():
         out = "%s/ship_%s.mp4" % (OUT, name)
