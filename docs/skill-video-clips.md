@@ -104,3 +104,14 @@ The video model tracks a scene by **clear flat planes and distinct separate obje
 
 ## 10. Licence and credits
 Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs may be used commercially; licence text: `ltx-video-2b-v0.9.5.license.txt` in the model's repository). Text encoder: Google T5-XXL (Apache 2.0). **Both go in `game/data/credits.json` before any clip ships**; the operator reads and confirms the licence. No text in the game says how clips are made.
+
+### 8c. Review findings, 2026-12-25 (second pass)
+
+- **Orbiting places must look small and far from the world.** Buoy, Fathom and Seedvault were drawn low over a planet or ocean, so the station looked half the size of the world. Redrawn as a flat platform floating alone in black space with the planet small and far in the lower left corner. Sill is the model: clearly in orbit.
+- **No sea-looking surfaces under a station.** Fathom stood on what looked like water; an orbital station is never drawn over a sea.
+- **Ringed planets wobble.** A ring seen at an angle crosses in front of and behind the planet and warps in video (Dune). Draw a ringless banded planet, or the ring exactly edge-on.
+- **Dunes and other soft ground must not be panned.** The sand shifts and swims. Use a straight zoom only (Dune).
+- **A regular ring station (Quad) pulls in on some segments and out on others** when the camera glides. Use one uniform zoom and say that every part moves together (Quad, Envoy).
+- **The main building must stay in frame the whole clip.** Rime warped when the building entered the frame during the glide. Use a zoom that keeps it centred.
+- **Ambient loops: no boomerang** (people walk backward). See the ambient loop entry.
+- **Ship passes:** a freighter must not look like one hull; draw a string of crates towed by tugs.

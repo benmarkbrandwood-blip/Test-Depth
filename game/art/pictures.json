@@ -2593,17 +2593,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/seedvault.webp",
-  "seed": 2114,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a research station: a ring of cold laboratory modules and glass greenhouse cylinders full of green plants, antenna masts, a small orange star behind it, clean white and green, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/umbra.webp",
   "seed": 2115,
   "width": 1536,
@@ -2637,17 +2626,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/places/dune.webp",
-  "seed": 2118,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a desert mining moon in orbit of a giant planet: pale sand-coloured dunes and a stark camp of tents and containers with ore haulers, a ringed gas giant filling the sky, sand and amber, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/places/rigg.webp",
   "seed": 2119,
   "width": 1536,
@@ -2678,28 +2656,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, an elixir den habitat: a cluster of sealed blue spheres, some with neon-green glow and curtained windows, tucked beneath a big ocean planet, mysterious and dim, deep blue and green, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/buoy.webp",
-  "seed": 2123,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a waystation: a small round beacon station with a ring of blinking lamps and a single dock, over the clouds of an ocean planet, quiet and simple, teal and white, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/places/fathom.webp",
-  "seed": 2122,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a marine laboratory station: a ring of glass tanks full of blue-green water and sea plants joined to a white research module, above an ocean world, aqua and white, the ocean empty of any vessel or craft, placed on the right half of the frame, open black starfield on the left, no boats, no sea, no people, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -4347,6 +4303,50 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
+  "file": "images/places/buoy.webp",
+  "seed": 4301,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a small waystation floating alone in space: a flat circular steel platform with a tall white beacon mast ringed with blinking lamps and a single docking arm, thrusters under the platform, black space all around, a small blue and white cloudy planet far away in the lower left corner, the planet looks much larger than the station and very distant, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/fathom.webp",
+  "seed": 4302,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of an orbital research station floating alone in space: a wide flat ring of glass tanks full of blue-green water and plants joined to a white research module with antennas, thrusters under it, black space all around, a large blue ocean planet far away in the lower left corner, the station is tiny compared with the distant planet, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/seedvault.webp",
+  "seed": 4303,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a seed vault research station floating alone in space: a flat circular steel platform carrying a ring of glass greenhouse domes full of green plants and white laboratory modules with antenna masts, thrusters under the platform, black space all around, a small orange star in the upper left, a pale planet far away in the lower left corner, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/places/dune.webp",
+  "seed": 4305,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of a desert mining moon: flat pale sand plain with smooth low dunes, a camp of white pressurised modules under low glass domes with two ore haulers beside it, a large banded gas giant planet with no rings filling the sky, sharp focus, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
   "file": "images/ship-at/haven.webp",
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/haven.webp",
@@ -4581,9 +4581,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/seedvault.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 340,
-  "left": 40,
-  "top": 260,
+  "width": 300,
+  "left": 1150,
+  "top": 60,
   "brightness": 100
  },
  {
@@ -4801,9 +4801,9 @@
   "tool": "tools/pictures/ship_at.py (ImageMagick)",
   "background": "images/places/dune.webp",
   "ship": "images/ship/cutout-right.png",
-  "width": 290,
-  "left": 20,
-  "top": 380,
+  "width": 260,
+  "left": 40,
+  "top": 70,
   "brightness": 100
  },
  {

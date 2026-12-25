@@ -21,6 +21,13 @@ def picture(pid):
 
 
 OVERRIDE = {  # per place: bodies without planes get a slow zoom and a small shift, never a rotation or a pan
+    "quad": "The camera very slowly and steadily zooms out from the station, no pan, no rotation, one uniform zoom, every part of the station moves together, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "envoy": "The camera very slowly and steadily zooms out from the white domed city, no pan, no rotation, one uniform zoom, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "dune": "The camera very slowly and steadily zooms out from the desert camp and the planet in the sky, no pan, no rotation, the dunes stay fixed on the ground, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "rime": "The camera very slowly and steadily zooms out from the white dome on the ice with the planet behind it, no pan, no rotation, the dome stays in the frame and in the same place the whole time, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "fathom": "The camera very slowly and steadily zooms out from the round glass station, no pan, no rotation, the station and its ring stay level, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "seedvault": "The camera very slowly and steadily zooms out from the round greenhouse station, no pan, no rotation, the platform stays level, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
+    "buoy": "The camera very slowly and steadily zooms out from the beacon station, no pan, no rotation, the tower stays upright, nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving",
     "gutter": "The camera very slowly zooms in on the lumpy asteroid with a small slow shift, no pan, no rotation, the rock does not change shape, every ledge and cliff stays fixed and sharp, rigid, steady smooth motion",
 }
 
