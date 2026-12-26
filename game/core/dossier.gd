@@ -2,11 +2,16 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Career = preload("career.gd")
 
 
 # The liaison's brief waits to be taken: the spy chapter is closed and some days have gone.
 static func offered(game) -> bool:
-	return game.dossier.is_empty() and not game.chapter.is_empty() and game.ending.is_empty() and game.day() >= game.chapter.day + game.data.dossier.after_days
+	if not game.dossier.is_empty() or game.chapter.is_empty() or not game.ending.is_empty():
+		return false
+	if Career.quick:
+		return game.day() >= game.chapter.day + game.data.dossier.after_days
+	return not game.career.is_empty() and game.day() >= game.career.get("day", -100) + game.data.rules.pace.after_career
 
 
 static func take(game) -> String:

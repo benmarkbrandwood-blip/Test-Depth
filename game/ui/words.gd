@@ -314,6 +314,8 @@ static func action(game, a: Dictionary) -> String:
 			return "Tell Brandt about %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
 			return data.dossier.ways[a.way].label % data.dossier.leaders[Dossier.here(game)].name + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
+		"embed":
+			return "Settle in for %d days" % a.days
 		"take_career":
 			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":

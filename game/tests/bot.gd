@@ -26,6 +26,7 @@ var seen_pick := Rng.new()
 
 func _init() -> void:
 	data.load_from("res://data")
+	load("res://core/career.gd").quick = true
 	data.rules.start_adrift = false          # begin docked, as the tests do
 	var from := 1
 	var count := 100

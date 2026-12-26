@@ -57,6 +57,7 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
+	load("res://core/career.gd").quick = true         # the older tests play the story without the days of settling in
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
@@ -95,6 +96,7 @@ func _init() -> void:
 		test_dossier()
 		test_dossier_sources()
 		test_conduct_close()
+		test_pace()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -2901,6 +2903,46 @@ func test_conduct_close() -> void:
 	other.events = [{"kind": "captured"}]
 	Dossier.settle(other)
 	check(other.dossier.seen[-1].leader == "vant", "proof goes first to a leader who has some")
+
+
+func test_pace() -> void:
+	var Career = load("res://core/career.gd")
+	var Dossier = load("res://core/dossier.gd")
+	var Waking = load("res://core/waking.gd")
+	Career.quick = false
+	var game = fresh()
+	game.chapter = _closed()
+	game.chapter.day = 1
+	check(Career.embed_pending(game) and not Career.offered(game), "after the spy, Brandt asks how long to settle in, and no offer yet")
+	check(game.legal_actions().has({"type": "embed", "days": 7}) and game.legal_actions().has({"type": "embed", "days": 14}) and not game.legal_actions().any(func(a): return a.type == "take_career"), "seven days or fourteen")
+	check(game.apply({"type": "embed", "days": 10}) != "", "no other number")
+	check(game.apply({"type": "embed", "days": 7}) == "" and not Career.embed_pending(game) and game.apply({"type": "embed", "days": 7}) != "", "asked once")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and back.game.chapter.embed == 7, "the choice is kept in a save: " + back.error)
+	check(not Career.offered(game), "the offer waits for the days")
+	game.watch += 6 * game.WATCHES_PER_DAY
+	check(not Career.offered(game), "six days is not enough")
+	game.watch += 2 * game.WATCHES_PER_DAY
+	check(Career.offered(game), "seven days settles in")
+	check(not Dossier.offered(game), "no brief before a career")
+	game.watch += 30 * game.WATCHES_PER_DAY
+	check(not Dossier.offered(game), "however long, the brief waits for the career")
+	check(game.apply({"type": "take_career", "career": "freelance"}) == "" and game.career.day == game.day(), "a career, with its day noted")
+	check(not Dossier.offered(game), "and a week after it, not before")
+	game.watch += 6 * game.WATCHES_PER_DAY
+	check(not Dossier.offered(game), "six days after")
+	game.watch += 1 * game.WATCHES_PER_DAY
+	check(Dossier.offered(game), "seven days after the career, the brief")
+	Career.quick = true
+	var quick = fresh()
+	quick.chapter = _closed()
+	quick.chapter.day = 1
+	check(not Career.embed_pending(quick) and Career.offered(quick), "the quick storyline asks nothing and offers the career at once")
+	quick.watch = (data.dossier.after_days + 1) * quick.WATCHES_PER_DAY
+	check(Dossier.offered(quick), "and the brief comes the old way, on its days from the end of the case")
+	var test = load("res://core/test_game.gd").build(data, 5)
+	var saved = Save.from_text(Save.to_text(test), data)
+	check(saved.error == "" and Waking.begun(saved.game) and saved.game.career.id == "freelance" and saved.game.dossier.has("closed"), "the test game is aware, with the career and the file done, and it saves: " + saved.error)
 
 
 func test_waking() -> void:

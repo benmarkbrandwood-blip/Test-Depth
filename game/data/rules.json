@@ -377,5 +377,12 @@
    "text": "A dispenser with a proper feed, which does not jam."
   }
  },
- "deep_scanner_lost": 15
+ "deep_scanner_lost": 15,
+ "pace": {
+  "embed_days": [
+   7,
+   14
+  ],
+  "after_career": 7
+ }
 }

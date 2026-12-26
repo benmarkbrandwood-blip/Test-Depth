@@ -1101,6 +1101,42 @@ func dock_hand_over() -> void:
 	check(_on_screen(ui, "to be handed over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
 
 
+# The settle-in question on the Dock, the Test Save button, and the quick storyline setting.
+func pace_screens() -> void:
+	var Career = load("res://core/career.gd")
+	Career.quick = false
+	ui.start(6)
+	ui.game.chapter = {"outcome": "test", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Settle in for 7 days", true, false) != null or _on_screen(ui, "Settle in for 7 days"), "Brandt asks how long to settle in, after the spy")
+	check(_on_screen(ui, "Settle in for 14 days") and not _on_screen(ui, "Take up"), "with 7 or 14 days to choose, and no career yet")
+	ui.act({"type": "embed", "days": 14})
+	await process_frame
+	check(not _on_screen(ui, "Settle in for 7 days") and not _on_screen(ui, "Take up"), "the question is asked once, and the offer waits")
+	ui.game.watch += 14 * ui.game.WATCHES_PER_DAY
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "Take up"), "after the days the offer comes")
+	Career.quick = true
+	ui.game = null
+	ui.setup = true
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("QuickStory", true, false) != null, "the Settings page has the quick storyline button")
+	ui.setup = false
+	ui.game = null
+	ui.refresh()
+	await process_frame
+	var button = ui.find_child("TestSave", true, false)
+	check(button != null, "the start page has a Test Save button")
+	button.pressed.emit()
+	await process_frame
+	check(ui.game != null and not ui.game.career.is_empty() and ui.game.dossier.has("closed") and not ui.game.waking.is_empty(), "it starts a game with the spy and career done, the ship awake")
+	check(ui.card and ui.card_kind == "awakening", "at the moment the ship wakes")
+	ui.card = false
+
+
 # A route through the yard pauses there when something is broken, and Carry on goes on.
 func yard_pause() -> void:
 	ui.start(6)
@@ -1589,6 +1625,7 @@ func _init() -> void:
 
 
 func _run() -> void:
+	load("res://core/career.gd").quick = true
 	load("res://core/money.gd").ask = false        # the screens' older tests borrow by themselves; one test turns the question on
 	root.size = Vector2i(1280, 720)
 	ui = load("res://ui/main.tscn").instantiate()
@@ -1598,6 +1635,7 @@ func _run() -> void:
 	ui.save_dir = "user://ui-test-%d" % OS.get_process_id()     # copies may run at once
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
+	load("res://core/career.gd").quick = true      # a game starts the settings from the player's file; the older tests play the story straight through
 	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
 	ui.data.rules.board_fight = 0
 	ui.data.rules.raid_fight = 0
@@ -1786,6 +1824,7 @@ func _run() -> void:
 	await dock_hand_over()
 	await job_hints()
 	await yard_pause()
+	await pace_screens()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

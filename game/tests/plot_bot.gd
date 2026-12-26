@@ -11,6 +11,7 @@ var plain := false       # odd seeds walk into Choir's Vigil in the light
 
 func _init() -> void:
 	data.load_from("res://data")
+	load("res://core/career.gd").quick = true
 	data.rules.start_adrift = false
 	var from := 1
 	var count := 20

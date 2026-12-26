@@ -8,9 +8,32 @@ const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", 
 const POD := {"bounty": "brig", "kidnap": "brig", "tracking": "antenna"}      # what a line of work cannot do without
 
 
+static var quick := false      # the quick storyline setting: no days to settle in before the offer and the brief
+
+
+# Brandt asks how long the Captain wants to settle in, once, after the spy is off the ship.
+static func embed_pending(game) -> bool:
+	return not quick and not game.chapter.is_empty() and not game.chapter.has("embed") and game.ending.is_empty() and game.career.is_empty() \
+		and game.voyage.is_empty() and game.at == "" and game.deciding.is_empty() and game.expedition.is_empty()
+
+
+static func embed(game, days: Variant) -> String:
+	if not embed_pending(game) or not days is int or not days in game.data.rules.pace.embed_days:
+		return "Brandt is asking nothing of the kind"
+	game.chapter["embed"] = days
+	game.chapter["embed_day"] = game.day()
+	game.events.append({"kind": "embed", "days": days})
+	return ""
+
+
+# The days of settling in are over (or were never asked for).
+static func settled(game) -> bool:
+	return quick or (game.chapter.has("embed") and game.day() >= game.chapter.embed_day + game.chapter.embed)
+
+
 static func offered(game) -> bool:
 	return not game.chapter.is_empty() and game.ending.is_empty() and game.career.is_empty() and game.voyage.is_empty() and game.at == "" \
-		and game.deciding.is_empty() and game.expedition.is_empty()
+		and game.deciding.is_empty() and game.expedition.is_empty() and settled(game)
 
 
 # The money given: none at the usual setting or harder, the whole of it at Easy, part for a setting between.
@@ -76,7 +99,7 @@ static func take(game, kind: Variant) -> String:
 		if money == 0:
 			owed += game.data.pods[fitted].cost
 	game.cash += money + lent
-	game.career = {"id": kind, "owed": owed}
+	game.career = {"id": kind, "owed": owed, "day": game.day()}
 	if kind == "relics":      # Command's own files: every site they have talk of
 		for place in game.data.expeditions.kinds.relic.places:
 			if not "relic:" + place in game.heard:

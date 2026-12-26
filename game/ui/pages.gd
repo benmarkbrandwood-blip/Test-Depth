@@ -6,6 +6,7 @@ const Words = preload("words.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
+const Pace = preload("pace.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
@@ -189,6 +190,7 @@ static func start(ui, box: Node) -> void:
 	var auto := _row(box)         # the last five rests, kept by the game itself
 	for n in range(1, ui.AUTOSAVES + 1):
 		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
+	_button(auto, "Test Save", ui.start_test_save).name = "TestSave"
 
 
 const SETTING_NAMES := {"pay": "Job pay", "costs": "Running costs (wages, reactant, docking)", "faults": "How often things break",
@@ -236,6 +238,8 @@ static func settings(ui, box: Node) -> void:
 		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
 	_text(box, "JOB HINTS", true)
 	_button(box, "Say when a job is on the route or just past it: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
+	_text(box, "STORY PACE", true)
+	_button(box, "Quick storyline: " + ("on (no days to settle in; Command's brief comes sooner)" if Career.quick else "off"), func(): Pace.set_quick(not Career.quick); ui.refresh()).name = "QuickStory"
 	_text(box, "CONSOLE SCREEN", true)
 	Crt.load_settings()
 	_button(box, "Console screen: " + ("plain text" if Crt.plain else "old green screen"), func(): Crt.set_plain(not Crt.plain); ui.refresh()).name = "ConsolePlain"
@@ -726,6 +730,17 @@ static func badge(ui, name: String) -> bool:
 
 
 # Command's one suggestion of a line of work, until it is taken.
+static func _embed(ui, page: Node) -> void:
+	var game = ui.game
+	if not Career.embed_pending(game):
+		return
+	_text(page, "Word from Haldmark Command", true)
+	_liaison(ui, page, "face/brandt", ui.data.liaison.embed)
+	var row := _row(page)
+	for days in ui.data.rules.pace.embed_days:
+		_chip(ui, row, Words.action(game, {"type": "embed", "days": days}), {"type": "embed", "days": days})
+
+
 static func _career(ui, page: Node) -> void:
 	var game = ui.game
 	if not Career.offered(game):
@@ -811,13 +826,14 @@ static func _port(ui, page: Node) -> void:
 	_passenger(ui, page)
 	_courier(ui, page)
 	_moons(ui, page)
+	_embed(ui, page)
 	_career(ui, page)
 	_case_pointer(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
 	if Comms.speaker(game) == 0 and Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
 		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
-	elif not Career.offered(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
+	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[liaison_line(game, lines.size())]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():

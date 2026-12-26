@@ -5,6 +5,7 @@ extends Control
 const Rng = preload("res://core/rng.gd")
 const GameData = preload("res://core/game_data.gd")
 const Game = preload("res://core/game.gd")
+const Pace = preload("res://ui/pace.gd")
 const Save = preload("res://core/save.gd")
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
@@ -106,8 +107,22 @@ func _ready() -> void:
 	theme = _look()
 	add_child(model)
 	add_child(sound)
+	Pace.load_settings()
 	if not data.load_from("res://data"):
 		message = "The game data is damaged:\n" + "\n".join(data.errors)
+	refresh()
+
+
+# A game with the spy and the career finished, at the moment the ship becomes aware: for testing the later story.
+func start_test_save() -> void:
+	start(int(seed_text) if seed_text.is_valid_int() else randi())
+	game = load("res://core/test_game.gd").build(data, game.game_seed)
+	_note_play("test save")
+	tab = "Dock"
+	message = "A game with the spy and the career settled. The ship has just woken."
+	if game.events.any(func(e): return e.kind == "waking"):
+		card = true
+		card_kind = "awakening"
 	refresh()
 
 

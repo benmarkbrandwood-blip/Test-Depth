@@ -27,5 +27,10 @@
   "\"Keep your own books straight. A captain in debt is a captain someone else can lead.\"",
   "\"I have read your logs, Captain. They are tidier than you are. That is a compliment, and a warning.\""
  ],
- "every": 6
+ "every": 6,
+ "embed": [
+  "Brandt comes aboard in uniform and does not sit down.",
+  "\"The spy is off your ship, Captain. Before Command asks anything more of you, look about. Learn the ship, take jobs, make the docks used to seeing you. A ship that is known is not looked at twice.\"",
+  "\"How long do you want? A week will do if you are quick. Two will let you settle properly. Then I will come back with Command's offer of a trade to fit your cover.\""
+ ]
 }

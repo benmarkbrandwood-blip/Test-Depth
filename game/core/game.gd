@@ -444,6 +444,9 @@ func _moves() -> Array:
 			out.append({"type": "host_fate", "choice": i})
 	for leader in Dossier.untold(self):
 		out.append({"type": "tell_brandt", "leader": leader})
+	if Career.embed_pending(self):
+		for days in data.rules.pace.embed_days:
+			out.append({"type": "embed", "days": days})
 	for kind in Career.KINDS:
 		if Career.can_take(self, kind):
 			out.append({"type": "take_career", "career": kind})
@@ -660,6 +663,8 @@ func apply(action: Dictionary) -> String:
 			why = Dossier.tell(self, action.get("leader"))
 		"watch_leader":
 			why = Dossier.watch(self, action.get("way"))
+		"embed":
+			why = Career.embed(self, action.get("days"))
 		"take_career":
 			why = Career.take(self, action.get("career"))
 		"report_warrant":
