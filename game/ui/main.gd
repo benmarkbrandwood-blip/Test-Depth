@@ -64,6 +64,7 @@ var setup := false            # the settings page is up
 var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
+var news_picture := ""         # the picture for the news card, when the day's news has one
 var news: Array = []           # what the day brought that must not be missed, told on a card of its own
 var card_kind := "spy"        # which chapter's
 var done: Dictionary = {}     # the job just delivered: its card is up
@@ -236,6 +237,14 @@ func act(action: Dictionary) -> void:
 			if not news.is_empty():
 				card = true
 				card_kind = "news"
+				news_picture = ""
+				for e in game.events:
+					if e.kind == "chord_free":
+						news_picture = "events/wave"
+					elif e.kind == "moon_met":
+						news_picture = "mood/moon-hollow"
+					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":
+						news_picture = "mood/moon-" + String(e.moon)
 		if game.events.any(func(e): return e.kind == "waking"):
 			tab = "Dock"
 		if pictures and had != "":

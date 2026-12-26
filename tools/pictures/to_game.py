@@ -10,6 +10,8 @@ wanted = {"ship": ("images/ship/right.webp", WIDE)}
 for folder in ["systems", "ship-at", "voyage", "rooms", "events", "lockers", "evidence", "things", "intro"]:
     for path in sorted(glob.glob("images/%s/*.webp" % folder, root_dir=ROOT)):
         wanted["%s/%s" % (folder, os.path.basename(path)[:-5])] = (path, WIDE)
+for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:      # the five Moons, shown when each speaks
+    wanted["mood/moon-" + moon] = ("images/mood/moon-%s.webp" % moon, WIDE)
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 FACTIONS = ["brokers", "guild", "consortium", "union", "syndicates", "choir", "haldmark"]
 BARS = ["hall", "city", "den", "cellar", "farm", "transit", "garden", "watch", "cafe"]

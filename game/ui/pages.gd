@@ -1272,6 +1272,8 @@ static func ending(ui, box: Node) -> void:
 static func closed(ui, box: Node) -> void:
 	if ui.card_kind == "news":
 		_text(box, "ON THE DOCK", true)
+		if ui.news_picture != "":
+			_picture(box, ui.news_picture, 220)
 		for line in ui.news:
 			_text(box, line)
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
@@ -1284,6 +1286,7 @@ static func closed(ui, box: Node) -> void:
 		return
 	if ui.card_kind == "waking":
 		_text(box, ui.data.waking.close.title, true)
+		_picture(box, "events/waking", 220)
 		for line in ui.data.waking.close.lines:
 			_text(box, line)
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
@@ -1296,6 +1299,7 @@ static func closed(ui, box: Node) -> void:
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 		return
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
+	_picture(box, "events/brandt-table", 220)
 	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
 	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
@@ -1846,6 +1850,8 @@ static func _waking(ui, page: Node) -> void:
 	if now.is_empty():
 		return
 	_text(page, now.title, true)
+	if now.id == "speaks":
+		_picture(page, "events/ship-mind", 220)
 	if now.id == "command":
 		_liaison(ui, page, "face/brandt-cover", now.lines)
 	else:
@@ -1903,6 +1909,7 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, Moons.current(game, on).ask)
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
+			_picture(page, "mood/moon-" + ready, 220)
 			_chip(ui, _row(page), Words.action(game, {"type": "moon_hand", "moon": ready}), {"type": "moon_hand", "moon": ready})
 		for id in game.moons.met:
 			if game.data.chord.gifts.has(id):
@@ -1933,6 +1940,7 @@ static func _moons(ui, page: Node) -> void:
 		return
 	var now: Dictionary = Moons.stage(game)
 	_text(page, "Hollow: %s" % now.title, true)
+	_picture(page, "mood/moon-hollow", 200)
 	if now.diagram != "none":
 		var view := PhysicsView.new()
 		view.name = "Drawing"

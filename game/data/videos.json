@@ -10,6 +10,9 @@
    "repair_array",
    "still_events_array-patched"
   ],
+  "events/brandt-table": [
+   "story_brandt-table"
+  ],
   "events/captain-log-read": [
    "still_events_captain-log-read"
   ],
@@ -104,6 +107,15 @@
   "events/scanner-room": [
    "passage_scan",
    "still_events_scanner-room"
+  ],
+  "events/ship-mind": [
+   "story_terminal"
+  ],
+  "events/waking": [
+   "story_waking"
+  ],
+  "events/wave": [
+   "story_wave"
   ],
   "evidence/item-graphite": [
    "still_evidence_item-graphite"
@@ -609,6 +621,21 @@
   "lockers/teller": [
    "still_lockers_teller"
   ],
+  "mood/moon-hearth": [
+   "story_moon-hearth"
+  ],
+  "mood/moon-hollow": [
+   "story_moon-hollow"
+  ],
+  "mood/moon-ledger": [
+   "story_moon-ledger"
+  ],
+  "mood/moon-mirror": [
+   "story_moon-mirror"
+  ],
+  "mood/moon-warden": [
+   "story_moon-warden"
+  ],
   "places/bar-cafe": [
    "loop_bar-cafe",
    "still_places_bar-cafe"
@@ -777,6 +804,9 @@
    "room_new-signals",
    "room_signals",
    "still_rooms_signals"
+  ],
+  "ship": [
+   "title_loop"
   ],
   "ship-at/antiphon": [
    "arrive_antiphon+come_antiphon"
