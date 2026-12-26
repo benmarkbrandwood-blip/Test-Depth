@@ -102,6 +102,7 @@ func _init() -> void:
 		test_storylets()
 		test_board_party()
 		test_deck()
+		test_trial_ways()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -3072,6 +3073,34 @@ func test_deck() -> void:
 		game.apply({"type": "strike"})
 		guard += 1
 	check(game.deciding.is_empty() and game.job.is_empty() and game.events.any(func(e): return e.kind == "deck_end"), "striking blind always ends")
+
+
+# A career that never fights can still finish the trials: a trail walked or a cipher read counts where a following or a boarding does.
+func test_trial_ways() -> void:
+	var Moons = load("res://core/moons.gd")
+	var game = fresh()
+	game.moons = {"met": ["hollow"], "heard": ["hollow"], "talk": {}}
+	check(Moons.active(game) == "mirror", "Mirror's trial is the one being worked")
+	game.events = [{"kind": "deck_end", "won": false, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
+	Moons.note(game)
+	check(Moons.proof(game, "mirror") == 0, "a lost trail, or a cipher out of turn, counts for nothing")
+	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}]
+	Moons.note(game)
+	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1, "a trail walked to its end is a courier followed")
+	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
+	Moons.note(game)
+	check(Moons.proof(game, "mirror") == 2, "now only a cipher counts")
+	for n in 2:
+		game.events = [{"kind": "deck_end", "won": true, "job": "j214", "type": "decrypt"}]
+		Moons.note(game)
+	check(Moons.complete(game, "mirror"), "three messages read finish Mirror's trial without a fight")
+	for id in ["mirror", "hearth", "ledger"]:
+		var ways: int = 0
+		for stage in data.moons.trials[id].stages:
+			ways += stage.get("also", []).size()
+		check(ways >= 1, "%s has a way that asks no fighting" % id)
+	for kind in ["shadow", "decrypt"]:
+		check(data.jobs.values().filter(func(j): return j.type == kind).size() >= 3, "enough %s jobs are on offer" % kind)
 
 
 func test_pace() -> void:

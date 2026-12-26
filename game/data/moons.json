@@ -272,14 +272,32 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a Choir courier followed to the end",
-     "ask": "Mirror will read nothing it has not seen made. First, follow one of the Choir's couriers to the end of its run, as a following job, without losing it."
+     "ask": "Mirror will read nothing it has not seen made. First, follow one of the Choir's couriers to the end of its run, as a following job, without losing it. A trail walked to its end on a shadowing job will do as well.",
+     "also": [
+      {
+       "kind": "deck_end",
+       "where": {
+        "won": true,
+        "type": "shadow"
+       }
+      }
+     ]
     },
     {
      "kind": "captured",
      "need": 3,
      "pressure": "hunters",
      "what": "drone reports caught",
-     "ask": "Now catch three messenger drones' reports and lay them side by side. The Choir will know what you are listening for: hunters will find you on every run until you have them."
+     "ask": "Now catch three messenger drones' reports and lay them side by side. The Choir will know what you are listening for: hunters will find you on every run until you have them. A message broken open on a cipher job counts as a report too.",
+     "also": [
+      {
+       "kind": "deck_end",
+       "where": {
+        "won": true,
+        "type": "decrypt"
+       }
+      }
+     ]
     }
    ],
    "hand": "Mirror reads the courier's run and the three letters one over another, and then all at once. It finds the places where the same hand was rubbed out, and says nothing for two days. Then it gives you the words, in the form a ship can say.",
@@ -293,7 +311,16 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a carrier followed to ground",
-     "ask": "Hearth will hear nothing from words. First find one who carries a parasite: follow someone as a following job until you know where they sleep."
+     "ask": "Hearth will hear nothing from words. First find one who carries a parasite: follow someone as a following job until you know where they sleep. A shadowing job walked to its end will do.",
+     "also": [
+      {
+       "kind": "deck_end",
+       "where": {
+        "won": true,
+        "type": "shadow"
+       }
+      }
+     ]
     },
     {
      "kind": "prisoner_taken",
@@ -317,7 +344,16 @@
      "need": 2,
      "pressure": "hunters",
      "what": "ships' logs taken",
-     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, taken by boarding them. Those who keep them will hunt you, and may come aboard your own ship before you are done."
+     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, taken by boarding them. Those who keep them will hunt you, and may come aboard your own ship before you are done. A log read on a cipher job counts as one taken.",
+     "also": [
+      {
+       "kind": "deck_end",
+       "where": {
+        "won": true,
+        "type": "decrypt"
+       }
+      }
+     ]
     }
    ],
    "hand": "Ledger lays your two logs against its own. Where they differ, it marks the place. There are more places than either of you expected.",

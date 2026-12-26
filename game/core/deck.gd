@@ -109,6 +109,6 @@ static func _check(game) -> void:
 	else:
 		Money.pay(game, entry.deck.fail_cost)
 		game.change_standing(entry.deck.standing_fail, true)
-	game.events.append({"kind": "deck_end", "won": won, "job": entry.id})
+	game.events.append({"kind": "deck_end", "won": won, "job": entry.id, "type": entry.type})
 	game.job = {}
 	game.deciding = {}

@@ -103,7 +103,15 @@ static func note(game) -> void:
 			game.events.append({"kind": "moon_stage", "moon": id, "stage": stage_of(game, id)})
 
 
+# A stage's evidence is its own kind of event, or any of its `also` kinds (a way that asks no fighting: a cipher read or a trail walked).
 static func _counts(game, t: Dictionary, e: Dictionary) -> bool:
+	for way in [t] + t.get("also", []):
+		if _way(game, way, e):
+			return true
+	return false
+
+
+static func _way(game, t: Dictionary, e: Dictionary) -> bool:
 	if e.kind != t.kind:
 		return false
 	for key in t.get("where", {}):

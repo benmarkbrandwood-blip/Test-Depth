@@ -7,13 +7,13 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 ## Work order
 - **FT1. E8: jobs as storylets (built 2026-12-26).** Crew-gated options (one chip per crew member present) and a heat and fuel profile for every job. Plan: `docs/plan-g47-e8-storylets.md`. See `docs/plan-g15-expansion.md` (E8).
 - **FT2. E9: minigames folded into the scene engine (built 2026-12-26: `docs/plan-g48-e9-deck.md`).** Also sets the boarding headcount by the boarded ship's size (all aboard for a freighter or transport, a limit for a pinnace or smaller). See `docs/plan-g15-expansion.md` (E9).
-- **FT3. Choir chains for the other careers.** A couple of other chains beyond Command's errand to Cantor, so that a player who took a different career (jobber, botanist, trader, hunter and so on) still ends up in the right place to finish the game. Needs a short plan first.
+- **FT3. Choir chains for the other careers (built 2026-12-26 as ways round the fighting).** The Cantor errand turned out to be optional lore (nothing depends on it); what could strand a career was the Moon trials. A trail walked (shadowing job) now counts for the following stages of Mirror and Hearth, and a cipher read (decryption job) for Mirror's drone reports and Ledger's logs (`also` in `moons.json`; `test_trial_ways`). Hearth's second stage still needs a prisoner (a brig and a fight, which hired mercenaries can supply), and Warden's relics need an expedition. Original text: A couple of other chains beyond Command's errand to Cantor, so that a player who took a different career (jobber, botanist, trader, hunter and so on) still ends up in the right place to finish the game. Needs a short plan first.
 
 ## Story
 - **FT4.** A Choir chain beyond Command's errand to Cantor (the same item as FT3, for the main story line).
 - **FT5.** Attention effects after chapter 6. The wave is the last point where Attention does anything.
 - **FT6.** Pictures for the seven worlds.
-- **FT7.** `CLAUDE.md` is out of date: it says the ship's consent and the five other endings are not built, but they are (`game/core/chord.gd`). Correct that line.
+- **FT7 (done 2026-12-26).** `CLAUDE.md` was out of date: it says the ship's consent and the five other endings are not built, but they are (`game/core/chord.gd`). Correct that line.
 
 ## Small items (from `docs/todo-next-session.md`, written 2026-12-17; not yet checked for what is still open)
 - **FT8.** A botanist bot and a balance run of botanist against jobber games.
