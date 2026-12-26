@@ -2085,6 +2085,8 @@ static func _moons(ui, page: Node) -> void:
 		for p in game.data.chord.order:
 			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
 		if Chord.here(game) != "":
+			if ResourceLoader.exists("res://art/pic/events/release-%s.webp" % Chord.here(game)):
+				_picture(page, "events/release-" + Chord.here(game), 220)
 			if Chord.can_choose(game):
 				_text(page, game.data.chord.last.title, true)
 				for line in game.data.chord.last.lines:

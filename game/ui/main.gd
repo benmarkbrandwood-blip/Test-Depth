@@ -290,6 +290,8 @@ func act(action: Dictionary) -> void:
 					if e.kind == "chord_free":
 						news_picture = "events/wave"
 						wave_reel = true
+					elif e.kind == "chord_released" and ResourceLoader.exists("res://art/pic/events/release-%s.webp" % e.world):
+						news_picture = "events/release-" + String(e.world)
 					elif e.kind == "moon_met":
 						news_picture = "mood/moon-hollow"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":

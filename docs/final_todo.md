@@ -12,7 +12,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 ## Story
 - **FT4.** A Choir chain beyond Command's errand to Cantor (the same item as FT3, for the main story line).
 - **FT5 (built 2026-12-27: `docs/plan-g49-after-the-wave.md`).** Attention effects after chapter 6. The wave is the last point where Attention does anything.
-- **FT6.** Pictures for the seven worlds.
+- **FT6 (built 2026-12-27).** Pictures for the seven worlds: `images/events/release-<port>.webp` (the world with the harmonic's blue rings), shown on the release news card and on the Ship page while at the world. 10 runs (seven, plus three redraws; Slipway came out as a wet-navy battleship and was redrawn). Tarn and Verge are acceptable, not great.
 - **FT7 (done 2026-12-26).** `CLAUDE.md` was out of date: it says the ship's consent and the five other endings are not built, but they are (`game/core/chord.gd`). Correct that line.
 
 ## Small items (from `docs/todo-next-session.md`, written 2026-12-17; not yet checked for what is still open)

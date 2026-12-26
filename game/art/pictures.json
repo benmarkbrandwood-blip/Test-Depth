@@ -5578,5 +5578,82 @@
   "shift": 3,
   "prompt": "Cinematic dark photograph, medium shot from the waist up of an upright humanoid being in a plain dark uniform with no badges, no patches and no insignia, standing in a dim spaceship room facing the viewer, the head is a long alligator snout with scaled dark green-grey skin and glowing amber slit-pupil eyes, jaw slightly open as if speaking, shoulders and chest and arms visible, deep shadows, no text, no lettering, no weapons.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-kilnholm.webp",
+  "seed": 7101,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a dark rust-brown industrial foundry planet seen from orbit, glowing orange furnaces on its night side, faint pale blue concentric rings of light spreading outward across the whole globe and the starfield like ripples, a calm harmonic wave passing through, open starfield above, muted colours, no spacecraft, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-slipway.webp",
+  "seed": 7112,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, an orbital dock station of grey angular armoured modules and floodlit gantries above a dark planet, sleek wedge-shaped spaceships docked in rows, faint pale blue concentric rings of light spreading outward across the station and the starfield like ripples, a calm harmonic wave passing through, muted slate colours, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-tarn.webp",
+  "seed": 7103,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a cold pale planet of frozen ice-covered lakes seen from orbit, white and steel-blue surface with dark cracks, faint pale blue concentric rings of light spreading outward across the whole globe and the starfield like ripples, a calm harmonic wave passing through, open starfield, muted colours, no spacecraft, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-tally.webp",
+  "seed": 7104,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a tidy orderly counting-house world seen from orbit, a planet covered in regular grids of lit streets and ranked pale towers in perfect rows, faint pale blue concentric rings of light spreading outward across the globe and the starfield like ripples, a calm harmonic wave passing through, muted gold and slate colours, no spacecraft, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-farside.webp",
+  "seed": 7105,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a lonely dark far-rim world seen from orbit, a barren grey planet with almost no lights, very far from any star, faint pale blue concentric rings of light spreading outward across the globe and the deep starfield like ripples, a calm harmonic wave passing through, deep shadow, muted colours, no spacecraft, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-verge.webp",
+  "seed": 7106,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a green garden world seen from orbit, forests and meadows in swirling patterns, soft white cloud, faint pale blue concentric rings of light spreading outward across the globe and the starfield like ripples, a calm harmonic wave passing through, muted green and blue colours, no spacecraft, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-tether.webp",
+  "seed": 7107,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a scatter of old metal hulks hanging in space joined by long taut cables, a few dim lit windows, faint pale blue concentric rings of light spreading outward across the hulks and the starfield like ripples, the cables seeming to hum, a calm harmonic wave passing through, muted rust and slate colours, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
