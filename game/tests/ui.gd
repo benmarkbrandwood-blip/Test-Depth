@@ -1166,6 +1166,33 @@ func reel_screens() -> void:
 	ui.reel_at = 0
 
 
+# The wave: its card leads on into the whole reel and the win scene, then play goes on.
+func wave_reel_screens() -> void:
+	ui.start(6)
+	var game = ui.game
+	game.passenger = {"asked": 1, "id": "vant", "done": 5}
+	game.moons = {"met": ["hollow", "hearth", "ledger", "warden", "mirror"], "heard": ["hollow"], "talk": {}, "chord": {"released": ["a", "b", "c", "d", "e", "f", "g"], "attention": 3, "freed": 9}}
+	game.events = [{"kind": "chord_free"}]
+	ui.news = ["The wave."]
+	ui.news_picture = "events/wave"
+	ui.wave_reel = true
+	ui.card = true
+	ui.card_kind = "news"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("CarryOn", true, false) != null, "the wave's card has Carry on")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	await process_frame
+	check(ui.card and ui.card_kind == "wave" and ui.reel_at == 1 and ui.find_child("ReelNext", true, false) != null, "Carry on leads into the reel")
+	ui.look_at("reel_at", 11)
+	await process_frame
+	check(ui.find_child("ReelNext", true, false) == null and _on_screen(ui, "YOU HAVE WON") and _on_screen(ui, "Nooo"), "the last scene is the win")
+	ui.find_child("ReelEnd", true, false).pressed.emit()
+	await process_frame
+	check(not ui.card and ui.reel_at == 0, "the end of the reel goes back to play")
+	game.events = []
+
+
 # A route through the yard pauses there when something is broken, and Carry on goes on.
 func yard_pause() -> void:
 	ui.start(6)
@@ -1855,6 +1882,7 @@ func _run() -> void:
 	await yard_pause()
 	await pace_screens()
 	await reel_screens()
+	await wave_reel_screens()
 	await awakening_wait()
 	await other_wordings()
 	var sources: Array = []

@@ -1326,6 +1326,11 @@ static func _reel(ui, box: Node) -> void:
 	var row := _row(box)
 	if part < last:
 		_button(row, "Next", ui.look_at.bind("reel_at", part + 1)).name = "ReelNext"
+	if ui.card_kind == "wave" and ui.card:        # shown as play goes on: the end is Carry on
+		_button(row, "Carry on" if part >= last else "Skip", func():
+			ui.reel_at = 0
+			ui.look_at("card", false)).name = "ReelEnd"
+		return
 	_button(row, "Back to the end" if part >= last else "Skip", ui.look_at.bind("reel_at", 0)).name = "ReelEnd"
 
 
@@ -1388,7 +1393,16 @@ static func closed(ui, box: Node) -> void:
 			_picture(box, ui.news_picture, 220)
 		for line in ui.news:
 			_text(box, line)
-		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		_button(_row(box), "Carry on", func():
+			if ui.wave_reel:        # the wave: the reel follows, all of it, and then play goes on
+				ui.wave_reel = false
+				ui.card_kind = "wave"
+				ui.look_at("reel_at", 1)
+			else:
+				ui.look_at("card", false)).name = "CarryOn"
+		return
+	if ui.card_kind == "wave":
+		_reel(ui, box)
 		return
 	if ui.card_kind == "passenger":
 		_text(box, ui.data.passenger.close.title, true)

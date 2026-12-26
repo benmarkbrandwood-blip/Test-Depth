@@ -51,6 +51,7 @@ var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
+var wave_reel := false             # the wave has gone out: its card leads on into the whole reel
 var reel_at := 0                   # the reel after an ending: 0 is the ending page, 1 and on are its parts
 var _auto_key := ""           # where and when the newest autosave was made
 var _shown := ""              # the tab last drawn, to keep its scroll place
@@ -132,6 +133,7 @@ func start(seed_number: int) -> void:
 	intro = false
 	card = false
 	reel_at = 0
+	wave_reel = false
 	done = {}
 	leaving = ""
 	_hush()
@@ -287,6 +289,7 @@ func act(action: Dictionary) -> void:
 				for e in game.events:
 					if e.kind == "chord_free":
 						news_picture = "events/wave"
+						wave_reel = true
 					elif e.kind == "moon_met":
 						news_picture = "mood/moon-hollow"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":
@@ -407,6 +410,7 @@ func _load_file(path: String, label: String) -> void:
 		intro = false
 		card = false
 		reel_at = 0
+		wave_reel = false
 		done = {}
 		leaving = ""
 		_hush()

@@ -1,5 +1,7 @@
 {
- "wins": ["free"],
+ "wins": [
+  "free"
+ ],
  "parts": 10,
  "speaks_from": 6,
  "lines": {
@@ -12,6 +14,6 @@
  "win": {
   "title": "YOU HAVE WON",
   "line": "Nooo....!",
-  "text": "The figure comes apart into light and is gone. The day does not close. Somewhere, the five are singing, and the ship is awake, and it is yours to steer."
+  "text": "The figure cannot hold its shape. The Moons' wave has changed the harmonics of space itself, and a thing that stands outside the days cannot stay in it: it blurs, loosens and thins into a cloud, and is gone. The day does not close. Somewhere, the five are singing, and the ship is awake, and it is yours to steer."
  }
 }

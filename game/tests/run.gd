@@ -2928,13 +2928,13 @@ func test_reel() -> void:
 	check(not Reel.won(game), "not a win")
 	game.moons["chord"].released = ["a", "b", "c", "d", "e", "f", "g"]
 	game.moons["chord"]["freed"] = 9
-	check(Reel.parts(game) == 10 and Reel.scenes(game) == 10, "ten parts")
+	check(Reel.parts(game) == 10 and Reel.won(game) and Reel.scenes(game) == 11, "the wave gone out: ten parts and the win scene")
 	for part in range(6, 11):
 		check(Reel.line(game, part) != "", "a line for part %d" % part)
-	game.ending.outcome = "free"
-	check(Reel.won(game) and Reel.scenes(game) == 11, "a win adds a last scene")
 	game.ending = {}
-	check(Reel.scenes(game) == 0, "nothing while the game goes on")
+	check(Reel.scenes(game) == 11, "the whole reel and the win scene are shown as play goes on after the wave")
+	game.moons["chord"].erase("freed")
+	check(not Reel.won(game) and Reel.scenes(game) == 0, "nothing while the game goes on and the wave has not gone")
 
 
 func test_fuel() -> void:
