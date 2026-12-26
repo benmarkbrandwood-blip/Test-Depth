@@ -166,6 +166,27 @@
   "events/reel-win": [
    "story_reel-win"
   ],
+  "events/release-farside": [
+   "story_release-farside"
+  ],
+  "events/release-kilnholm": [
+   "story_release-kilnholm"
+  ],
+  "events/release-slipway": [
+   "story_release-slipway"
+  ],
+  "events/release-tally": [
+   "story_release-tally"
+  ],
+  "events/release-tarn": [
+   "story_release-tarn"
+  ],
+  "events/release-tether": [
+   "story_release-tether"
+  ],
+  "events/release-verge": [
+   "story_release-verge"
+  ],
   "events/scanner-broken": [
    "still_events_scanner-broken"
   ],
@@ -1185,6 +1206,9 @@
   ],
   "things/relief-ship": [
    "ship_relief-ship"
+  ],
+  "things/warship": [
+   "ship_warship"
   ],
   "voyage/depot": [
    "loop_depot"

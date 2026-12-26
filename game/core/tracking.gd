@@ -84,6 +84,8 @@ static func shadow(game) -> String:
 
 
 static func heard(game) -> void:
+	if game.trace.is_empty():          # a hunt that is not a following job (a stalk from the scanner) has nothing to record
+		return
 	game.trace.heard = 1
 	game.events.append({"kind": "intercepted", "trace": game.trace.id})
 

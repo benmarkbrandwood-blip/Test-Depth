@@ -1159,7 +1159,7 @@ static func _helm(ui, page: Node) -> void:
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
 	page.add_child(row)
-	_picture(row, "things/drone" if game.dive.has("drone") else ("things/prey-patrol" if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
+	_picture(row, "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
 	_scene(row, "signals", [_holder(game, post)], 200)
 	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text(page, "On the EAR (Emission Array Receiver, the ship's only sense while under): %s. The crew take turns." % who)

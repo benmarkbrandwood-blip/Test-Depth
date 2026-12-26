@@ -772,6 +772,7 @@ func apply(action: Dictionary) -> String:
 	Passenger.settle(self)
 	Moons.settle(self)
 	Moons.note(self)
+	Scanner.note_piracy(self)
 	Moons.tick(self)
 	Investigate.reports(self)
 	Director.tick(self)

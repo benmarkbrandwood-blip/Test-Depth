@@ -22,7 +22,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 
 ## The operator's own
 - **FT11.** Register with Stability AI.
-- **FT12.** The developer name in the credits (`game/data/credits.json`).
+- **FT12 (done 2026-12-27).** The developer name in the credits is "Made by Ben Brandwood" (`game/data/credits.json`).
 - **FT13.** Audition the two waking stings (`sting_waking_1/2`).
 - **FT14.** The legal files (`game/legal/`).
 - **FT15.** The new-player check (check 7 in `docs/plan-f9-polish.md`).

@@ -14,6 +14,8 @@ var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
+var repays := false     # repay=1: when cash covers a debt, go to where it can be paid
+var nocareer := false    # nocareer=1: Command's offer is never taken (the freelance player)
 var dossier := 0        # dossier=1: take the liaison's brief and report as the work allows; 2: also go to watch the leader asked for
 var funded := 0          # extra cash at the start, for a player who has earned before taking up a career
 var kit := ""            # a pod already fitted
@@ -61,6 +63,8 @@ func _init() -> void:
 						offer.tested = offer.tested * int(kv[1]) / 100
 			"preset": preset = kv[1]
 			"funded": funded = int(kv[1])
+			"repay": repays = kv[1] == "1"
+			"nocareer": nocareer = kv[1] == "1"
 			"dossier": dossier = int(kv[1])
 			"advance":
 				for kind in data.rules.career.advance.values():
@@ -95,7 +99,7 @@ func _init() -> void:
 
 func note(kind: String, seed_number: int, detail: String) -> void:
 	counts[kind] = counts.get(kind, 0) + 1
-	if anomalies.size() < 40:
+	if anomalies.size() < 40 or not kind in ["cash below zero", "refused"]:
 		anomalies.append("%s seed %d (%s): %s" % [kind, seed_number, style, detail])
 
 
@@ -179,13 +183,15 @@ func play_one(s: int) -> Dictionary:
 			var text := Save.to_text(game)
 			var back: Dictionary = Save.from_text(text, data)
 			if back.game == null or Save.to_text(back.game) != text:
-				note("save mismatch", s, back.error)
+				note("save mismatch", s, back.error + " " + JSON.stringify(game.trace))
 	if steps >= 4000:
 		note("step cap", s, "day %d" % game.day())
 	var debt := 0
 	for d in game.debts.values():
 		debt += d.owed
 	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
+	if game.ending.get("outcome", "") in ["killed", "fell", "impounded"]:
+		note("end:" + game.ending.outcome, s, "day %d cash %d debts %s career %s port %s" % [game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port])
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
@@ -210,6 +216,8 @@ func wait_to_arrival(game) -> Dictionary:
 
 
 func choose(game, legal: Array, pick) -> Dictionary:
+	if nocareer:
+		legal = legal.filter(func(a): return a.type != "take_career")
 	if not game.fight.is_empty():
 		return fight_move(game, legal, pick)
 	if not game.hunt.is_empty():
@@ -249,6 +257,10 @@ func choose(game, legal: Array, pick) -> Dictionary:
 	var housekeeping: Dictionary = keep_house(game, legal)
 	if not housekeeping.is_empty():
 		return housekeeping
+	if repays:
+		var hop: Dictionary = lender_hop(game, legal)
+		if not hop.is_empty():
+			return hop
 	if mode == "story":
 		var inquiry: Dictionary = inquire(game, legal, pick)
 		if not inquiry.is_empty():
@@ -573,6 +585,17 @@ func keep_house(game, legal: Array) -> Dictionary:
 			return a
 	if has(legal, "treat") and game.cash > 600 and (game.day() >= game.next_treat - data.rules.treat_early or game.morale <= 2):
 		return first_of(legal, "treat")
+	return {}
+
+
+# The first step toward a place where a debt the purse can cover would be paid.
+func lender_hop(game, legal: Array) -> Dictionary:
+	for who in game.debts:
+		if game.cash >= game.debts[who].owed + 200 and not Money.paid_here(game, who):
+			var places: Array = data.rules.repay_at.get(who, [])
+			if places.is_empty():
+				continue
+			return toward(game, legal, places)
 	return {}
 
 

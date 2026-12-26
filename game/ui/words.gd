@@ -1001,6 +1001,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.raider_dive
 		"patrol":
 			return data.scanner.texts.patrol_dive
+		"area_watch":
+			return (data.scanner.area.warn if e.level == 1 else data.scanner.area.warship) % data.systems[e.system].name
 		"raided":
 			var parts: Array = []
 			for good in e.goods:

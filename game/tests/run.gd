@@ -104,6 +104,7 @@ func _init() -> void:
 		test_deck()
 		test_trial_ways()
 		test_peace()
+		test_area_warship()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -3126,6 +3127,42 @@ func test_peace() -> void:
 		for s in game.states:
 			check(not data.states[game.states[s].id].get("war", false) or game.states[s].id == "", "no new war state starts in peace")
 	check(Save.from_text(Save.to_text(game), data).game != null, "and it saves")
+
+
+# Robbing in one area too long brings a warship; it is forgotten with time.
+func test_area_warship() -> void:
+	var Scanner = load("res://core/scanner.gd")
+	var game = fresh()
+	game.port = "haven"
+	var sys: String = data.system_of("haven")
+	game.events = [{"kind": "boarded"}]
+	Scanner.note_piracy(game)
+	check(Scanner.piracy(game, sys) == 1 and not game.events.any(func(e): return e.kind == "area_watch"), "one boarding is counted, nobody minds yet")
+	game.events = [{"kind": "looted", "goods": {}}]
+	Scanner.note_piracy(game)
+	check(game.events.any(func(e): return e.kind == "area_watch" and e.level == 1), "the second brings a warning")
+	game.events = [{"kind": "boarded"}, {"kind": "looted", "goods": {}}]
+	Scanner.note_piracy(game)
+	check(Scanner.piracy(game, sys) == 3 and game.events.any(func(e): return e.kind == "area_watch" and e.level == 2), "a boarding and a looting in one action count once; the third posts a warship")
+	game.voyage = {"to": "haven", "from": "rafe", "arrive": game.watch + 8}
+	check(Scanner.area_warship(game), "runs in or out of the area are watched")
+	var came := 0
+	for n in 40:
+		game.watch += 1
+		game.voyage = {"to": "haven", "from": "rafe", "arrive": game.watch + 8}
+		if Scanner.patrol(game):
+			came += 1
+			check(game.voyage.area == 1, "and it is marked as the area's warship")
+	check(came > 20 and came < 40, "it comes most of the time: %d of 40" % came)
+	game.voyage = {"to": "tarn", "from": "rafe", "arrive": game.watch + 8}
+	check(not Scanner.area_warship(game) or data.system_of("rafe") == sys, "other areas are left alone")
+	game.watch += 12 * data.scanner.area.forget_days * game.WATCHES_PER_DAY
+	check(Scanner.piracy(game, sys) == 0, "and it is forgotten after quiet")
+	game.voyage = {}
+	check(Save.from_text(Save.to_text(game), data).game != null, "and it saves")
+	game.trace = {}
+	load("res://core/tracking.gd").heard(game)
+	check(game.trace.is_empty() and Save.from_text(Save.to_text(game), data).game != null, "a hunt with no following job leaves no stub of a trace behind")
 
 
 func test_pace() -> void:

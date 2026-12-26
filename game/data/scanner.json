@@ -157,5 +157,13 @@
   "cash_percent": 10
  },
  "distress_real_percent": 60,
- "distress_reward": 350
+ "distress_reward": 350,
+ "area": {
+  "warn_at": 2,
+  "warship_at": 3,
+  "forget_days": 12,
+  "percent": 80,
+  "warn": "News: ships have been boarded and robbed near %s. The authorities there are watching for a ship like yours.",
+  "warship": "News: a warship has been posted to hunt the pirate working near %s. It will come for the ship on any run in or out."
+ }
 }

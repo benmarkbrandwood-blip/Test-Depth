@@ -5602,17 +5602,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/release-tarn.webp",
-  "seed": 7103,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a cold pale planet of frozen ice-covered lakes seen from orbit, white and steel-blue surface with dark cracks, faint pale blue concentric rings of light spreading outward across the whole globe and the starfield like ripples, a calm harmonic wave passing through, open starfield, muted colours, no spacecraft, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/release-tally.webp",
   "seed": 7104,
   "width": 1536,
@@ -5632,17 +5621,6 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a lonely dark far-rim world seen from orbit, a barren grey planet with almost no lights, very far from any star, faint pale blue concentric rings of light spreading outward across the globe and the deep starfield like ripples, a calm harmonic wave passing through, deep shadow, muted colours, no spacecraft, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/release-verge.webp",
-  "seed": 7106,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a green garden world seen from orbit, forests and meadows in swirling patterns, soft white cloud, faint pale blue concentric rings of light spreading outward across the globe and the starfield like ripples, a calm harmonic wave passing through, muted green and blue colours, no spacecraft, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
@@ -5709,6 +5687,28 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Realistic photograph of a single pale white flower standing perfectly still on a slender stem in a dim grey meadow, utterly calm, soft light, plain muted background, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-tarn.webp",
+  "seed": 7303,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a small perfectly still frozen lake of black ice lying in a bowl surrounded by tall dark rock cliffs and bare snowy peaks, a dim pale sky with a large pale moon, faint pale blue concentric rings of light glowing beneath the ice and spreading outward across the lake, a calm harmonic wave passing through, no ships, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-verge.webp",
+  "seed": 7302,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a vast alien garden seen from low in the air, meadows and groves of green plants growing in perfect concentric rings across rolling land, soft light, faint pale blue concentric rings of light spreading outward over the whole garden like a calm harmonic wave, no water, no sea, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

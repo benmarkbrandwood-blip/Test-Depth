@@ -213,9 +213,51 @@ static func note_run(game) -> void:
 
 
 # Too much robbery of one faction's ships brings a small warship from that faction after the ship.
+# Robbing in one area too long brings one too, whoever's ships they were (docs/plan-g50-area-warship.md).
 static func patrol(game) -> bool:
 	var faction: String = game.data.ports[game.voyage.to].faction
-	return game.notoriety.get(faction, 0) >= game.data.scanner.patrol_at and roll(game, "patrol") <= game.data.scanner.patrol_percent
+	var area := area_warship(game)
+	if not area and game.notoriety.get(faction, 0) < game.data.scanner.patrol_at:
+		return false
+	if roll(game, "patrol") > (game.data.scanner.area.percent if area else game.data.scanner.patrol_percent):
+		return false
+	game.voyage["area"] = 1 if area else 0
+	return true
+
+
+# Boardings and lootings in a system are counted; the count falls by one every `forget_days` of quiet.
+static func piracy(game, system: String) -> int:
+	var e: Dictionary = game.matters.get("piracy", {}).get(system, {})
+	if e.is_empty():
+		return 0
+	return maxi(0, e.n - (game.day() - e.day) / game.data.scanner.area.forget_days)
+
+
+static func area_warship(game) -> bool:
+	var systems: Array = [game.data.system_of(game.voyage.to), game.data.system_of(game.voyage.get("from", game.port))]
+	return systems.any(func(s): return piracy(game, s) >= game.data.scanner.area.warship_at)
+
+
+# Run after every action: a boarding or a looting counts against the area the ship is in.
+static func note_piracy(game) -> void:
+	var acts := 0
+	for e in game.events:
+		if e.kind in ["boarded", "looted"]:
+			acts = 1
+	if acts == 0:
+		return
+	var system: String = game.data.system_of(game.voyage.to if game.voyage.has("to") else game.port)
+	if system == "":
+		return
+	var cfg: Dictionary = game.data.scanner.area
+	var book: Dictionary = game.matters.get("piracy", {})
+	var before := piracy(game, system)
+	book[system] = {"n": before + 1, "day": game.day()}
+	game.matters["piracy"] = book
+	if before + 1 == cfg.warn_at:
+		game.events.append({"kind": "area_watch", "system": system, "level": 1})
+	elif before + 1 == cfg.warship_at:
+		game.events.append({"kind": "area_watch", "system": system, "level": 2})
 
 
 # A raider that wins the duel always comes across the lock.

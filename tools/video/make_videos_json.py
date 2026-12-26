@@ -50,6 +50,8 @@ add("intro/01-moon", "intro_01a_moon-far", True)
 add("intro/01-world", "intro_01b_moon-leaves", True)
 for n in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "win"]:      # the reel after an ending: the model's blur and flicker, no push-in
     add("events/reel-" + n, "story_reel-" + n, True)
+for port in ["kilnholm", "slipway", "tarn", "tally", "farside", "verge", "tether"]:      # the seven worlds at their release: the rings spread
+    add("events/release-" + port, "story_release-" + port, True)
 add("voyage/depot", "loop_depot", True)
 add("voyage/depot-docked", "depot_docked", True)
 add("voyage/fold-in", "passage_fold-in", True)
