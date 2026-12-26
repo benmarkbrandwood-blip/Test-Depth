@@ -2335,6 +2335,10 @@ static func _samples(ui, page: Node) -> void:
 		for id in game.finds:
 			held.append("%d %s%s" % [game.finds[id].raw + game.finds[id].tested, Expedition.item(ui.data, id).name.to_lower(), " (%s)" % game.known[id] if game.known.has(id) else ""])
 		_text(page, "Aboard: %s." % (", ".join(held) if not held.is_empty() else "nothing"))
+		var plants := _row(page)
+		for id in game.finds:
+			if ResourceLoader.exists("res://art/pic/things/plant-%s.webp" % id):
+				_picture(plants, "things/plant-" + id, 90, 160)
 		if kind != "":
 			var why: String = Expedition.why_not_survey(game)
 			_text(page, ui.data.expeditions.kinds[kind].get("wild_ground" if Expedition.wild_now(ui.game, ui.data.expeditions.kinds[kind], ui.game.port) else "ground") if why == "" else "Exploring: %s." % why)

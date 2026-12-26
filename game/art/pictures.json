@@ -5655,5 +5655,60 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a scatter of old metal hulks hanging in space joined by long taut cables, a few dim lit windows, faint pale blue concentric rings of light spreading outward across the hulks and the starfield like ripples, the cables seeming to hum, a calm harmonic wave passing through, muted rust and slate colours, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/plant-mosswort.webp",
+  "seed": 7201,
+  "width": 1280,
+  "height": 720,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic close-up photograph of a patch of grey-green moss growing on bare dark stone, soft diffuse light, shallow depth of field, a single specimen on a plain dark background, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/plant-silverfern.webp",
+  "seed": 7202,
+  "width": 1280,
+  "height": 720,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic close-up photograph of a fern with silver-coloured fronds and fine silver spines, a single specimen against a plain dark background, soft diffuse light, shallow depth of field, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/plant-glowcap.webp",
+  "seed": 7203,
+  "width": 1280,
+  "height": 720,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic photograph of a cluster of mushroom-like fungus caps glowing faintly pale green in a dark cave, damp rock, a calm quiet scene, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/plant-bloodvine.webp",
+  "seed": 7204,
+  "width": 1280,
+  "height": 720,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic close-up photograph of a deep red climbing vine with glistening sticky sap on its stems and small leaves, winding up a dark rock, soft light, a single specimen, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/things/plant-stillbloom.webp",
+  "seed": 7205,
+  "width": 1280,
+  "height": 720,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic photograph of a single pale white flower standing perfectly still on a slender stem in a dim grey meadow, utterly calm, soft light, plain muted background, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

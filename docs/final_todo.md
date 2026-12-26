@@ -17,7 +17,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 
 ## Small items (from `docs/todo-next-session.md`, written 2026-12-17; not yet checked for what is still open)
 - **FT8 (run 2026-12-27; results in `docs/plan-g19-botanicals.md`).** The botanist bot already existed. Day 120: botanist +13,990, jobber +14,869; half the botanist games end at the lenders because the bot never repays (a bot habit). Open: a repaying botanist bot.
-- **FT9.** More plant pictures.
+- **FT9 (built 2026-12-27).** Pictures for the five plants (`images/things/plant-<id>.webp`), shown as small pictures of the plants held, on the Finds page. 5 runs.
 - **FT10.** Confirm the Easy and Hard numbers (`docs/plan-g17-settings.md`).
 
 ## The operator's own

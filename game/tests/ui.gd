@@ -1196,6 +1196,19 @@ func storylet_screens() -> void:
 
 
 # The elimination deck: odds as a band, and a chip for each move.
+# Plants held show their pictures on the Finds page.
+func plant_screens() -> void:
+	ui.start(6)
+	var game = ui.game
+	game.finds = {"glowcap": {"raw": 1, "tested": 0}, "stillbloom": {"raw": 2, "tested": 0}}
+	ui.tab = "Market"
+	ui.refresh()
+	await process_frame
+	var art: Array = _art(ui, [])
+	check("things/plant-glowcap" in art and "things/plant-stillbloom" in art and not "things/plant-mosswort" in art, "a plant held shows its picture, and one not held does not")
+	game.finds = {}
+
+
 func deck_screens() -> void:
 	ui.start(6)
 	var game = ui.game
@@ -1937,6 +1950,7 @@ func _run() -> void:
 	await wave_reel_screens()
 	await storylet_screens()
 	await deck_screens()
+	await plant_screens()
 	await awakening_wait()
 	await other_wordings()
 	var sources: Array = []
