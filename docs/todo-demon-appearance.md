@@ -18,3 +18,19 @@ Raised by the operator, 2026-12-26. Asked: have the Demons themselves ever been 
 6. **Cost.** Pictures about 3 to 4 runs of the daily allowance; clips are made locally.
 
 Needs the operator's decisions on: whether the first sighting may come before the Waking; whether a sighting can end the game or only a Reset; how many scenes.
+
+## Operator's decisions (2026-12-26)
+- **Not before the ship's Attention has risen.** No sighting in play before that.
+- **A closing sequence, shown after the game only** (on death or failure, never during play): an end reel of **10 parts**, and **how many parts are shown depends on how much of the main plot the player completed**. It is a success meter in film form.
+  - Starts at **chapter 4**: from then on a death shows part 1, a vague, semi-present, blurred figure.
+  - Parts 1 to 5: glimpses only, no words.
+  - From part 6 the figure speaks, **one line per part** (the first line along the lines of "You thought you could subvert me? I am your God. You are nothing.").
+  - **A win adds a last scene:** the Demon evaporating, saying "Nooo....!", then a "You have won" message.
+- Players who die early see little or nothing and wonder; the plot later explains it (the Demons stand outside time).
+
+## Plan sketch (to write as `plan-g46-demon-reel.md` when asked)
+1. Map main-plot progress to a count of parts: chapters 4, 5 and 6 and the seven releases give the ten steps (to be tabulated against `game/core/chord.gd`, `moons.gd`, `passenger.gd`). The count is worked out from game state at the end, no new save field needed.
+2. Ten pictures or one picture with ten clips of the being in increasing presence (blur to sharp), plus the evaporating clip for the win; spoken lines are game text over the clip, not drawn in it.
+3. Where it plays: the ending cards (`ui/pages.gd` closed/ending pages and `Game.ending`), after the existing ending text, skippable, with the Videos setting respected. Deaths and failed endings only; winning endings add the final scene.
+4. Wording: the ten lines (five spoken, plus the win line) go in `game/data/` and must pass the wording test.
+5. Pictures cost about 3 to 4 daily allowance runs; clips are local.
