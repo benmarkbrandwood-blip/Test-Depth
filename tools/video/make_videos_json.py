@@ -54,7 +54,7 @@ add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
 add("events/duel-destroyed", "passage_collapse_prey-raider", True)
 add("events/duel-disabled", "passage_vanish_prey-raider", True)
-for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/ship-mind": "story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table"}.items():
+for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/ship-mind": "story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table", "events/file-wall": "story_file-wall"}.items():
     add(key, clip, True)
 add("places/dock", "passage_berth", True)
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:

@@ -1281,6 +1281,7 @@ static func closed(ui, box: Node) -> void:
 		return
 	if ui.card_kind == "passenger":
 		_text(box, ui.data.passenger.close.title, true)
+		_picture(box, "events/parasite-freed", 220)
 		for line in ui.data.passenger.close.lines:
 			_text(box, line)
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"

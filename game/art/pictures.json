@@ -5419,5 +5419,16 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a plain grey hangar where a small experimental ship with a plain unmarked dark grey hull, no stripes, no badges, no insignia and no flags, is held by docking clamps under harsh white floodlights, rows of empty uniform-grey consoles, a long polished table with one empty chair in the foreground, cold clinical light, nobody in the room, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/parasite-freed.webp",
+  "seed": 4851,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a quiet starship medical bay, a person in plain grey clothes seen from behind sitting on the edge of a medical cot with head bowed and shoulders relaxed, a folded blanket beside them, soft warm morning light from a small round window, calm and gentle mood, matte dark grey faceted panels, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
