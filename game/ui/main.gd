@@ -164,6 +164,31 @@ func _continue_route() -> void:
 	if not game.can_sail(game.port, next, World.cordon(game, game.port, next)):
 		route = []
 		return
+	var worn := yard_wanted()
+	if worn != "":      # the yard is here and something is broken: wait for the Captain; the route is kept (Carry on)
+		message += "\n\nThe route is paused at %s: it has the yard, and %s. Mend what you want on the Shipyard tab, then press Carry on." % [data.ports[game.port].name, worn]
+		return
+	carry_on()
+
+
+# The names of what needs mending, if this stop is the yard and anything does; "" otherwise.
+func yard_wanted() -> String:
+	if game == null or game.port != data.rules.repair_port:
+		return ""
+	var names: Array = data.faults.keys().filter(func(id): return game.faults[id].broken or game.faults[id].patched).map(func(id): return data.faults[id].name.to_lower())
+	return "" if names.is_empty() else ("the %s needs mending" % names[0] if names.size() == 1 else "%s need mending" % " and ".join(names))
+
+
+# Sail the next leg of the route in hand (after a pause, or straight on from a stop).
+func carry_on() -> void:
+	if route.is_empty() or game == null or not game.voyage.is_empty():
+		return
+	var next: String = route[0]
+	if not game.can_sail(game.port, next, World.cordon(game, game.port, next)):
+		route = []
+		message = "The way on is closed."
+		refresh()
+		return
 	var fare: int = Pages._fare(game, next)
 	if game.cash < fare:
 		route = []

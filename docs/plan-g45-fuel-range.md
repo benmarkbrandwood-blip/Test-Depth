@@ -2,7 +2,7 @@
 
 **Librarian type:** plan
 
-Written 2026-12-26 from the operator's to-do items 4 and 6 (`docs/todo-ideas-2026-12-26.md`). Design only; nothing built yet.
+Written 2026-12-26 from the operator's to-do items 4 and 6 (`docs/todo-ideas-2026-12-26.md`). Part A (yard pause) built 2026-12-26 (`ui/main.gd` `yard_wanted`, `carry_on`; Dock button `CarryRoute`; test `yard_pause` in `tests/ui.gd`). Part B not yet.
 
 ## What the code does today (read before designing)
 - A journey over several legs already exists: `Routes.plan` finds the stops, `main.gd` `follow()` sails the first leg, and `_continue_route()` sails each next leg as soon as a stop is reached. Every stop is a true arrival at a port (docking fee, arrival jobs, patrols).

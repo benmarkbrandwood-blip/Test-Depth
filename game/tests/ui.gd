@@ -1101,6 +1101,41 @@ func dock_hand_over() -> void:
 	check(_on_screen(ui, "to be handed over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
 
 
+# A route through the yard pauses there when something is broken, and Carry on goes on.
+func yard_pause() -> void:
+	ui.start(6)
+	ui.pictures = false
+	var game = ui.game
+	game.port = "haven"
+	game.cash = 5000
+	game.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	check(ui.yard_wanted() == "" , "nothing is wanted away from the yard")
+	ui.follow(["kilnholm", "rafe"])
+	game = ui.game
+	check(game.port == "haven" and not game.voyage.is_empty(), "the first leg is under way")
+	for n in 4:
+		if ui.game.port != "kilnholm":
+			ui.act({"type": "wait", "watches": 4})
+	game = ui.game
+	check(game.port == "kilnholm" and ui.route == ["rafe"] and game.voyage.is_empty(), "the route paused at the yard with the recycler broken")
+	check(ui.message.contains("paused") and ui.find_child("CarryRoute", true, false) != null, "and says so, with Carry on")
+	game.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
+	ui.carry_on()
+	check(not ui.game.voyage.is_empty() and ui.game.voyage.to == "rafe" and ui.route.is_empty(), "Carry on sails the next leg")
+	ui.start(6)
+	ui.pictures = false
+	game = ui.game
+	game.port = "haven"
+	game.cash = 5000
+	ui.follow(["kilnholm", "rafe"])
+	game = ui.game
+	for n in 4:
+		if ui.game.port != "kilnholm":
+			ui.act({"type": "wait", "watches": 4})
+	game = ui.game
+	check(game.voyage.get("to", "") == "rafe" or game.port == "rafe", "with nothing to mend the route goes straight on")
+
+
 # Job offers say when the job ends on the route being sailed or just past it; a setting, off by default on the hard setting.
 func job_hints() -> void:
 	var Hints = load("res://ui/job_hints.gd")
@@ -1750,6 +1785,7 @@ func _run() -> void:
 	await console()
 	await dock_hand_over()
 	await job_hints()
+	await yard_pause()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

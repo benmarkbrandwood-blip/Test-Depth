@@ -772,6 +772,10 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "In open space, out from the wrecked station", true)
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
+	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty():
+		var stops: Array = ui.route.map(func(p): return data.ports[p].name)
+		_text(page, "The route in hand goes on: %s." % ", ".join(stops))
+		_button(_row(page), "Carry on to %s" % data.ports[ui.route[0]].name, ui.carry_on).name = "CarryRoute"
 		if game.deciding.is_empty() and game.vacancy == "":
 			_cry(ui, page, "guides")
 	if not game.job.is_empty():
