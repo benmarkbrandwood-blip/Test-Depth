@@ -19,6 +19,7 @@ const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 const Scanner = preload("scanner.gd")
 const Rng = preload("rng.gd")
+const Fuel = preload("fuel.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -162,7 +163,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 		return "no such journey"
 	if dark and not can_run_dark(game, to):
 		return "the ship cannot run silent on this run"
-	var days: int = data.days_between(game.port, to)
+	var days: int = Fuel.days(game, game.port, to)
 	if (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)

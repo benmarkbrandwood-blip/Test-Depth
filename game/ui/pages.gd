@@ -7,6 +7,7 @@ const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
 const Pace = preload("pace.gd")
+const Fuel = preload("res://core/fuel.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
@@ -787,6 +788,8 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "In open space, out from the wrecked station", true)
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
+	if not game.voyage.is_empty() and game.voyage.get("from", "") != "wreck" and game.voyage.to != game.port and game.voyage.has("from") and Fuel.stop_days(game, game.voyage.from, game.voyage.to) > 0:
+		_text(page, "A long lane: one of the days is spent at a depot on the way, taking on reactant.")
 	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty():
 		var stops: Array = ui.route.map(func(p): return data.ports[p].name)
 		_text(page, "The route in hand goes on: %s." % ", ".join(stops))
@@ -851,7 +854,7 @@ static func _port(ui, page: Node) -> void:
 		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
-			data.days_between(game.port, offer.to_port), load, pay])
+			Fuel.days(game, game.port, offer.to_port), load, pay])
 		_text(page, Words.brief(game, offer.id))
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
@@ -1650,8 +1653,10 @@ static func _selected(ui, page: Node) -> void:
 			_text(page, "There is a reason to come in unseen at the end.")
 			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
 		return
-	var days: int = ui.data.days_between(game.port, to)
+	var days: int = Fuel.days(game, game.port, to)
 	_text(page, "%s: %d days, %d cr (wages, reactant and docking)." % [Words.port(ui.data, to), days, _fare(game, to)])
+	if Fuel.stop_days(game, game.port, to) > 0:
+		_text(page, "The lane is longer than the tanks reach: it includes a day at a depot for reactant. An extended fuel tank, fitted at a yard, would take it straight through.")
 	if Dive.near_sun(ui.data, game.port, to):
 		_text(page, "This way passes close to a sun: under there, listening learns nothing.")
 	if Jobs.intercepting(game, to):
@@ -1671,7 +1676,7 @@ static func _selected(ui, page: Node) -> void:
 
 
 static func _fare(game, to: String) -> int:
-	return game.data.days_between(game.port, to) * Jobs._day_cost(game, game.port) + Money.mooring(game, to)
+	return Fuel.days(game, game.port, to) * Jobs._day_cost(game, game.port) + Money.mooring(game, to)
 
 
 # The dock or market picture of the faction that holds the port; the plain one where there is none.

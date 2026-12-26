@@ -96,6 +96,7 @@ func _init() -> void:
 		test_dossier()
 		test_dossier_sources()
 		test_conduct_close()
+		test_fuel()
 		test_pace()
 		test_waking()
 		test_passenger()
@@ -2903,6 +2904,28 @@ func test_conduct_close() -> void:
 	other.events = [{"kind": "captured"}]
 	Dossier.settle(other)
 	check(other.dossier.seen[-1].leader == "vant", "proof goes first to a leader who has some")
+
+
+func test_fuel() -> void:
+	var Fuel = load("res://core/fuel.gd")
+	var Routes = load("res://core/routes.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "rafe"
+	check(Fuel.reach(game) == data.rules.fuel.reach, "the tanks reach the base distance")
+	check(Fuel.stop_days(game, "rafe", "kilnholm") == 0, "no stop inside a system")
+	check(Fuel.stop_days(game, "rafe", "pall") == data.rules.fuel.stop_days and Fuel.days(game, "rafe", "pall") == data.days_between("rafe", "pall") + 1, "a long lane takes a day at a depot")
+	check(Fuel.stop_days(game, "haven", "bulwark") == 0, "a short lane takes none")
+	var path: Array = ["pall"]
+	var plain: int = Routes.summary(game, path).days
+	game.pods.append("tank")
+	check(Fuel.reach(game) == data.rules.fuel.reach + data.pods.tank.reach and Fuel.stop_days(game, "rafe", "pall") == 0, "an extended tank takes the long lane straight through")
+	check(Routes.summary(game, path).days == plain - 1, "and the route is a day shorter")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and back.game.pods.has("tank"), "the tank is kept in a save: " + back.error)
+	game.pods.erase("tank")
+	game.cash = 5000
+	check(game.apply({"type": "travel", "to": "pall"}) == "" and game.voyage.arrive - game.voyage.left == (data.days_between("rafe", "pall") + 1) * game.WATCHES_PER_DAY, "the voyage takes the extra day")
 
 
 func test_pace() -> void:

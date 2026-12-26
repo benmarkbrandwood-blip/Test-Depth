@@ -384,5 +384,9 @@
    14
   ],
   "after_career": 7
+ },
+ "fuel": {
+  "reach": 4,
+  "stop_days": 1
  }
 }

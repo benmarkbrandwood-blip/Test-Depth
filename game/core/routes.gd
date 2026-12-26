@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Fuel = preload("fuel.gd")
 
 
 # The places to sail to, in order, to reach `to` from where the ship is: fewest days first. [] if there is no way.
@@ -42,7 +43,7 @@ static func summary(game, path: Array) -> Dictionary:
 	var cost := 0
 	var from: String = game.port
 	for place in path:
-		var leg: int = data.days_between(from, place)
+		var leg: int = Fuel.days(game, from, place)
 		days += leg
 		cost += leg * (Money.wage(game) + Money.fuel(game, from)) + Money.mooring(game, place)
 		from = place

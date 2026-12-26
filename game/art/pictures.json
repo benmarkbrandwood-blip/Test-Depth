@@ -5430,5 +5430,38 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a quiet starship medical bay, a person in plain grey clothes seen from behind sitting on the edge of a medical cot with head bowed and shoulders relaxed, a folded blanket beside them, soft warm morning light from a small round window, calm and gentle mood, matte dark grey faceted panels, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/ship/new-hull-tests/pods/p11-tank.webp",
+  "seed": 2720,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single boxy modular spacecraft attachment module floating in deep space, pale grey-cream armoured shell, dark docking clamps on its mounting face, no legs, no feet, no ground, black starry space behind, a thin sunlit rim along the edges, the whole module in frame, no text, no lettering, no logos. This one is a fuel tank module with two large rounded cylindrical tanks strapped along its sides, thick insulated pipes, and an orange stripe.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/voyage/depot.webp",
+  "seed": 2731,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, a lonely fuel depot in deep space, a small dark industrial station with a long gantry carrying a cluster of large rounded reactant tanks, a few warm amber lights, thick insulated pipes, a faint blue nebula glow and distant stars behind, no people, no ships, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/voyage/depot-docked.webp",
+  "seed": 2732,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, a matte black spaceship about 80 metres long with a long riveted hull, a blunt bow, a tall tower amidships with a row of small amber windows on its front, a large dish and antenna masts above the tower, a boxy bank of red heatsink vanes behind the tower, three small ion engines with pale blue glow at the stern, no wings, no guns, held beside a fuel depot in deep space by a thick hose and clamp arms, large rounded reactant tanks on a gantry, warm amber depot lights, black starry space, no people, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
