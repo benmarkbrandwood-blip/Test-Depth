@@ -103,5 +103,8 @@
    "title": "HALDMARK'S VICTORY",
    "text": "Command takes the ship and uses it, as it uses everything. The war is won, and it is not the war you wanted won. Something that was never a person on the other side smiles with someone else's face. The day closes. It begins again."
   }
- }
+ },
+ "peace_days": 10,
+ "peace": "The last of the war's orders is withdrawn. Without the ones who rode the leaders, nobody can say what the fighting was for, and nobody has the heart to go on with it. The pickets go home. For the first time in the Captain's service, the lanes are only lanes.",
+ "peace_title": "THE WAR IS OVER"
 }

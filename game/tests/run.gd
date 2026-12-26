@@ -103,6 +103,7 @@ func _init() -> void:
 		test_board_party()
 		test_deck()
 		test_trial_ways()
+		test_peace()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -3101,6 +3102,30 @@ func test_trial_ways() -> void:
 		check(ways >= 1, "%s has a way that asks no fighting" % id)
 	for kind in ["shadow", "decrypt"]:
 		check(data.jobs.values().filter(func(j): return j.type == kind).size() >= 3, "enough %s jobs are on offer" % kind)
+
+
+# After the wave the war runs down: war states end by the peace day, none start again, and one card says so.
+func test_peace() -> void:
+	var World = load("res://core/world.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.moons = {"day": 1, "back": -1, "heard": [], "talk": {}, "met": [], "chord": {"released": [], "attention": 0, "failed": 0, "freed": game.day()}}
+	var day: int = game.day()
+	check(World.peace_day(game) == day + data.chord.peace_days and not World.at_peace(game, day), "peace comes some days after the wave")
+	check(World.at_peace(game, day + data.chord.peace_days), "and then it is peace")
+	game.states = {"haldmark": {"id": "blockade", "until": day + 100}, "halden": {"id": "famine", "until": day + 100}}
+	World._day(game, day + data.chord.peace_days)
+	check(game.states.haldmark.id == "" and game.states.halden.id == "famine", "a war state ends at once; a famine runs its course")
+	check(game.events.any(func(e): return e.kind == "war_over") and game.moons.has("peace"), "a card says the war is over, once")
+	game.events = []
+	World._day(game, day + data.chord.peace_days + 1)
+	check(not game.events.any(func(e): return e.kind == "war_over"), "and only once")
+	for n in 400:
+		game.states = {}
+		World._day(game, day + 50 + n)
+		for s in game.states:
+			check(not data.states[game.states[s].id].get("war", false) or game.states[s].id == "", "no new war state starts in peace")
+	check(Save.from_text(Save.to_text(game), data).game != null, "and it saves")
 
 
 func test_pace() -> void:

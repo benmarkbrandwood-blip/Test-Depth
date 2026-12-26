@@ -1,8 +1,86 @@
 [
- {"id": "famine", "name": "Famine", "headline": "Famine in %s. Food and water fetch high prices.", "days_low": 14, "days_high": 30, "cooldown": 30, "prices": {"staples": 180, "water": 140, "medicine": 120}, "closes_lanes": false},
- {"id": "strike", "name": "Strike", "headline": "The yards of %s are on strike. Alloys and parts are short.", "days_low": 10, "days_high": 20, "cooldown": 30, "prices": {"alloys": 160, "parts": 150}, "closes_lanes": false},
- {"id": "plague", "name": "Plague", "headline": "Plague in %s. Medicine is wanted badly.", "days_low": 12, "days_high": 24, "cooldown": 40, "prices": {"medicine": 190, "water": 120}, "closes_lanes": false},
- {"id": "harvest", "name": "Harvest", "headline": "A great harvest in %s. Food is cheap.", "days_low": 12, "days_high": 20, "cooldown": 30, "prices": {"staples": 60, "luxuries": 90}, "closes_lanes": false},
- {"id": "war_surge", "name": "War surge", "headline": "%s is arming. Coolant, electronics and parts are dear.", "days_low": 14, "days_high": 28, "cooldown": 30, "prices": {"coolant": 140, "electronics": 140, "parts": 130}, "closes_lanes": false},
- {"id": "blockade", "name": "Blockade", "headline": "%s is blockaded: no ship may use its lanes, and prices inside climb.", "days_low": 8, "days_high": 16, "cooldown": 60, "prices": {"staples": 140, "water": 130, "medicine": 140, "parts": 130}, "closes_lanes": true}
+ {
+  "id": "famine",
+  "name": "Famine",
+  "headline": "Famine in %s. Food and water fetch high prices.",
+  "days_low": 14,
+  "days_high": 30,
+  "cooldown": 30,
+  "prices": {
+   "staples": 180,
+   "water": 140,
+   "medicine": 120
+  },
+  "closes_lanes": false
+ },
+ {
+  "id": "strike",
+  "name": "Strike",
+  "headline": "The yards of %s are on strike. Alloys and parts are short.",
+  "days_low": 10,
+  "days_high": 20,
+  "cooldown": 30,
+  "prices": {
+   "alloys": 160,
+   "parts": 150
+  },
+  "closes_lanes": false
+ },
+ {
+  "id": "plague",
+  "name": "Plague",
+  "headline": "Plague in %s. Medicine is wanted badly.",
+  "days_low": 12,
+  "days_high": 24,
+  "cooldown": 40,
+  "prices": {
+   "medicine": 190,
+   "water": 120
+  },
+  "closes_lanes": false
+ },
+ {
+  "id": "harvest",
+  "name": "Harvest",
+  "headline": "A great harvest in %s. Food is cheap.",
+  "days_low": 12,
+  "days_high": 20,
+  "cooldown": 30,
+  "prices": {
+   "staples": 60,
+   "luxuries": 90
+  },
+  "closes_lanes": false
+ },
+ {
+  "id": "war_surge",
+  "name": "War surge",
+  "headline": "%s is arming. Coolant, electronics and parts are dear.",
+  "days_low": 14,
+  "days_high": 28,
+  "cooldown": 30,
+  "prices": {
+   "coolant": 140,
+   "electronics": 140,
+   "parts": 130
+  },
+  "closes_lanes": false,
+  "war": true
+ },
+ {
+  "id": "blockade",
+  "name": "Blockade",
+  "headline": "%s is blockaded: no ship may use its lanes, and prices inside climb.",
+  "days_low": 8,
+  "days_high": 16,
+  "cooldown": 60,
+  "prices": {
+   "staples": 140,
+   "water": 130,
+   "medicine": 140,
+   "parts": 130
+  },
+  "closes_lanes": true,
+  "war": true
+ }
 ]

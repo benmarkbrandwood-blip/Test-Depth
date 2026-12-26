@@ -2078,7 +2078,10 @@ static func _moons(ui, page: Node) -> void:
 			_chip(ui, _row(page), Words.action(game, {"type": "recall"}), {"type": "recall"})
 	if Chord.begun(game):
 		_text(page, "The seven worlds" if not Chord.freed(game) else "The seven worlds: the wave has gone", true)
-		_text(page, "Attention %d of %d. Released %d of 7. A release is a silent hold under a hunter: come in unseen, then hold still." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+		if not Chord.freed(game):
+			_text(page, "Attention %d of %d. Released %d of 7. A release is a silent hold under a hunter: come in unseen, then hold still." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+		else:
+			_text(page, "Nothing is watching the ship now: Attention is spent. %s" % ("The war is over." if game.moons.has("peace") else "The war is running down."))
 		for p in game.data.chord.order:
 			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
 		if Chord.here(game) != "":

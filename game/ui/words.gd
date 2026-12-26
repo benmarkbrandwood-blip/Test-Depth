@@ -751,6 +751,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.chord.failed % port(data, e.world)
 		"chord_free":
 			return data.chord.free
+		"war_over":
+			return data.chord.peace_title + "\n\n" + data.chord.peace
 		"recalled":
 			return data.chord.recall % e.days
 		"moon_heard":

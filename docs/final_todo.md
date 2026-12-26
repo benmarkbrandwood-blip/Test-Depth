@@ -11,7 +11,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 
 ## Story
 - **FT4.** A Choir chain beyond Command's errand to Cantor (the same item as FT3, for the main story line).
-- **FT5.** Attention effects after chapter 6. The wave is the last point where Attention does anything.
+- **FT5 (built 2026-12-27: `docs/plan-g49-after-the-wave.md`).** Attention effects after chapter 6. The wave is the last point where Attention does anything.
 - **FT6.** Pictures for the seven worlds.
 - **FT7 (done 2026-12-26).** `CLAUDE.md` was out of date: it says the ship's consent and the five other endings are not built, but they are (`game/core/chord.gd`). Correct that line.
 

@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Moons = preload("moons.gd")
+const Chord = preload("chord.gd")
 
 
 # Called after every action: the days that have turned over since the last look.
@@ -21,14 +22,26 @@ static func active(game, system: String) -> Dictionary:
 	return game.data.states[entry.id] if entry.get("id", "") != "" else {}
 
 
+# After the wave the war runs down: war states end by the peace day, and no new one starts (docs/plan-g49-after-the-wave.md).
+static func peace_day(game) -> int:
+	return game.moons.chord.freed + game.data.chord.peace_days if Chord.freed(game) else 0
+
+
+static func at_peace(game, today: int) -> bool:
+	return Chord.freed(game) and today >= peace_day(game)
+
+
 static func _day(game, today: int) -> void:
 	var rules: Dictionary = game.data.rules.states
 	var running := 0
+	if at_peace(game, today) and not game.moons.has("peace"):
+		game.moons["peace"] = today
+		game.events.append({"kind": "war_over"})
 	for system in game.states.keys():
 		var entry: Dictionary = game.states[system]
 		if entry.id == "":
 			continue
-		if today >= entry.until:
+		if today >= entry.until or (Chord.freed(game) and game.data.states[entry.id].get("war", false) and today >= peace_day(game)):
 			game.events.append({"kind": "state_ended", "state": entry.id, "system": system})
 			game.states[system] = {"id": "", "until": today + game.data.states[entry.id].cooldown}
 		else:
@@ -39,7 +52,7 @@ static func _day(game, today: int) -> void:
 	if calm.is_empty():
 		return
 	var system: String = calm[game.rng.between("world", 0, calm.size() - 1)]
-	var ids: Array = game.data.states.keys()
+	var ids: Array = game.data.states.keys().filter(func(k): return not (Chord.freed(game) and game.data.states[k].get("war", false)))
 	var id: String = ids[game.rng.between("world", 0, ids.size() - 1)]
 	var record: Dictionary = game.data.states[id]
 	if record.closes_lanes and not may_blockade(game, system):
