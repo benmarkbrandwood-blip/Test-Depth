@@ -1,0 +1,58 @@
+# Hints on the job offers: a job whose end lies on the route the ship is sailing, or just past its end.
+# A setting kept with the others in user://settings.cfg: automatic (on, but off on the hard difficulty), on, or off.
+extends RefCounted
+
+const SETTINGS := "user://settings.cfg"
+const MODES := ["auto", "on", "off"]
+const PAST := 2          # days on from the route's last stop that still count as "just past"
+
+static var mode := "auto"
+static var _loaded := false
+
+
+static func load_settings() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS) == OK:
+		var said := String(cfg.get_value("play", "job_hints", "auto"))
+		mode = said if said in MODES else "auto"
+
+
+static func set_mode(value: String) -> void:
+	load_settings()
+	mode = value
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	cfg.set_value("play", "job_hints", mode)
+	cfg.save(SETTINGS)
+
+
+static func next_mode() -> String:
+	load_settings()
+	return MODES[(MODES.find(mode) + 1) % MODES.size()]
+
+
+static func enabled(game) -> bool:
+	load_settings()
+	return mode == "on" or (mode == "auto" and game.difficulty.get("preset", "normal") != "hard")
+
+
+static func label() -> String:
+	load_settings()
+	return {"auto": "automatic (on, off on the hard setting)", "on": "on", "off": "off"}[mode]
+
+
+# "" or the words to add to a job: `route` is the stops still to sail after this one.
+static func hint(game, route: Array, to_port: String) -> String:
+	if route.is_empty() or not enabled(game):
+		return ""
+	var data = game.data
+	var name: String = data.ports[to_port].name
+	if to_port in route:
+		return "Already on your route: %s is a stop." % name if to_port != route.back() else "Already on your route: %s is where you are going." % name
+	var last: String = route.back()
+	if to_port != last and game.can_sail(last, to_port) and data.days_between(last, to_port) <= PAST:
+		return "Just past your route: %s is %s on from %s." % [name, "1 day" if data.days_between(last, to_port) == 1 else "%d days" % data.days_between(last, to_port), data.ports[last].name]
+	return ""

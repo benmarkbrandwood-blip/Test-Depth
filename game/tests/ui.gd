@@ -1101,6 +1101,43 @@ func dock_hand_over() -> void:
 	check(_on_screen(ui, "to be handed over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
 
 
+# Job offers say when the job ends on the route being sailed or just past it; a setting, off by default on the hard setting.
+func job_hints() -> void:
+	var Hints = load("res://ui/job_hints.gd")
+	ui.start(6)
+	Hints.set_mode("auto")
+	var game = ui.game
+	var data = ui.data
+	var here: String = game.port
+	var offer: Dictionary = {}
+	for o in Jobs.offers(game):
+		offer = o
+		break
+	check(not offer.is_empty(), "there is a job on offer to test with")
+	var to: String = offer.to_port
+	check(Hints.hint(game, [], to) == "", "no route, no hint")
+	check(Hints.hint(game, ["greenreach", to], to).begins_with("Already on your route"), "a job to a stop on the route is said to be on it")
+	game.difficulty.preset = "hard"
+	check(not Hints.enabled(game) and Hints.hint(game, [to], to) == "", "the hard setting turns hints off by itself")
+	Hints.set_mode("on")
+	check(Hints.hint(game, [to], to) != "", "and the setting turns them on again")
+	Hints.set_mode("off")
+	game.difficulty.preset = "normal"
+	check(Hints.hint(game, [to], to) == "", "off is off")
+	Hints.set_mode("auto")
+	ui.route = [to]
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("RouteHint", true, false) != null or _on_screen(ui, "Already on your route") or not Jobs.offers(game).any(func(o): return o.to_port == to), "the Dock shows the hint on the job")
+	ui.route = []
+	ui.game = null
+	ui.setup = true
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("JobHints", true, false) != null, "the Settings page has the hints button")
+	ui.setup = false
+
+
 # The console: written answers, the model's when they will do, and never a change to the game.
 func console() -> void:
 	ui.start(6)
@@ -1712,6 +1749,7 @@ func _run() -> void:
 	await credits()
 	await console()
 	await dock_hand_over()
+	await job_hints()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

@@ -17,3 +17,5 @@
 9. **The duel's collapse and vanish clips** are now the hunter's, not the raider's (see `docs/todo-video-consistency.md`).
 
 **Item 7 setting (operator, 2026-12-26):** the job hints ("Already in your path", "Just past your path") are a setting on the Settings page, on by default, and off by default on the hard difficulty. Follow how the other difficulty-dependent settings are held (`docs/plan-g17-settings.md`).
+
+**Item 7 built (2026-12-26):** `game/ui/job_hints.gd`. On the Dock, a job whose end is a stop on the planned route says "Already on your route", and one within 2 days of the route's last stop says "Just past your route". Setting on the Settings page (JOB HINTS): automatic (on, off on the hard setting), on, off; kept in `user://settings.cfg` section `play`. It reads the planned route held by the screen (`ui.route`), so it only shows while a multi-leg route is under way.

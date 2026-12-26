@@ -5,6 +5,7 @@ const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
+const JobHints = preload("job_hints.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
@@ -233,6 +234,8 @@ static func settings(ui, box: Node) -> void:
 	var modes := _row(box)
 	for pair in [["always", "Always"], ["first", "First time only"], ["off", "Off"]]:
 		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
+	_text(box, "JOB HINTS", true)
+	_button(box, "Say when a job is on the route or just past it: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
 	_text(box, "CONSOLE SCREEN", true)
 	Crt.load_settings()
 	_button(box, "Console screen: " + ("plain text" if Crt.plain else "old green screen"), func(): Crt.set_plain(not Crt.plain); ui.refresh()).name = "ConsolePlain"
@@ -830,6 +833,9 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
 			data.days_between(game.port, offer.to_port), load, pay])
 		_text(page, Words.brief(game, offer.id))
+		var along: String = JobHints.hint(game, ui.route, offer.to_port)
+		if along != "":
+			_text(page, along, true).name = "RouteHint"
 		if offer.get("hunt", "") != "":
 			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.%s" % (" The scanner is burned out; mend it first, or the raiders will have to find you." if Faults.has_effect(game, "scanner_out") else ""))
 		if offer.has("boarding"):
