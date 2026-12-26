@@ -15,7 +15,7 @@ A part counts only if all earlier ones do. Before part 1 (a case lost in chapter
 - **The wave (the win), built 2026-12-26:** when the seventh release goes out (`Chord.freed`) the news card "THE WAVE" has Carry on, which leads into the whole reel (ten parts, the lines from the sixth, the win scene "YOU HAVE WON"), and the last button, Carry on, goes back to play: the game goes on after the wave (nothing is reset). `Reel.won` is true once the wave is out, so the same scenes are on the ending page of any later ending. Every other ending (a lost case, the five choices at the seventh world, the day closed) offers "What followed", the parts earned by plot progress, with no win scene.
 
 ## Left
-- The sighting of the figure during play, once Attention has risen (the operator's first decision), is not built: a contact on the Signals tab and the stalking scenes.
+- Nothing. The in-play stalking of the figure was **dropped by the operator, 2026-12-26**: the reel stays an after-the-game scene only.
 
 ## How the clips were made (2026-12-26, after the operator's review)
 - Parts 1 and 3 to 5 are model clips from composite keystones (the figure pasted into the room, blurred); part 2 a whitish blurred figure walking; 6 a blurred figure walking across the chart room; 7 the reptilian figure in paler clothes turning and walking through the wall (`tools/video/reel_keys2.py`); 8 and 9 model pictures of the face and of the body (`events/reel-8`, `reel-9`); 10 the realistic figure walking and breaking up. The reel's order swaps what was made as parts 2 and 3.

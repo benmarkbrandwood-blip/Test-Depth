@@ -36,4 +36,4 @@ Needs the operator's decisions on: whether the first sighting may come before th
 5. Pictures cost about 3 to 4 daily allowance runs; clips are local.
 
 ## Built 2026-12-26
-The after-game reel is built: `docs/plan-g46-demon-reel.md`. Still to do from this note: the in-play stalking once Attention has risen, and the win ending that sets the win scene.
+The after-game reel is built: `docs/plan-g46-demon-reel.md`. The win scene is shown when the wave goes out (built). **The in-play stalking idea above was dropped by the operator, 2026-12-26; do not build it.**
