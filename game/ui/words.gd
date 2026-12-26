@@ -357,7 +357,9 @@ static func action(game, a: Dictionary) -> String:
 			return "Test the finds in the lab (%d days; it shows what they are worth)" % data.expeditions.test_days
 		"sell_finds":
 			var n: int = Expedition.can_sell(game, a.item, a.which)
-			return "Sell %d %s %s (%d cr)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which)]
+			return "Sell %d %s %s (%d cr%s)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which), ", a dock hand's low price" if Expedition.scrap_here(game, a.item) else ""]
+		"discard_finds":
+			return "Throw out the %s (%d crates), unpaid" % [Expedition.item(data, a.item).name.to_lower(), game.finds[a.item].raw + game.finds[a.item].tested]
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), Pods.price(game, a.pod), data.pods[a.pod].days]
 		"upgrade":
@@ -889,6 +891,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"sold_finds":
 			var sold: String = load("res://core/expedition.gd").item(data, e.item).name.to_lower()
 			return "Sold %d of %s for %d cr.%s" % [e.crates, sold, e.got, " %d cr of it goes to the laboratory." % e.paid if e.get("paid", 0) > 0 else ""]
+		"discarded_finds":
+			return "%d crates of %s go over the side; the hold is clear." % [e.crates, load("res://core/expedition.gd").item(data, e.item).name.to_lower()]
 		"fitted":
 			return "The yard fits the %s. The ship stays in the yard while they work." % data.pods[e.pod].name.to_lower()
 		"lent":

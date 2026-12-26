@@ -484,6 +484,8 @@ func _moves() -> Array:
 		for which in ["raw", "tested"]:
 			if Expedition.can_sell(self, id, which) > 0:
 				out.append({"type": "sell_finds", "item": id, "which": which})
+		if expedition.is_empty():
+			out.append({"type": "discard_finds", "item": id})
 	for id in data.faults:
 		if faults[id].broken:
 			out.append({"type": "patch", "fault": id})
@@ -676,6 +678,8 @@ func apply(action: Dictionary) -> String:
 			why = Expedition.take_deal(self)
 		"sell_finds":
 			why = Expedition.sell(self, action.get("item"), action.get("which"))
+		"discard_finds":
+			why = Expedition.discard(self, action.get("item"))
 		"patch":
 			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":

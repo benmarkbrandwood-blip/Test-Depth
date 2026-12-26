@@ -141,3 +141,5 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - **Image models draw the real Moon and the real Earth** unless told "machine" and "invented"; the cybernetic moon needed a 4th try (`images/mood/cyber-moon.webp`, seed 4407). The earthlike planet is `images/mood/earthlike.webp`.
 - `tools/video/passages.py scan|snare|grapple|blockade|lanes`: frame-by-frame passages from existing pictures (rings, a closing ring, cables, ships arriving in flashes, a light wave). Keying a ship from a picture with a lit background does not work (boxes show); use the ship's own cut-out PNG.
 
+
+**Never overwrite a clip in place while the game may be running (2026-12-26).** Re-converting the face and speaker clips with `ffmpeg -y` straight onto the `.ogv` files while the operator's game was open (playing Brandt's face on the Citadel dock) was followed by a crash when the Map tab was opened. The converter now writes `NAME.part.ogv` and swaps it in with an atomic rename. Still: check `pgrep -af godot | grep -v headless` before a bulk convert or an import, and do not run `--import` against a game being played.

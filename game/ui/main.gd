@@ -73,6 +73,7 @@ var leaving := ""             # where the ship has just left from: its picture i
 var _asked := 0               # a reply is stale once this moves on
 var talk: Array = []          # what has passed on the ship's console: not saved, not part of the game
 var order_draft := ""         # half-typed order: kept while other buttons are pressed, until it is sent
+var console_typed := ""        # the last ship reply typed out on the console screen
 var draft := ""               # half-typed to the ship: kept across a redraw
 var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
@@ -229,6 +230,9 @@ func act(action: Dictionary) -> void:
 		if game.events.any(func(e): return e.kind == "passenger_closed"):
 			card = true
 			card_kind = "passenger"
+		if not card and game.events.any(func(e): return e.kind == "waking"):      # the ship wakes: its film fills the tab
+			card = true
+			card_kind = "awakening"
 		if not card:
 			news = []
 			for e in game.events:

@@ -10,6 +10,9 @@
    "repair_array",
    "still_events_array-patched"
   ],
+  "events/awakening": [
+   "story_waking+story_terminal"
+  ],
   "events/brandt-table": [
    "story_brandt-table",
    "still_events_brandt-table"
@@ -45,11 +48,11 @@
    "still_events_dispenser-broken"
   ],
   "events/duel-destroyed": [
-   "passage_collapse_prey-raider",
+   "passage_collapse_hunter",
    "still_events_duel-destroyed"
   ],
   "events/duel-disabled": [
-   "passage_vanish_prey-raider",
+   "passage_vanish_hunter",
    "still_events_duel-disabled"
   ],
   "events/duel-lost": [
@@ -136,9 +139,6 @@
   "events/scanner-room": [
    "passage_scan",
    "still_events_scanner-room"
-  ],
-  "events/ship-mind": [
-   "story_terminal"
   ],
   "events/trial-hearth": [
    "still_events_trial-hearth"

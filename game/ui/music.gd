@@ -16,7 +16,7 @@ const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_e
 	"assassin": "alert", "overdue": "alert", "looted": "discover", "handed_over": "objective_progress", "repaid": "objective_progress",
 	"captured": "objective_solved", "duel": "alert", "fight_start": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
 	"duel_lost": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat",
-	"paid": "coins", "distress_real": "coins", "distress_trick": "lure", "lure_sprung": "lure", "thief": "lure", "stalk_begin": "fold"}
+	"paid": "coins", "distress_real": "coins", "distress_trick": "lure", "lure_sprung": "lure", "thief": "lure", "stalk_begin": "fold", "waking": "waking"}
 
 var on := true                      # the player's switch; kept in user://music.cfg
 var volume_db := -6.0

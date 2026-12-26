@@ -1,4 +1,4 @@
-# G44: the ship's console as an old-time terminal (plan for later, nothing built)
+# G44: the ship's console as an old-time terminal (built 2026-12-26)
 
 Written 2026-12-25 from the operator's idea: the Console tab should look like a glowing green phosphor screen (like a cool-retro-term window, an old Apple or DOS machine), not game text on the usual page. The operator's reference pictures are screenshots of a Linux terminal program with a CRT look.
 
@@ -21,3 +21,6 @@ The Godot 4.8 engine can draw this with its own tools; no new engine is needed.
 - Curved glass and blur reduce legibility for long ship replies; keep the curve slight.
 - The text-entry line inside a shader-warped viewport can feel off when clicking; keep the real input a normal control, and warp only the picture.
 - Cost: small. Under a day for the look, a day for the page and tests.
+
+## Built 2026-12-26
+`game/ui/crt_console.gd` (bezel, glass shader with scanlines, vignette and flicker over the page's own controls, VT323 letters at size 26 with a faint glow, green and bright green as in the ship-waking film, a typed-out newest reply, a blinking caret). No curved warp: the glass is drawn over the real controls, so clicking stays exact. Setting "Console screen: old green screen / plain text" on the Settings page (`ConsolePlain`, kept in `user://settings.cfg`; default is the green screen). The console tab shows no film (operator, 2026-12-26): the ship's waking has its own large card instead (`events/awakening`: the lights-on film then the console film, one after the other, with the `sting_waking` sound). Font and licence in `game/art/fonts/`, credits section "The ship's console screen". Tests: the green screen holds the entry line, and Plain console shows the usual page with the same text. Not yet seen on a real screen by Claude (no display of its own): the operator should check size, glow and the scanline strength.

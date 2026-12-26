@@ -106,6 +106,20 @@
    ]
   },
   {
+   "heading": "The ship's console screen",
+   "lines": [
+    "The letters on the console screen are VT323, free to use under the SIL Open Font License 1.1; the licence text is kept with the font in the game's files."
+   ],
+   "models": [
+    {
+     "id": "google/fonts-vt323",
+     "name": "VT323 (console letters)",
+     "by": "Peter Hull and the VT323 Project Authors",
+     "licence": "SIL Open Font License 1.1"
+    }
+   ]
+  },
+  {
    "heading": "Star-system data",
    "lines": [
     "The shapes of the game's star systems (how many bodies, which are giants, rocky, icy or belts, and how far apart) follow patterns of our own solar system and of published planetary systems. No names, numbers or text are copied.",

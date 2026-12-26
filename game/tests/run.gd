@@ -1528,7 +1528,8 @@ func test_specialist_buyers() -> void:
 	game.port = "gaslight"
 	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.buyers["pleasure city"].tested / 100, "a buyer with no such firm pays the going rate")
 	game.port = "rafe"
-	check(Expedition.price(game, "stillbloom", "tested") == 0, "an uncertified laboratory sells nowhere else")
+	var scrap: Dictionary = data.expeditions.scrap
+	check(Expedition.price(game, "stillbloom", "tested") == value * scrap.tested / 100, "an uncertified laboratory sells nowhere else but to a dock hand, at a low price")
 	game.pods.append("lab")
 	game.port = "seedvault"
 	game.finds = {"stillbloom": {"raw": 0, "tested": 9}}
@@ -1541,7 +1542,7 @@ func test_specialist_buyers() -> void:
 	game.port = "rafe"
 	game.visit.sold = {}
 	check(Expedition.price(game, "stillbloom", "tested") == value * data.expeditions.kinds.botanical.premium.agent / 100 * data.expeditions.kinds.botanical.premium.pay.rare / 100 and Expedition.buys_here(game), "then their agents take rare plants at any market")
-	check(Expedition.price(game, "mosswort", "tested") == 0 and Expedition.price(game, "stillbloom", "raw") == 0, "but not common or untested ones")
+	check(Expedition.price(game, "mosswort", "tested") == Expedition.item(data, "mosswort").value * scrap.tested / 100 and Expedition.price(game, "stillbloom", "raw") == value * scrap.raw / 100, "but common or untested ones only fetch the dock hand's price")
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and Expedition.certified(loaded.game), "the certificate is saved")
 
@@ -1672,6 +1673,30 @@ func test_botany() -> void:
 	check(game.apply({"type": "test_finds"}) == "" and game.finds.silverfern.tested == 3 and game.finds.silverfern.raw == 0, "tested")
 	check(game.known.silverfern == "fair" and game.known.glowcap == "fair" or game.known.glowcap == "fine", "and the Captain learns what they are worth: %s" % [game.known])
 	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "tested"}) != "", "a garden world camp does not buy them")
+	var held: Dictionary = game.finds.duplicate(true)
+	var at_camp: String = game.port
+	var dealer := ""
+	for place in data.ports:
+		var kind: String = data.ports[place].kind
+		if kind != data.expeditions.kinds.botanical.site and not data.expeditions.kinds.botanical.buyers.has(kind):
+			dealer = place
+			break
+	game.port = dealer
+	game.visit = game.new_visit()
+	var visits_before: int = game.lab_deal.visits.size()
+	check(Expedition.scrap_here(game, "silverfern") and Expedition.can_sell(game, "silverfern", "tested") > 0, "a dock hand takes plants where nobody buys them")
+	check(Expedition.price(game, "silverfern", "tested") < Expedition.item(data, "silverfern").value * 55 / 100 + 1 and Expedition.price(game, "silverfern", "tested") > 0, "at a low price")
+	var before_cash: int = game.cash
+	check(game.apply({"type": "sell_finds", "item": "silverfern", "which": "tested"}) == "" and game.cash > before_cash and game.lab_deal.visits.size() == visits_before, "sold cheap, and it does not count as dealing with a buyer")
+	game.finds = held.duplicate(true)
+	check(game.legal_actions().any(func(a): return a.type == "discard_finds" and a.item == "glowcap"), "a find can be thrown out")
+	var used_before: int = Market.used(game)
+	check(game.apply({"type": "discard_finds", "item": "glowcap"}) == "" and not game.finds.has("glowcap") and Market.used(game) < used_before, "thrown out, and the hold is freed")
+	check(game.apply({"type": "discard_finds", "item": "glowcap"}) != "", "nothing left of it to throw out")
+	check(Expedition.buyers_of(game, "silverfern").size() > 0 and data.expeditions.kinds.botanical.buyers.has(data.ports[Expedition.buyers_of(game, "silverfern")[0]].kind), "the buyers' list names places that do buy them")
+	game.finds = held.duplicate(true)
+	game.port = at_camp
+	game.visit = game.new_visit()
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.finds == game.finds and loaded.game.surveyed == game.surveyed and loaded.game.known == game.known, "finds, searched ground and what is known are saved")
 	game.port = "seedvault"

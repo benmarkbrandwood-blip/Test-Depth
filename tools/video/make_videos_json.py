@@ -32,7 +32,7 @@ for n in names:
         add("things/" + n[5:], n)
     elif re.match(r"job_j\d+$", n):
         add("things/job-" + n[4:], n)
-    elif n in ("still_events_waking", "still_events_ship-mind", "still_events_wave"):
+    elif n in ("still_events_waking", "still_events_ship-mind", "still_events_wave", "still_events_awakening"):
         pass          # operator: these pictures play their story clips (lights coming on, terminal, wave), not a zoomed push-in
     elif n.startswith("still_"):
         kind, rest = n[6:].split("_", 1)
@@ -52,9 +52,9 @@ add("voyage/fold-in", "passage_fold-in", True)
 add("voyage/fold-out", "passage_fold-out", True)
 add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
-add("events/duel-destroyed", "passage_collapse_prey-raider", True)
-add("events/duel-disabled", "passage_vanish_prey-raider", True)
-for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/ship-mind": "story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table", "events/file-wall": "story_file-wall"}.items():
+add("events/duel-destroyed", "passage_collapse_hunter", True)       # the foe in a duel is the hunter
+add("events/duel-disabled", "passage_vanish_hunter", True)
+for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/awakening": "story_waking+story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table", "events/file-wall": "story_file-wall"}.items():
     add(key, clip, True)
 add("places/dock", "passage_berth", True)
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:
@@ -69,5 +69,12 @@ if "--convert" in sys.argv or "--convert-all" in sys.argv:
     for c in want:
         if os.path.exists(os.path.join(dest, c + ".ogv")) and "--force" not in sys.argv:
             continue          # already converted
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(CLIPS, c + ".mp4"), "-vf", "scale=768:432", "-c:v", "libtheora", "-q:v", "4", "-an", os.path.join(dest, c + ".ogv")], check=True)
+        src = os.path.join(CLIPS, c + ".mp4")
+        size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip().split(",")
+        tall = int(size[1]) > int(size[0])          # faces and other tall clips keep their shape: 432 high, however wide that makes them (a tall clip stretched to 16:9 shows squashed)
+        scale = "scale=-2:432" if tall else "scale=768:432"
+        final = os.path.join(dest, c + ".ogv")
+        part = os.path.join(dest, c + ".part.ogv")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", scale, "-c:v", "libtheora", "-q:v", "4", "-an", part], check=True)
+        os.replace(part, final)      # swapped in whole: a game that has the old file open keeps reading the old one (overwriting in place crashed a running game, 2026-12-26)
     print("converted", len(want))

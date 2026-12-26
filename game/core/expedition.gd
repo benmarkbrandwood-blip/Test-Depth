@@ -182,6 +182,8 @@ static func test(game) -> String:
 static func price(game, id: String, which: String) -> int:
 	var kind: String = kind_of_item(game.data, id)
 	var buys: Dictionary = game.data.expeditions.kinds[kind].buyers.get(game.data.ports[game.port].kind, {})
+	if scrap_here(game, id):        # nobody here buys it properly: a dock hand takes plants cheap
+		buys = game.data.expeditions.scrap
 	var paid: int = buys.get(which, 0) * item(game.data, id).value / 100 * Career.kind_percent(game, kind) / 100      # per setting, where a kind has one
 	var premium: Dictionary = game.data.expeditions.kinds[kind].get("premium", {})     # specialist firms pay what it takes for the scarce ones
 	if game.data.ports[game.port].kind in premium.get("places", []):
@@ -192,6 +194,37 @@ static func price(game, id: String, which: String) -> int:
 	if botany.has("glut_percent") and scarce(game.data, id) and game.day() - game.glut.get(game.port + "|" + id, -1000) < botany.rest_days:
 		paid = paid * botany.glut_percent / 100      # they have only just had one
 	return paid
+
+
+# True where only the dock hand's low price is offered: a plant sample at a place whose kind has no buyer for it.
+static func scrap_here(game, id: String) -> bool:
+	var kind: String = kind_of_item(game.data, id)
+	var place_kind: String = game.data.ports[game.port].kind
+	return kind == "botanical" and place_kind != game.data.expeditions.kinds[kind].site and not game.data.expeditions.kinds[kind].buyers.has(place_kind)      # a camp on the growing ground has no one to sell to
+
+
+# Throws every crate of one find overboard; nothing is paid, and the hold is freed.
+static func discard(game, id: Variant) -> String:
+	if not id is String or not game.finds.has(id) or not game.expedition.is_empty():
+		return "there is nothing of that to throw out now"
+	var n: int = game.finds[id].raw + game.finds[id].tested
+	game.finds.erase(id)
+	game.events.append({"kind": "discarded_finds", "item": id, "crates": n})
+	return ""
+
+
+# Places that buy this find properly (not the dock hand), nearest first: the same system, then the rest by name.
+static func buyers_of(game, id: String) -> Array:
+	var kind: String = kind_of_item(game.data, id)
+	var here: String = game.data.system_of(game.port)
+	var near: Array = []
+	var far: Array = []
+	for place in game.data.ports:
+		if place != game.port and game.data.expeditions.kinds[kind].buyers.has(game.data.ports[place].kind):
+			(near if game.data.system_of(place) == here else far).append(place)
+	near.sort()
+	far.sort()
+	return near + far
 
 
 # Specialist firms certify a laboratory they have dealt with often enough; the scarce plants it names sell anywhere.
@@ -229,7 +262,7 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		game.lab_deal.loan -= toward
 	toward += Career.repay(game, got - paid - toward)
 	game.cash += got - paid - toward
-	if not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold
+	if not scrap_here(game, id) and not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold (not to a dock hand)
 		game.visit.sold["find_counted"] = 1
 		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
 	game.finds[id][which] -= n

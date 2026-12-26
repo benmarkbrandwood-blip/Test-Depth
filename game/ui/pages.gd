@@ -4,6 +4,7 @@ extends RefCounted
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
 const Clips = preload("clips.gd")
+const Crt = preload("crt_console.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
@@ -232,6 +233,9 @@ static func settings(ui, box: Node) -> void:
 	var modes := _row(box)
 	for pair in [["always", "Always"], ["first", "First time only"], ["off", "Off"]]:
 		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
+	_text(box, "CONSOLE SCREEN", true)
+	Crt.load_settings()
+	_button(box, "Console screen: " + ("plain text" if Crt.plain else "old green screen"), func(): Crt.set_plain(not Crt.plain); ui.refresh()).name = "ConsolePlain"
 	_button(box, "Play again when you scroll back to a picture: " + ("On" if Clips.replay else "Off"), func(): Clips.set_replay(not Clips.replay); ui.refresh()).name = "VideosReplay"
 
 
@@ -771,6 +775,10 @@ static func _port(ui, page: Node) -> void:
 		var entry: Dictionary = data.jobs[game.job.id]
 		_text(page, "In hand: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
 	_dock_picture(ui, page)
+	if game.deciding.is_empty() and Bounty.can_deliver(game):       # a second matter that waits here: told on the Dock as well as in the Bar
+		var held := Bounty.entry(game, game.prisoner.id)
+		_text(page, ("%s is dead, and the fee for it is owed here: %d cr." if Bounty.kind(held) == "mark" else "%s is aboard under guard and is to be handed over here: %d cr. It is also done in the Bar.") % [held.name, Bounty.pay_for(game)], true)
+		_chip(ui, _row(page), Words.action(game, {"type": "deliver"}), {"type": "deliver"})
 	if not game.deciding.is_empty():
 		_choice(ui, page)
 		return
@@ -1161,15 +1169,20 @@ static func _routine(ui, page: Node, room: String) -> void:
 # The ship's own panel: what its instruments say, and a place to speak to it.
 static func _console(ui, page: Node) -> void:
 	var game = ui.game
-	_text(page, "SHIP'S CONSOLE: Siebenschlaefer, VB-7", true)
-	_text(page, "  ".join(ShipVoice.status(game)))
+	Crt.load_settings()
+	var crt := not Crt.plain
+	var box: Node = Crt.screen(page) if crt else page
+	_console_line(box, crt, "SHIP'S CONSOLE: Siebenschlaefer, VB-7", true)
+	if crt:
+		_console_line(box, crt, "> EAR: idle. Day %d. Ready." % game.day(), false, true)
+	_console_line(box, crt, "  ".join(ShipVoice.status(game)))
 	for line in ShipVoice.indications(game):
-		_text(page, line)
+		_console_line(box, crt, line)
 	if game.waking.has("done") and Comms.say(game, 1) != "" and (Comms.overdue(game) or Comms.speaker(game) == 1):
-		_text(page, "The ship says: " + Comms.say(game, 1), true)
+		_console_line(box, crt, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
-		_text(page, "Logged: " + line)
-	_text(page, "You may ask me about the powers, places and people we have met, and what we have found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
+		_console_line(box, crt, "Logged: " + line)
+	_console_line(box, crt, "You may ask me about the powers, places and people we have met, and what we have found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -1181,15 +1194,29 @@ static func _console(ui, page: Node) -> void:
 	line.text_submitted.connect(func(t: String):
 		ui.speaking = true
 		ui.speak(t))
-	page.add_child(line)
+	if crt:
+		Crt.style(line, true)
+	box.add_child(line)
 	if ui.speaking:
 		line.grab_focus.call_deferred()
 	var recent: Array = ui.talk.slice(-8)
 	recent.reverse()                  # the newest stays in view, under the box
-	for entry in recent:
+	for i in recent.size():
+		var entry: Dictionary = recent[i]
 		var stamp: String = ("[%s] " % entry.at) if entry.get("at", "") != "" else ""
-		_text(page, "%sCaptain: %s" % [stamp, entry.you])
-		_text(page, "%sShip: %s" % [stamp, entry.ship], true)
+		_console_line(box, crt, "%sCaptain: %s" % [stamp, entry.you], false, true)
+		var reply := _console_line(box, crt, "%sShip: %s" % [stamp, entry.ship], true)
+		if crt and i == 0 and DisplayServer.get_name() != "headless" and ui.console_typed != entry.ship:
+			ui.console_typed = entry.ship
+			Crt.type_out(reply)
+
+
+# One line of the console: plain page text, or green on the old screen.
+static func _console_line(box: Node, crt: bool, words: String, heading := false, bright := false) -> Label:
+	var label := _text(box, words, heading and not crt)
+	if crt:
+		Crt.style(label, heading or bright)
+	return label
 
 
 static func _notes(ui, page: Node) -> void:
@@ -1271,6 +1298,10 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	if ui.card_kind == "awakening":
+		_picture(box, "events/awakening", 560)        # large enough to read the screen
+		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		return
 	if ui.card_kind == "news":
 		_text(box, "ON THE DOCK", true)
 		if ui.news_picture != "":
@@ -1852,8 +1883,6 @@ static func _waking(ui, page: Node) -> void:
 	if now.is_empty():
 		return
 	_text(page, now.title, true)
-	if now.id == "speaks":
-		_picture(page, "events/ship-mind", 220)
 	if now.id == "command":
 		_liaison(ui, page, "face/brandt-cover", now.lines)
 	else:
@@ -2180,6 +2209,16 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, ui.data.expeditions.kinds[kind].get("wild_ground" if Expedition.wild_now(ui.game, ui.data.expeditions.kinds[kind], ui.game.port) else "ground") if why == "" else "Exploring: %s." % why)
 			if Expedition.picked_over(game, ui.data.expeditions.kinds[kind]):
 				_text(page, "The rare growth here has been taken lately; there will be no more for a while.")
+		if not game.finds.is_empty() and not Expedition.buys_here(game):
+			var shown: PackedStringArray = []
+			for id in game.finds:
+				if Expedition.kind_of_item(ui.data, id) == "botanical":
+					for place in Expedition.buyers_of(game, id).slice(0, 3):
+						var name: String = "%s (%s)" % [Words.port(ui.data, place), ui.data.systems[ui.data.system_of(place)].name]
+						if not name in shown:
+							shown.append(name)
+			var cheap: bool = game.finds.keys().any(func(id): return Expedition.scrap_here(game, id))
+			_text(page, "Nobody here buys finds properly. %s%s" % ["A dock hand will take plants for a low price, or they can be thrown out to free the hold." if cheap else "They can be thrown out to free the hold.", " They sell for more at: %s." % ", ".join(shown) if not shown.is_empty() else ""])
 		if Expedition.buys_here(game):
 			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
 			if ui.data.expeditions.kinds.values().any(func(k): return ui.data.ports[game.port].kind in k.get("premium", {}).get("places", [])):
@@ -2201,7 +2240,7 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "lab_deal", "salvage_lab", "take_backing"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "discard_finds", "lab_deal", "salvage_lab", "take_backing"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

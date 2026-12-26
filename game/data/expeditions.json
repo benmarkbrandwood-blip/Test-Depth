@@ -4,6 +4,7 @@
  "test_days": 2,
  "survey_finds": 4,
  "picks_max": 3,
+ "scrap": {"raw": 30, "tested": 55, "who": "A dock hand"},
  "buyer_cap": 6,
  "deal": {
   "visits": 3,

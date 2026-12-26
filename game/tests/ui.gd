@@ -7,6 +7,7 @@ const Words = preload("res://ui/words.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Pages = preload("res://ui/pages.gd")
 const Clips = preload("res://ui/clips.gd")
+const Crt = preload("res://ui/crt_console.gd")
 const Investigate = preload("res://core/investigate.gd")
 
 var checks := 0
@@ -379,6 +380,13 @@ func brief() -> void:
 	await process_frame
 	check(_on_screen(ui, "CHAPTER CLOSED: COLD CONDUCT") and ui.find_child("CarryOn", true, false) != null, "chapter 2's closing card")
 	scan(ui)
+	ui.card = true
+	ui.card_kind = "awakening"
+	ui.refresh()
+	await process_frame
+	var film: Node = ui.find_child("CarryOn", true, false)
+	check(film != null and _find_art(ui, "events/awakening") != null and ui.find_child("Speak", true, false) == null, "the ship waking has a card of its own, with the film large and no console on it")
+	check(load("res://ui/music.gd").STINGS.get("waking", "") == "waking" and FileAccess.file_exists("res://audio/sting/sting_waking_1.ogg"), "the ship waking has its own sound")
 	ui.look_at("card", false)
 	ui.start(4)
 	ui.game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}      # the spy chapter is long closed
@@ -1081,6 +1089,18 @@ func music() -> void:
 	ui.sound.plan = {}
 
 
+# Someone held for a warrant can be handed over from the Dock too, and the Dock says so.
+func dock_hand_over() -> void:
+	ui.start(6)
+	var w: Dictionary = ui.data.bounty.warrants[0]
+	ui.game.port = w.from
+	ui.game.prisoner = {"day": ui.game.day(), "id": w.id}
+	ui.look_at("tab", "Dock")
+	await process_frame
+	await process_frame
+	check(_on_screen(ui, "to be handed over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
+
+
 # The console: written answers, the model's when they will do, and never a change to the game.
 func console() -> void:
 	ui.start(6)
@@ -1089,6 +1109,15 @@ func console() -> void:
 	await process_frame
 	check(ui.find_child("Speak", true, false) != null and ui.find_child("Order", true, false) == null, "a box of its own")
 	check(_on_screen(ui, "SHIP'S CONSOLE") and _visible_text(ui, []).is_empty(), "readable")
+	var crt_screen: Node = ui.find_child("CrtScreen", true, false)
+	check(crt_screen != null and crt_screen.find_child("Speak", true, false) != null and crt_screen.find_child("Glass", true, false) != null, "the console is drawn as the old green screen, with its entry line inside")
+	Crt.plain = true
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("CrtScreen", true, false) == null and ui.find_child("Speak", true, false) != null and _on_screen(ui, "SHIP'S CONSOLE"), "Plain console shows the usual page with the same text")
+	Crt.plain = false
+	ui.refresh()
+	await process_frame
 	var before: String = Save.to_text(ui.game)
 	for pair in [["Who is the spy?", "", "No record identifies a person as an agent."],
 			["Do you like the dark?", "Outside the hull it is cold. I measure no more.", "Outside the hull it is cold."],
@@ -1377,6 +1406,16 @@ func typed_orders() -> void:
 	var began := Time.get_ticks_msec()
 	check(await real.ask("hello") == null and Time.get_ticks_msec() - began < 6000, "an absent server")
 	real.queue_free()
+
+
+func _find_art(node: Node, art: String) -> Node:
+	if node.has_meta("art") and node.get_meta("art") == art:
+		return node
+	for c in node.get_children():
+		var hit := _find_art(c, art)
+		if hit != null:
+			return hit
+	return null
 
 
 func _on_screen(node: Node, words: String) -> bool:
@@ -1672,6 +1711,7 @@ func _run() -> void:
 	await videos()
 	await credits()
 	await console()
+	await dock_hand_over()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

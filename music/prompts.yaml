@@ -331,3 +331,16 @@ tracks:
     seconds: 20
     prompts:
       - "a sudden dark low hit and a metallic clang of a hook catching a hull, a short ominous swell, trap sprung"
+  # ---- the ship's mind waking, 2026-12-26 (plays with the awakening film) ----
+  sting_waking_1:
+    state: sting_waking
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "bewildered and excited, a quiet electronic mind switching on, soft hesitant glassy notes that rise in wonder, small questioning two-note phrases, a gentle pulse that quickens, then a warm hopeful swell, curious and awed"
+  sting_waking_2:
+    state: sting_waking
+    kind: stinger
+    seconds: 20
+    prompts:
+      - "a machine waking up confused and thrilled, flickering soft synthesiser bells stumbling upward, shimmering pad, a heartbeat-like low pulse, rising excitement resolving into a calm warm chord"

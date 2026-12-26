@@ -758,5 +758,27 @@
    "00.wav"
   ],
   "lufs": -16
+ },
+ "sting_waking_1": {
+  "file": "out/sting_waking_1.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
+ },
+ "sting_waking_2": {
+  "file": "out/sting_waking_2.ogg",
+  "seconds": 20.0,
+  "loops": false,
+  "bpm": 70,
+  "key": "D minor",
+  "clips": [
+   "00.wav"
+  ],
+  "lufs": -16
  }
 }
