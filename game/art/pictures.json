@@ -5364,5 +5364,60 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a clean modern laboratory bench on a starship with a small shallow glass dish under a bright examination lamp, a tiny pale thread-like organism resting in the dish, microscope and instruments beside it, cool white light, matte dark grey faceted panels, nobody in the room, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-surrendered.webp",
+  "seed": 4841,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a dark starship control room with every light dying, rows of dim consoles gone black, one small amber lamp still lit above an empty captain's chair, a vast cold dark window beyond, matte dark grey faceted panels, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-sealed.webp",
+  "seed": 4842,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a huge circular vault door made of nested metal rings closing slowly over a glowing white-blue core inside a dark chamber, frost forming on the metal, cold grey light, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-ascended.webp",
+  "seed": 4843,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, deep space, five small grey moons overgrown with plated machinery and glowing cyan circuitry arranged in a wide arc, and a sixth point of cyan light forming between them like a new moon, faint lines of light joining all six, stars, no ship, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-bargained.webp",
+  "seed": 4846,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a vast calm dark void with a huge plain ring of pale light with two simple glowing hands and nothing else on it, a completely blank face with no numbers, no marks and no ticks, faint trails of light flowing backward around it, cool silver and blue light, empty space, no ship, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-haldmark.webp",
+  "seed": 4847,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a plain grey hangar where a small experimental ship with a plain unmarked dark grey hull, no stripes, no badges, no insignia and no flags, is held by docking clamps under harsh white floodlights, rows of empty uniform-grey consoles, a long polished table with one empty chair in the foreground, cold clinical light, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

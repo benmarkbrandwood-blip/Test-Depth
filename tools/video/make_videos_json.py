@@ -32,6 +32,8 @@ for n in names:
         add("things/" + n[5:], n)
     elif re.match(r"job_j\d+$", n):
         add("things/job-" + n[4:], n)
+    elif n in ("still_events_waking", "still_events_ship-mind", "still_events_wave"):
+        pass          # operator: these pictures play their story clips (lights coming on, terminal, wave), not a zoomed push-in
     elif n.startswith("still_"):
         kind, rest = n[6:].split("_", 1)
         add("%s/%s" % (kind, rest), n)

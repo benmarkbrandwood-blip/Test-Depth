@@ -1249,6 +1249,7 @@ static func _pods(ui, page: Node) -> void:
 static func ending(ui, box: Node) -> void:
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
 	if ui.game.ending.outcome in ui.data.chord.endings:
+		_picture(box, "voyage/fold-in" if ui.game.ending.outcome == "stayed_under" else "events/ending-" + ui.game.ending.outcome, 260)
 		var out := _row(box)
 		_button(out, "Main menu", func():
 			ui.game = null

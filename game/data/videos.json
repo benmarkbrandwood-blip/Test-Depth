@@ -55,6 +55,21 @@
   "events/duel-lost": [
    "still_events_duel-lost"
   ],
+  "events/ending-ascended": [
+   "still_events_ending-ascended"
+  ],
+  "events/ending-bargained": [
+   "still_events_ending-bargained"
+  ],
+  "events/ending-haldmark": [
+   "still_events_ending-haldmark"
+  ],
+  "events/ending-sealed": [
+   "still_events_ending-sealed"
+  ],
+  "events/ending-surrendered": [
+   "still_events_ending-surrendered"
+  ],
   "events/file-wall": [
    "still_events_file-wall"
   ],
@@ -119,8 +134,7 @@
    "still_events_scanner-room"
   ],
   "events/ship-mind": [
-   "story_terminal",
-   "still_events_ship-mind"
+   "story_terminal"
   ],
   "events/trial-hearth": [
    "still_events_trial-hearth"
@@ -135,12 +149,10 @@
    "still_events_trial-warden"
   ],
   "events/waking": [
-   "story_waking",
-   "still_events_waking"
+   "story_waking"
   ],
   "events/wave": [
-   "story_wave",
-   "still_events_wave"
+   "story_wave"
   ],
   "evidence/item-graphite": [
    "still_evidence_item-graphite"
