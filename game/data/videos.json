@@ -54,6 +54,9 @@
   "events/duel-lost": [
    "still_events_duel-lost"
   ],
+  "events/file-wall": [
+   "still_events_file-wall"
+  ],
   "events/fin-broken": [
    "still_events_fin-broken"
   ],
@@ -675,6 +678,7 @@
    "still_places_brig"
   ],
   "places/dock": [
+   "passage_berth",
    "loop_dock",
    "still_places_dock"
   ],

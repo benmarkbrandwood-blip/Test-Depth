@@ -2039,6 +2039,7 @@ static func _file(ui, page: Node) -> void:
 	if game.dossier.is_empty():
 		return
 	_text(page, "Command's brief and the file", true)
+	_picture(page, "events/file-wall", 200)
 	if Dossier.closed(game):
 		_text(page, "Chapter closed on day %d: Cold Conduct." % game.dossier.closed)
 	var who: Dictionary = Dossier.leader(game)

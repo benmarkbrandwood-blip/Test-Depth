@@ -54,6 +54,7 @@ add("events/duel-destroyed", "passage_collapse_prey-raider", True)
 add("events/duel-disabled", "passage_vanish_prey-raider", True)
 for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/ship-mind": "story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table"}.items():
     add(key, clip, True)
+add("places/dock", "passage_berth", True)
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:
     add("mood/moon-" + moon, "story_moon-" + moon, True)
 m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k.split("@")[0] + ".webp"))}   # only pictures the game has

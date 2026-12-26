@@ -5287,5 +5287,16 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction, a small plain meeting table in a dim modern starship office, two chairs facing each other, a closed grey folder and a metal cup on the table, an empty chair, soft warm lamp light, matte dark grey faceted panels, nobody in the room, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/file-wall.webp",
+  "seed": 4821,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A dim ship's cabin wall covered with pinned papers, photographs and strings of red thread joining them, a desk lamp throwing warm light on the wall, a freshly pinned page at the centre, rows of blurred unreadable documents and folders, a coffee cup on a shelf, moody cinematic still, no text, no letters, no people",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
