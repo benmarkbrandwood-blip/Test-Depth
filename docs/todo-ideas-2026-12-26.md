@@ -15,3 +15,5 @@
 
 8. **Face clips were squashed (fixed 2026-12-26):** the converter forced every clip to 768x432; portrait clips (faces, speakers) now keep their own shape (`scale=-2:432`, 288x432).
 9. **The duel's collapse and vanish clips** are now the hunter's, not the raider's (see `docs/todo-video-consistency.md`).
+
+**Item 7 setting (operator, 2026-12-26):** the job hints ("Already in your path", "Just past your path") are a setting on the Settings page, on by default, and off by default on the hard difficulty. Follow how the other difficulty-dependent settings are held (`docs/plan-g17-settings.md`).

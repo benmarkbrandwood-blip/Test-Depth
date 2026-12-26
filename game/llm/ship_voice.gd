@@ -132,6 +132,9 @@ static func written(game, said: String) -> String:
 	var lore: Dictionary = lore_entry(game, line)
 	if not lore.is_empty():
 		return lore_text(game, lore)
+	var general := overview(game, line)
+	if general != "":
+		return general
 	for topic in topics:
 		if topic.name == "place" and topic.words.any(func(w): return Reader._has(line, w)):
 			return _text(game, "place")
@@ -142,6 +145,32 @@ static func written(game, said: String) -> String:
 		if topic.words.any(func(w): return Reader._has(line, w)):
 			return _text(game, topic.name)
 	return ""
+
+
+# General questions the ship can answer from its own records, in code: the powers (a line each from the encyclopedia), and how the ship is.
+static func overview(game, line: String) -> String:
+	var about: Dictionary = game.data.lore.overview
+	if about.condition_words.any(func(w): return Reader._has(line, w)):
+		return condition(game)
+	if not about.words.any(func(w): return Reader._has(line, w)):
+		return ""
+	var lines: Array = []
+	for topic in game.data.lore.topics:
+		if topic.get("power", false):
+			var text: String = lore_text(game, topic)
+			if text != game.data.lore.unknown:
+				lines.append(text.get_slice(". ", 0).trim_suffix(".") + ".")
+	return about.lead + " ".join(lines) + " Ask about any of them by name." if not lines.is_empty() else about.empty
+
+
+# How the ship is, from its own state: faults, and the crew's morale.
+static func condition(game) -> String:
+	var broken: Array = game.data.faults.keys().filter(func(id): return game.faults[id].broken).map(func(id): return game.data.faults[id].name.to_lower())
+	var worn: Array = game.data.faults.keys().filter(func(id): return not game.faults[id].broken and game.faults[id].patched).map(func(id): return game.data.faults[id].name.to_lower())
+	var said := "Failed: %s." % ", ".join(broken) if not broken.is_empty() else "Nothing has failed."
+	if not worn.is_empty():
+		said += " Patched, and will fail again: %s." % ", ".join(worn)
+	return "%s The crew's morale is %d of 5." % [said, game.morale]
 
 
 # A written line for open talk, when the model has nothing that will do.

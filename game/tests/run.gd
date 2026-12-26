@@ -3878,6 +3878,11 @@ func test_choir() -> void:
 	check(not Reader.actions(game, "travel", "take us to the cold place", {}).is_empty() and Reader.actions(game, "travel", "take us to the cold place", {}).all(func(x): return x.to == Routes.plan(game, "hollow")[0]), "and 'the cold place' is an order")
 	game.moons.erase("choir")
 	check(ShipVoice.written(game, "where is the cold place").contains("Scree"), "before the Choir it knows only where")
+	var powers: String = ShipVoice.written(game, "as an encyclopedia, please tell me about the factions in this universe")
+	check(powers.contains("Haldmark") and powers.contains("Concord") and powers.contains("Combine") and not powers.contains("measure"), "a general question about the factions is answered from the records: " + powers)
+	check(ShipVoice.written(game, "tell me about the factions") == powers and ShipVoice.written(game, "who is at war?") == powers, "in whatever words")
+	check(ShipVoice.written(game, "How are you doing, ship?").contains("morale is %d of 5" % game.morale), "how the ship is comes from its own state")
+	check(ShipVoice.written(game, "tell me about the Combine").contains("The Combine"), "a named power still gets its own entry")
 	dark.apply({"type": "take_courier"})
 	dark.voyage = {"to": "cantor", "from": "haven", "dark": 1}
 	dark.events = []

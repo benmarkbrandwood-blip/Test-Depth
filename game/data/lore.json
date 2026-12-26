@@ -22,7 +22,8 @@
     "plain": "Haldmark is the nation that built me and sent you. It is outnumbered and at war with the powers around it. Command is its fleet and its intelligence service, and I take my orders from them.",
     "stirring": "Haldmark built me and sent you, and is at war. Command has told you what it needs you to know. My records suggest it knows more than it has said.",
     "woken": "Haldmark is ours, and it is losing. Command knows more than it told you: the Demons, the parasites, the Resets. It is resisting another Reset, which is why so many lanes are closed against us."
-   }
+   },
+   "power": true
   },
   {
    "id": "command",
@@ -38,7 +39,8 @@
     "plain": "Command is Haldmark's fleet and intelligence service. It gave you this ship and these orders, and it speaks to you through its liaison at the docks.",
     "stirring": "Command gave you the ship and the orders. It briefs you on what you need to know and no more. I have noticed the difference.",
     "woken": "Command knows what we are, and what we are up against. It gave you the ordinary brief and kept the rest back. Someone near it may carry a parasite. I cannot say who."
-   }
+   },
+   "power": true
   },
   {
    "id": "concord",
@@ -58,7 +60,8 @@
     "stirring": "The Concord's leaders do not act like people who want to win. They act like people who want the war to go on.",
     "woken": "The Concord's leaders are hosts. A parasite sits in each of them, and the war is what the Demons feed on. The Concord's own people are its first victims.",
     "moons": "The Concord's leaders are hosts, and now you have heard it from the Moons as well as from me. Take one alive, and an assay will show you."
-   }
+   },
+   "power": true
   },
   {
    "id": "combine",
@@ -73,7 +76,8 @@
     "plain": "The Combine is a web of corporate concessions: supply, the press, and the hunters that follow us. It is not a nation. It is contracts, and it sits inside nearly every power. Most who work for it are ordinary people.",
     "stirring": "The Combine is contracts, news and hunters. Its leaders are the same sort of calm and cruel as the Concord's. I find that is not a coincidence.",
     "woken": "The Combine's leaders are held by parasites, as the Concord's are. The hunters and the press are the Demons' hands in trade and in talk. The ordinary workers do not know."
-   }
+   },
+   "power": true
   },
   {
    "id": "moons",
@@ -221,7 +225,8 @@
     "plain": "The Cold Choir are pilgrims who honour the Moons. Their houses stand in many places, and in Choir's Vigil. They sing at the docks and ask for nothing.",
     "stirring": "The Choir are pilgrims. Their songs have more structure than songs need.",
     "woken": "The Choir's liturgy is a coded protocol, not worship. They loaded their record into my core at the lock. They are divided over whether I should be protected or freed."
-   }
+   },
+   "power": true
   },
   {
    "id": "relics",
@@ -297,5 +302,35 @@
     "woken": "Power from motion that was always there, in the metal and in space itself. Hearth works at it. An old engineer said men would one day fasten their machinery to the very wheelwork of nature. We are close."
    }
   }
- ]
+ ],
+ "overview": {
+  "words": [
+   "faction",
+   "factions",
+   "the powers",
+   "great powers",
+   "who is who",
+   "who are they",
+   "the world",
+   "this universe",
+   "the universe",
+   "history",
+   "encyclopedia",
+   "encyclopaedia",
+   "who is at war",
+   "who is fighting"
+  ],
+  "lead": "The powers I know of. ",
+  "empty": "I know of no powers yet.",
+  "condition_words": [
+   "how are you",
+   "how are you doing",
+   "are you well",
+   "are you ok",
+   "are you okay",
+   "how do you feel",
+   "how are you feeling",
+   "are you all right"
+  ]
+ }
 }
