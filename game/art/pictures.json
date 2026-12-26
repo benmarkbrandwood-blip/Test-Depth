@@ -5298,5 +5298,71 @@
   "shift": 3,
   "prompt": "A dim ship's cabin wall covered with pinned papers, photographs and strings of red thread joining them, a desk lamp throwing warm light on the wall, a freshly pinned page at the centre, rows of blurred unreadable documents and folders, a coffee cup on a shelf, moody cinematic still, no text, no letters, no people",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/trial-mirror.webp",
+  "seed": 4831,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, three long pale ribbons of light laid side by side and overlapping over a dark panel inside a dim ship's signals room, faint places where the three ribbons differ glowing brighter, cool blue and white light, matte dark grey faceted panels, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/trial-hearth.webp",
+  "seed": 4832,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a vast dark industrial furnace hall with a great humming resonance core glowing orange and gold at its centre, rings of metal and tall pipes, warm light and drifting sparks, a single empty steel chair in the foreground, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/trial-ledger.webp",
+  "seed": 4833,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, two long glowing scrolls of pale light hanging in a dark chamber, laid against each other in parallel, with many small amber marks glowing where the two differ, soft drifting dust, cool grey and amber light, matte dark grey panels, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/trial-warden.webp",
+  "seed": 4834,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, two strange smooth stone relics of unknown shape resting on a dark metal plinth, held in thin cyan scanning beams from a ring of small sensors above, cool cyan light on dark grey plated machinery, antenna masts in the dark behind, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/parasite-corridor.webp",
+  "seed": 4835,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a long dim starship corridor seen from far away, a single small figure in work clothes standing perfectly still in deep shadow under one flickering lamp, head slightly bowed, silhouette only, the rest of the corridor empty, matte dark grey faceted panels, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/parasite-dish.webp",
+  "seed": 4836,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction, a clean modern laboratory bench on a starship with a small shallow glass dish under a bright examination lamp, a tiny pale thread-like organism resting in the dish, microscope and instruments beside it, cool white light, matte dark grey faceted panels, nobody in the room, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

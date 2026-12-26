@@ -1906,6 +1906,7 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, "%s (%s): %s" % [game.data.moons.moons[id].name, game.data.moons.moons[id].domain.to_lower(), state])
 		var on: String = Moons.active(game)
 		if on != "" and not Moons.complete(game, on):
+			_picture(page, "events/trial-" + on, 200)
 			_text(page, Moons.current(game, on).ask)
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
@@ -1978,6 +1979,7 @@ static func _passenger(ui, page: Node) -> void:
 	_text(page, "One of them, alive", true)
 	if not game.passenger.has("id"):
 		_liaison(ui, page, "face/brandt-cover", ui.data.passenger.brief.lines)
+		_picture(page, "events/parasite-corridor", 200)
 		var wants := PackedStringArray()
 		if game.extra_bay == 0:
 			wants.append("a second bay (Kilnholm yard, %d cr)" % ui.data.passenger.bay.cost)
@@ -1994,6 +1996,7 @@ static func _passenger(ui, page: Node) -> void:
 		if not game.prisoner.is_empty():
 			_text(page, "The person already aboard must be handed in first.")
 	elif not game.passenger.has("assayed"):
+		_picture(page, "events/parasite-dish", 200)
 		_text(page, "%s is in the brig. The surgeon needs the laboratory, and a day docked anywhere." % ui.data.dossier.leaders[game.passenger.id].name)
 	else:
 		_text(page, "The hour is running. Decide what becomes of %s." % ui.data.dossier.leaders[game.passenger.id].name)

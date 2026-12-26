@@ -11,7 +11,8 @@
    "still_events_array-patched"
   ],
   "events/brandt-table": [
-   "story_brandt-table"
+   "story_brandt-table",
+   "still_events_brandt-table"
   ],
   "events/captain-log-read": [
    "still_events_captain-log-read"
@@ -87,6 +88,12 @@
    "passage_lanes",
    "still_events_lanes-open"
   ],
+  "events/parasite-corridor": [
+   "still_events_parasite-corridor"
+  ],
+  "events/parasite-dish": [
+   "still_events_parasite-dish"
+  ],
   "events/rec-card-box": [
    "still_events_rec-card-box"
   ],
@@ -112,13 +119,28 @@
    "still_events_scanner-room"
   ],
   "events/ship-mind": [
-   "story_terminal"
+   "story_terminal",
+   "still_events_ship-mind"
+  ],
+  "events/trial-hearth": [
+   "still_events_trial-hearth"
+  ],
+  "events/trial-ledger": [
+   "still_events_trial-ledger"
+  ],
+  "events/trial-mirror": [
+   "still_events_trial-mirror"
+  ],
+  "events/trial-warden": [
+   "still_events_trial-warden"
   ],
   "events/waking": [
-   "story_waking"
+   "story_waking",
+   "still_events_waking"
   ],
   "events/wave": [
-   "story_wave"
+   "story_wave",
+   "still_events_wave"
   ],
   "evidence/item-graphite": [
    "still_evidence_item-graphite"
