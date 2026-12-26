@@ -14,6 +14,7 @@ const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Storylets = preload("res://core/storylets.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
@@ -857,6 +858,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
 			Fuel.days(game, game.port, offer.to_port), load, pay])
 		_text(page, Words.brief(game, offer.id))
+		_text(page, Words.profile(game, offer.id)).name = "Profile"
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
 			_text(page, along, true).name = "RouteHint"
@@ -1019,6 +1021,7 @@ static func _jobs(ui, page: Node) -> void:
 	var entry: Dictionary = data.jobs[game.job.id]
 	_text(page, "%s%s." % [Words.job_name(game, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
 	_text(page, Words.brief(game, game.job.id))
+	_text(page, Words.profile(game, game.job.id))
 	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
 	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") else "%d cr" % game.job.pay
 	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
@@ -1597,12 +1600,17 @@ static func _choice(ui, page: Node) -> void:
 	if game.deciding.has("step"):
 		_boarding(ui, page)
 		return
-	var decision: Dictionary = ui.data.jobs[game.job.id].decision
+	var decision: Dictionary = Jobs.scene(game)
 	_text(page, decision.situation, true)
 	if game.deciding.late > 0:
 		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
 	for i in decision.options.size():
 		var option: Dictionary = decision.options[i]
+		if Storylets.missed(game, option):        # the post stands empty: a hint, not a choice
+			_text(page, "(%s would know.)" % ui.data.crew[option.crew].name.get_slice(" ", 1))
+			continue
+		if not Storylets.usable(game, option):
+			continue
 		var keep: int = maxi(0, 100 - game.deciding.late * ui.data.rules.late_percent_per_day)
 		var pay: int = Jobs.scaled(option.pay, game.job.scale) * keep / 100
 		var facts: Array = ["pays %d cr" % pay if pay > 0 else "no pay"]
@@ -1625,7 +1633,7 @@ static func _choice(ui, page: Node) -> void:
 			facts.append("on a fail: " + ", ".join(fail))
 		if not option.standing_pass.is_empty():
 			facts.append(_mind(option.standing_pass))
-		_text(page, "%s\n%s." % [option.text, "; ".join(facts)])
+		_text(page, "%s\n%s." % [Words.option_text(game, option), "; ".join(facts)])
 		_chip(ui, _row(page), "Choose this", {"type": "decide", "option": i})
 
 

@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("rng.gd")
 const SpyCase = preload("spy_case.gd")
 const Jobs = preload("jobs.gd")
+const Storylets = preload("storylets.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
@@ -325,7 +326,10 @@ func can_sail(a: String, b: String, dark := false) -> bool:
 func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
-		for i in Jobs.scene(self).options.size():
+		var scene: Dictionary = Jobs.scene(self)
+		for i in scene.options.size():
+			if not Storylets.usable(self, scene.options[i]):
+				continue
 			out.append({"type": "decide", "option": i})
 		if Bar.mustering(self):
 			for who in Bar.choosable(self):

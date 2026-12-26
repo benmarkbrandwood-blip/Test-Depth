@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -36,6 +36,7 @@ var shifts: Dictionary = {}
 var flavour: Dictionary = {}
 var lore: Dictionary = {}
 var reel: Dictionary = {}
+var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
 var dossier: Dictionary = {}
 var waking: Dictionary = {}
 var passenger: Dictionary = {}
@@ -86,6 +87,7 @@ func load_from(dir: String) -> bool:
 	flavour = raw.flavour
 	lore = raw.lore
 	reel = raw.reel
+	storylets = raw.storylets
 	dossier = raw.dossier
 	waking = raw.waking
 	passenger = raw.passenger
@@ -294,6 +296,25 @@ func _check() -> void:
 		for option in job.decision.options:
 			if not option.has_all(["text", "pay", "roll_needed", "fail_cost", "standing_pass", "standing_fail", "morale", "extra_days", "up_front_cost", "paid_on_fail"]):
 				errors.append("job %s: an option is missing a field" % job.id)
+	var kinds := {}
+	for job in jobs.values():
+		kinds[job.type] = true
+	for kind in kinds:
+		if not storylets.profiles.has(kind) or storylets.profiles[kind].heat < 0 or storylets.profiles[kind].heat >= storylets.heat_words.size():
+			errors.append("storylets: job kind %s has no heat profile" % kind)
+	for kind in storylets.crew_options:
+		if not kinds.has(kind):
+			errors.append("storylets: crew options for %s, which no job has" % kind)
+		var posts := {}
+		for option in storylets.crew_options[kind]:
+			if not option.has_all(["crew", "text", "pay_percent", "roll_needed", "fail_cost", "standing_pass", "standing_fail", "morale", "extra_days", "up_front_cost", "paid_on_fail"]):
+				errors.append("storylets: a %s crew option is missing a field" % kind)
+			elif not crew.has(option.crew):
+				errors.append("storylets: a %s crew option names %s, who is not a post" % [kind, option.crew])
+			elif posts.has(option.crew):
+				errors.append("storylets: %s has two options from %s" % [kind, option.crew])
+			else:
+				posts[option.crew] = true
 	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "notoriety_wary", "risk_bonus", "risk_bonus_days",
 			"buy_good_percent", "sell_good_percent", "buy_poor_percent", "sell_poor_percent", "restock_days",
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",

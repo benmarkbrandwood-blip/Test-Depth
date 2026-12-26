@@ -7,13 +7,14 @@ const Fuel = preload("fuel.gd")
 
 
 # The places to sail to, in order, to reach `to` from where the ship is: fewest days first. [] if there is no way.
-static func plan(game, to: String) -> Array:
+static func plan(game, to: String, start := "") -> Array:
 	var data = game.data
-	if to == game.port or not data.ports.has(to):
+	var origin: String = start if start != "" else game.port
+	if to == origin or not data.ports.has(to):
 		return []
-	var best := {game.port: 0}
+	var best := {origin: 0}
 	var before := {}
-	var open: Array = [game.port]
+	var open: Array = [origin]
 	while not open.is_empty():
 		open.sort_custom(func(a, b): return best[a] < best[b])
 		var here: String = open.pop_front()
@@ -31,7 +32,7 @@ static func plan(game, to: String) -> Array:
 	if not before.has(to):
 		return []
 	var path: Array = [to]
-	while before[path[0]] != game.port:
+	while before[path[0]] != origin:
 		path.push_front(before[path[0]])
 	return path
 

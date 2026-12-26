@@ -99,6 +99,7 @@ func _init() -> void:
 		test_reel()
 		test_fuel()
 		test_pace()
+		test_storylets()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -2973,6 +2974,34 @@ func test_fuel() -> void:
 		if Fuel.at_depot(game):
 			depot_days += 1
 	check(depot_days == game.WATCHES_PER_DAY, "the ship is at the depot for one day of the leg")
+
+
+func test_storylets() -> void:
+	var Storylets = load("res://core/storylets.gd")
+	var Words = load("res://ui/words.gd")
+	var game = fresh()
+	game.apply({"type": "accept", "job": "j02"})
+	sail(game, "kilnholm")
+	check(not game.deciding.is_empty() and moves(game).size() == 2, "while the spy case is open nobody offers a special choice")
+	game.chapter = _closed()
+	check(Jobs.scene(game).options.size() == 4 and moves(game).size() == 4, "once it is closed each crew member the job calls on offers one")
+	var crew_option: Dictionary = Jobs.scene(game).options[2]
+	check(crew_option.crew == "rauth" and Words.option_text(game, crew_option).begins_with(Words.holder(game, "rauth")), "the option names the one who offers it")
+	var scale: int = game.job.scale
+	var before: int = game.cash
+	check(game.apply({"type": "decide", "option": 2}) == "", "take the First Officer's choice")
+	check(game.cash == before + Jobs.scaled(805, scale), "it pays 115 percent: %d" % (game.cash - before))
+	game = fresh()
+	game.chapter = _closed()
+	game.apply({"type": "accept", "job": "j02"})
+	sail(game, "kilnholm")
+	game.hired["rauth"] = ""
+	check(moves(game).size() == 3 and game.apply({"type": "decide", "option": 2}) != "", "with the post empty, that choice is gone")
+	check(Storylets.missed(game, Jobs.scene(game).options[2]) and not Storylets.missed(game, Jobs.scene(game).options[3]), "an empty post is a hint, and the other crew still offer theirs")
+	for id in data.jobs:
+		var p: Dictionary = Storylets.profile(game, id)
+		check(p.days >= 1 and p.fuel >= 0 and p.heat >= 0 and p.word != "", "job %s has a profile" % id)
+	check(Storylets.profile(game, "j03").heat == 3 and Storylets.profile(game, "j01").heat == 0, "smuggling runs hot and plain cargo cool")
 
 
 func test_pace() -> void:

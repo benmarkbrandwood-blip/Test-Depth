@@ -16,6 +16,7 @@ const Faults = preload("res://core/faults.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Storylets = preload("res://core/storylets.gd")
 const Scanner = preload("res://core/scanner.gd")
 const Expedition = preload("res://core/expedition.gd")
 
@@ -202,7 +203,7 @@ static func action(game, a: Dictionary) -> String:
 		"accept":
 			return "Take the job: %s" % job_name(game, a.job)
 		"decide":
-			return Jobs.scene(game).options[a.option].text
+			return option_text(game, Jobs.scene(game).options[a.option])
 		"buy", "sell":
 			return "%s %d %s" % [a.type.capitalize(), a.crates, good(data, a.good)]
 		"borrow":
@@ -441,6 +442,17 @@ static func _ship_text(data, id: String) -> String:
 		if k.id == id:
 			return "%s (%s)" % [k.label, k.text]
 	return "a ship"
+
+
+# A choice's words: a crew member's option names whoever holds the post now.
+static func option_text(game, option: Dictionary) -> String:
+	return option.text.replace("{name}", holder(game, option.crew)) if option.has("crew") else option.text
+
+
+# What a job costs the ship: days, fuel and heat (core/storylets.gd).
+static func profile(game, job_id: String) -> String:
+	var p: Dictionary = Storylets.profile(game, job_id)
+	return "Heat: %s. %s About %d days under and %d cr of fuel." % [p.word, p.note, p.days, p.fuel]
 
 
 static func person(data, id: String) -> String:

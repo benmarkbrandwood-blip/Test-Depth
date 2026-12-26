@@ -20,6 +20,7 @@ const Stations = preload("stations.gd")
 const Scanner = preload("scanner.gd")
 const Rng = preload("rng.gd")
 const Fuel = preload("fuel.gd")
+const Storylets = preload("storylets.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -239,7 +240,11 @@ static func intercepting(game, to: String) -> bool:
 
 # The open choice: at the dock on arrival, or aboard a Snared ship.
 static func scene(game) -> Dictionary:
-	return Boarding.step(game) if game.data.jobs[game.job.id].has("boarding") else game.data.jobs[game.job.id].decision
+	if game.data.jobs[game.job.id].has("boarding"):
+		return Boarding.step(game)
+	var scene: Dictionary = game.data.jobs[game.job.id].decision.duplicate()
+	scene["options"] = Storylets.options(game, game.job.id)
+	return scene
 
 
 # Runs once, when the clock reaches the arrival watch.
@@ -318,10 +323,12 @@ static func decide(game, choice: Variant) -> String:
 		return "there is nothing to decide"
 	if game.data.jobs[game.job.id].has("boarding"):
 		return Boarding.decide(game, choice)
-	var options: Array = game.data.jobs[game.job.id].decision.options
+	var options: Array = Storylets.options(game, game.job.id)
 	if not choice is int or choice < 0 or choice >= options.size():
 		return "no such choice"
 	var option: Dictionary = options[choice]
+	if not Storylets.usable(game, option):
+		return "nobody aboard can do that"
 	var late: int = game.deciding.late
 	var pay: int = scaled(option.pay, game.job.scale)
 	Money.pay(game, option.up_front_cost)

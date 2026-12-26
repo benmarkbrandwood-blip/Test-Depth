@@ -1166,6 +1166,35 @@ func reel_screens() -> void:
 	ui.reel_at = 0
 
 
+# Jobs as storylets: a heat and fuel profile on every job, and a choice from each crew member the job calls on.
+func storylet_screens() -> void:
+	ui.start(6)
+	var game = ui.game
+	game.port = "haven"
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Profile", true, false) != null and _on_screen(ui, "Heat:"), "a job offer shows its heat and fuel")
+	game.apply({"type": "accept", "job": "j02"})
+	game.port = "kilnholm"
+	game.deciding = {"late": 0}
+	ui.refresh()
+	await process_frame
+	check(not _on_screen(ui, "haggles"), "no crew choice while the spy case is open")
+	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "haggles") and _on_screen(ui, "finds a faster lane"), "each crew member offers a choice once it is closed")
+	game.hired["kovac"] = ""
+	ui.refresh()
+	await process_frame
+	check(not _on_screen(ui, "finds a faster lane") and _on_screen(ui, "would know"), "an empty post is a hint")
+	game.deciding = {}
+	game.job = {}
+	game.chapter = {}
+	game.hired = {}
+
+
 # The wave: its card leads on into the whole reel and the win scene, then play goes on.
 func wave_reel_screens() -> void:
 	ui.start(6)
@@ -1883,6 +1912,7 @@ func _run() -> void:
 	await pace_screens()
 	await reel_screens()
 	await wave_reel_screens()
+	await storylet_screens()
 	await awakening_wait()
 	await other_wordings()
 	var sources: Array = []
