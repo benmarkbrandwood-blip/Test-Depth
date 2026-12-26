@@ -52,3 +52,6 @@ Remeasured 2026-12-20 after the jump duel: unchanged. The jobber bot never meets
 
 ## Status note (2026-12-23)
 Update: the survival figure is built as written in this section: `game/data/difficulty_table.json`, made by `tests/bot.gd` for each preset.
+
+## Check of 2026-12-27 (FT10)
+Jobber bot, 40 games each (seeds 3000 to 3039), sandbox, 120 days, median cash at the end: **Easy 18,483, Normal 14,829, Hard 7,646** (Easy about 1.25 times Normal, Hard about 0.52 times). Nobody in debt or ended on any setting, no anomalies. The spread is sensible; whether Hard feels hard enough is the operator's call by play.
