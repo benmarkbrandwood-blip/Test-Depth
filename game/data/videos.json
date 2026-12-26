@@ -1153,6 +1153,12 @@
   "things/relief-ship": [
    "ship_relief-ship"
   ],
+  "voyage/depot": [
+   "loop_depot"
+  ],
+  "voyage/depot-docked": [
+   "depot_docked"
+  ],
   "voyage/fold-in": [
    "passage_fold-in",
    "still_voyage_fold-in"

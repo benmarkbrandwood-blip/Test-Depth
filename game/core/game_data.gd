@@ -228,7 +228,7 @@ func _check() -> void:
 		for yard in pod.yards:
 			if not ports.has(yard):
 				errors.append("pod %s: unknown yard %s" % [pod.id, yard])
-		if pod.offered and (pod.yards.is_empty() or pod.cost < 1 or pod.days < 1 or pod.bays < 1 or pod.bays > rules.bays):
+		if pod.offered and (pod.yards.is_empty() or pod.cost < 1 or pod.days < 1 or pod.bays < 0 or pod.bays > rules.bays):
 			errors.append("pod %s is offered but cannot be fitted" % pod.id)
 	for a in ports:
 		for b in ports:

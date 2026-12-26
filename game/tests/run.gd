@@ -2924,8 +2924,24 @@ func test_fuel() -> void:
 	var back = Save.from_text(Save.to_text(game), data)
 	check(back.error == "" and back.game.pods.has("tank"), "the tank is kept in a save: " + back.error)
 	game.pods.erase("tank")
+	game.port = "kilnholm"
+	game.pods = ["brig", "lab"]
+	game.extra_bay = 1
+	game.cash = 5000
+	check(Pods.bays_used(game) == Pods.bays(game) and Pods.can_fit(game, "antenna") == "no free bay", "with both bays full")
+	check(Pods.can_fit(game, "tank") == "" and game.apply({"type": "fit", "pod": "tank"}) == "" and Pods.can_fit(game, "tank") != "", "an extended tank still fits, outside the bays, once")
+	game.pods = []
+	game.extra_bay = 0
+	game.port = "rafe"
+	game.voyage = {}
 	game.cash = 5000
 	check(game.apply({"type": "travel", "to": "pall"}) == "" and game.voyage.arrive - game.voyage.left == (data.days_between("rafe", "pall") + 1) * game.WATCHES_PER_DAY, "the voyage takes the extra day")
+	var depot_days := 0
+	for w in range(game.voyage.left, game.voyage.arrive):
+		game.watch = w
+		if Fuel.at_depot(game):
+			depot_days += 1
+	check(depot_days == game.WATCHES_PER_DAY, "the ship is at the depot for one day of the leg")
 
 
 func test_pace() -> void:

@@ -48,6 +48,8 @@ for v in ["planet", "station", "rocks", "nebula", "sun", "lane", "subspace"]:
     add("voyage/" + v, "come_voyage-" + v, True)
 add("intro/01-moon", "intro_01a_moon-far", True)
 add("intro/01-world", "intro_01b_moon-leaves", True)
+add("voyage/depot", "loop_depot", True)
+add("voyage/depot-docked", "depot_docked", True)
 add("voyage/fold-in", "passage_fold-in", True)
 add("voyage/fold-out", "passage_fold-out", True)
 add("events/scanner-room", "passage_scan", True)

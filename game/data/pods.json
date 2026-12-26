@@ -130,8 +130,8 @@
  {
   "id": "tank",
   "name": "Extended fuel tank",
-  "text": "More reactant on board: the long lanes between systems go straight through, with no stop at a depot on the way.",
-  "bays": 1,
+  "text": "Strapped to the hull outside the bays, so it takes none. More reactant on board: the long lanes between systems go straight through, with no stop at a depot on the way.",
+  "bays": 0,
   "offered": true,
   "yards": [
    "kilnholm"

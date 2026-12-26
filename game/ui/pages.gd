@@ -789,7 +789,7 @@ static func _port(ui, page: Node) -> void:
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.voyage.is_empty() and game.voyage.get("from", "") != "wreck" and game.voyage.to != game.port and game.voyage.has("from") and Fuel.stop_days(game, game.voyage.from, game.voyage.to) > 0:
-		_text(page, "A long lane: one of the days is spent at a depot on the way, taking on reactant.")
+		_text(page, "At a depot on the way, taking on reactant." if Fuel.at_depot(game) else "A long lane: one of the days is spent at a depot on the way, taking on reactant.")
 	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty():
 		var stops: Array = ui.route.map(func(p): return data.ports[p].name)
 		_text(page, "The route in hand goes on: %s." % ", ".join(stops))
@@ -1069,6 +1069,11 @@ static func _dock_picture(ui, page: Node) -> void:
 		_picture(page, "ship-at/wreck")
 	elif not game.dive.is_empty():
 		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"))
+	elif Fuel.at_depot(game):
+		var depot := HBoxContainer.new()
+		page.add_child(depot)
+		_picture(depot, "voyage/depot", 220)
+		_picture(depot, "voyage/depot-docked", 220)
 	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port:
 		_picture(page, "voyage/fold-out")
 	elif not game.voyage.is_empty() and game.voyage.to != game.port:
