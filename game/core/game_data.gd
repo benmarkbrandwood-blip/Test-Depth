@@ -296,9 +296,17 @@ func _check() -> void:
 		for option in job.decision.options:
 			if not option.has_all(["text", "pay", "roll_needed", "fail_cost", "standing_pass", "standing_fail", "morale", "extra_days", "up_front_cost", "paid_on_fail"]):
 				errors.append("job %s: an option is missing a field" % job.id)
+	for job in jobs.values():
+		if job.has("boarding") and not rules.board_party.has(job.boarding.get("ship", "")):
+			errors.append("job %s: a boarding with no ship kind in rules.board_party" % job.id)
 	var kinds := {}
 	for job in jobs.values():
 		kinds[job.type] = true
+		if job.has("deck"):
+			if not storylets.decks.kinds.has(job.type) or not job.deck.has_all(["situation", "good", "bad", "fail_cost", "standing", "standing_fail"]) or job.deck.good < 1 or job.deck.bad < 1:
+				errors.append("job %s: its deck is wrong" % job.id)
+			if job.has("decision") or job.has("boarding"):
+				errors.append("job %s: a deck replaces the decision" % job.id)
 	for kind in kinds:
 		if not storylets.profiles.has(kind) or storylets.profiles[kind].heat < 0 or storylets.profiles[kind].heat >= storylets.heat_words.size():
 			errors.append("storylets: job kind %s has no heat profile" % kind)

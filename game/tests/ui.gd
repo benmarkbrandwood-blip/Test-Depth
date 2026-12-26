@@ -1195,6 +1195,29 @@ func storylet_screens() -> void:
 	game.hired = {}
 
 
+# The elimination deck: odds as a band, and a chip for each move.
+func deck_screens() -> void:
+	ui.start(6)
+	var game = ui.game
+	game.port = "haven"
+	game.apply({"type": "accept", "job": "j213"})
+	game.port = "rafe"
+	var Deck = load("res://core/deck.gd")
+	Deck.start(game, game.data.jobs["j213"], 0)
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("DeckBand", true, false) != null and _on_screen(ui, "even") and _on_screen(ui, "Strike a card"), "the deck shows its odds and a strike")
+	check(_on_screen(ui, "Study it a day longer"), "and the day's study")
+	game.apply({"type": "study"})
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "good"), "a bad card gone: the band improves")
+	game.deciding = {}
+	game.job = {}
+	game.voyage = {}
+
+
 # The wave: its card leads on into the whole reel and the win scene, then play goes on.
 func wave_reel_screens() -> void:
 	ui.start(6)
@@ -1913,6 +1936,7 @@ func _run() -> void:
 	await reel_screens()
 	await wave_reel_screens()
 	await storylet_screens()
+	await deck_screens()
 	await awakening_wait()
 	await other_wordings()
 	var sources: Array = []

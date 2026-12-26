@@ -6,7 +6,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 
 ## Work order
 - **FT1. E8: jobs as storylets (built 2026-12-26).** Crew-gated options (one chip per crew member present) and a heat and fuel profile for every job. Plan: `docs/plan-g47-e8-storylets.md`. See `docs/plan-g15-expansion.md` (E8).
-- **FT2. E9: minigames folded into the scene engine.** Also sets the boarding headcount by the boarded ship's size (all aboard for a freighter or transport, a limit for a pinnace or smaller). See `docs/plan-g15-expansion.md` (E9).
+- **FT2. E9: minigames folded into the scene engine (built 2026-12-26: `docs/plan-g48-e9-deck.md`).** Also sets the boarding headcount by the boarded ship's size (all aboard for a freighter or transport, a limit for a pinnace or smaller). See `docs/plan-g15-expansion.md` (E9).
 - **FT3. Choir chains for the other careers.** A couple of other chains beyond Command's errand to Cantor, so that a player who took a different career (jobber, botanist, trader, hunter and so on) still ends up in the right place to finish the game. Needs a short plan first.
 
 ## Story

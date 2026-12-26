@@ -100,6 +100,8 @@ func _init() -> void:
 		test_fuel()
 		test_pace()
 		test_storylets()
+		test_board_party()
+		test_deck()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -185,7 +187,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 188, "188 jobs")
+	check(data.jobs.size() == 194, "194 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 55, "55 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
@@ -3004,6 +3006,74 @@ func test_storylets() -> void:
 	check(Storylets.profile(game, "j03").heat == 3 and Storylets.profile(game, "j01").heat == 0, "smuggling runs hot and plain cargo cool")
 
 
+func test_board_party() -> void:
+	var game = fresh()
+	game.chapter = _closed()
+	check(Bar.limit(game) == 4, "away from a boarding four may go together")
+	game.job = {"id": "j23", "day": 0, "pay": 100, "scale": 100}
+	game.deciding = {"step": 0, "late": 0}
+	check(Bar.mustering(game) and Bar.limit(game) == 2, "across to a courier only two go with the Captain")
+	Bar.muster(game)
+	check(Bar.party(game).size() == 2, "the default party fits the lock")
+	var spare: Array = Bar.companions(game).filter(func(who): return not who in Bar.party(game))
+	check(game.apply({"type": "bring", "who": spare[0]}) != "" and Bar.party(game).size() == 2, "a third is refused")
+	check(Bar.choosable(game).size() == 2, "and only those two can be changed")
+	game.job.id = "j22"
+	check(Bar.limit(game) == 4, "a freighter takes everyone")
+	game.job = {}
+	game.deciding = {}
+	game.duel = {"crippled": 1, "prey": "tug"}
+	check(Bar.mustering(game) and Bar.limit(game) == 3, "a salvage tug takes three")
+	game.duel = {"crippled": 1}
+	check(Bar.limit(game) == 4, "a ship of no stated kind allows the usual four")
+
+
+func test_deck() -> void:
+	var Deck = load("res://core/deck.gd")
+	var game = fresh()
+	game.apply({"type": "accept", "job": "j213"})
+	sail(game, "rafe")
+	check(game.deciding.has("deck") and Deck.active(game) and Deck.band(game) == "even", "arrival lays out the deck: three good, three bad")
+	check(moves(game).any(func(m): return m.type == "strike") and moves(game).any(func(m): return m.type == "study") and not moves(game).any(func(m): return m.type == "talent"), "while the spy case is open nobody lends a talent")
+	check(game.apply({"type": "decide", "option": 0}) != "" and game.apply({"type": "wait", "watches": 1}) != "", "nothing else until the cards are played")
+	var day: int = game.day()
+	var cash: int = game.cash
+	check(game.apply({"type": "study"}) == "", "study is accepted")
+	check(Deck.state(game).bad == 2, "a bad card is struck")
+	check(not game.voyage.is_empty() and Deck.state(game).studied == 1, "a day is laid up, as with any delay")
+	check(game.cash < cash, "and it costs: %d to %d" % [cash, game.cash])
+	game.apply({"type": "study"})
+	check(Deck.state(game).bad == 1 and not moves(game).any(func(m): return m.type == "study"), "studying is limited to twice")
+	game = fresh()
+	game.chapter = _closed()
+	game.apply({"type": "accept", "job": "j213"})
+	sail(game, "rafe")
+	check(moves(game).filter(func(m): return m.type == "talent").size() == 2, "two crew posts can help with a cipher")
+	var scale: int = game.job.scale
+	cash = game.cash
+	check(game.apply({"type": "talent", "post": "teller"}) == "" and game.apply({"type": "talent", "post": "teller"}) != "", "each talent works once")
+	game.apply({"type": "talent", "post": "rauth"})
+	game.apply({"type": "study"})
+	check(game.deciding.is_empty() and game.job.is_empty() and game.cash > cash + Jobs.scaled(700, scale) - 400, "no bad cards left: the job is paid")
+	game = fresh()
+	game.chapter = _closed()
+	game.pods = ["decryption"]
+	game.apply({"type": "accept", "job": "j213"})
+	sail(game, "rafe")
+	check(moves(game).any(func(m): return m.type == "talent" and m.post == "decryption"), "a fitted decryption core lends its talent to a cipher")
+	var bad_before: int = Deck.state(game).bad
+	game.apply({"type": "talent", "post": "decryption"})
+	check(Deck.state(game).bad == bad_before - 1, "and strikes a bad card")
+	game = fresh()                               # blind play always ends
+	game.apply({"type": "accept", "job": "j216"})
+	sail(game, "kilnholm")
+	var guard := 0
+	while game.deciding.has("deck") and guard < 10:
+		game.apply({"type": "strike"})
+		guard += 1
+	check(game.deciding.is_empty() and game.job.is_empty() and game.events.any(func(e): return e.kind == "deck_end"), "striking blind always ends")
+
+
 func test_pace() -> void:
 	var Career = load("res://core/career.gd")
 	var Dossier = load("res://core/dossier.gd")
@@ -3041,6 +3111,7 @@ func test_pace() -> void:
 	check(Dossier.offered(quick), "and the brief comes the old way, on its days from the end of the case")
 	var test = load("res://core/test_game.gd").build(data, 5)
 	var saved = Save.from_text(Save.to_text(test), data)
+	check(Jobs.offers(test).any(func(o): return o.id == "j22") and test.port == "rafe", "the test game starts at Rafe with the freighter Snare job on the board")
 	check(saved.error == "" and Waking.begun(saved.game) and saved.game.career.id == "freelance" and saved.game.dossier.has("closed"), "the test game is aware, with the career and the file done, and it saves: " + saved.error)
 
 

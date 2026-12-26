@@ -1,5 +1,6 @@
 # A game ready for testing the later story: the spy case and the career choice are finished, the file on the leaders
 # is closed, and the ship has just become aware (chapter 3 begins). Built in code, so it never goes stale against the data.
+# It starts at Rafe, where the Snare job to board a freighter (j22) is on the board, with 3,000 cr to hire hands and fit pods.
 extends RefCounted
 
 const Waking = preload("waking.gd")
@@ -14,6 +15,7 @@ static func build(data, seed_number: int):
 	game.career = {"id": "freelance", "owed": 0, "day": 20}
 	game.dossier = {"brief": "", "seen": [], "closed": 1, "orders": 0, "held": 0}
 	game.cash = 3000
+	game.port = "rafe"                # where the Snare job to Haven (a freighter to board) is offered; Saltmere, next door, has the courier
 	game.voyage = {}
 	game.visit = game.new_visit()
 	Waking.settle(game)

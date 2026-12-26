@@ -276,6 +276,7 @@ static func from_text(text: String, data) -> Dictionary:
 	if not state.job.is_empty() and not (state.job.has_all(["id", "day", "pay", "scale"]) and data.jobs.has(state.job.id)):
 		return _refuse("the save file is damaged: job")
 	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and (data.jobs[state.job.id].has("decision")
+			or data.jobs[state.job.id].has("deck") and state.deciding.has("deck") and state.deciding.get("good", -1) >= 0 and state.deciding.get("bad", -1) >= 0
 			or data.jobs[state.job.id].has("boarding") and state.deciding.get("step", -1) >= 0 and state.deciding.step < data.rules.boarding.steps.size())):
 		return _refuse("the save file is damaged: decision")
 	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch

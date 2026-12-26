@@ -21,6 +21,7 @@ const Scanner = preload("scanner.gd")
 const Rng = preload("rng.gd")
 const Fuel = preload("fuel.gd")
 const Storylets = preload("storylets.gd")
+const Deck = preload("deck.gd")
 
 
 # Jobs offered where the ship is, with today's pay.
@@ -242,6 +243,8 @@ static func intercepting(game, to: String) -> bool:
 static func scene(game) -> Dictionary:
 	if game.data.jobs[game.job.id].has("boarding"):
 		return Boarding.step(game)
+	if game.deciding.has("deck"):
+		return {"situation": game.data.jobs[game.job.id].deck.situation, "options": []}
 	var scene: Dictionary = game.data.jobs[game.job.id].decision.duplicate()
 	scene["options"] = Storylets.options(game, game.job.id)
 	return scene
@@ -285,6 +288,8 @@ static func arrive(game) -> void:
 		elif entry.get("hunt", "") != "" and not game.job.has("got"):      # no raider boarded: nothing to show for it
 			game.job = {}
 			game.events.append({"kind": "hunt_empty"})
+		elif entry.has("deck"):
+			Deck.start(game, entry, late)
 		elif entry.has("decision"):
 			game.deciding = {"late": late}
 			game.events.append({"kind": "decision", "job": entry.id})
@@ -321,6 +326,8 @@ static func _pay(game, amount: int, late: int) -> void:
 static func decide(game, choice: Variant) -> String:
 	if game.deciding.is_empty():
 		return "there is nothing to decide"
+	if game.deciding.has("deck"):
+		return "the cards are on the table"
 	if game.data.jobs[game.job.id].has("boarding"):
 		return Boarding.decide(game, choice)
 	var options: Array = Storylets.options(game, game.job.id)

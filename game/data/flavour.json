@@ -81,6 +81,16 @@
    "Small trade, {from} to {to}",
    "A little something for {to}, out of {from}",
    "An errand, {from} to {to}"
+  ],
+  "decrypt": [
+   "A cipher to break, {from} to {to}",
+   "Read this before it goes stale: {to}",
+   "A message nobody should read, for {to}"
+  ],
+  "shadow": [
+   "Someone to follow, {from} to {to}",
+   "A quiet watch on a stranger, for {to}",
+   "Keep an eye on him: {from} to {to}"
   ]
  },
  "briefs": {
@@ -172,6 +182,14 @@
    "An old debt, an old friend, a small and oddly shaped package wrapped in newspaper.",
    "You are told it is nothing. It is wrapped like something precious.",
    "The pay is what it is. The thank-you is the real pay, and also dinner."
+  ],
+  "decrypt": [
+   "The client wants the words, not the paper. The cipher engine will do the rest, with some help.",
+   "You are told it is old. You are told that twice, as if that helped."
+  ],
+  "shadow": [
+   "You are paid to watch, and not to be watched. The district is crowded; use that.",
+   "The client wants to know where he goes. Do not let him know you know."
   ]
  },
  "client": {

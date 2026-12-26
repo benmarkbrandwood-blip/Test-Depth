@@ -39,7 +39,21 @@ static func party(game) -> Array:
 # Those who can still be asked along, or told to stay behind: never a sixth.
 static func choosable(game) -> Array:
 	var with := party(game)
-	return companions(game).filter(func(who): return with.size() < 4 or who in with)
+	var most: int = limit(game)
+	return companions(game).filter(func(who): return with.size() < most or who in with)
+
+
+# How many can go together: four, or fewer across to a small ship (rules.board_party, by the kind of ship being boarded).
+static func limit(game) -> int:
+	var table: Dictionary = game.data.rules.board_party
+	if not mustering(game):
+		return table.default
+	var kind: String = ""
+	if game.deciding.has("step") and game.data.jobs[game.job.id].has("boarding"):
+		kind = game.data.jobs[game.job.id].boarding.get("ship", "")
+	elif game.duel.get("crippled", 0) == 1:
+		kind = game.duel.get("prey", "")
+	return table.get(kind, table.default)
 
 
 static func price(game) -> int:
@@ -52,8 +66,8 @@ static func bring(game, who: Variant) -> String:
 	var with: Dictionary = game.visit.get("with", {}).duplicate()
 	if who in with:
 		with.erase(who)
-	elif with.size() >= 4:
-		return "five is as many as can go in together"
+	elif with.size() >= limit(game):
+		return "five is as many as can go in together" if limit(game) >= 4 else "the lock takes only %s with the Captain" % ["nobody", "one", "two", "three", "four"][limit(game)]
 	else:
 		with[who] = 1
 	game.visit["with"] = with
@@ -79,7 +93,7 @@ static func muster(game) -> void:
 		aboard.erase("okoye")
 		aboard.push_front("okoye")
 	var with := {}
-	for who in aboard.slice(0, 2):
+	for who in aboard.slice(0, mini(2, limit(game))):
 		with[who] = 1
 	game.visit["with"] = with
 

@@ -15,6 +15,7 @@ const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Storylets = preload("res://core/storylets.gd")
+const Deck = preload("res://core/deck.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Duel = preload("res://core/duel.gd")
@@ -853,7 +854,7 @@ static func _port(ui, page: Node) -> void:
 	for offer in offers:
 		if commands(data, offer):
 			_text(page, "Command's job", true)
-		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") else "%d cr" % offer.pay
+		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") or offer.has("deck") else "%d cr" % offer.pay
 		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
 		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
 			Fuel.days(game, game.port, offer.to_port), load, pay])
@@ -1023,7 +1024,7 @@ static func _jobs(ui, page: Node) -> void:
 	_text(page, Words.brief(game, game.job.id))
 	_text(page, Words.profile(game, game.job.id))
 	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
-	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") else "%d cr" % game.job.pay
+	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") or entry.has("deck") else "%d cr" % game.job.pay
 	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
 	_on_map(ui, _row(page), entry.to_port)
 	_text(page, "Where things stand", true)
@@ -1050,6 +1051,8 @@ static func _jobs(ui, page: Node) -> void:
 			lines.append("The scanner is burned out, so the hunt is harder: the raiders will have to find you. A yard, or a good mechanic in a bar, can mend it.")
 	elif entry.get("intercept", false):
 		lines.append("Halfway there the ship goes under to wait for the messenger drone. Miss it and the job is lost." if not game.job.has("got") else "The drone's report is in hand.")
+	elif entry.has("deck"):
+		lines.append("On arrival: %s" % entry.deck.situation)
 	elif entry.has("decision"):
 		lines.append("On arrival: %s" % entry.decision.situation)
 	else:
@@ -1558,7 +1561,7 @@ static func _party_chips(ui, page: Node) -> void:
 	var game = ui.game
 	if not Bar.mustering(game):
 		return
-	_text(page, "Who goes across with you? Their crew may make a stand.")
+	_text(page, "Who goes across with you? Their crew may make a stand.%s" % ("" if Bar.limit(game) >= 4 else " It is a small ship: the lock takes only %d with you." % Bar.limit(game)))
 	var mates := _row(page)
 	for who in Bar.companions(game):
 		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
@@ -1595,6 +1598,19 @@ static func _boarding(ui, page: Node) -> void:
 			_text(page, "      " + "; ".join(facts) + ".")
 
 
+# The elimination deck (core/deck.gd): odds as a band, and the moves that change them.
+static func _cards(ui, page: Node) -> void:
+	var game = ui.game
+	var d: Dictionary = Deck.state(game)
+	var kind: Dictionary = ui.data.storylets.decks.kinds[ui.data.jobs[game.job.id].type]
+	if game.deciding.late > 0:
+		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
+	_text(page, "%s. %d cards lie face down; the chance of a good outcome is %s." % [kind.title, d.good + d.bad, Deck.band(game)], true).name = "DeckBand"
+	_text(page, "Cards are struck until only good ones or only bad ones are left. Pay if it goes well: %d cr; if it goes badly you pay %d cr and are not paid." % [Jobs.scaled(ui.data.jobs[game.job.id].pay, game.job.scale), ui.data.jobs[game.job.id].deck.fail_cost])
+	for move in Deck.moves(game):
+		_chip(ui, _row(page), Words.action(game, move), move)
+
+
 static func _choice(ui, page: Node) -> void:
 	var game = ui.game
 	if game.deciding.has("step"):
@@ -1602,6 +1618,9 @@ static func _choice(ui, page: Node) -> void:
 		return
 	var decision: Dictionary = Jobs.scene(game)
 	_text(page, decision.situation, true)
+	if game.deciding.has("deck"):
+		_cards(ui, page)
+		return
 	if game.deciding.late > 0:
 		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
 	for i in decision.options.size():

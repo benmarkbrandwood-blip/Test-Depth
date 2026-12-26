@@ -5,6 +5,7 @@ const Rng = preload("rng.gd")
 const SpyCase = preload("spy_case.gd")
 const Jobs = preload("jobs.gd")
 const Storylets = preload("storylets.gd")
+const Deck = preload("deck.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
@@ -326,6 +327,8 @@ func can_sail(a: String, b: String, dark := false) -> bool:
 func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
+		if deciding.has("deck"):
+			return Deck.moves(self)
 		var scene: Dictionary = Jobs.scene(self)
 		for i in scene.options.size():
 			if not Storylets.usable(self, scene.options[i]):
@@ -516,7 +519,7 @@ func apply(action: Dictionary) -> String:
 		return "a post is empty: choose a replacement first"
 	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "the time is up: name the spy, or name no one"
-	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring"]:
+	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring", "strike", "study", "talent"]:
 		return "a decision is waiting"
 	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is hunting: see to the hunt"
@@ -566,6 +569,12 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.travel(self, action.get("to"), action.get("dark", false) == true)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
+		"strike":
+			why = Deck.strike(self)
+		"study":
+			why = Deck.study(self)
+		"talent":
+			why = Deck.talent(self, action.get("post"))
 		"buy":
 			why = Market.buy(self, action.get("good"), action.get("crates"))
 		"sell":

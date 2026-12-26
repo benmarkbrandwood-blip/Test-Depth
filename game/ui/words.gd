@@ -229,6 +229,13 @@ static func action(game, a: Dictionary) -> String:
 		"bar_round":
 			var bar = load("res://core/bar.gd")
 			return bar.venue_info(game).round % bar.price(game)
+		"strike":
+			return data.storylets.decks.strike
+		"study":
+			return data.storylets.decks.study
+		"talent":
+			var set: Dictionary = data.storylets.decks.kinds[data.jobs[game.job.id].type]
+			return set.pods[a.post] if set.get("pods", {}).has(a.post) else set.talents[a.post].replace("{name}", holder(game, a.post))
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [holder(game, a.who), "is coming: leave behind" if coming else ": bring along"]
@@ -550,7 +557,16 @@ static func _plain(data, e: Dictionary) -> String:
 				lines.append("%d %s" % [e.goods[name], good(data, name)])
 			return "The hold takes %s." % ", ".join(lines) if not lines.is_empty() else "There is no room in the hold for anything more."
 		"decision":
-			return "Before you are paid, there is a choice to make."
+			return "Before you are paid, there is a choice to make." if not (e.has("job") and data.jobs[e.job].has("deck")) else "The work is laid out: a deck of outcomes, face down."
+		"deck_struck":
+			return "You strike a card, and it is a %s one." % ("good" if e.good else "bad")
+		"deck_studied":
+			return "You give it a day, and a bad card is struck."
+		"deck_talent":
+			return "%s helps, and a bad card is struck." % now(data, e.post) if data.crew.has(e.post) else "The %s helps, and a bad card is struck." % data.pods[e.post].name.to_lower()
+		"deck_end":
+			var kind: Dictionary = data.storylets.decks.kinds[data.jobs[e.job].type]
+			return kind.win if e.won else kind.lose
 		"paid":
 			return "Paid %d cr%s." % [e.amount, " (%d days late)" % e.late if e.late > 0 else ""]
 		"rolled":

@@ -388,5 +388,16 @@
  "fuel": {
   "reach": 4,
   "stop_days": 1
+ },
+ "board_party": {
+  "default": 4,
+  "freighter": 4,
+  "liner": 4,
+  "tanker": 4,
+  "ferry": 4,
+  "tug": 3,
+  "distress": 3,
+  "raider": 3,
+  "courier": 2
  }
 }

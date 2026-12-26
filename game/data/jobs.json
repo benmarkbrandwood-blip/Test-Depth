@@ -346,7 +346,8 @@
    "hold": {
     "alloys": 6,
     "parts": 4
-   }
+   },
+   "ship": "freighter"
   }
  },
  {
@@ -364,7 +365,8 @@
    "hold": {
     "medicine": 4,
     "water": 6
-   }
+   },
+   "ship": "courier"
   }
  },
  {
@@ -4289,6 +4291,132 @@
      "paid_on_fail": false
     }
    ]
+  }
+ },
+ {
+  "id": "j213",
+  "from_port": "haven",
+  "to_port": "rafe",
+  "type": "decrypt",
+  "days_allowed": 6,
+  "pay": 700,
+  "crates": 0,
+  "deck": {
+   "situation": "An intercepted transmission the Union wants read before it is stale. The cipher is old and cranky.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 200,
+   "standing": {
+    "union": 1
+   },
+   "standing_fail": {
+    "union": -1
+   }
+  }
+ },
+ {
+  "id": "j214",
+  "from_port": "citadel",
+  "to_port": "rime",
+  "type": "decrypt",
+  "days_allowed": 7,
+  "pay": 900,
+  "crates": 0,
+  "deck": {
+   "situation": "A coded ledger off a Combine relay. Whoever sent it will know if it is broken badly.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 300,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j215",
+  "from_port": "ember",
+  "to_port": "hush",
+  "type": "decrypt",
+  "days_allowed": 6,
+  "pay": 800,
+  "crates": 0,
+  "deck": {
+   "situation": "Three packets of listening-post chatter in a cipher the Deepfolk made themselves.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "syndicates": 1
+   },
+   "standing_fail": {
+    "union": -1
+   }
+  }
+ },
+ {
+  "id": "j216",
+  "from_port": "haven",
+  "to_port": "kilnholm",
+  "type": "shadow",
+  "days_allowed": 5,
+  "pay": 650,
+  "crates": 0,
+  "deck": {
+   "situation": "A buyer's agent who meets nobody twice. Find where he goes, and who he sees.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 200,
+   "standing": {
+    "consortium": 1
+   },
+   "standing_fail": {
+    "brokers": -1
+   }
+  }
+ },
+ {
+  "id": "j217",
+  "from_port": "citadel",
+  "to_port": "tinker",
+  "type": "shadow",
+  "days_allowed": 7,
+  "pay": 850,
+  "crates": 0,
+  "deck": {
+   "situation": "A yard clerk who has been selling drawings. Follow him through the market district.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "union": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j218",
+  "from_port": "kilnholm",
+  "to_port": "greenreach",
+  "type": "shadow",
+  "days_allowed": 5,
+  "pay": 600,
+  "crates": 0,
+  "deck": {
+   "situation": "A courier on the Guild's books who is spending too much. Trace the money back.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 200,
+   "standing": {
+    "guild": 1
+   },
+   "standing_fail": {
+    "brokers": -1
+   }
   }
  }
 ]

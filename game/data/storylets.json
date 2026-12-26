@@ -371,6 +371,49 @@
   "hunt": {
    "heat": 3,
    "note": "Hunting a raider draws hunters."
+  },
+  "decrypt": {
+   "heat": 1,
+   "note": "A power draw more than a flare; a bad break alerts the sender."
+  },
+  "shadow": {
+   "heat": 2,
+   "note": "Quiet work on foot, loud if you are seen."
+  }
+ },
+ "decks": {
+  "bands": [
+   "slim",
+   "even",
+   "good",
+   "strong"
+  ],
+  "study_max": 2,
+  "strike": "Strike a card, blind",
+  "study": "Study it a day longer (removes a bad card, costs a day)",
+  "kinds": {
+   "decrypt": {
+    "title": "The message",
+    "talents": {
+     "teller": "{name} gives the cipher engine more power: a bad card goes",
+     "rauth": "{name} knows the sender's habits: a bad card goes"
+    },
+    "win": "The message opens, and the client is pleased.",
+    "lose": "The cipher fights back and the sender is alerted; the client pays nothing.",
+    "pods": {
+     "decryption": "The decryption core grinds at the cipher: a bad card goes"
+    }
+   },
+   "shadow": {
+    "title": "The trail",
+    "talents": {
+     "okoye": "{name} watches your back through the crowd: a bad card goes",
+     "kovac": "{name} knows every way out of the district: a bad card goes"
+    },
+    "win": "You follow to the end, unseen, and bring back what was asked.",
+    "lose": "You are spotted and the trail goes cold; the client pays nothing.",
+    "pods": {}
+   }
   }
  }
 }
