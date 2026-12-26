@@ -16,7 +16,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 - **FT7 (done 2026-12-26).** `CLAUDE.md` was out of date: it says the ship's consent and the five other endings are not built, but they are (`game/core/chord.gd`). Correct that line.
 
 ## Small items (from `docs/todo-next-session.md`, written 2026-12-17; not yet checked for what is still open)
-- **FT8.** A botanist bot and a balance run of botanist against jobber games.
+- **FT8 (run 2026-12-27; results in `docs/plan-g19-botanicals.md`).** The botanist bot already existed. Day 120: botanist +13,990, jobber +14,869; half the botanist games end at the lenders because the bot never repays (a bot habit). Open: a repaying botanist bot.
 - **FT9.** More plant pictures.
 - **FT10.** Confirm the Easy and Hard numbers (`docs/plan-g17-settings.md`).
 

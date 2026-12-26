@@ -138,3 +138,17 @@ Rare plants are bought for whatever they cost by medical, technology and gene-sp
 ## Since (2026-12-20)
 
 Added: the plant buyers' consortium lends 2,000 against samples, repaid from 40% of plant sales (`expeditions.json` "backing"); Command offers botany as a career with funds or an advance (`plan-g25-career-start.md`).
+
+## Balance run of 2026-12-27 (FT8)
+60 games each, seeds 2000 to 2059, sandbox, 120 days, the bot as it stands (career grant and advance now in; the free wreck laboratory; Command's 80/50/30 offer).
+
+| Style | Median net worth, day 30 / 60 / 90 / 120 | Ended by lenders ("killed") | In debt at the end |
+|---|---|---|---|
+| Jobber | not recorded by day; cash 14,869 at day 121 | 0 of 60 | 0 |
+| Botanist (rich worlds) | 62 / -5,196 / -3,514 / **+13,990** | 32 of 60 | 41 of 60 |
+| Botanist, `local=1` (nearest ground) | -4,457 / -19,002 / -49,562 / **-122,009** | 46 of 60 | 60 of 60 |
+
+- **Botanist (rich worlds) now matches the jobber by day 120** (13,990 against 14,869), where it was about -14,000 to -54,000 before the grant, the advance and the free laboratory. It is slow at first (negative until day 90) and the target of "a little better than a jobber" is not reached, but it is close.
+- **The risk is the lenders.** The bot borrows when short and never repays, so Grenzstern's collectors close the game in about half the runs. A player who repays is not in that position. This is a bot habit, not proof of a design fault; a bot that repays when it passes a lender would show the true rate. **Not done.**
+- **Working the nearest ground (`local=1`) ruins the botanist** (-122,000, 46 of 60 killed): the near worlds are poor. Left as it is; the game does not push a player to it.
+- No change was made to prices or rules.
