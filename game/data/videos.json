@@ -130,64 +130,364 @@
    "still_evidence_trace-solvent"
   ],
   "face/anand": [
-   "face_anand_turn"
+   "face_anand_brow",
+   "face_anand_chin",
+   "face_anand_turn",
+   "face_anand_wry"
+  ],
+  "face/anand@angry": [
+   "face_anand_angry"
+  ],
+  "face/anand@nod": [
+   "face_anand_nod"
+  ],
+  "face/anand@smile": [
+   "face_anand_smile"
+  ],
+  "face/anand@terse": [
+   "face_anand_terse"
   ],
   "face/bakker": [
-   "face_bakker_turn"
+   "face_bakker_brow",
+   "face_bakker_chin",
+   "face_bakker_turn",
+   "face_bakker_wry"
+  ],
+  "face/bakker@angry": [
+   "face_bakker_angry"
+  ],
+  "face/bakker@nod": [
+   "face_bakker_nod"
+  ],
+  "face/bakker@smile": [
+   "face_bakker_smile"
+  ],
+  "face/bakker@terse": [
+   "face_bakker_terse"
   ],
   "face/brandt": [
-   "face_brandt_turn"
+   "face_brandt_brow",
+   "face_brandt_chin",
+   "face_brandt_turn",
+   "face_brandt_wry"
   ],
   "face/brandt-cover": [
-   "face_brandt-cover_turn"
+   "face_brandt-cover_brow",
+   "face_brandt-cover_chin",
+   "face_brandt-cover_turn",
+   "face_brandt-cover_wry"
+  ],
+  "face/brandt-cover@angry": [
+   "face_brandt-cover_angry"
+  ],
+  "face/brandt-cover@nod": [
+   "face_brandt-cover_nod"
+  ],
+  "face/brandt-cover@smile": [
+   "face_brandt-cover_smile"
+  ],
+  "face/brandt-cover@terse": [
+   "face_brandt-cover_terse"
+  ],
+  "face/brandt@angry": [
+   "face_brandt_angry"
+  ],
+  "face/brandt@nod": [
+   "face_brandt_nod"
+  ],
+  "face/brandt@smile": [
+   "face_brandt_smile"
+  ],
+  "face/brandt@terse": [
+   "face_brandt_terse"
   ],
   "face/brun": [
-   "face_brun_turn"
+   "face_brun_brow",
+   "face_brun_chin",
+   "face_brun_turn",
+   "face_brun_wry"
+  ],
+  "face/brun@angry": [
+   "face_brun_angry"
+  ],
+  "face/brun@nod": [
+   "face_brun_nod"
+  ],
+  "face/brun@smile": [
+   "face_brun_smile"
+  ],
+  "face/brun@terse": [
+   "face_brun_terse"
   ],
   "face/castell": [
-   "face_castell_turn"
+   "face_castell_brow",
+   "face_castell_chin",
+   "face_castell_turn",
+   "face_castell_wry"
+  ],
+  "face/castell@angry": [
+   "face_castell_angry"
+  ],
+  "face/castell@nod": [
+   "face_castell_nod"
+  ],
+  "face/castell@smile": [
+   "face_castell_smile"
+  ],
+  "face/castell@terse": [
+   "face_castell_terse"
   ],
   "face/dace": [
-   "face_dace_turn"
+   "face_dace_brow",
+   "face_dace_chin",
+   "face_dace_turn",
+   "face_dace_wry"
+  ],
+  "face/dace@angry": [
+   "face_dace_angry"
+  ],
+  "face/dace@nod": [
+   "face_dace_nod"
+  ],
+  "face/dace@smile": [
+   "face_dace_smile"
+  ],
+  "face/dace@terse": [
+   "face_dace_terse"
   ],
   "face/ferro": [
-   "face_ferro_turn"
+   "face_ferro_brow",
+   "face_ferro_chin",
+   "face_ferro_turn",
+   "face_ferro_wry"
+  ],
+  "face/ferro@angry": [
+   "face_ferro_angry"
+  ],
+  "face/ferro@nod": [
+   "face_ferro_nod"
+  ],
+  "face/ferro@smile": [
+   "face_ferro_smile"
+  ],
+  "face/ferro@terse": [
+   "face_ferro_terse"
   ],
   "face/haro": [
-   "face_haro_turn"
+   "face_haro_brow",
+   "face_haro_chin",
+   "face_haro_turn",
+   "face_haro_wry"
+  ],
+  "face/haro@angry": [
+   "face_haro_angry"
+  ],
+  "face/haro@nod": [
+   "face_haro_nod"
+  ],
+  "face/haro@smile": [
+   "face_haro_smile"
+  ],
+  "face/haro@terse": [
+   "face_haro_terse"
   ],
   "face/kovac": [
-   "face_kovac_turn"
+   "face_kovac_brow",
+   "face_kovac_chin",
+   "face_kovac_turn",
+   "face_kovac_wry"
+  ],
+  "face/kovac@angry": [
+   "face_kovac_angry"
+  ],
+  "face/kovac@nod": [
+   "face_kovac_nod"
+  ],
+  "face/kovac@smile": [
+   "face_kovac_smile"
+  ],
+  "face/kovac@terse": [
+   "face_kovac_terse"
   ],
   "face/krol": [
-   "face_krol_turn"
+   "face_krol_brow",
+   "face_krol_chin",
+   "face_krol_turn",
+   "face_krol_wry"
+  ],
+  "face/krol@angry": [
+   "face_krol_angry"
+  ],
+  "face/krol@nod": [
+   "face_krol_nod"
+  ],
+  "face/krol@smile": [
+   "face_krol_smile"
+  ],
+  "face/krol@terse": [
+   "face_krol_terse"
   ],
   "face/okoye": [
-   "face_okoye_turn"
+   "face_okoye_brow",
+   "face_okoye_chin",
+   "face_okoye_turn",
+   "face_okoye_wry"
+  ],
+  "face/okoye@angry": [
+   "face_okoye_angry"
+  ],
+  "face/okoye@nod": [
+   "face_okoye_nod"
+  ],
+  "face/okoye@smile": [
+   "face_okoye_smile"
+  ],
+  "face/okoye@terse": [
+   "face_okoye_terse"
   ],
   "face/oyelaran": [
-   "face_oyelaran_turn"
+   "face_oyelaran_brow",
+   "face_oyelaran_chin",
+   "face_oyelaran_turn",
+   "face_oyelaran_wry"
+  ],
+  "face/oyelaran@angry": [
+   "face_oyelaran_angry"
+  ],
+  "face/oyelaran@nod": [
+   "face_oyelaran_nod"
+  ],
+  "face/oyelaran@smile": [
+   "face_oyelaran_smile"
+  ],
+  "face/oyelaran@terse": [
+   "face_oyelaran_terse"
   ],
   "face/quist": [
-   "face_quist_turn"
+   "face_quist_brow",
+   "face_quist_chin",
+   "face_quist_turn",
+   "face_quist_wry"
+  ],
+  "face/quist@angry": [
+   "face_quist_angry"
+  ],
+  "face/quist@nod": [
+   "face_quist_nod"
+  ],
+  "face/quist@smile": [
+   "face_quist_smile"
+  ],
+  "face/quist@terse": [
+   "face_quist_terse"
   ],
   "face/rauth": [
-   "face_rauth_turn"
+   "face_rauth_brow",
+   "face_rauth_chin",
+   "face_rauth_turn",
+   "face_rauth_wry"
+  ],
+  "face/rauth@angry": [
+   "face_rauth_angry"
+  ],
+  "face/rauth@nod": [
+   "face_rauth_nod"
+  ],
+  "face/rauth@smile": [
+   "face_rauth_smile"
+  ],
+  "face/rauth@terse": [
+   "face_rauth_terse"
   ],
   "face/rennick": [
-   "face_rennick_turn"
+   "face_rennick_brow",
+   "face_rennick_chin",
+   "face_rennick_turn",
+   "face_rennick_wry"
+  ],
+  "face/rennick@angry": [
+   "face_rennick_angry"
+  ],
+  "face/rennick@nod": [
+   "face_rennick_nod"
+  ],
+  "face/rennick@smile": [
+   "face_rennick_smile"
+  ],
+  "face/rennick@terse": [
+   "face_rennick_terse"
   ],
   "face/sato": [
-   "face_sato_turn"
+   "face_sato_brow",
+   "face_sato_chin",
+   "face_sato_turn",
+   "face_sato_wry"
+  ],
+  "face/sato@angry": [
+   "face_sato_angry"
+  ],
+  "face/sato@nod": [
+   "face_sato_nod"
+  ],
+  "face/sato@smile": [
+   "face_sato_smile"
+  ],
+  "face/sato@terse": [
+   "face_sato_terse"
   ],
   "face/teller": [
-   "face_teller_turn"
+   "face_teller_brow",
+   "face_teller_chin",
+   "face_teller_turn",
+   "face_teller_wry"
+  ],
+  "face/teller@angry": [
+   "face_teller_angry"
+  ],
+  "face/teller@nod": [
+   "face_teller_nod"
+  ],
+  "face/teller@smile": [
+   "face_teller_smile"
+  ],
+  "face/teller@terse": [
+   "face_teller_terse"
   ],
   "face/varga": [
-   "face_varga_turn"
+   "face_varga_brow",
+   "face_varga_chin",
+   "face_varga_turn",
+   "face_varga_wry"
+  ],
+  "face/varga@angry": [
+   "face_varga_angry"
+  ],
+  "face/varga@nod": [
+   "face_varga_nod"
+  ],
+  "face/varga@smile": [
+   "face_varga_smile"
+  ],
+  "face/varga@terse": [
+   "face_varga_terse"
   ],
   "face/vell": [
-   "face_vell_turn"
+   "face_vell_brow",
+   "face_vell_chin",
+   "face_vell_turn",
+   "face_vell_wry"
+  ],
+  "face/vell@angry": [
+   "face_vell_angry"
+  ],
+  "face/vell@nod": [
+   "face_vell_nod"
+  ],
+  "face/vell@smile": [
+   "face_vell_smile"
+  ],
+  "face/vell@terse": [
+   "face_vell_terse"
   ],
   "fight/barrel": [
    "still_fight_barrel"
