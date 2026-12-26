@@ -291,9 +291,6 @@
    "face_haro_turn",
    "face_haro_wry"
   ],
-  "face/haro@angry": [
-   "face_haro_angry"
-  ],
   "face/haro@nod": [
    "face_haro_nod"
   ],
@@ -412,7 +409,6 @@
    "face_rauth_terse"
   ],
   "face/rennick": [
-   "face_rennick_brow",
    "face_rennick_chin",
    "face_rennick_turn",
    "face_rennick_wry"
@@ -466,7 +462,6 @@
    "face_teller_terse"
   ],
   "face/varga": [
-   "face_varga_brow",
    "face_varga_chin",
    "face_varga_turn",
    "face_varga_wry"
