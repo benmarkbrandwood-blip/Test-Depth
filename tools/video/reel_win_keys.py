@@ -26,9 +26,9 @@ OFFS_A = {"head": (0, -.025), "body": (0, 0), "armL": (-.07, .02), "armR": (.07,
 OFFS_B = {"head": (-.02, -.09), "body": (0, -.02), "armL": (-.17, .06), "armR": (.16, -.02), "legL": (-.11, .09), "legR": (.11, .05)}
 
 
-ANGLE = {"armL": 28, "armR": -28, "legL": -14, "legR": 14, "head": 12}
+ANGLE = {"armL": 8, "armR": -8, "legL": -4, "legR": 4, "head": 4}      # barely: it is dissolving, not being taken apart
 ANCHOR = {"armL": (.13, .18), "armR": (.87, .18), "legL": (.3, .56), "legR": (.7, .56), "head": (.5, .15), "body": (.5, .3)}
-FAR = {"head": (-.04, -.14), "body": (0, -.02), "armL": (-.30, .09), "armR": (.28, -.05), "legL": (-.20, .14), "legR": (.20, .09)}
+FAR = {"head": (-.02, -.08), "body": (0, -.03), "armL": (-.08, .02), "armR": (.08, -.02), "legL": (-.05, .03), "legR": (.05, .02)}      # the parts spread a little into a cloud
 
 
 def build_t(t, w, h, empty=False):
@@ -42,19 +42,19 @@ def build_t(t, w, h, empty=False):
     pad = fw                                     # room to swing the limbs
     cx, feet = 0.78, 0.99
     out = back.copy()
-    fade = 1.0 - 0.45 * t
+    fade = 1.0 - 0.65 * t ** 3
     for name, p in pieces(big).items():
         canvas = Image.new("RGBA", (fw + 2 * pad, fh), (0, 0, 0, 0)); canvas.paste(p, (pad, 0))
         ax, ay = ANCHOR[name]
         ang = ANGLE.get(name, 0) * t
         if ang:
             canvas = canvas.rotate(ang, Image.BICUBIC, center=(pad + ax * fw, ay * fh))
-        blur = (9 if name == "body" else 4 if name == "head" else 3) * t * w / 960
+        blur = 34 * (t ** 0.9) * w / 960          # all of it blurs, from the first steps
         if blur > 0.3:
             canvas = canvas.filter(ImageFilter.GaussianBlur(blur))
         a = np.asarray(canvas).copy()
-        if name in ("body", "head"):
-            a[:, :, 3] = (a[:, :, 3] * fade).astype("uint8")
+        a[:, :, :3] = (a[:, :, :3] * (1 - 0.55 * t) + np.array([150, 158, 170]) * 0.55 * t).astype("uint8")      # it goes pale, like mist
+        a[:, :, 3] = np.clip(a[:, :, 3].astype(float) * (1 + 3.0 * t) * fade, 0, 255).astype("uint8")      # blurring thins it out, so thicken it again: a cloud, not a ghost
         canvas = Image.fromarray(a, "RGBA")
         dx, dy = FAR[name]
         out.paste(canvas, (int(cx * w - fw / 2 - pad + dx * t * w), int(feet * h - fh + dy * t * h)), canvas)
