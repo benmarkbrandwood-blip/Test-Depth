@@ -3226,28 +3226,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/duel-destroyed.webp",
-  "seed": 4101,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Hyper realistic photograph, deep space, a long angular matte dark grey starship far off being crushed as space itself folds in on it: a violent spherical ripple of bent starlight and blue-white light in front of its bow, hull plates buckling and breaking apart into debris, gravitational lensing distorting the stars around it, black sky, cinematic, no text, no lettering, no planets with water, no boats",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/duel-disabled.webp",
-  "seed": 4102,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Hyper realistic photograph, deep space, a long angular matte dark grey starship drifting helplessly and tilted, its stern engines dead and dark, a few small sparks and a thin trail of frozen vapour and debris from the aft drive section, one faint red emergency light, cold distant starlight, black sky, cinematic, no text, no lettering, no boats",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/duel-lost.webp",
   "seed": 4104,
   "width": 1536,
@@ -5455,13 +5433,150 @@
  },
  {
   "file": "images/voyage/depot-docked.webp",
-  "seed": 2732,
   "width": 1536,
   "height": 864,
   "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
   "steps": 8,
   "shift": 3,
-  "prompt": "Hyper realistic photograph, ultra detailed, a matte black spaceship about 80 metres long with a long riveted hull, a blunt bow, a tall tower amidships with a row of small amber windows on its front, a large dish and antenna masts above the tower, a boxy bank of red heatsink vanes behind the tower, three small ion engines with pale blue glow at the stern, no wings, no guns, held beside a fuel depot in deep space by a thick hose and clamp arms, large rounded reactant tanks on a gantry, warm amber depot lights, black starry space, no people, no text, no lettering, no logos.",
+  "prompt": "Composite, no model: the player's ship (images/ship/cutout-right.png, brightness 0.8) pasted at 640 px wide, 70,90, over images/voyage/depot.webp.",
+  "tool": "PIL paste (tools: see docs/plan-g45-fuel-range.md)"
+ },
+ {
+  "file": "images/events/duel-destroyed.webp",
+  "seed": 4111,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, deep space, a sinister grey-white hunter spaceship with long blade-like sensor booms spread like feelers, far off, being crushed as space itself folds in on it: a violent spherical ripple of bent starlight and blue-white light in front of its bow, hull plates buckling and breaking apart into debris, gravitational lensing distorting the stars around it, black sky, cinematic, no text, no lettering, no markings, no boats",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/duel-disabled.webp",
+  "seed": 4112,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, deep space, a sinister grey-white hunter spaceship with long blade-like sensor booms spread like feelers, drifting helplessly and tilted, its stern engines dead and dark, a few small sparks and a thin trail of frozen vapour and debris from the aft drive section, one faint red emergency light, cold distant starlight, black sky, cinematic, no text, no lettering, no markings, no boats",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/reel-figure.webp",
+  "seed": 5301,
+  "width": 864,
+  "height": 1536,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Full body studio photograph of a tall solid humanoid person in a dark naval-style uniform standing upright facing the viewer, arms at its sides, a smooth face with fine dark scales, amber slit-pupil eyes, a ridge of small spines over the head, calm and cold, whole body from head to boots fully in frame, against a plain pure white background, even lighting, sharp focus, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/reel-1.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-10.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-2.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-3.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-4.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-5.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-6.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-7.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-win.webp",
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "tool": "tools/video/reel_compose.py (the figure cut-out images/events/reel-figure-cutout.png from reel-figure.webp, Z-Image-Turbo seed 5301, composited into a ship room picture)",
+  "prompt": "A solid humanoid figure with reptilian features in a dark uniform, composed into one of the ship's room pictures; blur and opacity set by the part (docs/plan-g46-demon-reel.md)."
+ },
+ {
+  "file": "images/events/reel-figure2.webp",
+  "seed": 5401,
+  "width": 864,
+  "height": 1536,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Full body studio photograph of a tall upright humanoid being in a dark naval-style uniform standing facing the viewer, arms at its sides, the head is clearly reptilian: a long alligator snout with a closed toothy jaw, scaled dark green-grey skin, amber slit-pupil eyes, a ridge of small spines over the head and neck, whole body from head to boots fully in frame, against a plain pure white background, even lighting, sharp focus, no text, no lettering, no weapons.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/reel-8.webp",
+  "seed": 5402,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic dark photograph, extreme close-up of the face of an upright humanoid being with a long alligator snout, scaled dark green-grey skin, amber slit-pupil eyes looking straight at the viewer, jaw slightly open as if speaking, the collar of a dark uniform at the bottom, a dim spaceship corridor softly out of focus behind, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/reel-9.webp",
+  "seed": 5405,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic dark photograph, medium shot from the waist up of an upright humanoid being in a plain dark uniform with no badges, no patches and no insignia, standing in a dim spaceship room facing the viewer, the head is a long alligator snout with scaled dark green-grey skin and glowing amber slit-pupil eyes, jaw slightly open as if speaking, shoulders and chest and arms visible, deep shadows, no text, no lettering, no weapons.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

@@ -1,0 +1,17 @@
+{
+ "wins": ["free"],
+ "parts": 10,
+ "speaks_from": 6,
+ "lines": {
+  "6": "You thought you could subvert us.",
+  "7": "We are the ones who close the day.",
+  "8": "We have closed it before. We will close it again.",
+  "9": "We are your gods. You are nothing.",
+  "10": "Begin again, little ship. We will be waiting."
+ },
+ "win": {
+  "title": "YOU HAVE WON",
+  "line": "Nooo....!",
+  "text": "The figure comes apart into light and is gone. The day does not close. Somewhere, the five are singing, and the ship is awake, and it is yours to steer."
+ }
+}

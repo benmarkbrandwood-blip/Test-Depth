@@ -48,6 +48,8 @@ for v in ["planet", "station", "rocks", "nebula", "sun", "lane", "subspace"]:
     add("voyage/" + v, "come_voyage-" + v, True)
 add("intro/01-moon", "intro_01a_moon-far", True)
 add("intro/01-world", "intro_01b_moon-leaves", True)
+for n in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "win"]:      # the reel after an ending: the model's blur and flicker, no push-in
+    add("events/reel-" + n, "story_reel-" + n, True)
 add("voyage/depot", "loop_depot", True)
 add("voyage/depot-docked", "depot_docked", True)
 add("voyage/fold-in", "passage_fold-in", True)

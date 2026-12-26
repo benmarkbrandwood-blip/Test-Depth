@@ -14,6 +14,7 @@ p.add_argument("--height", type=int, default=320)
 p.add_argument("--frames", type=int, default=145)
 p.add_argument("--steps", type=int, default=40)
 p.add_argument("--seed", type=int, default=42)
+p.add_argument("--neg", default=None, help="replace the built-in negative prompt (the default forbids morphing, which a scene of something coming apart needs)")
 a = p.parse_args()
 
 base = "/mnt/windows/hf-video-cache/hub/models--Lightricks--LTX-Video/snapshots/"
@@ -35,7 +36,7 @@ for item in a.keys.split(","):
     parts = item.split(":")
     strength = float(parts[2]) if len(parts) > 2 else 1.0
     conds.append(LTXVideoCondition(image=load_image(parts[0]), frame_index=int(parts[1]), strength=strength))
-neg = "worst quality, blurry, jittery, distorted, text, watermark, logo, warped, morphing, melting, rubbery, wobbling, deformed, bending hull, changing shape"
+neg = a.neg or "worst quality, blurry, jittery, distorted, text, watermark, logo, warped, morphing, melting, rubbery, wobbling, deformed, bending hull, changing shape"
 t1 = time.time()
 frames = pipe(conditions=conds, prompt=a.prompt, negative_prompt=neg, width=a.width, height=a.height,
               num_frames=a.frames, num_inference_steps=a.steps, generator=torch.Generator("cpu").manual_seed(a.seed)).frames[0]

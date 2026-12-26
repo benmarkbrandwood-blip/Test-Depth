@@ -133,6 +133,39 @@
    "repair_recycler-working",
    "still_events_recycler-working"
   ],
+  "events/reel-1": [
+   "story_reel-1"
+  ],
+  "events/reel-10": [
+   "story_reel-10"
+  ],
+  "events/reel-2": [
+   "story_reel-2"
+  ],
+  "events/reel-3": [
+   "story_reel-3"
+  ],
+  "events/reel-4": [
+   "story_reel-4"
+  ],
+  "events/reel-5": [
+   "story_reel-5"
+  ],
+  "events/reel-6": [
+   "story_reel-6"
+  ],
+  "events/reel-7": [
+   "story_reel-7"
+  ],
+  "events/reel-8": [
+   "story_reel-8"
+  ],
+  "events/reel-9": [
+   "story_reel-9"
+  ],
+  "events/reel-win": [
+   "story_reel-win"
+  ],
   "events/scanner-broken": [
    "still_events_scanner-broken"
   ],

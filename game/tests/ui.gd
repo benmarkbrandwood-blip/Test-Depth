@@ -1137,6 +1137,35 @@ func pace_screens() -> void:
 	ui.card = false
 
 
+# The awakening card keeps its button back while the films play: the player tells when it is over.
+func awakening_wait() -> void:
+	var player = load("res://ui/clip_player.gd").new()
+	check(player.has_signal("ended"), "a clip says when it is over")
+	player.free()
+
+
+# After an ending the reel can be looked at, part by part.
+func reel_screens() -> void:
+	ui.start(6)
+	var game = ui.game
+	game.passenger = {"asked": 1, "id": "vant", "done": 5}
+	game.moons = {"met": ["hollow", "hearth"], "heard": ["hollow"], "talk": {}}
+	game.ending = {"outcome": "surrendered", "day": 9, "cash": 0, "owed": 0, "morale": 0}
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("ReelStart", true, false) != null, "the ending offers what followed")
+	ui.look_at("reel_at", 1)
+	await process_frame
+	check(ui.find_child("ReelNext", true, false) != null and ui.find_child("ReelEnd", true, false) != null, "the first part has Next")
+	ui.look_at("reel_at", 4)
+	await process_frame
+	check(ui.find_child("ReelNext", true, false) == null and _on_screen(ui, "Back to the end"), "the last part you earned has no Next")
+	ui.look_at("reel_at", 0)
+	await process_frame
+	game.ending = {}
+	ui.reel_at = 0
+
+
 # A route through the yard pauses there when something is broken, and Carry on goes on.
 func yard_pause() -> void:
 	ui.start(6)
@@ -1825,6 +1854,8 @@ func _run() -> void:
 	await job_hints()
 	await yard_pause()
 	await pace_screens()
+	await reel_screens()
+	await awakening_wait()
 	await other_wordings()
 	var sources: Array = []
 	for folder in ["res://ui/", "res://llm/"]:            # neither screens nor the model's side see the spy case

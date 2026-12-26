@@ -34,3 +34,6 @@ Needs the operator's decisions on: whether the first sighting may come before th
 3. Where it plays: the ending cards (`ui/pages.gd` closed/ending pages and `Game.ending`), after the existing ending text, skippable, with the Videos setting respected. Deaths and failed endings only; winning endings add the final scene.
 4. Wording: the ten lines (five spoken, plus the win line) go in `game/data/` and must pass the wording test.
 5. Pictures cost about 3 to 4 daily allowance runs; clips are local.
+
+## Built 2026-12-26
+The after-game reel is built: `docs/plan-g46-demon-reel.md`. Still to do from this note: the in-play stalking once Attention has risen, and the win ending that sets the win scene.

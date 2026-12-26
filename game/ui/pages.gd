@@ -7,6 +7,7 @@ const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
 const Pace = preload("pace.gd")
+const Reel = preload("res://core/reel.gd")
 const Fuel = preload("res://core/fuel.gd")
 const Dive = preload("res://core/dive.gd")
 const Reader = preload("res://llm/reader.gd")
@@ -1307,11 +1308,41 @@ static func _pods(ui, page: Node) -> void:
 		_text(page, "No pod is fitted. A shipyard can fit one.")
 
 
+static func _reel(ui, box: Node) -> void:
+	var game = ui.game
+	var part: int = ui.reel_at
+	var parts: int = Reel.parts(game)
+	var last: int = Reel.scenes(game)
+	if part > parts:        # the win
+		_text(box, ui.data.reel.win.title, true)
+		_picture(box, "events/reel-win", 420)
+		_text(box, "\"%s\"" % ui.data.reel.win.line, true)
+		_text(box, ui.data.reel.win.text)
+	else:
+		_picture(box, Reel.picture(part), 420)
+		var said: String = Reel.line(game, part)
+		if said != "":
+			_text(box, "\"%s\"" % said, true)
+	var row := _row(box)
+	if part < last:
+		_button(row, "Next", ui.look_at.bind("reel_at", part + 1)).name = "ReelNext"
+	_button(row, "Back to the end" if part >= last else "Skip", ui.look_at.bind("reel_at", 0)).name = "ReelEnd"
+
+
+static func _reel_button(ui, row: Node) -> void:
+	if Reel.scenes(ui.game) > 0:
+		_button(row, "What followed", ui.look_at.bind("reel_at", 1)).name = "ReelStart"
+
+
 static func ending(ui, box: Node) -> void:
+	if ui.reel_at > 0:
+		_reel(ui, box)
+		return
 	_case_told(ui, box, ui.game.ending, "THE CASE IS CLOSED")
 	if ui.game.ending.outcome in ui.data.chord.endings:
 		_picture(box, "voyage/fold-in" if ui.game.ending.outcome == "stayed_under" else "events/ending-" + ui.game.ending.outcome, 260)
 		var out := _row(box)
+		_reel_button(ui, out)
 		_button(out, "Main menu", func():
 			ui.game = null
 			ui.message = "Choose a new game or load a saved one."
@@ -1324,6 +1355,7 @@ static func ending(ui, box: Node) -> void:
 		_picture(box, "events/cuffed", 220)
 		_text(box, "Here it ends, in the bunk room, in cuffs.", true)
 	var row := _row(box)
+	_reel_button(ui, row)
 	_button(row, "Main menu", func():
 		ui.game = null
 		ui.message = "Choose a new game or load a saved one."
@@ -1333,8 +1365,22 @@ static func ending(ui, box: Node) -> void:
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
 	if ui.card_kind == "awakening":
-		_picture(box, "events/awakening", 560)        # large enough to read the screen
-		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
+		var view := _picture(box, "events/awakening", 560)        # large enough to read the screen
+		var go := _button(_row(box), "Carry on", func(): ui.look_at("card", false))
+		go.name = "CarryOn"
+		var film: Node = null
+		for child in view.get_children():
+			if child.has_signal("ended"):
+				film = child
+		if film != null:        # the button waits until the films are over (a click skips them); a timer is the way out if they never start
+			go.visible = false
+			film.ended.connect(func(): go.visible = true)
+			var wait := Timer.new()
+			wait.wait_time = 60.0
+			wait.one_shot = true
+			wait.autostart = true
+			wait.timeout.connect(func(): go.visible = true)
+			go.add_child(wait)
 		return
 	if ui.card_kind == "news":
 		_text(box, "ON THE DOCK", true)
@@ -1651,6 +1697,9 @@ static func _selected(ui, page: Node) -> void:
 			return
 		var sum: Dictionary = Routes.summary(game, path)
 		_text(page, "Route to %s: %s. %d days, about %d cr in wages, reactant and docking." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
+		var yards: Array = path.slice(0, path.size() - 1).filter(func(p): return ui.data.rules.repair_port == p)
+		if not yards.is_empty():
+			_text(page, "The way passes %s, which has the shipyard. If anything is broken the route will wait there for you." % Words.port(ui.data, yards[0]))
 		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
 		if path.any(func(p): return World.cordon(game, game.port, p)):
 			_text(page, "Haldmark's warships hold the lanes in. The leg that crosses them is run silent on its own.")

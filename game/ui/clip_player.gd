@@ -6,6 +6,7 @@ const Clips = preload("clips.gd")
 
 var clip := ""                  # one clip, or several joined by "+", played one after the other
 var parts: Array = []
+signal ended                    # the clip is over: played out, or skipped with a click
 var state := "waiting"          # waiting, playing, done, away (finished and out of view)
 
 func _ready() -> void:
@@ -79,6 +80,7 @@ func _end() -> void:
 	state = "done"
 	if Clips.current == self:
 		Clips.current = null
+	ended.emit()
 
 # Is most of the picture on screen? A picture inside a scrolling page counts only as far as the page shows it.
 func _on_screen(box: Control) -> bool:

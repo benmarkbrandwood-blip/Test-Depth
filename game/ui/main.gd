@@ -51,6 +51,7 @@ var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
+var reel_at := 0                   # the reel after an ending: 0 is the ending page, 1 and on are its parts
 var _auto_key := ""           # where and when the newest autosave was made
 var _shown := ""              # the tab last drawn, to keep its scroll place
 var sound = Music.new()       # the background music: reads the screen, never changes the game
@@ -130,6 +131,7 @@ func start(seed_number: int) -> void:
 	_forget()
 	intro = false
 	card = false
+	reel_at = 0
 	done = {}
 	leaving = ""
 	_hush()
@@ -404,6 +406,7 @@ func _load_file(path: String, label: String) -> void:
 		game = loaded.game
 		intro = false
 		card = false
+		reel_at = 0
 		done = {}
 		leaving = ""
 		_hush()

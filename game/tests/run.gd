@@ -96,6 +96,7 @@ func _init() -> void:
 		test_dossier()
 		test_dossier_sources()
 		test_conduct_close()
+		test_reel()
 		test_fuel()
 		test_pace()
 		test_waking()
@@ -2904,6 +2905,36 @@ func test_conduct_close() -> void:
 	other.events = [{"kind": "captured"}]
 	Dossier.settle(other)
 	check(other.dossier.seen[-1].leader == "vant", "proof goes first to a leader who has some")
+
+
+func test_reel() -> void:
+	var Reel = load("res://core/reel.gd")
+	var game = fresh()
+	check(Reel.parts(game) == 0 and Reel.scenes(game) == 0, "no reel before the passenger chapter, and none in play")
+	game.ending = {"outcome": "impounded", "day": 5, "cash": 0, "owed": 0, "morale": 0}
+	check(Reel.scenes(game) == 0, "a case lost early shows nothing")
+	game.passenger = {"asked": 1, "id": "vant"}
+	check(Reel.parts(game) == 1 and Reel.scenes(game) == 1 and Reel.line(game, 1) == "" and Reel.picture(1) == "events/reel-1", "from chapter 4 a death shows the first part, silent")
+	game.passenger["done"] = 5
+	check(Reel.parts(game) == 2 and Reel.picture(2) == "events/reel-2" and Reel.picture(10) == "events/reel-10", "a picture to each part")
+	game.moons = {"met": ["hollow", "hearth"], "heard": ["hollow"], "talk": {}}
+	check(Reel.parts(game) == 4, "Hollow and a trial Moon met: four parts")
+	game.moons.met = ["hollow", "hearth", "ledger", "warden", "mirror"]
+	check(Reel.parts(game) == 5 and Reel.line(game, 5) == "", "five parts, and still no words")
+	game.moons["chord"] = {"released": ["kilnholm"], "attention": 1}
+	check(Reel.parts(game) == 6 and Reel.line(game, 6) != "", "the figure speaks from the sixth")
+	game.moons["chord"].released = ["a", "b", "c", "d", "e", "f"]
+	check(Reel.parts(game) == 9, "six releases, nine parts")
+	check(not Reel.won(game), "not a win")
+	game.moons["chord"].released = ["a", "b", "c", "d", "e", "f", "g"]
+	game.moons["chord"]["freed"] = 9
+	check(Reel.parts(game) == 10 and Reel.scenes(game) == 10, "ten parts")
+	for part in range(6, 11):
+		check(Reel.line(game, part) != "", "a line for part %d" % part)
+	game.ending.outcome = "free"
+	check(Reel.won(game) and Reel.scenes(game) == 11, "a win adds a last scene")
+	game.ending = {}
+	check(Reel.scenes(game) == 0, "nothing while the game goes on")
 
 
 func test_fuel() -> void:
