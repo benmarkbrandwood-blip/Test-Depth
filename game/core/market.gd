@@ -76,8 +76,8 @@ static func used(game) -> int:
 	var n := 0
 	for good in game.cargo:
 		n += game.cargo[good]
-	if not game.job.is_empty():
-		n += game.data.jobs[game.job.id].crates
+	for job in game.matters.get("jobs", []) + ([game.job] if not game.job.is_empty() else []):
+		n += game.data.jobs[job.id].crates
 	for id in game.finds:        # expedition finds (expedition.gd): a crate each
 		n += game.finds[id].raw + game.finds[id].tested
 	return n

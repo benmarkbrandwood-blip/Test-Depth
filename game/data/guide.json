@@ -30,6 +30,7 @@
    "paragraphs": [
     "Jobs on offer are listed on the Dock page, under Jobs on offer, whenever the ship is docked. Each says what is wanted, where it goes, how many crates, what it pays, and how many days you are allowed. Pay rises with distance and with a tighter deadline. A line below tells you how the lane looks and about how long and how much fuel it will take.",
     "Press Take it to accept a job. The Jobs tab then follows it, and Show on map points to where it goes. Deliver by the due day: a job that is more than a few days late is lost, and so is your standing with whoever offered it. Work out the days on the Map before you take one: a job you cannot reach in time is worse than none.",
+    "You may hold more than one job (up to three) if they are plain deliveries, the crates fit in the hold, and every one can still be delivered in time by going to their places in some order. Two jobs to the same place are the easy case. With a job in hand, the Dock page still lists the others and says why one cannot be taken now. On the Map, pick a place and the jobs here that go there are listed under the orders, with Take it. Jobs with a choice, a boarding, a raider hunt or a drone in them are done alone.",
     "Command's liaison, at some docks, offers other work now and then, and it appears in the same list.",
     "The bars, the markets and the docks also hold work: bounties, plant expeditions, and other things for other careers. If the Jobs tab is thin, look there."
    ],

@@ -8,6 +8,8 @@ are not showing when they are in the same direction as an ongoing job"; "taking 
 required, as well as travel time"; "when pressing the map, jobs from the job screen that are available and go to that location
 should show up there"; "dock jobs as well" (the Dock page too). Plan first; build in the order below.
 
+**Status 2026-12-27: built (steps 1, 2 and 4; save version unchanged, the extra jobs live in `game.matters.jobs`).** Bots still take one job at a time (step 3 left: a bot that takes a second when it fits). Checks: `test_two_jobs`, `two_jobs_page`; bot spot-check (20 games each, random, jobber, trader) shows no new anomalies.
+
 ## What the code does today
 - `game.job` is one dictionary. `Jobs.offers` returns nothing while it is set, so the Dock says "Finish the job in hand first".
 - `Market.used` already counts the held job's crates, so the hold limit is real. `Jobs.arrive` pays the job when the ship docks at
@@ -29,7 +31,7 @@ should show up there"; "dock jobs as well" (the Dock page too). Plan first; buil
 - **Limit:** at most three jobs held (`rules.json` `jobs_held`), so the page and the bots stay simple.
 - **Arrival:** `Jobs.arrive` pays every held job whose place is the port; each is paid, late-reduced, standing-counted on its own. A job
   that falls more than the late limit behind is lost on its own.
-- **Save:** version 37 (`jobs_more`; older saves load with none).
+- **Save:** no version change: the extra jobs are kept in `game.matters.jobs` (a free-form saved table), so older saves load with none.
 
 ## What the player sees
 1. **Dock:** the offers show while a job is held. Each says whether it can be taken now; one that cannot says why ("no room in the

@@ -58,17 +58,17 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
 	load("res://core/career.gd").quick = true         # the older tests play the story without the days of settling in
-	var only := OS.get_environment("ONLY_TEST")       # a single test while building: ONLY_TEST=test_peril
-	if only != "":
-		call(only)
-		print("%d checks, %d failures (only %s)" % [checks, failures, only])
-		quit(1 if failures > 0 else 0)
-		return
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
 	data.rules.raid_fight = 0
+	var only := OS.get_environment("ONLY_TEST")       # a single test while building: ONLY_TEST=test_peril (set up as the full run is)
+	if only != "":
+		call(only)
+		print("%d checks, %d failures (only %s)" % [checks, failures, only])
+		quit(1 if failures > 0 else 0)
+		return
 	if failures == 0:
 		test_data()
 		test_rng()
@@ -86,6 +86,7 @@ func _init() -> void:
 		Money.ask = false
 		test_voyage()
 		test_job_rules()
+		test_two_jobs()
 		test_risk_and_choice_pay()
 		test_market()
 		test_sharks()
@@ -2174,6 +2175,52 @@ func test_ship_voice() -> void:
 	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
 
 
+# G55: more than one plain delivery at a time, if the hold has room and every job can still be delivered in time.
+func test_two_jobs() -> void:
+	var game = fresh()
+	var base: Dictionary = data.jobs.j01
+	var make := func(id: String, to: String, crates: int, days: int, pay: int) -> void:
+		var entry: Dictionary = base.duplicate(true)
+		entry.merge({"id": id, "to_port": to, "crates": crates, "days_allowed": days, "pay": pay}, true)
+		data.jobs[id] = entry
+	make.call("tz1", base.to_port, 4, 5, 400)     # the same place
+	make.call("tz2", "rafe", 2, 1, 300)           # a day to get to a place three days away
+	make.call("tz3", base.to_port, 10, 5, 900)    # too big for what is left of the hold
+	make.call("tz5", base.to_port, 2, 12, 300)    # plenty of time
+	var ids := func(g): return Jobs.offers(g).map(func(o): return o.id)
+	check(ids.call(game).has("j01") and ids.call(game).has("tz1"), "both are on offer with nothing in hand")
+	check(game.apply({"type": "accept", "job": "j01"}) == "" and game.job.id == "j01", "the first is taken")
+	var now: Array = ids.call(game)
+	check(now.has("tz1") and now.has("tz5") and not now.has("tz2") and not now.has("tz3"), "with one in hand: the one to the same place stays, the late one and the big one go: %s" % [now])
+	check(not now.has("j02") and not now.has("j03"), "a job with a choice or a smuggling job is done alone")
+	check(Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "tz2")[0]).contains("in time"), "and it says why")
+	check(Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "tz3")[0]).contains("hold"), "no room")
+	check(game.apply({"type": "accept", "job": "tz1"}) == "" and Jobs.held(game).size() == 2 and game.matters.jobs.size() == 1, "the second is taken")
+	check(Market.used(game) == 8 + 4, "both fill the hold")
+	check(game.legal_actions().any(func(a): return a.type == "accept" and a.job == "tz5") and game.apply({"type": "accept", "job": "tz3"}) != "", "a third fits; the big one still does not")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and Jobs.held(back.game).size() == 2, "kept in a save: " + back.error)
+	var cash: int = game.cash
+	sail(game, base.to_port)
+	check(game.job.is_empty() and not game.matters.has("jobs") and game.events.filter(func(e): return e.kind == "paid").size() == 2, "both are paid at the one place")
+	check(game.cash > cash + 400, "and the money comes")
+	game = fresh()
+	game.apply({"type": "accept", "job": "j01"})
+	game.apply({"type": "accept", "job": "tz5"})
+	game.apply({"type": "wait", "watches": 40})        # past the first one's last day, not the second's
+	check(game.events.any(func(e): return e.kind == "forfeited" and e.job == "j01") and game.job.id == "tz5" and not game.matters.has("jobs"), "the first is lost on its own and the next steps up")
+	game = fresh()
+	game.apply({"type": "accept", "job": "j02"})
+	check(not Jobs.offers(game).any(func(o): return o.id == "tz1") and Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "tz1")[0]).contains("alone"), "a job with a choice in hand takes no company")
+	game = fresh()
+	game.apply({"type": "accept", "job": "j01"})
+	game.apply({"type": "accept", "job": "tz1"})
+	game.apply({"type": "accept", "job": "tz5"})
+	check(Jobs.held(game).size() == 3 and Jobs.offers(game).is_empty(), "three at most")
+	for id in ["tz1", "tz2", "tz3", "tz5"]:
+		data.jobs.erase(id)
+
+
 func test_guide() -> void:
 	var guide: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/guide.json"))
 	var late := RegEx.create_from_string("\\b(demon\\w*|parasite\\w*|resets?|moons?|waking|attention|harmonic|chord|ancient|hollow|hearth|warden|mirror|ledger|choir|passenger|host|hosts|endings?)\\b")
@@ -2217,7 +2264,7 @@ func test_console_without_model() -> void:
 	# In a dive only the dive's orders can be guessed.
 	check(Reader.guess(game, "set course for Rafe") == "travel", "not diving: travel")
 	# The console answers how-to questions from its own advice, and still gives facts for fact questions.
-	for pair in [["how do I make money", "Money comes from jobs"], ["how should I find work", "Jobs are on the Jobs page"], ["how do I accuse someone", "You have a few questions"],
+	for pair in [["how do I make money", "Money comes from jobs"], ["how should I find work", "Jobs are listed on the Dock page"], ["how do I accuse someone", "You have a few questions"],
 			["how do I get started", "Someone aboard is working for the enemy"], ["what should I do about hunters", "A hunter that finds you"], ["how do I repay the loan shark", "Loan sharks take payment"],
 			["how do I save", "The game saves by itself"], ["I am tired", "Cabin lights"], ["hello", "Captain. The instruments report in."], ["how can I keep the crew happy", "The crew must be paid"],
 			["how much money do we have", "Funds:"], ["who is the spy", "No record identifies"]]:

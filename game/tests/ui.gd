@@ -1087,6 +1087,47 @@ func guide_page() -> void:
 	ui.refresh()
 
 
+# G55: a second job from the Dock and from the Map, with the reasons a job cannot be taken, and the list on the Jobs tab.
+func two_jobs_page() -> void:
+	var base: Dictionary = ui.data.jobs.j01
+	for spec in [["tz1", base.to_port, 4, 5, 400], ["tz2", "rafe", 2, 1, 300], ["tz3", base.to_port, 10, 5, 900]]:
+		var entry: Dictionary = base.duplicate(true)
+		entry.merge({"id": spec[0], "to_port": spec[1], "crates": spec[2], "days_allowed": spec[3], "pay": spec[4]}, true)
+		ui.data.jobs[spec[0]] = entry
+	ui.start(6)
+	ui.intro = false
+	ui.story = -1
+	ui.game.voyage = {}
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Refused_tz2", true, false) == null, "with nothing in hand, nothing is refused on the page")
+	ui.act({"type": "accept", "job": "j01"})
+	await process_frame
+	check(ui.find_child("Refused_tz2", true, false) != null and ui.find_child("Refused_tz3", true, false) != null and ui.find_child("Refused_tz1", true, false) == null, "with a job in hand the Dock shows why the others cannot be taken")
+	check(_on_screen(ui, "in time") and _on_screen(ui, "no room in the hold"), "in words")
+	ui.tab = "Map"
+	ui.port_pick = base.to_port
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("MapTake_tz1", true, false) != null and ui.find_child("MapJob_tz3", true, false) != null and ui.find_child("MapTake_tz3", true, false) == null, "the Map lists the jobs that go to the place picked, with Take it where it can be taken")
+	ui.find_child("MapTake_tz1", true, false).pressed.emit()
+	await process_frame
+	check(ui.game.matters.get("jobs", []).size() == 1, "and Take it there takes it")
+	ui.tab = "Jobs"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("AlsoInHand", true, false) != null, "the Jobs tab lists the second")
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	check(_on_screen(ui, "Also in hand"), "and so does the Dock")
+	for id in ["tz1", "tz2", "tz3"]:
+		ui.data.jobs.erase(id)
+	ui.game = null
+	ui.refresh()
+
+
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
@@ -1995,6 +2036,7 @@ func _run() -> void:
 	await videos()
 	await credits()
 	await guide_page()
+	await two_jobs_page()
 	await console()
 	await dock_hand_over()
 	await job_hints()

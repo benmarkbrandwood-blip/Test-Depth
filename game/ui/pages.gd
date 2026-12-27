@@ -854,6 +854,8 @@ static func _port(ui, page: Node) -> void:
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
 		_text(page, "In hand: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
+		for job in game.matters.get("jobs", []):
+			_text(page, "Also in hand: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, due_text(game, job)])
 	_dock_picture(ui, page)
 	if game.deciding.is_empty() and Bounty.can_deliver(game):       # a second matter that waits here: told on the Dock as well as in the Bar
 		var held := Bounty.entry(game, game.prisoner.id)
@@ -889,6 +891,12 @@ static func _port(ui, page: Node) -> void:
 	_case_pointer(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
+	var refused := {}                # with a job in hand, the others are still shown, with the reason each cannot be taken
+	if not game.job.is_empty():
+		for offer in Jobs.candidates(game):
+			if Jobs.refusal(game, offer) != "":
+				refused[offer.id] = Jobs.refusal(game, offer)
+		offers = Jobs.candidates(game)
 	if Comms.speaker(game) == 0 and Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
 		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
 	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
@@ -903,6 +911,8 @@ static func _port(ui, page: Node) -> void:
 		return a.type < b.type if a.type != b.type else a.id < b.id)
 	if offers.is_empty():
 		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
+	elif not game.job.is_empty():
+		_text(page, "You have a job in hand. A second can be taken if it fits the hold and everything can still be delivered in time.")
 	for offer in offers:
 		if commands(data, offer):
 			_text(page, "Command's job", true)
@@ -927,7 +937,10 @@ static func _port(ui, page: Node) -> void:
 		if offer.has("lends"):
 			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
 		var choices := _row(page)
-		_chip(ui, choices, "Take it", {"type": "accept", "job": offer.id})
+		if refused.has(offer.id):
+			_text(page, "Not now: %s." % refused[offer.id]).name = "Refused_" + offer.id
+		else:
+			_chip(ui, choices, "Take it", {"type": "accept", "job": offer.id})
 		_on_map(ui, choices, offer.to_port)
 	_faults(ui, page)
 	if data.has_yard(game.port):
@@ -1079,6 +1092,14 @@ static func _jobs(ui, page: Node) -> void:
 	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") or entry.has("deck") else "%d cr" % game.job.pay
 	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
 	_on_map(ui, _row(page), entry.to_port)
+	for job in game.matters.get("jobs", []):
+		var more: Dictionary = data.jobs[job.id]
+		_text(page, "Also in hand", true)
+		_text(page, "%s, %d crates." % [Words.job_name(game, job.id), more.crates]).name = "AlsoInHand"
+		_text(page, Words.brief(game, job.id))
+		_text(page, "Taken on day %d. %s" % [job.day, due_text(game, job)])
+		_text(page, "Pay: %d cr, when it is delivered, and less if late." % job.pay)
+		_on_map(ui, _row(page), more.to_port)
 	_text(page, "Where things stand", true)
 	var lines: Array = []
 	var under: bool = not game.dive.is_empty()
@@ -1145,10 +1166,11 @@ static func _dock_picture(ui, page: Node) -> void:
 
 
 # When the job in hand falls due, and when it is lost.
-static func due_text(game) -> String:
-	var due: int = game.job.day + game.data.jobs[game.job.id].days_allowed
-	var left: int = Jobs.last_day(game) - game.day()
-	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game), Words.days(left)]
+static func due_text(game, job := {}) -> String:
+	var of: Dictionary = job if not job.is_empty() else game.job
+	var due: int = of.day + game.data.jobs[of.id].days_allowed
+	var left: int = Jobs.last_day(game, of) - game.day()
+	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
 	return "Due by day %d, then paid less for each day late; %s." % [due, lost]
 
 
@@ -1761,6 +1783,8 @@ static func _map(ui, page: Node) -> void:
 
 static func _course(ui, page: Node) -> void:
 	_selected(ui, page)
+	if ui.port_pick != "" and ui.port_pick != ui.game.port and ui.game.deciding.is_empty():
+		_jobs_to(ui, page, ui.port_pick)        # below the orders to set out, so the buttons keep their place
 	_destinations(ui, page)
 
 
@@ -1785,6 +1809,24 @@ static func _destinations(ui, page: Node) -> void:
 			var places := _row(page)
 			for place in ui.data.systems[ui.route_system].ports:
 				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
+
+
+# The jobs on offer here that go to the place picked, to take from the Map; with a job in hand, the reason one cannot be.
+static func _jobs_to(ui, page: Node, to: String) -> void:
+	var game = ui.game
+	if game.at != "" or not game.voyage.is_empty():
+		return
+	var here: Array = Jobs.candidates(game).filter(func(o): return o.to_port == to)
+	if here.is_empty():
+		return
+	_text(page, "Jobs on offer here that go to %s" % Words.port(ui.data, to), true)
+	for offer in here:
+		var why: String = Jobs.refusal(game, offer)
+		_text(page, "%s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
+		if why == "":
+			_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id}).name = "MapTake_" + offer.id
+		else:
+			_text(page, "Not now: %s." % why)
 
 
 # What it takes to reach the place picked, and the orders to set out.

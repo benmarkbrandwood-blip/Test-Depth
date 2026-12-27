@@ -169,6 +169,7 @@
   "dace"
  ],
  "job_grace_days": 3,
+ "jobs_held": 3,
  "forfeit_standing": 1,
  "faction_forfeit_standing": 2,
  "loan_amount": 1000,

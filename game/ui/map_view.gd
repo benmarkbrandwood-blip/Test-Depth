@@ -34,8 +34,8 @@ func _init() -> void:
 static func wanted(game) -> Array:
 	var data = game.data
 	var out: Array = []
-	if not game.job.is_empty():
-		out.append({"port": data.jobs[game.job.id].to_port, "text": "job %dd" % (Jobs.last_day(game) - game.day()), "colour": JOB})
+	for job in Jobs.held(game):
+		out.append({"port": data.jobs[job.id].to_port, "text": "job %dd" % (Jobs.last_day(game, job) - game.day()), "colour": JOB})
 	if not game.warrant.is_empty():
 		var w: Dictionary = Bounty.entry(game, game.warrant.id)
 		for i in ([game.warrant.seen_a] if game.warrant.seen_a == game.warrant.seen_b else [game.warrant.seen_a, game.warrant.seen_b]):

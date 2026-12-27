@@ -23,13 +23,89 @@ const Rng = preload("rng.gd")
 const Fuel = preload("fuel.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
+const Routes = preload("routes.gd")
 
 
-# Jobs offered where the ship is, with today's pay.
+# Jobs that can be taken now: the candidates that nothing in the way of the hold, the jobs in hand or the clock forbids.
 static func offers(game) -> Array:
+	return candidates(game).filter(func(o): return refusal(game, o) == "")
+
+
+# Why this offer cannot be taken now ("" if it can). With a job in hand a second may be taken only if both are plain deliveries,
+# the crates fit the hold, and every job can still be delivered on time (G55, docs/plan-g55-more-than-one-job.md).
+static func refusal(game, offer: Dictionary) -> String:
+	if offer.crates > Market.space(game) + Pods.lendable_room(game, offer):
+		return "there is no room in the hold"
+	if game.job.is_empty():
+		return ""
+	if not plain(game.data.jobs[offer.id]) or not held_plain(game):
+		return "that kind of job is done alone: finish the job in hand first"
+	if held(game).size() >= game.data.rules.jobs_held:
+		return "the ship has all the jobs it can carry"
+	if not fits(game, offer):
+		return "it could not be delivered in time with the jobs in hand"
+	return ""
+
+
+# The jobs in hand, the first taken first. `game.job` is the first; the rest wait in game.matters.jobs.
+static func held(game) -> Array:
+	return [] if game.job.is_empty() else [game.job] + game.matters.get("jobs", [])
+
+
+# A plain delivery: nothing happens on the way or on arrival but the pay. Only these may share the ship.
+static func plain(entry: Dictionary) -> bool:
+	for key in ["boarding", "deck", "decision", "intercept", "bar", "lends", "reveals"]:
+		if entry.get(key, false):
+			return false
+	return entry.get("hunt", "") == "" and entry.type != "smuggling"
+
+
+static func held_plain(game) -> bool:
+	return held(game).all(func(j): return plain(game.data.jobs[j.id]) and not j.has("lure"))
+
+
+# Days to sail from one place to another by the quickest route (a large number if there is none).
+static func _days(game, from: String, to: String, memo: Dictionary) -> int:
+	if from == to:
+		return 0
+	var key := from + ">" + to
+	if not memo.has(key):
+		var path: Array = Routes.plan(game, to, from)
+		var days := 0
+		var at := from
+		for place in path:
+			days += Fuel.days(game, at, place)
+			at = place
+		memo[key] = days if not path.is_empty() else 1 << 20
+	return memo[key]
+
+
+# Can the jobs in hand and this one all be delivered by their last days, going to their places in some order from here?
+static func fits(game, offer: Dictionary) -> bool:
+	var stops: Array = held(game).map(func(j): return {"to": game.data.jobs[j.id].to_port, "due": j.day + game.data.jobs[j.id].days_allowed})
+	stops.append({"to": offer.to_port, "due": game.day() + offer.days_allowed})
+	return _order_ok(game, game.port, game.day(), stops, {})
+
+
+static func _order_ok(game, at: String, day: int, stops: Array, memo: Dictionary) -> bool:
+	if stops.is_empty():
+		return true
+	var places: Array = []
+	for stop in stops:
+		if not stop.to in places:
+			places.append(stop.to)
+	for place in places:
+		var arrive: int = day + _days(game, at, place, memo)
+		if stops.any(func(s): return s.to == place and arrive > s.due):
+			continue            # this place first would make one of its jobs late
+		if _order_ok(game, place, arrive, stops.filter(func(s): return s.to != place), memo):
+			return true
+	return false
+
+
+# Jobs offered where the ship is, with today's pay, whether or not they can be taken now.
+static func candidates(game) -> Array:
 	var out: Array = []
-	if not game.job.is_empty():
-		return out
 	var data = game.data
 	var renew: int = data.rules.job_renew_days
 	for entry in data.jobs.values():
@@ -45,7 +121,7 @@ static func offers(game) -> Array:
 			continue
 		if entry.get("intercept", false) and not knows_drones(game):
 			continue
-		if entry.crates > Market.space(game) + Pods.lendable_room(game, entry) or Faults.blocks_job(game, entry):
+		if Faults.blocks_job(game, entry):
 			continue
 		var offer: Dictionary = entry.duplicate(true)
 		# Today's pay, in ten-thousandths of the listed pay. A choice's pay is scaled by it too.
@@ -123,9 +199,13 @@ static func _closed(game, place: String) -> bool:
 static func accept(game, id: Variant) -> String:
 	for offer in offers(game):
 		if offer.id == id:
-			game.job = {"id": offer.id, "day": game.day(), "pay": offer.pay, "scale": offer.scale}
+			var taken_job := {"id": offer.id, "day": game.day(), "pay": offer.pay, "scale": offer.scale}
 			if offer.get("lure", false):
-				game.job["lure"] = 1
+				taken_job["lure"] = 1
+			if game.job.is_empty():
+				game.job = taken_job
+			else:
+				game.matters["jobs"] = game.matters.get("jobs", []) + [taken_job]
 			game.taken[offer.id] = game.day()
 			var percents: Array = game.data.rules.job_renew_pay_percents
 			game.pay_percent[offer.id] = percents[game.rng.between("market", 0, percents.size() - 1)]
@@ -221,8 +301,9 @@ static func travel(game, to: Variant, dark := false) -> String:
 
 
 # The last day on which the job in hand can still be delivered.
-static func last_day(game) -> int:
-	return game.job.day + game.data.jobs[game.job.id].days_allowed + game.data.rules.job_grace_days
+static func last_day(game, job := {}) -> int:
+	var of: Dictionary = job if not job.is_empty() else game.job
+	return of.day + game.data.jobs[of.id].days_allowed + game.data.rules.job_grace_days
 
 
 static func forfeit_cost(data, id: String) -> int:
@@ -231,7 +312,18 @@ static func forfeit_cost(data, id: String) -> int:
 
 # Too late: the job is gone, its cargo is taken off the books, and its faction remembers.
 static func expire(game) -> void:
+	var more: Array = game.matters.get("jobs", [])
+	for job in more.duplicate():             # the jobs waiting behind the first are lost on their own
+		if game.day() > last_day(game, job):
+			more.erase(job)
+			var left: String = job.id
+			game.change_standing({game.data.ports[game.data.jobs[left].from_port].faction: -forfeit_cost(game.data, left)})
+			remember_client(game, game.data.jobs[left].from_port, false)
+			game.events.append({"kind": "forfeited", "job": left, "day": job.day})
+	if more.is_empty():
+		game.matters.erase("jobs")
 	if game.job.is_empty() or not game.deciding.is_empty() or game.day() <= last_day(game):
+		promote(game)
 		return
 	var id: String = game.job.id
 	var taken: int = game.job.day
@@ -239,6 +331,16 @@ static func expire(game) -> void:
 	game.job = {}
 	remember_client(game, game.data.jobs[id].from_port, false)
 	game.events.append({"kind": "forfeited", "job": id, "day": taken})
+	promote(game)
+
+
+# When the first job is gone, the next one held becomes the job in hand.
+static func promote(game) -> void:
+	var more: Array = game.matters.get("jobs", [])
+	if game.job.is_empty() and not more.is_empty():
+		game.job = more.pop_front()
+		if more.is_empty():
+			game.matters.erase("jobs")
 
 
 static func intercepting(game, to: String) -> bool:
@@ -287,6 +389,7 @@ static func arrive(game) -> void:
 	Market.look(game)
 	Ship.inspect_and_wear(game)
 	_loose_tongues(game)
+	_deliver_more(game, to)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
 		var late: int = maxi(0, game.day() - game.job.day - entry.days_allowed)
@@ -310,6 +413,7 @@ static func arrive(game) -> void:
 			game.job = {}
 			if entry.has("reveals"):
 				Stations.tell(game, entry.reveals, "told")
+	promote(game)
 	Ship.missed_treats(game)
 	Ship.accident(game)
 	Money.overdue(game)
@@ -318,17 +422,34 @@ static func arrive(game) -> void:
 		Money.assassin(game)
 
 
+# The jobs held behind the first that go to this place are delivered and paid, each on its own.
+static func _deliver_more(game, to: String) -> void:
+	var more: Array = game.matters.get("jobs", [])
+	for job in more.duplicate():
+		var entry: Dictionary = game.data.jobs[job.id]
+		if entry.to_port != to:
+			continue
+		more.erase(job)
+		_pay(game, job.pay, maxi(0, game.day() - job.day - entry.days_allowed), job.id)
+		game.delivered[entry.from_port] = game.delivered.get(entry.from_port, 0) + 1
+		if game.delivered[entry.from_port] % 2 == 0:
+			game.change_standing({game.data.ports[entry.from_port].faction: 1})
+	if more.is_empty():
+		game.matters.erase("jobs")
+
+
 static func _day_cost(game, place: String) -> int:
 	return Money.wage(game) + Money.fuel(game, place)
 
 
-static func _pay(game, amount: int, late: int) -> void:
+static func _pay(game, amount: int, late: int, job_id := "") -> void:
 	var keep: int = maxi(0, 100 - game.data.rules.late_percent_per_day * late)
 	var got: int = amount * keep / 100
 	game.cash += got - Career.repay(game, got)
 	game.events.append({"kind": "paid", "amount": got, "late": late})
-	if late == 0 and not game.job.is_empty():
-		remember_client(game, game.data.jobs[game.job.id].from_port, true)
+	var id: String = job_id if job_id != "" else game.job.get("id", "")
+	if late == 0 and id != "":
+		remember_client(game, game.data.jobs[id].from_port, true)
 
 
 # Delays chosen here cost wages and fuel but no late penalty.
