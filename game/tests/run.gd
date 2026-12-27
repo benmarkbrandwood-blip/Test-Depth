@@ -2961,7 +2961,16 @@ func test_conduct_close() -> void:
 	var game = fresh()
 	game.chapter = _closed()
 	game.dossier = {"brief": "", "seen": [{"leader": "vant", "way": "bar", "day": 0}, {"leader": "vant", "way": "dispatch", "day": 0}]}
-	check(game.apply({"type": "tell_brandt", "leader": "vant"}) == "" and game.dossier.held == game.day() and not Dossier.closed(game), "the file holds; nothing closes yet")
+	check(game.apply({"type": "tell_brandt", "leader": "vant"}) == "" and Dossier.holds(game, "vant") and not game.dossier.has("held") and not Dossier.closed(game), "one file holds; the chapter does not close on it")
+	check(Dossier.remaining(game) == ["orrey", "sennet", "pry"] and not Dossier.all_hold(game), "three leaders are still to be filed")
+	game.history.append({"type": "order", "order": "wait"})
+	Dossier.settle(game)
+	check(not Dossier.closed(game), "even once the ship has been under")
+	for id in ["orrey", "sennet", "pry"]:
+		game.dossier.seen.append_array([{"leader": id, "way": "bar", "day": 0}, {"leader": id, "way": "dispatch", "day": 0}])
+		check(game.apply({"type": "tell_brandt", "leader": id}) == "", "told of " + id)
+	check(Dossier.all_hold(game) and game.dossier.held == game.day() and not Dossier.closed(game), "when all four hold, nothing closes at once")
+	game.history.pop_back()
 	var later = Save.from_text(Save.to_text(game), data).game
 	later.watch += data.dossier.wrong_after_days * later.WATCHES_PER_DAY
 	later.events = []

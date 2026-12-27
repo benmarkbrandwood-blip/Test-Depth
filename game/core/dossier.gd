@@ -76,7 +76,7 @@ static func closed(game) -> bool:
 
 # Once a file holds, the ship's records stop agreeing: the next time it has been under, or a few days on.
 static func _close(game) -> void:
-	if not game.dossier.has("held") or closed(game) or not game.voyage.is_empty() or not game.dive.is_empty():
+	if not game.dossier.has("held") or closed(game) or not game.voyage.is_empty() or not game.dive.is_empty() or not all_hold(game):
 		return
 	if _orders(game) <= game.dossier.orders and game.day() < game.dossier.held + game.data.dossier.wrong_after_days:
 		return
@@ -108,7 +108,9 @@ static func settle(game) -> void:
 			ways.append("relic" if game.data.expeditions.kinds.relic.items.any(func(i): return i.id == e.item) else "sample")
 	var order: Array = game.data.dossier.leaders.keys()
 	var started: Array = order.filter(func(id): return game.dossier.seen.any(func(f): return f.leader == id))
-	order = started + order.filter(func(id): return not id in started)
+	var enough := func(id): return game.dossier.seen.filter(func(f): return f.leader == id).map(func(f): return kind_of(game, f.way)).reduce(func(a, k): return a if k in a else a + [k], []).size() >= 2
+	# proof goes first to a leader who has some but not yet enough, then to one with none, last to one already proved
+	order = started.filter(func(id): return not enough.call(id)) + order.filter(func(id): return not id in started) + started.filter(func(id): return enough.call(id))
 	for way in ways:
 		for id in order:
 			# talk and cargo speak of a leader near by; the rest may turn up anything on anyone
@@ -125,6 +127,15 @@ static func untold(game) -> Array:
 
 static func kind_of(game, way: String) -> String:
 	return game.data.dossier.ways.get(way, game.data.dossier.passive.get(way, {})).kind
+
+
+# The chapter closes only when the file holds on every leader (operator, 2026-12-27: a chapter had closed with two unchecked).
+static func all_hold(game) -> bool:
+	return game.data.dossier.leaders.keys().all(func(id): return holds(game, id))
+
+
+static func remaining(game) -> Array:
+	return game.data.dossier.leaders.keys().filter(func(id): return not holds(game, id))
 
 
 # Two kinds of proof the liaison has heard make a file that holds.
@@ -146,7 +157,7 @@ static func tell(game, id: Variant) -> String:
 			f["told"] = true
 			if not kind_of(game, f.way) in kinds:
 				kinds.append(kind_of(game, f.way))
-	if not game.dossier.has("held") and holds(game, id):
+	if not game.dossier.has("held") and all_hold(game):
 		game.dossier["held"] = game.day()
 		game.dossier["orders"] = _orders(game)
 	game.events.append({"kind": "told_brandt", "leader": id, "kinds": kinds, "verdict": "again" if held else "holds" if holds(game, id) else "thin"})

@@ -43,7 +43,7 @@
     "Open the Map tab. It shows the places in the system you are in, with the lanes between them. Click a place to see the days it takes, what it costs (wages, reactant and docking), and any warning about the way. Press Set course for that place to go.",
     "A place in another system is reached by lane. Press Zoom out: all lanes to see every system and click one to open its map; Where the ship is brings you back. Press Back to the system map to leave the lane chart.",
     "A long way may need several legs. The route shows each stop, and the ship pauses at a stop where something needs you, such as a yard that can mend a fault, or a depot for reactant. Press Carry on to continue.",
-    "Under way, you can wait on the Dock page. Coming in on the quiet is a different button: Run silent to a place appears only when there is a reason to arrive unseen, such as a market closed to you or goods an inspector would take."
+    "While the ship is travelling, you can wait on the Dock page. Coming in on the quiet is a different button: Run silent to a place appears only when there is a reason to arrive unseen, such as a market closed to you or goods an inspector would take."
    ],
    "picture": "map",
    "caption": "The system map, with a place chosen and Set course ready."

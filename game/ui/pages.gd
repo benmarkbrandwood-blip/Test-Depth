@@ -2279,6 +2279,7 @@ static func _file(ui, page: Node) -> void:
 		_on_map(ui, _row(page), who.port, "Show on map")
 	else:
 		if not Dossier.closed(game):
+			_text(page, "The chapter closes when the file holds on all four leaders. Still to hold: %s." % ", ".join(Dossier.remaining(game).map(func(id): return ui.data.dossier.leaders[id].name)))
 			_text(page, "Brandt wants two kinds of proof on a leader. Talk in bars, messages you take down, people who take your cargo, prisoners, relics, collecting and whoever you follow may all add to it. Tell Brandt from the Dock page.")
 	for id in ui.data.dossier.leaders:
 		var leader: Dictionary = ui.data.dossier.leaders[id]
