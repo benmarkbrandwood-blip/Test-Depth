@@ -2,7 +2,7 @@
 
 **Librarian type:** plan
 
-**Status:** plan, rewritten twice on 2026-12-27 after the operator's direction and an advisor's review (the first draft used a day-60 timer and four fixed outcomes). Nothing here is built. It follows `docs/plan-g49-after-the-wave.md` and `docs/plan-g46-demon-reel.md`. Council rounds (advice, devil's advocate, a check of the first draft) and a web search on what keeps players of sandbox and trading games going after the story shaped the first draft; what survives from them is marked **(council)** below.
+**Status:** plan, final for now (2026-12-28). Rewritten three times after the operator's direction and an advisor's review (the first draft used a day-60 timer and four fixed outcomes). Nothing here is built. **Work stops here until there is player feedback on stage 1** (§13). It follows `docs/plan-g49-after-the-wave.md` and `docs/plan-g46-demon-reel.md`. Council rounds (advice, devil's advocate, a check of the first draft) and a web search on what keeps players of sandbox and trading games going after the story shaped the first draft; what survives from them is marked **(council)** below.
 
 ## 0. The operator's rules for this plan
 
@@ -36,7 +36,7 @@ These carry over from the first draft and are cheap. They are not story gates.
 1. **Retooling.** Yards that built war goods turn to civilian work: new price states in `states.json` (`retool`: parts, alloys, electronics cheaper for a spell; `festival`: luxuries and staples dearer at a place; `reunion`: crowds and passages). Patrols are thinner. The area warship (G50) is no longer sent. Notoriety fades faster.
 2. **The Freed.** Former hosts are home, pitied or shunned. Bars show a few looking for work or a lift home; passage and relief jobs carry them. (**council**)
 3. **The Choir goes quiet.** Its singing stations have nothing to sing against; its places turn to carrying messages for the Moons. It is how the Moons' requests reach the player (§4).
-4. **Peril in peacetime.** Today `Peril.stage` stays at 5 once three worlds are released, so after the wave warp bombs and hunters keep coming at the highest rate (checked in `peril.gd`: nothing there looks at the wave being freed). In a game that has chosen stage 2 the old war's hunters end with the peace; the new danger is the syndicate's hidden ships, which come only as the plot's progress brings them (§5.5). Games that have not chosen are not touched. (Observation for the operator: in an unchosen freed game the war's hunters still come. That may be worth a small separate fix.)
+4. **Peril in peacetime (operator, 2026-12-28).** Today `Peril.stage` stays at 5 once three worlds are released, so after the wave warp bombs and hunters keep coming at the highest rate (checked in `peril.gd`: nothing there looks at the wave being freed). **In a game that has carried on, whatever the player chooses in stage 2 (retainer, freelance, pirate, any career), the war's hunters, warships and warp bombs stop with the peace, unless they are the War Syndicate's, sent to eliminate the ship.** Syndicate hunters come only as the plot's progress brings them (§5.5, §5.8): the nearer the Captain gets to a handler, the more likely a hired hunter is sent, and its bombs are the same warp bombs and trouble aboard (G56) as now. Games that have not carried on are not touched. (Observation for the operator: in a freed game that said "not now", the war's hunters still come. That may be worth a small separate fix.)
 5. **Neighbourhood needs.** A steady rhythm from the state director in civilian words: a short supply at a place, a strike that ends, a lane reopening contract. The ship stays useful as a mobile utility. (**council**)
 
 ## 4. The Moons ask for little things
@@ -64,27 +64,28 @@ At a site the Captain and crew **collect clues** (going planetside or into the s
 - **Residue** (a lane trail that can be tracked, G26).
 
 ### 5.3 The suspects, and the rule that tells them apart
-**The cast ("the remaining players").** Eight notables: the four surviving leaders of chapter 2 (Governor Orrey at Tollhouse, Minister Vant at the Citadel, Overseer Sennet at Anvil, Envoy Pry at the Envoy), freed hosts who now answer for what the parasites made them do, and four new faces: a Broker banker, a Union secretary, a Guild master and a Syndicates dockmaster. What a freed host did under the parasite is a natural lever for blackmail, and it ties the two stages together. Each notable is **clean**, **squeezed** (blackmailed) or **willing** (works for the War Syndicate), fixed from the seed at stage 2's start. One willing notable is the syndicate's head; the head is shown only by the hidden system.
+**The cast ("the remaining players").** Eight notables: the four surviving leaders of chapter 2 (Governor Orrey at Tollhouse, Minister Vant at the Citadel, Overseer Sennet at Anvil, Envoy Pry at the Envoy), freed hosts who now answer for what the parasites made them do, and four new faces: a Broker banker, a Union secretary, a Guild master and a Syndicates dockmaster. What a freed host did under the parasite is a natural lever for blackmail, and it ties the two stages together. Each notable is **clean**, **squeezed** (blackmailed) or **willing** (works for the War Syndicate), fixed from the seed at stage 2's start. **The leaders are suspects, not the end of the trail (operator, 2026-12-28):** they lead on to the true **handlers**, two more people not among the eight, whom the files reach only through the money: the **Paymaster** (who pays the willing, and is the syndicate's head) and the **Blackmailer** (who holds the levers on the squeezed). From the handlers the trail leads on to the relics (§5.5).
 
 **The rule (the truth table).** Each clue is one of five kinds, and each shows something definite, never a name:
 
 | Clue kind | What it shows | Who it points at |
 |---|---|---|
 | **Marks** (a forged mark, the wrong hull dock) | where the false markings were made | the notables with *access* to that yard (three or four of them) |
-| **Money** | a payment trail with a **direction** | the notable at the end of it: **inflow** means willing, **outflow** means squeezed |
-| **Cipher** (needs the ship) | a ledger line: "N received" or "N paid, and why" | the one it names, with the lever for a squeezed one |
+| **Money** | a payment trail with a **direction** and a far end | the notable at the near end: **inflow** means willing, **outflow** means squeezed; the far end is an account, not a name |
+| **Cipher** (needs the ship) | a ledger line: "N received" or "N paid, and why" | the one it names, with the lever for a squeezed one; later it names a handler |
 | **Witness** (interrogated in a bar) | an alias and who gave orders | the notable whose alias it is |
 | **Residue** (a lane trail) | where a ship came from | a holding of one notable (and later the hidden system) |
 
-A **file on a notable holds** when it has clues of **two different kinds** pointing at them and one of those is Money or Cipher (so its direction is known). Then: inflow means *willing*; outflow means *squeezed*; no file that holds means they are treated as clean. A notable who appears in an access list but never gets a second kind simply stays clean. Nothing the player does can make the file hold on the wrong verdict: a verdict is read off the money's direction, and the game owns that. A wrong **accusation** is still possible (accusing without a file that holds) and costs standing and mood, never a death.
+A **file on a notable holds** when it has clues of **two different kinds** pointing at them and one of those is Money or Cipher (so its direction is known). Then: inflow means *willing*; outflow means *squeezed*; no file that holds means they are treated as clean. A notable who appears in an access list but never gets a second kind simply stays clean. A **file on a handler holds** when the far ends of the money from **two different notables** are the same account; the Cipher then names whose account it is. Nothing the player does can make a file hold on the wrong verdict: a verdict is read off the money's direction and the shared account, and the game owns both. A wrong **accusation** is still possible (accusing without a file that holds) and costs standing and mood, never a death.
 
-**Every necessary clue exists and cannot be lost.** The deck (E9) settles a clue's *quality and cost*, never whether it exists: a good result gives the clue whole; a poor one gives it blurred (the kind but not the direction, or the direction but not the name), a day or some money to firm up, or a second visit; never nothing. Every notable's second clue kind is available from two sources at least (a site and a bar witness).
+**Every necessary clue exists and cannot be lost.** The deck (E9) settles a clue's *quality and cost*, never whether it exists: a good result gives the clue whole; a poor one gives it blurred (the kind but not the direction, or the direction but not the far end), a day or some money to firm up, or a second visit; never nothing. Every notable's second clue kind is available from two sources at least (a site and a bar witness).
 
-**A worked seed on paper** (to be reproduced as a test before any build; letters A to H are the eight notables, not names). Truth, from the seed: willing C and F (F is the head); squeezed B and G; clean A, D, E, H.
-- **Incident 1** (a dock fire, Yard Y): *Marks* point at the yard's access set {B, C, D}. *Money*: an inflow ends at C; an outflow starts at B. File on C holds (Marks + Money, inflow): willing. File on B holds (Marks + Money, outflow): squeezed. D has only Marks: stays clean.
-- **Incident 2** (a disabled hull, Yard Z): access set {F, G, H}. *Money*: an inflow ends at F; an outflow starts at G. File on F holds: willing. File on G holds: squeezed. H stays clean.
-- **Incident 3** (a cipher found at a station seal): the ledger reads "C paid, F received, for the dock job". It supports C and F; it names F as above C. A *Residue* trail from Incident 2 leads to a holding of F: the head's lane.
-- A and E never appear in any clue and are never accused. The answer is exactly {C, F willing; B, G squeezed} and each verdict is read off a payment direction. No guessing is needed and none can succeed by luck.
+**A worked seed on paper** (to be reproduced as a test before any build). Notables: Orrey (O), Vant (V), Sennet (S), Pry (Y), the banker (B), the Union secretary (U), the Guild master (G), the dockmaster (D). Truth, from the seed: **willing** O and D; **squeezed** V, Y and B; **clean** S, U and G. Handlers: the Paymaster (P) and the Blackmailer (K).
+- **Incident 1** (a dock fire at the Tollhouse yard): *Marks* point at the access set {O, V, S}. *Money*: an inflow ends at O, from account P1; an outflow starts at V, to account K1. File on O holds (Marks + Money, inflow): willing. File on V holds (Marks + Money, outflow): squeezed. S has only Marks: stays clean.
+- **Incident 2** (a disabled hull, the Envoy yard): access set {Y, B, U}. *Money*: an outflow from Y and one from B, both to account K1. Files on Y and B hold: squeezed. U stays clean.
+- **Incident 3** (a station seal cut): access set {D, G, S}. *Money*: an inflow ends at D, from account P1. File on D holds: willing. G stays clean (S still has only Marks).
+- **Handlers:** K1 is the far end of three outflows (V, Y, B): the file on the Blackmailer holds. P1 is the far end of two inflows (O, D): the file on the Paymaster holds. A *Cipher* found at Incident 3 reads "K1 pays P1 in relics, for the dock jobs": it names the two accounts as one pair and points at the hidden system. A *Residue* trail from Incident 2 leads along a lane that is not on the lane chart.
+- No other reading of the clues is possible. S, U and G are never made to look guilty by any held file. The answer is exactly {O, D willing; V, Y, B squeezed} and the two handlers, and every verdict is read off a payment direction or a shared account. No guessing is needed and none can succeed by luck.
 
 **What the player does with a verdict:**
 - The **squeezed** can be turned: they confess in private, give a name, and become an informant if the Captain keeps their secret. Mercy is rewarded (Stability, the faction's mood).
@@ -98,6 +99,13 @@ Until found it is **not in the map, the job boards, the prices or any count of k
 
 Following money, lane residue and what the informants say, the player works out that the syndicate has a **whole system nobody knew about** (a fourteenth, off every chart), reached by a lane that is not on the lane chart. It holds a great many relics, which drive the syndicate's new technology and its subspace-capable ships (other ships that can hide, the one thing the player's ship had alone; **one set piece at first**, not a fleet). It is discovered by progress: enough clues of the right kinds. Getting in is a raid (arrive running silent, fight the guard, as taking a host is today), with a crew party of the player's choice.
 
+**What the relics are for (an open decision, kept open on purpose).** The handlers' trail leads to suspicion of what the syndicate does with the relics. The operator is not sure, and it should be decided only with feedback in hand. Three candidates, each stopped **before it becomes widespread**:
+1. **Shield-breaking weapons.** The game's central rule is that force shields negate weapons and the only ship action is the Jump Dance and boarding; a weapon that goes through shields would break that rule and make war pay again. This is the sharpest threat to the peace.
+2. **Hiding ships** (subspace-capable hulls): their ships would be able to do what only the player's ship could. It gives the syndicate hired hunters and a reason for stage 3's other ships.
+3. **Mind control or brainwashing**, an echo of the parasites in a human hand. It is the darkest and the most like what the wave removed; it also ties to the freed hosts and the leaders' levers.
+
+The recommended plan if no better is found: the player finds **both 1 and 2 under way** (the relics drive the hiding hulls and a shield-breaker prototype), with **3 as a rumour** that the squeezed whisper about and that is not proved; the game stops the syndicate before any of it spreads. The decision is in §14.
+
 ### 5.6 A stable footing first, then the finale: how stage 2 is won
 So the story does not peak and then turn into a grind, the order is **mending, then the raid, then the closing scene**.
 
@@ -110,6 +118,15 @@ Stage 2 ends when both are done. The raid may be reached before Stability is ste
 Piracy is part of the false flag. The fringe raiders (the Scatter, Ashfall) are partly **scapegoats** (blamed for incidents they did not make) and partly **hired hands** (raiders paid through fixers to make an incident look like piracy). Haldmark's letter of marque (G38), which let the Captain hunt ships of its old enemies, lapses with the peace: a Command that wants stable neighbours cannot license raiding. Pirate-hunt jobs change their text and now ask the Captain to *tell real raiders from hired ones* (a witness or a trail decides).
 - **If the Captain was a pirate** (high notoriety, the piracy career): Command's retainer is not offered until a service is done (the **amnesty**: a stage 2 job that costs notoriety), so freelance is the first road; once the amnesty is done the retainer opens. The syndicate's fixers may offer "dark jobs" (a false-flag raid for pay); taking one pays well but puts the ship under scrutiny and costs standing with the faction it harms; refusing costs a berth for a day or two at a dock the fixers hold. Both cost something small. (**council**)
 - **The retainer has a price:** if a Haldmark notable is compromised, what the Captain reports to Command can leak. The syndicate learns which site was inspected and the next incident's aftermath is harder (more relief needed, a notable moves and must be tracked), never a clue lost.
+
+### 5.8 Under again: what the hiding ship is for in stage 2 (operator, 2026-12-28)
+The ship still goes under, but not against the war's hunters. Silent running is kept for the work only a hiding ship can do:
+- **Past monitoring buoys.** A buoy line (the syndicate's, or a faction's) sweeps a lane. It is the same silent running as now, with a buoy line in place of a hunter: search rises on sweeps, heat builds, orders are the same. Passing clean gets through unseen; being found sets off an alarm (standing lost, a berth closed, a site tipped off), not a jump duel. Trouble aboard (G56) comes only if bombs fall, which only the syndicate's hired hunters drop.
+- **Listening and hacking jobs** (§6): parked under, listening to a quiet channel or tapping a line.
+- **Infiltration and exfiltration:** carry a person in or out under cover; the job types are new texts on existing job and passage kinds with a silent-running leg.
+- **Kidnapping and interrogation** (G27, the bar) of agents, as in §5.4.
+- **Entering the new system** to collect clues about the new technologies (§5.5): the raid arrives running silent and may meet a hired hunter there.
+- **Hired hunters and pirates:** pirates are **mostly the syndicate's hired hands**, sometimes **turncoats**. A pirate crew caught in a handover or a fight may turn and give a clue (a witness for free) in exchange for amnesty; a turncoat is a source, not a threat. Hunters sent to eliminate the ship use the existing jump duel and warp bombs and are the only hunters left in the world.
 
 ## 6. The ship's hacking jobs
 The ship is a person by now. A new job kind, **hack**, is offered on the boards by Command or by a cautious faction: open a locked archive, read a cipher, listen in on a quiet channel, read a ledger. It is played with the existing deck puzzle where the **ship** is a crew member with its own talent: it removes one bad card, or studies without costing a day (once per job). Hack jobs pay in credits, favour or a clue of the cipher kind. The ship's console, which already talks, comments and sometimes asks to be taken to a place. The ship also reads aloud ciphers found at a site (§5.2).
@@ -168,3 +185,13 @@ Testers are asked eight questions in `docs/beta/FEEDBACK.txt`. Each one feeds a 
 Also to ask in the next round of notes: how rich were players by day 100 (is there a money sink problem, hence Projects), and which careers were played (the careers' own clue costs and the amnesty depend on it).
 
 **Testing stage 2 without waiting for testers to finish stage 1:** a prepared save (a freed game at the question page, with money, crew and the careers set) made from the plot bot's end state, kept in `tools/` and loaded from a "Load" button on a test build only.
+
+## 14. Open decisions (wait for player feedback; none blocks the plan)
+1. **What the relics do** (§5.5): shield-breaking weapons, hiding ships, mind control, or the recommended mix. Decide with feedback in hand.
+2. **How long stage 2 should be**, and whether anyone reaches it (§13). If few reach the wave, build steps 0 to 3 of §11 only.
+3. **Whether the fights tire testers** (the raid's shape).
+4. **Whether crew futures, retirement, the Ledger and Projects are wanted** (§8).
+5. **The name** of the War Syndicate (working name).
+6. Whether the spy limit and loan due dates should ever change: decided no for now (§10).
+
+**Decided by the operator on 2026-12-28:** in stage 2, whatever the player chooses, the war's hunters and warp bombs stop unless the War Syndicate hires them to eliminate the ship; the ship still goes under for sneaking, listening and hacking, infiltration and exfiltration, kidnapping and interrogation, and entering the new system; pirates are mostly hired by the syndicate and may be turncoats; the chapter 2 leaders are suspects who lead to the true handlers and then to the relics; the syndicate is stopped before its plan becomes widespread. **Planning stops here until there is player feedback.**
