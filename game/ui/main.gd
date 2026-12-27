@@ -64,6 +64,7 @@ var story := -1               # the picture story before the orders: the panel s
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
 var setup := false            # the settings page is up
+var guide := false            # the player guide is up
 var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
 var card := false             # the chapter's closing card is up
@@ -631,6 +632,9 @@ func refresh() -> void:
 		return
 	if setup:
 		Pages.settings(self, rows)
+		return
+	if guide:
+		Pages.guide(self, rows)
 		return
 	if game == null:
 		Pages.start(self, rows)

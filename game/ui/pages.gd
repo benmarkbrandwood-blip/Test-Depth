@@ -191,6 +191,7 @@ static func start(ui, box: Node) -> void:
 	_music(ui, row)
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
+	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
 	var auto := _row(box)         # the last five rests, kept by the game itself
 	for n in range(1, ui.AUTOSAVES + 1):
 		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
@@ -406,6 +407,56 @@ static func credits(ui, box: Node) -> void:
 		_text(page, words)
 
 
+# A guide picture: imported if it has been (always, in a built game), else read from the file (a run from the source folder).
+static func _guide_picture(name: String) -> Texture2D:
+	var path := "res://art/guide/%s.webp" % name
+	if name == "":
+		return null
+	if ResourceLoader.exists(path):
+		return load(path)
+	if FileAccess.file_exists(path):
+		var image := Image.load_from_file(path)
+		return ImageTexture.create_from_image(image) if image != null else null
+	return null
+
+
+# The player guide: data/guide.json, a contents row, and a picture from art/guide/ where a section has one.
+static func guide(ui, box: Node) -> void:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/guide.json"))
+	_button(_row(box), "Back", ui.look_at.bind("guide", false)).name = "GuideBack"
+	var scroll := ScrollContainer.new()
+	scroll.name = "Page"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(page)
+	_text(page, data.title.to_upper(), true)
+	var contents := _row(page)
+	var heads := {}
+	for section in data.sections:
+		var button := _button(contents, section.title, func(): scroll.ensure_control_visible(heads[section.id]))
+		button.name = "Go_" + section.id
+	for section in data.sections:
+		heads[section.id] = _text(page, "\n" + section.title, true)
+		heads[section.id].name = "Head_" + section.id
+		var shot: Texture2D = _guide_picture(section.picture)
+		if shot != null:
+			var view := TextureRect.new()
+			view.texture = shot
+			view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			view.custom_minimum_size = Vector2(0, 360)
+			view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			view.name = "Shot_" + section.id
+			page.add_child(view)
+			if section.caption != "":
+				_text(page, section.caption).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		for line in section.paragraphs:
+			_text(page, line)
+
+
 # What the Captain is told at the outset, and no more: Command keeps the rest to itself.
 const STORY := [
 	"Haldmark is losing a long war. One after another, the other space nations have fallen under leaders who do not behave like people: calm, cruel, without feeling.",
@@ -566,6 +617,7 @@ static func bottom_bar(ui, box: Node) -> void:
 		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
+	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
 	_button(row, "Main menu", func():
 		ui.game = null
 		ui.message = "Choose a new game or load a saved one."
@@ -2778,6 +2830,7 @@ static func _help(ui, page: Node) -> void:
 	var rules: Dictionary = ui.data.rules
 	_text(page, "How to play", true)
 	_button(_row(page), "Read your orders again", func(): ui.look_at("intro", true))
+	_button(_row(page), "Open the player guide (with pictures)", ui.look_at.bind("guide", true)).name = "GuideFromHelp"
 	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away. Once they are off the ship, that chapter closes and trade goes on.")
 	_text(page, "The case", true)
 	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")

@@ -2174,6 +2174,30 @@ func test_ship_voice() -> void:
 	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
 
 
+func test_guide() -> void:
+	var guide: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/guide.json"))
+	var late := RegEx.create_from_string("\\b(demon\\w*|parasite\\w*|resets?|moons?|waking|attention|harmonic|chord|ancient|hollow|hearth|warden|mirror|ledger|choir|passenger|host|hosts|endings?)\\b")
+	var made := RegEx.create_from_string("\\b(slice|prototype|placeholder|shore|ashore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|moor\\w*|anchor\\w*|voyage|sea|seas|convoy)\\b")
+	check(guide.sections.size() >= 12, "the guide has its sections")
+	var ids := {}
+	var source := ""
+	for file in ["res://ui/pages.gd", "res://ui/words.gd", "res://data/rules.json", "res://data/matters.json", "res://data/fight.json"]:
+		source += FileAccess.get_file_as_string(file)
+	for sec in guide.sections:
+		check(not ids.has(sec.id) and sec.title != "" and not sec.paragraphs.is_empty(), "%s: a title and text" % sec.id)
+		ids[sec.id] = true
+		check(sec.picture == "" or FileAccess.file_exists("res://art/guide/%s.webp" % sec.picture), "%s: its picture is made" % sec.id)
+		var all: String = sec.title + " " + " ".join(sec.paragraphs) + " " + sec.caption
+		check(late.search(all.to_lower()) == null, "%s: nothing of the later story (%s)" % [sec.id, late.search(all.to_lower()).get_string() if late.search(all.to_lower()) != null else ""])
+		check(made.search(all.to_lower()) == null, "%s: no sea or making-of words" % sec.id)
+	# The buttons the guide names are there to be pressed.
+	for name in ["Take it", "Show on map", "Set course for", "Zoom out: all lanes", "Where the ship is", "Back to the system map", "Carry on", "Run silent to", "Scan from the Signals Room",
+			"Go after the wake", "Answer the call", "Board the disabled ship", "Leave it drifting", "Carry out the orders", "slips out by the door", "Vent heat", "Run quiet", "Listen",
+			"Drift away", "Hold still", "Do not fight", "Look over", "down together", "Take up", "Open the player guide"]:
+		check(source.contains(name), "the guide names a button that exists: " + name)
+	check(Save.to_text(fresh()) != "", "the guide changes nothing")
+
+
 func test_console_without_model() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var game = fresh()

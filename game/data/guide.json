@@ -1,0 +1,199 @@
+{
+ "title": "Player guide",
+ "sections": [
+  {
+   "id": "screen",
+   "title": "The screen",
+   "paragraphs": [
+    "The line along the top is the ship's status: the day and watch, where it is, your credits, the crew's morale, how full the hold is, what you owe, the questions you have left today, and the day by which the spy must be named. A day is four watches. While the ship is under, a red line below it shows the turn and two meters, Search and Heat.",
+    "Under it is a row of tabs. Dock is where the ship is now: its people, its pictures and the things you can do here. Bar is where the crew's drinking is done, and where you hear of work. Jobs follows the job you have in hand. Map is where you set course. Market is where you buy and sell. Money shows your funds and debts. Ship shows the rooms and their records, and Ship map shows the whole hull. Console is where you speak to the ship. Crew is each person aboard. Officers' Mess keeps what you know about the case. Log is what has happened. Notes is yours to write in. Help has the short rules and a button for this guide.",
+    "Other tabs appear when they are needed: Signals once the long-range scanner can be used, and Helm whenever a hunter is near or the ship is under.",
+    "At the foot of the screen is a box where you can type an order, and at the top of most pages are buttons for what you can do right now. Everything can be done with the buttons; typing is only a shortcut."
+   ],
+   "picture": "screen",
+   "caption": "The tabs along the top, and the page for the Dock."
+  },
+  {
+   "id": "menu",
+   "title": "The menu",
+   "paragraphs": [
+    "The first page offers New game (you may type a game number to play the same game again, or leave it blank), Load 1 to Load 3 for the saves you made yourself, and Continue and Auto 2 to Auto 5 for the games the ship saved by itself. Music turns the music on and off. Credits lists who and what made the game. Settings sets how hard it is, and Guide opens this guide.",
+    "In play, the same row sits at the foot of the Dock page, with Save 1 to Save 3, and a Main menu button. The game also saves by itself whenever the ship rests, and keeps the last five of those.",
+    "Settings has Easy, Normal and Hard, and a custom row for job pay, running costs, how often things break, starting cash, and loan interest. It changes the money, not the dangers."
+   ],
+   "picture": "menu",
+   "caption": "The first page, with Settings and Guide side by side."
+  },
+  {
+   "id": "jobs",
+   "title": "Taking jobs",
+   "paragraphs": [
+    "Jobs on offer are listed on the Dock page, under Jobs on offer, whenever the ship is docked. Each says what is wanted, where it goes, how many crates, what it pays, and how many days you are allowed. Pay rises with distance and with a tighter deadline. A line below tells you how the lane looks and about how long and how much fuel it will take.",
+    "Press Take it to accept a job. The Jobs tab then follows it, and Show on map points to where it goes. Deliver by the due day: a job that is more than a few days late is lost, and so is your standing with whoever offered it. Work out the days on the Map before you take one: a job you cannot reach in time is worse than none.",
+    "Command's liaison, at some docks, offers other work now and then, and it appears in the same list.",
+    "The bars, the markets and the docks also hold work: bounties, plant expeditions, and other things for other careers. If the Jobs tab is thin, look there."
+   ],
+   "picture": "jobs",
+   "caption": "The Jobs tab: what, where, how much, and by when."
+  },
+  {
+   "id": "map",
+   "title": "Reading the map",
+   "paragraphs": [
+    "Open the Map tab. It shows the places in the system you are in, with the lanes between them. Click a place to see the days it takes, what it costs (wages, reactant and docking), and any warning about the way. Press Set course for that place to go.",
+    "A place in another system is reached by lane. Press Zoom out: all lanes to see every system and click one to open its map; Where the ship is brings you back. Press Back to the system map to leave the lane chart.",
+    "A long way may need several legs. The route shows each stop, and the ship pauses at a stop where something needs you, such as a yard that can mend a fault, or a depot for reactant. Press Carry on to continue.",
+    "Under way, you can wait on the Dock page. Coming in on the quiet is a different button: Run silent to a place appears only when there is a reason to arrive unseen, such as a market closed to you or goods an inspector would take."
+   ],
+   "picture": "map",
+   "caption": "The system map, with a place chosen and Set course ready."
+  },
+  {
+   "id": "market",
+   "title": "Buying and selling",
+   "paragraphs": [
+    "Open the Market tab. What a place makes is cheap there and dear where it is lacking. Buy at one and sell at another, as far as the hold allows. The hold is only so large, and a full hold is the most the ship can earn on a leg.",
+    "Money shows what you have, what you owe, and where your funds are going. Wages, reactant and mending all come out of it. Traders at the stalls sometimes tell of a profitable round: ask."
+   ],
+   "picture": "market",
+   "caption": "The Market tab, with the hold shown beside the goods."
+  },
+  {
+   "id": "loans",
+   "title": "Borrowing and repaying loans",
+   "paragraphs": [
+    "Open the Money tab. It shows your funds, a chart of the days, and then the lenders. Quillon Bank lends against a larger repayment within some days. It takes payment from anywhere, but if you are late it takes the ship, so only borrow what you are sure to repay. The two loan sharks lend more readily, and each takes payment only at certain places, which the page names and which show in red on the Map.",
+    "To borrow, press Borrow beside the lender (or Borrow from Quillon Bank). To repay, go to a place where that lender takes payment, open Money, and press Repay: the button says how much you will have left. It only appears when you have the cash and are in the right place. Typing \"repay Vell\" offers the same button.",
+    "Pay late and a shark's people come looking for you: the first two times a beating and your money, after that it can be your life. If several debts weigh on you, Roll everything over joins them into one, for extra interest. Repaying one lender and borrowing from the other on the same visit costs extra.",
+    "Plant buyers may lend too, and are paid out of your sales. Command's career loan is taken from what that work earns. Both show on the Money page."
+   ],
+   "picture": "money",
+   "caption": "The Money tab: the bank and the loan sharks, with Borrow and Repay."
+  },
+  {
+   "id": "careers",
+   "title": "Careers",
+   "paragraphs": [
+    "You are not given a career; the work you do chooses one. The jobs on offer lean toward what you are good at, and doing a kind of work well opens more of it: the trader's round, the jobber's deliveries, bounty hunting, plant expeditions, tracking, and darker work such as kidnapping, killing for hire and relic hunting.",
+    "Command may offer to set you up in a career early on. Press Take up and the board and the bars begin to lean that way.",
+    "Darker work has costs of its own: witnesses, rumours, and crew who disapprove. A bounty is posted at the bars in grades; find the target in the bars and markets, follow them, and take them.",
+    "Plant work needs a laboratory to test what you bring back. One can be had from a wreck, and a certified one pays better."
+   ],
+   "picture": "careers",
+   "caption": "The bar: gossip, other careers' work, and a night on the town."
+  },
+  {
+   "id": "crew",
+   "title": "Your crew",
+   "paragraphs": [
+    "The Crew tab shows each person: their morale, their shift reports, and anything on their mind. Morale rises with a night on the town and falls with neglect, danger and tired shifts. A tired crew fights badly and makes mistakes; rest them.",
+    "Now and then two of the crew fall out. A report says so in the morning, or you find it by pressing Look over beside a person: that checks their room and its records, once a day.",
+    "To settle a quarrel, open the Crew page of one of the two and press \"Sit (one) and (other) down together\". If the button is not there, open the other one's page. It is the best way: it works most of the time and lifts morale. A quiet word works less well, and taking one to task costs their trust. You may try once a day for each matter, so if it fails, give it a day.",
+    "Someone lost in a fight or by other means is replaced at a dock, or a mercenary can be hired."
+   ],
+   "picture": "crew",
+   "caption": "The Crew tab, with a matter to settle."
+  },
+  {
+   "id": "case",
+   "title": "Finding the spy",
+   "paragraphs": [
+    "Someone aboard is working for the enemy, and the spy must be named by the day shown at the top of the screen. Nothing here tells you who. The case is built from what the crew say and what the ship records.",
+    "Each day you have a few questions. Put them to a crew member on the Crew tab: where they were on a watch, who or what they saw, what they say of another person's habits, where they come from, and what they saw of the attack on the station. Only watches that are over can be asked about, so there is little to ask on the first day. Wait, and the record fills in.",
+    "The Ship tab holds the records: door logs for the rooms that have them, the ration dispenser and bunk monitors, and the power, heat, intercom and watch logs. A record is a fact; a statement is not. Compare them. Walking between rooms takes less than a watch, so a record shows someone was there, not that they stayed. Records can be altered: read what matters early, and use the check for tampering.",
+    "You can search a person's locker, and put to them what you find or a record that contradicts what they said. Both cost their trust. With none left they stop answering, and a night on the town wins a little back.",
+    "The Officers' Mess keeps everything: what can be done, what you have seen and been told, and how strong the case is against each person. A charge needs a Strong case, which is two kinds of evidence. Be sure before you bring one: a wrong charge costs you dearly."
+   ],
+   "picture": "case",
+   "caption": "The Officers' Mess: evidence gathered and how strong the case is."
+  },
+  {
+   "id": "console",
+   "title": "The ship's console and typed orders",
+   "paragraphs": [
+    "The Console tab is where you speak to the ship. Ask it about the place, the time, the heat, the hold, your funds, the job in hand, faults, the crew's records, and about the powers and places you have met. Ask it how to do something (\"how do I make money?\") and it answers from what it knows. Nothing you say there changes the game.",
+    "The box at the foot of the screen takes typed orders: \"set course for Rafe\", \"buy water\", \"ask Teller where they were on watch 4 on day 2\", \"search the locker\". Typing only puts up the button; nothing is done until you press it or press Enter. A name a letter or two out is still understood.",
+    "The game works fully without anything else installed. With the free program Ollama and its small model (the steps are in PLAYING.txt beside the game), the ship also chats freely and understands orders in looser words. Without it, the ship answers from its own notes and reads your orders by their key words; if it cannot, say so and the buttons do the same work."
+   ],
+   "picture": "console",
+   "caption": "The ship's console."
+  },
+  {
+   "id": "scanner",
+   "title": "Finding ships in the lanes",
+   "paragraphs": [
+    "The Signals tab holds the long-range scanner. It shows the scope and how many scans you have left on this leg. Press Scan from the Signals Room: a scan takes some watches, costs power and rations, wears the rig, and mostly finds nothing. A scan can be heard, so do not scan when you wish to be unseen.",
+    "Sometimes it finds a wake: a ship in the lane, shown as a point on the scope with a bearing, and it fades with the watches. Press Go after the wake (or Answer the call, for a ship in distress) to follow it. Waiting out the leg costs nothing.",
+    "Following a ship is how you find the ship you are after, and how you find ships to board. A ship that jumps away leaves a trace in the lane which you can read, so being followed is not proof of anything; and you can be followed the same way.",
+    "Under, the ship senses only through the EAR in the Signals Room. Near a sun it is blinded."
+   ],
+   "picture": "scanner",
+   "caption": "The Signals tab with a contact."
+  },
+  {
+   "id": "boarding",
+   "title": "Boarding a ship",
+   "paragraphs": [
+    "A ship can be boarded once its drive is disabled. That happens in a jump duel (see below) when you come out right behind it. The Helm then offers Board the disabled ship (a die roll), and Leave it drifting.",
+    "You choose a party first: the crew you bring, and any mercenary. The Captain always goes. The fight is in the other ship's hold, and the loot depends on the kind of ship. A fight takes a shift and tires the crew, so do not board with a crew already worn out.",
+    "Boarding a ship that is not yours to take has costs: witnesses, rumour, notoriety. Robbing one system too long brings a patrol, and at the top a warship."
+   ],
+   "picture": "boarding",
+   "caption": "A boarding party in the other ship's hold."
+  },
+  {
+   "id": "brawl",
+   "title": "A brawl, and how to get out of one",
+   "paragraphs": [
+    "A fight, whether in a bar or in a hold, is on a small grid. Your people are blue. Click one of yours, then click a lit square to send them there. Nothing moves until you press Carry out the orders; then both sides move, and everyone with an enemy in reach strikes.",
+    "Three styles beat each other in a circle: Guard beats Runner, Runner beats Pole, Pole beats Guard. The letters G, R and P beside a face give the style. Raised ground strikes harder. A Guard who holds still is harder to hurt. Pick your party to fit the other side's styles.",
+    "To get out, move one of yours onto a square with a green light (a door) and press the button that says they slip out by the door. They are out of the fight and safe. A few fights cannot be left at all, so do not start one you cannot afford.",
+    "Fighting skill grows with use. A weak or tired party loses, and a lost fight costs people. When the odds look bad, bring more, or do not start it."
+   ],
+   "picture": "fight",
+   "caption": "A fight: your people in blue, the doors in green."
+  },
+  {
+   "id": "silent",
+   "title": "Evading a hunter",
+   "paragraphs": [
+    "A hunter may find the ship. The Helm tab then opens, and you give an order each turn until the hunter has passed or finds you. The ship is under: hidden in subspace, while part of it listens. The red line shows the turn, and two meters: Search (how close the hunter is to finding you) and Heat.",
+    "Each order is shown with its risk (Safe, Risky or Dangerous) and what it adds to Search and Heat. Run quiet is the careful order. Listen is a little louder, but tells you when the sweep passes. Drift away moves you off, but heat rises. Vent heat cools the ship but makes the most noise. Near a sun the array is blinded, and an Active search, which finds the hunter for certain, is the only way to see: but it is heard. A crew member is on the array each turn, and a sweep passes every few turns.",
+    "Keep both meters below their tops until the turns run out. If either reaches its top, the hunter finds you, and you are in a jump duel. Every other page can still be read while you are under, and the Help tab keeps the short version."
+   ],
+   "picture": "silent",
+   "caption": "The Helm during silent running: orders and meters."
+  },
+  {
+   "id": "duel",
+   "title": "Jumping in front of, or behind, a ship",
+   "paragraphs": [
+    "A hunter that finds you may force a jump duel. It is turn-based, on a scope. Ships do not fire: shields stop almost every weapon. They jump. Come out right in front of a ship and space collapses on it, and it is destroyed. Come out right behind it and its drive fails.",
+    "Each turn, a button sits on every square the ship can jump to. The array reads which way the hunter will jump, not how far; the scope's colours say what each square would do. Green destroys it, blue knocks out its drive, red means it catches you, and a number means only if it jumps that far. Point at a square for details.",
+    "If no square can win, jump clear, or Hold still and read its next jump. A disabled hunter drifts, and you may board it or leave it. Do not fight (it costs what losing costs) is there when you would rather not."
+   ],
+   "picture": "duel",
+   "caption": "The scope: green, blue and red squares, and the hunter's heading."
+  },
+  {
+   "id": "heat",
+   "title": "Venting heat",
+   "paragraphs": [
+    "Heat cannot leave the ship while it is under. Every order raises it a little, and the Helm shows Heat against its top. If it reaches the top, the hunter finds you.",
+    "Vent heat is an order on the Helm: it cools the ship by several points, but it is the noisiest thing you can do, so use it when the hunter is far off or the meters are about to meet. The quietest orders cool nothing, so a long hunt means choosing when to be loud."
+   ],
+   "picture": "silent",
+   "caption": "The Helm: Heat and Search against their tops, and the orders."
+  },
+  {
+   "id": "stuck",
+   "title": "If you are stuck",
+   "paragraphs": [
+    "Read the Help tab: it is the short version of all this. Ask the ship on the Console: \"how do I ...\". Check the Log for what happened. Keep your debts paid and the ship mended, and let the crew rest: most losses come from neglect, tired crews and late debts.",
+    "The game saves by itself. If a run goes badly, load a save or one of the automatic ones and try another way."
+   ],
+   "picture": "",
+   "caption": ""
+  }
+ ]
+}

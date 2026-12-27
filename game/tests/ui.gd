@@ -1044,6 +1044,49 @@ func credits() -> void:
 	check(ui.find_child("Credits", true, false) != null, "the first page has a Credits button")
 
 
+# The player guide opens from the first page, from play, and from the Help tab, and goes back to where it came from.
+func guide_page() -> void:
+	var sections: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/guide.json")).sections
+	ui.game = null
+	ui.guide = false
+	ui.refresh()
+	await process_frame
+	var button: Node = ui.find_child("Guide", true, false)
+	check(button != null and ui.find_child("Settings", true, false) != null and button.get_parent() == ui.find_child("Settings", true, false).get_parent(), "the first page has a Guide button beside Settings")
+	button.pressed.emit()
+	await process_frame
+	check(ui.guide and _on_screen(ui, "PLAYER GUIDE") and sections.all(func(sec): return ui.find_child("Go_" + sec.id, true, false) != null and ui.find_child("Head_" + sec.id, true, false) != null), "the guide lists and shows every section")
+	for sec in sections:
+		check(sec.picture == "" or ui.find_child("Shot_" + sec.id, true, false) != null, "%s: its picture is shown" % sec.id)
+	ui.find_child("Go_" + sections[3].id, true, false).pressed.emit()
+	await process_frame
+	ui.find_child("GuideBack", true, false).pressed.emit()
+	await process_frame
+	check(not ui.guide and ui.find_child("New", true, false) != null, "Back returns to the first page")
+	ui.start(6)
+	ui.intro = false
+	ui.story = -1
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	ui.find_child("Guide", true, false).pressed.emit()
+	await process_frame
+	check(ui.guide and _on_screen(ui, "Reading the map"), "the guide opens from the Dock page in play")
+	ui.find_child("GuideBack", true, false).pressed.emit()
+	await process_frame
+	check(not ui.guide and ui.game != null and ui.tab == "Dock", "and goes back to the game")
+	ui.tab = "Help"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("GuideFromHelp", true, false) != null, "the Help tab offers the guide")
+	ui.find_child("GuideFromHelp", true, false).pressed.emit()
+	await process_frame
+	check(ui.guide and ui.tab == "Help", "and opens it")
+	ui.guide = false
+	ui.game = null
+	ui.refresh()
+
+
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
@@ -1951,6 +1994,7 @@ func _run() -> void:
 	music()
 	await videos()
 	await credits()
+	await guide_page()
 	await console()
 	await dock_hand_over()
 	await job_hints()
