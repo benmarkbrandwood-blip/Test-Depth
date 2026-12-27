@@ -1,6 +1,7 @@
 # Travel, jobs and arrival decisions. Each function changes the game and returns "" or why not.
 extends RefCounted
 
+const Peril = preload("peril.gd")
 const Market = preload("market.gd")
 const Boarding = preload("boarding.gd")
 const Money = preload("money.gd")
@@ -68,10 +69,11 @@ static func _loose_tongues(game) -> void:
 	if not game.matters.get("rich_warned", 0):
 		game.matters["rich_warned"] = 1
 		game.events.append({"kind": "rich_warning"})
-	elif Rng._fnv1a("%d:thief:%d" % [game.game_seed, game.watch]) % 100 < rules.thief_percent:
+	elif Rng._fnv1a("%d:thief:%d" % [game.game_seed, game.watch]) % 100 < Peril.thief_percent(game):
 		var took: int = game.cash * rules.thief_take_percent / 100
 		game.cash -= took
 		game.events.append({"kind": "thief", "cash": took})
+		Peril.robbed(game)
 
 
 # A ship known to carry a fortune is talked about in bars, and the talk draws traps: a cargo job that pays far too well, and the odd thief.
@@ -208,6 +210,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage["raider"] = 1
 			Scanner.note_run(game)
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
+	Peril.departure(game)
 	return ""
 
 

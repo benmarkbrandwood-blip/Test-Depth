@@ -3,6 +3,7 @@
 # The array reads which way the hunter will jump, not how far (1 or 2 squares); holding still reads that too.
 extends RefCounted
 
+const Peril = preload("peril.gd")
 const Gifts = preload("gifts.gd")
 const Money = preload("money.gd")
 const Career = preload("career.gd")
@@ -124,6 +125,8 @@ static func moves(game) -> Array:
 static func jump(game, cell: Variant) -> String:
 	if game.duel.is_empty() or game.duel.crippled or not cell is int or not cell in targets(game):
 		return "the ship cannot jump there"
+	if Peril.strain(game):
+		return ""
 	var to: Array = pos_of(game, cell)
 	var open: Array = distances(game)      # as read before the ship moves
 	game.duel.face = facing(game.duel.you, to)
@@ -174,6 +177,8 @@ static func _resolve(game, open: Array) -> void:
 				Bar.muster(game)
 		return
 	if theirs != "" and ours == "":
+		if theirs == "front" and Peril.swallow(game):
+			return
 		var raiders: bool = game.voyage.has("raider") and Scanner.raiders_board(game)
 		if raiders or game.data.rules.raid_fight > 0 and game.roll() <= game.data.rules.raid_fight:      # they come across to finish it
 			game.duel = {}

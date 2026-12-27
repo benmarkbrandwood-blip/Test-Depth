@@ -4,6 +4,7 @@ extends RefCounted
 const Money = preload("money.gd")
 const Market = preload("market.gd")
 const Faults = preload("faults.gd")
+const Peril = preload("peril.gd")
 
 
 # What happens on the way in, before any job is settled.
@@ -16,6 +17,7 @@ static func inspect_and_wear(game) -> void:
 	if not game.visit.has("black") and game.port == rules.elixir_port and game.cargo.has("elixir") and game.roll() < rules.elixir_hide_roll:
 		_seize(game, ["elixir"], rules.elixir_fine)
 	Faults.on_arrival(game)
+	Peril.on_arrival(game)
 
 
 static func _seize(game, goods: Array, fine: int) -> void:

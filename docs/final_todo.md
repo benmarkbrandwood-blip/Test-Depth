@@ -21,7 +21,7 @@ The operator's list of what is left, with new numbering (FT = final to-do). Orde
 - **FT10 (checked 2026-12-27, `docs/plan-g17-settings.md`).** Jobber bot median cash at day 120: Easy 18,483, Normal 14,829, Hard 7,646. Whether Hard is hard enough is the operator's to judge by play.
 
 ## The operator's own
-- **FT11.** Register with Stability AI.
+- **FT11.** Register with Stability AI. DONE by the operator (confirmed 2026-12-27; date recorded in `music/LICENSES.md`).
 - **FT12 (done 2026-12-27).** The developer name in the credits is "Made by Ben Brandwood" (`game/data/credits.json`).
 - **FT13.** Audition the two waking stings (`sting_waking_1/2`).
 - **FT14.** The legal files (`game/legal/`).

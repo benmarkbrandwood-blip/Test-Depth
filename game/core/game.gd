@@ -11,6 +11,7 @@ const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
 const Verdict = preload("verdict.gd")
+const Peril = preload("peril.gd")
 const Losses = preload("losses.gd")
 const Collectors = preload("collectors.gd")
 const Boarding = preload("boarding.gd")
@@ -744,6 +745,7 @@ func apply(action: Dictionary) -> String:
 		return why
 	for e in events.duplicate():
 		if e.kind == "fight_end":
+			Peril.after_fight(self, e)
 			Losses.after(self, e)
 			Fight.learn(self, e)
 		if e.kind == "fight_end" and e.why == "ambush":
@@ -758,6 +760,8 @@ func apply(action: Dictionary) -> String:
 			Bounty.after(self, e)
 		elif e.kind == "fight_end" and e.why == "host":
 			Passenger.after(self, e)
+		if e.kind == "fight_end":
+			Peril.fight_time(self, e)
 	Jobs.expire(self)
 	Bounty.expire(self)
 	Tracking.expire(self)

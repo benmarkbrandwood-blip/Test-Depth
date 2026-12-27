@@ -60,6 +60,8 @@ add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
 add("events/duel-destroyed", "passage_collapse_hunter", True)       # the foe in a duel is the hunter
 add("events/duel-disabled", "passage_vanish_hunter", True)
+for end in ["vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds"]:      # the ways the story ends in loss
+    add("events/ending-" + end, "story_ending-" + end, True)
 for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/awakening": "story_waking+story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table", "events/file-wall": "story_file-wall"}.items():
     add(key, clip, True)
 add("places/dock", "passage_berth", True)

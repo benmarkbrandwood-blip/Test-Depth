@@ -58,6 +58,12 @@ func play(game, script_seed: int, from: int, to: int) -> void:
 func _init() -> void:
 	check(data.load_from("res://data"), "data loads: " + ", ".join(data.errors))
 	load("res://core/career.gd").quick = true         # the older tests play the story without the days of settling in
+	var only := OS.get_environment("ONLY_TEST")       # a single test while building: ONLY_TEST=test_peril
+	if only != "":
+		call(only)
+		print("%d checks, %d failures (only %s)" % [checks, failures, only])
+		quit(1 if failures > 0 else 0)
+		return
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
@@ -105,6 +111,9 @@ func _init() -> void:
 		test_trial_ways()
 		test_peace()
 		test_area_warship()
+		test_peril()
+		test_bombs()
+		test_doom()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -3163,6 +3172,219 @@ func test_area_warship() -> void:
 	game.trace = {}
 	load("res://core/tracking.gd").heard(game)
 	check(game.trace.is_empty() and Save.from_text(Save.to_text(game), data).game != null, "a hunt with no following job leaves no stub of a trace behind")
+
+
+func test_peril() -> void:
+	var Peril = load("res://core/peril.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.morale = 5
+	for n in 6:
+		Peril.on_arrival(game)
+	check(Peril.neglect(game) == 0, "a sound, cheerful ship builds no neglect")
+	game.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	game.morale = 1
+	for n in 3:
+		Peril.on_arrival(game)
+	check(Peril.neglect(game) == 6 and Peril.gross(game), "a broken fault and low spirits add up: %d" % Peril.neglect(game))
+	game.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
+	game.morale = 4
+	Peril.on_arrival(game)
+	check(Peril.neglect(game) == 5, "mending it lets the count fall")
+	var spy = fresh()
+	spy.morale = 0
+	spy.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	for n in 20:
+		Peril.on_arrival(spy)
+	check(Peril.neglect(spy) == 0 and not Peril.departure(spy), "nothing of this before the spy case is closed")
+	var lost := {"vanished": 0, "trapped": 0}
+	for n in 60:
+		var g = fresh(100 + n)
+		g.chapter = _closed()
+		g.morale = 0
+		state_neglect(g, 12)
+		var go: Array = g.legal_actions().filter(func(a): return a.type == "travel" and not a.has("dark"))
+		if not go.is_empty():
+			g.apply(go[0])
+		for tries in 12:
+			if not g.ending.is_empty():
+				break
+			Peril.departure(g)
+		if g.ending.has("outcome"):
+			lost[g.ending.outcome] = lost.get(g.ending.outcome, 0) + 1
+			check(g.legal_actions().is_empty() and Save.from_text(Save.to_text(g), data).game != null, "a lost ship is over, and saves")
+	check(lost.vanished > 0 and lost.trapped > 0, "both ways to be lost come up: %s" % str(lost))
+	var well = fresh()
+	well.chapter = _closed()
+	state_neglect(well, 0)
+	var hits := 0
+	for n in 40:
+		well.duel = {}
+		hits += 1 if Peril.strain(well) or Peril.swallow(well) else 0
+	check(hits == 0, "a well-kept ship is never lost this way")
+	for outcome in data.peril.endings:
+		check(data.peril.endings[outcome].has_all(["title", "text", "line", "picture"]), "ending %s has its words and picture" % outcome)
+
+
+func test_bombs() -> void:
+	var Peril = load("res://core/peril.gd")
+	var Dive = load("res://core/dive.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	check(Peril.stage(game) == 0 and not Peril.bombs_on(game), "no bombs before the ship has woken")
+	game.waking = {"done": 1}
+	check(Peril.bombs_on(game) and Peril.stage(game) == 1, "after the Waking they may fall")
+	var counts := []
+	for stage in [1, 3, 5]:
+		var hit := 0
+		for n in 100:
+			var g = fresh(300 + n)
+			g.chapter = _closed()
+			g.waking = {"done": 1}
+			g.passenger = {"done": 1} if stage >= 2 else {}
+			g.moons = {"met": ["a"] if stage < 4 else ["a", "b", "c", "d", "e"], "chord": {"released": [1, 2, 3] if stage >= 5 else []}}
+			g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 8}
+			g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+			Peril.bomb(g)
+			hit += 1 if g.dive.has("hole") else 0
+		counts.append(hit)
+	check(counts[0] < counts[1] and counts[1] < counts[2] and counts[2] > 50, "bombs begin now and then and become routine: %s" % str(counts))
+	var g2 = fresh()
+	g2.chapter = _closed()
+	g2.waking = {"done": 1}
+	g2.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	g2.morale = 1
+	check(Peril.hole_most(g2) == 1, "a broken ship in low spirits has its hole shut by one bomb")
+	g2.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
+	g2.morale = 4
+	check(Peril.hole_most(g2) == 3, "a sound one takes three")
+	var long := 0
+	for n in 100:
+		var g = fresh(500 + n)
+		g.chapter = _closed()
+		g.waking = {"done": 1}
+		g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 8}
+		Dive.start(g)
+		long += 1 if g.dive.get("turns", 0) == 2 * data.rules.dive.turns else 0
+	check(long > 0 and long < 40, "some hunters linger, twice as long: %d" % long)
+	var g3 = fresh()
+	g3.chapter = _closed()
+	g3.waking = {"done": 1}
+	g3.voyage = {"to": "haven", "from": "rafe", "arrive": g3.watch + 8, "left": g3.watch}
+	g3.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0, "turns": 18}
+	for n in 12:
+		if g3.dive.is_empty():
+			break
+		g3.apply({"type": "order", "order": "vent"})
+	check(g3.dive.is_empty() or g3.dive.turn > 9, "a long hunt is not ended at nine turns")
+	g3.waking = {}
+	var back = Save.from_text(Save.to_text(g3), data)
+	check(back.game != null, "and saves: %s" % str(back.get("error", back.get("why", back.keys()))))
+
+
+func test_doom() -> void:
+	var Peril = load("res://core/peril.gd")
+	var Money = load("res://core/money.gd")
+	var Fight = load("res://core/fight.gd")
+	# The bank takes the ship: a fight alone that cannot be won or left.
+	var game = fresh()
+	game.chapter = _closed()
+	game.debts["bank"] = {"owed": 2200, "due": game.day() - 2}
+	Money.overdue(game)
+	check(game.ending.is_empty() and not game.fight.is_empty() and game.fight.doomed == 1 and Fight.standing(game, "us") == 1, "the bank takes the ship and then the Captain stands alone")
+	check(not game.legal_actions().any(func(a): return a.type == "fight_leave"), "and there is no way out of the room")
+	for n in 20:
+		if game.fight.is_empty():
+			break
+		game.apply({"type": "fight_go"})
+	check(game.ending.get("outcome", "") == "ambushed", "the fight is lost whatever is done: %s" % str(game.ending.get("outcome")))
+	check(Save.from_text(Save.to_text(game), data).game != null, "and saves")
+	var early = fresh()
+	early.debts["bank"] = {"owed": 2200, "due": early.day() - 2}
+	Money.overdue(early)
+	check(early.ending.get("outcome", "") == "impounded", "before the spy case is closed the bank only takes the ship")
+	# Shark debts: demands, a second demand, then ruin.
+	var g = fresh()
+	g.chapter = _closed()
+	g.debts["vell"] = {"owed": 21000, "due": g.day() + 10}
+	Money.overdue(g)
+	check(g.events.any(func(e): return e.kind == "shark_demand" and not e.again), "a debt over 20,000 brings a demand")
+	g.events = []
+	g.watch += 4 * 4 * g.WATCHES_PER_DAY / 4
+	Money.overdue(g)
+	check(g.events.any(func(e): return e.kind == "shark_demand" and e.again), "and a second, if it is not paid down")
+	g.debts["vell"].owed = 5000
+	Money.overdue(g)
+	check(not g.matters.peril.has("demand_by"), "paid below the ceiling they stop")
+	g.debts["vell"].owed = 25000
+	var ends := {}
+	for n in 40:
+		var h = fresh(700 + n)
+		h.chapter = _closed()
+		h.debts["vell"] = {"owed": 25000, "due": h.day() + 90}
+		for step in 4:
+			Money.overdue(h)
+			h.watch += (data.peril.ruin.demand_days + 1) * h.WATCHES_PER_DAY
+		if not h.fight.is_empty():
+			for k in 20:
+				if h.fight.is_empty():
+					break
+				h.apply({"type": "fight_go"})
+		ends[h.ending.get("outcome", "none")] = ends.get(h.ending.get("outcome", "none"), 0) + 1
+	check(ends.get("boarded", 0) > 0 and ends.get("ambushed", 0) > 0 and not ends.has("none"), "ruin ends as boarded or ambushed: %s" % str(ends))
+	# Sharks are paid anywhere after the first late meeting.
+	var p = fresh()
+	p.debts["vell"] = {"owed": 500, "due": 1}
+	p.port = "haven" if not "haven" in data.rules.repay_at.vell else "rafe"
+	check(not Money.paid_here(p, "vell") or p.port in data.rules.repay_at.vell, "before they have met you, only at their places")
+	p.debts["vell"]["met"] = 1
+	check(Money.paid_here(p, "vell"), "after the first late meeting, anywhere")
+	# Wealth: robbed again and again ends in the medical pod.
+	var w = fresh()
+	w.chapter = _closed()
+	w.cash = 40000
+	check(Peril.thief_percent(w) > data.rules.thief_percent, "more money draws more thieves")
+	Peril.robbed(w)
+	Peril.robbed(w)
+	check(w.ending.is_empty() and w.events.any(func(e): return e.kind == "robbed_hurt"), "robbed twice, hurt but alive")
+	Peril.robbed(w)
+	check(w.ending.get("outcome", "") == "wounds", "the third time in a short while is the end")
+	var spaced = fresh()
+	spaced.chapter = _closed()
+	for n in 4:
+		Peril.robbed(spaced)
+		spaced.watch += 40 * spaced.WATCHES_PER_DAY
+	check(spaced.ending.is_empty(), "robberies far apart are survived")
+	# Tired crews.
+	var t = fresh()
+	t.chapter = _closed()
+	t.matters["peril"] = {"hurt_day": t.day()}
+	Fight.start(t, "bar", ["okoye", "rauth"], 2, "ambush")
+	check(t.fight.get("tired", 0) == 1, "a brawl soon after a bad one finds the crew tired")
+	for n in 12:
+		if t.fight.is_empty():
+			break
+		t.apply({"type": "fight_go"})
+	check(t.fight.is_empty() and (t.ending.get("outcome", "") == "surrounded" or t.ending.is_empty()), "it ends with the Captain alone or the crew winning")
+	var rested = fresh()
+	rested.chapter = _closed()
+	rested.matters["peril"] = {"hurt_day": rested.day() - 10}
+	Fight.start(rested, "bar", ["okoye"], 2, "ambush")
+	check(rested.fight.get("tired", 0) != 1, "rested crews are not tired")
+	# A fight takes time.
+	var f = fresh()
+	f.chapter = _closed()
+	var before: int = f.watch
+	Fight.start(f, "bar", ["okoye", "rauth"], 1, "ambush")
+	for n in 12:
+		if f.fight.is_empty():
+			break
+		f.apply({"type": "fight_go"})
+	check(f.watch > before, "a fight takes a shift or two")
+
+
+func state_neglect(game, n: int) -> void:
+	game.matters["peril"] = {"neglect": n}
 
 
 func test_pace() -> void:

@@ -16,7 +16,7 @@ All 60 clips were made with this one model (`provenance/<track>-<n>.json` has th
 
 ## Still for the operator
 
-- [ ] Register at the address in Section 3, and write the date here: ________
+- [x] Register at the address in Section 3. Done by the operator when the model was downloaded (2026-12-16); the operator confirmed it on 2026-12-27.
 - [ ] Confirm yearly revenue stays under US $1M, or plan the enterprise licence.
 - [ ] Put "Powered by Stability AI" in the game's credits screen and on the store page (`music/CREDITS.md` has the wording); ship `music/NOTICE.txt` with the game.
 - [ ] Outputs may not get copyright protection everywhere (computer-made audio); the joining, looping and mixing is human-directed editing, which is recorded in each provenance file.

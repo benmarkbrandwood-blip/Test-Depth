@@ -4,6 +4,7 @@
 extends RefCounted
 
 const Losses = preload("losses.gd")
+const Peril = preload("peril.gd")
 
 
 static func rules(game) -> Dictionary:
@@ -27,6 +28,7 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 	game.fight = {"map": map, "why": why, "turn": 1, "units": units, "hopeless": 0}
 	if standing(game, "them") >= standing(game, "us") * 2:
 		game.fight.hopeless = 1
+	Peril.begin_fight(game, why)
 	game.events.append({"kind": "fight_start", "map": map, "why": why, "ours": standing(game, "us"), "theirs": standing(game, "them")})
 
 
@@ -143,7 +145,7 @@ static func can_leave(game, i: int) -> bool:
 	if i < 0 or i >= game.fight.units.size():
 		return false
 	var u: Dictionary = game.fight.units[i]
-	return u.side == "us" and up(u) and tile(game, u.pos) == "D"
+	return u.side == "us" and up(u) and tile(game, u.pos) == "D" and game.fight.get("doomed", 0) != 1
 
 
 static func order(game, who: Variant, cell: Variant) -> String:
@@ -228,6 +230,7 @@ static func go(game) -> String:
 		struck["fought"] = 1
 		game.events.append({"kind": "fight_hit", "who": _name(game, units[hit[0]].id), "whom": _name(game, struck.id), "at": struck.id, "n": hit[2], "down": was and struck.hp == 0})
 	game.fight.turn += 1
+	Peril.tire_out(game)
 	_slip_out(game)
 	_judge(game)
 	return ""
@@ -328,5 +331,9 @@ static func _end(game, result: String) -> void:
 	var party: Array = game.fight.units.filter(func(u): return u.side == "us").map(func(u): return u.id)
 	var down: Array = game.fight.units.filter(func(u): return u.side == "us" and u.hp == 0).map(func(u): return u.id)
 	var hopeless: bool = game.fight.get("hopeless", 0) == 1
+	var extra := {"tired": game.fight.get("tired", 0), "end": game.fight.get("end", "")}
+	if game.fight.get("doomed", 0) == 1:
+		result = "lost"
+		down = party.duplicate()
 	game.fight = {}
-	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100), "down": down, "party": party, "hopeless": hopeless, "fought": fought})
+	game.events.append({"kind": "fight_end", "result": result, "why": why, "hurt": worst, "share": int(share * 100), "down": down, "party": party, "hopeless": hopeless, "fought": fought, "tired": extra.tired, "end": extra.end})

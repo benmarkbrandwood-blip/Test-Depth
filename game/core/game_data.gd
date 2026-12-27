@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -37,6 +37,7 @@ var flavour: Dictionary = {}
 var lore: Dictionary = {}
 var reel: Dictionary = {}
 var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
+var peril: Dictionary = {}          # lost in warp, warp bombs, ruin: see peril.gd
 var dossier: Dictionary = {}
 var waking: Dictionary = {}
 var passenger: Dictionary = {}
@@ -88,6 +89,7 @@ func load_from(dir: String) -> bool:
 	lore = raw.lore
 	reel = raw.reel
 	storylets = raw.storylets
+	peril = raw.peril
 	dossier = raw.dossier
 	waking = raw.waking
 	passenger = raw.passenger

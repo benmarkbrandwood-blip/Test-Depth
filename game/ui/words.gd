@@ -683,6 +683,8 @@ static func _plain(data, e: Dictionary) -> String:
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
 			if e.why == "host":
 				return "The household guard comes out of the dark with blades drawn: %d of them against %d of yours. The one you want is behind them." % [e.theirs, e.ours]
+			if e.why == "doom":
+				return "The doors are shut behind you, and nobody is beside you. %d of them, and you alone." % e.theirs
 			if e.why == "sharks":
 				return "The lenders' people have found you: %d of them, blades drawn, against %d of yours." % [e.theirs, e.ours]
 			return "Somebody has been listening. %d of them come in with blades drawn, against %d of yours." % [e.theirs, e.ours]
@@ -690,6 +692,18 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s strikes %s for %d%s." % [fighter(data, e.who).capitalize(), fighter(data, e.whom), e.n, ": down" if e.down else ""]
 		"fight_left":
 			return "%s is out of the door." % fighter(data, e.who).capitalize()
+		"bank_took_ship":
+			return "The day has passed. Quillon Bank has the ship taken from the quay, and the crew sent away with what they stand in. Then the bank's people come for you."
+		"shark_demand":
+			if e.again:
+				return "The lenders' man is back, and not smiling. \"%d cr, and you know it. Pay it down below 20,000 by day %d, or I stop being patient.\"" % [e.owed, e.by]
+			return "A lender's man finds you at the dock. \"You owe %d cr. That is too much to carry. Bring it below 20,000 by day %d, and we stay friends.\"" % [e.owed, e.by]
+		"shark_ruin":
+			return "\"Oh well,\" says the lender, \"shame. I'll have your ship, then. I hear it's special.\""
+		"robbed_hurt":
+			return "Someone who knew what the ship carries was waiting. You are robbed, and hurt in it. You lie up for two days%s." % (", and the medical pod is no comfort the second time" if e.times >= 2 else "")
+		"crew_gave_out":
+			return "Your crew, not healed from the last fight, tire early and fall back. You are left standing alone in the middle of the room."
 		"fight_end":
 			return {"won": "They have had enough, and run.", "lost": "It goes against you, and you are lucky to get back aboard.",
 				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters.",
@@ -1012,6 +1026,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.raided % [", ".join(parts), e.cash]
 		"swept":
 			return "The sweep passes over you. Search %d, heat %d." % [e.search, e.heat]
+		"warp_bomb":
+			if e.get("first", false):
+				return "A flat thump rolls through the hull: a warp bomb. The hunters have learned that the ship hides in a hole in subspace, and they drop charges to shake it shut. Each one heats the hull and tells them where to look. Enough of them close the hole and throw the ship out. A ship in poor repair, or a crew low in heart, feels them worse."
+			return "Another warp bomb. The hole shudders: %d of %d." % [e.hole, e.most]
+		"hunter_lingers":
+			return "This hunter is not leaving. It hangs over the hole and waits, and the wait will be long. The heat will have to be vented before it builds."
 		"silence":
 			return "Nothing but the hull ticking. Search %d, heat %d." % [e.search, e.heat]
 		"dive_over":
@@ -1033,6 +1053,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"chapter":
 			return "Command: the agent is off your ship."
 		"ended":
+			if data.peril.endings.has(e.get("outcome", "")):
+				return data.peril.endings[e.outcome].line
 			return {"impounded": "The day has passed. Quillon Bank has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""
 

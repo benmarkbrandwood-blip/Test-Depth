@@ -3,6 +3,7 @@
 # destroys it, right behind it disables it; anything else, and it becomes a jump duel from where both ships are.
 extends RefCounted
 
+const Peril = preload("peril.gd")
 const Gifts = preload("gifts.gd")
 const Duel = preload("duel.gd")
 const Dive = preload("dive.gd")
@@ -226,6 +227,8 @@ static func creep(game, way: Variant) -> String:
 static func surface(game, cell: Variant) -> String:
 	if game.hunt.is_empty() or quiet(game) or not cell is int or not cell in targets(game) and cell != here(game):
 		return "the ship cannot surface there"
+	if Peril.strain(game):
+		return ""
 	var to: Array = pos_of(game, cell)
 	var face: Array = Duel.facing(game.hunt.you, to if to != game.hunt.you else estimate(game))
 	if face == [0, 0]:

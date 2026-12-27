@@ -918,6 +918,13 @@ func lender_endings() -> void:
 		ui.look_at("tab", "Dock")
 		await process_frame
 		check(_on_screen(ui, "THE VOYAGE IS OVER"), "%s: the ending is told" % outcome)
+	for outcome in ui.data.peril.endings:        # the new ways to be lost: each tells its title and shows its picture
+		ui.start(6)
+		load("res://core/verdict.gd").close(ui.game, outcome)
+		ui.look_at("tab", "Dock")
+		await process_frame
+		check(_on_screen(ui, ui.data.peril.endings[outcome].title), "%s: the ending is told" % outcome)
+		check(ui.find_child("Picture", true, false) != null and ui.find_child("MainMenu", true, false) != null or _on_screen(ui, "Main menu"), "%s: it has a picture and a way out" % outcome)
 
 
 func boarding() -> void:

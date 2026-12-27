@@ -2,6 +2,7 @@
 extends RefCounted
 
 const Losses = preload("losses.gd")
+const Peril = preload("peril.gd")
 
 const Money = preload("money.gd")
 const Duel = preload("duel.gd")
@@ -25,6 +26,9 @@ static func start(game, intercept := false) -> void:
 		game.events.append({"kind": "deep"})
 	else:
 		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else "hunter")})
+		if Peril.lingers(game):
+			game.dive["turns"] = rules.turns * 2
+			game.events.append({"kind": "hunter_lingers"})
 
 
 # The heat after each turn under, for the graph. Keys are "0", "1", ... in order.
@@ -108,6 +112,7 @@ static func give(game, name: Variant) -> String:
 	var gain := _gain(order, swept, extra)
 	game.dive.search = maxi(0, game.dive.search + gain)
 	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat, swept))
+	var shut: bool = Peril.bomb(game)
 	_record(game.dive, game.dive.heat)
 	game.dive.turn += 1
 	if name == "active" or (name == "listen" and not game.dive.has("sun") and not Faults.has_effect(game, "array_weak")):
@@ -122,9 +127,9 @@ static func give(game, name: Variant) -> String:
 	if name == "capture" and game.dive.turn - 1 == game.dive.drone:
 		game.dive.got = 1
 		game.events.append({"kind": "captured"})
-	if game.dive.search >= Gifts.search_max(game) or game.dive.heat >= Gifts.heat_max(game):
+	if shut or game.dive.search >= Gifts.search_max(game) or game.dive.heat >= Gifts.heat_max(game):
 		_finish(game, "found")
-	elif game.dive.turn >= rules.turns:
+	elif game.dive.turn >= game.dive.get("turns", rules.turns):
 		_finish(game, "clean" if game.dive.search <= rules.clean_at_most else "costly")
 	return ""
 

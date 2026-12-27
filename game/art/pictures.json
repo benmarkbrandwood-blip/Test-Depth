@@ -5710,5 +5710,71 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a vast alien garden seen from low in the air, meadows and groves of green plants growing in perfect concentric rings across rolling land, soft light, faint pale blue concentric rings of light spreading outward over the whole garden like a calm harmonic wave, no water, no sea, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-vanished.webp",
+  "seed": 7401,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A lone small spaceship hull drifting very far from any star in deep black space, its lit windows glowing warm amber, a faint thin shimmering tear in the darkness behind it closing like a seam, cold stars, wide cinematic painting, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-trapped.webp",
+  "seed": 7402,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A small crippled spaceship hanging near a huge orange-white star filling half the frame, long streamers of solar light, the ship tiny and dark with one dim window, falling slowly toward the glare, epic cinematic painting, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-swallowed.webp",
+  "seed": 7403,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A small spaceship being crushed into nothing as space itself folds shut around it, bent warped starlight swirling into a tight dark knot, a large dark angular hunter ship looming close beside, dramatic cinematic painting, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-ambushed.webp",
+  "seed": 7404,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A dim long metal corridor on a space station at night, heavy doors sliding shut at both ends, a single figure seen from behind standing alone in the middle of the floor, many dark silhouettes closing in from the shadows, cold blue light, tense cinematic painting, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-boarded.webp",
+  "seed": 7405,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A small spaceship torn out of a swirling blue-white tunnel of light into empty black space, a dark raider ship attached to its side by a glowing docking tube, open hatch spilling harsh light, drifting debris, no people visible, tense cinematic painting, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-wounds.webp",
+  "seed": 7406,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "The inside of a small ship's medical pod, an empty narrow bed with rumpled white sheets, a single dim lamp, a monitor flat and dark, a captain's coat folded on a chair, quiet sorrowful mood, soft shadows, cinematic painting, no people, no text",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

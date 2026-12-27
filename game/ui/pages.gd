@@ -479,7 +479,7 @@ static func top_bar(ui, box: Node) -> void:
 	if not game.dive.is_empty():     # shown on every tab while under
 		var rules: Dictionary = ui.data.rules.dive
 		var under := _text(box, "UNDER: the ship is in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
-			"Waiting for the drone" if game.dive.has("drone") else "Silent running", game.dive.turn + 1, rules.turns, game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
+			"Waiting for the drone" if game.dive.has("drone") else "Silent running", game.dive.turn + 1, game.dive.get("turns", rules.turns), game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
 		under.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 		under.name = "Under"
 		_flash(under)
@@ -1359,6 +1359,15 @@ static func ending(ui, box: Node) -> void:
 			ui.message = "Choose a new game or load a saved one."
 			ui.refresh())
 		return
+	if ui.data.peril.endings.has(ui.game.ending.outcome):
+		_picture(box, ui.data.peril.endings[ui.game.ending.outcome].picture, 260)
+		var gone := _row(box)
+		_reel_button(ui, gone)
+		_button(gone, "Main menu", func():
+			ui.game = null
+			ui.message = "Choose a new game or load a saved one."
+			ui.refresh())
+		return
 	if ui.game.pods.has("brig"):
 		_picture(box, "places/brig", 220)
 		_text(box, "Here it ends, in the brig.", true)
@@ -1480,6 +1489,11 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 	if data.chord.endings.has(end.outcome):
 		_text(box, data.chord.endings[end.outcome].title, true)
 		_text(box, data.chord.endings[end.outcome].text)
+		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
+		return
+	if data.peril.endings.has(end.outcome):
+		_text(box, data.peril.endings[end.outcome].title, true)
+		_text(box, data.peril.endings[end.outcome].text)
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
 		return
 	var who: String = data.crew[end.spy].name

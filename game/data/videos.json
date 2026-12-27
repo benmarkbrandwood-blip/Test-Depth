@@ -58,11 +58,17 @@
   "events/duel-lost": [
    "still_events_duel-lost"
   ],
+  "events/ending-ambushed": [
+   "story_ending-ambushed"
+  ],
   "events/ending-ascended": [
    "still_events_ending-ascended"
   ],
   "events/ending-bargained": [
    "still_events_ending-bargained"
+  ],
+  "events/ending-boarded": [
+   "story_ending-boarded"
   ],
   "events/ending-haldmark": [
    "still_events_ending-haldmark"
@@ -72,6 +78,18 @@
   ],
   "events/ending-surrendered": [
    "still_events_ending-surrendered"
+  ],
+  "events/ending-swallowed": [
+   "story_ending-swallowed"
+  ],
+  "events/ending-trapped": [
+   "story_ending-trapped"
+  ],
+  "events/ending-vanished": [
+   "story_ending-vanished"
+  ],
+  "events/ending-wounds": [
+   "story_ending-wounds"
   ],
   "events/file-wall": [
    "story_file-wall",

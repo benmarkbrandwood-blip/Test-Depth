@@ -1,0 +1,112 @@
+{
+ "neglect": {
+  "gross": 6,
+  "most": 12,
+  "morale_low": 2,
+  "broken_step": 1,
+  "broken_most": 2
+ },
+ "warp": {
+  "step": 6,
+  "low_morale": 5,
+  "cap": 30
+ },
+ "strain": {
+  "step": 3,
+  "cap": 25
+ },
+ "swallow": {
+  "from": 3,
+  "step": 6,
+  "cap": 50
+ },
+ "endings": {
+  "vanished": {
+   "title": "THE SHIP DOES NOT COME OUT",
+   "text": "The drive was never mended, and the crew had long stopped believing it would be. The ship goes under at the start of the run and does not come out. No call reaches Command. Nobody can say whether the ship stopped being, or is still running in the dark between the stars, lamps lit, for ever.",
+   "line": "The ship goes under, and does not come out.",
+   "picture": "events/ending-vanished"
+  },
+  "trapped": {
+   "title": "THE WELL",
+   "text": "The ship comes out beside a star nobody chose. The drive, so long neglected, will not take a second jump. The ship is held in the pull of the star, falling very slowly, and the crew watch the light grow in the windows. Nobody is coming.",
+   "line": "The ship comes out beside a strange star, and the drive will not take another jump.",
+   "picture": "events/ending-trapped"
+  },
+  "swallowed": {
+   "title": "SWALLOWED BY SPACE",
+   "text": "The hunter comes out right in front of you, close enough to touch. The ship's worn shield does not hold. The space between folds shut, and the ship is gone with the piece of space it was in. The hunter finds nothing to take.",
+   "line": "The hunter comes out in front of you, and space closes over the ship.",
+   "picture": "events/ending-swallowed"
+  },
+  "ambushed": {
+   "title": "THE LAST ROOM",
+   "text": "There are too many of them, and nobody to stand beside you. The doors are shut behind. It is quick, and then the ship is theirs.",
+   "line": "You do not get up.",
+   "picture": "events/ending-ambushed"
+  },
+  "boarded": {
+   "title": "TAKEN IN THE DARK",
+   "text": "They find the ship in the dark between the lanes, knock it out of subspace and come through the hatches. Nobody aboard is left to tell it. The ship is theirs, and the lenders were right: it is special.",
+   "line": "The ship is knocked out of subspace and boarded. Nobody aboard lives.",
+   "picture": "events/ending-boarded"
+  },
+  "wounds": {
+   "title": "THE LAST BUNK",
+   "text": "Once too often the money was known about, and once too often someone came for it. The wounds do not close. The Captain is laid in the medical pod, and does not leave it.",
+   "line": "The Captain dies of the wounds.",
+   "picture": "events/ending-wounds"
+  },
+  "surrounded": {
+   "title": "TOO TIRED TO STAND",
+   "text": "The crew had not healed from the last fight, and lost heart in this one. They tire early. The Captain is left standing alone in the middle of the room, and is not standing for long.",
+   "line": "The crew give out, and the Captain is surrounded.",
+   "picture": "events/ending-ambushed"
+  }
+ },
+ "bombs": {
+  "percent": [
+   0,
+   8,
+   16,
+   28,
+   45,
+   70
+  ],
+  "hole": 3,
+  "first_text": true
+ },
+ "linger": {
+  "percent": [
+   0,
+   12,
+   22,
+   32,
+   45,
+   60
+  ]
+ },
+ "tired": {
+  "days": 4,
+  "share": 50,
+  "gives_out_turn": 3
+ },
+ "ruin": {
+  "debt": 20000,
+  "demand_days": 3,
+  "demands": 2,
+  "foes": 5,
+  "boarded_percent": 40
+ },
+ "wealth": {
+  "per_rich": 5,
+  "cap": 40,
+  "dies_at": 3,
+  "window_days": 25,
+  "wound_days": 2
+ },
+ "fight_watches": {
+  "easy": 1,
+  "hard": 2
+ }
+}

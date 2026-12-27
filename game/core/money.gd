@@ -3,6 +3,7 @@ extends RefCounted
 
 const Market = preload("market.gd")
 const Verdict = preload("verdict.gd")
+const Peril = preload("peril.gd")
 
 
 # In port the Captain chooses who to borrow from, or what to sell, when a cost cannot be met (2026-12-24); the tests turn it off.
@@ -151,7 +152,7 @@ static func borrow(game, who: Variant) -> String:
 
 # Each shark takes payment only in certain places; the bank takes it anywhere. Borrowing and rolling over work anywhere.
 static func paid_here(game, who: String) -> bool:
-	return who == "bank" or game.port in game.data.rules.repay_at[who]
+	return who == "bank" or game.port in game.data.rules.repay_at[who] or game.debts.get(who, {}).get("met", 0) >= 1
 
 
 static func repay(game, who: Variant) -> String:
@@ -226,7 +227,7 @@ static func overdue(game) -> void:
 		var debt: Dictionary = game.debts[who]
 		if who == "bank":
 			if game.day() > debt.due:
-				Verdict.close(game, "impounded")
+				Peril.reclaim(game)
 				return
 			if debt.due - game.day() <= rules.bank.warn and not debt.has("warned"):
 				debt["warned"] = 1
@@ -243,6 +244,10 @@ static func overdue(game) -> void:
 					Market.remove(game, good, take)
 					left -= take
 			game.events.append({"kind": "overdue", "shark": who, "owed": debt.owed, "taken": rules.collector_crates - left})
+	var sharks_owe := 0
+	for who in shark_debts(game):
+		sharks_owe += game.debts[who].owed
+	Peril.ruin_check(game, sharks_owe)
 
 
 static func assassin(game) -> void:

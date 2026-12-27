@@ -9,6 +9,8 @@ const Tracking = preload("res://core/tracking.gd")
 
 
 var style := "trader"
+var duo: Array = []      # duo=kidnapper+bounty: takes the first line, then turns between the two kinds of work
+var duo_days := 15       # days spent on each kind before turning to the other
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
 var cap_days := 120
 var preset := "normal"    # the difficulty, set through the game as a player's choice is
@@ -36,6 +38,10 @@ func _init() -> void:
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
 			"style": style = kv[1]
+			"duo":
+				duo = kv[1].split("+")
+				style = duo[0]
+			"duo_days": duo_days = int(kv[1])
 			"bounty":          # percent on every warrant's pay, to try a balance
 				for w in data.bounty.warrants:
 					w.pay = w.pay * int(kv[1]) / 100
@@ -190,7 +196,7 @@ func play_one(s: int) -> Dictionary:
 	for d in game.debts.values():
 		debt += d.owed
 	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
-	if game.ending.get("outcome", "") in ["killed", "fell", "impounded"]:
+	if game.ending.get("outcome", "") in ["killed", "fell", "impounded", "vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds", "surrounded"]:
 		note("end:" + game.ending.outcome, s, "day %d cash %d debts %s career %s port %s" % [game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port])
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
@@ -242,7 +248,9 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return wait_to_arrival(game)
 	if game.at != "":
 		return at_station(game, legal)
-	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics"}.get(style, "trade")     # Command's offer, taken at once
+	if not duo.is_empty():          # the first line of work is the career; every few days the other kind is worked
+		style = duo[(game.day() / duo_days) % duo.size()]
+	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics"}.get(duo[0] if not duo.is_empty() else style, "trade")     # Command's offer, taken at once
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
@@ -691,7 +699,7 @@ func pod_run(game, legal: Array, pick) -> Dictionary:
 
 
 func summary(rows: Array) -> Dictionary:
-	var out := {"style": style, "mode": mode, "games": rows.size(), "anomalies": counts, "examples": anomalies}
+	var out := {"style": "+".join(duo) if not duo.is_empty() else style, "mode": mode, "games": rows.size(), "anomalies": counts, "examples": anomalies}
 	var cash: Array = rows.map(func(r): return r.cash)
 	cash.sort()
 	var days: Array = rows.map(func(r): return r.day)
