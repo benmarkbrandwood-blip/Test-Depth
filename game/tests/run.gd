@@ -114,6 +114,7 @@ func _init() -> void:
 		test_peril()
 		test_bombs()
 		test_doom()
+		test_radar()
 		test_waking()
 		test_passenger()
 		test_passenger_tracker()
@@ -3204,6 +3205,7 @@ func test_peril() -> void:
 		g.chapter = _closed()
 		g.morale = 0
 		state_neglect(g, 12)
+		g.voyage = {}
 		var go: Array = g.legal_actions().filter(func(a): return a.type == "travel" and not a.has("dark"))
 		if not go.is_empty():
 			g.apply(go[0])
@@ -3382,6 +3384,27 @@ func test_doom() -> void:
 			break
 		f.apply({"type": "fight_go"})
 	check(f.watch > before, "a fight takes a shift or two")
+
+
+func test_radar() -> void:
+	var Peril = load("res://core/peril.gd")
+	var sent := []
+	for stage in [0, 1, 3, 5]:
+		Peril.forced_stage = stage
+		var hunters := 0
+		var patrols := 0
+		for n in 200:
+			var g = fresh(900 + n)
+			g.chapter = _closed()
+			g.voyage = {}
+			var go: Array = g.legal_actions().filter(func(a): return a.type == "travel" and not a.has("dark"))
+			if go.is_empty() or g.apply(go[0]) != "":
+				continue
+			hunters += 1 if g.voyage.has("hunter") else 0
+			patrols += 1 if g.voyage.has("patrol") else 0
+		sent.append([hunters, patrols])
+	Peril.forced_stage = -1
+	check(sent[0][0] <= 12 and sent[1][0] > sent[0][0] and sent[3][0] > sent[2][0] and sent[3][0] > 50 and sent[0][1] == 0 and sent[1][1] == 0 and sent[3][1] > 0, "the enemy sends hunters more as the story goes on, warships late: %s" % str(sent))
 
 
 func state_neglect(game, n: int) -> void:

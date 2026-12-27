@@ -5591,28 +5591,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/release-slipway.webp",
-  "seed": 7112,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, an orbital dock station of grey angular armoured modules and floodlit gantries above a dark planet, sleek wedge-shaped spaceships docked in rows, faint pale blue concentric rings of light spreading outward across the station and the starfield like ripples, a calm harmonic wave passing through, muted slate colours, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
-  "file": "images/events/release-tally.webp",
-  "seed": 7104,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic science fiction matte painting, a tidy orderly counting-house world seen from orbit, a planet covered in regular grids of lit streets and ranked pale towers in perfect rows, faint pale blue concentric rings of light spreading outward across the globe and the starfield like ripples, a calm harmonic wave passing through, muted gold and slate colours, no spacecraft, no text, no lettering.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/release-farside.webp",
   "seed": 7105,
   "width": 1536,
@@ -5764,5 +5742,27 @@
   "file": "images/events/ending-boarded.webp",
   "tool": "tools/pictures/ending_ships.py (the ship's cut-out)",
   "source": "images/ship/cutout-right.png"
+ },
+ {
+  "file": "images/events/release-tally.webp",
+  "seed": 7503,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a compact orbital free trade post floating in black space full of bright stars, a tight grid of identical boxy cargo modules joined by walkways with rows of small warm lit windows, a few small merchant spaceships docked, no planet, no ground, no water, thin glowing pale blue circular rings of light expanding outward in concentric circles around the station like a shockwave through the starfield, a calm harmonic wave, muted gold and slate colours, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/release-slipway.webp",
+  "seed": 7505,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a grey angular armoured orbital dock station made of blocky modules with floodlit gantry arms and sleek wedge-shaped spaceships docked along it, floating in black space full of bright stars, no ocean, no water, many thin glowing pale blue concentric circular rings of light, at least six rings, expanding outward from the station across the whole starfield like a shockwave, a calm harmonic wave, muted slate colours, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]

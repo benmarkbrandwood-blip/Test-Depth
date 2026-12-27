@@ -109,5 +109,17 @@
  "fight_watches": {
   "easy": 1,
   "hard": 2
+ },
+ "radar": {
+  "percent": [
+   0,
+   8,
+   14,
+   22,
+   32,
+   45
+  ],
+  "warship_from": 3,
+  "warship_percent": 35
  }
 }

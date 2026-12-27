@@ -58,7 +58,12 @@ static func on_arrival(game) -> void:
 
 
 # How far the story has come, 0 to 5: the Waking, the passenger, the first Moon, all the Moons, three worlds released.
+static var forced_stage := -1       # tests and bots: pretend the story is this far on
+
+
 static func stage(game) -> int:
+	if forced_stage >= 0:
+		return forced_stage
 	var n := 0
 	n += 1 if game.waking.has("done") else 0
 	n += 1 if game.passenger.has("done") else 0
@@ -71,7 +76,7 @@ static func stage(game) -> int:
 
 # Hunters and warships drop warp bombs once the ship has woken: now and then at first, every turn by the end.
 static func bombs_on(game) -> bool:
-	return live(game) and game.waking.has("done")
+	return live(game) and stage(game) >= 1
 
 
 static func hole_most(game) -> int:
@@ -98,6 +103,19 @@ static func bomb(game) -> bool:
 	game.dive["hole"] = game.dive.get("hole", 0) + 1
 	game.events.append({"kind": "warp_bomb", "first": first, "hole": game.dive.hole, "most": hole_most(game)})
 	return game.dive.hole >= hole_most(game)
+
+
+# The ship is on the enemy's radar: as the story goes on, hunters and warships are sent after it now and then, whatever
+# it is doing. Returns "hunter", "patrol" (a warship) or "" for a quiet run.
+static func radar(game) -> String:
+	if not live(game) or stage(game) < 1:
+		return ""
+	var r: Dictionary = cfg(game).radar
+	if game.rng.between("events", 1, 100) > r.percent[stage(game)]:
+		return ""
+	if stage(game) >= r.warship_from and game.rng.between("events", 1, 100) <= r.warship_percent:
+		return "patrol"
+	return "hunter"
 
 
 # Some hunters do not give up: the hunt runs twice as long, and a ship that cannot get rid of its heat is made to surface.

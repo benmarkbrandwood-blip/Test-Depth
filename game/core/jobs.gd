@@ -209,6 +209,12 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage["hunter"] = halfway
 			game.voyage["raider"] = 1
 			Scanner.note_run(game)
+		else:
+			var sent: String = Peril.radar(game)          # the enemy knows where the ship is
+			if sent != "":
+				game.voyage["hunter"] = halfway
+				if sent == "patrol":
+					game.voyage["patrol"] = 1
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	Peril.departure(game)
 	return ""

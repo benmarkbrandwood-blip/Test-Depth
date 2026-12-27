@@ -47,3 +47,33 @@ The first numbers (gross neglect at 6, a broken fault and low morale each adding
 ## What the bots cannot tell us
 
 They never read the news: the warp-bomb text, the lenders' demand and the neglect warnings were never seen by a person. The ending pictures and clips need your eyes (`events/ending-*`; the clips for vanished, swallowed and boarded were made by the video model, the other three are slow push-ins).
+
+
+## Hunters sent after the ship as the plot goes on (stage test)
+
+Operator's question: how often do hunters and warships come as the story advances, and how often do players die of it? The bot
+fakes the story stage (`stage=N`; 0 is before the Waking, 2 is after the passenger, 5 is three worlds released) for 120 days,
+40 games per row, same seeds, Normal, bots that heed warnings.
+
+| Row | Ended | Hunters per game | Warships per game | Warp bombs per game | Dives that ended "found" | Duels lost |
+|---|---|---|---|---|---|---|
+| Jobber, stage 0 | 6 | 1.0 | 0 | 0 | 1.0 | 0 |
+| Jobber, stage 2 | 16 | 6.1 | 0 | 7.1 | 6.0 | 0.3 |
+| Jobber, stage 5 | 19 | 9.7 | 5.1 | 26.5 | 14.7 | 0.9 |
+| Trader, stage 0 / 2 / 5 | 8 / 17 / 20 | 1.0 / 6.3 / 10.7 | 0 / 0 / 5.2 | 0 / 6.8 / 28.9 | 1.0 / 6.3 / 15.9 | 0 / 0.2 / 0.9 |
+| Killing for hire, stage 2 / 5 | 16 / 20 | 4.8 / 8.2 | 0 / 4.5 | 5.6 / 23.9 | 4.8 / 12.6 | 0.1 / 0.7 |
+| Bounty, stage 2 / 5 | 9 / 8 | 5.2 / 9.3 | 0 / 3.2 | 6.6 / 24.9 | 5.2 / 12.3 | 0.1 / 0.6 |
+| Tracking, stage 5 | 12 | 9.3 | 5.1 | 28.3 | 14.3 | 1.0 |
+| Botanist, stage 2 / 5 | 37 / 37 | 3.4 / 5.2 | 0 / 2.6 | 3.8 / 15.4 | 3.4 / 7.8 | 0.1 / 0.5 |
+| Random, stage 5 | 37 | 4.0 | 0.9 | 7.9 | 5.0 | 0.7 |
+
+- **How often:** from the Waking on, about 6 hunters per 120 days at stage 2 and about 10 hunters plus 5 warships late, with 25 to 29 bombs. Nearly every dive ends with the
+  ship forced up ("found" 12 to 16 per game): the bombs close the hole before the dive ends, so the duel is the normal late-game event.
+- **How many die of it directly:** few. Of the games that ended at stage 5, only about one in ten had a hunter, warship or bomb in
+  its last fourteen events (swallowed 2, warp losses 13, lenders 1), and a duel is lost less than once a game.
+  What hunters add is **more dives and duels**, and every one of those is a jump made in the ship as it is kept: a neglected ship
+  is lost in warp more often (jobber lost in warp 6 at stage 0, 13 at stage 2, 16 at stage 5 of 40) and a tired crew after a duel
+  fight meets the next brawl worse. So the hunters mostly kill the player who was already neglecting the ship.
+- **Honest limit:** the stage is faked, so the bots still do their usual work; a person who is also working the plot will be
+  short of time, cash and crew as well.
+- **If it is too much:** `radar.percent` in `data/peril.json` (late 45 percent per run) is the knob; 24 at stage 5 would halve it.

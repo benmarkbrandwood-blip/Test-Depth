@@ -25,6 +25,14 @@ every bot game by day 14 to 40: see `docs/audit-bots-peril-2026-12-27.md`.)
 - First bomb is explained in the news line. Drone waits and chord holds drop none.
 - Some hunters linger: the dive lasts 18 turns, not 9 (chance by stage 0, 12, 22, 32, 45, 60 percent). Heat must be vented.
 
+## On the radar (operator, 2026-12-27)
+As the ship goes on with the main plot it comes to the notice of the Demons and the parasite leaders, and they send hunters
+and warships after it as it goes about its business. Story stage (the same 0 to 5 as the bombs) sets the chance that any
+ordinary departure draws one: 0, 8, 14, 22, 32, 45 percent; from stage 3 a third of them are warships (`radar` in
+`data/peril.json`, `Peril.radar`, called in `Jobs.travel` after the older hunter rules). Each one is a silent-running dive
+halfway along the run, with bombs and possibly a long wait, then a duel. Bots can fake a stage with `stage=N` (`Peril.forced_stage`).
+Measured in `docs/audit-bots-peril-2026-12-27.md`.
+
 ## Fights (D, G)
 - A bad fight (lost, or a crewman knocked out) is noted. For 4 days after it the next fight finds the crew
   tired: their strength is halved, and from the third turn they give out and leave the Captain alone. If that fight is
