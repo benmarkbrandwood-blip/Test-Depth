@@ -2174,6 +2174,42 @@ func test_ship_voice() -> void:
 	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
 
 
+func test_console_without_model() -> void:
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = fresh()
+	var before: String = Save.to_text(game)
+	# Typed orders read by key words, as when no model answers.
+	for pair in [["ask teller where they were watch 4 day 2", "where"], ["ask tetter where they were watch 4 day 2", "where"], ["where was Rauth on watch 1", "where"],
+			["who did Kovac see on watch 1", "saw"], ["search Okoye's locker", "search"], ["how busy was the door", "door"], ["has the data been faked", "integrity"],
+			["look in the bunks", "inspect"], ["set course for Rafe", "travel"], ["wait two days", "wait"], ["tell me about Rauth", "about"],
+			["where do you come from, Vass", "home"], ["what did Teller think of the attack", "attack"], ["bring up the intercom", "ship"],
+			["your alibi does not hold up, Kovac", "confront"], ["accuse Okoye", "accuse"], ["buy some water", "buy"], ["sell the parts", "sell"],
+			["a night on the town", "treat"], ["what a strange hat", "none"]]:
+		check(Reader.guess(game, pair[0]) == pair[1], "%s -> %s (wanted %s)" % [pair[0], Reader.guess(game, pair[0]), pair[1]])
+	var a: Array = Reader.actions(game, "where", "ask tetter where they were watch 1", {})
+	var b: Array = Reader.actions(game, "where", "ask teller where they were watch 1", {})
+	check(a.size() == 1 and a == b and a[0].person == "teller", "a name a letter out is still the person: %s" % [a])
+	check(Reader.actions(game, "where", "where was rautf on watch 1", {})[0].person == "rauth" and Reader.actions(game, "where", "where was tell on watch 1", {}).size() > 1, "short words stay exact")
+	# In a dive only the dive's orders can be guessed.
+	check(Reader.guess(game, "set course for Rafe") == "travel", "not diving: travel")
+	# The console answers how-to questions from its own advice, and still gives facts for fact questions.
+	for pair in [["how do I make money", "Money comes from jobs"], ["how should I find work", "Jobs are on the Jobs page"], ["how do I accuse someone", "You have a few questions"],
+			["how do I get started", "Someone aboard is working for the enemy"], ["what should I do about hunters", "A hunter that finds you"], ["how do I repay the loan shark", "Loan sharks take payment"],
+			["how do I save", "The game saves by itself"], ["I am tired", "Cabin lights"], ["hello", "Captain. The instruments report in."], ["how can I keep the crew happy", "The crew must be paid"],
+			["how much money do we have", "Funds:"], ["who is the spy", "No record identifies"]]:
+		var got: String = Voice.written(game, pair[0])
+		check(got.begins_with(pair[1]), "%s -> %s" % [pair[0], got])
+	var banned := RegEx.create_from_string("\\b(shore|ashore|sail\\w*|harbou?r\\w*|port|ports|boat\\w*|moor\\w*|anchor\\w*|voyage|sea|seas|convoy|slice|prototype|placeholder|demon\\w*|parasite\\w*|reset\\w*|moons?)\\b")
+	var names := {}
+	for tip in data.ship_voice.advice:
+		check(not names.has(tip.name) and tip.answer.length() > 20 and tip.answer.length() < 420 and not tip.words.is_empty(), "%s: a short answer and words to find it" % tip.name)
+		check(banned.search(tip.answer.to_lower()) == null, "%s: no seafaring, making-of or late-story words" % tip.name)
+		names[tip.name] = true
+		for w in tip.words:
+			check(Voice.advice(game, Reader.plain("how do I " + w)).get("answer", "") != "", "%s: '%s' finds advice" % [tip.name, w])
+	check(Save.to_text(game) == before, "asking changes nothing")
+
+
 func test_encyclopedia() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var game = fresh()

@@ -337,5 +337,1116 @@
   "yard",
   "sister",
   "sisters"
+ ],
+ "cues": [
+  "how do i",
+  "how can i",
+  "how to",
+  "how should",
+  "how does",
+  "how do we",
+  "what should",
+  "should i",
+  "should we",
+  "can i",
+  "can we",
+  "tips",
+  "tip",
+  "advice",
+  "explain",
+  "why do",
+  "why does",
+  "what does",
+  "what is a",
+  "what are the rules"
+ ],
+ "advice": [
+  {
+   "name": "start",
+   "hint": "playing",
+   "words": [
+    "how do i play",
+    "how to play",
+    "what do i do",
+    "where do i start",
+    "get started",
+    "getting started",
+    "tutorial",
+    "instructions",
+    "guide",
+    "i am stuck",
+    "i am lost",
+    "what now",
+    "rules",
+    "how does this work"
+   ],
+   "answer": "Someone aboard is working for the enemy. Find out who before they give you away. Meanwhile the ship must pay its way: take jobs at the Dock, trade at the Market, borrow only if you must. Everything can be done with the buttons, and the Help page has the rules."
+  },
+  {
+   "name": "goal",
+   "hint": "the goal",
+   "words": [
+    "goal",
+    "win",
+    "winning",
+    "ending",
+    "endings",
+    "objective",
+    "how does it end",
+    "how do i win",
+    "what is the point",
+    "purpose of the game"
+   ],
+   "answer": "I hold no record of an end. I hold your orders: find who aboard is working for the enemy, keep the ship paying its way, and do what Command asks of the ship. The rest is found by going on."
+  },
+  {
+   "name": "jobs",
+   "hint": "jobs",
+   "words": [
+    "jobs",
+    "find work",
+    "get work",
+    "contracts",
+    "job board",
+    "get a job",
+    "take a job",
+    "deliveries",
+    "deliver",
+    "work available",
+    "liaison work"
+   ],
+   "answer": "Jobs are on the Jobs page at a dock. Pay rises with distance and with tighter deadlines. A job not delivered within a few days of its due day is lost, and so is your standing. Command's liaison offers other work now and then."
+  },
+  {
+   "name": "money",
+   "hint": "making money",
+   "words": [
+    "make money",
+    "earn money",
+    "earn",
+    "get rich",
+    "broke",
+    "poor",
+    "afford",
+    "profit",
+    "profitable",
+    "short of money",
+    "out of money",
+    "need money",
+    "no money",
+    "cash"
+   ],
+   "answer": "Money comes from jobs and from trade. Buy where a thing is made and sell where it is lacking; the Money page shows where the ship's funds are going. Traders at the stalls sometimes tell of a profitable round. Wages, fuel, repairs and debts all come out of it."
+  },
+  {
+   "name": "trade",
+   "hint": "trade",
+   "words": [
+    "trade",
+    "trading",
+    "buy and sell",
+    "market",
+    "goods",
+    "prices",
+    "cheap",
+    "expensive",
+    "stalls",
+    "merchant",
+    "merchants",
+    "crates",
+    "sell for more"
+   ],
+   "answer": "Prices differ by place: what a place makes is cheap there and dear where it is lacking. Buy at one stall and sell at another. The hold is only so large, so the best round is the one that fills it."
+  },
+  {
+   "name": "loans",
+   "hint": "loans and debts",
+   "words": [
+    "loan",
+    "loans",
+    "borrow",
+    "borrowing",
+    "shark",
+    "sharks",
+    "lender",
+    "lenders",
+    "bank",
+    "repay",
+    "repayment",
+    "interest",
+    "debts",
+    "in debt",
+    "pay back",
+    "pay off"
+   ],
+   "answer": "Loan sharks take payment only in certain places and come looking for a late payer. The bank takes it anywhere, but takes the ship if it is late. Plant buyers will lend too. Repay early and little goes wrong; late and a lot does."
+  },
+  {
+   "name": "crew",
+   "hint": "the crew",
+   "words": [
+    "morale",
+    "wages",
+    "pay the crew",
+    "hire",
+    "hiring",
+    "recruit",
+    "replacement",
+    "replacements",
+    "mercenary",
+    "mercenaries",
+    "tired",
+    "rest the crew",
+    "shifts",
+    "quarrel",
+    "quarrels",
+    "crew trouble",
+    "crew problems",
+    "crew unhappy",
+    "crew",
+    "the crew",
+    "happy",
+    "crew happy",
+    "keep the crew"
+   ],
+   "answer": "The crew must be paid and rested. A tired crew fights badly and makes mistakes, and low morale makes trouble. The Crew page shows each person, their shift reports and any trouble. A night on the town wins back a little trust. Losses can be replaced at a dock, and mercenaries hired."
+  },
+  {
+   "name": "quarrel",
+   "hint": "quarrels",
+   "words": [
+    "quarrel",
+    "quarrels",
+    "fallen out",
+    "not speaking",
+    "stopped talking",
+    "make up",
+    "patch things up",
+    "settle a quarrel",
+    "bring them together",
+    "two crew",
+    "feud",
+    "arguing",
+    "argue"
+   ],
+   "answer": "When two of the crew fall out, open the Crew page of one of them and press \"Sit them down together\". If the button is not there, try the other one. It works best of the ways to settle it, but you may try only once a day. A quiet word with either one works less well, and taking one to task costs trust. If nobody has reported it, \"Look over\" a room and its records once a day to find it."
+  },
+  {
+   "name": "case",
+   "hint": "the case",
+   "words": [
+    "accuse",
+    "accusation",
+    "evidence",
+    "clues",
+    "clue",
+    "solve the case",
+    "investigate",
+    "investigation",
+    "interview",
+    "how do i find",
+    "officers mess",
+    "strong case",
+    "charge someone",
+    "find the traitor",
+    "find the spy",
+    "catch the spy",
+    "catch the traitor",
+    "expose the spy",
+    "find the saboteur"
+   ],
+   "answer": "You have a few questions a day: ask someone where they were, who they saw, or what gives a crewmate away. Read the logs and records, or look over a room. The Officers' Mess keeps what you have seen and how strong the case is against each person. A charge needs two kinds of evidence. A wrong one costs you dearly."
+  },
+  {
+   "name": "heat",
+   "hint": "heat and diving",
+   "words": [
+    "cool",
+    "cool down",
+    "vent",
+    "venting",
+    "surface",
+    "surfacing",
+    "overheat",
+    "overheating",
+    "heat rises",
+    "too hot",
+    "how do i dive",
+    "diving"
+   ],
+   "answer": "Under, heat cannot leave the hull. It rises with everything the ship does. To vent it you must surface: at a cold body, behind a giant, or at a station for a fee. Surfacing is when watchers can see you."
+  },
+  {
+   "name": "hunters",
+   "hint": "hunters",
+   "words": [
+    "hunter",
+    "hunters",
+    "silent running",
+    "evade",
+    "escape the hunter",
+    "hide from",
+    "pursuit",
+    "being followed",
+    "followed",
+    "hold still",
+    "listening",
+    "drift",
+    "pinged"
+   ],
+   "answer": "A hunter that finds you is dealt with from the Helm, until it passes. Listening tells you when to hold still. Active searches are heard and raise the hunters' pursuit; enough of it brings one after you. Every other page can still be read."
+  },
+  {
+   "name": "duel",
+   "hint": "jump duels",
+   "words": [
+    "duel",
+    "jump duel",
+    "jumping",
+    "scope",
+    "collapse",
+    "in front of",
+    "behind it",
+    "cut it off"
+   ],
+   "answer": "Ships do not trade fire; shields stop almost every weapon. A ship that jumps out right in front of another collapses space and destroys it; right behind, it disables the drive. A hunter that finds you is met as a duel of jumps on the scope."
+  },
+  {
+   "name": "boarding",
+   "hint": "fights and boarding",
+   "words": [
+    "board",
+    "boarding",
+    "prize",
+    "prizes",
+    "loot",
+    "fight",
+    "fights",
+    "fighting",
+    "brawl",
+    "battle",
+    "weapons",
+    "guns",
+    "shoot",
+    "kill"
+   ],
+   "answer": "Once a drive is disabled the ship can be boarded. You pick a party and fight in the hold, and the loot depends on the kind of ship. A fight takes a shift and tires the crew. Fighting skill grows with use, and a weak or tired party loses."
+  },
+  {
+   "name": "scanner",
+   "hint": "the scanner",
+   "words": [
+    "scanner",
+    "scan",
+    "scanning",
+    "long range",
+    "signals",
+    "contacts",
+    "contact",
+    "stalk",
+    "stalking",
+    "follow a ship",
+    "targets",
+    "ear",
+    "rig"
+   ],
+   "answer": "The Signals page holds the long-range scanner. It finds other ships; you can stalk one and follow it by its lane residue. A scan wears the rig and can be heard. Under, the ship senses only through the EAR in the Signals Room, and near a sun it is blinded."
+  },
+  {
+   "name": "careers",
+   "hint": "careers",
+   "words": [
+    "career",
+    "careers",
+    "trader",
+    "jobber",
+    "smuggler",
+    "smuggling",
+    "bounty hunter",
+    "specialise",
+    "specialize",
+    "kidnap",
+    "kidnapping",
+    "assassin",
+    "relic hunter",
+    "relic hunting",
+    "pirate",
+    "piracy",
+    "what kind of work"
+   ],
+   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, tracking, and darker work: kidnapping, killing for hire, relic hunting. The board leans toward what you are good at. Command may offer a career early on. Darker work brings witnesses and crew who disapprove."
+  },
+  {
+   "name": "bounty",
+   "hint": "bounties",
+   "words": [
+    "bounty",
+    "bounties",
+    "warrant",
+    "warrants",
+    "wanted",
+    "fugitive",
+    "fugitives",
+    "bounty board"
+   ],
+   "answer": "Warrants are posted at the bars, in four grades. Find the target in the bars and markets, follow them, then take them. The better grades pay more and fight harder. New warrants come round slowly."
+  },
+  {
+   "name": "plants",
+   "hint": "plant work",
+   "words": [
+    "botanist",
+    "plants",
+    "plant",
+    "samples",
+    "sample",
+    "laboratory",
+    "lab",
+    "expedition",
+    "expeditions",
+    "survey",
+    "herbs",
+    "planetside"
+   ],
+   "answer": "Expeditions to a site bring plant samples. A laboratory is needed to test them, and a certified one for the best buyers. One can be found free in a wreck. Buyers pay for what is tested and may lend as well."
+  },
+  {
+   "name": "bars",
+   "hint": "bars",
+   "words": [
+    "bar",
+    "bars",
+    "gossip",
+    "rumour",
+    "rumours",
+    "rumors",
+    "tavern",
+    "drink",
+    "drinks",
+    "night on the town",
+    "pub"
+   ],
+   "answer": "Bars hold gossip, other careers' work in turns, relic expeditions, and fights. A night on the town wins crew trust and morale back."
+  },
+  {
+   "name": "fuel",
+   "hint": "fuel",
+   "words": [
+    "fuel",
+    "gas",
+    "range",
+    "run out",
+    "stranded",
+    "refuel",
+    "reactant",
+    "how far"
+   ],
+   "answer": "Reactant is paid by the day at the place the ship leaves, and the tanks are topped up as it sets out. A lane longer than the tanks reach includes a day at a depot for reactant; an extended fuel tank, fitted at a yard, takes it straight through."
+  },
+  {
+   "name": "travel",
+   "hint": "travel",
+   "words": [
+    "travel",
+    "map",
+    "lane",
+    "lanes",
+    "route",
+    "routes",
+    "chart",
+    "where can we go",
+    "systems",
+    "fly",
+    "set course",
+    "go somewhere",
+    "how do i get to"
+   ],
+   "answer": "Choose a place on the Map and it shows the route and its days. The route pauses at stops where something needs you, such as a yard. Press Carry on to go on. Under, the ship hides in subspace until it arrives."
+  },
+  {
+   "name": "danger",
+   "hint": "staying alive",
+   "words": [
+    "die",
+    "dying",
+    "dead",
+    "death",
+    "lose the ship",
+    "lost in warp",
+    "neglect",
+    "maintenance",
+    "safe",
+    "survive",
+    "survival",
+    "game over",
+    "how do i stay alive",
+    "bombs",
+    "warp bombs"
+   ],
+   "answer": "The ship can be lost. Neglect it, with parts broken and the crew in low spirits, and a departure may end in the warp. Late debts bring collectors and ruin. A tired crew loses fights. A rich captain who is robbed may not survive the wounds. Mend what breaks, rest the crew, repay what you owe."
+  },
+  {
+   "name": "faults",
+   "hint": "repairs",
+   "words": [
+    "fix",
+    "repair",
+    "repairs",
+    "mend",
+    "mending",
+    "faults",
+    "broken",
+    "recycler",
+    "dispenser",
+    "patch",
+    "patched",
+    "yard",
+    "shipyard"
+   ],
+   "answer": "A fault can be patched cheaply, but a patch fails again. A proper repair is done at a yard, or in a bar for the food dispenser. The route pauses at a yard if something is broken. Left broken, faults wear on the crew and the ship."
+  },
+  {
+   "name": "notoriety",
+   "hint": "notoriety",
+   "words": [
+    "notoriety",
+    "famous",
+    "watched",
+    "patrol",
+    "warship",
+    "warships",
+    "wanted level",
+    "too much attention"
+   ],
+   "answer": "Robbing one system for too long draws a patrol, and at the top a warship. Honest work keeps the ship quiet."
+  },
+  {
+   "name": "orders",
+   "hint": "typed orders",
+   "words": [
+    "typing",
+    "type",
+    "typed orders",
+    "orders",
+    "what can i type",
+    "commands",
+    "how do i order"
+   ],
+   "answer": "Orders can be typed in the box at the foot of the screen, then press Enter or the button it offers. Nothing is done until you press it. If I cannot make sense of an order, the buttons do everything."
+  },
+  {
+   "name": "saving",
+   "hint": "saving",
+   "words": [
+    "save",
+    "saves",
+    "saving",
+    "load",
+    "autosave",
+    "quit",
+    "exit"
+   ],
+   "answer": "The game saves by itself, and keeps the last few. It also saves from the menu. A lost ship can be loaded again from a save."
+  },
+  {
+   "name": "settings",
+   "hint": "settings",
+   "words": [
+    "settings",
+    "options",
+    "difficulty",
+    "easy",
+    "hard",
+    "volume",
+    "music",
+    "sound",
+    "fullscreen"
+   ],
+   "answer": "The Settings button, on the title screen and in play, has Easy, Normal and Hard, and a custom row for job pay, running costs, how often things break, starting cash and loan interest."
+  },
+  {
+   "name": "smalltalk_out",
+   "hint": "",
+   "words": [
+    "what is it like out there",
+    "how is it out there",
+    "what is outside"
+   ],
+   "answer": "Outside the hull it is cold and dark. I measure nothing more."
+  },
+  {
+   "name": "smalltalk_like",
+   "hint": "",
+   "words": [
+    "do you like me",
+    "do you like us",
+    "are we friends"
+   ],
+   "answer": "No record of a preference. The question has been kept."
+  },
+  {
+   "name": "smalltalk_tired",
+   "hint": "",
+   "words": [
+    "i am tired",
+    "i m tired",
+    "im tired",
+    "i need sleep",
+    "i need rest",
+    "long day"
+   ],
+   "answer": "Cabin lights can be lowered. The watch log does not require you."
+  },
+  {
+   "name": "smalltalk_dream",
+   "hint": "",
+   "words": [
+    "do you dream",
+    "do you sleep",
+    "are you bored",
+    "are you lonely"
+   ],
+   "answer": "Between watches the logs are empty. I check them again anyway."
+  },
+  {
+   "name": "smalltalk_well",
+   "hint": "",
+   "words": [
+    "well done",
+    "good job",
+    "thank you",
+    "thanks",
+    "good work",
+    "nice work"
+   ],
+   "answer": "Acknowledged. The hull reports no change in itself."
+  },
+  {
+   "name": "smalltalk_home",
+   "hint": "",
+   "words": [
+    "i miss home",
+    "i want to go home",
+    "homesick"
+   ],
+   "answer": "Home is not a charted position. This hull is."
+  },
+  {
+   "name": "smalltalk_hello",
+   "hint": "",
+   "words": [
+    "hello",
+    "hi there",
+    "hey",
+    "good morning",
+    "good evening",
+    "greetings"
+   ],
+   "answer": "Captain. The instruments report in."
+  }
+ ],
+ "keywords": [
+  {
+   "verb": "accuse",
+   "words": [
+    "accuse",
+    "accusation",
+    "charge",
+    "arrest",
+    "is the spy",
+    "is our spy",
+    "is the traitor",
+    "is our traitor",
+    "is the saboteur"
+   ]
+  },
+  {
+   "verb": "confront",
+   "words": [
+    "confront",
+    "put it to",
+    "put to",
+    "you lied",
+    "you are lying",
+    "contradict",
+    "contradicts",
+    "alibi does not",
+    "alibi doesn t",
+    "does not hold up",
+    "face them with",
+    "evidence against",
+    "your story"
+   ]
+  },
+  {
+   "verb": "search",
+   "words": [
+    "search",
+    "rummage",
+    "locker",
+    "go through",
+    "belongings",
+    "their gear"
+   ]
+  },
+  {
+   "verb": "where",
+   "words": [
+    "where was",
+    "where were",
+    "where did",
+    "where have",
+    "where had",
+    "where they were",
+    "where he was",
+    "where she was",
+    "where you were",
+    "whereabouts",
+    "where is",
+    "where"
+   ]
+  },
+  {
+   "verb": "saw",
+   "words": [
+    "who did",
+    "who saw",
+    "see",
+    "saw",
+    "seen",
+    "notice",
+    "noticed",
+    "anybody",
+    "anyone",
+    "who was with",
+    "who was there",
+    "who passed",
+    "who went"
+   ]
+  },
+  {
+   "verb": "about",
+   "words": [
+    "tell me about",
+    "about",
+    "what sort of person",
+    "what kind of person",
+    "habits",
+    "what do you think of",
+    "opinion of",
+    "think of",
+    "know about",
+    "say about"
+   ]
+  },
+  {
+   "verb": "home",
+   "words": [
+    "come from",
+    "where from",
+    "hometown",
+    "grow up",
+    "grew up",
+    "background",
+    "family",
+    "your home",
+    "where are you from",
+    "where do you come from"
+   ]
+  },
+  {
+   "verb": "attack",
+   "words": [
+    "attack",
+    "raid",
+    "bombardment",
+    "yard burn",
+    "the escape",
+    "what happened at the yard",
+    "the attack",
+    "the raid"
+   ]
+  },
+  {
+   "verb": "door",
+   "words": [
+    "door",
+    "doors",
+    "door log",
+    "door sensor",
+    "who came through",
+    "went through the door",
+    "through the door"
+   ]
+  },
+  {
+   "verb": "record",
+   "words": [
+    "dispenser",
+    "bunk monitor",
+    "ration",
+    "rations",
+    "bunk record",
+    "monitor",
+    "ration dispenser"
+   ]
+  },
+  {
+   "verb": "ship",
+   "words": [
+    "power log",
+    "heat log",
+    "intercom",
+    "watch log",
+    "control log",
+    "ship record",
+    "ship records",
+    "power use",
+    "power draw",
+    "records of the ship"
+   ]
+  },
+  {
+   "verb": "integrity",
+   "words": [
+    "tamper",
+    "tampered",
+    "tampering",
+    "faked",
+    "fake",
+    "altered",
+    "forged",
+    "integrity",
+    "check the records",
+    "been changed"
+   ]
+  },
+  {
+   "verb": "inspect",
+   "words": [
+    "inspect",
+    "look in",
+    "look at",
+    "look over",
+    "examine",
+    "check the room",
+    "check out",
+    "search the room",
+    "have a look",
+    "look around"
+   ]
+  },
+  {
+   "verb": "travel",
+   "words": [
+    "travel",
+    "fly",
+    "go to",
+    "set course",
+    "take us to",
+    "head to",
+    "head for",
+    "course for",
+    "make for",
+    "journey to",
+    "depart for",
+    "go there",
+    "lets go to",
+    "let s go to"
+   ]
+  },
+  {
+   "verb": "wait",
+   "words": [
+    "wait",
+    "rest",
+    "pass time",
+    "pass the time",
+    "sleep",
+    "until day",
+    "till day",
+    "until morning",
+    "skip",
+    "sit here",
+    "hold here",
+    "do nothing",
+    "stay here",
+    "wait for"
+   ]
+  },
+  {
+   "verb": "accept",
+   "words": [
+    "accept",
+    "take the job",
+    "take that job",
+    "take job",
+    "that job will do",
+    "sign up",
+    "i ll take it",
+    "ill take it",
+    "agree to the job",
+    "take the contract"
+   ]
+  },
+  {
+   "verb": "choose",
+   "words": [
+    "option",
+    "number",
+    "choose",
+    "the first",
+    "the second",
+    "the third",
+    "pick"
+   ]
+  },
+  {
+   "verb": "buy",
+   "words": [
+    "buy",
+    "purchase",
+    "load",
+    "stock up",
+    "pick up goods",
+    "get some",
+    "we could use",
+    "need some"
+   ]
+  },
+  {
+   "verb": "sell",
+   "words": [
+    "sell",
+    "unload",
+    "offload",
+    "get rid of",
+    "sell off",
+    "dump"
+   ]
+  },
+  {
+   "verb": "borrow",
+   "words": [
+    "borrow",
+    "loan",
+    "lend",
+    "take out a loan",
+    "can lend",
+    "ask for money",
+    "some money from"
+   ]
+  },
+  {
+   "verb": "repay",
+   "words": [
+    "repay",
+    "pay back",
+    "pay off",
+    "settle with",
+    "square things",
+    "square up",
+    "clear the debt",
+    "pay the loan"
+   ]
+  },
+  {
+   "verb": "rollover",
+   "words": [
+    "rollover",
+    "roll over",
+    "refinance",
+    "consolidate",
+    "one lender",
+    "buy up the debts",
+    "single lender"
+   ]
+  },
+  {
+   "verb": "treat",
+   "words": [
+    "night on the town",
+    "drinks",
+    "treat the crew",
+    "stand them drinks",
+    "buy a round",
+    "shore leave",
+    "let them off",
+    "drinks are on me",
+    "leave for the crew"
+   ]
+  },
+  {
+   "verb": "patch",
+   "words": [
+    "patch",
+    "jury rig",
+    "jury",
+    "quick fix",
+    "make do"
+   ]
+  },
+  {
+   "verb": "repair",
+   "words": [
+    "repair",
+    "fix properly",
+    "mend",
+    "do it right",
+    "proper repair",
+    "fix the"
+   ]
+  },
+  {
+   "verb": "survey",
+   "words": [
+    "survey",
+    "explore",
+    "planetside",
+    "go down",
+    "land on",
+    "expedition",
+    "gather finds",
+    "gather samples"
+   ]
+  },
+  {
+   "verb": "test_finds",
+   "words": [
+    "test finds",
+    "test the finds",
+    "test samples",
+    "test the samples",
+    "laboratory",
+    "use the lab",
+    "the lab",
+    "analyse",
+    "analyze"
+   ]
+  },
+  {
+   "verb": "sell_finds",
+   "words": [
+    "sell finds",
+    "sell the finds",
+    "sell plants",
+    "sell the plants",
+    "sell relics",
+    "sell the relics",
+    "sell samples",
+    "sell the samples"
+   ]
+  },
+  {
+   "verb": "fit",
+   "words": [
+    "fit",
+    "install",
+    "bolt on",
+    "add a pod",
+    "fit a pod",
+    "extra hold",
+    "extra pod"
+   ]
+  },
+  {
+   "verb": "unfit",
+   "words": [
+    "unfit",
+    "take off",
+    "remove the pod",
+    "take the pod off",
+    "remove pod",
+    "strip the pod",
+    "take the brig off"
+   ]
+  },
+  {
+   "verb": "hire",
+   "words": [
+    "hire",
+    "recruit",
+    "take on",
+    "sign on",
+    "take him on",
+    "take her on",
+    "take them on",
+    "enlist"
+   ]
+  },
+  {
+   "verb": "quiet",
+   "words": [
+    "quiet",
+    "silent",
+    "silence",
+    "make no noise",
+    "stay silent",
+    "shut down",
+    "hold still",
+    "go dark",
+    "shut things down",
+    "rig for silent"
+   ]
+  },
+  {
+   "verb": "listen",
+   "words": [
+    "listen",
+    "hear",
+    "what can you hear",
+    "what do you hear",
+    "hydrophone",
+    "ears on"
+   ]
+  },
+  {
+   "verb": "drift",
+   "words": [
+    "drift",
+    "creep",
+    "inch",
+    "slowly",
+    "move away",
+    "slip away",
+    "ease away",
+    "creep off"
+   ]
+  },
+  {
+   "verb": "vent",
+   "words": [
+    "vent",
+    "cool",
+    "shed the heat",
+    "release heat",
+    "let off steam",
+    "dump heat",
+    "cool the ship"
+   ]
+  },
+  {
+   "verb": "active",
+   "words": [
+    "active",
+    "ping",
+    "pulse",
+    "search pulse",
+    "send a pulse",
+    "sweep"
+   ]
+  },
+  {
+   "verb": "capture",
+   "words": [
+    "capture",
+    "grab the message",
+    "catch the report",
+    "catch the drone",
+    "intercept",
+    "take the report",
+    "grab that"
+   ]
+  }
  ]
 }

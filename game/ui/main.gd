@@ -449,12 +449,14 @@ func say(line: String) -> void:
 	var reply: Variant = await model.ask(Reader.prompt(game, line))
 	if mine != _asked:
 		return
+	var word := "none"
 	if reply == null:
 		model.warm(Reader.practice(game))       # so the next try finds it loaded
-		message = "No answer from the language model. The buttons do everything; you can also try again in a moment."
-	else:
+		word = Reader.guess(game, line)         # and meanwhile the order is read by its key words
+		message = "I can't make an order of that, and the language model did not answer. Try other words, or use the buttons." if word == "none" else ""
+	if reply != null or word != "none":
 		var seen := {"tab": tab, "person": person_pick, "room": room_pick, "watch": watch_pick}
-		var word: String = Reader.verb(game, str(reply))
+		word = Reader.verb(game, str(reply)) if reply != null else word
 		proposals = Reader.actions(game, word, line, seen)
 		if proposals.is_empty() and word == "accuse":
 			message = "No such charge can be brought yet: see the Officers' Mess."

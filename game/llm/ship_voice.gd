@@ -126,6 +126,9 @@ static func written(game, said: String) -> String:
 	var told := cold(game, line)
 	if told != "":
 		return told
+	var tip := advice(game, line)
+	if not tip.is_empty() and game.data.ship_voice.cues.any(func(w): return Reader._has(line, w)):    # "how do I ...": a way to play
+		return tip.answer
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)
@@ -144,7 +147,23 @@ static func written(game, said: String) -> String:
 	for topic in topics:
 		if topic.words.any(func(w): return Reader._has(line, w)):
 			return _text(game, topic.name)
-	return ""
+	return tip.get("answer", "")
+
+
+# The piece of advice the line is most about, from the words in data/ship_voice.json "advice": the more and the longer the
+# phrases found, the better. Empty if nothing in it is a word of any.
+static func advice(game, line: String) -> Dictionary:
+	var best := {}
+	var top := 0
+	for entry in game.data.ship_voice.advice:
+		var score := 0
+		for w in entry.words:
+			if Reader._has(line, w):
+				score += Reader.plain(w).split(" ", false).size()
+		if score > top:
+			top = score
+			best = entry
+	return best
 
 
 # General questions the ship can answer from its own records, in code: the powers (a line each from the encyclopedia), and how the ship is.

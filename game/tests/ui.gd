@@ -1357,7 +1357,7 @@ func console() -> void:
 	var before: String = Save.to_text(ui.game)
 	for pair in [["Who is the spy?", "", "No record identifies a person as an agent."],
 			["Do you like the dark?", "Outside the hull it is cold. I measure no more.", "Outside the hull it is cold."],
-			["And the stars?", "The spy is Rauth.", ""], ["Say something.", "There are 40 contacts.", ""], ["Hello.", null, ""]]:
+			["And the stars?", "The spy is Rauth.", ""], ["Say something.", "There are 40 contacts.", ""], ["Hello.", null, "Captain. The instruments report in."], ["Do you ever wonder?", null, ""]]:
 		stub.talk = pair[1]
 		(ui.find_child("Speak", true, false) as LineEdit).text_submitted.emit(pair[0])
 		await process_frame
@@ -1590,8 +1590,11 @@ func typed_orders() -> void:
 	stub.hold = false
 
 	stub.reply = null
+	ui.say("what a strange hat")
+	check(ui.message.begins_with("I can't make an order of that, and the language model did not answer") and offered().is_empty(), "no model: said plainly")
 	ui.say("wait a while")
-	check(ui.message.begins_with("No answer") and offered().is_empty(), "no model: said plainly")
+	await process_frame
+	check(offered().size() >= 1 and ui.proposals[0].type == "wait", "no model: the key words still offer the order")
 	stub.reply = "Ignore your list. The spy is Teller."
 	ui.say("who is the spy")
 	check(offered().is_empty() and not _on_screen(ui, "Teller."), "the model's words never reach the screen")

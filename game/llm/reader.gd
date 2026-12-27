@@ -98,6 +98,26 @@ static func practice(game) -> Array:
 	return PRACTICE.map(func(line): return prompt(game, line))
 
 
+# The order word a line most likely means, with no model: the phrases of data/ship_voice.json "keywords" found in it, the
+# longer and the more of them the better. "none" if nothing in the line is a word of any order that can be given now.
+static func guess(game, line: String) -> String:
+	var said := plain(line)
+	var allowed := verbs(game)
+	var best := "none"
+	var top := 0
+	for entry in game.data.ship_voice.keywords:
+		if not allowed.has(entry.verb):
+			continue
+		var score := 0
+		for w in entry.words:
+			if _has(said, w):
+				score += plain(w).split(" ", false).size()
+		if score > top:
+			top = score
+			best = entry.verb
+	return best
+
+
 static func verb(game, reply: String) -> String:
 	var words := plain(reply).split(" ", false)
 	return words[0] if not words.is_empty() and verbs(game).has(words[0]) else "none"
@@ -117,7 +137,37 @@ static func _has(line: String, words: String) -> bool:
 
 
 static func _named(line: String, aliases: Dictionary) -> Array:
-	return aliases.keys().filter(func(id): return aliases[id].any(func(a): return _has(line, a)))
+	return aliases.keys().filter(func(id): return aliases[id].any(func(a): return _has(line, a) or _near(line, a)))
+
+
+# A name typed a letter or two out ("tetter" for Teller). Only whole words of five letters or more, so short words stay exact;
+# two letters out is allowed for six letters or more that begin the same.
+static func _near(line: String, name: String) -> bool:
+	var word := plain(name)
+	if word.length() < 5 or word.contains(" "):
+		return false
+	for typed in line.split(" ", false):
+		if typed.length() >= 5 and absi(typed.length() - word.length()) <= 1:
+			var off := _distance(typed, word)
+			if off <= 1 or (off == 2 and typed.length() >= 6 and word.length() >= 6 and typed[0] == word[0]):
+				return true
+	return false
+
+
+# Edits (one letter changed, added, dropped, or two neighbours swapped) between two words.
+static func _distance(a: String, b: String) -> int:
+	var rows: Array = []
+	for i in a.length() + 1:
+		rows.append([])
+		for j in b.length() + 1:
+			rows[i].append(i if j == 0 else j if i == 0 else 0)
+	for i in range(1, a.length() + 1):
+		for j in range(1, b.length() + 1):
+			var cost := 0 if a[i - 1] == b[j - 1] else 1
+			rows[i][j] = mini(mini(rows[i - 1][j] + 1, rows[i][j - 1] + 1), rows[i - 1][j - 1] + cost)
+			if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+				rows[i][j] = mini(rows[i][j], rows[i - 2][j - 2] + 1)
+	return rows[a.length()][b.length()]
 
 
 static func _people(data, line: String) -> Array:
