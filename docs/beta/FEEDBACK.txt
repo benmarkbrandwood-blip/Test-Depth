@@ -13,6 +13,7 @@ WHAT WE MOST WANT TO KNOW
 8. Anything you would change, add or take out?
 
 IF SOMETHING WENT WRONG
+- Press "Report a fault" (the bottom bar, or the Help tab). It writes one file and tells you where it is. Send us that file: it has the game version, what was on your screen, and your game, so we can see what you saw.
 - Say what you clicked just before, and which day the game said it was.
 - The game's save files are in the folder named in PLAYING.txt. If you are happy to, send us the newest file there (they are small text files).
   They hold only your game: no names, no account, nothing about your computer.

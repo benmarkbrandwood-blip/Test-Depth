@@ -8,6 +8,7 @@ const Game = preload("res://core/game.gd")
 const Pace = preload("res://ui/pace.gd")
 const Save = preload("res://core/save.gd")
 const Losses = preload("res://core/losses.gd")
+const Report = preload("res://core/report.gd")
 const Words = preload("words.gd")
 const Comms = preload("res://core/comms.gd")
 const Moons = preload("res://core/moons.gd")
@@ -571,6 +572,43 @@ func _note_play(what: String) -> void:
 	if file != null:
 		file.seek_end()
 		file.store_line("%s game %d day %d %s" % [Time.get_datetime_string_from_system(false, true), game.game_seed, game.day(), what])
+
+
+# The screen as the player sees it, in words: the tab, each visible line of text, and each visible button (greyed ones marked).
+func screen_text() -> String:
+	var lines: Array = ["tab: %s   card: %s %s   leaving: '%s'   route: %s" % [tab, card, card_kind, leaving, str(route)]]
+	for node in find_children("*", "", true, false):
+		if not (node is Control) or not node.is_visible_in_tree():
+			continue
+		if node is Button:
+			if node.text != "":
+				lines.append("[button%s] %s" % [" GREYED" if node.disabled else "", node.text])
+		elif node is RichTextLabel or node is Label:
+			var said: String = node.get_parsed_text() if node is RichTextLabel else node.text
+			if said.strip_edges() != "":
+				lines.append(said)
+	return "\n".join(lines)
+
+
+# Writes the report a tester can send; returns the path (or "" if it could not be written).
+func report_fault() -> String:
+	var tail: Array = []
+	var log_path := save_dir.path_join("playtest.log")
+	if FileAccess.file_exists(log_path):
+		var rows: PackedStringArray = FileAccess.get_file_as_string(log_path).split("\n")
+		tail = Array(rows.slice(maxi(0, rows.size() - 201)))
+	var dir := save_dir.path_join("reports")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var path := dir.path_join("report-%s.txt" % Time.get_datetime_string_from_system(false, true).replace(":", "").replace("-", "").replace(" ", "-"))
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		message = "The report could not be written."
+		return ""
+	file.store_string(Report.text(game, screen_text(), tail))
+	file.close()
+	message = "Report saved. Please send us this file: %s" % ProjectSettings.globalize_path(path)
+	refresh()
+	return path
 
 
 # Open the map on the place's system, with the place picked.

@@ -619,6 +619,7 @@ static func bottom_bar(ui, box: Node) -> void:
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
+	_button(row, "Report a fault", ui.report_fault).name = "Report"
 	_button(row, "Main menu", func():
 		ui.game = null
 		ui.message = "Choose a new game or load a saved one."
@@ -695,17 +696,30 @@ static func _signals(ui, page: Node) -> void:
 		_chip(ui, row, Words.action(game, {"type": "stalk"}), {"type": "stalk"})
 
 
+# A trip in progress with nothing else to do: say so, and offer the way on (the same as Wait until arrival).
+static func _journey(ui, page: Node) -> void:
+	var game = ui.game
+	if game.voyage.is_empty() or not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty() and game.deciding.is_empty()) or game.vacancy != "" or Verdict.asking(game) or game.at != "":
+		return
+	var left: int = game.voyage.arrive - game.watch
+	if left <= 0:
+		return
+	_text(page, "The journey goes on: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
+	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
+
+
 static func _busy(ui, page: Node) -> bool:
 	if ui.game.at != "":
 		_text(page, "The ship is at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
 	elif not ui.game.deciding.is_empty():
 		_text(page, "Settle the choice on the Dock page first.")
 	elif not ui.game.voyage.is_empty() and ui.game.voyage.get("dark", 0) == 1:
-		_text(page, "The ship is running silent in subspace, hidden until it arrives. Choose \"Wait until arrival\" in the bar below; the pages open once it has docked.")
+		_text(page, "The ship is running silent in subspace, hidden until it arrives. Choose \"Continue the journey\" or \"Wait until arrival\"; the pages open once it has docked.")
 	elif not ui.game.voyage.is_empty():
 		_text(page, "Not possible until the ship has docked and you are on your feet.")
 	else:
 		return false
+	_journey(ui, page)
 	return true
 
 
@@ -1232,6 +1246,10 @@ static func _vacancy(ui, page: Node) -> void:
 static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
+	if game.dive.is_empty():          # not under: nothing to order here
+		_text(page, "No hunter is overhead. Nothing to do at the helm.")
+		_journey(ui, page)
+		return
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
 	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"), 220)      # the ship going under, or venting heat while under
 	var post: String = Dive.on_array(game)
@@ -2922,6 +2940,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "How to play", true)
 	_button(_row(page), "Read your orders again", func(): ui.look_at("intro", true))
 	_button(_row(page), "Open the player guide (with pictures)", ui.look_at.bind("guide", true)).name = "GuideFromHelp"
+	_button(_row(page), "Report a fault (saves one file to send us)", ui.report_fault).name = "ReportFromHelp"
 	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away. Once they are off the ship, that chapter closes and trade goes on.")
 	_text(page, "The case", true)
 	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")

@@ -115,6 +115,7 @@ func _init() -> void:
 		test_peril()
 		test_bombs()
 		test_troubles()
+		test_report()
 		test_doom()
 		test_radar()
 		test_waking()
@@ -3546,6 +3547,22 @@ func test_troubles() -> void:
 		check(hun.dive.is_empty() and hun.cash < cash2, "turning to hunt settles what is wrong aboard")
 	else:
 		check(true, "(no hunt offered here)")
+
+
+# G58: the fault report holds what a developer needs, and its save loads.
+func test_report() -> void:
+	var Report = load("res://core/report.gd")
+	var game = fresh(33)
+	game.apply({"type": "wait", "watches": 2})
+	var text: String = Report.text(game, "tab: Dock\n[button GREYED] Wait one watch", ["line one", "line two"])
+	check(text.contains("TEST DEPTH FAULT REPORT") and text.contains("version: " + Report.version()), "the report names the build")
+	check(text.contains("[button GREYED] Wait one watch") and text.contains("line two"), "and the screen and the log")
+	var saved: String = Report.save_of(text)
+	var back = Save.from_text(saved, data)
+	check(back.game != null and back.game.watch == game.watch and back.game.history.size() == game.history.size(), "and the save in it loads, with every action: %s" % str(back.get("error", "")))
+	check(Report.text(null, "x", []).contains("no game was running"), "a report can be made with no game")
+	var root := FileAccess.get_file_as_string("res://../VERSION").strip_edges()
+	check(root == "" or Report.version() == root, "data/build.json agrees with VERSION: %s and %s" % [Report.version(), root])
 
 
 func test_doom() -> void:

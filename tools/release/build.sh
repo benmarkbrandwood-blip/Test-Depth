@@ -12,6 +12,7 @@ OUT="$ROOT/dist"
 want="${1:-all}"
 mkdir -p "$OUT"
 cd "$ROOT/game"
+printf '{\n "version": "%s"\n}\n' "$VERSION" > data/build.json      # the version the fault report names
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 
 readme() {   # readme PLATFORM  -> the short note put beside the game

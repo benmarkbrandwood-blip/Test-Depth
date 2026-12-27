@@ -1165,6 +1165,31 @@ func trouble_page() -> void:
 	ui.refresh()
 
 
+# G58: a trip in progress says how to go on, and the report button writes a file.
+func journey_page() -> void:
+	ui.start(6)
+	ui.intro = false
+	ui.story = -1
+	var g = ui.game
+	g.apply({"type": "travel", "to": "greenreach"})
+	ui.look_at("leaving", "")
+	for tab in ["Dock", "Helm"]:
+		ui.look_at("tab", tab)
+		await process_frame
+		check(ui.find_child("ContinueJourney", true, false) != null and _on_screen(ui, "The journey goes on"), "%s: a trip in progress says how to go on" % tab)
+	ui.look_at("tab", "Dock")
+	await process_frame
+	ui.find_child("ContinueJourney", true, false).pressed.emit()
+	await process_frame
+	check(ui.game.voyage.is_empty() and ui.game.port == "greenreach", "Continue the journey brings the ship in")
+	var path: String = ui.report_fault()
+	check(path != "" and FileAccess.file_exists(path), "the report button writes a file")
+	var body := FileAccess.get_file_as_string(path)
+	check(body.contains("what the player saw") and body.contains("[button] Wait one watch") and body.contains("tab: "), "with the screen as it was")
+	check(ui.find_child("Report", true, false) != null, "the report button is in the bar")
+	DirAccess.remove_absolute(path)
+
+
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
@@ -2075,6 +2100,7 @@ func _run() -> void:
 	await guide_page()
 	await two_jobs_page()
 	await trouble_page()
+	await journey_page()
 	await console()
 	await dock_hand_over()
 	await job_hints()

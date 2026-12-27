@@ -193,7 +193,8 @@
    "title": "If you are stuck",
    "paragraphs": [
     "Read the Help tab: it is the short version of all this. Ask the ship on the Console: \"how do I ...\". Check the Log for what happened. Keep your debts paid and the ship mended, and let the crew rest: most losses come from neglect, tired crews and late debts.",
-    "The game saves by itself. If a run goes badly, load a save or one of the automatic ones and try another way."
+    "The game saves by itself. If a run goes badly, load a save or one of the automatic ones and try another way.",
+    "If something goes wrong, press Report a fault (beside Guide in the bottom bar, and on the Help tab). It saves one text file with the game's version, what was on the screen, the last of the game's log and the saved game, and tells you where the file is. Send us that file."
    ],
    "picture": "",
    "caption": ""
