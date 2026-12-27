@@ -35,7 +35,7 @@
     "The bars, the markets and the docks also hold work: bounties, plant expeditions, and other things for other careers. If the Jobs tab is thin, look there."
    ],
    "picture": "jobs",
-   "caption": "The Jobs tab: what, where, how much, and by when."
+   "caption": "The Dock page with a job in hand: the others show why they cannot be taken yet."
   },
   {
    "id": "map",
@@ -47,7 +47,7 @@
     "While the ship is travelling, you can wait on the Dock page. Coming in on the quiet is a different button: Run silent to a place appears only when there is a reason to arrive unseen, such as a market closed to you or goods an inspector would take."
    ],
    "picture": "map",
-   "caption": "The system map, with a place chosen and Set course ready."
+   "caption": "The Map with a place chosen: Set course, and the jobs here that go there."
   },
   {
    "id": "market",

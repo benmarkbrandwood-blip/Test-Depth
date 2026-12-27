@@ -79,14 +79,17 @@ func _run() -> void:
 	_fresh(6)
 	ui.look_at("tab", "Dock")
 	await snap("screen")
+	ui.look_at("tab", "Map")
+	ui.look_at("port_pick", "greenreach")
+	await scroll_to(420)
+	await snap("map")
+	ui.look_at("tab", "Dock")
+	ui.act({"type": "accept", "job": "j01"})
 	await hold()
 	var page := ui.find_child("Page", true, false) as ScrollContainer
 	if page != null:
 		page.scroll_vertical = 150
 	await snap("jobs")
-	ui.look_at("tab", "Map")
-	ui.look_at("port_pick", "rafe")
-	await snap("map")
 	ui.look_at("tab", "Market")
 	await snap("market")
 	ui.look_at("tab", "Money")
