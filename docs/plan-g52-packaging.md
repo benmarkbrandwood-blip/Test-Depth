@@ -33,7 +33,7 @@ Goal: Test Depth installable on Windows, Linux and macOS, and a first group of o
    one channel per system (`linux`, `windows`, `mac`), so testers are told of updates. Alternative: a private cloud folder and a link. Do not
    upload anything with the operator's own name in the file properties.
 2. **Who:** 10 to 20 people, not family only: a few who like text adventures and strategy games, a few who have never played one (the new-player check,
-   `docs/final_todo.md` FT15), at least one on each system.
+   `docs/final_todo.md` FT15), at least one on each of Windows and Linux (the Mac build is for family only).
 3. **What to ask them to do:** play at least an hour; try the first days (the spy case), then a loan, a hunter, a fight; say where they got lost or
    bored; report anything broken. Questions in `docs/beta/FEEDBACK.txt`. Spoilers are fine in their notes.
 4. **Where to ask:** friends and colleagues first; then the Godot, text-adventure and strategy forums or Discord servers that allow asking for
@@ -48,7 +48,7 @@ Goal: Test Depth installable on Windows, Linux and macOS, and a first group of o
 > You command an experimental ship that must hide from hunters and surface to vent heat. Someone aboard is a spy. Take jobs, trade, run silent, board
 > ships, and slowly find out what the war is really for. It plays with buttons and a map; optionally, you can type orders to a local language
 > model on your own computer (nothing is sent anywhere).
-> Early build for Windows, macOS and Linux. About 300 to 330 MB. It is not signed yet, so Windows and macOS will warn you: instructions come in the pack.
+> Early build for Windows and Linux. About 300 to 380 MB. The Windows version is not signed yet, so Windows will warn you: instructions come in the pack.
 > I need people to play at least an hour and tell me where they got stuck, bored or annoyed, and anything broken. A short list of questions comes with the game.
 > Reply here or send a message and I will send the link.
 
@@ -56,3 +56,12 @@ Goal: Test Depth installable on Windows, Linux and macOS, and a first group of o
 - [x] Templates installed (2026-12-27); all three exports succeed (`tools/release/build.sh`, 20 seconds each, about 300 to 330 MB packed); the Linux build starts headless without errors (`tools/release/smoke.sh`: SMOKE OK) and its pack holds the data, legal files and clips.
 - [ ] The operator has played the Linux pack from an unpacked folder.
 - [ ] A tester each on Windows and macOS has started it.
+
+
+## Decision (operator, 2026-12-27): no public Mac release
+The Mac build costs too much to sign and notarize (Apple Developer account, US $99 a year, and a Mac to do it on), so it is **not** offered publicly.
+The preset and build stay (`tools/release/build.sh macos`) so family can play it. The preset now signs ad hoc (`codesign/codesign=1`): Godot's own
+docs say fully unsigned arm64 code is refused on Apple Silicon, and an ad-hoc signature fixes that, though it is still not notarized, so the
+first start needs **System Settings > Privacy & Security > Open Anyway** (`docs/beta/PLAYING-macos.txt`; the older right-click Open
+may not work on recent macOS). Windows and Linux are the public releases. The call for testers and the itch page therefore name only Windows and Linux.
+See `docs/plan-itch-page.md` for the page and the upload plan, and `docs/tuning-deaths.md` for the settings to change if testers die too easily.

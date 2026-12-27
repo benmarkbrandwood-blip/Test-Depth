@@ -67,13 +67,29 @@ fakes the story stage (`stage=N`; 0 is before the Waking, 2 is after the passeng
 | Botanist, stage 2 / 5 | 37 / 37 | 3.4 / 5.2 | 0 / 2.6 | 3.8 / 15.4 | 3.4 / 7.8 | 0.1 / 0.5 |
 | Random, stage 5 | 37 | 4.0 | 0.9 | 7.9 | 5.0 | 0.7 |
 
-- **How often:** from the Waking on, about 6 hunters per 120 days at stage 2 and about 10 hunters plus 5 warships late, with 25 to 29 bombs. Nearly every dive ends with the
-  ship forced up ("found" 12 to 16 per game): the bombs close the hole before the dive ends, so the duel is the normal late-game event.
-- **How many die of it directly:** few. Of the games that ended at stage 5, only about one in ten had a hunter, warship or bomb in
-  its last fourteen events (swallowed 2, warp losses 13, lenders 1), and a duel is lost less than once a game.
-  What hunters add is **more dives and duels**, and every one of those is a jump made in the ship as it is kept: a neglected ship
-  is lost in warp more often (jobber lost in warp 6 at stage 0, 13 at stage 2, 16 at stage 5 of 40) and a tired crew after a duel
-  fight meets the next brawl worse. So the hunters mostly kill the player who was already neglecting the ship.
+- **Correction (same day):** the first version of this table labelled every dive as "found", and it counted deaths by looking at the
+  last 14 events, which any fight line could push a hunter out of. The bot now records, for each ending, what was going on when the
+  last order was given (`endctx:<outcome>:<dive|hunt|duel|raid|fight|travel|other>`) and counts dives by outcome (`dive_over.<outcome>`).
+  Re-run on the same seeds (40 games per row, 120 days):
+
+| Row | Ended | Dives forced up into a duel per game | Ended in a duel | Ended in a raid | Lost in warp on a departure | Hunters per game |
+|---|---|---|---|---|---|---|
+| Jobber s0 / s2 / s5 | 6 / 16 / 19 | 0 / 3.5 / 14.7 | 0 / 0 / 3 | 0 / 0 / 0 | 6 / 13 / 13 | 1.0 / 6.1 / 9.7 |
+| Trader s0 / s2 / s5 | 8 / 17 / 20 | 0 / 3.7 / 15.8 | 0 / 2 / 5 | 0 | 7 / 14 / 11 | 1.0 / 6.3 / 10.7 |
+| Killing for hire s2 / s5 | 16 / 20 | 2.8 / 12.6 | 0 / 0 | 0 | 1 / 0 | 4.8 / 8.2 |
+| Bounty s2 / s5 | 9 / 8 | 2.8 / 12.2 | 0 / 0 | 0 / 1 | 1 / 0 | 5.2 / 9.3 |
+| Tracking s5 | 12 | 14.3 | 1 | 0 | 0 | 9.3 |
+| Botanist s2 / s5 | 37 / 37 | 1.8 / 7.8 | 2 / 1 | 0 | 15 / 9 | 3.4 / 5.2 |
+| Random s5 | 37 | 5.0 | 8 | 1 | 10 | 4.0 |
+
+- **How often (supported):** at stage 2 about 6 hunters per game and 2 to 4 dives that end with the ship forced up into a duel; at stage 5
+  about 10 hunters plus 5 warships, 25 to 29 bombs and 13 to 16 forced-up duels per game for the jobber, trader, tracker and bounty bots.
+- **How many die in a duel (supported):** at stage 5, 18 of 153 ended games (12 percent), which is 18 of 280 games (about 1 in 15), ended
+  in a duel: 11 "vanished", 5 "trapped" and 2 "swallowed" (a worn ship failing its own jump or being swallowed). Most of those
+  are in the random and trader bots, which neglect the ship. A well-kept ship (the tracking and bounty bots) was almost never lost in a duel.
+- **The rest:** most endings come from neglect on an ordinary departure (lost in warp) and from tired crews in a fight (surrounded). Hunters
+  add dives and duels, and each one is a jump, so they raise those deaths a little, but they are not the main killer.
+- **If it is too much:** see `docs/tuning-deaths.md` (`radar.percent` first).
 - **Honest limit:** the stage is faked, so the bots still do their usual work; a person who is also working the plot will be
   short of time, cash and crew as well.
 - **If it is too much:** `radar.percent` in `data/peril.json` (late 45 percent per run) is the knob; 24 at stage 5 would halve it.

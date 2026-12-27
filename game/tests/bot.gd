@@ -10,6 +10,7 @@ const Tracking = preload("res://core/tracking.gd")
 
 
 var style := "trader"
+var last_ctx := ""       # what was going on when the last action was given: dive, hunt, duel, raid, fight, travel, other
 var recent: Array = []   # the last event kinds of the game being played, to say how it ended
 var heed := true         # heed=0: the crew's warnings about the state of the ship are ignored
 var duo: Array = []      # duo=kidnapper+bounty: takes the first line, then turns between the two kinds of work
@@ -150,6 +151,7 @@ func play_one(s: int) -> Dictionary:
 		var action: Dictionary = choose(game, legal, pick)
 		if action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter"]:
 			duel_turns += 1
+		last_ctx = "dive" if not game.dive.is_empty() else ("hunt" if not game.hunt.is_empty() else ("duel" if not game.duel.is_empty() else ("raid" if not game.fight.is_empty() and game.fight.get("why", "") in ["prize", "raid", "boarding"] else ("fight" if not game.fight.is_empty() else ("travel" if action.get("type") == "travel" else "other")))))
 		var why: String = game.apply(action)
 		if why != "":
 			note("refused", s, "%s -> %s" % [JSON.stringify(action), why])
@@ -167,6 +169,9 @@ func play_one(s: int) -> Dictionary:
 			if recent.size() > 14:
 				recent.pop_front()
 			kinds[e.kind] = kinds.get(e.kind, 0) + 1
+			if e.kind == "dive_over":
+				var tag := "dive_over." + str(e.outcome) + (".duel" if e.get("duel", false) else "")
+				kinds[tag] = kinds.get(tag, 0) + 1
 			for key in ["amount", "cost", "fine", "got"]:
 				if e.has(key) and e[key] is int:
 					flow[e.kind + "." + key] = flow.get(e.kind + "." + key, 0) + e[key]
@@ -206,7 +211,8 @@ func play_one(s: int) -> Dictionary:
 		debt += d.owed
 	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
 	if game.ending.get("outcome", "") in ["killed", "fell", "impounded", "vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds", "surrounded"]:
-		note("end:" + game.ending.outcome, s, "%s | day %d cash %d debts %s career %s port %s neglect %d morale %d broken %s" % [" ".join(recent.filter(func(k): return k in ["hunter", "patrol", "raider", "warp_bomb", "hunter_lingers", "dive_over", "duel_lost", "duel_boarded", "raiders_board", "fight_start", "fight_end", "duel_destroyed", "duel_crippled", "ended", "thrown"])), game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port, game.matters.get("peril", {}).get("neglect", 0), game.morale, str(Faults.broken_ids(game))])
+		note("endctx:" + game.ending.outcome + ":" + last_ctx, s, "")
+		note("end:" + game.ending.outcome, s, "ctx=%s | %s | day %d cash %d debts %s career %s port %s neglect %d morale %d broken %s" % [last_ctx, " ".join(recent.filter(func(k): return k in ["hunter", "patrol", "raider", "warp_bomb", "hunter_lingers", "dive_over", "duel_lost", "duel_boarded", "raiders_board", "fight_start", "fight_end", "duel_destroyed", "duel_crippled", "ended", "thrown"])), game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port, game.matters.get("peril", {}).get("neglect", 0), game.morale, str(Faults.broken_ids(game))])
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
