@@ -161,7 +161,8 @@
    "paragraphs": [
     "A hunter may find the ship. The Helm tab then opens, and you give an order each turn until the hunter has passed or finds you. The ship is under: hidden in subspace, while part of it listens. The red line shows the turn, and two meters: Search (how close the hunter is to finding you) and Heat.",
     "Each order is shown with its risk (Safe, Risky or Dangerous) and what it adds to Search and Heat. Run quiet is the careful order. Listen is a little louder, but tells you when the sweep passes. Drift away moves you off, but heat rises. Vent heat cools the ship but makes the most noise. Near a sun the array is blinded, and an Active search, which finds the hunter for certain, is the only way to see: but it is heard. A crew member is on the array each turn, and a sweep passes every few turns.",
-    "Keep both meters below their tops until the turns run out. If either reaches its top, the hunter finds you, and you are in a jump duel. Every other page can still be read while you are under, and the Help tab keeps the short version."
+    "Keep both meters below their tops until the turns run out. If either reaches its top, the hunter finds you, and you are in a jump duel. Every other page can still be read while you are under, and the Help tab keeps the short version.",
+    "Sometimes something goes wrong aboard while the ship is under: a fire, an electrical fault, an air leak, a ringing in the drive, or, when spirits are very low, a fight in the crew. It adds a little heat or noise each turn it is left. Sending someone takes the turn. The person who knows that kind of trouble mends it for certain; anyone else may. A trouble left to the end costs a little money or spirits."
    ],
    "picture": "silent",
    "caption": "The Helm during silent running: orders and meters."

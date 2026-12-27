@@ -11,6 +11,7 @@ const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 const Gifts = preload("gifts.gd")
 const Chord = preload("chord.gd")
+const Troubles = preload("troubles.gd")
 
 
 static func start(game, intercept := false) -> void:
@@ -81,38 +82,66 @@ static func _gain(order: Dictionary, sweep: bool, extra: int) -> int:
 
 
 # Least and most an order could do now, given what the player knows.
-static func range_of(game, name: String) -> Vector2i:
+static func range_of(game, name: String, post := "") -> Vector2i:
 	var order: Dictionary = game.data.rules.dive.orders[name]
 	var phases: Array = [sweeping(game)] if game.dive.known else [true, false]
 	var gains: Array = []
+	var mended: bool = name == "send" and Troubles.fixes(game, post)      # a trouble mended this turn does not bite
 	for sweep in phases:
-		gains.append(_gain(order, sweep, 0))
-		gains.append(_gain(order, sweep, order.spread))
+		var bite: int = 0 if mended else Troubles.bite(game, sweep).x
+		gains.append(_gain(order, sweep, bite))
+		gains.append(_gain(order, sweep, order.spread + bite))
 	return Vector2i(gains.min(), gains.max())
 
 
-static func band(game, name: String) -> String:
+static func band(game, name: String, post := "") -> String:
 	var rules: Dictionary = game.data.rules.dive
-	var most: int = range_of(game, name).y
-	if most >= 3 or game.dive.search + most >= Gifts.search_max(game) or game.dive.heat + Faults.order_heat(game, name, rules.orders[name].heat, true) >= Gifts.heat_max(game):
+	var most: int = range_of(game, name, post).y
+	if most >= 3 or game.dive.search + most >= Gifts.search_max(game) or game.dive.heat + heat_of(game, name, post, true) >= Gifts.heat_max(game):
 		return "Dangerous"
 	return "Risky" if most >= 1 else "Safe"
 
 
-static func give(game, name: Variant) -> String:
+# The heat an order adds now: its own, from the faults, and what a trouble aboard adds (none if this turn mends it).
+static func heat_of(game, name: String, post: String, swept: bool) -> int:
+	var rules: Dictionary = game.data.rules.dive
+	var mended: bool = name == "send" and Troubles.fixes(game, post)
+	return Faults.order_heat(game, name, rules.orders[name].heat, swept) + (0 if mended else Troubles.bite(game, swept).y)
+
+
+# The orders to send someone: one for each post that may be sent.
+static func sends(game) -> Array:
+	return Troubles.sendable(game).map(func(p): return {"type": "order", "order": "send", "post": p})
+
+
+static func give(game, name: Variant, post: Variant = "") -> String:
 	if game.dive.is_empty():
 		return "there is no hunter overhead"
 	var rules: Dictionary = game.data.rules.dive
-	if not name is String or not name in orders_now(game):
+	if name == "send":
+		var why: String = Troubles.send(game, post)       # decides it; the turn passes below either way
+		if why != "":
+			return why
+	elif not name is String or not name in orders_now(game):
 		return "no such order"
 	var order: Dictionary = rules.orders[name]
 	var first: bool = not game.dive.has("drone") and not Jobs.knows_drones(game)     # this order is not in history yet
 	var swept := sweeping(game)
 	var extra: int = game.rng.between("dice", 0, order.spread) if order.spread > 0 else 0
-	var gain := _gain(order, swept, extra)
+	var gain := _gain(order, swept, extra) + Troubles.bite(game, swept).x
 	game.dive.search = maxi(0, game.dive.search + gain)
-	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat, swept))
+	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat, swept) + Troubles.bite(game, swept).y)
+	var fell: int = game.events.size()
 	var shut: bool = Peril.bomb(game)
+	if game.events.size() > fell and game.events[-1].kind == "warp_bomb":      # a bomb fell
+		var more: int = Troubles.bomb_extra(game)
+		if more > 0:
+			game.dive.hole += more
+			game.events[-1]["hole"] = game.dive.hole
+			shut = game.dive.hole >= Peril.hole_most(game)
+		if not shut:
+			Troubles.after_bomb(game)
+	Troubles.age(game)
 	_record(game.dive, game.dive.heat)
 	game.dive.turn += 1
 	if name == "active" or (name == "listen" and not game.dive.has("sun") and not Faults.has_effect(game, "array_weak")):
@@ -131,12 +160,15 @@ static func give(game, name: Variant) -> String:
 		_finish(game, "found")
 	elif game.dive.turn >= game.dive.get("turns", rules.turns):
 		_finish(game, "clean" if game.dive.search <= rules.clean_at_most else "costly")
+	else:
+		Troubles.after_turn(game)       # a fight can break out when spirits are lowest
 	return ""
 
 
 # A bad end costs money, spirit and time, never the game.
 static func _finish(game, outcome: String) -> void:
 	var rules: Dictionary = game.data.rules.dive
+	Troubles.settle(game)               # what was left wrong aboard has its cost, however the dive ends
 	if game.dive.has("window"):          # a hold at a chord world: found, or let out
 		game.dive = {}
 		game.events.append({"kind": "dive_over", "outcome": outcome, "duel": false})

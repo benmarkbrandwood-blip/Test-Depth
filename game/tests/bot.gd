@@ -4,6 +4,7 @@
 extends "res://tests/run.gd"
 
 const Peril = preload("res://core/peril.gd")
+const Troubles = preload("res://core/troubles.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
@@ -20,6 +21,7 @@ var preset := "normal"    # the difficulty, set through the game as a player's c
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var repays := false     # repay=1: when cash covers a debt, go to where it can be paid
+var nosend := false      # nosend=1: never sends anyone to trouble aboard, to see what it costs
 var single := false      # single=1: only one job at a time (the old way), to compare
 var nocareer := false    # nocareer=1: Command's offer is never taken (the freelance player)
 var dossier := 0        # dossier=1: take the liaison's brief and report as the work allows; 2: also go to watch the leader asked for
@@ -75,6 +77,7 @@ func _init() -> void:
 			"funded": funded = int(kv[1])
 			"repay": repays = kv[1] == "1"
 			"single": single = kv[1] == "1"
+			"nosend": nosend = kv[1] == "1"
 			"nocareer": nocareer = kv[1] == "1"
 			"stage": Peril.forced_stage = int(kv[1])
 			"heed": heed = kv[1] == "1"
@@ -561,6 +564,11 @@ func duel_move(game, legal: Array, pick) -> Dictionary:
 
 
 func dive_order(game, legal: Array) -> Dictionary:
+	if not nosend:
+		var sends: Array = legal.filter(func(a): return a.type == "order" and a.order == "send")
+		if not sends.is_empty():           # something is wrong aboard: send the one who knows it, if aboard, else the first
+			var right: Array = sends.filter(func(a): return a.post in Troubles.best(game))
+			return (right if not right.is_empty() else sends)[0]
 	var names: Array = legal.filter(func(a): return a.type == "order").map(func(a): return a.order)
 	if "capture" in names:
 		return {"type": "order", "order": "capture"}

@@ -1134,6 +1134,37 @@ func two_jobs_page() -> void:
 	ui.refresh()
 
 
+# G56: trouble aboard while running silent: the trouble, who would know it, and an order to send each person.
+func trouble_page() -> void:
+	var Troubles = load("res://core/troubles.gd")
+	ui.start(6)
+	ui.intro = false
+	ui.story = -1
+	var g = ui.game
+	g.chapter = {"outcome": "x"}
+	g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 40, "left": g.watch}
+	g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 1, "known": 1}
+	g.chapter = {}
+	ui.look_at("tab", "Helm")
+	await process_frame
+	check(ui.find_child("TroubleHead", true, false) == null, "no trouble, no trouble box")
+	Troubles.start(g, "fire")
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("TroubleHead", true, false) != null and ui.find_child("Send_teller", true, false) != null and ui.find_child("Send_okoye", true, false) != null, "trouble aboard: the page names it and offers each person")
+	check(_on_screen(ui, "Sending someone takes the turn") and _on_screen(ui, "Chief Engineer"), "and says who would know")
+	ui.find_child("Send_teller", true, false).pressed.emit()
+	await process_frame
+	check(not Troubles.is_open(g) and ui.find_child("TroubleHead", true, false) == null, "sending the engineer mends it and the box goes")
+	Troubles.start(g, "fight", ["teller", "kovac"])
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Send_teller", true, false) == null and ui.find_child("Send_rauth", true, false) != null, "the two who fight are not offered")
+	ui.game.dive = {}
+	ui.game.voyage = {}
+	ui.refresh()
+
+
 # The music follows the screen and the story, and changes nothing in the game.
 func music() -> void:
 	const Music = preload("res://ui/music.gd")
@@ -2043,6 +2074,7 @@ func _run() -> void:
 	await credits()
 	await guide_page()
 	await two_jobs_page()
+	await trouble_page()
 	await console()
 	await dock_hand_over()
 	await job_hints()

@@ -349,6 +349,14 @@
     "sweep": 3,
     "spread": 0,
     "only": "intercept"
+   },
+   "send": {
+    "name": "Send someone",
+    "heat": 1,
+    "gap": 0,
+    "sweep": 2,
+    "spread": 0,
+    "only": "trouble"
    }
   }
  },

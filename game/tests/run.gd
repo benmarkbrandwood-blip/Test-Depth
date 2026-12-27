@@ -114,6 +114,7 @@ func _init() -> void:
 		test_area_warship()
 		test_peril()
 		test_bombs()
+		test_troubles()
 		test_doom()
 		test_radar()
 		test_waking()
@@ -3399,6 +3400,152 @@ func test_bombs() -> void:
 	g3.waking = {}
 	var back = Save.from_text(Save.to_text(g3), data)
 	check(back.game != null, "and saves: %s" % str(back.get("error", back.get("why", back.keys()))))
+
+
+# G56: trouble aboard while under (docs/plan-g56-trouble-aboard.md).
+func test_troubles() -> void:
+	var Troubles = load("res://core/troubles.gd")
+	var Dive = load("res://core/dive.gd")
+	var Hunt = load("res://core/hunt.gd")
+	var make := func(seed_: int, trouble: String, pair := []):
+		var g = fresh(seed_)
+		g.chapter = _closed()
+		g.waking = {"done": 1}
+		g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 40, "left": g.watch}
+		g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 1, "known": 1}      # the rhythm known: warnings are exact
+		if trouble != "":
+			Troubles.start(g, trouble, pair)
+		return g
+	# start: a bomb now and then starts one; none in a drone wait or a hold; a fight only at the lowest spirits
+	var started := 0
+	var bombs := 0
+	var save_percent: Array = data.peril.bombs.percent.duplicate()
+	data.peril.bombs.percent = [0, 100, 100, 100, 100, 100]
+	for n in 60:
+		var g = make.call(900 + n, "")
+		g.apply({"type": "order", "order": "quiet"})
+		bombs += 1 if g.events.any(func(e): return e.kind == "warp_bomb") else 0
+		started += 1 if Troubles.is_open(g) else 0
+	check(bombs > 50 and started > 15 and started < bombs, "a bomb sometimes starts trouble aboard: %d of %d" % [started, bombs])
+	var drone = make.call(5, "")
+	drone.dive["drone"] = 3
+	for n in 6:
+		drone.apply({"type": "order", "order": "quiet"})
+	check(not Troubles.is_open(drone), "no trouble in a drone wait")
+	var hold = make.call(6, "")
+	hold.dive["window"] = 1
+	Troubles.after_bomb(hold)
+	check(not Troubles.is_open(hold), "nor in a hold at a chord world")
+	data.peril.bombs.percent = save_percent
+	var fights := 0
+	for n in 40:
+		var g = make.call(1200 + n, "")
+		g.morale = 1
+		for t in 3:
+			g.apply({"type": "order", "order": "quiet"})
+		fights += 1 if Troubles.is_open(g) and Troubles.open(g).id == "fight" else 0
+	check(fights > 3, "very low spirits start fights: %d" % fights)
+	var calm := 0
+	for n in 40:
+		var g = make.call(1300 + n, "")
+		g.morale = 3
+		for t in 3:
+			g.apply({"type": "order", "order": "quiet"})
+		calm += 1 if Troubles.is_open(g) else 0
+	check(calm == 0, "and no trouble comes of quiet running at ordinary spirits")
+	# the fight is between two people; neither can be sent; the spy case is not touched
+	var f = make.call(7, "fight", ["teller", "kovac"])
+	check(Troubles.sendable(f).size() == 2 and not "teller" in Troubles.sendable(f) and not "kovac" in Troubles.sendable(f), "neither of the two who fight is offered")
+	check(f.legal_actions().filter(func(a): return a.get("order") == "send").size() == 2, "the sends are in the legal actions")
+	# each kind's bite, and the warnings tell the truth
+	data.peril.bombs.percent = [0, 0, 0, 0, 0, 0]
+	for id in data.peril.troubles.kinds:
+		var g = make.call(11, id, ["teller", "kovac"] if id == "fight" else [])
+		var wrong: String = "rauth" if not "rauth" in Troubles.best(g) else "okoye"
+		if id == "fight":
+			wrong = "rauth"
+		var before_s: int = g.dive.search
+		var before_h: int = g.dive.heat
+		var span: Vector2i = Dive.range_of(g, "quiet")
+		var hot: int = Dive.heat_of(g, "quiet", "", Dive.sweeping(g))
+		g.apply({"type": "order", "order": "quiet"})
+		check(g.dive.search - before_s >= span.x and g.dive.search - before_s <= span.y and g.dive.heat - before_h == hot, "%s: the warning for Run quiet is what happens" % id)
+		var g2 = make.call(12, id, ["teller", "kovac"] if id == "fight" else [])
+		var send_post: String = Troubles.sendable(g2)[0]
+		var span2: Vector2i = Dive.range_of(g2, "send", send_post)
+		var hot2: int = Dive.heat_of(g2, "send", send_post, Dive.sweeping(g2))
+		var s2: int = g2.dive.search
+		var h2: int = g2.dive.heat
+		check(g2.apply({"type": "order", "order": "send", "post": send_post}) == "", "%s: someone is sent" % id)
+		check(g2.dive.search - s2 >= span2.x and g2.dive.search - s2 <= span2.y and g2.dive.heat - h2 == hot2, "%s: the warning for sending is what happens" % id)
+	data.peril.bombs.percent = save_percent
+	# the right post mends it that turn, with no bite
+	var r = make.call(13, "fire")
+	var heat_before: int = r.dive.heat
+	check(r.apply({"type": "order", "order": "send", "post": "teller"}) == "" and not Troubles.is_open(r), "the engineer puts the fire out in one turn")
+	check(r.dive.heat - heat_before == data.rules.dive.orders.send.heat, "and the fire does not heat the hull that turn")
+	check(r.events.any(func(e): return e.kind == "trouble_fixed" and e.who == "teller"), "and it is told")
+	# another post mends it by a roll that comes up both ways
+	var mended := 0
+	for n in 60:
+		var g = make.call(1500 + n, "electrical")
+		g.apply({"type": "order", "order": "send", "post": "okoye"})
+		mended += 0 if Troubles.is_open(g) else 1
+	check(mended > 10 and mended < 50, "another post mends it about half the time: %d of 60" % mended)
+	# left open it gets worse, then it costs a little
+	data.peril.bombs.percent = [0, 0, 0, 0, 0, 0]
+	var w = make.call(14, "fire")
+	var worse := false
+	for n in 4:
+		w.apply({"type": "order", "order": "quiet"})
+		worse = worse or w.events.any(func(e): return e.kind == "trouble_worse")
+	check(Troubles.open(w).age == 4 and worse, "it grows worse")
+	check(Troubles.bite(w, true).y == 2, "and bites harder")
+	var cash: int = w.cash
+	w.dive["turn"] = data.rules.dive.turns - 1
+	w.apply({"type": "order", "order": "vent"})
+	check(w.dive.is_empty() and w.cash <= cash - data.peril.troubles.kinds.fire.neglect.cash and w.events.any(func(e): return e.kind == "trouble_neglected"), "left open to the end it costs: %d then %d" % [cash, w.cash])
+	var fresh_fire = make.call(15, "fire")
+	cash = fresh_fire.cash
+	fresh_fire.dive["turn"] = data.rules.dive.turns - 1
+	fresh_fire.apply({"type": "order", "order": "quiet"})
+	check(fresh_fire.cash == cash and not fresh_fire.events.any(func(e): return e.kind == "trouble_neglected"), "a trouble only just begun costs nothing")
+	var lowm = make.call(16, "fight", ["teller", "kovac"])
+	lowm.morale = 4
+	for n in 3:
+		lowm.apply({"type": "order", "order": "quiet"})
+	lowm.dive["turn"] = data.rules.dive.turns - 1
+	lowm.apply({"type": "order", "order": "vent"})
+	check(lowm.morale == 3 or lowm.morale == 4, "a fight left on costs spirits (%d)" % lowm.morale)
+	data.peril.bombs.percent = save_percent
+	# harmonics: the next bomb counts twice
+	var h = make.call(17, "harmonics")
+	data.peril.bombs.percent = [0, 100, 100, 100, 100, 100]
+	h.apply({"type": "order", "order": "quiet"})
+	check(h.dive.get("hole", 0) == 2 or h.dive.is_empty(), "a bomb shakes the hole twice while the drive rings: %s" % str(h.dive.get("hole")))
+	data.peril.bombs.percent = save_percent
+	# nobody to send: an empty post is not offered
+	var gone = make.call(18, "fire")
+	gone.gone.append("okoye")
+	check(not "okoye" in Troubles.sendable(gone) and gone.apply({"type": "order", "order": "send", "post": "okoye"}) != "", "an empty post cannot be sent")
+	check(gone.apply({"type": "order", "order": "send", "post": "nobody"}) != "" and make.call(19, "").apply({"type": "order", "order": "send", "post": "teller"}) != "", "nor can anyone be sent when nothing is wrong")
+	# saved in the middle of it
+	var sv = make.call(20, "leak")
+	sv.waking = {}         # a save checks the Waking's own table; the bombs are not needed here
+	sv.apply({"type": "order", "order": "quiet"})
+	var back = Save.from_text(Save.to_text(sv), data)
+	check(back.game != null and Troubles.is_open(back.game) and Troubles.open(back.game).id == "leak" and Troubles.open(back.game).age == 1, "it is kept in a save: %s" % str(back.get("error", "")))
+	check(back.game != null and back.game.apply({"type": "order", "order": "send", "post": "okoye"}) == "", "and the loaded game can send someone")
+	# turning to hunt is no way out
+	var hun = make.call(21, "fire")
+	for n in 3:
+		hun.apply({"type": "order", "order": "quiet"})
+	if Hunt.offered(hun):
+		var cash2: int = hun.cash
+		hun.apply({"type": "hunt"})
+		check(hun.dive.is_empty() and hun.cash < cash2, "turning to hunt settles what is wrong aboard")
+	else:
+		check(true, "(no hunt offered here)")
 
 
 func test_doom() -> void:

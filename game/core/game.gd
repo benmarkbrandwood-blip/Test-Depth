@@ -292,7 +292,7 @@ func legal_actions() -> Array:
 		picks.append({"type": "finish"})
 		return picks
 	if not dive.is_empty():
-		var orders: Array = Dive.orders_now(self).map(func(o): return {"type": "order", "order": o})
+		var orders: Array = Dive.orders_now(self).map(func(o): return {"type": "order", "order": o}) + Dive.sends(self)
 		if Hunt.offered(self):
 			orders.append({"type": "hunt"})
 		return orders
@@ -715,7 +715,7 @@ func apply(action: Dictionary) -> String:
 		"name_none":
 			why = Verdict.name_none(self)
 		"order":
-			why = Dive.give(self, action.get("order"))
+			why = Dive.give(self, action.get("order"), action.get("post", ""))
 		"hunt":
 			why = Hunt.start(self)
 		"sweep":

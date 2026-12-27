@@ -7,6 +7,7 @@ const Peril = preload("peril.gd")
 const Gifts = preload("gifts.gd")
 const Duel = preload("duel.gd")
 const Dive = preload("dive.gd")
+const Troubles = preload("troubles.gd")
 const Tracking = preload("tracking.gd")
 const Scanner = preload("scanner.gd")
 const Money = preload("money.gd")
@@ -63,6 +64,7 @@ static func start(game) -> String:
 		return "there is no hunter to turn on"
 	var heat: int = game.dive.heat
 	var trail: Dictionary = game.dive.get("trail", {}).duplicate()
+	Troubles.settle(game)               # turning to hunt is no way out of what is wrong aboard
 	game.dive = {}
 	game.voyage.erase("dark")
 	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)

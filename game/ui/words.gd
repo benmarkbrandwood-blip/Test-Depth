@@ -1034,6 +1034,22 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.get("first", false):
 				return "A flat thump rolls through the hull: a warp bomb. The hunters have learned that the ship hides in a hole in subspace, and they drop charges to shake it shut. Each one heats the hull and tells them where to look. Enough of them close the hole and throw the ship out. A ship in poor repair, or a crew low in heart, feels them worse."
 			return "Another warp bomb. The hole shudders: %d of %d." % [e.hole, e.most]
+		"trouble_started":
+			return "Trouble aboard: %s" % data.peril.troubles.kinds[e.trouble].text
+		"trouble_worse":
+			return data.peril.troubles.kinds[e.trouble].worse
+		"trouble_fixed":
+			return "%s goes to it. %s" % [person(data, e.who), data.peril.troubles.kinds[e.trouble].fixed]
+		"trouble_failed":
+			return "%s goes to it. %s" % [person(data, e.who), data.peril.troubles.kinds[e.trouble].failed]
+		"trouble_neglected":
+			var k2: Dictionary = data.peril.troubles.kinds[e.trouble]
+			var cost: Array = []
+			if e.cash > 0:
+				cost.append("%d cr of damage" % e.cash)
+			if e.morale < 0:
+				cost.append("spirits are lower")
+			return "%s was left too long: %s." % [k2.name, " and ".join(cost)]
 		"hunter_lingers":
 			return "This hunter is not leaving. It hangs over the hole and waits, and the wait will be long. The heat will have to be vented before it builds."
 		"silence":

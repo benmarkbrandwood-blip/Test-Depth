@@ -121,5 +121,131 @@
   ],
   "warship_from": 3,
   "warship_percent": 35
+ },
+ "troubles": {
+  "start_percent": 60,
+  "fight_percent": 30,
+  "fight_morale": 1,
+  "other_percent": 50,
+  "worse_at": 3,
+  "neglect_after": 2,
+  "kinds": {
+   "fire": {
+    "name": "Fire",
+    "where": "in the engine bay",
+    "text": "A fire has taken hold in the engine bay. The smoke is heating the hull.",
+    "hint": "The Chief Engineer knows the fire doors; Security can fight it too.",
+    "best": [
+     "teller",
+     "okoye"
+    ],
+    "bomb": true,
+    "bite": {
+     "heat": 1,
+     "search": 0,
+     "sweep_only": false
+    },
+    "neglect": {
+     "cash": 150,
+     "morale": 0
+    },
+    "fixed": "The fire is out. The air is thick, but the hull is cooling.",
+    "failed": "The fire is still burning.",
+    "worse": "The fire is spreading."
+   },
+   "electrical": {
+    "name": "Electrical fault",
+    "where": "in the main bus",
+    "text": "The main bus is arcing. Every sweep that passes will pick up the noise.",
+    "hint": "The Chief Engineer will know which breaker to cut.",
+    "best": [
+     "teller"
+    ],
+    "bomb": true,
+    "bite": {
+     "heat": 0,
+     "search": 1,
+     "sweep_only": true
+    },
+    "neglect": {
+     "cash": 150,
+     "morale": 0
+    },
+    "fixed": "The breaker is thrown and the arcing stops.",
+    "failed": "The arcing goes on.",
+    "worse": "The arcing is getting worse."
+   },
+   "leak": {
+    "name": "Air leak",
+    "where": "at a hull seam",
+    "text": "A seam has opened and the ship is venting air, a faint hiss the array can hear.",
+    "hint": "Anyone can lean on a patch; Security knows the seams best.",
+    "best": [
+     "okoye",
+     "rauth"
+    ],
+    "bomb": true,
+    "other_percent": 75,
+    "bite": {
+     "heat": 0,
+     "search": 1,
+     "sweep_only": false
+    },
+    "neglect": {
+     "cash": 0,
+     "morale": -1
+    },
+    "fixed": "The seam is held with a patch. The hiss stops.",
+    "failed": "The patch slips and the hiss goes on.",
+    "worse": "The leak is widening."
+   },
+   "harmonics": {
+    "name": "Drive harmonics",
+    "where": "in the drive",
+    "text": "The drive is ringing in step with the charges. The next one will shake the hole twice as hard.",
+    "hint": "The Navigator reads the drive's note; the Chief Engineer can damp it.",
+    "best": [
+     "kovac",
+     "teller"
+    ],
+    "bomb": true,
+    "bomb_hole": 1,
+    "bite": {
+     "heat": 0,
+     "search": 0,
+     "sweep_only": false
+    },
+    "neglect": {
+     "cash": 150,
+     "morale": 0
+    },
+    "fixed": "The drive is damped. Its note falls out of step.",
+    "failed": "The drive is still ringing.",
+    "worse": "The ringing is climbing."
+   },
+   "fight": {
+    "name": "A fight in the crew",
+    "where": "in the mess",
+    "text": "Tempers have broken. Two of the crew are at each other's throats, and the noise carries.",
+    "hint": "The First Officer can break it up; Security can too.",
+    "best": [
+     "rauth",
+     "okoye"
+    ],
+    "bomb": false,
+    "bite": {
+     "heat": 0,
+     "search": 1,
+     "sweep_only": true
+    },
+    "neglect": {
+     "cash": 0,
+     "morale": -1
+    },
+    "fixed": "The two are pulled apart. Nobody says anything for a long while.",
+    "failed": "Hands are still raised.",
+    "worse": "The shouting is getting worse."
+   }
+  }
  }
 }

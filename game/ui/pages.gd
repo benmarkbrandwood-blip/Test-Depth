@@ -10,6 +10,7 @@ const Pace = preload("pace.gd")
 const Reel = preload("res://core/reel.gd")
 const Fuel = preload("res://core/fuel.gd")
 const Dive = preload("res://core/dive.gd")
+const Troubles = preload("res://core/troubles.gd")
 const Reader = preload("res://llm/reader.gd")
 const Strength = preload("res://core/strength.gd")
 const Verdict = preload("res://core/verdict.gd")
@@ -1258,10 +1259,31 @@ static func _helm(ui, page: Node) -> void:
 		var order: Dictionary = rules.orders[name]
 		var span: Vector2i = Dive.range_of(game, name)
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
-		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, Faults.order_heat(game, name, order.heat)],
+		_chip(ui, _row(page), "%s: %s (search %s, heat %+d)" % [order.name, Dive.band(game, name), noise, Dive.heat_of(game, name, "", Dive.sweeping(game))],
 			{"type": "order", "order": name})
+	_trouble(ui, page)
 	if Hunt.offered(game):
 		_chip(ui, _row(page), "Turn and hunt it: find it, then surface in front of it or behind", {"type": "hunt"})
+
+
+# Something wrong aboard while under: what it is, who would know, and the orders that send someone (each takes the turn).
+static func _trouble(ui, page: Node) -> void:
+	var game = ui.game
+	if not Troubles.is_open(game):
+		return
+	var kind: Dictionary = Troubles.kind(game)
+	var open: Dictionary = Troubles.open(game)
+	var text: String = kind.text
+	if not open.get("pair", []).is_empty():
+		text += " %s and %s." % [Words.holder(game, open.pair[0]), Words.holder(game, open.pair[1])]
+	_text(page, "TROUBLE ABOARD: %s %s" % [kind.name, kind.where], true).name = "TroubleHead"
+	_text(page, text + (" It is getting worse." if open.age >= game.data.peril.troubles.worse_at else "")).name = "TroubleText"
+	_text(page, kind.hint + " Sending someone takes the turn.")
+	for act in Dive.sends(game):
+		var span: Vector2i = Dive.range_of(game, "send", act.post)
+		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
+		var order: Dictionary = ui.data.rules.dive.orders.send
+		_chip(ui, _row(page), "Send %s (%s): %s (search %s, heat %+d)" % [Words.holder(game, act.post), ui.data.crew[act.post].role, Dive.band(game, "send", act.post), noise, Dive.heat_of(game, "send", act.post, Dive.sweeping(game))], act).name = "Send_" + act.post
 
 
 static func _heat(ui, page: Node, under: Dictionary) -> void:
