@@ -8,7 +8,6 @@ const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 
-
 var style := "trader"
 var last_ctx := ""       # what was going on when the last action was given: dive, hunt, duel, raid, fight, travel, other
 var recent: Array = []   # the last event kinds of the game being played, to say how it ended
@@ -21,6 +20,7 @@ var preset := "normal"    # the difficulty, set through the game as a player's c
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var repays := false     # repay=1: when cash covers a debt, go to where it can be paid
+var single := false      # single=1: only one job at a time (the old way), to compare
 var nocareer := false    # nocareer=1: Command's offer is never taken (the freelance player)
 var dossier := 0        # dossier=1: take the liaison's brief and report as the work allows; 2: also go to watch the leader asked for
 var funded := 0          # extra cash at the start, for a player who has earned before taking up a career
@@ -74,6 +74,7 @@ func _init() -> void:
 			"preset": preset = kv[1]
 			"funded": funded = int(kv[1])
 			"repay": repays = kv[1] == "1"
+			"single": single = kv[1] == "1"
 			"nocareer": nocareer = kv[1] == "1"
 			"stage": Peril.forced_stage = int(kv[1])
 			"heed": heed = kv[1] == "1"
@@ -676,6 +677,12 @@ func trade(game, legal: Array, pick) -> Dictionary:
 
 
 func job_run(game, legal: Array, pick) -> Dictionary:
+	if not game.job.is_empty() and not single and Jobs.held(game).size() < data.rules.jobs_held:
+		var more: Array = legal.filter(func(a): return a.type == "accept")      # the game lists only those that fit the hold and the time
+		if not more.is_empty():
+			var held_to: Array = Jobs.held(game).map(func(j): return data.jobs[j.id].to_port)
+			var same: Array = more.filter(func(a): return data.jobs[a.job].to_port in held_to)
+			return (same if not same.is_empty() else more)[0]
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
 		if game.port == entry.to_port and not game.job.has("got") and not entry.has("boarding") and not entry.get("intercept", false):
