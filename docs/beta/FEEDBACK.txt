@@ -1,0 +1,20 @@
+TEST DEPTH - HOW TO TELL US WHAT HAPPENED
+
+Thank you for testing. You do not need to write much. Short notes are the most useful.
+
+WHAT WE MOST WANT TO KNOW
+1. Did it install and start? (your system: Windows / macOS / Linux, and roughly how old the computer is)
+2. How far did you get, and how long did you play?
+3. Was there a moment you did not know what to do? Where?
+4. Was there a moment you were bored, or a moment you were annoyed? Where?
+5. Did the game end on you in a way that felt unfair? What had just happened? (The ending screens say how.)
+6. Did anything look or sound wrong: a picture, a clip, music, text that did not fit, a button that did nothing?
+7. If it crashed or froze: what were you doing just before?
+8. Anything you would change, add or take out?
+
+IF SOMETHING WENT WRONG
+- Say what you clicked just before, and which day the game said it was.
+- The game's save files are in the folder named in PLAYING.txt. If you are happy to, send us the newest file there (they are small text files).
+  They hold only your game: no names, no account, nothing about your computer.
+
+DO NOT worry about spoilers in what you write. We would rather have the detail.

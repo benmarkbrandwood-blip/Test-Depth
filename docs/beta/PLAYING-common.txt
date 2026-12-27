@@ -1,0 +1,6 @@
+ABOUT THIS BUILD
+This is an early test version (see the version in the file name). It will have rough edges. Please save often: the game also saves by itself.
+The game is a text-and-map adventure. Everything works with the buttons. Typing orders and the ship's small talk use a small language model that runs
+on your own computer through Ollama (optional; without it the buttons do everything). Nothing is sent over the internet and the game collects nothing.
+To tell us what happened, see FEEDBACK.txt if it came with the game, or reply to whoever sent it to you.
+Licences and credits for the music, pictures and tools are in the Credits screen of the game and in the other text files in this folder.

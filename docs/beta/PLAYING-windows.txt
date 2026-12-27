@@ -1,0 +1,5 @@
+TEST DEPTH - Windows
+1. Unzip the folder anywhere (not inside the zip itself).
+2. Double-click TestDepth.exe.
+3. Windows may say "Windows protected your PC" because the game is not signed yet: click "More info", then "Run anyway".
+Saves and settings: %APPDATA%\Godot\app_userdata\Test Depth\

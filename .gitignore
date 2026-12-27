@@ -30,3 +30,6 @@ music/raw/
 
 # Tracks are kept in game/audio/; music/out/ is the duplicate work folder
 music/out/
+
+# Builds made by the export presets (tools/release/build.sh)
+dist/

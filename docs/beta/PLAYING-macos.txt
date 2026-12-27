@@ -1,0 +1,6 @@
+TEST DEPTH - macOS
+1. Unzip, and drag Test Depth.app anywhere (Applications is fine).
+2. The game is not signed or notarized yet, so macOS will refuse a plain double-click ("cannot be opened because the developer cannot be verified").
+   Right-click (or Control-click) Test Depth.app, choose Open, then Open again. You only have to do this once.
+   If it still refuses: open Terminal and run   xattr -dr com.apple.quarantine "/path/to/Test Depth.app"
+Saves and settings: ~/Library/Application Support/Godot/app_userdata/Test Depth/
