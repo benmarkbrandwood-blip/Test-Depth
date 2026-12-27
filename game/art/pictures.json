@@ -5712,17 +5712,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/ending-vanished.webp",
-  "seed": 7401,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "A lone small spaceship hull drifting very far from any star in deep black space, its lit windows glowing warm amber, a faint thin shimmering tear in the darkness behind it closing like a seam, cold stars, wide cinematic painting, no text",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/ending-trapped.webp",
   "seed": 7402,
   "width": 1536,
@@ -5756,17 +5745,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/events/ending-boarded.webp",
-  "seed": 7405,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "A small spaceship torn out of a swirling blue-white tunnel of light into empty black space, a dark raider ship attached to its side by a glowing docking tube, open hatch spilling harsh light, drifting debris, no people visible, tense cinematic painting, no text",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/events/ending-wounds.webp",
   "seed": 7406,
   "width": 1536,
@@ -5776,5 +5754,15 @@
   "shift": 3,
   "prompt": "The inside of a small ship's medical pod, an empty narrow bed with rumpled white sheets, a single dim lamp, a monitor flat and dark, a captain's coat folded on a chair, quiet sorrowful mood, soft shadows, cinematic painting, no people, no text",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/ending-vanished.webp",
+  "tool": "tools/pictures/ending_ships.py (the ship's cut-out)",
+  "source": "images/ship/cutout-right.png"
+ },
+ {
+  "file": "images/events/ending-boarded.webp",
+  "tool": "tools/pictures/ending_ships.py (the ship's cut-out)",
+  "source": "images/ship/cutout-right.png"
  }
 ]
