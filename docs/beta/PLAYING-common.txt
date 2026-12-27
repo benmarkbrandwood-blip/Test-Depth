@@ -4,3 +4,12 @@ The game is a text-and-map adventure. Everything works with the buttons. Typing 
 on your own computer through Ollama (optional; without it the buttons do everything). Nothing is sent over the internet and the game collects nothing.
 To tell us what happened, see FEEDBACK.txt if it came with the game, or reply to whoever sent it to you.
 Licences and credits for the music, pictures and tools are in the Credits screen of the game and in the other text files in this folder.
+
+OPTIONAL: TYPED ORDERS AND THE SHIP'S SMALL TALK (OLLAMA)
+Every screen works with the buttons alone. To type orders and chat with the ship you need Ollama, a free program that runs the small model on your own computer:
+1. Install Ollama from ollama.com (Windows and Mac: run the installer. Linux: use the install command shown on the site).
+2. Open a terminal (PowerShell on Windows) and run:   ollama pull qwen3:4b-instruct
+   This downloads the model once (about 2.5 GB). The game asks for exactly this name.
+3. Leave Ollama running while you play. It normally starts by itself after install; if not, run:   ollama serve
+4. To check, run:   ollama list    (qwen3:4b-instruct should be in the list). Nothing to set up in the game: it finds Ollama by itself.
+A graphics card with 8 GB of memory is the aim. On a weaker machine the model may be too slow; the game stops waiting after a few seconds and the buttons keep working.
