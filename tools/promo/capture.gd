@@ -197,3 +197,9 @@ func shot_boarding() -> void:
 		await hold(1.5)
 		ui.find_child("FightGo", true, false).pressed.emit()
 		await hold(2.5)
+
+
+func shot_dock() -> void:
+	_start(6)
+	ui.look_at("tab", "Dock")
+	await hold(5)

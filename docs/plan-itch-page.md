@@ -70,7 +70,7 @@ about 400 MB free disk space. For typed orders: Ollama and an 8 GB graphics card
 
 ## Assets to prepare
 - Cover image (the size itch asks for): a still from the title picture or the harmonic-wave picture, no lettering over it except the title, if added by hand.
-- 5 to 8 screenshots: title, ship screen, map, scanner, bar, fight, market or jobs board, an ending. Needs the capture permission (see the promo plan).
+- Screenshots: made, 12 full-size 1280 x 720 PNGs in `dist/promo/screenshots/` (title, crew, map, jobs on offer, market, bar, scanner contact and hunt, silent running, jump duel, two blade fights). Remake with `tools/promo/capture.sh SHOT` then `tools/promo/screenshots.sh`. Pick 5 to 8; an ending screen is not among them yet.
 - Trailer: link a YouTube or Vimeo video (the promo cuts, `docs/plan-promo-videos.md`).
 - "Powered by Stability AI" appears on the page and in the Credits screen (done in game).
 
