@@ -1,102 +1,122 @@
-# G57: the Reopening (what happens after the wave): plan only
+# G57: Stage 2, the Reopening and the War Syndicate: plan only
 
 **Librarian type:** plan
 
-**Status:** plan, 2026-12-27. Nothing here is built. It follows `docs/plan-g49-after-the-wave.md` (ten days after the wave the war states end and none begins again). Written from the operator's questions of 2026-12-27 and two rounds with the free-workers council (advice, then devil's advocate), plus a web search on what keeps players of sandbox and trading games going after the story (notes in §8).
+**Status:** plan, rewritten 2026-12-27 after the operator's direction (it replaces the first draft of the same day, which used a day-60 timer and four fixed outcomes). Nothing here is built. It follows `docs/plan-g49-after-the-wave.md` and `docs/plan-g46-demon-reel.md`. Council rounds (advice, devil's advocate, a check of the first draft) and a web search on what keeps players of sandbox and trading games going after the story shaped the first draft; what survives from them is marked **(council)** below.
 
-## 1. The problem
+## 0. The operator's rules for this plan
 
-After the wave the story is over and the sandbox goes on, but today the world simply goes quiet: war states stop, everything else runs as before. A player who has just freed humanity finds the same jobs and the same prices. Nothing says the world has changed, nothing is left to want, and the ending's mood fades. The plan gives the long afterwards a shape: a changed world, a few warm threads to follow, one lasting outcome that depends on what the player did, and a way to finish by choice.
+1. **No ending by a timer.** The game reaches an end state by progress, never by the calendar. A player busy clearing a debt may reach the wave much later than another; nothing in stage 2 may be gated or closed by a day count either. (Cooldowns between events, and the pace of news, may use days; a story step, a chapter or an ending may not.)
+2. **Stage 2 begins only after the ending.** After the wave and the whole Demon reel and the win scene ("YOU HAVE WON"), the player is asked a question first: *would you like to carry on in the new world?* Only a "yes" starts stage 2.
+3. **The new story is the War Syndicate.** Peace is bad for business for some. Haldmark wants stable neighbours, not more borders. The player's work is to find out who is behind the false-flag attacks, and stage 2 is won by exposing the plot and a stable economy. Relics and aliens are left standing as the opening of a possible stage 3.
+4. The tone stays warm and determined (market-stall mood). The attacks are trouble to be put right, shown through their aftermath; no gore.
 
-## 2. Tone rules (from the council and the operator's tone notes)
+## 1. After the ending: the question
 
-- Warm and determined, a market-stall mood. Freedom was won; do not undo it. No arc may say the war was pointless.
-- **No alien invasion. No new layer behind the Demons. No depression.** (All three were advised against; the Demons are gone, and a grim slump would drain the ending.)
-- Friction is allowed, but as dockside annoyance (fees, tariffs, rough bars, short supply), never as a new war.
-- One sharp thread is kept on purpose so the world is not flat (§4.4).
-- Every arc is told with parts the game already has: news cards, price states, patrols, bar gossip and rooms, job kinds, crew talk, rare scenes. Two people, part time.
+Today the last button of the win scene goes back to play and the game just goes on (G46). Change it to a page:
 
-## 3. What continues, always (the Reopening)
+> The wave has gone out. The war is ending. Would you like to carry on in the new world?
 
-Ten days after the wave (G49) the Reopening begins. These run for everyone, whatever else happens:
+- **Carry on in the new world** → stage 2 begins (§2).
+- **Finish here** → the ending page, credits and Main menu as now, with the game kept as it was (the player may load it and choose "carry on" later; the question is offered again on a loaded freed game that has not chosen).
 
-1. **Retooling.** The yards that built war goods turn to civilian work. New price states in `states.json` (kinds that fit the current table: `retool` makes parts, alloys and electronics cheaper for a spell; `festival` makes luxuries and staples dearer at the place that holds it; `reunion` brings crowds and passages). The war warship (G50) and patrol hunters are not sent any more; patrols thin out.
-2. **A smaller price of being known.** Notoriety fades faster (half the days); bounty work is scarcer, so careers that lived on the war need something else (a few new job kinds, §5).
-3. **The Freed.** People who were hosts are home and hated or pitied. Bars show a few of them looking for work or for someone who will carry them home. Jobs of the kind passage and relief carry them (existing kinds, new text). This is the warm answer to "what do the parasites' victims do now". It also gives a use for the lab and brig pods that are otherwise idle.
-4. **The Moons' small requests** (§4.1).
-5. **The Choir falls quiet.** Its public singing has nothing left to sing against. The three Choir places go from song to a quiet routine of carrying messages for the Moons (this is how the Moons' requests in §4.1 reach the player). One faction changes its purpose without anyone dying.
+The choice is stored (`game.matters.after.chosen`). Peace itself (G49: war states end, none begin) starts **on "carry on"**, not ten days after the wave: no timer. A freed game that has not chosen keeps playing as the sandbox does today.
 
-## 4. The arcs
+## 2. Stage 2 in one paragraph
 
-### 4.1 The Moons ask for little things (always on)
-Each of the five freed Moons sends someone to a bar or dock asking for something small: a spare part, a rare good, a message carried to another Moon, a drawing delivered (Hollow draws). The reward is "favour" with that Moon, a small meter, and a keepsake line, a picture, or a one-off helpful thing (a lane chart, a free hold of something rare, a favour called in). The point is warmth and tiny goals, not diplomacy. No sovereignty, no colonies.
+The world is at peace, but a few attacks begin that look like one faction's work against another: a freighter disabled in a Union lane that bears Haldmark's markings, a dock fire blamed on the Syndicates, a warship that "came out of Brokers' space". They are made by a hidden group, the **War Syndicate** (working name), who earn from war: arms, insurance, protection, loans to the frightened, and a secret system full of relics. Haldmark Command sees its neighbours pulled toward war again and asks the Captain, who has a ship that hides in subspace and a crew that can go where fleets cannot, to find out who is behind it, and offers pay for doing so, or the Captain may work for themselves. The Moons, meanwhile, ask the crew for small favours. The game is won by exposing the plot and bringing the economy to a stable footing.
 
-### 4.2 Faction mood (always on)
-Each faction has one mood, one of content, uneasy or restive, moved by how the player and the world trade with it (share of the player's trade, relief jobs done for it, lanes it holds open). The mood changes prices a little, how strict patrols are, and what bars say. It replaces any idea of splitting factions into wings.
+## 3. The Reopening (the world's texture; always on once stage 2 starts)
 
-### 4.3 The Settling (one lasting outcome, chosen by what happened)
-**Visible and earned (council check A).** From the first day of the Reopening the Notes tab and the dock board show a plain "Standing of the lanes": for each of four shapes, a score from the player's own dealings (share of trade, relief jobs, loans taken or given by each faction), with the last three things that moved it. No hidden tally and no random variance: the world owns the facts and the same dealings give the same outcome. The Settling comes **when one shape leads by a clear margin for ten days in a row, or on day 60, whichever is first**; a tie or no clear lead gives Open Lanes. A news card five days before says which way it is leaning ("Fixers are moving into the yards at ..."), so the player can tip it. In the first build it is not overturned once settled. The four:
+These carry over from the first draft and are cheap. They are not story gates.
 
-| Outcome | What the player sees | What moves its score (to be tuned) |
-|---|---|---|
-| **The Open Lanes** (default) | No one leads. Prices stay lively; every faction's mood matters. | Trade spread widely; no faction clearly ahead |
-| **Haldmark Coordinates** | Haldmark lends for the rebuilding and writes the rules: customs checks, tariffs, a standard tariff table, loans at fair rates. Others keep their names and markets. | Dealings and relief jobs for Haldmark and its allies |
-| **The Syndicates' Dockside** | The Syndicates take the gap the war left: fees at some docks, fixers on the boards, more smuggling jobs and rougher bars. Never a war. | Dealings with the Syndicates and the Brokers; smuggling |
-| **The Labour Compact** | The Union and the Guild win a charter: wages and docking cost more, repairs are cheaper and faster, strikes end. | Dealings and relief jobs for the Union and the Guild |
+1. **Retooling.** Yards that built war goods turn to civilian work: new price states in `states.json` (`retool`: parts, alloys, electronics cheaper for a spell; `festival`: luxuries and staples dearer at a place; `reunion`: crowds and passages). Patrols are thinner. The area warship (G50) is no longer sent. Notoriety fades faster.
+2. **The Freed.** Former hosts are home, pitied or shunned. Bars show a few looking for work or a lift home; passage and relief jobs carry them. (**council**)
+3. **The Choir goes quiet.** Its singing stations have nothing to sing against; its places turn to carrying messages for the Moons. It is how the Moons' requests reach the player (§4).
+4. **Neighbourhood needs.** A steady rhythm from the state director in civilian words: a short supply at a place, a strike that ends, a lane reopening contract. The ship stays useful as a mobile utility. (**council**)
 
-Faction mood (§4.2) does not pick the outcome; it sets how the chosen outcome feels in each place (a restive faction under Haldmark's rules grumbles and charges more at the counter). The Consortium (arms yards, idle after the war) does not win; its yards retool (§3.1). That is what makes the sharp thread in §4.4.
+## 4. The Moons ask for little things
 
-### 4.4 The sharp thread (kept on purpose)
-A few people did well out of the war and do not like the peace: yard owners with idle yards, some hunters with no hunt. They are not villains and not a new war. They show up as a small number of job and bar scenes, once every 8 to 12 days of play at most: a request to "keep the lanes uneasy", a bribe, a sabotage of a retooling job. The player may refuse or take it, and **both cost something small** (council checks B): refusing earns a little faction mood and favour but a profiteer-held dock may close its berth for a day or two; taking it pays well but puts the ship "under scrutiny" for a few days (patrols stricter, bar talk hostile) and costs standing with the faction it harms. The thread ends when the Settling does.
+Each of the five freed Moons sends a request through the Choir or a bar visitor to the **crew**, who bring it to the Captain: a spare part, a rare good, a message carried to another Moon, a drawing delivered. The reward is a small favour meter and a keepsake (a line, a picture, a lane chart, a free hold of something rare). No sovereignty, no colonies, no politics. Requests wait; none expires by the calendar. They give the player gentle goals while the plot is pursued, and they let crew speak in their own voices.
 
-## 5. New content needed (small)
+## 5. The War Syndicate: the plot, by stages (all progress-gated)
 
-- A few new job texts (relief to lanes that reopened; reunion passages for the Freed; a survey of quiet lanes; salvage of war hulks). Existing kinds and mechanics: `relief`, `passage`, `salvage`, `witness`, `courier`.
-- New states: `retool`, `festival`, `reunion` (data only).
-- News cards: about 30 lines (arcs, outcomes, Moon requests).
-- Bar gossip lines per outcome: about 40.
-- Pictures: a handful (a Moon's drawing delivered, a reunion at a dock, a lane reopened, a Settling scene per outcome). Not needed for the first build.
+The shape reuses the spy case's ruleset (hidden truths from a seeded simulation, tells from the simulation, never scripted betrayals) and the chapter-2 file on four leaders (the dossier).
 
-## 6. Crew futures and a way to finish (the two things that keep a player to the end)
+### 5.0 The choice at the start: who pays
+Command's liaison offers a **retainer** (steady pay, fuel and docking help, access to Command's records) in return for undercover work and reports; or the Captain takes the **freelance** road (own pace, own money, no access; clues cost more to read). It can be changed later at the cost of some standing. This is the existing career offer (G25) turned into a choice for stage 2. (operator)
 
-1. **What next for each of the four.** After the Reopening each crew member has one scene about their own future: the Chief Engineer wants to open a yard; the Navigator wants to chart the quiet lanes; Security is tired; the First Officer is offered a post. The player may keep them, release them with a send-off (a replacement or mercenary comes), or help one of them start something (cost, a pay-off later). These are scenes and choices; they cost no new systems.
-2. **The Captain's retirement.** At any time after the Settling the player may retire: a closing page with the deeds (§7), money, the outcome of the Settling, and a few lines for each crew member. It is a soft ending by choice, with the option to go on. It gives closure and a reason to start again as another career.
+### 5.1 Incidents (false flags)
+An **incident** is an event at a place: a disabled hull in a lane, a fire at a dock, a station seal cut, a market bombed in the night. It looks like the work of a given faction (its markings, its ordnance, a captured "witness"). Incidents are made by the world's seeded simulation, not drawn from the game's random streams. Each incident is a **site** the player may visit; it stays open until visited or until later incidents bury it. The next incident is not on a timer; it follows the player's progress: after a clue is filed or a prior site is cleared (and at a slow background rate so a stalled player still sees the world move; the background rate may raise unrest but never closes a chapter).
 
-## 7. The Ledger (a reason to keep going)
+What the player sees afterwards is mostly **aftermath**: relief jobs, repairs, rescued crews, people to console. The warm hand is the ship arriving to help, then to look.
 
-A list of about 14 deeds on its own tab or the Notes tab, each small and seen: carry a request for each of the five Moons; touch every one of the 13 systems at peace; bring a Freed person home; be known in each faction as content; clear a debt; keep the same crew for a year; and so on. A deed pays a small keepsake (a line, a picture), not power. It is a checklist for players who want one and costs nothing to ignore.
+### 5.2 Going to the site: clues
+At a site the Captain and crew **collect clues** (going planetside or into the station: a room scene, then a small puzzle). The existing elimination deck (E9: ciphers, trails, shadow jobs) is the puzzle; crew talents each remove a bad card once; the ship's sensors do too. Clue kinds (each comes from the simulation and points toward a person or a place, never plainly at a name):
+- **Marks and ordnance** (whose it really was: a forged mark, the wrong hull dock),
+- **Money** (who paid, via which broker or loan),
+- **Cipher** (a message that needs the ship; see §6),
+- **A witness** (can be interrogated, §5.4),
+- **Residue** (a lane trail that can be tracked, G26).
 
-## 7a. Projects (the repeating goal; council check C)
-The council's strongest point: once the Ledger is ticked and the Settling has landed, there is nothing to spend money or time on. The game has few sinks for a rich captain. Add **Projects**: things the player can fund at a place that change the world a little, repeatable and scaled by cost: sponsor a festival at a place (the `festival` state and a news card, crowds that pay better for luxuries); fund a lane beacon (a lane is a day shorter for everyone, shown on the lane chart); found a crew academy (cheaper, steadier hires and better fighters); put a garden on a Moon's place. Each costs a sum that grows with the number already funded, has a picture or news card, and is listed in the Ledger as a "made" deed. This is the long-run loop for a veteran, and it is a money sink that does not bring power back into the sandbox.
+### 5.3 The suspects: who is working for them, and who is being squeezed
+A set of **notables** (about eight) each tied to a faction: a Broker banker, a Union leader, a Guild master, a Consortium director, a Syndicates boss, a Choir cantor, two Haldmark officers, and a few from places in between. Each notable is **clean**, **blackmailed** or **working for the War Syndicate**, fixed by the game's seed at the start of stage 2. A file on each (like the dossier) holds clues of several kinds; when it holds enough, Command's liaison will act on it. The human heart of the stage is the difference between the last two:
 
-Also (council check C): after the Settling a slow **rhythm of neighbourhood needs** keeps coming from the existing state director, now with civilian text: a short supply of something at one place, a strike that ends, a lane reopening contract, a refugee passage, so the ship stays useful as a mobile utility. These are new texts for existing states and job kinds, not new systems.
+- The **blackmailed** can be turned: they confess in private, give a name, and become an informant if the Captain keeps their secret. (Mercy is rewarded: stability, the faction's mood.)
+- The **willing** are handed over (a bounty handover, an arrest, a hauled-in kidnap, G24 and G27) or, if they run, tracked.
+- A wrong accusation costs standing and may push a faction toward war. That is the real risk: it keeps the player careful. The cost is mood and money, never a death.
 
-## 7b. Holes the council found, and the fixes
-- Retirement does not end the Ledger: the player may go on after the closing page, and deeds still count. "Keep the same crew for a year" counts a crew member released with a send-off as kept until they leave; the deed is worded "for a year of the Reopening" and is skipped if the player chooses a release.
-- Crew futures read differently under each outcome (one line each: the engineer's yard is cheaper to fit out under the Labour Compact, and so on), so they do not clash with the Settling.
-- The Ledger's visit-all-13-systems deed is fine over any time; retirement does not remove it.
+### 5.4 Interrogations, abductions, handovers, relics
+Built from existing systems with new text: bar interrogation of a witness; a **kidnap** contract (G27) that lifts a mid-ranking agent for Command; **bounty handovers** at a Haldmark dock (G24); and **relics**, found at sites and in the syndicate's holdings, that the player may hand to Command, keep or sell (G27's relic hunting). Relics matter again in §7.
 
-## 8. What the search said (anecdotal, not research)
+### 5.5 The hidden system
+Following money, lane residue and what the informants say, the player works out that the syndicate has a **whole system nobody knew about** (a fourteenth, off every chart), reached by a lane that is not on the lane chart. It holds a great many relics, which drive the syndicate's new technology and its subspace-capable ships (other ships that can hide, the one thing the player's ship had alone). It is discovered by progress: enough clues of the right kinds. Getting in is a raid (arrive running silent, fight the guard, as taking a host is today), with a crew party of the player's choice.
 
-Reviews and forums on sandbox and trading games agree on a few things: players stay for varied activities rather than one grind; progress they can see; a world that feels populated and not sparse; and small events that break up repetition. Players complained about empty sandboxes ("plenty of sand, not enough toys") and about trading as a bare grind. Design pieces on endgames say much the same: harder content is not an endgame; an endgame needs something that turns a veteran into a participant, and an ending with no ongoing mechanics or content has an expiry date. Faction pieces favour several dimensions over one good-or-evil number. This plan answers those with variety (the new job texts), a populated feel (Moon requests, the Freed, bar gossip), visible progress (the Ledger), a shape (the Settling) and an exit (retirement).
+### 5.6 Exposure and a stable footing: how stage 2 is won
+Stage 2 ends when **both** are true:
+1. **The plot is exposed:** the file on the syndicate's head holds, the head is dealt with (arrested, turned, or driven out), and the hidden system's relics are handed to Command or put under a joint charter, by the player's choice. A scene with Command and a public card.
+2. **The economy is stable:** the *Stability* measure (below) has held at "steady" or better across the thirteen known systems for a stretch of **the player's own dealings** (a number of jobs done and a number of lanes served, not days).
 
-## 9. Risks
+**Stability** is one visible measure per system and one overall: it falls with unanswered incidents, shortages and a faction's mood going restive; it rises with relief jobs done, lanes kept open and favours returned to the Moons. It is shown on the Notes tab and a dock board with the last three things that moved it. There is no day count anywhere in it. (**council**: the standing must be visible and legible.)
 
-- **Too soft.** Mitigated by the sharp thread (§4.4) and by dockside friction in the Settling outcomes.
-- **Outcome feels random.** The tally must be legible: the Ledger and the Notes tab show how each faction's mood stands, and the Settling's card says why it happened.
-- **Content cost.** The 30 news lines and 40 gossip lines are the main work; the arcs can be cut to 4.1 and 4.3 and still stand.
-- **Spoilers.** Everything here is after the ending. The guide and early advice must not mention it.
-- **Save and tests.** Store under `game.matters.after` (whole numbers and short text); no save version change expected. Tests: tally and each outcome, the Moon favour, the retirement page, no arc before the wave, wording scan for banned words.
+When both hold, a closing scene and a card: the war is truly done; and a final glimpse at the relics and, far off, at something that is not a Demon and not a parasite (the stage 3 hook; no more is built).
 
-## 9a. Council check, 2026-12-27 (summary)
-Three of four providers answered. Agreed: the Settling must be legible (done in §4.3); the sharp thread is about right if refusing also costs something (done in §4.4); retention is thin without a repeating loop and a money sink (§7a); and the cheapest first slice is the Reopening, the Moons' requests and a visible standing of the lanes. Not adopted: a battle-free decommissioned fleet display, and "legacy characters" after retirement (out of scope).
+## 6. The ship's hacking jobs
+The ship is a person by now. A new job kind, **hack**, is offered on the boards by Command or by a cautious faction: open a locked archive, read a cipher, listen in on a quiet channel, read a ledger. It is played with the existing deck puzzle where the **ship** is a crew member with its own talent: it removes one bad card, or studies without costing a day (once per job). Hack jobs pay in credits, favour or a clue of the cipher kind. The ship's console, which already talks, comments and sometimes asks to be taken to a place. The ship also reads aloud ciphers found at a site (§5.2).
 
-## 10. Build order (when started)
+## 7. Stage 3's door (not built)
+Relics and the drive technology they carry, other subspace ships that can hide, and signals that are not human or Demon: the closing card and a last page of Command's brief leave them open. Nothing is promised in the game's text; the notes in `docs/` record the idea. (operator)
 
-1. State and tally in `game.matters.after`, with the visible "Standing of the lanes" and the five-day warning; the `retool`, `festival` and `reunion` states; the Reopening's news cards; thinner patrols (data and a little code).
-2. The Moons' small requests and the favour meter.
-3. Faction mood and the Settling with its four outcomes, effects through prices, patrols and bar lines.
-4. The sharp thread; the Freed in bars and passage jobs.
-5. Crew futures; the Ledger; retirement.
-5a. Projects and the rhythm of neighbourhood needs (§7a).
-6. A bot pass: the bots reach the wave rarely; use the plot bot's end-state and a forced `freed` flag to run each outcome for 120 days and check money and deaths.
+## 8. What the first draft's other parts become
+- **The four fixed Settling outcomes** are dropped. The war syndicate and the Stability measure replace them. Which faction leads shows in moods, not in a fixed shape.
+- **The sharp thread** (profiteers' bribes and sabotage) is now the plot. Its idea survives in the blackmailed and the willing, and in a few smaller jobs: a **bribe or a sabotage offer** may appear on the boards; both refusing and taking cost something small. (**council**)
+- **Crew futures, retirement, the Ledger and Projects** are kept as later, optional items (not part of the first build): a crew member's own scene, a retirement page, a short list of deeds, and Projects as a repeatable money sink (a festival, a lane beacon). They answer the council's point that a veteran needs a repeating goal. (**council**)
+
+## 9. Rules of the build (apply to every part)
+- **No timer decides a chapter or an ending.** Anything gated is gated by a counted thing the player did: a clue filed, a site cleared, a file that holds, a job done. A background rate may bring events, never close or open a stage.
+- **The game owns the facts.** Hidden roles (clean, blackmailed, willing), the places of incidents and the hidden system are fixed from the seed at stage 2's start; every tell comes from a simulation rule. Test that the same play gives the same result.
+- **Existing seeds do not shift** before the wave: stage 2 touches nothing in a game that has not chosen to carry on.
+- **No makers' wording** in game text (no "slice", "prototype", "placeholder"; banned words scanned by `test_wording`). **No spoilers** before the wave: the guide and the early console advice do not mention stage 2.
+- **Save:** everything under `game.matters.after` (whole numbers and short text); no save version change expected. Older saves load with nothing.
+- **Existing parts reused:** dossier, deck, kidnap, bounty, relics, tracking, boarding raid, bar rooms, news cards, state director, the career offer, the ship console.
+
+## 10. Existing timers to review (not decided here)
+The only timer that ends a story today is the Act I spy deadline ("name the spy by day N", a difficulty setting; after it the spy slips away and the chapter ends, `verdict.gd`). It belongs to the case that starts the game and was designed as its pressure. The operator's rule that endings be by progress may apply to it as well; **a decision is wanted** (keep it as the Act I pressure on every setting; make it a softer cost; or drop it). G49's ten days between the wave and peace is replaced by the "carry on" choice (§1).
+
+## 11. Build order (when started)
+1. The question page after the win scene; `game.matters.after`; peace on "carry on"; the Reopening's data (new states, thinner patrols, the Freed in bars, the Choir turned message-carrier). Tests; no change to un-freed games.
+2. The Moons' small requests through the crew; the favour meter; keepsakes.
+3. The retainer or freelance choice; Stability (the measure and its board).
+4. Incidents and sites; clue collection with the deck; the file on each notable.
+5. Interrogation, kidnap, handover and relics wired to the notables; blackmailed versus willing.
+6. The ship's hack jobs.
+7. The hidden system and the raid; exposure and the stable-footing win; the closing cards.
+8. Later and optional: crew futures, retirement, the Ledger, Projects.
+9. A bot pass: the plot bot's end state with a forced "freed and chosen" flag; run each style for 120 days and check money, deaths and that no stage closes by days.
+
+## 12. Risks
+- **Scope.** This is a stage of its own, bigger than G55 or G56 together. Steps 1 to 3 stand alone and already change the world; steps 4 to 7 are the plot.
+- **Fair deduction.** Notables must be findable without guessing: every clue kind must point somewhere, and a wrong accusation must cost standing and mood but never end the game.
+- **Tone.** Incidents are shown by aftermath and relief; the war syndicate's villainy is greed, not cruelty for its own sake.
+- **Stability must be legible** (council): the board shows its movers; the closing condition is counted deeds, never a hidden tally.
+- **Content.** About 30 news lines, 40 bar lines, ten incident and ten site texts, eight notables' files, and a handful of pictures. Pictures can wait.
