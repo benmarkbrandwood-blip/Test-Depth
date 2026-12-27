@@ -2,6 +2,7 @@
 # A setting kept with the others in user://settings.cfg: automatic (on, but off on the hard difficulty), on, or off.
 extends RefCounted
 
+const Routes = preload("res://core/routes.gd")
 const SETTINGS := "user://settings.cfg"
 const MODES := ["auto", "on", "off"]
 const PAST := 2          # days on from the route's last stop that still count as "just past"
@@ -55,4 +56,23 @@ static func hint(game, route: Array, to_port: String) -> String:
 	var last: String = route.back()
 	if to_port != last and game.can_sail(last, to_port) and data.days_between(last, to_port) <= PAST:
 		return "Just past your route: %s is %s on from %s." % [name, "1 day" if data.days_between(last, to_port) == 1 else "%d days" % data.days_between(last, to_port), data.ports[last].name]
+	return ""
+
+
+# "In your direction": the job's end is where a job in hand or a task of the story goes, or a stop on the way there. `targets` are
+# {port, label} for each such place (the screens gather them). Off with the other hints (the hard setting, or the switch).
+static func direction(game, to_port: String, targets: Array) -> String:
+	if not enabled(game):
+		return ""
+	var data = game.data
+	var name: String = data.ports[to_port].name
+	for t in targets:
+		if t.port == to_port:
+			return "In your direction: %s is where %s goes." % [name, t.label]
+	for t in targets:
+		if t.port == game.port:
+			continue
+		var path: Array = Routes.plan(game, t.port)
+		if path.size() > 1 and to_port in path.slice(0, path.size() - 1):
+			return "In your direction: %s is on the way to %s, where %s goes." % [name, data.ports[t.port].name, t.label]
 	return ""

@@ -32,7 +32,8 @@
     "Press Take it to accept a job. The Jobs tab then follows it, and Show on map points to where it goes. Deliver by the due day: a job that is more than a few days late is lost, and so is your standing with whoever offered it. Work out the days on the Map before you take one: a job you cannot reach in time is worse than none.",
     "You may hold more than one job (up to three) if they are plain deliveries, the crates fit in the hold, and every one can still be delivered in time by going to their places in some order. Two jobs to the same place are the easy case. With a job in hand, the Dock page still lists the others and says why one cannot be taken now. On the Map, pick a place and the jobs here that go there are listed under the orders, with Take it. Jobs with a choice, a boarding, a raider hunt or a drone in them are done alone.",
     "Command's liaison, at some docks, offers other work now and then, and it appears in the same list.",
-    "The bars, the markets and the docks also hold work: bounties, plant expeditions, and other things for other careers. If the Jobs tab is thin, look there."
+    "The bars, the markets and the docks also hold work: bounties, plant expeditions, and other things for other careers. If the Jobs tab is thin, look there.",
+    "A job that ends where a job in hand or a task of the story goes, or at a stop on the way there, is marked \"In your direction\". This hint is on by default, off on the Hard setting, and can be switched in Settings."
    ],
    "picture": "jobs",
    "caption": "The Dock page with a job in hand: the others show why they cannot be taken yet."

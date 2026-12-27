@@ -1106,6 +1106,12 @@ func two_jobs_page() -> void:
 	await process_frame
 	check(ui.find_child("Refused_tz2", true, false) != null and ui.find_child("Refused_tz3", true, false) != null and ui.find_child("Refused_tz1", true, false) == null, "with a job in hand the Dock shows why the others cannot be taken")
 	check(_on_screen(ui, "in time") and _on_screen(ui, "no room in the hold"), "in words")
+	check(ui.find_child("DirectionHint", true, false) != null and _on_screen(ui, "In your direction"), "a job that goes where a job in hand goes says it is in your direction")
+	ui.game.difficulty["preset"] = "hard"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("DirectionHint", true, false) == null, "and not on the hard setting")
+	ui.game.difficulty["preset"] = "normal"
 	ui.tab = "Map"
 	ui.port_pick = base.to_port
 	ui.refresh()

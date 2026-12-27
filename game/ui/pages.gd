@@ -242,7 +242,7 @@ static func settings(ui, box: Node) -> void:
 	for pair in [["always", "Always"], ["first", "First time only"], ["off", "Off"]]:
 		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
 	_text(box, "JOB HINTS", true)
-	_button(box, "Say when a job is on the route or just past it: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
+	_button(box, "Say when a job is on the route, just past it, or in your direction: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
 	_text(box, "STORY PACE", true)
 	_button(box, "Quick storyline: " + ("on (no days to settle in; Command's brief comes sooner)" if Career.quick else "off"), func(): Pace.set_quick(not Career.quick); ui.refresh()).name = "QuickStory"
 	_text(box, "CONSOLE SCREEN", true)
@@ -891,6 +891,7 @@ static func _port(ui, page: Node) -> void:
 	_case_pointer(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
+	var targets: Array = direction_targets(game, data)
 	var refused := {}                # with a job in hand, the others are still shown, with the reason each cannot be taken
 	if not game.job.is_empty():
 		for offer in Jobs.candidates(game):
@@ -925,6 +926,9 @@ static func _port(ui, page: Node) -> void:
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
 			_text(page, along, true).name = "RouteHint"
+		var toward: String = JobHints.direction(game, offer.to_port, targets)
+		if toward != "":
+			_text(page, toward, true).name = "DirectionHint"
 		if offer.get("hunt", "") != "":
 			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.%s" % (" The scanner is burned out; mend it first, or the raiders will have to find you." if Faults.has_effect(game, "scanner_out") else ""))
 		if offer.has("boarding"):
@@ -1811,6 +1815,20 @@ static func _destinations(ui, page: Node) -> void:
 				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
 
 
+# The places that work already in hand goes to: the jobs held, the story's tasks, and Command's brief on a leader.
+static func direction_targets(game, data) -> Array:
+	var out: Array = []
+	for job in Jobs.held(game):
+		out.append({"port": data.jobs[job.id].to_port, "label": "a job in hand"})
+	for item in plot_items(game, data):
+		if item.port != "":
+			out.append({"port": item.port, "label": "a task in hand (%s)" % item.title})
+	var leader: Dictionary = Dossier.leader(game)
+	if not leader.is_empty():
+		out.append({"port": leader.port, "label": "Command's brief"})
+	return out
+
+
 # The jobs on offer here that go to the place picked, to take from the Map; with a job in hand, the reason one cannot be.
 static func _jobs_to(ui, page: Node, to: String) -> void:
 	var game = ui.game
@@ -1823,6 +1841,9 @@ static func _jobs_to(ui, page: Node, to: String) -> void:
 	for offer in here:
 		var why: String = Jobs.refusal(game, offer)
 		_text(page, "%s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
+		var toward: String = JobHints.direction(game, offer.to_port, direction_targets(game, ui.data))
+		if toward != "":
+			_text(page, toward, true)
 		if why == "":
 			_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id}).name = "MapTake_" + offer.id
 		else:
@@ -2338,9 +2359,8 @@ static func _file(ui, page: Node) -> void:
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
-static func _plot(ui, page: Node) -> void:
-	var game = ui.game
-	var data = ui.data
+# The work of the story in hand, each with the place it is to be done (or "").
+static func plot_items(game, data) -> Array:
 	var items: Array = []
 	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
 		items.append({"title": "Command's package for Cantor", "text": "Carry it to Cantor, in Choir's Vigil. Relics are taken at the lock unless the ship runs silent in. Plainly, you meet the Choir; unseen, the package is delivered quietly. Pay %d cr and a name Command wants." % data.choir.pay, "port": data.choir.place})
@@ -2375,6 +2395,12 @@ static func _plot(ui, page: Node) -> void:
 		else:
 			var now: Dictionary = Moons.current(game, on)
 			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask], "port": ""})
+	return items
+
+
+static func _plot(ui, page: Node) -> void:
+	var data = ui.data
+	var items: Array = plot_items(ui.game, data)
 	if items.is_empty():
 		return
 	_text(page, "Command's and the Moons' work in hand", true)
