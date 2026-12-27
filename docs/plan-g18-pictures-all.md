@@ -1,5 +1,7 @@
 # G18: pictures for everything (plan)
 
+**Audit 2026-12-27:** the list below is as of 2026-12-17. Since then the ship pictures grew (prey ships, a warship, ending ships) and every place gained dock, market and bar pictures; see `game/art/pictures.json` for the full record.
+
 **Audit 2026-12-24 (night):** bar-room pictures were added (nine styles); the Helm now shows the ship going under.
 
 **Audit 2026-12-24 (later):** since this plan: faction markets and docks and two broken-equipment pictures were added (see `skill-images.md`). The per-port system pictures here are unchanged.

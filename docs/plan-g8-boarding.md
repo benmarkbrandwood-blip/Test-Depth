@@ -1,5 +1,7 @@
 # Plan: boarding and loot (row 7)
 
+**Audit 2026-12-27:** built. Newer: the people robbed are remembered by client; a client is warm for 20 days (pay x110%) after good service and cold for 12 days (x85%) after a forfeit (`game/data/rules.json`, `client_*`). The price in the line below stands.
+
 **Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).

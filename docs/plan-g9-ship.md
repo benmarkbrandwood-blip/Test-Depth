@@ -1,5 +1,7 @@
 # Plan: the ship's console (row 14)
 
+**Audit 2026-12-27:** built. Newer: with no language model the console answers from written advice and key words (`docs/plan-g53-console-without-model.md`); the checks on a model reply below are unchanged.
+
 **Audit 2026-12-24:** built. Newer: the console answers questions about the world (Haldmark, the Combine, the Moons and so on) from authored entries that change as the ship wakes, and shows a hint line of subjects it can speak of (`plan-g40-encyclopedia.md`). Facts and lore are still chosen by code; the model words only small talk. (Earlier audit: 2026-12-20:** built.)
 
 The operator asked for this on 2026-12-14: a ship panel with its own chat panel; the ship may not know it is sentient yet, with some indications in the interface; try to convince the local model it is the ship, otherwise use prepared responses.

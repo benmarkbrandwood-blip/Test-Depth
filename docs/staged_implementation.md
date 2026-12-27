@@ -1,5 +1,7 @@
 # Librarian — Staged Implementation Process
 
+**Audit 2026-12-27:** the five stages are unchanged and still followed. The game is now at version 0.1.1 (`VERSION`); the packaging stage is `docs/plan-g52-packaging.md`.
+
 **Librarian type:** plan
 
 ## Overview

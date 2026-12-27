@@ -1,5 +1,7 @@
 # G15 E6: the other eleven systems, as data
 
+**Audit 2026-12-27:** built. Decisions in section 2 stand. Newer: pictures were added after (night docks, faction markets and docks, bar kinds); see `game/art/pictures.json`.
+
 **Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24 (later):** the fringe systems (the Scatter, Ashfall) are where raiders now lie in wait (`plan-g38-piracy.md`); their ports each have a market and a dock picture by faction.

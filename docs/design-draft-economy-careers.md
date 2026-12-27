@@ -1,5 +1,7 @@
 # Jobs, careers and trade (draft)
 
+**Audit 2026-12-27:** the design here stands. The jobs file now holds 194 jobs of 16 kinds (cargo 131, smuggling 10, hunt 5, relief, medical, passage and courier 5 each, and others), so section 3.3's wish for a moment for every career is met by data, not by this draft. Up to three plain deliveries may now be held at once (`docs/plan-g55-more-than-one-job.md`).
+
 **Audit 2026-12-24 (night):** Command's list is grouped by kind and the piracy line is now a letter of marque.
 
 **Audit 2026-12-24 (evening):** Command's offer gains piracy and a freelance choice; any career is still open by buying its pod (`plan-g40-playtest-fixes.md`).

@@ -1,5 +1,7 @@
 # G12: music
 
+**Audit 2026-12-27:** built. Newer: the room in the Bar tab picks the mood (bar liveliest, cafe lighter, garden and watch room calmest; `game/ui/music.gd`), and trouble in the bar plays the risk track. A volume slider is still not offered.
+
 **Audit 2026-12-20:** built. A volume slider is still not offered.
 
 **Goal:** background music and short sounds for the slice, made offline (`docs/skill-music.md`) and played by the game.

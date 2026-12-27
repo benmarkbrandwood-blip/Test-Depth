@@ -1,5 +1,7 @@
 # G38: piracy, raiders and patrols (to-do T2, first part)
 
+**Audit 2026-12-27:** built. Since then the jobs file has grown to 194 jobs of 16 kinds; the piracy career and its hunt jobs (5) are as built here.
+
 **Audit 2026-12-24 (night):** the piracy career became Haldmark's letter of marque against ships of the Arc Concord and the Meridian Reaches; raiders are 85% likely on a first fringe run and board a losing ship 90% of the time, less with fighting experience.
 
 **Audit 2026-12-24 (evening):** raiders are now certain on the first run into the Scatter or Ashfall, 30% after, and 4% for a ship they know; pirate-hunt jobs and a piracy career are built (`plan-g40-playtest-fixes.md`). Not built: a raider that boards.

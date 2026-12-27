@@ -1,5 +1,7 @@
 # Making pictures for the game
 
+**Audit 2026-12-27:** the method stands. The day's allowance is about 200 runs (not a measured ceiling); count runs and stop before asking for more. Picture kinds now include the guide's screenshots (taken from the game, not made by the model; `tools/guide/shots.sh`).
+
 **Audit 2026-12-24 (night):** pictures now also cover bar rooms by kind of place (hall, city, den, cellar, farm, transit, garden, watch room, cafe); same recipe and tool.
 
 **Audit 2026-12-24:** pictures made since: the twelve-panel intro (`images/intro/`, `tools/pictures/record_intro.py`), the voyage fold-in and fold-out and the scanner room (`tools/pictures/t4_prompts.json`). `tools/pictures/record.py new DEST SUFFIX SEED PROMPT` files a picture (the suffix is the saved filename tail without `.webp`) and `tools/pictures/to_game.py` ships it to `game/art/pic/` with `pictures.json` (387 records). Z-Image Turbo at 1536x864, 8 steps; the day's allowance rule below is unchanged. Pictures that look like the sea are discarded.

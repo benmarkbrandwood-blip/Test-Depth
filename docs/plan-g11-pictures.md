@@ -1,5 +1,7 @@
 # G11: pictures in the game
 
+**Audit 2026-12-27:** built. Newer: a dock or market picture of the faction that holds the port (`Pages` picks it; plain where none), 20 market, 20 bar and 16 dock pictures in `game/art/pic/places`. The rules below still hold.
+
 **Audit 2026-12-24:** pictures added since: intro panels 1 to 12 (`images/intro/`), `voyage/fold-in`, `voyage/fold-out`, `events/scanner-room` (`plan-g35-intro-story.md`, `tools/pictures/t4_prompts.json`). `game/art/pictures.json` now has 387 records. Still missing: the Snare, full views of the rest of the crew, finds from expeditions, broken-equipment pictures and pictures that differ by place. (Earlier audit: 2026-12-20:** built. Art still missing: the Snare, full views of the rest of the crew, finds from expeditions. No chapter step waits on them.)
 
 Asked for by the operator (2026-12-14): work all the new pictures into the game, with composite

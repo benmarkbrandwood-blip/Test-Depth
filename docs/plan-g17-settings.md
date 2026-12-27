@@ -1,5 +1,7 @@
 # G17: a settings page with difficulty (plan only, not built)
 
+**Audit 2026-12-27:** built. The rule `jobs_held` (three plain deliveries at once, `game/data/rules.json`) is a rule, not a setting; it is not in the table of what the player can change, and does not change with difficulty. The job hints ('on the route', 'in your direction') follow the setting on Hard: off.
+
 **Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).

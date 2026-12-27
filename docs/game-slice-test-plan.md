@@ -1,5 +1,7 @@
 # Game slice test plan: after the first playthrough
 
+**Audit 2026-12-27:** every point here was dealt with by G1 to G14 and later. The jobs file now holds 194 jobs of 16 kinds, and more than one plain delivery may be held at once (G55). Read the points as history.
+
 **Audit 2026-12-24 (night):** the design here is unchanged. Since it was written the game gained rooms to sit in at every place, a letter of marque, grouped career offers and varied crew talk (`plan-g40-playtest-fixes.md`).
 
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
