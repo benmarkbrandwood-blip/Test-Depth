@@ -5764,5 +5764,16 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a grey angular armoured orbital dock station made of blocky modules with floodlit gantry arms and sleek wedge-shaped spaceships docked along it, floating in black space full of bright stars, no ocean, no water, many thin glowing pale blue concentric circular rings of light, at least six rings, expanding outward from the station across the whole starfield like a shockwave, a calm harmonic wave, muted slate colours, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/cover-nebula.webp",
+  "seed": 7601,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic realistic science fiction matte painting, a vast glowing nebula in deep space, swirling clouds of deep blue, teal and violet gas with a warm gold glow near the lower left, many bright stars, dark empty area in the centre, no ship, no planet, no text, no lettering.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
