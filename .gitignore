@@ -33,3 +33,4 @@ music/out/
 
 # Builds made by the export presets (tools/release/build.sh)
 dist/
+reports/

@@ -331,6 +331,48 @@ other vendors. Extend from the [gitleaks rules file](https://github.com/gitleaks
 when adding new providers. See `docs/Pre-send Secret Scan Regex Patterns.md`
 in free-workers for the full research notes and known false-positive analysis.
 
+### Releases, versions and fault reports
+
+From the moment a version goes to anyone other than the developers (a beta, a
+production release, a build handed to a tester), these rules apply. Before that
+they are good habits.
+
+1. **One version number, one build.** Keep the number in one file at the root
+   (`VERSION`) and let the build copy it into the product (a data file, a
+   resource, an About line) so the running program can say which version it is.
+   **Never reuse a number for different contents.** If a published build needs
+   a change, it is a new number, even for a one-line fix.
+2. **Tag every release in git** (`git tag -a v1.2.3 -m "..."`, then push the
+   tag). The tag is what lets anyone rebuild exactly what a user ran:
+   `git checkout v1.2.3`, build, run. A build with no tag cannot be recreated.
+3. **Keep a version history** in `docs/version-history.md` (a **reference**
+   document). One entry per released version, newest first: the date, the tag
+   and commit, what changed, what is known to be wrong, the formats it reads and
+   writes (save, config, database or protocol version), and how to build it.
+   Add the entry **when the version is cut**, not later from memory. Never
+   delete an entry; if a version is withdrawn, mark it withdrawn and say why.
+4. **Fault reports carry the version.** The product should be able to produce
+   one report file (or a copy-and-paste block) that holds: the version and
+   build, the system, what the user was doing or looking at, the recent log
+   lines, and the state needed to recreate the problem (a saved game, the
+   input file, the configuration, a random seed with the sequence of actions).
+   It must hold no names, accounts or secrets (see Personal data, above). If
+   the product has no such report, adding one is the first piece of work after
+   the first outside user appears.
+5. **Log every report.** Keep received reports out of git (they can hold
+   personal data) in a `reports/` folder that is ignored, and add one row per
+   report to a table in the version history: date, version, short symptom,
+   whether it was recreated, the fix and the version that fixed it. A fault
+   found on one version is checked against the others still in use.
+6. **Recreate on the user's version.** To investigate, check out the tag the
+   report names, build that version, load the report's state and reproduce the
+   fault there first. Only then fix it on the current branch, and say in the
+   history which versions had the fault.
+7. **Keep what is needed to read old state.** If a version changes a save or
+   data format, keep a way to read the old one (a version number inside the
+   file, loaders for older numbers, a fixture of each in the tests) so that a
+   report from an older version still loads.
+
 ---
 
 ## 7. Using AI tools: research protocol

@@ -116,6 +116,7 @@ func _init() -> void:
 		test_bombs()
 		test_troubles()
 		test_report()
+		test_replay()
 		test_doom()
 		test_radar()
 		test_waking()
@@ -3563,6 +3564,25 @@ func test_report() -> void:
 	check(Report.text(null, "x", []).contains("no game was running"), "a report can be made with no game")
 	var root := FileAccess.get_file_as_string("res://../VERSION").strip_edges()
 	check(root == "" or Report.version() == root, "data/build.json agrees with VERSION: %s and %s" % [Report.version(), root])
+
+
+# G58: a game replayed from its seed and recorded actions is the same game (the replay tool, tests/replay.gd, relies on it).
+func test_replay() -> void:
+	var game = full_game(77)
+	for step in 12:
+		for a in game.legal_actions():
+			if a.type == "wait":
+				game.apply(a)
+				break
+	var back = Save.from_text(Save.to_text(game), data).game
+	var made = Game.new(data)
+	made.new_game(back.game_seed, back.difficulty)
+	var refused := 0
+	for action in back.history:
+		if made.apply(action.duplicate(true)) != "":
+			refused += 1
+	check(refused == 0, "every recorded action is accepted again")
+	check(Save.to_text(made) == Save.to_text(back), "and the replayed game is exactly the saved one")
 
 
 func test_doom() -> void:

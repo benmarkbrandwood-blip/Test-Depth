@@ -59,6 +59,8 @@ Tests: `game/tests/run.sh` (headless, Godot 4.8 in `~/Applications/godot-4.8/`, 
 
 ## 8. Working Conventions
 
+- **Versions and fault reports (operator, 2026-12-28):** every released version is tagged `v<version>` and has an entry in `docs/version-history.md` (date, commit, changes, known problems, save format) added when it is cut; a released number is never reused for different contents. The game's Report a fault button writes one file (version, screen, log tail, save); received reports go in the git-ignored `reports/` folder and one row each in the history table; recreate a fault on the user's version by checking out its tag, then `game/tests/replay.gd`. See project-guide, "Releases, versions and fault reports".
+
 - **Commits (operator, 2026-12-17):** commit after each finished piece of work once the tests pass, without asking. Add files by name (never `git add -A`, never `images/` as a whole), never include the operator's own files, never push, reset or force anything. Commit messages end with the attribution line. Still ask before deleting files or doing anything large that is hard to undo. The permission to run `git add` and `git commit` without a prompt is in `.claude/settings.json`.
 - Dry-run before the first write to any file or database.
 - Keep diffs small.
