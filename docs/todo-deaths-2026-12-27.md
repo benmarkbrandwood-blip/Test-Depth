@@ -44,4 +44,4 @@ Resuming from a saved game stays possible, so none of this is permanent loss.
 - [x] H1. Pictures (about five) and clips for the new endings, mapped in the game.
 - [x] H2. Tests for each new rule; full logic and screen tests green.
 - [x] H3. A bot that tries two careers (for example kidnapping then bounty work, or trading then botany).
-- [ ] H4. Re-run the bots and update `docs/audit-bots-2026-12-27.md` (or a new audit).
+- [x] H4. Re-run the bots and update `docs/audit-bots-2026-12-27.md` (or a new audit).

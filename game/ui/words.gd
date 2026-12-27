@@ -1026,6 +1026,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.raided % [", ".join(parts), e.cash]
 		"swept":
 			return "The sweep passes over you. Search %d, heat %d." % [e.search, e.heat]
+		"neglect_warning":
+			if e.level == 1:
+				return "The crew mutter about the ship. It has gone too long without mending, and spirits are low. Someone says the drive will not take many more runs like this."
+			return "The engineer will not be moved: the ship is not fit for warp. \"Mend her before the next run, Captain, or I will not answer for where we come out.\""
 		"warp_bomb":
 			if e.get("first", false):
 				return "A flat thump rolls through the hull: a warp bomb. The hunters have learned that the ship hides in a hole in subspace, and they drop charges to shake it shut. Each one heats the hull and tells them where to look. Enough of them close the hole and throw the ship out. A ship in poor repair, or a crew low in heart, feels them worse."

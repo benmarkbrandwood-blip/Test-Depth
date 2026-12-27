@@ -1,24 +1,25 @@
 {
  "neglect": {
-  "gross": 6,
-  "most": 12,
-  "morale_low": 2,
+  "gross": 12,
+  "most": 18,
+  "morale_low": 0,
   "broken_step": 1,
-  "broken_most": 2
+  "broken_most": 1,
+  "warn_before": 4
  },
  "warp": {
-  "step": 6,
-  "low_morale": 5,
-  "cap": 30
- },
- "strain": {
   "step": 3,
+  "low_morale": 5,
   "cap": 25
  },
+ "strain": {
+  "step": 2,
+  "cap": 15
+ },
  "swallow": {
-  "from": 3,
-  "step": 6,
-  "cap": 50
+  "from": 5,
+  "step": 5,
+  "cap": 40
  },
  "endings": {
   "vanished": {

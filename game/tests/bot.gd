@@ -3,12 +3,14 @@
 # Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
 extends "res://tests/run.gd"
 
+const Peril = preload("res://core/peril.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 
 
 var style := "trader"
+var heed := true         # heed=0: the crew's warnings about the state of the ship are ignored
 var duo: Array = []      # duo=kidnapper+bounty: takes the first line, then turns between the two kinds of work
 var duo_days := 15       # days spent on each kind before turning to the other
 var mode := "sandbox"      # sandbox: the spy never gets away (no deadline), so the whole economy is tested; story: the real deadline, and the bot investigates
@@ -71,6 +73,7 @@ func _init() -> void:
 			"funded": funded = int(kv[1])
 			"repay": repays = kv[1] == "1"
 			"nocareer": nocareer = kv[1] == "1"
+			"heed": heed = kv[1] == "1"
 			"dossier": dossier = int(kv[1])
 			"advance":
 				for kind in data.rules.career.advance.values():
@@ -197,7 +200,7 @@ func play_one(s: int) -> Dictionary:
 		debt += d.owed
 	debt += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
 	if game.ending.get("outcome", "") in ["killed", "fell", "impounded", "vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds", "surrounded"]:
-		note("end:" + game.ending.outcome, s, "day %d cash %d debts %s career %s port %s" % [game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port])
+		note("end:" + game.ending.outcome, s, "day %d cash %d debts %s career %s port %s neglect %d morale %d broken %s" % [game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port, game.matters.get("peril", {}).get("neglect", 0), game.morale, str(Faults.broken_ids(game))])
 	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
@@ -580,6 +583,16 @@ func keep_house(game, legal: Array) -> Dictionary:
 		if a.type == "repay":
 			return a
 	var active: Array = Faults.active_ids(game)
+	if heed and Peril.urgent(game) and not Faults.broken_ids(game).is_empty():      # warned: see to the ship before the next run, job or no job
+		for a in legal:
+			if a.type == "repair" and game.cash >= data.faults[a.fault].repair.cost:
+				return a
+		for a in legal:
+			if a.type == "travel" and a.to == data.rules.repair_port and game.port != data.rules.repair_port and game.cash >= 400:
+				return a
+		for a in legal:
+			if a.type == "patch":
+				return a
 	if not active.is_empty() and not smart_patch_only():
 		for a in legal:
 			if a.type == "repair" and game.cash >= data.faults[a.fault].repair.cost + 150:

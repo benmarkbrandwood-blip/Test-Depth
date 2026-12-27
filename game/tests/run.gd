@@ -3183,14 +3183,15 @@ func test_peril() -> void:
 		Peril.on_arrival(game)
 	check(Peril.neglect(game) == 0, "a sound, cheerful ship builds no neglect")
 	game.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
-	game.morale = 1
-	for n in 3:
+	game.morale = 0
+	for n in 6:
 		Peril.on_arrival(game)
-	check(Peril.neglect(game) == 6 and Peril.gross(game), "a broken fault and low spirits add up: %d" % Peril.neglect(game))
+	check(game.events.filter(func(e): return e.kind == "neglect_warning").map(func(e): return e.level) == [1, 2], "the crew warn twice on the way")
+	check(Peril.urgent(game) and Peril.neglect(game) == 12 and Peril.gross(game), "a broken fault and low spirits add up: %d" % Peril.neglect(game))
 	game.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
 	game.morale = 4
 	Peril.on_arrival(game)
-	check(Peril.neglect(game) == 5, "mending it lets the count fall")
+	check(Peril.neglect(game) == 9, "mending it lets the count fall fast")
 	var spy = fresh()
 	spy.morale = 0
 	spy.faults.recycler = {"broken": 1, "patched": 0, "in": 0}

@@ -6,14 +6,16 @@ words: `game/data/peril.json`. Nothing here happens before the spy case is close
 games can be loaded again after any of these endings.
 
 ## Neglect
-`matters.peril.neglect` (0 to 12). On every docking: plus 1 for each broken fault (at most 2), plus 1 if morale is 2 or
-less; otherwise minus 1. "Gross" is 6 or more (about three bad dockings in a row).
+`matters.peril.neglect` (0 to 18). On every docking: plus 1 if any fault is broken, plus 1 more if morale is 0; with
+nothing broken it falls by 2 (3 if morale is 3 or more). "Gross" is 12 or more (a dozen dockings of neglect). The crew
+warn at 8 and at 12 (`neglect_warning`), and again after the count has dropped below 6. (First tuning, gross at 6, ended
+every bot game by day 14 to 40: see `docs/audit-bots-peril-2026-12-27.md`.)
 
 ## Lost in warp (A, B1, B2)
-- Leaving on a trip with gross neglect: a chance of 6 percent per point past 5 (plus 5 if morale is 1 or less), at most 30.
+- Leaving on a trip with gross neglect: a chance of 3 percent per point past 11 (plus 5 if morale is 1 or less), at most 25.
   Hit: half the time "vanished" (the ship never comes out), half "trapped" (out beside a star, drive dead).
-- Jumping in a duel, or surfacing on a quarry in a hunt, with gross neglect: 3 percent per point, at most 25, same two endings.
-- A hunter that comes out right in front of the ship in a duel: with neglect 3 or more, 6 percent per point (at most 50), the ship is "swallowed".
+- Jumping in a duel, or surfacing on a quarry in a hunt, with gross neglect: 2 percent per point, at most 15, same two endings.
+- A hunter that comes out right in front of the ship in a duel: with neglect 5 or more, 5 percent per point (at most 40), the ship is "swallowed".
 
 ## Warp bombs and long hunts (C)
 - After the Waking, a hunter's dive may drop a warp bomb each turn. Story stage (0 to 5: Waking, passenger, first Moon,
@@ -24,7 +26,7 @@ less; otherwise minus 1. "Gross" is 6 or more (about three bad dockings in a row
 - Some hunters linger: the dive lasts 18 turns, not 9 (chance by stage 0, 12, 22, 32, 45, 60 percent). Heat must be vented.
 
 ## Fights (D, G)
-- A bad fight (lost, or the worst hurt at half strength or less) is noted. For 4 days after it the next fight finds the crew
+- A bad fight (lost, or a crewman knocked out) is noted. For 4 days after it the next fight finds the crew
   tired: their strength is halved, and from the third turn they give out and leave the Captain alone. If that fight is
   lost the Captain is surrounded: ending "surrounded".
 - Every fight takes a shift (won) or two (lost or badly hurt). In port time passes properly (wages, jobs); under way it never runs past something due.

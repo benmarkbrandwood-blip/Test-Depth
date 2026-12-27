@@ -26,6 +26,11 @@ static func neglect(game) -> int:
 	return state(game).get("neglect", 0)
 
 
+# The ship is near the point where a warp trip may not end well: time to see to it.
+static func urgent(game) -> bool:
+	return live(game) and neglect(game) >= cfg(game).neglect.gross - cfg(game).neglect.warn_before
+
+
 static func gross(game) -> bool:
 	return neglect(game) >= cfg(game).neglect.gross
 
@@ -39,8 +44,17 @@ static func on_arrival(game) -> void:
 	if game.morale <= n.morale_low:
 		add += 1
 	var now: int = neglect(game)
-	now = clampi(now + add if add > 0 else now - 1, 0, n.most)
-	state(game)["neglect"] = now
+	now = clampi(now + add if add > 0 else now - (3 if game.morale >= 3 else 2), 0, n.most)      # a mended ship, and a crew in heart, recover fast
+	var s: Dictionary = state(game)
+	s["neglect"] = now
+	if now < n.gross - n.warn_before - 2:      # mended: the crew will warn again next time
+		s.erase("warned")
+	elif now >= n.gross and s.get("warned", 0) < 2:
+		s["warned"] = 2
+		game.events.append({"kind": "neglect_warning", "level": 2})
+	elif now >= n.gross - n.warn_before and s.get("warned", 0) < 1:
+		s["warned"] = 1
+		game.events.append({"kind": "neglect_warning", "level": 1})
 
 
 # How far the story has come, 0 to 5: the Waking, the passenger, the first Moon, all the Moons, three worlds released.
@@ -133,7 +147,7 @@ static func after_fight(game, e: Dictionary) -> void:
 	if e.why == "doom":
 		Verdict.close(game, e.get("end", "ambushed"))
 		return
-	if e.result == "lost" or e.share <= cfg(game).tired.share:
+	if e.result == "lost" or not e.down.is_empty():      # beaten, or somebody knocked out
 		state(game)["hurt_day"] = game.day()
 	if e.result == "lost" and e.get("tired", 0) == 1:
 		Verdict.close(game, "surrounded")
