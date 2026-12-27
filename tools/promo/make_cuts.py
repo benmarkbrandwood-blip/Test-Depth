@@ -44,24 +44,31 @@ CUTS = {
    ("still_events_ending-ascended", 0, 4, ""),
    ("title_loop", 0, 4, "TEST DEPTH"),
  ]},
- "C": {"title": "C: play first (ROUGH: capture slots are cards)", "music": "tension.ogg", "shots": [
+ "C": {"title": "C: play first (screen captures from the game)", "music": "tension.ogg", "shots": [
    ("title_loop", 0, 3, "TEST DEPTH"),
-   ("SLOT:ship screen and crew tab", 0, 3, "Command the ship."),
-   ("SLOT:map and lane chart, choosing a run", 0, 3, "Chart your course."),
-   ("SLOT:jobs board", 0, 3, "Take the work."),
-   ("SLOT:market, buying and selling", 0, 3, "Make it pay."),
-   ("SLOT:bar, gossip and a tip", 0, 3, "Listen in bars."),
-   ("SLOT:scanner, a ship being stalked", 0, 3, "Watch them. Follow them."),
-   ("passage_silent-running", 0, 3, "Run silent."),
-   ("SLOT:silent running with a warp bomb", 0, 3, "Hide. Or be bombed out."),
-   ("SLOT:jump duel", 0, 3, "Fight the jump."),
-   ("SLOT:boarding party and a blade fight", 0, 3, "Board them."),
-   ("SLOT:crew brawl, tired crew warning", 0, 3, "Keep the crew in heart."),
+   ("CAP:ship", 0.5, 4, "Command the ship."),
+   ("CAP:map", 3.5, 4, "Chart your course."),
+   ("CAP:jobs", 0.5, 4, "Take the work."),
+   ("CAP:market", 0.5, 4, "Make it pay."),
+   ("CAP:bar", 0.5, 4, "Listen in bars."),
+   ("CAP:scanner", 3.5, 4, "Watch them. Follow them."),
+   ("CAP:silent", 1.0, 4, "Run silent."),
+   ("CAP:duel", 0.5, 4, "Fight the jump."),
+   ("CAP:boarding", 2.5, 4, "Board them."),
+   ("CAP:fight", 2.5, 4, "Keep the crew in heart."),
    ("story_moon-warden", 0, 3, "Find out what the war is for."),
    ("story_wave", 0, 4, ""),
    ("title_loop", 0, 3, "TEST DEPTH"),
  ]},
 }
+
+def _derived():
+    A = CUTS["A"]["shots"]; C = CUTS["C"]["shots"]; B = list(CUTS["B"]["shots"])
+    i = [x[0] for x in B].index("story_reel-7")      # the third Demon clip goes; its caption moves to the next shot
+    B.pop(i)
+    B[i] = (B[i][0], B[i][1], B[i][2], "How will it end?")
+    CUTS["ACB"] = {"title": "A then C then B (third Demon clip removed from B)", "music": None, "parts": [
+        ("dive.ogg", A[:-1]), ("tension.ogg", C[:-1]), ("title_1.ogg", B)]}
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -76,7 +83,10 @@ def shot(i, clip, start, secs, cap, tmp):
         dt = f",drawtext=fontfile={FONT}:text='{esc(cap)}':fontcolor=white:fontsize=54:borderw=3:bordercolor=black@0.8:x=(w-text_w)/2:y=h-110:enable='between(t,0.4,{secs-0.2})'"
     fades = f",fade=t=in:st=0:d=0.3,fade=t=out:st={secs-0.3}:d=0.3"
     vf = f"scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p{dt}{fades}"
-    if clip.startswith("SLOT:"):
+    if clip.startswith("CAP:"):
+        src = OUT / "cap" / f"{clip[4:]}.avi"
+        run(["ffmpeg","-y","-loglevel","error","-ss",str(start),"-i",str(src),"-vf",vf,"-t",str(secs),"-an",str(out)])
+    elif clip.startswith("SLOT:"):
         label = esc("CAPTURE SLOT: " + clip[5:])
         vf = f"drawtext=fontfile={FONT}:text='{label}':fontcolor=0xe8c060:fontsize=44:x=(w-text_w)/2:y=(h-text_h)/2,fps={FPS},format=yuv420p{dt}{fades}"
         run(["ffmpeg","-y","-loglevel","error","-f","lavfi","-i",f"color=c=0x101820:s={W}x{H}:d={secs}","-vf",vf,"-t",str(secs),"-an",str(out)])
@@ -86,7 +96,17 @@ def shot(i, clip, start, secs, cap, tmp):
     return out
 
 def build(name):
-    cut = CUTS[name]; tmp = OUT / f"tmp_{name}"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
+    cut = CUTS[name]
+    if "parts" in cut:
+        files = []
+        for k, (music, shots) in enumerate(cut["parts"]):
+            CUTS[f"{name}_{k}"] = {"title": "part", "music": music, "shots": shots}
+            build(f"{name}_{k}"); files.append(OUT / f"promo-{name}_{k}.mp4")
+        lst = OUT / f"list_{name}.txt"; lst.write_text("".join(f"file '{f}'\n" for f in files))
+        run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(lst),"-c","copy",str(OUT / f"promo-{name}.mp4")])
+        for f in files: f.unlink()
+        lst.unlink(); print("made", OUT / f"promo-{name}.mp4", "-", cut["title"]); return
+    tmp = OUT / f"tmp_{name}"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
     parts = [shot(i, *s, tmp) for i, s in enumerate(cut["shots"])]
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
     silent = tmp / "silent.mp4"
@@ -101,4 +121,5 @@ def build(name):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for n in (sys.argv[1:] or list(CUTS)): build(n)
+    _derived()
+    for n in (sys.argv[1:] or ["A", "B", "C", "ACB"]): build(n)

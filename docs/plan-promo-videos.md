@@ -41,3 +41,14 @@ within its use restrictions. Z-Image and Qwen are Apache 2.0. Confirm in each li
 ## Later
 - A music-only end card and a 15 s social cut from B once the ship-in-the-sun picture exists.
 - Review each final cut with a contact sheet about one frame per second, and listen once on speakers.
+
+
+## Update (2026-12-27): captures made, all four films rendered
+Xvfb is installed. `tools/promo/capture.sh SHOT` runs the real game on an invisible 1280 x 720 display, with a throwaway save folder (`XDG_DATA_HOME`) and no language model,
+recording through Godot's own `--write-movie` (30 fps, `dist/promo/cap/SHOT.avi`). `tools/promo/capture.gd` sets each scene up from a fixed seed and drives the real chips:
+title, ship and crew, map and lane chart, jobs, market, bar, scanner with a stalked contact, silent running, jump duel, blade fight, fight in a prize's hold.
+`python3 tools/promo/make_cuts.py` now makes `promo-A.mp4` (28 s), `promo-B.mp4` (77 s), `promo-C.mp4` (53 s, real captures; the slot cards are gone) and
+`promo-ACB.mp4` (147 s: A, then C, then B, with the title card dropped from A and C so it shows once, and the third Demon clip (`story_reel-7`) removed from B, its caption
+"How will it end?" moved to the next shot). Standalone B keeps all three Demon clips.
+Not captured in the game: the Moon and the wave (clips used). The captures show the game's plain text screens; the pictures and clips carry the look.
+The scanner shot sets a contact by hand (a real scan seldom finds one in a few seconds). The ship-in-the-sun picture is still to redo (gap 1).
