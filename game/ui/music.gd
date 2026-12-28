@@ -14,7 +14,7 @@ const ROOMS := {"bar": "room_bar", "cafe": "room_cafe", "garden": "room_garden",
 # What happened -> which short sound. Several events at once play the first one listed.
 const STINGS := {"chapter": "victory", "ended": "game_over", "snared": "ambush_emerge", "hunter": "alert", "deep": "alert",
 	"assassin": "alert", "overdue": "alert", "looted": "discover", "handed_over": "objective_progress", "repaid": "objective_progress",
-	"captured": "objective_solved", "duel": "alert", "fight_start": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
+	"captured": "objective_solved", "after_right": "objective_solved", "after_over": "victory", "after_wrong": "defeat", "hired_hunter": "alert", "duel": "alert", "fight_start": "alert", "hunt": "alert", "duel_destroyed": "objective_solved", "duel_crippled": "objective_solved",
 	"duel_lost": "defeat", "seized": "defeat", "forfeited": "defeat", "released": "defeat",
 	"paid": "coins", "distress_real": "coins", "distress_trick": "lure", "lure_sprung": "lure", "thief": "lure", "stalk_begin": "fold", "waking": "waking"}
 

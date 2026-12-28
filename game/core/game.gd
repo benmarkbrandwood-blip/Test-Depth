@@ -39,6 +39,7 @@ const Scanner = preload("scanner.gd")
 const Orders = preload("orders.gd")
 const Matters = preload("matters.gd")
 const Gifts = preload("gifts.gd")
+const After = preload("after.gd")
 const Choir = preload("choir.gd")
 const Duel = preload("duel.gd")
 const Hunt = preload("hunt.gd")
@@ -472,6 +473,8 @@ func _moves() -> Array:
 			out.append({"type": "take_career", "career": kind})
 	for o in Orders.offered(self):
 		out.append({"type": "take_order", "order": o.id})
+	if After.on(self):
+		out.append_array(After.moves(self))
 	if Tracking.can_report(self):
 		out.append({"type": "report_trace"})
 	if Tracking.can_tell_command(self):
@@ -527,6 +530,14 @@ func apply(action: Dictionary) -> String:
 			events = []
 			history.append(action.duplicate(true))
 		return no
+	if action.get("type") == "carry_on":    # the answer to the question after the wave: it takes no time, and waits for no dock
+		if not After.can_ask(self):
+			return "there's nothing to carry on from"
+		events = []
+		After.begin(self)
+		history.append(action.duplicate(true))
+		Diary.tick(self, action)
+		return ""
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
 	if looking and not Investigate.open(self):
 		return "there's nothing left to look into"
@@ -709,6 +720,8 @@ func apply(action: Dictionary) -> String:
 			why = Dossier.watch(self, action.get("way"))
 		"embed":
 			why = Career.embed(self, action.get("days"))
+		"after_terms", "after_do", "after_line", "after_name", "after_settle", "after_face", "after_favour":
+			why = After.apply(self, action)
 		"take_order":
 			why = Orders.take(self, action.get("order"))
 		"take_career":
@@ -794,6 +807,8 @@ func apply(action: Dictionary) -> String:
 			Chances.after(self, e)
 		elif e.kind == "fight_end" and e.why == "host":
 			Passenger.after(self, e)
+		elif e.kind == "fight_end" and e.why == "after":
+			After.fought(self, e)
 		if e.kind == "fight_end":
 			Peril.fight_time(self, e)
 	Jobs.expire(self)

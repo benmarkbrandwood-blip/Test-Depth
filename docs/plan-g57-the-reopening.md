@@ -2,7 +2,9 @@
 
 **Librarian type:** plan
 
-**Status:** plan, final for now (2026-12-28). Rewritten three times after the operator's direction and an advisor's review (the first draft used a day-60 timer and four fixed outcomes). Nothing here is built. **Work stops here until there is player feedback on stage 1** (§13). It follows `docs/plan-g49-after-the-wave.md` and `docs/plan-g46-demon-reel.md`. Council rounds (advice, devil's advocate, a check of the first draft) and a web search on what keeps players of sandbox and trading games going after the story shaped the first draft; what survives from them is marked **(council)** below.
+**Status (2026-12-28, later):** the operator lifted the wait for player feedback, and Part 2 is **built**: `docs/plan-g64-part-two.md`, which wins where the two differ. What follows is the plan as it stood.
+
+**Status before that:** plan, final for now (2026-12-28). Rewritten three times after the operator's direction and an advisor's review (the first draft used a day-60 timer and four fixed outcomes). Nothing here is built. **Work stops here until there is player feedback on stage 1** (§13). It follows `docs/plan-g49-after-the-wave.md` and `docs/plan-g46-demon-reel.md`. Council rounds (advice, devil's advocate, a check of the first draft) and a web search on what keeps players of sandbox and trading games going after the story shaped the first draft; what survives from them is marked **(council)** below.
 
 ## 0. The operator's rules for this plan
 

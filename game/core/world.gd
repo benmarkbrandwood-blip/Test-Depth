@@ -4,6 +4,7 @@ extends RefCounted
 
 const Moons = preload("moons.gd")
 const Chord = preload("chord.gd")
+const After = preload("after.gd")
 
 
 # Called after every action: the days that have turned over since the last look.
@@ -52,7 +53,7 @@ static func _day(game, today: int) -> void:
 	if calm.is_empty():
 		return
 	var system: String = calm[game.rng.between("world", 0, calm.size() - 1)]
-	var ids: Array = game.data.states.keys().filter(func(k): return not (Chord.freed(game) and game.data.states[k].get("war", false)))
+	var ids: Array = game.data.states.keys().filter(func(k): return not (Chord.freed(game) and game.data.states[k].get("war", false)) and (After.on(game) or not game.data.states[k].get("new_world", false)))
 	var id: String = ids[game.rng.between("world", 0, ids.size() - 1)]
 	var record: Dictionary = game.data.states[id]
 	if record.closes_lanes and not may_blockade(game, system):

@@ -2472,6 +2472,304 @@
    ]
   },
   {
+   "id": "after_begun",
+   "weight": 5,
+   "lines": [
+    "New notebook. The old one ended with the war, and I'd thought that would be a good place to stop. Then somebody left a relief ship drifting outside Haven with a dead drive, and painted themselves grey to do it. There were forty tonnes of flour aboard. I keep coming back to the flour.",
+    "I found this notebook on a stall at Haven. It's got a duck on the cover, because that's what they're making now. I'd planned to fill it with nothing in particular. I had one good day at that."
+   ],
+   "on": [
+    "after_begun"
+   ],
+   "once": true
+  },
+  {
+   "id": "after_command",
+   "weight": 2,
+   "lines": [
+    "I'm on Brandt's books again. It's proper money, and I like Brandt. I just noticed that I'd said yes before I'd thought about what I'd have to say in return."
+   ],
+   "on": [
+    "after_terms"
+   ],
+   "if": {
+    "choice": 0
+   },
+   "once": true
+  },
+  {
+   "id": "after_self",
+   "weight": 2,
+   "lines": [
+    "I told Brandt that I'd do it as myself. No books, no orders, nobody to report to. I've got no idea how to do that. I made a list, and then I didn't know who to show it to."
+   ],
+   "on": [
+    "after_terms"
+   ],
+   "if": {
+    "choice": 1
+   },
+   "once": true
+  },
+  {
+   "id": "after_mercies",
+   "weight": 4,
+   "lines": [
+    "I went aboard the Small Mercies. They'd written the days on the galley wall, the way you do, and under the third one somebody had drawn a cake. They held on to the flour the whole time. I've been shot at by better-armed people, and I've never been so angry."
+   ],
+   "on": [
+    "after_said"
+   ],
+   "if": {
+    "at": 0,
+    "scene": 0
+   },
+   "once": true
+  },
+  {
+   "id": "after_farside",
+   "weight": 4,
+   "lines": [
+    "Farside smells of smoke and wet blankets. Everyone I spoke to knew who'd done it, and they all said the same name, and none of them had seen a thing. That's the part that frightens me. It fits so well. Somebody knew that it would."
+   ],
+   "on": [
+    "after_said"
+   ],
+   "if": {
+    "at": 1,
+    "scene": 0
+   },
+   "once": true
+  },
+  {
+   "id": "after_antiphon",
+   "weight": 4,
+   "lines": [
+    "You wouldn't think that you could steal a room full of singing. The shelves are empty, and the Choir walk round them as if they were still there. One of them hummed a bit of what was on the third shelf, and stopped, because that was all that they had left of it."
+   ],
+   "on": [
+    "after_said"
+   ],
+   "if": {
+    "at": 2,
+    "scene": 0
+   },
+   "once": true
+  },
+  {
+   "id": "after_weekend",
+   "weight": 4,
+   "lines": [
+    "A liner, this time. Holidaymakers. Somebody's grandfather told me about it with his party hat on, because he'd forgotten that he was wearing it. I wrote down everything he said, and I didn't mention the hat."
+   ],
+   "on": [
+    "after_said"
+   ],
+   "if": {
+    "at": 3,
+    "scene": 0
+   },
+   "once": true
+  },
+  {
+   "id": "after_quiet_case",
+   "weight": 3,
+   "lines": [
+    "I know the names of all eight of them, and what they paint their ships with, and where they keep their money. It's all in the register. I've never met a secret with so much paperwork.",
+    "{anyone} asked me at supper who I thought it was. I said that I was trying not to think it yet. The last time I did this, I got quite good at suspecting people, and I didn't enjoy finding that out.",
+    "We passed a patrol ship today, and we both slowed down, and nobody could think what to say. In the end they asked if we needed any onions.",
+    "I used to know what the other side looked like. Now it could be anybody who's worse off since the shooting stopped, and there are more of those than you'd think.",
+    "There was a line in the paper about a school opening. Four sentences. It was under the weather. I cut it out and stuck it in here.",
+    "The crew have started making plans for \"after\". They used to do it as a joke. {engineer} wants a garden. I've been told that I'm allowed to visit.",
+    "Slept right through. I woke up in a panic, because nothing had woken me up."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "part_two_open"
+   ]
+  },
+  {
+   "id": "after_wrong",
+   "weight": 5,
+   "lines": [
+    "I was wrong about {name}. I said it to their face, and I watched them work out what I thought of them. I've apologised. They'll tell people, and they'd be right to.",
+    "It wasn't {name}. I'd put it together so neatly, too. I had the money, and I had one more thing, and I didn't wait for the next. I should know better than anyone."
+   ],
+   "on": [
+    "after_wrong"
+   ],
+   "flash": true
+  },
+  {
+   "id": "after_right_made",
+   "weight": 5,
+   "lines": [
+    "It was {name}, and it was hardly {name} at all. Somebody had found out the worst thing that ever happened to them, and used it like a handle. I went in there angry, and I came out not knowing where to put it.",
+    "{name} told me before I'd finished asking. I think they'd been waiting for someone to ask. I wanted a villain today, and what I got was a person who hadn't slept since spring.",
+    "I had a speech ready for {name}. I didn't use it. You can't shout at someone who's already shaking."
+   ],
+   "on": [
+    "after_right"
+   ],
+   "if": {
+    "role": "squeezed"
+   },
+   "flash": true
+  },
+  {
+   "id": "after_right_paid",
+   "weight": 5,
+   "lines": [
+    "It was {name}. For money. There wasn't anything behind it, no plan and no hatred. They'd been offered a sum, and they'd thought about it for an afternoon. I kept waiting for the rest of the explanation.",
+    "{name} did it, and said so, and wanted to know if there'd be any trouble about the paint. I've met people who tried to kill me that I liked better.",
+    "I asked {name} if they'd thought about who was aboard. They had. They'd thought about it, and then they'd asked for a bit more."
+   ],
+   "on": [
+    "after_right"
+   ],
+   "if": {
+    "role": "willing"
+   },
+   "flash": true
+  },
+  {
+   "id": "after_kept",
+   "weight": 5,
+   "lines": [
+    "I didn't tell Brandt. I said that it was dealt with, and I kept my face still, and I expect that Brandt knew. I've been on the other end of a secret like that. I don't want to be somebody's handle."
+   ],
+   "on": [
+    "after_settled"
+   ],
+   "if": {
+    "role": "squeezed",
+    "choice": 0
+   }
+  },
+  {
+   "id": "after_told",
+   "weight": 5,
+   "lines": [
+    "I gave Command the name. It was the right thing to do, and they went quietly, and they thanked me, which I hadn't expected and would rather not have had."
+   ],
+   "on": [
+    "after_settled"
+   ],
+   "if": {
+    "role": "squeezed",
+    "choice": 1
+   }
+  },
+  {
+   "id": "after_facing",
+   "weight": 5,
+   "lines": [
+    "They had to stand there and say it to the people they'd done it to. It took all afternoon. Nobody shouted. An old man asked them if they'd been cold, and then he answered for them. \"No,\" he said, \"I don't suppose you were.\""
+   ],
+   "on": [
+    "after_settled"
+   ],
+   "if": {
+    "role": "willing",
+    "choice": 1
+   }
+  },
+  {
+   "id": "after_mended",
+   "weight": 4,
+   "lines": [
+    "They're putting it right. It'll have a scar, and people will point at it and say, \"That's where it was.\" But the doors are open again. I stood in the way for a bit, just to see people walk past.",
+    "There's bread from the wrong side on the stalls again, and somebody complaining about the price of it. I could have listened to that all day.",
+    "I've mended a few things in my time, mostly by hitting them. This is slower. You have to go round and tell everyone, one at a time, that it wasn't who they thought.",
+    "It's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means."
+   ],
+   "on": [
+    "after_mended"
+   ]
+  },
+  {
+   "id": "after_hired",
+   "weight": 4,
+   "lines": [
+    "We were hunted today, and it wasn't the war. Somebody had paid for it. There's an invoice somewhere with my ship's name on it. I lay there in the dark, listening to them look for us, and found that I was wondering what we'd cost."
+   ],
+   "on": [
+    "hired_hunter"
+   ],
+   "once": true
+  },
+  {
+   "id": "after_face_wrong",
+   "weight": 5,
+   "lines": [
+    "I said it to {name}, and it wasn't true. They put down the plate they were holding. I've known them since the first blanket. I don't think that I'll ever be offered soup in quite the same way."
+   ],
+   "on": [
+    "after_face"
+   ],
+   "if": {
+    "ok": 0
+   },
+   "flash": true
+  },
+  {
+   "id": "after_face_right",
+   "weight": 5,
+   "lines": [
+    "It was {name}. They'd carried blankets for people they'd made cold. I don't think it was a mask. I think that they meant every one of those blankets. I'd find it so much easier if they hadn't.",
+    "{name}. I'd worked it out a week ago, from the smallest things, and I'd gone on hoping that I was just being nosy about a friend. Nobody at the table finished their pudding."
+   ],
+   "on": [
+    "after_face"
+   ],
+   "if": {
+    "ok": 1
+   },
+   "flash": true
+  },
+  {
+   "id": "after_way",
+   "weight": 5,
+   "lines": [
+    "So it's a yard, out past Hulk, where the chart says that there isn't anything. They told us the turning. I've gone over it with {navigator} three times. We leave in the morning. {first_officer} asked if I was frightened, and I said yes, and then we both felt better."
+   ],
+   "on": [
+    "after_way"
+   ],
+   "once": true
+  },
+  {
+   "id": "after_over",
+   "weight": 5,
+   "lines": [
+    "It's finished. The yard makes pumps. I sat on the bench outside for a while, with my hands in my pockets, and two hundred people went past me on their way to lunch, and every one of them was arguing about something that didn't matter. I hope they never stop."
+   ],
+   "on": [
+    "after_over"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "after_done_quiet",
+   "weight": 3,
+   "lines": [
+    "I looked something up in this notebook today, and read half of it by accident. It's a funny thing. I'd have sworn that I was braver than that, and that everybody else was less kind.",
+    "We carried a crate of teapots to a wedding. That was the whole job. They made us stay for the dancing.",
+    "Somebody at the dock asked me what the ship was for. I had to think about it. I said that it was for going and seeing how people were.",
+    "The Fund sent me a receipt. It's for a button.",
+    "{anyone} has put a pot of something green in the chart room. We've all been told not to touch it. We've all touched it."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "part_two_done"
+   ]
+  },
+  {
    "id": "echo_death",
    "weight": 3,
    "lines": [

@@ -15,7 +15,7 @@ static func cfg(game) -> Dictionary:
 
 # A hunter dive only: not a drone wait, not a hold at a chord world.
 static func possible(game) -> bool:
-	return not game.dive.is_empty() and not game.dive.has("drone") and not game.dive.has("window")
+	return not game.dive.is_empty() and not game.dive.has("drone") and not game.dive.has("window") and not game.dive.has("after")
 
 
 static func _stored(game) -> Dictionary:

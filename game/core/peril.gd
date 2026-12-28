@@ -5,6 +5,7 @@ extends RefCounted
 
 const Verdict = preload("verdict.gd")
 const Gifts = preload("gifts.gd")
+const After = preload("after.gd")
 const Faults = preload("faults.gd")
 
 
@@ -77,7 +78,7 @@ static func stage(game) -> int:
 
 # Hunters and warships drop warp bombs once the ship has woken: now and then at first, every turn by the end.
 static func bombs_on(game) -> bool:
-	return live(game) and stage(game) >= 1
+	return live(game) and stage(game) >= 1 and not After.on(game)      # the bombs were the war's
 
 
 static func hole_most(game) -> int:
@@ -91,7 +92,7 @@ static func hole_most(game) -> int:
 # One turn under: a bomb may fall. It warms the hull, tells the hunter where to look, and shakes the open hole.
 # A broken ship feels it worse. True when the hole has been shaken shut.
 static func bomb(game) -> bool:
-	if not bombs_on(game) or game.dive.has("drone") or game.dive.has("window"):
+	if not bombs_on(game) or game.dive.has("drone") or game.dive.has("window") or game.dive.has("after"):
 		return false
 	var percent: int = cfg(game).bombs.percent[stage(game)] * by_setting(game).radar / 100
 	if Gifts.has(game, "warden"):
@@ -186,7 +187,7 @@ static func after_fight(game, e: Dictionary) -> void:
 		return
 	if e.result == "lost" or not e.down.is_empty():      # beaten, or somebody knocked out
 		state(game)["hurt_day"] = game.day()
-	if e.result == "lost" and e.get("tired", 0) == 1:
+	if e.result == "lost" and e.get("tired", 0) == 1 and e.why != "after":     # Part 2's fights are lost, not fatal: you're put back aboard
 		Verdict.close(game, "surrounded")
 
 

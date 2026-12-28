@@ -10,6 +10,7 @@ const Jobs = preload("jobs.gd")
 const Faults = preload("faults.gd")
 const Stations = preload("stations.gd")
 const Gifts = preload("gifts.gd")
+const After = preload("after.gd")
 const Chord = preload("chord.gd")
 const Troubles = preload("troubles.gd")
 
@@ -26,7 +27,7 @@ static func start(game, intercept := false) -> void:
 		game.dive["got"] = 0
 		game.events.append({"kind": "deep"})
 	else:
-		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else "hunter")})
+		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else ("hired_hunter" if game.voyage.has("hired") else "hunter"))})
 		if Peril.lingers(game):
 			game.dive["turns"] = rules.turns * 2
 			game.events.append({"kind": "hunter_lingers"})
@@ -64,6 +65,8 @@ static func on_array(game) -> String:
 
 # The hunters grow more interested; enough of it brings one to the next journey.
 static func pursue(game) -> void:
+	if After.on(game):              # nobody is hunting the ship any more
+		return
 	game.pursuit += 1
 	if game.pursuit >= game.data.rules.pursuit_limit:
 		game.pursuit = 0
@@ -173,6 +176,11 @@ static func _finish(game, outcome: String) -> void:
 		game.dive = {}
 		game.events.append({"kind": "dive_over", "outcome": outcome, "duel": false})
 		Chord.after(game, outcome != "found")
+		return
+	if game.dive.has("after"):           # Part 2: past people who listen
+		game.dive = {}
+		game.events.append({"kind": "dive_over", "outcome": outcome, "duel": false})
+		After.dived(game, outcome != "found")
 		return
 	var intercept: bool = game.dive.has("drone")
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"

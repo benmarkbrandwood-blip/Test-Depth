@@ -31,6 +31,10 @@
   "chord_failed": "They found us. Now they know where we were."
  },
  "calls": {
+  "after": [
+   "\"There's something at %s, in %s, that I'd like you to look at, Captain. When you can. There's no hurry, for once.\"",
+   "I'd like to go to %s, in %s. Someone there knows something, and I'd like to know it too."
+  ],
   "brief": [
    "\"I have something for you, Captain. Would you come and see me at a dock? I'd rather not do it over this.\"",
    "Command has a brief waiting for you at the next dock. I think it's a real one this time."

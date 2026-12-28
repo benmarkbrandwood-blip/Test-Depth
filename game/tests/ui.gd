@@ -1490,8 +1490,78 @@ func wave_reel_screens() -> void:
 	check(ui.find_child("ReelNext", true, false) == null and _on_screen(ui, "YOU HAVE WON") and _on_screen(ui, "Nooo"), "the last scene is the win")
 	ui.find_child("ReelEnd", true, false).pressed.emit()
 	await process_frame
-	check(not ui.card and ui.reel_at == 0, "the end of the reel goes back to play")
+	check(ui.card and ui.card_kind == "after_ask" and ui.reel_at == 0, "the end of the reel asks whether to carry on")
+	ui.find_child("CarryOnNo", true, false).pressed.emit()
+	check(not ui.card, "and no goes back to play")
 	game.events = []
+
+
+# Part 2: the start page's way in, the case page, every action with its button, and the question after the wave.
+func part_two_screens() -> void:
+	var After = load("res://core/after.gd")
+	ui.start(6)
+	ui.game.passenger = {"asked": 1, "id": "vant", "done": 5}
+	ui.game.moons = {"day": 1, "back": -1, "met": ["hollow"], "heard": ["hollow"], "talk": {}, "chord": {"released": [], "attention": 3, "freed": 9}}
+	check(not "New World" in ui.tabs() and After.can_ask(ui.game), "the question can be put, and nothing of Part 2 shows before it is answered")
+	ui.card = true
+	ui.card_kind = "wave"
+	ui.look_at("reel_at", 11)
+	ui.find_child("ReelEnd", true, false).pressed.emit()
+	check(ui.find_child("CarryOnNo", true, false) != null, "the reel leads to the question")
+	ui.find_child("CarryOnNo", true, false).pressed.emit()
+	check(not ui.card and not After.on(ui.game), "no means no")
+	ui.game = null
+	ui.refresh()
+	ui.seed_text = "9"
+	ui.find_child("PartTwo", true, false).pressed.emit()
+	check(ui.game == null and ui.find_child("PartTwoNo", true, false) != null, "a warning comes first")
+	ui.find_child("PartTwoYes", true, false).pressed.emit()
+	ui.seed_text = ""
+	check(After.on(ui.game) and ui.card and ui.card_kind == "after" and _on_screen(ui, "The Small Mercies"), "Part 2 opens on its card")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	for stop in ui.data.after.incidents[0].scenes:
+		ui.game.voyage = {}
+		ui.game.dive = {}
+		ui.game.fight = {}
+		ui.game.port = stop.port
+		ui.game.visit = ui.game.new_visit()
+		ui.game.cash = 9000
+		ui.look_at("tab", "Dock")
+		var can: Array = After.moves(ui.game)
+		var shown: Array = chips(ui, []).map(func(c): return c.get_meta("action"))
+		check(not can.is_empty() and can.all(func(a): return a in shown), "%s: everything that can be done has its button" % stop.port)
+		After._learn(ui.game, stop.fact)
+	ui.game.events = []
+	ui.look_at("tab", "New World")
+	check(ui.find_child("Register", true, false).get_child_count() == 9 * 5 and _on_screen(ui, "Places mended: 0 of 4"), "the case page has the register of eight")
+	var who: String = ui.game.matters.after.case.order[0]
+	ui.game.port = ui.data.after.people[who].port
+	ui.look_at("tab", "Dock")
+	ui.act({"type": "after_name", "who": who})
+	check(ui.card and _on_screen(ui, ui.data.after.people[who].name.to_upper()), "naming them is told on a card")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	check(chips(ui, []).filter(func(c): return c.get_meta("action").type == "after_settle").size() == 2, "and there are two ways to settle it")
+	ui.act({"type": "after_settle", "choice": 0})
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	ui.look_at("tab", "New World")
+	check(_on_screen(ui, "Places mended: 1 of 4") and _on_screen(ui, ui.data.after.incidents[1].title), "one is mended, and the next opens")
+	var a: Dictionary = ui.game.matters.after         # on to the end: all four settled, and both of the others known
+	a.terms = "self"
+	for n in 4:
+		if a.list.size() == n:
+			a.list.append(After._fresh())
+		a.list[n].merge({"know": {"yard": 1, "bank": 1, "orders": 1, "lanes": 1}, "named": a["case"].order[n], "settled": 0, "solved": 1, "tell": {"habit": "pen", "value": 0}}, true)
+	a.hands = {"payer": a["case"].payer, "squeezer": a["case"].squeezer}
+	ui.game.voyage = {}
+	ui.game.port = "hulk"
+	ui.look_at("tab", "Dock")
+	ui.act({"type": "after_do", "choice": 0})
+	check(ui.tab == "Helm" and chips(ui, []).any(func(c): return c.get_meta("action").type == "order"), "going under past Hulk is played at the Helm")
+	for n in 30:
+		if not ui.game.dive.is_empty():
+			ui.act({"type": "order", "order": "quiet"})
+	check(ui.card and _on_screen(ui, "THE TURNING PAST HULK"), "and what came of it is told on a card")
+	await process_frame
 
 
 # A route through the yard pauses there when something is broken, and Carry on goes on.
@@ -2195,6 +2265,7 @@ func _run() -> void:
 	await pace_screens()
 	await reel_screens()
 	await wave_reel_screens()
+	await part_two_screens()
 	await storylet_screens()
 	await deck_screens()
 	await luck_screens()

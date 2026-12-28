@@ -21,6 +21,7 @@ const Jobs = preload("res://core/jobs.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Scanner = preload("res://core/scanner.gd")
 const Expedition = preload("res://core/expedition.gd")
+const AfterWords = preload("res://ui/after_words.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Quillon Bank"}
 
@@ -204,6 +205,8 @@ static func snag_terms(game, part: Dictionary) -> String:
 
 static func action(game, a: Dictionary) -> String:
 	var data = game.data
+	if a.type == "carry_on" or String(a.type).begins_with("after_"):
+		return AfterWords.action(game, a)
 	match a.type:
 		"travel":
 			if a.get("dark", false):
@@ -214,6 +217,8 @@ static func action(game, a: Dictionary) -> String:
 						return "Run silent to %s, to come in unseen" % port(data, a.to)
 					"blockade":
 						return "Run silent to %s, through the blockade" % port(data, a.to)
+					"watching":
+						return "Run silent to %s, to watch from hiding" % port(data, a.to)
 					"choir":
 						return "Run silent to %s, with a relic the Choir forbids" % port(data, a.to)
 					"":
@@ -617,6 +622,8 @@ static func _parts(data, e: Dictionary) -> Dictionary:
 
 
 static func _plain(data, e: Dictionary) -> String:
+	if String(e.kind).begins_with("after_"):
+		return AfterWords.event(data, e)
 	match e.kind:
 		"accepted":
 			return "Job taken: %s." % job(data, e.job, e.get("day", 0) / data.rules.job_renew_days)
@@ -689,6 +696,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"recycler_failed":
 			return "The water recycler has broken down."
 		"seized":
+			if e.has("shark"):          # a lender's people, not customs
+				return "%s's people take %d cr from you, towards what you owe." % [shark(e.shark), e.cost]
 			return "Customs find your %s. They take it all and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
 		"treat":
 			return "The crew get their night on the town."
@@ -732,8 +741,6 @@ static func _plain(data, e: Dictionary) -> String:
 			return "%s (You rolled %d and needed %d.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
 		"bank_warning":
 			return "Quillon Bank sends a polite reminder. You owe %d cr by day %d. After that, they take the ship." % [e.owed, e.due]
-		"seized":
-			return "%s's people take %d cr from you, towards what you owe." % [shark(e.shark), e.cost]
 		"certified":
 			return "Your laboratory has its certificate. From now on you can sell any fine or rare plants it has tested at any market, and the firms will send a courier to collect them."
 		"warrant_taken":
@@ -782,6 +789,8 @@ static func _plain(data, e: Dictionary) -> String:
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
 			if e.why == "host":
 				return "The household guard comes out of the dark with blades drawn: %d of them, and %d of you. The one you want is behind them." % [e.theirs, e.ours]
+			if e.why == "after":
+				return "There are %d of them, and they stand up. There are %d of you." % [e.theirs, e.ours]
 			if e.why == "rivals":
 				return "They don't clear off. There are %d of them, and %d of you." % [e.theirs, e.ours]
 			if e.why == "doom":
@@ -1127,6 +1136,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Nobody saw you come in to %s. There's no inspection, and the black market will deal with you, just this once." % port(data, e.at)
 		"crew_protest":
 			return "The crew don't like it. There's nothing to hide at %s, and running silent for no reason makes people curious. The hunters will notice." % port(data, e.to)
+		"hired_hunter":
+			return "There's a ship overhead, and it isn't a navy one. Somebody's paid for it, to stop you asking questions. Silent running."
 		"hunter":
 			return "There's a hunter overhead. Silent running."
 		"raider":

@@ -8,6 +8,7 @@ const Pods = preload("pods.gd")
 const Chord = preload("chord.gd")
 const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
+const After = preload("after.gd")
 
 
 # The ship's own words for the things that happened in one action.
@@ -42,6 +43,9 @@ static func hint(game) -> Dictionary:
 	var data = game.data
 	if game.chapter.is_empty() or game.ending.is_empty() == false:
 		return {}
+	if After.on(game):
+		var to: Array = After.places(game)
+		return {} if to.is_empty() or to.any(func(p): return p.port == game.port) else {"call": "after", "args": [data.ports[to[0].port].name, data.systems[data.system_of(to[0].port)].name], "place": to[0].port}
 	if game.dossier.is_empty():
 		return {"call": "brief", "args": []} if Dossier.offered(game) else {}
 	if not game.dossier.has("closed"):

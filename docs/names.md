@@ -61,6 +61,29 @@ Made by `tools/names/list.py` from `game/data/`. Don't edit the lists by hand: c
 | Overseer Sennet | Anvil |
 | Envoy Pry | Envoy |
 
+## Part 2: people who could be behind it
+
+| Name | Place |
+|---|---|
+| Governor Orrey | Tollhouse |
+| Minister Vant | Citadel |
+| Overseer Sennet | Anvil |
+| Envoy Pry | Envoy |
+| Corwin Thackeray | Crossing |
+| Dagny Tull | Oxide |
+| Emmeline Hurst | Harrow |
+| Lucien Sarrazin | Saltmere |
+| Thea Colquhoun | Gaslight |
+
+## Part 2: the Mending Fund
+
+| Name | About |
+|---|---|
+| Matteo Finch | Runs the Fund's kitchen, and most of its people. Has never been seen sitting down. |
+| Nell Ferrars | Finds beds for people who've lost theirs. Sings in the bar at Rafe on the nights when there are enough. |
+| Josephine Applegarth | Keeps the Fund's books. Can tell you what a blanket costs on nine worlds, and which of them are cheating. |
+| Hester Brock | Flew the lanes for forty years, and then stopped, and nobody's been told why. Watches the lights for the Fund now. |
+
 ## The Moons (main plot)
 
 | Name | Place |
@@ -246,10 +269,10 @@ Already in the game; don't add to them.
 - Iversen: 2
 - Lund: 2
 - Nyberg: 2
-- Orrey: 2
-- Pry: 2
+- Orrey: 3
+- Pry: 3
 - Pryce: 2
 - Rook: 2
-- Sennet: 2
+- Sennet: 3
 - Thorne: 2
-- Vant: 2
+- Vant: 3

@@ -1,5 +1,62 @@
 {
  "clips": {
+  "after/antiphon": [
+   "still_after_antiphon"
+  ],
+  "after/bench": [
+   "still_after_bench"
+  ],
+  "after/breaker": [
+   "still_after_breaker"
+  ],
+  "after/cantor": [
+   "still_after_cantor"
+  ],
+  "after/citadel": [
+   "still_after_citadel"
+  ],
+  "after/farside": [
+   "still_after_farside"
+  ],
+  "after/gaslight": [
+   "still_after_gaslight"
+  ],
+  "after/glimmer": [
+   "still_after_glimmer"
+  ],
+  "after/good-year": [
+   "still_after_good-year"
+  ],
+  "after/hidden-ship": [
+   "still_after_hidden-ship"
+  ],
+  "after/liner": [
+   "still_after_liner"
+  ],
+  "after/nowhere": [
+   "still_after_nowhere"
+  ],
+  "after/peace": [
+   "still_after_peace"
+  ],
+  "after/reliquary": [
+   "still_after_reliquary"
+  ],
+  "after/rime": [
+   "still_after_rime"
+  ],
+  "after/supper": [
+   "still_after_supper"
+  ],
+  "after/tinker": [
+   "still_after_tinker"
+  ],
+  "after/watch": [
+   "still_after_watch"
+  ],
+  "after/wick": [
+   "still_after_wick"
+  ],
   "backdrops/galaxy": [
    "still_backdrops_galaxy"
   ],

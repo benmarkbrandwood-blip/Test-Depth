@@ -82,5 +82,8 @@
   },
   "closes_lanes": true,
   "war": true
- }
+ },
+ {"id": "retool", "name": "Changeover", "headline": "The yards of %s have stopped building for the war, and they're selling off what they don't need. Parts, alloys and electronics are cheap.", "days_low": 14, "days_high": 28, "cooldown": 40, "prices": {"parts": 70, "alloys": 75, "electronics": 75}, "closes_lanes": false, "new_world": true},
+ {"id": "festival", "name": "Festival", "headline": "%s is holding a festival, its first in years. Nobody's cooking, and luxuries are selling for whatever you like to ask.", "days_low": 8, "days_high": 14, "cooldown": 40, "prices": {"luxuries": 150, "staples": 125}, "closes_lanes": false, "new_world": true},
+ {"id": "reunion", "name": "Homecoming", "headline": "People are coming home to %s by the shipload. They need feeding, and somewhere to put their boots.", "days_low": 10, "days_high": 20, "cooldown": 40, "prices": {"staples": 135, "water": 120, "parts": 115}, "closes_lanes": false, "new_world": true}
 ]

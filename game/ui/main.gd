@@ -16,6 +16,7 @@ const Jobs = preload("res://core/jobs.gd")
 const World = preload("res://core/world.gd")
 const MoonVoice = preload("res://llm/moon_voice.gd")
 const Pages = preload("pages.gd")
+const AfterPages = preload("res://ui/after_pages.gd")
 const Verdict = preload("res://core/verdict.gd")
 const ShipVoice = preload("res://llm/ship_voice.gd")
 const Reader = preload("res://llm/reader.gd")
@@ -52,6 +53,8 @@ var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
+var part_two := false            # the start page shows the warning before Part 2
+var after_card: Dictionary = {}   # Part 2: what has just happened, as a card
 var wave_reel := false             # the wave has gone out: its card leads on into the whole reel
 var reel_at := 0                   # the reel after an ending: 0 is the ending page, 1 and on are its parts
 var _auto_key := ""           # where and when the newest autosave was made
@@ -167,6 +170,40 @@ func start_test_save() -> void:
 		card = true
 		card_kind = "awakening"
 	refresh()
+
+
+# Part 2 for a player who starts there: a captain who has come all that way (core/part_two.gd).
+func start_part_two() -> void:
+	part_two = false
+	_forget()
+	intro = false
+	done = {}
+	leaving = ""
+	reel_at = 0
+	wave_reel = false
+	_hush()
+	game = load("res://core/part_two.gd").build(data, int(seed_text) if seed_text.is_valid_int() else randi(), chosen)
+	model.warm(Reader.practice(game))
+	_note_play("part two")
+	_read_notes()
+	message = "Game %d. The war is over." % game.game_seed
+	_after_news()
+	_auto_key = ""
+	_autosave()
+	refresh()
+
+
+# Part 2's own cards: whatever has just been said or learned.
+func _after_news() -> void:
+	var c: Dictionary = AfterPages.card_of(game)
+	if c.is_empty():
+		return
+	after_card = c
+	if game.events.any(func(e): return e.kind == "after_over"):
+		after_card["end"] = 1
+	card = true
+	card_kind = "after"
+	tab = "Dock"
 
 
 func start(seed_number: int) -> void:
@@ -291,7 +328,8 @@ func act(action: Dictionary) -> void:
 		for line in Comms.from_events(data, game.events):
 			comms.append(Words.watch(game.watch) + ": " + line)
 		for i in game.events.size():
-			lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
+			if not game.events[i].kind in AfterPages.CARDS:       # those are told on a card of their own
+				lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
 		for note in game.notes.slice(notes):
 			lines.append(Words.note(data, note))
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
@@ -318,6 +356,8 @@ func act(action: Dictionary) -> void:
 		if not card and game.events.any(func(e): return e.kind == "waking"):      # the ship wakes: its film fills the tab
 			card = true
 			card_kind = "awakening"
+		if game.events.any(func(e): return e.kind in AfterPages.CARDS):
+			_after_news()
 		if not card:
 			news = []
 			for e in game.events:
@@ -358,7 +398,7 @@ func act(action: Dictionary) -> void:
 			message += "\n\nYOUR DIARY\n" + game.thought
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing"]):
+		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing", "after_under"]):
 			tab = "Helm"
 		elif not game.fight.is_empty():
 			tab = "Fight"
@@ -587,6 +627,8 @@ func tabs() -> Array:
 	var out: Array = TABS.duplicate()
 	if game != null and game.voyage.is_empty() and data.has_yard(game.port):
 		out.insert(1, "Shipyard")        # only where there is a yard
+	if game != null and game.matters.has("after"):
+		out.insert(out.find("Jobs") + 1, "New World")
 	if game != null and Bar.here(game):
 		out.insert(out.find("Jobs"), "Bar")
 	if game != null and game.at != "" and game.voyage.is_empty():

@@ -23,6 +23,7 @@ const Rng = preload("rng.gd")
 const Fuel = preload("fuel.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
+const After = preload("after.gd")
 const Routes = preload("routes.gd")
 
 
@@ -284,6 +285,8 @@ static func dark_reason(game, to: String) -> String:
 		return "window"
 	if Passenger.waiting_at(game, to) != "":
 		return "taking"
+	if After.watching(game, to):
+		return "watching"
 	if game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal"):
 		return "contraband"
 	return ""
@@ -296,13 +299,14 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark and not can_run_dark(game, to):
 		return "the ship can't run silent on this run"
 	var days: int = Fuel.days(game, game.port, to)
-	if (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
+	var peace: bool = After.on(game)         # Part 2: the war's hunters and warships have gone home; raiders have not
+	if not peace and (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}
 	var halfway: int = game.watch + days * game.WATCHES_PER_DAY / 2
-	if game.dive_in > 0:
+	if game.dive_in > 0 and not peace:
 		game.dive_in -= 1
 		if game.dive_in == 0:      # halfway there
 			game.voyage["hunter"] = halfway
@@ -330,14 +334,17 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.dive_in = 1
 		game.voyage["board"] = halfway
 	if not dark and not game.voyage.has("hunter") and not game.voyage.has("deep") and not game.voyage.has("board"):
-		if Scanner.patrol(game):                  # robbed too often: a warship comes
+		if not peace and Scanner.patrol(game):                  # robbed too often: a warship comes
 			game.voyage["hunter"] = halfway
 			game.voyage["patrol"] = 1
 		elif Scanner.ambush(game):                # a raider in the fringe
 			game.voyage["hunter"] = halfway
 			game.voyage["raider"] = 1
 			Scanner.note_run(game)
-		else:
+		elif After.hunted(game):                  # Part 2: somebody has paid for this one
+			game.voyage["hunter"] = halfway
+			game.voyage["hired"] = 1
+		elif not peace:
 			var sent: String = Peril.radar(game)          # the enemy knows where the ship is
 			if sent != "":
 				game.voyage["hunter"] = halfway

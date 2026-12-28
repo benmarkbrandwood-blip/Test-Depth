@@ -39,6 +39,8 @@ const World = preload("res://core/world.gd")
 const Choir = preload("res://core/choir.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
 const Comms = preload("res://core/comms.gd")
+const After = preload("res://core/after.gd")
+const AfterPages = preload("res://ui/after_pages.gd")
 const Pods = preload("res://core/pods.gd")
 const Upgrades = preload("res://core/upgrades.gd")
 const Expedition = preload("res://core/expedition.gd")
@@ -177,6 +179,9 @@ static func _holder(game, post: String) -> String:
 
 
 static func start(ui, box: Node) -> void:
+	if ui.part_two:
+		AfterPages.warning(ui, box)
+		return
 	_picture(box, "title", 460)
 	_text(box, ui.message)
 	var row := _row(box)
@@ -201,6 +206,7 @@ static func start(ui, box: Node) -> void:
 	for n in range(1, ui.AUTOSAVES + 1):
 		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
 	_button(auto, "Test Save", ui.start_test_save).name = "TestSave"
+	_button(auto, ui.data.after.start.button, ui.look_at.bind("part_two", true)).name = "PartTwo"
 
 
 const SETTING_NAMES := {"pay": "Job pay", "costs": "Running costs (wages, reactant, docking)", "faults": "How often things break",
@@ -668,6 +674,7 @@ static func build(ui, page: Node) -> void:
 		"Ship": _ship(ui, page)
 		"Crew": _crew(ui, page)
 		"Officers' Mess": _mess(ui, page)
+		"New World": AfterPages.case_page(ui, page)
 		"Log": _log(ui, page)
 		"Help": _help(ui, page)
 
@@ -923,6 +930,8 @@ static func _port(ui, page: Node) -> void:
 		for job in game.matters.get("jobs", []):
 			_text(page, "You're also carrying: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, due_text(game, job)])
 	_dock_picture(ui, page)
+	if game.voyage.is_empty() and game.deciding.is_empty():
+		AfterPages.dock(ui, page)
 	if game.deciding.is_empty() and Bounty.can_deliver(game):       # a second matter that waits here: told on the Dock as well as in the Bar
 		var held := Bounty.entry(game, game.prisoner.id)
 		_text(page, ("%s is dead, and this is where you get paid for it: %d cr." if Bounty.kind(held) == "mark" else "You have %s aboard, under guard. Hand them over here for %d cr. You can do it in the Bar as well.") % [held.name, Bounty.pay_for(game)], true)
@@ -1347,7 +1356,7 @@ static func _helm(ui, page: Node) -> void:
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
 	page.add_child(row)
-	_picture(row, "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
+	_picture(row, "after/hidden-ship" if game.dive.has("after") else "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
 	_scene(row, "signals", [_holder(game, post)], 200)
 	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text(page, "On the EAR (the Emission Array Receiver, which is all you can hear with while you're under): %s. The crew take turns." % who)
@@ -1572,7 +1581,8 @@ static func _reel(ui, box: Node) -> void:
 	if ui.card_kind == "wave" and ui.card:        # shown as play goes on: the end is Carry on
 		_button(row, "Carry on" if part >= last else "Skip", func():
 			ui.reel_at = 0
-			ui.look_at("card", false)).name = "ReelEnd"
+			ui.card_kind = "after_ask" if After.can_ask(game) else ui.card_kind      # one question before play goes on
+			ui.look_at("card", ui.card_kind == "after_ask")).name = "ReelEnd"
 		return
 	_button(row, "Back to the end" if part >= last else "Skip", ui.look_at.bind("reel_at", 0)).name = "ReelEnd"
 
@@ -1621,6 +1631,16 @@ static func ending(ui, box: Node) -> void:
 
 # The spy is off the ship. The chapter closes; the game does not.
 static func closed(ui, box: Node) -> void:
+	match ui.card_kind:
+		"after_ask":
+			AfterPages.question(ui, box)
+			return
+		"after":
+			AfterPages.card(ui, box)
+			return
+		"after_close":
+			AfterPages.close(ui, box)
+			return
 	if ui.card_kind == "awakening":
 		var view := _picture(box, "events/awakening", 560)        # large enough to read the screen
 		var go := _button(_row(box), "Carry on", func(): ui.look_at("card", false))
@@ -2078,7 +2098,7 @@ static func _selected(ui, page: Node) -> void:
 		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
 		if path.any(func(p): return World.cordon(game, game.port, p)):
 			_text(page, "Haldmark's warships are holding the lanes. The ship will run silent by itself to get past them.")
-		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window"]:
+		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window", "watching"]:
 			_text(page, "You have a reason to arrive unseen.")
 			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
 		return
@@ -2096,6 +2116,7 @@ static func _selected(ui, page: Node) -> void:
 		var told := {"closed": "%s's market is closed to you. If you run silent, you can get to its black market.", "smuggling": "You don't want to be seen arriving with this job. If you run silent to %s, you won't be inspected.",
 			"contraband": "You have goods aboard that an inspector would seize. If you run silent to %s, you won't be inspected.",
 			"taking": "The person you want is at %s, behind guards. You'll never reach them if they see you dock. Run silent, and come in unseen.",
+			"watching": "The ship you're looking for won't stop at %s if it sees you there. If you run silent, you can watch from hiding.",
 			"window": "%s is one of the seven worlds. You have to arrive unseen, so run silent.",
 			"blockade": "Haldmark's warships are across the way to %s. You'll only get through if you run silent.",
 			"choir": "The Choir take relics at every lock in Choir's Vigil. If you run silent to %s, you can keep yours.",
@@ -2567,6 +2588,8 @@ static func _file(ui, page: Node) -> void:
 # The work of the story in hand, each with the place it is to be done (or "").
 static func plot_items(game, data) -> Array:
 	var items: Array = []
+	for p in After.places(game):
+		items.append({"title": p.title, "text": "There's something to look into at %s, in %s. The New World page has what you know so far." % [Words.port(data, p.port), data.systems[data.system_of(p.port)].name], "port": p.port})
 	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
 		items.append({"title": "Command's package for Cantor", "text": "Take it to Cantor, in Choir's Vigil. If you arrive openly, you'll meet the Choir, and they'll take it at the lock. If you run silent, you can deliver it quietly. You'll be paid %d cr, and get a name that Command wants." % data.choir.pay, "port": data.choir.place})
 	if game.passenger.has("asked") and not Passenger.done(game):
@@ -2608,7 +2631,7 @@ static func _plot(ui, page: Node) -> void:
 	var items: Array = plot_items(ui.game, data)
 	if items.is_empty():
 		return
-	_text(page, "Command's and the Moons' work in hand", true)
+	_text(page, "Work in hand", true)
 	for item in items:
 		_text(page, item.title, true)
 		_text(page, item.text)
@@ -2641,7 +2664,7 @@ static func _fight(ui, page: Node) -> void:
 	var units: Array = game.fight.units
 	if ui.fight_pick < 0 or ui.fight_pick >= units.size() or units[ui.fight_pick].side != "us" or not Fight.up(units[ui.fight_pick]):
 		ui.fight_pick = 0
-	_text(page, "A fight in %s, turn %d. Click one of your people (blue), then a lit square. Nobody moves until you press \"Carry out the orders\"." % [ui.data.fight.maps[game.fight.map].name, game.fight.turn], true)
+	_text(page, "A fight in %s, turn %d. Click one of your people (blue), then a lit square. Nobody moves until you press \"Carry out the orders\"." % ["the yard" if game.fight.why == "after" and game.fight.map == "home" else ui.data.fight.maps[game.fight.map].name, game.fight.turn], true)
 	var across := HBoxContainer.new()
 	page.add_child(across)
 	var view := FightView.new()

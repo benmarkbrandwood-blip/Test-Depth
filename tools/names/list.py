@@ -52,6 +52,9 @@ def gather():
     out.append(("Mercenaries", ["Name", "About"], [[m["name"], m["about"]] for m in load("bar")["mercs"]]))
     out.append(("Command", ["Name", "Part"], [["Orla Brandt", "Command's liaison (`liaison.json`)"]]))
     out.append(("The four leaders (main plot)", ["Name", "Place"], [[l["name"], place[l["port"]]] for l in load("dossier")["leaders"].values()]))
+    after = load("after")
+    out.append(("Part 2: people who could be behind it", ["Name", "Place"], [[p["name"], place[p["port"]]] for p in after["people"].values()]))
+    out.append(("Part 2: the Mending Fund", ["Name", "About"], [[p["name"], p["about"]] for p in after["friends"].values()]))
     out.append(("The Moons (main plot)", ["Name", "Place"], [[m["name"], place[m["place"]]] for m in load("moons")["moons"].values()]))
     told = load("places")["places"]
     home = {p: s["name"] for s in systems for p in s["ports"]}

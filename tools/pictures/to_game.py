@@ -23,6 +23,10 @@ for pod, file in {"cargo": "p1-cargo", "medibay": "p2-medibay", "lab": "p3-lab",
 for person in CREW:
     wanted["face/" + person] = ("images/crew/%s/face.webp" % person, "312x468>")
     wanted["cutout/" + person] = ("images/cutouts/%s.png" % person, "400x600>")
+for path in sorted(glob.glob("images/after/*.webp", root_dir=ROOT)):            # Part 2: its scenes, and the people in it
+    wanted["after/" + os.path.basename(path)[:-5]] = (path, WIDE)
+for path in sorted(glob.glob("images/people/after/*.webp", root_dir=ROOT)):
+    wanted["face/after-" + os.path.basename(path)[:-5]] = (path, "312x468>")
 for lender in ["vell", "dace"]:
     wanted["face/" + lender] = ("images/people/%s.webp" % lender, "312x468>")
 for look in ["brandt", "brandt-cover"]:      # Command's liaison: in uniform, then in ordinary clothes

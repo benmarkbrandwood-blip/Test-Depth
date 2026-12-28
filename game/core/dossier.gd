@@ -87,7 +87,7 @@ static func _close(game) -> void:
 
 # Run after every action: what the Captain's own work turns up about the leaders. At most one a day.
 static func settle(game) -> void:
-	if game.dossier.is_empty() or game.ending.size() > 0:
+	if game.dossier.is_empty() or game.ending.size() > 0 or game.matters.has("after"):      # the leaders are themselves again, and the file is shut
 		return
 	_close(game)
 	if game.dossier.seen.any(func(f): return f.day == game.day() and game.data.dossier.passive.has(f.way)):
@@ -122,7 +122,7 @@ static func settle(game) -> void:
 
 # The leaders with something in the file the liaison has not heard.
 static func untold(game) -> Array:
-	return [] if game.dossier.is_empty() else game.data.dossier.leaders.keys().filter(func(id): return game.dossier.seen.any(func(f): return f.leader == id and not f.get("told", false)))
+	return [] if game.dossier.is_empty() or game.matters.has("after") else game.data.dossier.leaders.keys().filter(func(id): return game.dossier.seen.any(func(f): return f.leader == id and not f.get("told", false)))
 
 
 static func kind_of(game, way: String) -> String:

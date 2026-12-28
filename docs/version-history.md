@@ -6,6 +6,11 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
+### 0.1.5: in progress, not released
+Save format 38, as in 0.1.4.
+- Part 2 (G64, `docs/plan-g64-part-two.md`): after the end of the war the player is asked whether to carry on. Four incidents to solve, two people behind them, an end, and play goes on after it. "Start Part 2" on the start page begins there with a captain made ready.
+- Fixed: when a lender's people took money from you, the line that should have told you was missing.
+
 ### 0.1.4 (2026-12-28), tag `v0.1.4`
 Save format 38: saves from 0.1.3 and earlier load, with an empty diary that starts from that day; a 0.1.4 save does not open in 0.1.3. Packs: Linux, Windows, macOS (unsigned).
 - The Captain's diary (G63): a Diary tab with the Captain's own thoughts about what happened, about three pages a week; a line of it on the screen after a big moment; now and then a page left open, with three ways to finish it. It changes nothing else in the game.

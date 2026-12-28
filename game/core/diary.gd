@@ -9,6 +9,7 @@ const Rng = preload("rng.gd")
 const Losses = preload("losses.gd")
 const Expedition = preload("expedition.gd")
 const Chord = preload("chord.gd")
+const After = preload("after.gd")
 
 const POSTS := {"first_officer": "rauth", "engineer": "teller", "navigator": "kovac", "security": "okoye"}
 
@@ -167,6 +168,8 @@ static func holds(game, need: String, e: Dictionary, type: String) -> bool:
 		"morale_low": return game.morale <= c.morale_low
 		"morale_high": return game.morale >= c.morale_high
 		"six_released": return Chord.released(game).size() == 6
+		"part_two_open": return After.on(game) and not After.over(game)
+		"part_two_done": return After.over(game)
 		"war_over": return game.moons.has("peace") and game.moons.peace <= game.diary.day      # the day the page is about, not the morning after
 	return false
 
@@ -227,6 +230,10 @@ static func _slots(game, e: Dictionary) -> Dictionary:
 			out[key] = e[key]
 	if e.has("name"):
 		out["name"] = e.name
+	if e.has("suspect"):
+		out["name"] = data.after.people[e.suspect].name
+	elif e.kind == "after_face":
+		out["name"] = data.after.friends[e.who].name
 	if e.kind == "hired":
 		out["name"] = person(data, e.candidate)
 	elif e.kind == "signed":

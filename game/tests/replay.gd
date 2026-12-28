@@ -39,7 +39,10 @@ func _init() -> void:
 		return
 	var saved = back.game
 	var made := Game.new(data)
-	made.new_game(saved.game_seed, saved.difficulty)
+	if saved.matters.has("part2"):         # it began at Part 2
+		made = load("res://core/part_two.gd").build(data, saved.game_seed, saved.difficulty)
+	else:
+		made.new_game(saved.game_seed, saved.difficulty)
 	var steps: int = saved.history.size()
 	if args.has("stop"):
 		steps = mini(steps, int(args.stop))

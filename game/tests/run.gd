@@ -1324,7 +1324,7 @@ func test_states() -> void:
 			seen[game.states[system].id] = true
 			if World.blockaded(game, system):
 				safe = safe and system != "grenzstern" and system != data.system_of(game.port)
-	check(seen.size() == data.states.size(), "every state turns up in time: %s" % [seen.keys()])
+	check(seen.size() == data.states.values().filter(func(s): return not s.get("new_world", false)).size(), "every state turns up in time, and none of the new world's: %s" % [seen.keys()])
 	check(most <= data.rules.states.at_once and safe, "two at most, and no blockade of home: %d" % most)
 	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(loaded.game != null and loaded.game.states == game.states and loaded.game.states_day == game.states_day, "states are saved")
@@ -2312,6 +2312,267 @@ func test_console_without_model() -> void:
 		for w in tip.words:
 			check(Voice.advice(game, Reader.plain("how do I " + w)).get("answer", "") != "", "%s: '%s' finds advice" % [tip.name, w])
 	check(Save.to_text(game) == before, "asking changes nothing")
+
+
+# ---- Part 2 (docs/plan-g64-part-two.md) ----
+
+# The mystery by itself: solved from what the player can read, never from the truth, over thousands of cases.
+func test_mystery() -> void:
+	var Mystery = load("res://core/mystery.gd")
+	var people: Array = data.after.people.keys()
+	var friends: Array = data.after.friends.keys()
+	var bad := {"three": 0, "two": 0, "one": 0, "hand": 0, "early": 0, "roles": 0, "taken": 0, "good": 0, "puzzle": 0, "same": 0}
+	var guilty_of := {}
+	var paid := {}
+	for n in 4000:
+		var taken: String = (["", "orrey", "vant", "sennet", "pry"])[n % 5]
+		var c: Dictionary = Mystery.make(people, friends, n, taken)
+		bad.taken += 1 if c.facts.has(taken) or c.facts.size() != 8 else 0
+		bad.good += 0 if Mystery.good(c, people, friends) else 1
+		bad.roles += 0 if c.roles.values().count("willing") == 2 and c.roles.values().count("squeezed") == 2 and c.payer != c.squeezer else 1
+		bad.early += 0 if c.roles[c.order[0]] != c.roles[c.order[1]] and c.roles[c.order[2]] != c.roles[c.order[3]] else 1
+		paid[c.payer] = paid.get(c.payer, 0) + 1
+		for id in c.order:
+			guilty_of[id] = guilty_of.get(id, 0) + 1
+			for skip in Mystery.FACTS:                    # any three clues: exactly one, and the right one
+				var known := {}
+				for q in Mystery.FACTS:
+					if q != skip:
+						known[q] = c.facts[id][q]
+				bad.three += 0 if Mystery.fits(c.facts, known) == [id] else 1
+			for i in 4:                                   # one clue leaves four, and any two leave two
+				bad.one += 0 if Mystery.fits(c.facts, {Mystery.FACTS[i]: c.facts[id][Mystery.FACTS[i]]}).size() == 4 else 1
+				for j in i:
+					bad.two += 0 if Mystery.fits(c.facts, {Mystery.FACTS[i]: c.facts[id][Mystery.FACTS[i]], Mystery.FACTS[j]: c.facts[id][Mystery.FACTS[j]]}).size() == 2 else 1
+		for pair in [["willing", c.payer], ["squeezed", c.squeezer]]:       # two confessions of a kind name the one behind them; one does not
+			var heard := {}
+			for id in c.roles:
+				if c.roles[id] == pair[0]:
+					heard[c.tells[id]] = c.habits[pair[1]][c.tells[id]]
+					if heard.size() == 1:
+						bad.hand += 0 if Mystery.fits(c.habits, heard).size() == 2 else 1
+			bad.hand += 0 if Mystery.fits(c.habits, heard) == [pair[1]] else 1
+		for kind in Mystery.WRONG:                        # one right line of five, and each of the others breaks one rule and no more
+			var lines: Array = Mystery.puzzle(kind, n)
+			bad.puzzle += 0 if lines.size() == 5 and lines.filter(func(l): return Mystery.is_right(kind, l)).size() == 1 and lines.all(func(l): return Mystery.rules_kept(kind, l).count(false) <= 1) else 1
+		bad.same += 0 if n % 20 or JSON.stringify(c) == JSON.stringify(Mystery.make(people, friends, n, taken)) else 1
+	for k in bad:
+		check(bad[k] == 0, "4,000 cases, %s: %d wrong" % [k, bad[k]])
+	check(guilty_of.size() == people.size() and guilty_of.values().min() > 1000, "anybody may be behind it: %s" % [guilty_of])
+	check(paid.size() == friends.size() and paid.values().min() > 800, "and any friend may be the one who paid: %s" % [paid])
+
+
+# The wave just gone, with every chapter closed.
+func freed_game(n := 1):
+	var game = fresh(n)
+	game.chapter = _closed()
+	game.watch = 299 * game.WATCHES_PER_DAY
+	game.next_treat = 9999
+	game.cash = 5000
+	game.waking = {"day": 1, "stage": 4, "picked": [0, 0, 0, 0], "done": 1}
+	game.passenger = {"asked": 1, "id": "vant", "assayed": 2, "fate": 1, "done": 3}
+	game.moons = {"day": 1, "back": -1, "heard": [], "talk": {}, "met": data.moons.order.duplicate(), "proof": {}, "chord": {"released": data.chord.order.duplicate(), "attention": 0, "failed": 0, "freed": 300}}
+	game.states_day = game.day()
+	return game
+
+
+func test_after() -> void:
+	var After = load("res://core/after.gd")
+	var not_yet = fresh()
+	check(not_yet.apply({"type": "carry_on"}) != "" and not After.on(not_yet), "nothing of it before the wave")
+	var game = freed_game()
+	check(not game.legal_actions().any(func(a): return a.type == "carry_on" or String(a.type).begins_with("after_")), "a freed game offers what it always did")
+	game.port = "verge"
+	game.lay_up(1)
+	game.states = {"cairn": {"id": "blockade", "until": 400}, "terrace": {"id": "famine", "until": 400}}
+	game.pursuit = 2
+	check(game.apply({"type": "carry_on"}) == "", "yes can be said while the ship is kept in dock")
+	check(game.day() == 300 and game.moons.peace == 300 and game.states.cairn.id == "" and game.states.terrace.id == "famine", "peace that day; a famine runs its course")
+	check(game.events.any(func(e): return e.kind == "war_over") and game.events.any(func(e): return e.kind == "after_begun"), "both are told")
+	check(game.apply({"type": "carry_on"}) != "", "it's asked once")
+	for id in data.dossier.leaders:
+		for n in 30:
+			var g = freed_game(n)
+			g.passenger.id = id
+			g.apply({"type": "carry_on"})
+			check(not g.matters.after.case.facts.has(id), id + " was aboard, and isn't suspected")
+	var text: String = Save.to_text(game)
+	check(Save.from_text(text, data).game != null, "it saves")
+	for broken in [["\"payer\": \"", "\"payer\": \"x"], ["\"format\": 2", "\"format\": 1"], ["\"fin\": 0", "\"fin\": 9"]]:
+		check(text.contains(broken[0]) and Save.from_text(text.replace(broken[0], broken[1]), data).game == null, "a broken one is refused: %s" % [broken])
+	# The words are all there, and every scene's place is real.
+	var a: Dictionary = data.after
+	for i in a.incidents:
+		check(i.scenes.map(func(s): return s.fact).size() == 4 and ["yard", "bank", "orders", "lanes"].all(func(f): return i.scenes.any(func(s): return s.fact == f)), i.id + " has all four clues")
+		for s in i.scenes:
+			check(data.ports.has(s.port) and a.friends.has(s.friend) and s.clue.size() == 2 and ResourceLoader.exists("res://art/pic/%s.webp" % s.picture), "%s at %s is whole" % [i.id, s.port])
+			check(s.has("puzzle") or s.choices.any(func(c): return not c.has("needs") and c.get("cash", 0) <= 0 and not c.has("start")), "there's a way at %s that asks for nothing but time" % s.port)
+	for s in a.finale:
+		check(data.ports.has(s.port) and ResourceLoader.exists("res://art/pic/%s.webp" % s.picture), "the end is whole")
+	for id in a.people:
+		check(data.ports.has(a.people[id].port) and ResourceLoader.exists("res://art/pic/face/after-%s.webp" % id), id + " has a place and a face")
+	for id in a.friends:
+		check(ResourceLoader.exists("res://art/pic/face/after-%s.webp" % id), id + " has a face")
+
+
+# The whole of it, by a player who reads the clues and never the truth: four incidents, the supper and the yard. Saved and loaded at every step.
+func test_after_story() -> void:
+	for n in 24:
+		_after_through(n)
+
+
+func _after_through(n: int) -> void:
+	var After = load("res://core/after.gd")
+	var Mystery = load("res://core/mystery.gd")
+	var game = freed_game(n)
+	game.apply({"type": "carry_on"})
+	var poor: bool = n % 4 == 3
+	var wrong := 0
+	var steps := 0
+	while not After.over(game) and steps < 200:
+		steps += 1
+		if poor:                        # no money to spare, no spirits, a bad name
+			game.cash = 0
+			game.morale = mini(game.morale, 1)
+			for f in game.notoriety:
+				game.notoriety[f] = 4
+		else:
+			game.cash = maxi(game.cash, 2000)
+		game = _after_reload(game)
+		if not game.dive.is_empty():
+			game.apply({"type": "order", "order": "active" if n % 3 == 0 and steps < 40 else "quiet"})
+			continue
+		if not game.fight.is_empty():
+			for u in game.fight.units:      # who wins is not this test's business: every third is lost
+				if u.side == ("us" if (steps + n) % 3 == 0 and u.id != "captain" else "them"):
+					u.hp = 0
+			game.apply({"type": "fight_go"})
+			continue
+		var places: Array = After.places(game).map(func(p): return p.port)
+		var left: Array = Mystery.fits(game.matters.after.case.facts, After.known(game)).filter(func(id): return not id in After.now(game).ruled) if After.searching(game) else []
+		var due: bool = After.searching(game) and After.knows(game, "bank") and (left.size() == 1 or n % 5 == 0 and left.size() == 2)
+		if due:
+			places = [data.after.people[left[0]].port]
+		if After.now(game).named != "" and After.now(game).settled < 0:
+			places = [game.port]
+		if places.is_empty():
+			check(false, "case %d: nowhere to go" % n)
+			return
+		_after_dock(game, places[(n + steps) % places.size()])
+		game.visit["black"] = n % 2
+		var can: Array = After.moves(game).filter(func(a): return a.type != "after_favour")
+		if can.any(func(a): return a.type == "after_terms"):
+			game.apply(can.filter(func(a): return a.type == "after_terms")[n % 2])
+			continue
+		var pick: Dictionary = {}
+		if due:
+			pick = {"type": "after_name", "who": left[0]}
+			wrong += 1 if left.size() == 2 and game.matters.after.case.order[After.at(game)] != left[0] else 0
+		elif After.supper(game):         # from what they said, and how the four live
+			var role: String = "payer" if game.matters.after.hands.payer == "" else "squeezer"
+			var who: Array = Mystery.fits(game.matters.after.case.habits, After.heard(game, role))
+			check(who.size() == 1, "what was said points at one friend")
+			pick = {"type": "after_face", "role": role, "who": who[0]}
+			if n % 6 == 0 and game.matters.after.struck[role].is_empty():      # or somebody else first
+				pick = can.filter(func(a): return a.role == role and a.who != who[0])[0]
+		elif not After.puzzle(game).is_empty() and n % 2 == 0:
+			var kind: String = After.scene(game).puzzle
+			pick = can.filter(func(a): return a.type == "after_line" and Mystery.is_right(kind, After.puzzle(game)[a.line]))[0]
+		elif not can.is_empty():
+			var now: Array = can.filter(func(a): return a.type != "after_name")
+			pick = now[(n + steps) % now.size()] if not now.is_empty() else {}
+		check(not pick.is_empty(), "case %d, step %d: something can be done at %s" % [n, steps, game.port])
+		if pick.is_empty():
+			return
+		var why: String = game.apply(pick)
+		check(why == "", "case %d: %s: %s" % [n, pick, why])
+		if why != "":
+			return
+	check(After.over(game) and game.ending.is_empty(), "case %d comes to its end, and play goes on: %s" % [n, "" if After.over(game) else JSON.stringify([game.port, game.ending, After.solved_count(game), After.now(game), game.matters.after.fin, After.moves(game), game.fight, game.dive])])
+	if not After.over(game):
+		return
+	check(n % 5 == 0 or wrong == 0, "nobody is wronged by a player who waits for the third clue")
+	check(game.matters.after.weapon != "" and game.matters.after.friend != "" and After.solved_count(game) == 4, "everything was decided")
+	_after_dock(game, "haven")
+	check(not game.legal_actions().any(func(a): return String(a.type).begins_with("after_")), "and nothing's left hanging")
+	game.cash = 5000
+	for id in data.after.favours.order:       # the Moons' small favours wait until they're wanted
+		var f: Dictionary = data.after.favours.list[id]
+		_after_dock(game, f.port)
+		if f.good != "":
+			check(not game.legal_actions().has({"type": "after_favour", "moon": id}), "not empty-handed")
+			game.cargo[f.good] = f.crates
+			game.cargo_cost[f.good] = 0
+		check(game.apply({"type": "after_favour", "moon": id}) == "" and not game.cargo.has(f.good), id + " is pleased")
+	_after_reload(game)
+
+
+func _after_reload(game):
+	var text: String = Save.to_text(game)
+	var back: Dictionary = Save.from_text(text, data)
+	check(back.game != null, "it loads: %s" % back.error)
+	if back.game == null:
+		return game
+	check(Save.to_text(back.game) == text, "and is the same")
+	return back.game
+
+
+func _after_dock(game, place: String) -> void:
+	game.voyage = {}
+	game.dive = {}
+	game.port = place
+	game.visit = game.new_visit()
+	game.next_treat = game.day() + 99
+	game.vacancy = ""
+	game.deciding = {}
+
+
+# Peace means that the war's hunters stay away, where a game that said "not now" still meets them. Later, somebody hires one.
+# A captain made ready for Part 2 is a sound game: saved and loaded, played on, and built again the same from its number.
+func test_part_two() -> void:
+	var PartTwo = load("res://core/part_two.gd")
+	for n in 12:
+		var game = PartTwo.build(data, n, data.rules.difficulty.presets[["easy", "normal", "hard"][n % 3]])
+		var again: Dictionary = Save.from_text(Save.to_text(game), data)
+		check(again.game != null, "Part 2, game %d can be saved: %s" % [n, again.error])
+		if again.game == null:
+			return
+		check(Save.to_text(PartTwo.build(data, n, data.rules.difficulty.presets[["easy", "normal", "hard"][n % 3]])) == Save.to_text(game), "and is built the same again")
+		check(again.game.legal_actions() == game.legal_actions(), "and offers the same once loaded")
+		check(not game.legal_actions().any(func(a): return a.type in ["embed", "take_brief", "waking", "last_word", "visit_moon", "release", "take_host", "take_courier", "tell_brandt", "watch_leader"]), "no old chapter is opened again")
+		for day in 6:
+			game.apply({"type": "wait", "watches": 4})
+		check(game.ending.is_empty() and not game.events.any(func(e): return e.kind in ["report", "story_paid"]), "days pass quietly")
+
+
+func test_after_lanes() -> void:
+	var After = load("res://core/after.gd")
+	var met := {"yes": 0, "no": 0, "dark": 0, "hired": 0}
+	for n in 60:
+		for say in met:
+			var game = freed_game(n)
+			game.dive_in = 1 + n % 3
+			if say != "no":
+				game.apply({"type": "carry_on"})
+			if say == "dark":
+				game.matters.after.list[0].know["yard"] = game.day()
+				game.port = "haven"
+				check(After.watching(game, "sanctum") and load("res://core/jobs.gd").dark_reason(game, "sanctum") == "watching", "there's a reason to come in dark")
+				game.apply({"type": "travel", "to": "sanctum", "dark": true})
+				met.dark += 1 if game.voyage.has("hunter") else 0
+				check(not game.events.any(func(e): return e.kind == "crew_protest"), "the crew know why")
+				continue
+			if say == "hired":
+				game.matters.after.list = [0, 1, 2].map(func(i): return {"know": {}, "kind": 0, "crossed": [], "ruled": [], "named": "", "settled": -1, "solved": 0 if i == 2 else 300})
+			for leg in ["kilnholm", "haven", "rafe", "haven"]:
+				game.watch += 4 * (n % 9)
+				game.port = "haven" if leg != "haven" else "kilnholm"
+				game.voyage = {}
+				game.dive = {}
+				game.apply({"type": "travel", "to": leg})
+				met[say] += 1 if game.voyage.has("hunter") else 0
+			check(load("res://core/peril.gd").bombs_on(game) == (say == "no"), "the bombs were the war's")
+	check(met.yes == 0 and met.no > 20 and met.dark == 60 and met.hired > 8 and met.hired < 60, "hunters: %s" % [met])
 
 
 # G61: prize orders, the letter's better scanning, and the faults put right.
