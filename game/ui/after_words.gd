@@ -89,4 +89,8 @@ static func line(s: Dictionary, l: Dictionary) -> String:
 	parts["note"] = s.notes[l.note]
 	if l.has("days"):
 		parts["when"] = "%d day%s %s the attack" % [absi(l.days), "" if absi(l.days) == 1 else "s", "before" if l.days > 0 else "after"]
+		parts["later"] = "%d day%s later" % [l.days, "" if l.days == 1 else "s"]
+	if l.has("day"):
+		var end: String = "th" if l.day in [11, 12, 13] else {1: "st", 2: "nd", 3: "rd"}.get(int(l.day) % 10, "th")
+		parts["date"] = "%d%s" % [l.day, end]
 	return s.line.format(parts).strip_edges()

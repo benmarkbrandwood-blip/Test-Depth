@@ -1,5 +1,6 @@
 # Plays the whole of Part 2 through apply(), with real travel, wages, hunters and trouble, from "Start Part 2" or from a finished game.
-# It works only from what the player is shown: the clues, the open register, and what the guilty say (docs/plan-g64-part-two.md).
+# It names people only from what the player is shown: the clues, the open register, and what the guilty say. It does know which line of
+# a money puzzle is right; the scenes state every rule for those, and test_mystery holds that one line alone keeps them all (docs/plan-g64-part-two.md).
 #   godot --headless --path game -s tests/after_bot.gd -- from=1 count=4 preset=normal [begin=SAVE] [talk=1] [days=500]
 # Prints one line per game. Not part of tests/run.sh.
 extends "res://tests/bot.gd"
@@ -75,7 +76,10 @@ func _part(s: int) -> void:
 		last = action
 		if talks:
 			print("  %d %s cr %d %s" % [game.day(), game.port, game.cash, JSON.stringify(action)])
-		Words.action(game, action)
+		for a in legal:
+			var label: String = Words.action(game, a)
+			if String(a.type).begins_with("after_") and (label == "" or "{" in label):
+				odd["button for " + JSON.stringify(a)] = label
 		var why: String = game.apply(action)
 		if why != "":
 			odd[action.type + ": " + why] = odd.get(action.type + ": " + why, 0) + 1
@@ -88,8 +92,8 @@ func _part(s: int) -> void:
 		most = maxi(most, game.cash)
 		_told(game, odd)
 	var a: Dictionary = game.matters.after
-	print("AFTER %s seed %d: %s after %d days, cash %d, morale %d, mended on days %s, end step %d, wrong names %d, hired hunters %d, fights lost %d, ending %s, odd %s" % [preset, s, "FINISHED" if After.over(game) else "not finished",
-		game.day() - first, game.cash, game.morale, mended, a.fin, seen.get("after_wrong", 0), seen.get("hired_hunter", 0), seen.get("after_failed", 0), game.ending, JSON.stringify(odd)])
+	print("AFTER %s seed %d: %s after %d days, cash %d, morale %d, mended on days %s, end step %d, wrong names %d, hired hunters %d, fights lost %d, diary %s, ending %s, odd %s" % [preset, s, "FINISHED" if After.over(game) else "not finished",
+		game.day() - first, game.cash, game.morale, mended, a.fin, seen.get("after_wrong", 0), seen.get("hired_hunter", 0), seen.get("after_failed", 0), game.diary.used.keys().filter(func(k): return k.begins_with("after_")), game.ending, JSON.stringify(odd)])
 
 
 # Everything that would be said is put into words, so that a missing or unfinished line is found.

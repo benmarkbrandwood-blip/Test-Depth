@@ -532,7 +532,7 @@
       "It was sent on the 9th, about a meeting that hadn't happened yet. The docks at Verger have twelve berths. And whoever wrote it could multiply."
      ],
      "puzzle": "cipher",
-     "line": "\"Meet on the {day}th, berth {berth}. {crates} crates at {price}, {total} cr in all.\"",
+     "line": "\"Meet on the {date}, berth {berth}. {crates} crates at {price}, {total} cr in all.\"",
      "notes": [
       "",
       ""
@@ -652,7 +652,7 @@
       "\"There's a way that it's done,\" says Brock. \"Whoever does the washing keeps a tenth, exactly. They don't hold on to it for more than three days, because it frightens them. And they shut the account behind them.\""
      ],
      "puzzle": "accounts",
-     "line": "{in} cr in, and {out} cr out, {days} days later. {note}",
+     "line": "{in} cr in, and {out} cr out, {later}. {note}",
      "notes": [
       "The account's closed.",
       "The account's still open."

@@ -52,4 +52,5 @@ static func build(data, seed_number: int, chosen: Dictionary = {}):
 	Diary.join(game)
 	game.events = []
 	After.begin(game)
+	Diary.tick(game, {"type": "carry_on"})
 	return game

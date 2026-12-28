@@ -87,7 +87,7 @@ The operator then lifted the wait for player feedback ("let's build part 2 tonig
 
 **Money.** An incident costs about 4,000 cr in travel, wages and repairs. With 3,000 cr for each, the bot went broke in most games. The Fund now puts in 3,000 cr at the start and 500 cr for each fact found, and pays 4,000 cr for each incident.
 
-**Measured** (the bot, no reloading, 20 games each, before the opening 3,000 cr was split out for a ready-made captain, who has the same total): finished on Easy 20, Normal 18, Hard 6, in about 140 to 220 days of the game. Three of four real finished games also reached the end; the fourth began 4,260 cr in debt and was lost to its lenders. Losing the ship to debt or neglect works as it does in the rest of the game; nothing in Part 2 itself can be failed for good. A fight in Part 2 is as dangerous as any other, but there is always another way in, and losing one while the crew are worn out is not fatal by itself.
+**Measured** (the bot, no reloading, 20 games each, on the final code): finished on Easy 20, Normal 18, Hard 9, in about 140 to 220 days of the game. Three of four real finished games also reached the end; the fourth began 4,260 cr in debt and was lost to its lenders. Losing the ship to debt or neglect works as it does in the rest of the game; nothing in Part 2 itself can be failed for good. A fight in Part 2 is as dangerous as any other, but there is always another way in, and losing one while the crew are worn out is not fatal by itself.
 
 **The current game is unchanged:** four whole games recorded on 0.1.4 replay with no action refused and the same offers at every step.
 

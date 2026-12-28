@@ -92,6 +92,13 @@ func _init() -> void:
 		Money.ask = false
 		test_random_chance()
 		test_voyage()
+		test_mystery()
+		test_after()
+		test_after_story()
+		test_after_lanes()
+		test_part_two()
+		test_guide()
+		test_console_without_model()
 		test_job_rules()
 		test_two_jobs()
 		test_risk_and_choice_pay()
@@ -2543,6 +2550,7 @@ func test_part_two() -> void:
 		for day in 6:
 			game.apply({"type": "wait", "watches": 4})
 		check(game.ending.is_empty() and not game.events.any(func(e): return e.kind in ["report", "story_paid"]), "days pass quietly")
+		check(game.diary.used.has("after_begun"), "the diary opens with Part 2's own first page")
 
 
 func test_after_lanes() -> void:

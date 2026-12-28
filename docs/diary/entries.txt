@@ -557,7 +557,7 @@
 - I had nothing to be afraid of today, and I didn't know what to do with my hands. I've taken up mending.
 - I think I'll need another notebook. I'm nearly at the end of this one, and I'd got used to thinking that I wouldn't be.
 # ---- Part 2: the new world ----
-@after_begun | on=after_begun | w=5 | once
+@after_begun | on=after_begun | w=5 | flash | once
 - New notebook. The old one ended with the war, and I'd thought that would be a good place to stop. Then somebody left a relief ship drifting outside Haven with a dead drive, and painted themselves grey to do it. There were forty tonnes of flour aboard. I keep coming back to the flour.
 - I found this notebook on a stall at Haven. It's got a duck on the cover, because that's what they're making now. I'd planned to fill it with nothing in particular. I had one good day at that.
 @after_command | on=after_terms | if=choice:0 | w=2 | once
@@ -591,17 +591,17 @@
 - It was {name}. For money. There wasn't anything behind it, no plan and no hatred. They'd been offered a sum, and they'd thought about it for an afternoon. I kept waiting for the rest of the explanation.
 - {name} did it, and said so, and wanted to know if there'd be any trouble about the paint. I've met people who tried to kill me that I liked better.
 - I asked {name} if they'd thought about who was aboard. They had. They'd thought about it, and then they'd asked for a bit more.
-@after_kept | on=after_settled | if=role:squeezed;choice:0 | w=5
+@after_kept | on=after_settled | if=role:squeezed;choice:0 | w=5 | flash
 - I didn't tell Brandt. I said that it was dealt with, and I kept my face still, and I expect that Brandt knew. I've been on the other end of a secret like that. I don't want to be somebody's handle.
-@after_told | on=after_settled | if=role:squeezed;choice:1 | w=5
+@after_told | on=after_settled | if=role:squeezed;choice:1 | w=5 | flash
 - I gave Command the name. It was the right thing to do, and they went quietly, and they thanked me, which I hadn't expected and would rather not have had.
-@after_facing | on=after_settled | if=role:willing;choice:1 | w=5
+@after_facing | on=after_settled | if=role:willing;choice:1 | w=5 | flash
 - They had to stand there and say it to the people they'd done it to. It took all afternoon. Nobody shouted. An old man asked them if they'd been cold, and then he answered for them. "No," he said, "I don't suppose you were."
-@after_mended | on=after_mended | w=4
-- They're putting it right. It'll have a scar, and people will point at it and say, "That's where it was." But the doors are open again. I stood in the way for a bit, just to see people walk past.
-- There's bread from the wrong side on the stalls again, and somebody complaining about the price of it. I could have listened to that all day.
-- I've mended a few things in my time, mostly by hitting them. This is slower. You have to go round and tell everyone, one at a time, that it wasn't who they thought.
-- It's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means.
+@after_mended | after=after_right_made,after_right_paid | days=3-9 | w=4
+- We had word today of how they're getting on there. It'll have a scar, and people will point at it and say, "That's where it was." But the doors are open again. I read the letter twice, and then I read it out.
+- Somebody's selling bread from the wrong side again, and somebody else is complaining about the price of it. I could listen to that all day.
+- I've mended a few things in my time, mostly by hitting them. This is slower. Someone has to go round and tell everybody, one at a time, that it wasn't who they thought.
+- They say that it's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means.
 @after_hired | on=hired_hunter | w=4 | once
 - We were hunted today, and it wasn't the war. Somebody had paid for it. There's an invoice somewhere with my ship's name on it. I lay there in the dark, listening to them look for us, and found that I was wondering what we'd cost.
 @after_face_wrong | on=after_face | if=ok:0 | w=5 | flash
@@ -609,7 +609,7 @@
 @after_face_right | on=after_face | if=ok:1 | w=5 | flash
 - It was {name}. They'd carried blankets for people they'd made cold. I don't think it was a mask. I think that they meant every one of those blankets. I'd find it so much easier if they hadn't.
 - {name}. I'd worked it out a week ago, from the smallest things, and I'd gone on hoping that I was just being nosy about a friend. Nobody at the table finished their pudding.
-@after_way | on=after_way | w=5 | once
+@after_way | on=after_way | w=5 | flash | once
 - So it's a yard, out past Hulk, where the chart says that there isn't anything. They told us the turning. I've gone over it with {navigator} three times. We leave in the morning. {first_officer} asked if I was frightened, and I said yes, and then we both felt better.
 @after_over | on=after_over | w=5 | flash | once
 - It's finished. The yard makes pumps. I sat on the bench outside for a while, with my hands in my pockets, and two hundred people went past me on their way to lunch, and every one of them was arguing about something that didn't matter. I hope they never stop.

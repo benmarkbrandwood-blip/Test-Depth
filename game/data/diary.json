@@ -2481,6 +2481,7 @@
    "on": [
     "after_begun"
    ],
+   "flash": true,
    "once": true
   },
   {
@@ -2646,7 +2647,8 @@
    "if": {
     "role": "squeezed",
     "choice": 0
-   }
+   },
+   "flash": true
   },
   {
    "id": "after_told",
@@ -2660,7 +2662,8 @@
    "if": {
     "role": "squeezed",
     "choice": 1
-   }
+   },
+   "flash": true
   },
   {
    "id": "after_facing",
@@ -2674,19 +2677,25 @@
    "if": {
     "role": "willing",
     "choice": 1
-   }
+   },
+   "flash": true
   },
   {
    "id": "after_mended",
    "weight": 4,
    "lines": [
-    "They're putting it right. It'll have a scar, and people will point at it and say, \"That's where it was.\" But the doors are open again. I stood in the way for a bit, just to see people walk past.",
-    "There's bread from the wrong side on the stalls again, and somebody complaining about the price of it. I could have listened to that all day.",
-    "I've mended a few things in my time, mostly by hitting them. This is slower. You have to go round and tell everyone, one at a time, that it wasn't who they thought.",
-    "It's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means."
+    "We had word today of how they're getting on there. It'll have a scar, and people will point at it and say, \"That's where it was.\" But the doors are open again. I read the letter twice, and then I read it out.",
+    "Somebody's selling bread from the wrong side again, and somebody else is complaining about the price of it. I could listen to that all day.",
+    "I've mended a few things in my time, mostly by hitting them. This is slower. Someone has to go round and tell everybody, one at a time, that it wasn't who they thought.",
+    "They say that it's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means."
    ],
-   "on": [
-    "after_mended"
+   "after": [
+    "after_right_made",
+    "after_right_paid"
+   ],
+   "days": [
+    3,
+    9
    ]
   },
   {
@@ -2738,6 +2747,7 @@
    "on": [
     "after_way"
    ],
+   "flash": true,
    "once": true
   },
   {
