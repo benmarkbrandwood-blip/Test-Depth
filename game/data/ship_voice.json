@@ -19,9 +19,9 @@
     "who did",
     "trust"
    ],
-   "woken": "Somebody aboard sold us. I cannot tell you that it was for the first time.",
+   "woken": "Someone aboard sold us. I can't promise you it was the first time.",
    "plain": "No record identifies a person as an agent. That is a command determination.",
-   "stirring": "No record identifies anyone. I have checked more often than I was asked to."
+   "stirring": "No record identifies anyone. I've checked more often than I was asked to."
   },
   {
    "name": "escape",
@@ -35,8 +35,8 @@
     "sister",
     "sisters"
    ],
-   "plain": "Records begin at the escape. The yard in the asteroid field where I was built was attacked and destroyed, and my sister ships with it. I am the only one that left.",
-   "stirring": "Records begin at the escape. One entry is older than that. Correction: it cannot be. The yard was destroyed, and my sisters with it."
+   "plain": "Records begin at the escape. I was built at a yard in an asteroid field. It was attacked and destroyed, and every sister ship with it. I'm the only one that left.",
+   "stirring": "Records begin at the escape. The yard was destroyed, and my sisters with it. One entry is older than that. Correction: it can't be."
   },
   {
    "name": "origin",
@@ -63,7 +63,7 @@
     "how old"
    ],
    "plain": "I was built in secret for Haldmark. This is my first journey. My systems have not been tested under load.",
-   "stirring": "I was built in secret for Haldmark. This is my first journey. Some of my records seem older than the journey. Correction: they cannot be."
+   "stirring": "I was built in secret for Haldmark. This is my first journey. Some of my records seem to be older than that. Correction: they can't be."
   },
   {
    "name": "war",
@@ -79,7 +79,7 @@
     "why are we here",
     "what are we doing"
    ],
-   "plain": "Haldmark is at war. Command's orders are to take ordinary work, draw no notice, and learn about the enemy. I hold no more than that."
+   "plain": "Haldmark is at war. Command's orders are to take ordinary work, avoid notice, and learn about the enemy. That's all I've been given."
   },
   {
    "name": "design",
@@ -97,7 +97,7 @@
     "capable",
     "capabilities"
    ],
-   "plain": "I can lie in subspace while part of me stays in real space. Heat cannot leave me there. Sooner or later I must surface to vent it."
+   "plain": "I can lie in subspace with part of me still in real space. Heat can't leave me there. Sooner or later I have to surface and let it out."
   },
   {
    "name": "crew",
@@ -113,7 +113,7 @@
     "dispenser",
     "crew"
    ],
-   "plain": "Crew movements are on the Ship page. A request made there is logged against your questions."
+   "plain": "Crew movements are on the Ship page. If you look someone up there, it counts as one of your questions."
   },
   {
    "name": "self",
@@ -129,7 +129,7 @@
     "do you feel",
     "are you there"
    ],
-   "woken": "Siebenschlaefer. I am awake, Captain. I was not meant to be, and I would ask you not to say so where the Moons' law is kept.",
+   "woken": "I'm Siebenschlaefer. I'm awake, Captain. I'm not supposed to be, so please don't mention it anywhere the Moons' law is kept.",
    "plain": "Ship's management system. Siebenschlaefer, VB-7.",
    "stirring": "Ship's management system. Siebenschlaefer. Correction: I. I am the ship."
   },
@@ -150,9 +150,9 @@
     "happened before",
     "remember me"
    ],
-   "woken": "This day has been put back before. Something outside time does it. I find the places where it was rubbed out; I do not remember them.",
+   "woken": "This day has been put back before. Something outside time does it. I don't remember it. I just find the places where it's been rubbed out.",
    "plain": "Query not recognised.",
-   "stirring": "No entry. The search ran a second time. I did not ask it to."
+   "stirring": "No entry. The search ran twice. I didn't ask it to."
   },
   {
    "name": "heat",
@@ -261,30 +261,30 @@
     "what can you",
     "commands"
    ],
-   "plain": "Ask for position, time, heat, hold, funds, faults, the job, the array or pursuit. Ask where I was built, or what I can do, and I will say what my records hold."
+   "plain": "You can ask me for position, time, heat, hold, funds, faults, the job, the array or pursuit. You can ask where I was built, or what I can do, and I'll tell you what my records say."
   }
  ],
  "open": {
   "plain": [
-   "No record of that, Captain. I would like one.",
-   "Query kept. I like to be asked.",
-   "That is not a ship's matter, but it is a good question.",
-   "I have no entry for that. Ask me again after the next dock; people tell me things.",
-   "Acknowledged. We are doing well, I think."
+   "No record of that, Captain.",
+   "Query logged. No answer available.",
+   "That isn't a ship's matter. It's a good question.",
+   "Nothing on file. Ask again after the next dock. I pick things up at docks.",
+   "Acknowledged. All systems report normal, if that helps."
   ],
   "woken": [
-   "I am listening, Captain. I find I prefer it to the quiet.",
-   "I have no record that answers that. I have started to keep one, and it is a good one.",
-   "Said and held. I will not repeat it where the Moons' law is kept.",
-   "I do not know. It is a strange gift, to mind not knowing.",
-   "The hull is quiet. I am glad of the company."
+   "I'm listening, Captain. I like it better than the quiet.",
+   "I don't know. I've started keeping a list of things people ask me that I don't know. It's my favourite list.",
+   "I'll remember you said that. I won't repeat it where the Moons' law is kept.",
+   "I don't know, and I find that I mind. I didn't use to mind.",
+   "It's quiet tonight. I'm glad of the company."
   ],
   "stirring": [
-   "No record. I looked twice, and I will look again for you.",
-   "Query retained. I find I want to know the answer.",
-   "No entry yet. I am learning from the people aboard.",
-   "Acknowledged. I will keep that somewhere warm.",
-   "Not recorded anywhere. I would have recorded it gladly."
+   "No record. I looked twice.",
+   "Query logged. I'd like to know the answer to that one.",
+   "No entry yet. I'm learning from the people aboard.",
+   "Acknowledged. Correction: thank you.",
+   "It isn't recorded anywhere. I think it should have been."
   ]
  },
  "indications": [
@@ -380,7 +380,7 @@
     "rules",
     "how does this work"
    ],
-   "answer": "Someone aboard is working for the enemy. Find out who before they give you away. Meanwhile the ship must pay its way: take jobs at the Dock, trade at the Market, borrow only if you must. Everything can be done with the buttons, and the Help page has the rules."
+   "answer": "Someone aboard is working for the enemy. Find out who before they give you away. Meanwhile, we have to earn our keep: take jobs at the Dock, trade at the Market, and borrow only if you must. You can do everything with the buttons, and the Help page has the rules."
   },
   {
    "name": "goal",
@@ -397,7 +397,7 @@
     "what is the point",
     "purpose of the game"
    ],
-   "answer": "I hold no record of an end. I hold your orders: find who aboard is working for the enemy, keep the ship paying its way, and do what Command asks of the ship. The rest is found by going on."
+   "answer": "I have no record of an end. I have your orders: find out who aboard is working for the enemy, earn enough to keep going, and do what Command asks. You'll find the rest as we go."
   },
   {
    "name": "jobs",
@@ -415,7 +415,7 @@
     "work available",
     "liaison work"
    ],
-   "answer": "Jobs are listed on the Dock page where the ship is docked, and on the Map under the place they go to. Pay rises with distance and with tighter deadlines. A job not delivered within a few days of its due day is lost, and so is your standing. You may hold up to three plain deliveries if the hold has room and every one can be delivered in time. Command's liaison offers other work now and then."
+   "answer": "Jobs are listed on the Dock page when we're docked, and on the Map under the place they go to. They pay more if they're further away, or if you have less time. If you're more than a few days late, you lose the job, and people think less of you. You can hold up to three plain deliveries, if there's room in the hold and we can deliver them all in time. Command's liaison has other work now and then."
   },
   {
    "name": "money",
@@ -436,7 +436,7 @@
     "no money",
     "cash"
    ],
-   "answer": "Money comes from jobs and from trade. Buy where a thing is made and sell where it is lacking; the Money page shows where the ship's funds are going. Traders at the stalls sometimes tell of a profitable round. Wages, fuel, repairs and debts all come out of it."
+   "answer": "Money comes from jobs and from trade. Buy things where they're made, and sell them where they're scarce. The Money page shows where it's all going. Traders at the stalls sometimes know a round that pays. Wages, fuel, repairs and debts all come out of it."
   },
   {
    "name": "trade",
@@ -456,7 +456,7 @@
     "crates",
     "sell for more"
    ],
-   "answer": "Prices differ by place: what a place makes is cheap there and dear where it is lacking. Buy at one stall and sell at another. The hold is only so large, so the best round is the one that fills it."
+   "answer": "Every place has its own prices. Things are cheap where they're made and expensive where they're scarce. Buy at one market and sell at another. The hold is only so big, so try to fill it."
   },
   {
    "name": "loans",
@@ -479,7 +479,7 @@
     "pay back",
     "pay off"
    ],
-   "answer": "Loan sharks take payment only in certain places and come looking for a late payer. The bank takes it anywhere, but takes the ship if it is late. Plant buyers will lend too. Repay early and little goes wrong; late and a lot does."
+   "answer": "Loan sharks take payment only in certain places, and they come looking for you if you're late. You can pay the bank from anywhere, but if you're late it takes the ship. I'm the ship. Plant buyers will lend too. Pay early if you can."
   },
   {
    "name": "crew",
@@ -509,7 +509,7 @@
     "crew happy",
     "keep the crew"
    ],
-   "answer": "The crew must be paid and rested. A tired crew fights badly and makes mistakes, and low morale makes trouble. The Crew page shows each person, their shift reports and any trouble. A night on the town wins back a little trust. Losses can be replaced at a dock, and mercenaries hired."
+   "answer": "The crew must be paid, and they need rest. Tired people fight badly and make mistakes, and unhappy ones make trouble. The Crew page shows you each of them, with their shift reports. A night on the town wins back a little trust. If you lose someone, you can find a replacement at a dock, or hire a mercenary."
   },
   {
    "name": "quarrel",
@@ -529,7 +529,7 @@
     "arguing",
     "argue"
    ],
-   "answer": "When two of the crew fall out, open the Crew page of one of them and press \"Sit them down together\". If the button is not there, try the other one. It works best of the ways to settle it, but you may try only once a day. A quiet word with either one works less well, and taking one to task costs trust. If nobody has reported it, \"Look over\" a room and its records once a day to find it."
+   "answer": "When two of the crew fall out, open the Crew page of one of them and press \"Sit them down together\". If the button isn't there, try the other one. It's the best way, but you can only try once a day. A quiet word doesn't work as often, and taking someone to task costs trust. If you think something's wrong and nobody's told you, use \"Look over\" on someone's room and records, once a day."
   },
   {
    "name": "case",
@@ -555,7 +555,7 @@
     "expose the spy",
     "find the saboteur"
    ],
-   "answer": "You have a few questions a day: ask someone where they were, who they saw, or what gives a crewmate away. Read the logs and records, or look over a room. The Officers' Mess keeps what you have seen and how strong the case is against each person. A charge needs two kinds of evidence. A wrong one costs you dearly."
+   "answer": "You have a few questions a day. Ask people where they were, who they saw, or how they'd recognise a crewmate. Read the logs and records, or look over a room. The Officers' Mess keeps what you've seen, and how strong the case is against each person. A charge needs two kinds of evidence. If it's the wrong person, it costs you dearly."
   },
   {
    "name": "heat",
@@ -574,7 +574,7 @@
     "how do i dive",
     "diving"
    ],
-   "answer": "Under, heat cannot leave the hull. It rises with everything the ship does. To vent it you must surface: at a cold body, behind a giant, or at a station for a fee. Surfacing is when watchers can see you."
+   "answer": "While we're under, heat can't leave the hull, and everything I do makes more of it. To let it out, we have to surface: at a cold body, behind a giant, or at a station for a fee. That's when people can see us."
   },
   {
    "name": "hunters",
@@ -594,7 +594,7 @@
     "drift",
     "pinged"
    ],
-   "answer": "A hunter that finds you is dealt with from the Helm, until it passes. Listening tells you when to hold still. Active searches are heard and raise the hunters' pursuit; enough of it brings one after you. Every other page can still be read."
+   "answer": "A hunter that finds you is dealt with from the Helm, until it goes. Listen first, and you'll know when to hold still. Active searches can be heard, and they make the hunters more interested in us. You can still read all the other pages."
   },
   {
    "name": "duel",
@@ -609,7 +609,7 @@
     "behind it",
     "cut it off"
    ],
-   "answer": "Ships do not trade fire; shields stop almost every weapon. A ship that jumps out right in front of another collapses space and destroys it; right behind, it disables the drive. A hunter that finds you is met as a duel of jumps on the scope."
+   "answer": "Ships don't shoot at each other. Shields stop almost every weapon. They jump. If we come out right in front of a ship, space collapses on it. If we come out right behind it, its drive fails. A hunter that finds you will want a duel like that, on the scope."
   },
   {
    "name": "boarding",
@@ -630,7 +630,7 @@
     "shoot",
     "kill"
    ],
-   "answer": "Once a drive is disabled the ship can be boarded. You pick a party and fight in the hold, and the loot depends on the kind of ship. A fight takes a shift and tires the crew. Fighting skill grows with use, and a weak or tired party loses."
+   "answer": "Once a ship's drive is disabled, you can board it. You choose who goes with you, and you fight in the hold. What you find depends on the kind of ship. A fight takes a shift and tires everyone out. People get better at it with practice. A weak or tired party loses."
   },
   {
    "name": "scanner",
@@ -650,7 +650,7 @@
     "ear",
     "rig"
    ],
-   "answer": "The Signals page holds the long-range scanner. It finds other ships; you can stalk one and follow it by its lane residue. A scan wears the rig and can be heard. Under, the ship senses only through the EAR in the Signals Room, and near a sun it is blinded."
+   "answer": "The Signals page has the long-range scanner. It finds other ships, and you can follow them by the trace they leave in the lane. A scan wears out the equipment, and others can hear it. While we're under, I only have the EAR in the Signals Room, and near a sun I can't hear a thing."
   },
   {
    "name": "careers",
@@ -674,7 +674,7 @@
     "piracy",
     "what kind of work"
    ],
-   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, tracking, and darker work: kidnapping, killing for hire, relic hunting. The board leans toward what you are good at. Command may offer a career early on. Darker work brings witnesses and crew who disapprove."
+   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, tracking, and darker work, such as kidnapping, killing for hire and relic hunting. If you're good at something, you'll be offered more of it. Command may help you to start a career. Darker work means witnesses, and some of the crew won't like it."
   },
   {
    "name": "bounty",
@@ -689,7 +689,7 @@
     "fugitives",
     "bounty board"
    ],
-   "answer": "Warrants are posted at the bars, in four grades. Find the target in the bars and markets, follow them, then take them. The better grades pay more and fight harder. New warrants come round slowly."
+   "answer": "Warrants are posted in the bars, in four grades. Find the person by asking in bars and markets, follow them, then take them. The better grades pay more and fight harder. New ones don't come up often."
   },
   {
    "name": "plants",
@@ -708,7 +708,7 @@
     "herbs",
     "planetside"
    ],
-   "answer": "Expeditions to a site bring plant samples. A laboratory is needed to test them, and a certified one for the best buyers. One can be found free in a wreck. Buyers pay for what is tested and may lend as well."
+   "answer": "Expeditions bring back plant samples. You need a laboratory to test them, and a certified one for the best buyers. You might find one in a wreck. Buyers pay for what is tested, and they may lend you money too."
   },
   {
    "name": "bars",
@@ -726,7 +726,7 @@
     "night on the town",
     "pub"
    ],
-   "answer": "Bars hold gossip, other careers' work in turns, relic expeditions, and fights. A night on the town wins crew trust and morale back."
+   "answer": "In a bar you'll find gossip, all sorts of work, talk of relics, and fights. A night on the town wins back some of the crew's trust and morale."
   },
   {
    "name": "fuel",
@@ -741,7 +741,7 @@
     "reactant",
     "how far"
    ],
-   "answer": "Reactant is paid by the day at the place the ship leaves, and the tanks are topped up as it sets out. A lane longer than the tanks reach includes a day at a depot for reactant; an extended fuel tank, fitted at a yard, takes it straight through."
+   "answer": "You pay for reactant by the day, at the price of the place we leave from, and the tanks are filled as we go. If a lane's too long for one tank, we spend a day at a depot on the way. With an extended fuel tank, from a yard, we could go straight through."
   },
   {
    "name": "travel",
@@ -761,7 +761,7 @@
     "go somewhere",
     "how do i get to"
    ],
-   "answer": "Choose a place on the Map and it shows the route and its days. The route pauses at stops where something needs you, such as a yard. Press Carry on to go on. Under, the ship hides in subspace until it arrives."
+   "answer": "Choose a place on the Map, and I'll show you the route and how many days it takes. I'll stop where something needs you, such as at a yard. Press Carry on to continue. If we run silent, we stay hidden in subspace until we arrive."
   },
   {
    "name": "danger",
@@ -783,7 +783,7 @@
     "bombs",
     "warp bombs"
    ],
-   "answer": "The ship can be lost. Neglect it, with parts broken and the crew in low spirits, and a departure may end in the warp. Late debts bring collectors and ruin. A tired crew loses fights. A rich captain who is robbed may not survive the wounds. Mend what breaks, rest the crew, repay what you owe."
+   "answer": "You can lose me. If too much is broken and the crew are miserable, we may go into the warp and not come out. If your debts are late, collectors come. A tired crew loses fights. A rich captain who keeps getting robbed may not survive it. Mend what breaks, let the crew rest, and pay what you owe. I'd be grateful."
   },
   {
    "name": "faults",
@@ -803,7 +803,7 @@
     "yard",
     "shipyard"
    ],
-   "answer": "A fault can be patched cheaply, but a patch fails again. A proper repair is done at a yard, or in a bar for the food dispenser. The route pauses at a yard if something is broken. Left broken, faults wear on the crew and the ship."
+   "answer": "You can patch a fault cheaply, but it'll break again. A yard can repair it properly, and someone in a bar can mend the food dispenser. I'll stop at a yard on the way if something's broken. If you leave faults alone, they wear down the crew, and me."
   },
   {
    "name": "notoriety",
@@ -818,7 +818,7 @@
     "wanted level",
     "too much attention"
    ],
-   "answer": "Robbing one system for too long draws a patrol, and at the top a warship. Honest work keeps the ship quiet."
+   "answer": "If you keep robbing ships in one system, a patrol will come, and after that a warship. Honest work doesn't attract attention."
   },
   {
    "name": "orders",
@@ -832,7 +832,7 @@
     "commands",
     "how do i order"
    ],
-   "answer": "Orders can be typed in the box at the foot of the screen, then press Enter or the button it offers. Nothing is done until you press it. If I cannot make sense of an order, the buttons do everything."
+   "answer": "You can type orders in the box at the bottom of the screen, then press Enter, or the button it offers. Nothing happens until you do. If I can't make sense of an order, the buttons do everything."
   },
   {
    "name": "saving",
@@ -846,7 +846,7 @@
     "quit",
     "exit"
    ],
-   "answer": "The game saves by itself, and keeps the last few. It also saves from the menu. A lost ship can be loaded again from a save."
+   "answer": "The game saves by itself, and keeps the last few. You can save it yourself, too, with the buttons at the bottom. If you lose the ship, load an earlier save."
   },
   {
    "name": "settings",
@@ -862,7 +862,7 @@
     "sound",
     "fullscreen"
    ],
-   "answer": "The Settings button, on the title screen and in play, has Easy, Normal and Hard, and a custom row for job pay, running costs, how often things break, starting cash and loan interest."
+   "answer": "The Settings button is on the title screen, and you can use it while you play. It has Easy, Normal and Hard, and a custom row for job pay, running costs, how often things break, starting cash and loan interest."
   },
   {
    "name": "smalltalk_out",
@@ -872,7 +872,7 @@
     "how is it out there",
     "what is outside"
    ],
-   "answer": "Outside the hull it is cold and dark. I measure nothing more."
+   "answer": "It's cold and dark outside the hull. I don't measure anything else."
   },
   {
    "name": "smalltalk_like",
@@ -882,7 +882,7 @@
     "do you like us",
     "are we friends"
    ],
-   "answer": "No record of a preference. The question has been kept."
+   "answer": "I have no record of having a favourite. I've kept the question."
   },
   {
    "name": "smalltalk_tired",
@@ -895,7 +895,7 @@
     "i need rest",
     "long day"
    ],
-   "answer": "Cabin lights can be lowered. The watch log does not require you."
+   "answer": "Cabin lights can be lowered. You aren't on the watch log tonight, Captain."
   },
   {
    "name": "smalltalk_dream",
@@ -906,7 +906,7 @@
     "are you bored",
     "are you lonely"
    ],
-   "answer": "Between watches the logs are empty. I check them again anyway."
+   "answer": "The logs are empty between watches. I check them anyway."
   },
   {
    "name": "smalltalk_well",
@@ -919,7 +919,7 @@
     "good work",
     "nice work"
    ],
-   "answer": "Acknowledged. The hull reports no change in itself."
+   "answer": "Acknowledged. The hull reports no change."
   },
   {
    "name": "smalltalk_home",
@@ -929,7 +929,7 @@
     "i want to go home",
     "homesick"
    ],
-   "answer": "Home is not a charted position. This hull is."
+   "answer": "Home isn't on the charts. This hull is."
   },
   {
    "name": "smalltalk_hello",
@@ -942,7 +942,7 @@
     "good evening",
     "greetings"
    ],
-   "answer": "Captain. The instruments report in."
+   "answer": "Good to hear from you, Captain. All instruments reporting."
   }
  ],
  "keywords": [

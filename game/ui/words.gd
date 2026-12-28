@@ -77,6 +77,11 @@ static func faction(id: String) -> String:
 	return id.capitalize()
 
 
+# The same inside a sentence: "the Union", but plain "Haldmark".
+static func the_faction(id: String) -> String:
+	return faction(id) if id == "haldmark" else "the " + faction(id)
+
+
 # What a faction makes of the Captain: good deeds and bad deeds are weighed apart.
 static func repute(standing: int, notoriety: int) -> String:
 	if notoriety >= 3:
@@ -146,20 +151,20 @@ static func note(data, n: Dictionary) -> String:
 		"read_ship":
 			return "%s, %s: %s" % [data.spy_case.ship_records[n.record].name, watch(n.watch), r]
 		"ask_about":
-			return "%s says you would know %s by this: %s." % [crew(data, n.person), crew(data, n.who), r]
+			return "%s says you can always tell when it's %s: %s." % [crew(data, n.person), crew(data, n.who), r]
 		"ask_attack":
-			return "%s, on the attack: \"%s\"" % [crew(data, n.person), r]
+			return "%s, about the attack: \"%s\"" % [crew(data, n.person), r]
 		"ask_home":
-			return "%s, on where they are from: \"%s\"" % [crew(data, n.person), r]
+			return "%s, about where they're from: \"%s\"" % [crew(data, n.person), r]
 		"read_door":
-			var what: String = "the record does not agree with itself" if r.mismatch else "the door opened %d times" % r.openings
+			var what: String = "the record doesn't agree with itself" if r.mismatch else "the door opened %d times" % r.openings
 			return "Door log, %s, %s: %s." % [room(data, n.room), watch(n.watch), what]
 		"read_record":
 			var log: String = "Ration dispenser" if n.room == "mess" else "Bunk monitor"
 			return "%s, %s: %s." % [log, watch(n.watch), _names(data, r)]
 		"read_integrity":
 			if not r.altered:
-				return "Day %d. Record check: the ship's record is sound." % n.day
+				return "Day %d. Record check: nobody has altered the ship's records." % n.day
 			return "Day %d. Record check: door records for %s were altered on %s." % [n.day,
 				" and ".join(r.rooms.map(func(x): return "the " + room(data, x))), watch(r.watch)]
 		"inspect":
@@ -210,7 +215,7 @@ static func action(game, a: Dictionary) -> String:
 		"repay":
 			return "Repay %s" % shark(a.shark)
 		"rollover":
-			return "Roll the debts over"
+			return "Put all the debts into one loan"
 		"treat":
 			return "Give the crew a night on the town"
 		"go_station":
@@ -224,7 +229,7 @@ static func action(game, a: Dictionary) -> String:
 		"leave":
 			return "Leave the station"
 		"hunt":
-			return "Turn and hunt it"
+			return "Turn round and hunt it"
 		"bar_round":
 			var bar = load("res://core/bar.gd")
 			return bar.venue_info(game).round % bar.price(game)
@@ -242,7 +247,7 @@ static func action(game, a: Dictionary) -> String:
 			var job: Dictionary = Bounty.entry(game, a.warrant)
 			return {"": "Take the warrant: %s", "snatch": "Take the job: bring %s in", "mark": "Take the contract on %s"}[Bounty.kind(job)] % job.name
 		"ask_around":
-			return "Ask after them (%d cr)" % game.data.bounty.ask
+			return "Ask around about them (%d cr)" % game.data.bounty.ask
 		"seize":
 			var quarry: Dictionary = Bounty.entry(game, game.warrant.id)
 			return ("Go for %s now" if Bounty.kind(quarry) == "mark" else "Take %s now") % quarry.name
@@ -258,17 +263,17 @@ static func action(game, a: Dictionary) -> String:
 		"fight_go":
 			return "Carry out the orders"
 		"fight_leave":
-			return "%s slips out by the door" % holder(game, game.fight.units[a.who].id).capitalize()
+			return "%s slips out through the door" % holder(game, game.fight.units[a.who].id).capitalize()
 		"salvage_lab":
-			return "Bring the wrecked ship's laboratory aboard"
+			return "Take the wrecked ship's laboratory"
 		"take_backing":
 			return "Borrow %d cr from the plant buyers' consortium" % game.data.expeditions.backing.loan
 		"take_trace":
-			return "Take the work: follow the %s" % Tracking.entry(game, a.trace).ship
+			return "Take the job: follow the %s" % Tracking.entry(game, a.trace).ship
 		"ask_ship":
-			return "Ask after the ship (%d cr)" % game.data.tracking.ask
+			return "Ask around about the ship (%d cr)" % game.data.tracking.ask
 		"shadow":
-			return "Lie in its shadow and listen"
+			return "Stay in its shadow and listen"
 		"report_trace":
 			return "Tell your client"
 		"send_command":
@@ -302,7 +307,7 @@ static func action(game, a: Dictionary) -> String:
 		"scan":
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
-			return "Answer the call" if Scanner.contact(game).get("kind", "") == "distress" else "Go after the wake"
+			return "Answer the call" if Scanner.contact(game).get("kind", "") == "distress" else "Go after the ship"
 		"take_courier":
 			return "Take Command's package to Cantor"
 		"choir_say":
@@ -314,7 +319,7 @@ static func action(game, a: Dictionary) -> String:
 		"moon_pick":
 			return Moons.stage(game).choices[a.choice]
 		"assay":
-			return "Have the surgeon assay them (a day)"
+			return "Have the surgeon examine them (a day)"
 		"host_fate":
 			return data.passenger.fates[a.choice].label
 		"tell_brandt":
@@ -322,7 +327,7 @@ static func action(game, a: Dictionary) -> String:
 		"watch_leader":
 			return data.dossier.ways[a.way].label % data.dossier.leaders[Dossier.here(game)].name + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
 		"embed":
-			return "Settle in for %d days" % a.days
+			return "Rest here for %d days" % a.days
 		"take_career":
 			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":
@@ -330,9 +335,9 @@ static func action(game, a: Dictionary) -> String:
 		"lab_deal":
 			return "Take the laboratory now, and pay from your sales"
 		"sweep":
-			return "Sweep (a sure fix; it may notice)"
+			return "Sweep for it (you'll know where it is, but it may notice)"
 		"listen":
-			return "Listen (its heading only)"
+			return "Listen (you'll only learn its heading)"
 		"creep":
 			return "Creep " + ["east", "south", "west", "north"][a.way]
 		"surface":
@@ -346,9 +351,9 @@ static func action(game, a: Dictionary) -> String:
 			var wide: int = 2 * view + 1
 			return "Jump %d east, %d south" % [a.cell % wide - view, a.cell / wide - view]
 		"hold":
-			return "Hold still and read its next jump"
+			return "Hold still, and work out its next jump"
 		"yield":
-			return "Do not fight (it costs what losing costs)"
+			return "Don't fight (it costs you the same as losing)"
 		"board_hunter":
 			return "Board the disabled ship (a die roll)"
 		"leave_hunter":
@@ -363,7 +368,7 @@ static func action(game, a: Dictionary) -> String:
 		"finish":
 			return "Return to the ship"
 		"test_finds":
-			return "Test the finds in the lab (%d days; it shows what they are worth)" % data.expeditions.test_days
+			return "Test the finds in the laboratory (%d days, and you'll know what they're worth)" % data.expeditions.test_days
 		"sell_finds":
 			var n: int = Expedition.can_sell(game, a.item, a.which)
 			return "Sell %d %s %s (%d cr%s)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which), ", a dock hand's low price" if Expedition.scrap_here(game, a.item) else ""]
@@ -465,7 +470,7 @@ static func profile(game, job_id: String) -> String:
 static func risk(game, job_id: String) -> String:
 	var entry: Dictionary = game.data.jobs[job_id]
 	if entry.has("deck"):
-		var names: Array = entry.deck.standing_fail.keys().map(func(f): return faction(f))
+		var names: Array = entry.deck.standing_fail.keys().map(func(f): return the_faction(f))
 		return "Risk: if it goes wrong you won't be paid, you'll owe %d cr, and your standing with %s will fall." % [entry.deck.fail_cost, " and ".join(names)]
 	if entry.get("hunt", "") != "":
 		return "Risk: raiders fight back, and you won't be paid unless you catch one."
@@ -483,7 +488,7 @@ static func risk(game, job_id: String) -> String:
 	if fine > 0:
 		losses.append("be fined %d cr" % fine)
 	if losses.is_empty():
-		losses.append("lose standing with %s" % " and ".join(chancy[0].standing_fail.keys().filter(func(f): return chancy[0].standing_fail[f] < 0).map(func(f): return faction(f))))
+		losses.append("lose standing with %s" % " and ".join(chancy[0].standing_fail.keys().filter(func(f): return chancy[0].standing_fail[f] < 0).map(func(f): return the_faction(f))))
 	return "Risk: you'll have a choice to make when you arrive. You can play it safe, or take a chance. If that goes wrong, you could %s." % " and ".join(losses)
 
 
@@ -576,35 +581,35 @@ static func _plain(data, e: Dictionary) -> String:
 		"accepted":
 			return "Job taken: %s." % job(data, e.job, e.get("day", 0) / data.rules.job_renew_days)
 		"departed":
-			return "En route to %s: %d days, %d cr (wages, reactant and docking)." % [port(data, e.to), e.days, e.cost]
+			return "You set off for %s. It'll take %d days and cost %d cr in wages, fuel and docking fees." % [port(data, e.to), e.days, e.cost]
 		"arrived":
-			return "Arrived at %s." % port(data, e.at)
+			return "You arrive at %s." % port(data, e.at)
 		"snared":
-			return "The ship jumps across their bow: %s. Their drive is dead." % data.jobs[e.job].boarding.target
+			return "You jump right across their path: %s. Their drive is dead." % data.jobs[e.job].boarding.target
 		"let_go":
-			return "You let them go. The job is lost."
+			return "You let them go, and the job goes with them."
 		"boarded":
-			return "Back aboard, with what you came for. You will be paid on arrival."
+			return "You're back aboard, with what you came for. You'll be paid when you arrive."
 		"looted":
 			var lines: Array = []
 			for name in e.goods:
 				lines.append("%d %s" % [e.goods[name], good(data, name)])
-			return "The hold takes %s." % ", ".join(lines) if not lines.is_empty() else "There is no room in the hold for anything more."
+			return "You take aboard %s." % ", ".join(lines) if not lines.is_empty() else "There isn't room in the hold for anything else."
 		"decision":
-			return "Before you are paid, there is a choice to make." if not (e.has("job") and data.jobs[e.job].has("deck")) else "The work is laid out: a deck of outcomes, face down."
+			return "You have a decision to make before the job's done." if not (e.has("job") and data.jobs[e.job].has("deck")) else "It's time to do the work. The cards are face down."
 		"deck_struck":
-			return "You strike a card, and it is a %s one." % ("good" if e.good else "bad")
+			return "You cross out a card. It was a %s one." % ("good" if e.good else "bad")
 		"deck_studied":
-			return "You give it a day, and a bad card is struck."
+			return "You take another day over it, and cross out a bad card."
 		"deck_talent":
-			return "%s helps, and a bad card is struck." % now(data, e.post) if data.crew.has(e.post) else "The %s helps, and a bad card is struck." % data.pods[e.post].name.to_lower()
+			return "%s helps, and a bad card is crossed out." % now(data, e.post) if data.crew.has(e.post) else "The %s helps, and a bad card is crossed out." % data.pods[e.post].name.to_lower()
 		"deck_end":
 			var kind: Dictionary = data.storylets.decks.kinds[data.jobs[e.job].type]
 			return kind.win if e.won else kind.lose
 		"paid":
-			return "Paid %d cr%s." % [e.amount, " (%d days late)" % e.late if e.late > 0 else ""]
+			return "You're paid %d cr%s." % [e.amount, " (%d days late)" % e.late if e.late > 0 else ""]
 		"rolled":
-			return "The die shows %d, making %d; %d was needed. %s" % [e.die, e.total, e.needed, "It works." if e.passed else "It fails."]
+			return "You roll a %d, which makes %d. You needed %d. %s" % [e.die, e.total, e.needed, "It works." if e.passed else "It doesn't work."]
 		"bought":
 			return "Bought %d %s for %d cr." % [e.crates, good(data, e.good), e.cost]
 		"sold":
@@ -612,31 +617,31 @@ static func _plain(data, e: Dictionary) -> String:
 		"borrowed":
 			return "%s lends you %d cr." % [shark(e.shark), e.got]
 		"refinanced":
-			return "%s has noticed where the money went, and adds %d cr to what you owe." % [shark(e.shark), e.extra]
+			return "%s has found out where the money went, and adds %d cr to what you owe." % [shark(e.shark), e.extra]
 		"repaid":
-			return "%s is repaid %d cr." % [shark(e.shark), e.cost]
+			return "You pay %s back: %d cr." % [shark(e.shark), e.cost]
 		"rolled_over":
-			return "%s buys your debts: you owe %d cr." % [shark(e.shark), e.owed]
+			return "%s has bought up your debts. You owe them %d cr." % [shark(e.shark), e.owed]
 		"overdue":
 			return "You're late paying %s. You now owe %d cr, and a collector has taken %d crates." % [shark(e.shark), e.owed, e.taken]
 		"assassin":
 			return "An assassin finds you. You're wounded, and can't travel for a while." if e.wounded else "Someone tries to kill you, and misses. The crew are shaken."
 		"recycler_failed":
-			return "The water recycler has failed."
+			return "The water recycler has broken down."
 		"seized":
 			return "Customs find your %s. They take it all and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
 		"treat":
-			return "You give the crew a night on the town."
+			return "The crew get their night on the town."
 		"forfeited":
-			return "You've lost the job \"%s\". Its cargo has been taken back, and your standing with %s falls." % [job(data, e.job, e.get("day", 0) / data.rules.job_renew_days), faction(data.ports[data.jobs[e.job].from_port].faction)]
+			return "You've lost the job \"%s\". Its cargo has been taken back, and your standing with %s falls." % [job(data, e.job, e.get("day", 0) / data.rules.job_renew_days), the_faction(data.ports[data.jobs[e.job].from_port].faction)]
 		"treat_missed":
 			return "The crew were expecting a night on the town. Morale falls."
 		"accident":
 			return "The crew are tired and careless, and there's been an accident."
 		"patched":
-			return "The recycler is patched. It will not last."
+			return "The recycler's been patched. It won't last."
 		"repaired":
-			return "The recycler is repaired."
+			return "The recycler's been properly repaired."
 		"station_found":
 			return data.stations[e.station].told if e.how == "told" else data.stations[e.station].heard
 		"departed_station":
@@ -654,7 +659,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"fetched":
 			return "%d crates of %s come out of the store." % [e.crates, good(data, e.good)]
 		"left_station":
-			return "You leave the %s behind and head back to port." % data.stations[e.station].name.to_lower()
+			return "You leave the %s behind and head back." % data.stations[e.station].name.to_lower()
 		"fault_omen":
 			return data.faults[e.fault].text.omen
 		"fault_started":
@@ -664,45 +669,45 @@ static func _plain(data, e: Dictionary) -> String:
 		"fault_repaired":
 			return data.faults[e.fault].text.repaired
 		"fault_patch_failed":
-			return "%s (a %d against the %d needed.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
+			return "%s (You rolled %d and needed %d.)" % [data.faults[e.fault].text.patch_failed, e.total, e.needed]
 		"bank_warning":
-			return "Quillon Bank reminds you: %d cr by day %d, or it takes the ship." % [e.owed, e.due]
+			return "Quillon Bank sends a polite reminder. You owe %d cr by day %d. After that, they take the ship." % [e.owed, e.due]
 		"seized":
-			return "%s's people take %d cr off you, toward what you owe." % [shark(e.shark), e.cost]
+			return "%s's people take %d cr from you, towards what you owe." % [shark(e.shark), e.cost]
 		"certified":
-			return "The firms certify your laboratory. From now on their agents will take fine and rare plants it has tested at any market, and send couriers for them."
+			return "Your laboratory has its certificate. From now on you can sell any fine or rare plants it has tested at any market, and the firms will send a courier to collect them."
 		"warrant_taken":
-			return "You take on %s." % e.name
+			return "You take the job: %s." % e.name
 		"sighted":
-			return "They are here: %s was seen in the back not an hour ago." % e.name
+			return "They're here. %s was in the back room less than an hour ago." % e.name
 		"trail":
-			return "Not here. Word is that %s is at %s now." % [e.name, port(data, e.place)]
+			return "They aren't here. People say %s is at %s now." % [e.name, port(data, e.place)]
 		"prisoner_taken":
-			return "%s goes down and is taken alive, %s." % [e.name, "into the brig" if e.brig else "cuffed in the bunk room, which the crew do not care for"]
+			return "%s goes down, and you take them alive, %s." % [e.name, "into the brig" if e.brig else "handcuffed in the bunk room. The crew aren't happy about it"]
 		"snatched":
-			return "%s is down, bound and carried aboard. People saw, and the crew will not meet your eye." % e.name
+			return "%s goes down, and you tie them up and carry them aboard. People saw. The crew won't look at you." % e.name
 		"marked":
-			return "%s goes down and does not get up. People saw, and the crew will not meet your eye." % e.name
+			return "%s goes down and doesn't get up. People saw. The crew won't look at you." % e.name
 		"fee_paid":
-			return "The work on %s is paid for: %d cr." % [e.name, e.amount]
+			return "You're paid for %s: %d cr. Nobody shakes your hand." % [e.name, e.amount]
 		"got_away":
-			return "%s is gone, and will not stay in this place." % e.name
+			return "%s has got away, and won't be staying around here." % e.name
 		"delivered_up":
-			return "%s is handed over. %d cr." % [e.name, e.amount]
+			return "You hand %s over, and you're paid %d cr." % [e.name, e.amount]
 		"escaped":
-			return "%s has slipped the cuffs and is off the ship. A brig would have held them." % e.name
+			return "%s has got out of the handcuffs and off the ship. A brig would have held them." % e.name
 		"warrant_lapsed":
-			return "The warrant for %s has run out." % e.name
+			return "The warrant for %s has expired." % e.name
 		"driven_off":
-			return "You are driven back to your own ship, and theirs gets away. The job is lost."
+			return "They drive you back to your own ship, and theirs gets away. You've lost the job."
 		"prize_lost":
-			return "They hold their forward cabin, and you cast off with nothing."
+			return "They hold the forward cabin, and you have to leave with nothing."
 		"raid_beaten_off":
-			return "The last of them goes back through the lock. They cut loose and are gone."
+			return "The last of them goes back through the airlock, and their ship pulls away."
 		"skill_up":
-			return "%s has learned from that: %s now." % [person(data, e.who).capitalize(), data.fight.skill.names[e.rank]]
+			return "%s learned something from that. They're %s now." % [person(data, e.who).capitalize(), data.fight.skill.names[e.rank]]
 		"died":
-			return ("%s does not get up. The post is empty until you sign someone on at a bar." if e.post != "" else "%s does not get up. That is what the fee was for.") % person(data, e.who).capitalize()
+			return ("%s doesn't get up. Nobody can fill the post until you hire someone at a bar." if e.post != "" else "%s doesn't get up. That was the risk you were paying them to take.") % person(data, e.who).capitalize()
 		"signed":
 			return "%s signs on." % person(data, e.who).capitalize()
 		"merc_hired":
@@ -711,63 +716,63 @@ static func _plain(data, e: Dictionary) -> String:
 			return ("%s comes along." if e.coming else "%s stays aboard.") % person(data, e.who).capitalize()
 		"fight_start":
 			if e.why == "warrant":
-				return "Blades out: %d of yours against %d. The one with the gold ring is who you came for." % [e.ours, e.theirs]
-			var aboard := {"boarding": "Their crew make a stand inside the lock", "prize": "Their crew will not give up the ship", "raid": "They have jammed your drive and are coming through the lock"}
+				return "The blades come out: %d of you against %d of them. The one with the gold ring is the one you want." % [e.ours, e.theirs]
+			var aboard := {"boarding": "Their crew are waiting for you inside the airlock", "prize": "Their crew won't give up the ship", "raid": "They've jammed your drive, and they're coming through the airlock"}
 			if aboard.has(e.why):
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
 			if e.why == "host":
-				return "The household guard comes out of the dark with blades drawn: %d of them against %d of yours. The one you want is behind them." % [e.theirs, e.ours]
+				return "The household guard comes out of the dark with blades drawn: %d of them, and %d of you. The one you want is behind them." % [e.theirs, e.ours]
 			if e.why == "doom":
-				return "The doors are shut behind you, and nobody is beside you. %d of them, and you alone." % e.theirs
+				return "The doors shut behind you, and there's nobody beside you. There are %d of them, and there's you." % e.theirs
 			if e.why == "sharks":
-				return "The lenders' people have found you: %d of them, blades drawn, against %d of yours." % [e.theirs, e.ours]
-			return "Somebody has been listening. %d of them come in with blades drawn, against %d of yours." % [e.theirs, e.ours]
+				return "The lenders' people have found you. There are %d of them, with blades drawn, and %d of you." % [e.theirs, e.ours]
+			return "Somebody's been listening. %d of them come in with blades drawn, and there are %d of you." % [e.theirs, e.ours]
 		"fight_hit":
 			return "%s strikes %s for %d%s." % [fighter(data, e.who).capitalize(), fighter(data, e.whom), e.n, ": down" if e.down else ""]
 		"fight_left":
-			return "%s is out of the door." % fighter(data, e.who).capitalize()
+			return "%s gets out through the door." % fighter(data, e.who).capitalize()
 		"bank_took_ship":
-			return "You didn't pay in time. Quillon Bank takes the ship from its dock and turns the crew out with nothing but the clothes they're wearing. Then the bank's people come for you."
+			return "You didn't pay in time. Quillon Bank takes the ship, and turns the crew out with nothing but the clothes they're wearing. Then the bank's people come for you."
 		"shark_demand":
 			if e.again:
-				return "The lenders' man is back, and not smiling. \"%d cr, and you know it. Pay it down below 20,000 by day %d, or I stop being patient.\"" % [e.owed, e.by]
-			return "A lender's man finds you at the dock. \"You owe %d cr. That is too much to carry. Bring it below 20,000 by day %d, and we stay friends.\"" % [e.owed, e.by]
+				return "The lenders' man is back, and he isn't smiling. \"%d cr, Captain. Get it under 20,000 by day %d. I've told them you will, so don't make me look silly.\"" % [e.owed, e.by]
+			return "A lender's man is waiting for you at the dock. \"You owe %d cr. That's a lot for one ship to carry around. Get it under 20,000 by day %d, and we'll stay friends.\"" % [e.owed, e.by]
 		"shark_ruin":
-			return "\"Oh well,\" says the lender, \"shame. I'll have your ship, then. I hear it's special.\""
+			return "\"Oh well,\" says the lender. \"Shame. I'll have your ship, then. I hear it's special.\""
 		"robbed_hurt":
-			return "Someone who knew what the ship carries was waiting. You are robbed, and hurt in it. You lie up for two days%s." % (", and the medical pod is no comfort the second time" if e.times >= 2 else "")
+			return "Somebody knew how much money you had, and was waiting for you. You're robbed, and hurt. It takes you two days to get back on your feet%s." % (", and the medical pod isn't any more comfortable the second time" if e.times >= 2 else "")
 		"crew_gave_out":
-			return "Your crew, not healed from the last fight, tire early and fall back. You are left standing alone in the middle of the room."
+			return "Your crew haven't healed from the last fight. They tire early and fall back, and you're left standing alone in the middle of the room."
 		"fight_end":
-			return {"won": "They have had enough, and run.", "lost": "It goes against you, and you are lucky to get back aboard.",
-				"fled": "You are out of the door and away.", "broken_up": "Wardens are coming, and everyone scatters.",
-				"slipped": "They are out of the door before anyone can lay a hand on them."}[e.result]
+			return {"won": "They've had enough, and they run.", "lost": "You lose, and you're lucky to get back to the ship.",
+				"fled": "You get out of the door and away.", "broken_up": "Someone's called the wardens. Everybody scatters.",
+				"slipped": "They're out of the door before anyone can stop them."}[e.result]
 		"patched_up":
-			return "%s is badly hurt. Patching up costs %d cr and two days." % [person(data, e.who).capitalize(), e.cost]
+			return "%s is badly hurt. The doctor costs %d cr, and it takes two days." % [person(data, e.who).capitalize(), e.cost]
 		"bar_job":
 			var entry: Dictionary = data.jobs[e.job]
-			return "A quiet word: there is work from here to %s that is on no board. Look under Jobs." % port(data, entry.to_port)
+			return "Someone has a quiet word with you. There's a job going to %s that nobody's advertising. It's on your Jobs page." % port(data, entry.to_port)
 		"bar_tip":
 			var where: String = port(data, e.to)
 			if data.system_of(e.to) != data.system_of(e.from):
 				where += ", in %s" % data.systems[data.system_of(e.to)].name
-			return "A trader's tip: %s is %d cr a crate here and fetches %d cr at %s." % [data.goods[e.good].name.to_lower(), e.buy, e.sell, where]
+			return "A trader gives you a tip: %s costs %d cr a crate here, and sells for %d cr at %s." % [data.goods[e.good].name.to_lower(), e.buy, e.sell, where]
 		"bar_relic":
-			return "A prospector, talkative: \"Things nobody made, at %s in %s. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
+			return "A prospector has had a few, and wants to talk. \"There's stuff out at %s, in %s, that no person ever made. Take a landing party.\"" % [port(data, e.place), data.systems[data.system_of(e.place)].name]
 		"bar_lead":
-			return "Someone in %s says: %s" % [data.bar.venues[e.get("where", "bar")].said, e.text]
+			return "Someone in %s tells you: %s" % [data.bar.venues[e.get("where", "bar")].said, e.text]
 		"bar_repair":
-			return "Whoever mends the %s talks while they work." % data.faults[e.fault].name.to_lower()
+			return "Whoever's mending the %s likes to talk while they work." % data.faults[e.fault].name.to_lower()
 		"bar_nothing":
-			return "Much talk and nothing in it."
+			return "You hear a lot of talk, and none of it's any use."
 		"wreck_lab":
-			return "Past the growing ground the landing party comes on a crashed ship. Its laboratory pod is whole. Nobody is left to ask for it."
+			return "Beyond the plants, the landing party finds a crashed ship. Its laboratory pod is still in one piece, and there's nobody left who needs it."
 		"salvaged_lab":
-			return "The laboratory is winched aboard and bolted into the bay."
+			return "You winch the laboratory aboard and bolt it into the bay."
 		"brief_taken":
-			return "You take Brandt's brief. It is on the Jobs tab."
+			return "You take Brandt's brief. It's on your Jobs page."
 		"sighting":
-			return "%s\n\nYou put it in the file for Brandt." % data.dossier.facts[e.leader][e.way]
+			return "%s\n\nYou add it to Brandt's file." % data.dossier.facts[e.leader][e.way]
 		"choir_said":
 			return data.choir.talk[e.stage].replies[e.choice]
 		"choir_closed":
@@ -775,14 +780,14 @@ static func _plain(data, e: Dictionary) -> String:
 		"courier_taken":
 			return data.choir.taken
 		"relics_seized":
-			return "\n\n".join(PackedStringArray(data.choir.seized)) if e.errand == 1 else "The Choir's people take %d relic%s out of your hold at the lock. The law of Choir's Vigil allows none." % [e.n, "" if e.n == 1 else "s"]
+			return "\n\n".join(PackedStringArray(data.choir.seized)) if e.errand == 1 else "At the lock, the Choir's people take %d relic%s out of your hold. They're very polite about it. Relics aren't allowed in Choir's Vigil." % [e.n, "" if e.n == 1 else "s"]
 		"courier_done":
 			var told := PackedStringArray(data.choir.delivered if e.seen == 0 else [])
 			told.append_array(data.choir.told)
 			told.append("%s\n\nYou are paid %d cr." % [data.choir.relay, data.choir.pay])
 			return "\n\n".join(told)
 		"moon_proof":
-			return "%s wants: %s. %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
+			return "%s wants %s. You have %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
 		"moon_stage":
 			return data.moons.trials[e.moon].stages[e.stage].ask
 		"moon_hand":
@@ -822,7 +827,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"scan_faint":
 			return (data.scanner.texts.faint_distress if e.ship == "distress" else data.scanner.texts.faint) % _ship_text(data, e.ship)
 		"upgraded":
-			return "The yard fits the %s. That part will not trouble the ship again." % data.rules.upgrades[e.part].name.to_lower()
+			return "The yard fits the %s. That's one part you won't have to worry about again." % data.rules.upgrades[e.part].name.to_lower()
 		"rich_warning":
 			return data.flavour.texts.rich_warning
 		"thief":
@@ -848,7 +853,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"raiders_beaten":
 			return data.scanner.texts.raiders_beaten % e.amount
 		"marque_bounty":
-			return "Command's letter covers it, and Haldmark pays %d cr for the ship you destroyed." % e.amount
+			return "Command's letter covers you. Haldmark pays %d cr for the ship you destroyed." % e.amount
 		"hunt_empty":
 			return data.scanner.texts.hunt_empty
 		"scan_tired":
@@ -881,23 +886,23 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.spared % _ship_text(data, e.ship)
 		"blockade_run":
 			var navigator: String = person(data, e.who) if e.get("who", "") != "" else "The Navigator"
-			return "%s, on the intercom: \"Captain, Haldmark's pickets hold the way to %s. I have put us under and we are going in silent. If a hunter finds us here, it will not be a friendly one.\"" % [navigator, port(data, e.to)]
+			return "%s, on the intercom: \"Captain, Haldmark's pickets are across the way to %s. I've taken us under, and we're going in silent. If a hunter finds us here, it won't want to chat.\"" % [navigator, port(data, e.to)]
 		"blockade_started":
-			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. Only a ship that runs silent will get in. Smugglers are already talking of it."
+			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. The only way in is to run silent. The smugglers are already making plans."
 		"blockade_lifted":
 			return "Signals Room, on the radio: the pickets are leaving Halden Gate and Cairn. The lanes there are open again."
 		"blockade_returned":
 			return "Signals Room, on the radio: Haldmark's warships are back across the lanes into Halden Gate and Cairn. A ship that runs silent can still get in."
 		"waking":
-			return "The console has started talking. It is on the Dock page."
+			return "The console has started talking. Go to the Dock page."
 		"waking_said":
 			return "%s\n\n%s" % [data.waking.stages[e.stage].choices[e.choice], data.waking.stages[e.stage].replies[e.choice]]
 		"waking_closed":
-			return "The crew go back to their posts."
+			return "The crew go back to work."
 		"passenger_asked":
-			return "Brandt has a new brief for you. It is on the Dock page."
+			return "Brandt has a new brief for you. It's on the Dock page."
 		"bay_added":
-			return "The yard cuts a second bay."
+			return "The yard opens up a second bay."
 		"host_missed":
 			return data.passenger.missed % data.dossier.leaders[e.leader].name
 		"host_taken":
@@ -920,131 +925,131 @@ static func _plain(data, e: Dictionary) -> String:
 			said.append(data.dossier.report[e.verdict])
 			return "\n\n".join(said)
 		"file_note":
-			return "%s\n\nIt goes into the file on %s." % [data.dossier.facts[e.leader][e.way], data.dossier.leaders[e.leader].name]
+			return "%s\n\nYou add it to the file on %s." % [data.dossier.facts[e.leader][e.way], data.dossier.leaders[e.leader].name]
 		"trace_taken":
-			return "You take the work of following the %s." % ship(data, e.trace)
+			return "You take the job of following the %s." % ship(data, e.trace)
 		"ship_sighted":
-			return "The %s is here, taking on stores." % ship(data, e.trace)
+			return "The %s is here, loading supplies." % ship(data, e.trace)
 		"ship_trail":
-			return "Not here. The %s was last talked of at %s." % [ship(data, e.trace), port(data, e.place)]
+			return "It isn't here. Somebody mentioned seeing the %s at %s." % [ship(data, e.trace), port(data, e.place)]
 		"shadowing":
-			return "You slip under, into the wake of the %s." % ship(data, e.trace)
+			return "You go under, and fall in behind the %s." % ship(data, e.trace)
 		"overheard":
-			return "You are close enough to hear: %d of %d." % [e.got, e.need]
+			return "You're close enough to hear them. That's %d of %d." % [e.got, e.need]
 		"slipped_away":
-			return "It draws out of earshot before you have enough. You can try again where you next find it."
+			return "It moves out of range before you've heard enough. You can try again when you find it next."
 		"intercepted":
-			return "You lie quietly in the shadow of the %s and take down every word it sends." % ship(data, e.trace)
+			return "You sit quietly in the shadow of the %s, and write down every word it sends." % ship(data, e.trace)
 		"spotted":
-			return "The %s sees you and runs. Its owners will hear of it, and the work is lost." % ship(data, e.trace)
+			return "The %s sees you, and runs. Its owners will hear about it. You've lost the job." % ship(data, e.trace)
 		"trace_paid":
-			return "Your client reads it through twice and pays %d cr." % e.amount
+			return "Your client reads it twice, goes a bit pale, and pays you %d cr." % e.amount
 		"trace_told":
-			return "Command takes it without comment and pays %d cr. Your client will not be hearing from you." % e.amount
+			return "Command takes it without a word and pays you %d cr. Your client will have to go on wondering." % e.amount
 		"trace_lapsed":
-			return "The %s is long gone; your client has stopped waiting." % ship(data, e.trace)
+			return "The %s is long gone, and your client has given up waiting." % ship(data, e.trace)
 		"career":
 			if e.id == "freelance":
-				return "You tell Command you will go your own way: no money from them and nothing owed. Any line of work is still open to you, once the ship is fitted for it."
+				return "You tell Command you'll go your own way. You won't get any money from them, and you won't owe them any. You can still take up any line of work, once the ship is fitted for it."
 			var line: String = data.rules.career.names[e.id]
-			var out: String = "Command notes that you have taken up %s." % line
+			var out: String = "Command has made a note that you're taking up %s." % line
 			if e.amount > 0:
-				out += " They put up %d cr toward it." % e.amount
+				out += " They give you %d cr towards it." % e.amount
 			if e.lent > 0:
-				out += " They advance %d cr, to be paid back out of what it earns." % e.lent
+				out += " They lend you %d cr, which you'll pay back out of what you earn." % e.lent
 			if e.pod != "":
 				out += " %s is fitted for you" % ("A brig" if e.pod == "brig" else "A listening rig") + (", on the same terms: %d cr owed in all." % e.owed if e.owed > 0 else ", at their cost.")
 			return out
 		"backed":
-			return "The consortium lends %d cr against your samples. %d cr is owed, taken as %d%% of each sale of plants, with no date." % [e.got, e.owed, e.share]
+			return "The consortium lends you %d cr against your samples. You owe %d cr. They'll take %d%% of each sale of plants until it's paid, and there's no deadline." % [e.got, e.owed, e.share]
 		"warrant_reported":
-			return "You tell Command who wants %s. They thank you, quietly, and pay %d cr. Someone on this moon will have noticed." % [e.name, e.amount]
+			return "You tell Command who wants %s. They thank you, quietly, and pay you %d cr. Somebody here will have noticed." % [e.name, e.amount]
 		"lab_deal":
-			return "The buyer knows you by now, and has a laboratory fitted for you: %d cr, taken as %d%% of each sale of finds, with no interest and no date." % [e.cost, e.share]
+			return "The buyer knows you by now, and has a laboratory fitted for you. It costs %d cr. They'll take %d%% of each sale until it's paid, with no interest and no deadline." % [e.cost, e.share]
 		"surveyed":
-			return "The landing party lays out what it has found. Choose what to bring back."
+			return "The landing party spreads out everything they've found. Choose what to take back."
 		"took":
 			var found: String = load("res://core/expedition.gd").item(data, e.item).name.to_lower()
-			return ("The %s spoils as it is lifted." if e.lost else "A crate of %s comes aboard.") % found
+			return ("The %s falls apart when you try to lift it." if e.lost else "You take a crate of %s aboard.") % found
 		"tested":
-			return "The laboratory has its results."
+			return "The laboratory's finished its tests."
 		"sold_finds":
 			var sold: String = load("res://core/expedition.gd").item(data, e.item).name.to_lower()
-			return "Sold %d of %s for %d cr.%s" % [e.crates, sold, e.got, " %d cr of it goes to the laboratory." % e.paid if e.get("paid", 0) > 0 else ""]
+			return "You sell %d crates of %s for %d cr.%s" % [e.crates, sold, e.got, " %d cr of that goes towards the laboratory." % e.paid if e.get("paid", 0) > 0 else ""]
 		"discarded_finds":
-			return "%d crates of %s go over the side; the hold is clear." % [e.crates, load("res://core/expedition.gd").item(data, e.item).name.to_lower()]
+			return "You throw out %d crates of %s. The hold's clear." % [e.crates, load("res://core/expedition.gd").item(data, e.item).name.to_lower()]
 		"fitted":
-			return "The yard fits the %s. The ship stays in the yard while they work." % data.pods[e.pod].name.to_lower()
+			return "The yard fits the %s. You wait while they work." % data.pods[e.pod].name.to_lower()
 		"lent":
-			return "Haldmark Command fits a %s for the job, free. It is the ship's to keep, but it is Command's pod: hand it back at %s and they will remember it kindly. Sell it elsewhere and they will not." % [data.pods[e.pod].name.to_lower(), " or ".join(data.rules.command_return_at.map(func(p): return port(data, p)))]
+			return "Haldmark Command fits a %s for the job, free of charge. You can keep it, but it's still theirs. Hand it back at %s and they'll be grateful. Sell it somewhere else and they won't be." % [data.pods[e.pod].name.to_lower(), " or ".join(data.rules.command_return_at.map(func(p): return port(data, p)))]
 		"returned":
-			return "The %s goes back to Command. Haldmark thinks well of you." % data.pods[e.pod].name.to_lower()
+			return "You give the %s back to Command, and Haldmark thinks better of you." % data.pods[e.pod].name.to_lower()
 		"sold_lent":
-			return "The yard buys the %s. It was Command's, and Haldmark will mind." % data.pods[e.pod].name.to_lower()
+			return "The yard buys the %s from you. It was Command's, and Haldmark will mind." % data.pods[e.pod].name.to_lower()
 		"unfitted":
-			return "The yard takes the %s off and pays you back part of its cost." % data.pods[e.pod].name.to_lower()
+			return "The yard takes the %s off, and gives you back part of what it cost." % data.pods[e.pod].name.to_lower()
 		"report":
-			return "Something has happened aboard: see the Officers' Mess."
+			return "Something's happened aboard. Go to the Officers' Mess."
 		"accused":
-			return "You charge %s. They are %s until you can put them off the ship." % [crew(data, e.person), "locked in the brig" if e.get("brig", false) else "cuffed in the bunk room"]
+			return "You charge %s with spying. They're %s until you can put them off the ship." % [crew(data, e.person), "locked in the brig" if e.get("brig", false) else "handcuffed in the bunk room"]
 		"last_call":
 			return data.rules.last_call_text
 		"named_no_one":
-			return "You name no one."
+			return "You don't accuse anyone."
 		"handed_over":
-			return "%s is put off the ship. It was the right one." % crew(data, e.person)
+			return "You put %s off the ship. You had the right person." % crew(data, e.person)
 		"released":
-			return "%s was not the spy, and stays, bitterly." % crew(data, e.person)
+			return "%s wasn't the spy. They stay aboard, and they won't forget this." % crew(data, e.person)
 		"left":
-			return "%s was not the spy, and will not serve under you again: they leave the ship." % crew(data, e.person)
+			return "%s wasn't the spy, and won't work for you after this. They leave the ship." % crew(data, e.person)
 		"fled":
-			return "%s has slipped off the ship and reported you. The ship is taken and the crew arrested." % crew(data, e.person)
+			return "%s was the spy. They've slipped off the ship and reported you. The ship is seized, and the crew are arrested." % crew(data, e.person)
 		"hired":
-			return "%s joins the ship." % candidate(data, e.post, e.candidate).name
+			return "%s joins the crew." % candidate(data, e.post, e.candidate).name
 		"state_started":
 			return "News: " + data.states[e.state].headline % data.systems[e.system].name
 		"state_ended":
 			return "News: the %s in %s is over." % [data.states[e.state].name.to_lower(), data.systems[e.system].name]
 		"hunt":
-			return "The ship turns on the hunter. The array draws it in the hologram."
+			return "You turn on the hunter. The array draws it for you in the hologram."
 		"hunt_hot":
-			return "The heat cannot be held any longer: the ship is coming up, and it knows where."
+			return "You can't hold the heat any longer. You're coming up, and the hunter knows where."
 		"hunt_fix":
-			return "The sweep comes back: there it is."
+			return "The sweep comes back, and there it is."
 		"hunt_heard":
-			return "We lie still and listen. We have its heading."
+			return "You keep still and listen. You have its heading."
 		"hunt_crept":
-			return "We creep a square."
+			return "You creep forward one square."
 		"hunt_noticed":
-			return "It has felt the sweeps. It turns to fight."
+			return "It's felt your sweeps. It turns to fight."
 		"hunt_missed":
-			return "We surface wide of it. It powers its jump drive: a duel of jumps."
+			return "You surface too far away from it. It's charging its jump drive, and now it's a duel."
 		"hunt_lost":
-			return "The hunter slips away. The strain of the chase shakes something loose."
+			return "The hunter gets away. The chase has shaken something loose."
 		"duel":
-			return "The hunter has found the ship and powers its jump drive. It is a duel of jumps."
+			return "The hunter has found you, and it's charging its jump drive. It's a duel."
 		"duel_miss":
-			return "Both ships jump, and neither is caught."
+			return "You both jump, and neither of you is caught."
 		"duel_destroyed":
-			return "We come out right in front of it. Space collapses in its path, and the hunter is gone."
+			return "You come out right in front of it. Space collapses in its path, and the hunter is gone."
 		"duel_crippled":
-			return "We come out right behind it. Its drive fails."
+			return "You come out right behind it, and its drive fails."
 		"duel_lost":
-			return "It comes out on us. The collapse catches the ship, and we are thrown clear, hurt."
+			return "It comes out on top of you. The collapse catches the ship and throws it clear, damaged."
 		"duel_broke_off":
-			return "The hunter gives up the chase. Something was shaken loose in all that jumping."
+			return "The hunter gives up. All that jumping has shaken something loose."
 		"duel_boarded":
-			return ("Our party comes back with %d cr in goods and papers." if e.won else "The boarding is beaten back. Treating the wounded costs %d cr.") % e.amount
+			return ("Your party comes back with %d cr in goods and papers." if e.won else "They beat your party back. It costs %d cr to treat the wounded.") % e.amount
 		"duel_left":
-			return "We leave it drifting. The crew are pleased with themselves."
+			return "You leave it drifting. The crew are pleased with themselves."
 		"thrown":
-			return "The hunter jumps in front of the ship and throws it off its course: we are making for %s, not %s." % [port(data, e.to), port(data, e.meant)]
+			return "The hunter jumps in front of you and knocks you off course. You're heading for %s now, not %s." % [port(data, e.to), port(data, e.meant)]
 		"black_market":
-			return "Nobody saw the ship come in to %s. Nobody inspects it, and the black market will deal with you this once." % port(data, e.at)
+			return "Nobody saw you come in to %s. There's no inspection, and the black market will deal with you, just this once." % port(data, e.at)
 		"crew_protest":
-			return "The crew object: there is nothing to hide at %s, and a ship running silent for no reason draws attention. Hunters will take note." % port(data, e.to)
+			return "The crew don't like it. There's nothing to hide at %s, and running silent for no reason makes people curious. The hunters will notice." % port(data, e.to)
 		"hunter":
-			return "A hunter is overhead. Silent running."
+			return "There's a hunter overhead. Silent running."
 		"raider":
 			return data.scanner.texts.raider_dive
 		"patrol":
@@ -1062,12 +1067,12 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The sweep passes over you. Search %d, heat %d." % [e.search, e.heat]
 		"neglect_warning":
 			if e.level == 1:
-				return "The crew mutter about the ship. It has gone too long without mending, and spirits are low. Someone says the drive will not take many more runs like this."
-			return "The engineer will not be moved: the ship is not fit for warp. \"Mend her before the next run, Captain, or I will not answer for where we come out.\""
+				return "The crew are muttering. The ship's gone too long without repairs, and morale is low. Somebody says that the drive won't take many more runs like this one."
+			return "The engineer won't budge. The ship isn't fit for warp. \"Mend her before the next run, Captain. If you don't, I can't tell you where we'll come out.\""
 		"warp_bomb":
 			if e.get("first", false):
-				return "A flat thump rolls through the hull: a warp bomb. The hunters have learned that the ship hides in a hole in subspace, and they drop charges to shake it shut. Each one heats the hull and tells them where to look. Enough of them close the hole and throw the ship out. A ship in poor repair, or a crew low in heart, feels them worse."
-			return "Another warp bomb. The hole shudders: %d of %d." % [e.hole, e.most]
+				return "There's a thump, and you feel it all the way through the hull. It's a warp bomb. The hunters know that you're hiding in a hole in subspace, and they're trying to shake it shut. Each bomb heats the hull and helps them to find you. If enough of them go off, the hole will close and throw you out. It's worse if the ship needs repairs, or the crew are unhappy."
+			return "Another warp bomb. The hole you're hiding in shudders: %d of %d." % [e.hole, e.most]
 		"trouble_started":
 			return "Trouble aboard: %s" % data.peril.troubles.kinds[e.trouble].text
 		"trouble_worse":
@@ -1082,34 +1087,34 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.cash > 0:
 				cost.append("%d cr of damage" % e.cash)
 			if e.morale < 0:
-				cost.append("spirits are lower")
+				cost.append("morale has fallen")
 			return "%s was left too long: %s." % [k2.name, " and ".join(cost)]
 		"hunter_lingers":
-			return "This hunter is not leaving. It hangs over the hole and waits, and the wait will be long. The heat will have to be vented before it builds."
+			return "This hunter isn't leaving. It's going to sit there and wait for you, for as long as it takes. You'll have to vent the heat before it builds up."
 		"silence":
-			return "Nothing but the hull ticking. Search %d, heat %d." % [e.search, e.heat]
+			return "There's nothing to hear but the hull ticking. Search %d, heat %d." % [e.search, e.heat]
 		"dive_over":
-			return {"clean": "The hunter moves off, none the wiser. The crew breathe out.",
-				"costly": "The hunter gives up, but not before shaking something loose.",
-				"found": "You are found." if e.get("duel", false) else "You are found, and it costs days and money to get clear."}[e.outcome]
+			return {"clean": "The hunter moves off. It never knew you were there. The crew breathe out.",
+				"costly": "The hunter gives up, but it's shaken something loose.",
+				"found": "You've been found." if e.get("duel", false) else "You've been found, and it costs you days and money to get away."}[e.outcome]
 		"deep":
-			return "The ship goes under and waits for the courier drone."
+			return "You go under, and wait for the messenger drone."
 		"drone_heard":
-			return "The array catches something new: a messenger drone, the faster-than-light mail, drops out of subspace, sends, and is gone. No other ship could have heard it from here. Yours could catch what such a drone carries. There may be work in that."
+			return "The array has caught something new. A messenger drone, the faster-than-light mail, dropped out of subspace, sent its message and was gone. No other ship could have heard it from here. Yours could catch what those drones carry, and somebody might pay for that."
 		"captured":
-			return "The drone's report is caught."
+			return "You've caught the drone's report."
 		"report_got":
 			return "You surface with the report."
 		"intercept_lost":
-			return "The drone is gone, and the job with it."
+			return "The drone has gone, and you've lost the job."
 		"pursued":
-			return "The hunters have taken an interest. Expect one soon."
+			return "The hunters are taking an interest in you. Expect one soon."
 		"chapter":
-			return "Command: the agent is off your ship."
+			return "Command says that the agent is off your ship."
 		"ended":
 			if data.peril.endings.has(e.get("outcome", "")):
 				return data.peril.endings[e.outcome].line
-			return {"impounded": "The day has passed. Quillon Bank has the port authority take your ship.", "killed": "The lenders have finished with you.", "fell": "You do not get up."}.get(e.get("outcome", ""), "The case is closed.")
+			return {"impounded": "You didn't pay in time. Quillon Bank has had your ship seized.", "killed": "The lenders are finished with you.", "fell": "You don't get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""
 
 

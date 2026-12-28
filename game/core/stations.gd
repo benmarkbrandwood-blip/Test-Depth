@@ -43,7 +43,7 @@ static func can_go(game, id: String) -> String:
 	if not game.data.stations.has(id) or game.stations[id].known == 0:
 		return "no such place is known"
 	if game.at != "" or not game.voyage.is_empty():
-		return "the ship is not docked at a port"
+		return "the ship isn't docked at a port"
 	if game.port != game.data.stations[id].from:
 		return "the way to it starts at %s" % game.data.ports[game.data.stations[id].from].name
 	return ""
@@ -100,7 +100,7 @@ static func claim(game) -> String:
 static func stash(game, good: Variant, crates: Variant) -> String:
 	var id: String = game.at
 	if id == "" or game.stations[id].claimed == 0:
-		return "the station is not yours yet"
+		return "the station isn't yours yet"
 	if not good is String or not game.cargo.has(good) or not crates is int or crates < 1:
 		return "nothing of that to store"
 	var n: int = mini(crates, mini(game.cargo[good], game.data.stations[id].capacity - stored(game, id)))
@@ -138,7 +138,7 @@ static func fetch(game, good: Variant, crates: Variant) -> String:
 static func leave(game) -> String:
 	var id: String = game.at
 	if id == "":
-		return "the ship is not at a station"
+		return "the ship isn't at a station"
 	game.at = ""
 	game.voyage = {"to": game.port, "arrive": game.watch + game.data.stations[id].days * game.WATCHES_PER_DAY, "back": 1}
 	game.events.append({"kind": "left_station", "station": id})

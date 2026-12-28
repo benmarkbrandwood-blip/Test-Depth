@@ -145,9 +145,9 @@ func start(seed_number: int) -> void:
 	_read_notes()
 	_note_play("new game")
 	tab = "Dock"
-	message = "Game %d. You are the Captain of the Siebenschlaefer. Someone aboard is not who they claim." % game.game_seed
+	message = "Game %d. You're the Captain of the Siebenschlaefer. Someone aboard isn't who they say they are." % game.game_seed
 	if game.voyage.get("from", "") == "wreck":
-		message += "\n\nThe wrecked station is behind you. %s is a day away: there is time to get to know your crew." % data.ports[game.port].name
+		message += "\n\nThe wrecked station is behind you, and %s is a day away. You've got time to get to know your crew." % data.ports[game.port].name
 	_auto_key = ""
 	_autosave()
 	refresh()
@@ -187,7 +187,7 @@ func _continue_route() -> void:
 		return
 	var worn := yard_wanted()
 	if worn != "":      # the yard is here and something is broken: wait for the Captain; the route is kept (Carry on)
-		message += "\n\nThe route is paused at %s: it has the yard, and %s. Mend what you want on the Shipyard tab, then press Carry on." % [data.ports[game.port].name, worn]
+		message += "\n\nYou've stopped at %s, because it has a shipyard, and %s. Mend what you like on the Shipyard tab, then press Carry on." % [data.ports[game.port].name, worn]
 		return
 	carry_on()
 
@@ -213,7 +213,7 @@ func carry_on() -> void:
 	var fare: int = Pages._fare(game, next)
 	if game.cash < fare:
 		route = []
-		message += "\n\nThe route is stopped at %s: the next leg costs %d cr and the purse holds %d." % [data.ports[game.port].name, fare, game.cash]
+		message += "\n\nYou've had to stop at %s. The next stretch costs %d cr, and you have %d." % [data.ports[game.port].name, fare, game.cash]
 		return
 	route.pop_front()
 	var before: String = message
@@ -325,7 +325,7 @@ func act(action: Dictionary) -> void:
 		if action.type == "accept" and game.lanes_open() and not game.job.is_empty() and not game.can_sail(game.port, data.jobs[game.job.id].to_port):
 			port_pick = data.jobs[game.job.id].to_port     # the job is over a lane: show the way on the Map
 			route_system = data.system_of(port_pick)
-			message += "\n\nThe job is not one leg away. The Map plans the route."
+			message += "\n\nThe job's too far for a single trip. The Map will plan the route."
 			tab = "Map"
 		if action.type == "wait":
 			_continue_route()
@@ -463,7 +463,7 @@ func say(line: String) -> void:
 		if proposals.is_empty() and word == "accuse":
 			message = "No such charge can be brought yet: see the Officers' Mess."
 		elif proposals.is_empty() and word != "none":
-			message = "There is nothing of that kind to do just now."
+			message = "There's nothing like that to do at the moment."
 		elif proposals.is_empty():
 			message = "I can't make an order of that. Try other words, or use the buttons."
 		elif proposals.size() == 1:
@@ -606,7 +606,7 @@ func report_fault() -> String:
 		return ""
 	file.store_string(Report.text(game, screen_text(), tail))
 	file.close()
-	message = "Report saved. Please send us this file: %s" % ProjectSettings.globalize_path(path)
+	message = "The report is saved. Please send us this file: %s" % ProjectSettings.globalize_path(path)
 	refresh()
 	return path
 

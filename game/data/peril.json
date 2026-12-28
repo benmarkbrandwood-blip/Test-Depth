@@ -24,44 +24,44 @@
  "endings": {
   "vanished": {
    "title": "THE SHIP DOES NOT COME OUT",
-   "text": "The drive was never mended, and the crew had long stopped believing it would be. The ship goes under at the start of the run and does not come out. No call reaches Command. Nobody can say whether the ship stopped being, or is still running in the dark between the stars, lamps lit, for ever.",
-   "line": "The ship goes under, and does not come out.",
+   "text": "The drive never did get mended, and the crew had given up believing that it would. You go under at the start of the run, and you don't come out. Command never hears from you. Perhaps the ship stopped existing. Perhaps it's still down there between the stars, with the lights on.",
+   "line": "The ship goes under and doesn't come out.",
    "picture": "events/ending-vanished"
   },
   "trapped": {
    "title": "THE WELL",
-   "text": "The ship comes out beside a star nobody chose. The drive, so long neglected, will not take a second jump. The ship is held in the pull of the star, falling very slowly, and the crew watch the light grow in the windows. Nobody is coming.",
-   "line": "The ship comes out beside a strange star, and the drive will not take another jump.",
+   "text": "You come out beside a star that nobody chose. The drive has been neglected for too long, and it won't manage a second jump. The ship has started to fall, very slowly, towards the light. The crew stand at the windows. Nobody is coming.",
+   "line": "The ship comes out beside a strange star, and the drive won't jump again.",
    "picture": "events/ending-trapped"
   },
   "swallowed": {
    "title": "SWALLOWED BY SPACE",
-   "text": "The hunter comes out right in front of you, close enough to touch. The ship's worn shield does not hold. The space between folds shut, and the ship is gone with the piece of space it was in. The hunter finds nothing to take.",
+   "text": "The hunter comes out right in front of you, close enough to touch. The shield is worn, and it doesn't hold. Space folds shut, and the ship goes with it. The hunter looks for something to take, and there isn't anything.",
    "line": "The hunter comes out in front of you, and space closes over the ship.",
    "picture": "events/ending-swallowed"
   },
   "ambushed": {
    "title": "THE LAST ROOM",
-   "text": "There are too many of them, and nobody to stand beside you. The doors are shut behind. It is quick, and then the ship is theirs.",
+   "text": "There are too many of them, and nobody's left to stand beside you. Someone shuts the doors. It's quick, and then the ship is theirs.",
    "line": "You do not get up.",
    "picture": "events/ending-ambushed"
   },
   "boarded": {
    "title": "TAKEN IN THE DARK",
-   "text": "They find the ship in the dark between the lanes, knock it out of subspace and come through the hatches. Nobody aboard is left to tell it. The ship is theirs, and the lenders were right: it is special.",
-   "line": "The ship is knocked out of subspace and boarded. Nobody aboard lives.",
+   "text": "They find you in the dark between the lanes, knock the ship out of subspace and come in through the hatches. Nobody aboard lives to tell anyone. Your lenders always thought there was something special about the ship. It belongs to them now.",
+   "line": "The ship is knocked out of subspace and boarded. Nobody survives.",
    "picture": "events/ending-boarded"
   },
   "wounds": {
    "title": "THE LAST BUNK",
-   "text": "Once too often the money was known about, and once too often someone came for it. The wounds do not close. The Captain is laid in the medical pod, and does not leave it.",
-   "line": "The Captain dies of the wounds.",
+   "text": "People knew about the money, and once too often somebody came for it. This time the wounds don't close. The crew carry you to the medical pod and take turns sitting with you. You don't leave it.",
+   "line": "You die of your wounds.",
    "picture": "events/ending-wounds"
   },
   "surrounded": {
    "title": "TOO TIRED TO STAND",
-   "text": "The crew had not healed from the last fight, and lost heart in this one. They tire early. The Captain is left standing alone in the middle of the room, and is not standing for long.",
-   "line": "The crew give out, and the Captain is surrounded.",
+   "text": "The crew hadn't healed from the last fight, and their hearts weren't in this one. They tire too soon. You're left standing alone in the middle of the room, and you don't stand there for long.",
+   "line": "The crew can't go on, and you're surrounded.",
    "picture": "events/ending-ambushed"
   }
  },
@@ -133,8 +133,8 @@
    "fire": {
     "name": "Fire",
     "where": "in the engine bay",
-    "text": "A fire has taken hold in the engine bay. The smoke is heating the hull.",
-    "hint": "The Chief Engineer knows the fire doors; Security can fight it too.",
+    "text": "There's a fire in the engine bay, and it's heating the hull.",
+    "hint": "The Chief Engineer knows the fire doors. Security can fight it too.",
     "best": [
      "teller",
      "okoye"
@@ -149,15 +149,15 @@
      "cash": 150,
      "morale": 0
     },
-    "fixed": "The fire is out. The air is thick, but the hull is cooling.",
+    "fixed": "The fire's out. It stinks in there, but the hull is cooling.",
     "failed": "The fire is still burning.",
     "worse": "The fire is spreading."
    },
    "electrical": {
     "name": "Electrical fault",
     "where": "in the main bus",
-    "text": "The main bus is arcing. Every sweep that passes will pick up the noise.",
-    "hint": "The Chief Engineer will know which breaker to cut.",
+    "text": "The main power line is sparking, and the noise will show up on every sweep.",
+    "hint": "The Chief Engineer will know which breaker to pull.",
     "best": [
      "teller"
     ],
@@ -171,15 +171,15 @@
      "cash": 150,
      "morale": 0
     },
-    "fixed": "The breaker is thrown and the arcing stops.",
+    "fixed": "Someone gets to the breaker, and the sparking stops.",
     "failed": "The arcing goes on.",
-    "worse": "The arcing is getting worse."
+    "worse": "The sparking is getting worse."
    },
    "leak": {
     "name": "Air leak",
     "where": "at a hull seam",
-    "text": "A seam has opened and the ship is venting air, a faint hiss the array can hear.",
-    "hint": "Anyone can lean on a patch; Security knows the seams best.",
+    "text": "A seam has split and the ship is losing air. It's only a faint hiss, but the hunter can hear faint.",
+    "hint": "Anyone can hold a patch in place. Security knows the seams best.",
     "best": [
      "okoye",
      "rauth"
@@ -195,15 +195,15 @@
      "cash": 0,
      "morale": -1
     },
-    "fixed": "The seam is held with a patch. The hiss stops.",
-    "failed": "The patch slips and the hiss goes on.",
+    "fixed": "The patch holds, and the hiss stops.",
+    "failed": "The patch slips. It's still hissing.",
     "worse": "The leak is widening."
    },
    "harmonics": {
     "name": "Drive harmonics",
     "where": "in the drive",
     "text": "The bombs have set the drive vibrating. Until someone steadies it, the next one will hit the hole we're hiding in twice as hard.",
-    "hint": "The Navigator reads the drive's note; the Chief Engineer can damp it.",
+    "hint": "The Navigator knows how the drive should sound. The Chief Engineer can calm it down.",
     "best": [
      "kovac",
      "teller"
@@ -219,15 +219,15 @@
      "cash": 150,
      "morale": 0
     },
-    "fixed": "The drive is damped. Its note falls out of step.",
-    "failed": "The drive is still ringing.",
+    "fixed": "The drive settles down and stops shaking.",
+    "failed": "The drive is still shaking.",
     "worse": "The ringing is climbing."
    },
    "fight": {
     "name": "A fight in the crew",
     "where": "in the mess",
-    "text": "Tempers have broken. Two of the crew are at each other's throats, and the noise carries.",
-    "hint": "The First Officer can break it up; Security can too.",
+    "text": "Two of the crew have gone for each other, and they aren't being quiet about it.",
+    "hint": "The First Officer can break it up, and so can Security.",
     "best": [
      "rauth",
      "okoye"
@@ -242,9 +242,9 @@
      "cash": 0,
      "morale": -1
     },
-    "fixed": "The two are pulled apart. Nobody says anything for a long while.",
+    "fixed": "They've been pulled apart. Nobody says anything for a while.",
     "failed": "Hands are still raised.",
-    "worse": "The shouting is getting worse."
+    "worse": "The shouting is getting louder."
    }
   }
  }

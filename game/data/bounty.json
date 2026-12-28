@@ -7,7 +7,7 @@
   {
    "id": "pettifer",
    "name": "Lazlo Pettifer",
-   "crime": "ran off with a ship's purse",
+   "crime": "ran off with a ship's pay chest",
    "from": "haven",
    "hides": [
     "rafe",
@@ -49,7 +49,7 @@
   {
    "id": "ysolde",
    "name": "Ysolde Karne",
-   "crime": "sold seed stock that was never alive",
+   "crime": "sold farmers seed that was already dead",
    "from": "greenreach",
    "hides": [
     "saltmere",
@@ -63,7 +63,7 @@
   {
    "id": "dunmore",
    "name": "Fitch Dunmore",
-   "crime": "cheated half a shift at cards and left with the lot",
+   "crime": "cheated half a mine shift at cards and left with the lot",
    "from": "saltmere",
    "hides": [
     "rafe",
@@ -77,7 +77,7 @@
   {
    "id": "sorrel",
    "name": "Anka Sorrel",
-   "crime": "stripped a berth of its fittings and sold them",
+   "crime": "rented a cabin, stripped it bare and sold the fittings",
    "from": "haven",
    "hides": [
     "greenreach",
@@ -91,7 +91,7 @@
   {
    "id": "mott",
    "name": "Deacon Mott",
-   "crime": "collected for a relief fund that does not exist",
+   "crime": "collected money for a relief fund that doesn't exist",
    "from": "rafe",
    "hides": [
     "haven",
@@ -105,7 +105,7 @@
   {
    "id": "vantreight",
    "name": "Rudi Vantreight",
-   "crime": "skipped bail on a charge of running unlicensed spirit",
+   "crime": "skipped bail after being caught with an unlicensed still",
    "from": "kilnholm",
    "hides": [
     "rafe",
@@ -119,7 +119,7 @@
   {
    "id": "harl",
    "name": "Joss Harl",
-   "crime": "killed a pay clerk in a robbery",
+   "crime": "killed a pay clerk during a robbery",
    "from": "kilnholm",
    "hides": [
     "haven",
@@ -135,7 +135,7 @@
   {
    "id": "petrie",
    "name": "Sanne Petrie",
-   "crime": "poisoned a water tank to settle a claim",
+   "crime": "poisoned a water tank to win an argument over a claim",
    "from": "greenreach",
    "hides": [
     "kilnholm",
@@ -151,7 +151,7 @@
   {
    "id": "ambler",
    "name": "Coll Ambler",
-   "crime": "ran people into debt bondage",
+   "crime": "lent people money and then made them work it off, for years",
    "from": "haven",
    "hides": [
     "rafe",
@@ -167,7 +167,7 @@
   {
    "id": "redmayne",
    "name": "Black Ivo Redmayne",
-   "crime": "has taken eleven freighters",
+   "crime": "has captured eleven freighters",
    "from": "skerry",
    "hides": [
     "gutter",
@@ -183,7 +183,7 @@
   {
    "id": "quell",
    "name": "Mother Quell",
-   "crime": "sells back the crews she captures",
+   "crime": "captures crews and sells them back to their families",
    "from": "rigg",
    "hides": [
     "gutter",
@@ -215,7 +215,7 @@
   {
    "id": "varrow",
    "name": "Commander Ilse Varrow",
-   "crime": "is a Haldmark Command officer the syndicates want to have words with",
+   "crime": "is a Haldmark Command officer, and the Syndicates would like a word",
    "from": "gutter",
    "hides": [
     "crossing",
@@ -232,7 +232,7 @@
   {
    "id": "lisk",
    "name": "Odo Lisk",
-   "crime": "sold ration chits twice over",
+   "crime": "sold the same ration chits twice",
    "from": "respite",
    "hides": [
     "tarn",
@@ -263,7 +263,7 @@
   {
    "id": "febry",
    "name": "Jun Febry",
-   "crime": "walked off with a fitter's tools",
+   "crime": "walked off with another fitter's tools",
    "from": "tarn",
    "hides": [
     "skimmer",
@@ -309,7 +309,7 @@
   {
    "id": "gaunt",
    "name": "Ruel Gaunt",
-   "crime": "robbed a toll house at blade point",
+   "crime": "robbed a toll house with a blade",
    "from": "tally",
    "hides": [
     "pennant",
@@ -340,7 +340,7 @@
   {
    "id": "strand",
    "name": "Vera Strand",
-   "crime": "blew a mine gate with men behind it",
+   "crime": "blew up a mine gate with people behind it",
    "from": "tinker",
    "hides": [
     "citadel",
@@ -356,7 +356,7 @@
   {
    "id": "nettle",
    "name": "Posy Nettle",
-   "crime": "made off with a seed store's takings",
+   "crime": "emptied a seed store's cash box",
    "from": "harrow",
    "hides": [
     "sill",
@@ -387,7 +387,7 @@
   {
    "id": "swale",
    "name": "Cobb Swale",
-   "crime": "sold air filters that were painted card",
+   "crime": "sold air filters made of painted cardboard",
    "from": "pall",
    "hides": [
     "ember",
@@ -402,7 +402,7 @@
   {
    "id": "vesk",
    "name": "Ilan Vesk",
-   "crime": "killed a listening post's night hand",
+   "crime": "killed the night watch at a listening post",
    "from": "pall",
    "hides": [
     "ember",
@@ -433,7 +433,7 @@
   {
    "id": "yarrow",
    "name": "Sef Yarrow",
-   "crime": "drugged crews and stripped them",
+   "crime": "drugged ships' crews and robbed them",
    "from": "buoy",
    "hides": [
     "spindrift",
@@ -543,7 +543,7 @@
    "id": "snatch_grenzstern",
    "kind": "snatch",
    "name": "Cosmo Eskel",
-   "crime": "holds ledgers a rival house wants read to them",
+   "crime": "has a rival company's account books, and the company wants them explained",
    "from": "haven",
    "hides": [
     "rafe",
@@ -560,7 +560,7 @@
    "id": "mark_grenzstern",
    "kind": "mark",
    "name": "Lorne Holm",
-   "crime": "has been bought a death by a cartel",
+   "crime": "has crossed a cartel, and the cartel has paid for the funeral in advance",
    "from": "haven",
    "hides": [
     "greenreach",
@@ -576,7 +576,7 @@
    "id": "snatch_halden_gate",
    "kind": "snatch",
    "name": "Hollis Lund",
-   "crime": "knows where a partner put the money",
+   "crime": "knows where a business partner hid the money",
    "from": "respite",
    "hides": [
     "tarn",
@@ -593,7 +593,7 @@
    "id": "mark_halden_gate",
    "kind": "mark",
    "name": "Quin Oakes",
-   "crime": "sold out a whole work crew and walked free",
+   "crime": "sold out a whole work crew and got away with it",
    "from": "respite",
    "hides": [
     "tarn",
@@ -609,7 +609,7 @@
    "id": "snatch_cairn",
    "kind": "snatch",
    "name": "Maud Thorne",
-   "crime": "designed something a yard wants to own",
+   "crime": "designed something that a shipyard wants for itself",
    "from": "tarn",
    "hides": [
     "skimmer",
@@ -626,7 +626,7 @@
    "id": "mark_cairn",
    "kind": "mark",
    "name": "Vida Calloway",
-   "crime": "runs a debt house that somebody wants closed",
+   "crime": "runs a money-lending house that somebody wants closed",
    "from": "tarn",
    "hides": [
     "skimmer",
@@ -642,7 +642,7 @@
    "id": "snatch_vossens_gap",
    "kind": "snatch",
    "name": "Rasa Gull",
-   "crime": "left a family business that wants them back",
+   "crime": "walked out on the family business, and the family wants them back",
    "from": "tally",
    "hides": [
     "pennant",
@@ -659,7 +659,7 @@
    "id": "mark_vossens_gap",
    "kind": "mark",
    "name": "Dessa Juno",
-   "crime": "knows too much for a ministry's comfort",
+   "crime": "knows more than a certain ministry would like",
    "from": "tally",
    "hides": [
     "pennant",
@@ -675,7 +675,7 @@
    "id": "snatch_ceder",
    "kind": "snatch",
    "name": "Wim Nyberg",
-   "crime": "can name who bought a tribunal",
+   "crime": "knows who bribed a tribunal",
    "from": "tinker",
    "hides": [
     "citadel",
@@ -692,7 +692,7 @@
    "id": "mark_ceder",
    "kind": "mark",
    "name": "Ines Rook",
-   "crime": "has a rival who pays in advance",
+   "crime": "has a rival with money to spend",
    "from": "tinker",
    "hides": [
     "citadel",
@@ -708,7 +708,7 @@
    "id": "snatch_terrace",
    "kind": "snatch",
    "name": "Edvard Brisk",
-   "crime": "holds ledgers a rival house wants read to them",
+   "crime": "has a rival company's account books, and the company wants them explained",
    "from": "harrow",
    "hides": [
     "sill",
@@ -725,7 +725,7 @@
    "id": "mark_terrace",
    "kind": "mark",
    "name": "Nils Eskel",
-   "crime": "has been bought a death by a cartel",
+   "crime": "has crossed a cartel, and the cartel has paid for the funeral in advance",
    "from": "harrow",
    "hides": [
     "sill",
@@ -741,7 +741,7 @@
    "id": "snatch_gloam",
    "kind": "snatch",
    "name": "Jarek Iversen",
-   "crime": "knows where a partner put the money",
+   "crime": "knows where a business partner hid the money",
    "from": "pall",
    "hides": [
     "ember",
@@ -758,7 +758,7 @@
    "id": "mark_gloam",
    "kind": "mark",
    "name": "Stellan Lund",
-   "crime": "sold out a whole work crew and walked free",
+   "crime": "sold out a whole work crew and got away with it",
    "from": "pall",
    "hides": [
     "ember",
@@ -774,7 +774,7 @@
    "id": "snatch_ashfall",
    "kind": "snatch",
    "name": "Orla Pryce",
-   "crime": "designed something a yard wants to own",
+   "crime": "designed something that a shipyard wants for itself",
    "from": "rigg",
    "hides": [
     "gutter",
@@ -791,7 +791,7 @@
    "id": "mark_ashfall",
    "kind": "mark",
    "name": "Ada Thorne",
-   "crime": "runs a debt house that somebody wants closed",
+   "crime": "runs a money-lending house that somebody wants closed",
    "from": "rigg",
    "hides": [
     "gutter",
@@ -807,7 +807,7 @@
    "id": "snatch_brine",
    "kind": "snatch",
    "name": "Tove Drummond",
-   "crime": "left a family business that wants them back",
+   "crime": "walked out on the family business, and the family wants them back",
    "from": "buoy",
    "hides": [
     "spindrift",
@@ -824,7 +824,7 @@
    "id": "mark_brine",
    "kind": "mark",
    "name": "Fenn Gull",
-   "crime": "knows too much for a ministry's comfort",
+   "crime": "knows more than a certain ministry would like",
    "from": "buoy",
    "hides": [
     "spindrift",
@@ -840,7 +840,7 @@
    "id": "snatch_meridian_cross",
    "kind": "snatch",
    "name": "Bram Kestle",
-   "crime": "can name who bought a tribunal",
+   "crime": "knows who bribed a tribunal",
    "from": "envoy",
    "hides": [
     "crossing",
@@ -857,7 +857,7 @@
    "id": "mark_meridian_cross",
    "kind": "mark",
    "name": "Kit Nyberg",
-   "crime": "has a rival who pays in advance",
+   "crime": "has a rival with money to spend",
    "from": "envoy",
    "hides": [
     "crossing",
@@ -873,7 +873,7 @@
    "id": "snatch_the_scatter",
    "kind": "snatch",
    "name": "Greta Sable",
-   "crime": "holds ledgers a rival house wants read to them",
+   "crime": "has a rival company's account books, and the company wants them explained",
    "from": "skerry",
    "hides": [
     "gutter",
@@ -890,7 +890,7 @@
    "id": "mark_the_scatter",
    "kind": "mark",
    "name": "Pim Brisk",
-   "crime": "has been bought a death by a cartel",
+   "crime": "has crossed a cartel, and the cartel has paid for the funeral in advance",
    "from": "skerry",
    "hides": [
     "gutter",
@@ -906,7 +906,7 @@
    "id": "snatch_choirs_vigil",
    "kind": "snatch",
    "name": "Lorne Farrow",
-   "crime": "knows where a partner put the money",
+   "crime": "knows where a business partner hid the money",
    "from": "antiphon",
    "hides": [
     "verger",
@@ -923,7 +923,7 @@
    "id": "mark_choirs_vigil",
    "kind": "mark",
    "name": "Ulric Iversen",
-   "crime": "sold out a whole work crew and walked free",
+   "crime": "sold out a whole work crew and got away with it",
    "from": "antiphon",
    "hides": [
     "verger",
@@ -939,7 +939,7 @@
    "id": "snatch_lantern",
    "kind": "snatch",
    "name": "Quin Morrow",
-   "crime": "designed something a yard wants to own",
+   "crime": "designed something that a shipyard wants for itself",
    "from": "gaslight",
    "hides": [
     "beacon",
@@ -956,7 +956,7 @@
    "id": "mark_lantern",
    "kind": "mark",
    "name": "Cosmo Pryce",
-   "crime": "runs a debt house that somebody wants closed",
+   "crime": "runs a money-lending house that somebody wants closed",
    "from": "gaslight",
    "hides": [
     "beacon",
@@ -1019,43 +1019,43 @@
  "crimes": {
   "petty": [
    "emptied a strike fund box",
-   "sold the same berth to three families",
-   "walked out on a debt at blade point",
-   "passed off reclaimed seals as new",
-   "lifted tools from a shared workshop",
-   "ran a card table with a marked deck",
+   "sold the same cabin to three families",
+   "settled a debt by pulling a blade on the lender",
+   "sold worn-out airlock seals as new",
+   "stole the tools from a shared workshop",
+   "ran a card table with a marked pack",
    "forged a medical chit"
   ],
   "serious": [
-   "sabotaged an air plant for pay",
-   "left a crew locked out in the cold bay",
-   "stabbed a factor over a contract",
-   "ran stolen medicine that was mostly water",
-   "set a fire to cover a theft",
+   "was paid to sabotage an air plant",
+   "locked a crew out in a freezing cargo bay",
+   "stabbed a trader over a contract",
+   "sold stolen medicine that was mostly water",
+   "started a fire to hide a theft",
    "took hostages at a pay office"
   ],
   "pirate": [
-   "strips freighters and leaves them drifting",
-   "takes crews for ransom along the fringe",
+   "strips freighters bare and leaves them drifting",
+   "holds crews to ransom out on the fringe",
    "raids the relief runs",
    "has burned two waystations"
   ],
   "command": [
-   "is a Haldmark Command officer the syndicates want to have words with"
+   "is a Haldmark Command officer, and the Syndicates would like a word"
   ],
   "snatch": [
-   "holds ledgers a rival house wants read to them",
-   "knows where a partner put the money",
-   "designed something a yard wants to own",
-   "left a family business that wants them back",
-   "can name who bought a tribunal"
+   "has a rival company's account books, and the company wants them explained",
+   "knows where a business partner hid the money",
+   "designed something that a shipyard wants for itself",
+   "walked out on the family business, and the family wants them back",
+   "knows who bribed a tribunal"
   ],
   "mark": [
-   "has been bought a death by a cartel",
-   "sold out a whole work crew and walked free",
-   "runs a debt house that somebody wants closed",
-   "knows too much for a ministry's comfort",
-   "has a rival who pays in advance"
+   "has crossed a cartel, and the cartel has paid for the funeral in advance",
+   "sold out a whole work crew and got away with it",
+   "runs a money-lending house that somebody wants closed",
+   "knows more than a certain ministry would like",
+   "has a rival with money to spend"
   ]
  }
 }

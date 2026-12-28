@@ -156,6 +156,8 @@ func _init() -> void:
 		test_finances()
 		test_ship_voice()
 		test_encyclopedia()
+		test_places()
+		test_directions()
 		test_lane()
 		test_lanes_closed_and_routes()
 		test_pods()
@@ -1458,7 +1460,7 @@ func test_lab_deal() -> void:
 	var cash: int = game.cash
 	check(game.legal_actions().any(func(a): return a.type == "lab_deal") and game.apply({"type": "lab_deal"}) == "", "the regular is offered the laboratory")
 	check(game.pods.has("lab") and game.lab_deal.owed == data.pods.lab.cost and cash - game.cash < 200, "fitted now, paid later")
-	check(Pods.can_unfit(game, "lab") == "the laboratory is not paid for", "it cannot be sold while owed")
+	check(Pods.can_unfit(game, "lab") == "the laboratory isn't paid for", "it cannot be sold while owed")
 	wait_out(game)
 	game.finds = {"silverfern": {"raw": 2, "tested": 0}}
 	game.visit.sold = {}
@@ -2284,6 +2286,51 @@ func test_console_without_model() -> void:
 	check(Save.to_text(game) == before, "asking changes nothing")
 
 
+# G60: every place is described, the trade part follows the prices, and the ship can tell it.
+func test_places() -> void:
+	var Places = load("res://core/places.gd")
+	var Voice = load("res://llm/ship_voice.gd")
+	var late := ["parasite", "demon", "reset", "host ", "Hearth", "Ledger", "Warden of", "Hollow", "sentient"]
+	var game = fresh()
+	game.chapter = {"closed": 1}
+	check(data.places.places.size() == data.ports.size() and data.places.systems.size() == data.systems.size(), "a description for every place and system, and no others")
+	for port in data.ports:
+		var told: String = " ".join(PackedStringArray(Places.about(game, port)))
+		check(told.length() < 900 and not late.any(func(w): return told.contains(w)), "%s: short, and gives nothing away" % port)
+		for good in Places.plentiful(data, port):
+			check(data.ports[port].buy[good] < Places.usual(data, good), "%s: %s really is cheap" % [port, good])
+		for good in Places.scarce(data, port):
+			check(data.ports[port].buy[good] > Places.usual(data, good), "%s: %s really is dear" % [port, good])
+		check(Voice.written(game, "Tell me about %s." % data.ports[port].name).contains(data.places.places[port].world) or data.ports[port].name == "Scree", "the ship can describe %s" % port)
+	for id in data.dossier.leaders:
+		var who: Dictionary = data.dossier.leaders[id]
+		check(data.places.places[who.port].ruler.contains(who.name), "%s is in charge where the story says" % who.name)
+	for id in data.systems:
+		check(Voice.written(game, "what is %s like" % data.systems[id].name).contains(data.places.systems[id]), "the ship can describe the system %s" % id)
+	check(Voice.written(game, "where can I buy alloys cheap").contains("cheap there"), "where to buy")
+	check(Voice.written(game, "where do they need medicine").contains("pay more"), "where to sell")
+	check(Voice.written(game, "who is the governor").contains(data.places.places[game.port].ruler), "with no name, the place the ship is at")
+	var early = fresh()
+	check(Voice.written(early, "tell me about Citadel").contains("cleared") and not Voice.written(early, "where can I buy alloys").contains(" in "), "before the lanes open it keeps to this system")
+	check(Voice.written(early, "who is the spy at Rafe").begins_with("No record identifies"), "suspicion still comes first")
+
+
+# G60: whatever the Map flags as the Captain's business counts as a direction for the job hints.
+func test_directions() -> void:
+	var Hints = load("res://ui/job_hints.gd")
+	var Pages = load("res://ui/pages.gd")
+	var game = fresh()
+	game.chapter = {"closed": 1}
+	game.port = "citadel"
+	check(Pages.direction_targets(game, data).is_empty(), "nothing to do, nowhere to go")
+	game.dossier = {"brief": "", "seen": [{"leader": "orrey", "way": "seen", "day": 1, "told": true}, {"leader": "vant", "way": "seen", "day": 1, "told": true}]}
+	var targets: Array = Pages.direction_targets(game, data)
+	var open: Array = data.dossier.leaders.keys().filter(func(id): return load("res://core/dossier.gd").open(game, id)).map(func(id): return data.dossier.leaders[id].port)
+	check(not open.is_empty() and open.all(func(p): return targets.any(func(t): return t.port == p)), "leaders still to be watched are places to go")
+	check(Hints.direction(game, "tollhouse", targets).contains("on the way to") or "tollhouse" in open, "a job to a stop on the way says so")
+	check(Hints.direction(game, "envoy", targets).begins_with("In your direction") and Hints.direction(game, "rime", targets) == "", "a job there says so, and one the other way does not")
+
+
 func test_encyclopedia() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var game = fresh()
@@ -2306,7 +2353,7 @@ func test_encyclopedia() -> void:
 			check(Voice.lore_entry(game, Reader.plain("what is " + w)).get("id", "") != "" , "%s: '%s' finds an entry" % [topic.id, w])
 	check(Voice.lore_text(game, Voice.lore_entry(game, "what is the combine")).begins_with("The Combine is a web of corporate"), "what is the Combine: the plain answer")
 	check(Voice.written(game, "What are the Moons?").begins_with("The Moons are five old machine minds"), "what are the Moons")
-	check(not Voice.written(game, "tell me about the parasites").contains("Alien"), "before the Waking no parasites are described")
+	check(not Voice.written(game, "tell me about the parasites").contains("alien"), "before the Waking no parasites are described")
 	check(not Voice.written(game, "who are the demons").contains("outside time"), "nor Demons")
 	check(Voice.written(game, "who is the spy").begins_with("No record identifies"), "the spy is still the spy topic")
 	check(Save.to_text(game) == before, "asking changes nothing")
@@ -2314,7 +2361,7 @@ func test_encyclopedia() -> void:
 	var woken = fresh()
 	woken.waking = {"done": 1}
 	check(Voice.lore_stage(woken) == "woken", "once woken")
-	check(Voice.written(woken, "what are the parasites").contains("Alien") and Voice.written(woken, "what is the combine").contains("held by parasites"), "after the Waking it speaks of the enemy's leaders as hosts")
+	check(Voice.written(woken, "what are the parasites").contains("alien") and Voice.written(woken, "what is the combine").contains("held by parasites"), "after the Waking it speaks of the enemy's leaders as hosts")
 	check(Voice.written(woken, "what is attention").contains("Demons") and Voice.lore_subjects(woken).has("Attention"), "and of Attention")
 	woken.moons = {"day": 1, "back": 0, "heard": ["hollow"], "met": ["hollow"], "talk": {}}
 	check(Voice.lore_stage(woken) == "moons" and Voice.written(woken, "what are the moons").contains("You have heard one of the Moons") and Voice.written(woken, "who is hearth").contains("Ember"), "and once a Moon is met, differently again")
@@ -4764,7 +4811,7 @@ func test_comms() -> void:
 	game.dossier = {"brief": "orrey", "seen": []}
 	check(Comms.hint(game).call == "watch" and Comms.hint(game).place == "tollhouse" and not Comms.overdue(game), "the brief names where to go")
 	game.watch += 13 * game.WATCHES_PER_DAY
-	check(Comms.overdue(game) and Comms.say(game, 0).contains("quiet for") and Comms.say(game, 1).contains("Tollhouse"), "an idle ship is found, in both voices")
+	check(Comms.overdue(game) and Comms.say(game, 0).contains("heard from you for") and Comms.say(game, 1).contains("Tollhouse"), "an idle ship is found, in both voices")
 	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
 	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": []}
 	game.passenger = {"asked": game.day()}
@@ -5098,7 +5145,7 @@ func test_trust_and_records() -> void:
 	look(game, {"type": "ask_where", "person": "kovac", "watch": 0})
 	look(game, {"type": "confront", "person": "kovac", "about": "secret", "ref": ""})
 	check(game.trust.kovac == 0, "a confrontation costs 1")
-	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) == "they will not speak to you", "and then silence")
+	check(game.apply({"type": "ask_where", "person": "kovac", "watch": 0}) == "they won't speak to you", "and then silence")
 	check(not Investigate.examples(game).any(func(a): return a.type.begins_with("ask_") and a.person == "kovac"), "not offered either")
 	game.apply({"type": "treat"})
 	check(game.trust.kovac == 1 and game.trust.rauth == 3, "a treat mends 1, up to 3")

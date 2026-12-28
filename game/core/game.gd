@@ -509,13 +509,13 @@ func _moves() -> Array:
 func apply(action: Dictionary) -> String:
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
 	if looking and not Investigate.open(self):
-		return "there is nothing left to look into"
+		return "there's nothing left to look into"
 	if not ending.is_empty():
 		return "the story is over"
 	if action.get("type") != "hunt" and dive.is_empty() == (action.get("type") == "order"):
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
 	if Money.short(self) and deciding.is_empty() and not Money.busy(self) and not action.get("type") in ["borrow", "sell", "unfit"]:
-		return "the cost is not covered: borrow from someone, or sell something, first"
+		return "the cost isn't covered: borrow from someone, or sell something, first"
 	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "a post is empty: choose a replacement first"
 	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):

@@ -10,81 +10,81 @@
    "id": "freighter",
    "weight": 60,
    "label": "a freighter",
-   "text": "a slow wake, heavy, riding low"
+   "text": "a slow, heavy ship, fully loaded"
   },
   {
    "id": "courier",
    "weight": 25,
    "label": "a courier",
-   "text": "a thin fast wake, in a hurry"
+   "text": "a small fast ship, in a hurry"
   },
   {
    "id": "liner",
    "weight": 15,
    "label": "a liner",
-   "text": "a broad wake with many small lights in it"
+   "text": "a broad ship with rows of little lights"
   },
   {
    "id": "tanker",
    "weight": 18,
    "label": "a tanker",
-   "text": "a long slow wake, heavy with fuel"
+   "text": "a long slow ship, heavy with fuel"
   },
   {
    "id": "ferry",
    "weight": 10,
    "label": "a ferry",
-   "text": "a short busy wake with many small lights"
+   "text": "a busy little ship with plenty of lights"
   },
   {
    "id": "tug",
    "weight": 8,
    "label": "a salvage tug",
-   "text": "a scrappy wake with something towed behind it"
+   "text": "a scruffy ship towing something behind it"
   },
   {
    "id": "distress",
    "weight": 14,
    "label": "a distress call",
-   "text": "a thin call repeating on the open band, asking for anyone at all"
+   "text": "a faint call on the open channel, asking for anyone at all"
   },
   {
    "id": "raider",
    "weight": 0,
    "label": "a raider",
-   "text": "a lean wake with no lights in it"
+   "text": "a lean ship with no lights on"
   }
  ],
  "texts": {
-  "empty": "You listen from the Signals Room for two watches. The scope shows the lane and nothing on it.",
-  "picket": "Two watches on the scope, and then they are there: warships of Haldmark, a line of them in real space ahead, holding the lane. The ship is not seen yet. Silent running will take it past; plainly, it will be stopped and searched.",
-  "contact": "A wake on the scope: %s. It is a few lengths ahead, crossing. If the ship goes after it, it must go now.",
-  "faint": "A wake, then nothing: %s that was, and is gone. The scope holds only the cold trail of it.",
-  "stalk": "The ship slides after the wake. The hunt is on, and this time the hunted knows nothing.",
-  "lost": "The wake is gone. Whatever it was, it has passed on and the ship has lost it. Nothing is owed.",
-  "spared": "The ship comes out in front of %s and it is gone, all of it, with everyone aboard. Nobody speaks on the watch. Morale falls.",
-  "window_over": "The wake has faded from the scope.",
-  "prize_freighter": "You take %d crates off their hold and leave them their air.",
-  "prize_courier": "You take the courier's strongbox, %d cr, and the sealed pouches nobody will ever ask about.",
-  "prize_liner": "The liner's owners pay %d cr for the passengers you hold, and you let them go. Few aboard will forget it.",
-  "prize_raider": "Haldmark and the lanes pay a bounty on raiders: %d cr, and no one asks questions.",
-  "hunt_done": "The raider is yours, and the proof of it: Haldmark and the lanes pay a bounty of %d cr on it, and the job in hand will pay when you deliver.",
+  "empty": "You listen from the Signals Room for two watches. There's the lane, and there's nothing on it.",
+  "picket": "After two watches, there they are: a line of Haldmark warships in real space, holding the lane ahead. They haven't seen you. If you run silent, you'll get past. If you don't, you'll be stopped and searched.",
+  "contact": "There's something on the scope: %s. It's crossing just ahead of you. If you want to go after it, it has to be now.",
+  "faint": "There's something on the scope, and then there isn't: %s, already gone. All that's left is a cold trail.",
+  "stalk": "You turn to follow the other ship. It has no idea you're there.",
+  "lost": "You've lost it. Whatever it was, it's moved on. You don't owe anyone anything.",
+  "spared": "You come out in front of %s, and it's gone, with everyone aboard. Nobody speaks for the rest of the watch. Morale falls.",
+  "window_over": "The other ship has faded from the scope.",
+  "prize_freighter": "You take %d crates out of their hold, and leave them their air.",
+  "prize_courier": "You take the courier's strongbox, with %d cr in it, and some sealed pouches that nobody will ever admit to missing.",
+  "prize_liner": "The liner's owners pay you %d cr to let the passengers go, and you let them go. Not many of your crew are proud of it.",
+  "prize_raider": "There's a bounty on raiders, and it comes to %d cr. Nobody asks how you managed it.",
+  "hunt_done": "You've caught your raider, and you can prove it. The bounty is %d cr. You'll be paid for the job itself when you arrive.",
   "hunt_empty": "You arrived without catching a raider, so the job is over and you won't be paid.",
   "prize_none": "There was nothing worth taking.",
-  "tired": "Three long searches in one leg: the crew has gone without sleep and the galley has been running on whatever was to hand. Morale falls.",
+  "tired": "That's three long searches in one trip. The crew haven't slept, and they've been eating whatever came to hand. Morale falls.",
   "report": "%s, off the Signals Room watch: \"%s\"",
-  "raider_dive": "A raider has found the ship's wake and is searching for it. Silent running.",
-  "patrol_dive": "A patrol warship is overhead, small and fast and sent for this ship by name. Silent running.",
-  "raided": "The raiders strip the hold: %s, and %d cr from the strongbox.",
-  "raiders_board": "The raiders have jammed the drive and are coming through the lock, blades out.",
-  "raiders_beaten": "The raiders are thrown back out of the lock. What they brought aboard is yours: %d cr, and a good deal of heart for the crew.",
-  "raided_none": "The raiders find little worth taking, and %d cr from the strongbox.",
-  "contact_distress": "The scope picks up %s. It will not go on repeating for long.",
-  "faint_distress": "A call, then silence: %s that was, and is gone.",
-  "distress_real": "You answer, and they are real: a small crew with a failing drive and a hold of good things. They press %d cr on you and a basket of fruit, and the whole crew of the little ship lines the rail to wave you off. Morale rises.",
-  "distress_trick": "You answer, and it is a lure. Lights come on in the dark, a hook finds the hull, and the raiders strip the hold before you can cast off. They leave you with a laugh.",
-  "prize_ferry": "The ferry's owners pay %d cr to have their passengers back, and you let them go. They will tell the story for years.",
-  "prize_tug": "You take the tug's strongbox, %d cr, and leave it its tow."
+  "raider_dive": "A raider has picked up your trail and is looking for you. Silent running.",
+  "patrol_dive": "There's a patrol warship overhead. It's small and it's fast, and it was sent to find this ship by name. Silent running.",
+  "raided": "The raiders empty the hold: %s. They take %d cr from the strongbox too.",
+  "raiders_board": "The raiders have jammed your drive. They're coming through the airlock with blades out.",
+  "raiders_beaten": "You throw the raiders back out through the airlock. They leave %d cr behind, and your crew can't stop talking about it.",
+  "raided_none": "The raiders don't find much worth stealing, but they take %d cr from the strongbox.",
+  "contact_distress": "The scope has picked up %s. It won't go on calling for long.",
+  "faint_distress": "You hear a call, and then silence: %s, already gone.",
+  "distress_real": "You answer, and they're real: a tiny crew with a failing drive and a hold full of good things. They won't hear of you leaving without %d cr and a basket of fruit, and they're all at the windows waving when you go. Morale rises.",
+  "distress_trick": "You answer, and it's a trap. Lights come on, a hook hits the hull, and raiders empty your hold before you can pull free. You can hear them laughing on the open channel.",
+  "prize_ferry": "The ferry's owners pay you %d cr to let the passengers go, and you let them go. They'll be telling the story for years.",
+  "prize_tug": "You take the tug's strongbox, with %d cr in it, and let it keep whatever it's towing."
  },
  "fringe": [
   "ashfall",
@@ -163,7 +163,7 @@
   "warship_at": 3,
   "forget_days": 12,
   "percent": 80,
-  "warn": "News: ships have been boarded and robbed near %s. The authorities there are watching for a ship like yours.",
-  "warship": "News: a warship has been posted to hunt the pirate working near %s. It will come for the ship on any run in or out."
+  "warn": "News: ships have been boarded and robbed near %s. The authorities are looking for a ship like yours.",
+  "warship": "News: a warship has been sent to hunt down the pirate working near %s. Go in or out of there, and it'll come for you."
  }
 }

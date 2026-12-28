@@ -72,7 +72,7 @@ static func can_shadow(game) -> bool:
 # A day lying in its shadow, played on the subspace scope.
 static func shadow(game) -> String:
 	if not can_shadow(game):
-		return "that ship is not here to be shadowed"
+		return "that ship isn't here to be shadowed"
 	game.visit.erase("ship_here")
 	game.visit["shadowed"] = 1
 	var before: int = game.day()
@@ -126,7 +126,7 @@ static func _close(game, amount: int, kind: String) -> void:
 
 static func report(game) -> String:
 	if not can_report(game):
-		return "your client is not here"
+		return "your client isn't here"
 	_close(game, worth(game, entry(game, game.trace.id).pay), "trace_paid")
 	return ""
 
@@ -134,7 +134,7 @@ static func report(game) -> String:
 # Command pays its own price, from anywhere; the client is left waiting.
 static func tell_command(game) -> String:
 	if not can_tell_command(game):
-		return "there is nothing to send"
+		return "there's nothing to send"
 	var t := entry(game, game.trace.id)
 	game.change_standing({"haldmark": 1, t.owner: -1} if t.owner != "haldmark" else {"haldmark": 1})
 	_close(game, worth(game, t.command), "trace_told")

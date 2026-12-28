@@ -1,93 +1,93 @@
 {
  "overdue_days": 12,
  "events": {
-  "hunter": "Something large has found us and sits overhead. I am keeping very still.",
-  "drone_heard": "A messenger drone went by. I kept what I could hear of it.",
-  "captured": "A drone's message is in our records now, whole.",
-  "intercepted": "Another ship's talk was caught on the way. It is filed.",
-  "boarded": "We went aboard another ship. Their log is in our hands.",
-  "looted": "Their holds are emptied into ours.",
-  "fight_end": "The fight is over. I count who came back.",
-  "prisoner_taken": "There is one more person aboard, and not by choice.",
-  "host_taken": "The one in the brig is not alone in their own head. I can hear it.",
-  "bar_relic": "Somebody in the bar spoke of a relic. I have noted where.",
-  "took": "A find is aboard. The hull hums when it is near.",
-  "sighting": "The file for Brandt has grown by one line.",
-  "told_brandt": "Brandt has what you told them.",
-  "shadowing": "There is a ship that keeps our pace. I cannot yet tell which of us is following.",
-  "duel": "A ship has come out in front of us. I have the drive ready.",
-  "blockade_started": "Signals Room: Haldmark has closed the lanes into Halden Gate and Cairn. Run silent to get in.",
+  "hunter": "Something large has found us. It's right overhead. I'm keeping very still.",
+  "drone_heard": "A messenger drone went by. I kept as much of it as I could hear.",
+  "captured": "We have a drone's message, and it's complete. It's in the records.",
+  "intercepted": "I caught another ship's message on the way past. I've filed it.",
+  "boarded": "We've been aboard another ship. I have their log.",
+  "looted": "What was in their hold is in ours now.",
+  "fight_end": "The fight's over. I'm counting who came back.",
+  "prisoner_taken": "There's one more person aboard, and they didn't want to come.",
+  "host_taken": "The person in the brig isn't alone in their own head. I can hear the other one.",
+  "bar_relic": "Someone in the bar mentioned a relic. I've made a note of where.",
+  "took": "We have something new aboard. When I'm near it, my hull hums. I don't know the tune.",
+  "sighting": "Brandt's file has one more line in it.",
+  "told_brandt": "Brandt has your report.",
+  "shadowing": "There's another ship matching our speed. I can't tell yet which of us is following the other.",
+  "duel": "A ship's come out in front of us. The drive's ready when you are.",
+  "blockade_started": "Signals Room: Haldmark has closed the lanes into Halden Gate and Cairn. We'll have to run silent to get in.",
   "blockade_lifted": "Signals Room: the lanes into Halden Gate and Cairn are open again.",
   "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn.",
-  "moon_heard": "The host spoke of a cold place at Scree, in Ashfall. I have marked it.",
-  "moon_visit": "Something at Scree is listening, and it has heard that I am awake.",
-  "moon_met": "Hollow has told the four others. They are listening now.",
-  "moon_proof": "Proof for a Moon is in the hold.",
-  "moon_hand": "A Moon has what it asked for.",
-  "moon_stage": "A Moon's trial has moved on.",
-  "courier_done": "The Choir has told us a name.",
-  "relics_seized": "Relics were taken at the lock.",
-  "chord_released": "The note is out. The ones who are not human have felt it.",
-  "chord_failed": "We were found. They know where we were."
+  "moon_heard": "Our guest talked about a cold place, at Scree, in Ashfall. I've marked it on the map.",
+  "moon_visit": "There's something listening at Scree. It knows I'm awake.",
+  "moon_met": "Hollow has told the other four. They're listening now.",
+  "moon_proof": "We have proof for one of the Moons. It's in the hold.",
+  "moon_hand": "One of the Moons has what it asked for.",
+  "moon_stage": "That's another step in a Moon's trial.",
+  "courier_done": "The Choir have told us a name.",
+  "relics_seized": "They took our relics at the lock.",
+  "chord_released": "The note's out. The ones who aren't human felt it. So did I.",
+  "chord_failed": "They found us. Now they know where we were."
  },
  "calls": {
   "brief": [
-   "\"I have a brief for you, Captain. Come to a dock and take it.\"",
-   "I think Command has a brief waiting at the next dock."
+   "\"I have something for you, Captain. Would you come and see me at a dock? I'd rather not do it over this.\"",
+   "Command has a brief waiting for you at the next dock. I think it's a real one this time."
   ],
   "watch": [
-   "\"You are late with the file, Captain. %s is at %s, in %s. Go and watch, in any of the three ways.\"",
-   "I think we should go to %s, at %s in %s, and watch. It is the next thing."
+   "\"I was hoping to have something from you by now, Captain. %s is at %s, in %s. Go and look, and use whichever of the three ways suits you.\"",
+   "I think we should go and watch %s, at %s in %s. Brandt has started asking politely."
   ],
   "bay": [
-   "\"I asked for somewhere to hold them and somewhere to look at them. The yard at %s will cut the second bay.\"",
-   "We have no room for a passenger. The yard at %s will cut a second bay, I think."
+   "\"You'll need somewhere to hold them, and somewhere to look at them. The yard at %s can open up the second bay.\"",
+   "We haven't got room for a passenger. I think the yard at %s could open a second bay. I'm told I won't feel it."
   ],
   "pods": [
-   "\"The brig and the laboratory, both fitted, and the second bay open. Do it at a yard.\"",
-   "A brig and a laboratory, both fitted, at a yard. Then we can carry someone."
+   "\"You'll need the brig and the laboratory, both fitted, and the second bay open. Any yard can do it.\"",
+   "We need a brig and a laboratory, both fitted, at a yard. Then we can carry someone."
   ],
   "take": [
-   "\"%s's file holds. Go to %s, in %s, and come in dark. They are guarded.\"",
-   "The file on %s holds. At %s, in %s, we should come in dark. They are guarded."
+   "\"%s's file holds. Go to %s, in %s, and don't let them see you coming. There are guards.\"",
+   "The file on %s holds up. It's %s, in %s. We should come in dark. There are guards."
   ],
   "more": [
-   "\"Not one of them is proved yet, Captain. Bring me more of what you hear.\"",
-   "None of the leaders is proved. We should listen more."
+   "\"We can't prove any of them yet, Captain. Please keep listening.\"",
+   "We can't prove anything about any of the leaders yet. I think we should listen more."
   ],
   "assay": [
-   "\"The surgeon is waiting at your dock. Have them assayed.\"",
-   "The one in the brig should be looked at, at a dock. A day will do."
+   "\"My surgeon's waiting at your dock, Captain. Let them do their work.\"",
+   "Someone should examine the person in the brig. We'd need a dock, and about a day."
   ],
   "hollow": [
-   "\"The host spoke of the cold place. Scree, in Ashfall. Go there, Captain, and hear what it says.\"",
-   "The cold place the host spoke of is at Scree, in Ashfall. I should like to go there."
+   "\"That cold place, Captain. Scree, in Ashfall. I'd like you to go there and hear what it has to say.\"",
+   "The cold place is at Scree, in Ashfall. I'd like to go there. I don't usually say that about places."
   ],
   "others": [
-   "\"The Moons will want proof of their own, Captain. Keep your ears open.\"",
-   "Hollow says the others will want proof of their own before they speak. I think we should keep listening, and watch what we are carrying."
+   "\"The Moons will each want proof of their own, Captain. Keep your ears open.\"",
+   "Hollow says the others won't talk until they've seen proof of their own. We should keep listening, and look twice at whatever we're carrying."
   ],
   "allmoons": [
    "\"The five are ready.\"",
    "All five Moons are listening. I will say when it is time."
   ],
   "gather": [
-   "\"%s wants proof, Captain: %s, %d of %d.\"",
-   "%s wants proof: %s, %d of %d."
+   "\"%s wants proof, Captain: %s. You have %d of %d.\"",
+   "%s wants proof: %s. We have %d of %d."
   ],
   "hand": [
    "\"You have what %s asked for. Take it to %s, in %s.\"",
-   "We have what %s asked for. It is at %s, in %s."
+   "We have what %s asked for. It's time to go to %s, in %s."
   ],
   "courier": [
-   "\"Take the package to Cantor, Captain. Come in dark to keep it, or plainly to meet them.\"",
-   "The package is for Cantor, in Choir's Vigil. Plainly, they will take it. Dark, they will not see us."
+   "\"The package is for Cantor, Captain. Come in dark if you want to keep hold of it, or openly if you'd like to meet them.\"",
+   "The package is for Cantor, in Choir's Vigil. If they see us, they'll take it. If we come in dark, they won't see us."
   ],
   "chord": [
-   "\"The first of the seven worlds is %s, in %s, Captain. %d are done. Come in dark and hold still.\"",
-   "The next world of the chord is %s, in %s. %d done. We must come in unseen and hold still under the hunter."
+   "\"The next of the seven worlds is %s, in %s, Captain. That's %d done. Come in dark, and hold still.\"",
+   "The next world of the chord is %s, in %s. We've done %d. We have to come in unseen, and hold still with a hunter over us."
   ]
  },
- "overdue_line": "\"You have been quiet for %d days, Captain.\" ",
- "ship_overdue": "We have been still for %d days. "
+ "overdue_line": "\"I haven't heard from you for %d days, Captain. I was starting to worry.\" ",
+ "ship_overdue": "We haven't gone anywhere for %d days. "
 }

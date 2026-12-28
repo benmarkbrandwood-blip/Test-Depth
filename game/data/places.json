@@ -1,0 +1,343 @@
+{
+ "places": {
+  "haven": {
+   "world": "A huge old station, patched and added to so often that no two corridors meet at a right angle. There are lanterns along the dock, made from old lamp covers.",
+   "people": "Loud, friendly and always selling something. They'll remember your name, and what you paid last time.",
+   "work": "Everything passes through here on its way to somewhere else, and Haven takes a small cut of all of it.",
+   "ruler": "Speaker Ilse Marrant was elected by the stallholders, and still runs a stall."
+  },
+  "greenreach": {
+   "world": "A green, rainy farm world, with fields right up to the landing ground.",
+   "people": "Kind, slow to hurry, and certain that you haven't eaten enough.",
+   "work": "They grow grain and medicine plants, and argue about the weather.",
+   "ruler": "Reeve Tobin Ashe settles disputes from the back of a tractor."
+  },
+  "kilnholm": {
+   "world": "A smoky brown world, with whole towns under foundry domes. The glow never quite goes out.",
+   "people": "Exact and proud of it. Ask them how something works and you'll be there all evening.",
+   "work": "Drive parts, electronics and ship repairs. The shipyard is the best for a long way around.",
+   "ruler": "Master Founder Greta Solberg checks the welds in person, and has been known to send them back."
+  },
+  "rafe": {
+   "world": "A mining station bolted into a rock. It's cold, it's cramped, and it hums.",
+   "people": "Gruff until they know you, and then they won't let you pay for a drink. They don't much care who's winning the war.",
+   "work": "Ore, mostly. Nearly everything else has to be brought in.",
+   "ruler": "The shift bosses take turns in charge. At the moment it's Dunya Kerr, who'd rather be underground."
+  },
+  "saltmere": {
+   "world": "A warm blue water world, with towns on platforms that rise and fall.",
+   "people": "Easygoing and generous, and very good at not answering a question.",
+   "work": "Food from the water, coolant, and some bottles that nobody mentions.",
+   "ruler": "Warden Aurelio Naia greets every captain with tea. The Syndicates decide most things, very politely."
+  },
+  "sanctum": {
+   "world": "A stone monastery on a bare, bright rock, close to a sun.",
+   "people": "Quiet, but not unfriendly. If you sit down, somebody will sit down with you.",
+   "work": "Pilgrims bring gifts, and the monks sell the ones they've no use for.",
+   "ruler": "Elder Sabine keeps the lamps, and says that's all there is to it."
+  },
+  "bulwark": {
+   "world": "A grey fortress world, ringed with guns that nobody has fired in years. Shields put an end to that.",
+   "people": "Correct, tired, and determined not to complain. They queue beautifully.",
+   "work": "It's a garrison. It feeds soldiers, and repairs what comes back.",
+   "ruler": "Commandant Harke Dorn eats what the troops eat, and is thinner for it."
+  },
+  "slipway": {
+   "world": "A naval yard built inside a hollowed moon, all cranes and floodlights.",
+   "people": "Young, serious and short of sleep. Half of them are apprentices doing a master's job.",
+   "work": "They build warships, and sell what's left over to pay for the next one.",
+   "ruler": "Yardmaster Etta Vorn knows the name of every ship that hasn't come home."
+  },
+  "respite": {
+   "world": "An old habitat turning in the dark, with far more people in it than it was built for. The children have painted the walls.",
+   "people": "They've lost nearly everything, and they'll share what's left. Bring something, if you can.",
+   "work": "They mend, sew and make do. Almost everything they need comes in on ships like yours.",
+   "ruler": "Nurse Pilar Osei ended up in charge because somebody had to."
+  },
+  "anvil": {
+   "world": "A black, hot world of furnaces. You can see it glowing from a day away.",
+   "people": "They keep their heads down and their eyes on the work. Conversations stop when you walk in.",
+   "work": "Alloys, parts and electronics, more every year, and with fewer people.",
+   "ruler": "Overseer Sennet runs the works. The figures have never been better. People are careful how they tell you so."
+  },
+  "kettle": {
+   "world": "A shipyard sunk deep in a gas world, where the walls creak all night.",
+   "people": "Cheerful in a dark sort of way. They've a joke about every noise the hull makes.",
+   "work": "Haldmark's hidden repairs. They don't say what they're working on, and it's best not to ask.",
+   "ruler": "Captain-of-Yard Joost Brann hasn't been up to the surface in eleven years, and doesn't miss it."
+  },
+  "tarn": {
+   "world": "A cold world of still black lakes, with a fuel station beside the largest.",
+   "people": "There are about forty of them, and they've heard each other's stories. They'd love to hear yours.",
+   "work": "They sell fuel, hot soup and beds.",
+   "ruler": "Mother Ilka owns the station, the soup and most of the arguments."
+  },
+  "skimmer": {
+   "world": "A platform hanging in the top of a gas giant, with nothing underneath it at all.",
+   "people": "Sunburnt, noisy and fearless. They tie everything down, including the cook.",
+   "work": "They skim gas for coolant. Food and spare parts always run short.",
+   "ruler": "The foreman, Oleg Pratt, is always one broken rig away from a bad day."
+  },
+  "tollhouse": {
+   "world": "A great ring of a station across the way into the Concord. Every ship goes through the middle.",
+   "people": "Polite, and in a hurry to finish talking to you. They check who's behind them first.",
+   "work": "Tolls, stamps and seizures. The queue is the main industry.",
+   "ruler": "Governor Orrey has the gate running to the minute. People who've been here a long time go quiet when you ask about the governor."
+  },
+  "tally": {
+   "world": "A small dry world covered in counting houses. Even the streets are numbered.",
+   "people": "Fussy, honest and a little bit thrilled by a good sum.",
+   "work": "They keep other people's accounts, and trade a little of everything on the side.",
+   "ruler": "Chief Auditor Wim Falk was chosen for being the least exciting candidate."
+  },
+  "pennant": {
+   "world": "A bright little station strung with flags from every ship that's ever stopped.",
+   "people": "Sociable, nosy and quick to laugh. They'll want a flag from you.",
+   "work": "Beds, meals and gossip for ships on their way through.",
+   "ruler": "Host Marisol Quay-Lind sits by the door and never forgets a face."
+  },
+  "citadel": {
+   "world": "The old capital, on a blue-green world that was once covered in cedars. There's one left, in a glass case.",
+   "people": "Well dressed and careful. They'll tell you that everything's going very well.",
+   "work": "Government, banking and the news. They buy fine things and sell decisions.",
+   "ruler": "Minister Vant speaks to the crowds most mornings. They clap at the right moments, and so does the minister."
+  },
+  "oxide": {
+   "world": "A red desert under a thin sky. The dust gets into everything, and then into everything else.",
+   "people": "Stubborn, dry-humoured, and proud of being the first people to live somewhere this unpleasant.",
+   "work": "They dig metal and ship it to the capital. Water costs more than beer.",
+   "ruler": "Mayor Yusra Dane has promised rain at every election, and always gets a laugh."
+  },
+  "tinker": {
+   "world": "A tangle of workshops strung through an asteroid belt.",
+   "people": "Restless, clever and always halfway through something. Don't lend them your tools.",
+   "work": "They dig metal, and make odd machines out of the leftovers.",
+   "ruler": "Nobody's in charge. If you need somebody to shout at, they send you to Pell Orrin, who doesn't mind."
+  },
+  "farside": {
+   "world": "A gas platform on the far rim, where the sun is only the brightest star.",
+   "people": "Quiet people who came here on purpose. They like you more if you don't talk.",
+   "work": "Coolant, and not much else. The supply ship is an event.",
+   "ruler": "The rig chief, Sunniva Holt, reads aloud over the intercom every night. Nobody misses it."
+  },
+  "rime": {
+   "world": "An ice moon, white from edge to edge, with a few lit windows.",
+   "people": "Patient and practical, and delighted to see anyone.",
+   "work": "They cut ice for water and coolant.",
+   "ruler": "The doctor's in charge, and does the cooking as well. She'll tell you that it's the same job."
+  },
+  "cinder": {
+   "world": "A bare rock so close to its sun that people only go out at night.",
+   "people": "Tough, sarcastic, and generous with shade.",
+   "work": "They dig metal in the dark, and sleep through the day. Water comes in by ship.",
+   "ruler": "Boss Calla Rusk decides when it's cool enough to work, and she's never been wrong twice."
+  },
+  "sill": {
+   "world": "A relief station on a dusty high plain, with a queue that goes round it.",
+   "people": "Worn out, hopeful, and scrupulously fair about whose turn it is.",
+   "work": "They give out food, water and medicine, whenever there is any.",
+   "ruler": "Almoner Idris Vale hasn't had a day off since the blight, and gets cross if you mention it."
+  },
+  "seedvault": {
+   "world": "A white dome on a cold hill, with a sample of everything that ever grew.",
+   "people": "Gentle, absent-minded and fierce about labels.",
+   "work": "They store seed, breed new crops, and make medicine and instruments.",
+   "ruler": "Keeper Lucan Thistlewood talks to the seedlings, and says that they've better manners than visitors."
+  },
+  "harrow": {
+   "world": "Wide brown farmland, in steps, as far as you can see.",
+   "people": "Plain-spoken and hard-working. They'll help you load before they've asked your name.",
+   "work": "Grain and water, for half the worlds around. Machinery is hard to come by.",
+   "ruler": "Reeve Bettany Croft remembers every bad harvest, by year."
+  },
+  "verge": {
+   "world": "A wild garden world at the edge of the farmed systems, where things grow that nobody planted.",
+   "people": "A few campers and plant collectors. They're friendly, sunburnt, and vague about what day it is.",
+   "work": "Rare plants, for anyone who can find them. Everything else has to be carried in.",
+   "ruler": "There's a ranger, Fenn Alder, who mostly asks people not to pick everything."
+  },
+  "canopy": {
+   "world": "One enormous forest. You land on a platform in the treetops, and the ground is only a rumour.",
+   "people": "Soft-spoken and light on their feet. They think that floors are overrated.",
+   "work": "They look for rare plants, and are always short of food and medicine.",
+   "ruler": "The eldest climber decides. This year, that's Suri Wren, who's seventy-nine and still goes up first."
+  },
+  "umbra": {
+   "world": "A deep mine on a world that never sees its sun. The lamps are kept low, because people here prefer it.",
+   "people": "Deepfolk, courteous and soft-voiced. They'll know you by your footsteps before they see you.",
+   "work": "Alloys and coolant, from a very long way down. Food is precious.",
+   "ruler": "The Listener, Oda Mirr, stands at the shaft head and can hear when a wall's going to give."
+  },
+  "ember": {
+   "world": "A dim world of kilns, where the only light is the glow through the doors.",
+   "people": "Slow, careful craftspeople. They'll run a thumb over your hull and tell you how old it is.",
+   "work": "Fine ceramics, alloys and coolant. They don't grow a thing.",
+   "ruler": "Kilnkeeper Bram Tolliver opens the kilns himself, and nobody speaks until he's looked."
+  },
+  "pall": {
+   "world": "A waystation with hardly any lights on. Mind your head.",
+   "people": "Polite voices in the dark. Newcomers walk into things, and nobody laughs until they've gone.",
+   "work": "They look after ships between the lanes and the mines.",
+   "ruler": "Steward Nessa Coyle hangs a bell on the door for visitors who can't see."
+  },
+  "hush": {
+   "world": "A listening post on a silent rock. Even the doors are padded.",
+   "people": "They whisper from habit. They've usually heard about you already.",
+   "work": "They listen, and they sell what they hear. Coolant for the equipment is always short.",
+   "ruler": "It's run by somebody called the Clerk. Ask which clerk, and people start talking about something else."
+  },
+  "slag": {
+   "world": "A grey moon, half dug away, with a town in the hole.",
+   "people": "Rough, loyal and loud. If they insult you, it's going well.",
+   "work": "Metal, and more metal. They wait a long time for water and medicine.",
+   "ruler": "Clan-mother Roza Tarn signs the papers. She doesn't always read them, but she remembers who brought them."
+  },
+  "dune": {
+   "world": "A desert moon of orange sand, with tents in the shelter of an old crawler.",
+   "people": "Clan people, hospitable to guests and hard on anyone who breaks a promise.",
+   "work": "They pick metal out of the sand. They go on strike when they have to, and they mean it.",
+   "ruler": "Clan-father Haddad Oum speaks last at every meeting, and that's usually the end of it."
+  },
+  "rigg": {
+   "world": "A rusty gas platform that sways when the wind changes.",
+   "people": "Gloomy, funny, and convinced that it'll fall down one day. It hasn't yet.",
+   "work": "Coolant. They need water and parts, and they'd like them yesterday.",
+   "ruler": "Platform boss Ottilie Marsk has asked for new bolts every month for nine years."
+  },
+  "hollow": {
+   "world": "An ice moon with a dead relay on it. There's an old hull there, half buried, and a stall in its cargo bay.",
+   "people": "Hardly anyone. A few traders take turns to mind the stall, and none of them stays for long. They say it's too quiet.",
+   "work": "They cut a little ice, and sell it to ships that are lost or in no hurry.",
+   "ruler": "Nobody runs Scree. Nobody's ever wanted to."
+  },
+  "spindrift": {
+   "world": "Bright floating towns under a violet sky. The music doesn't stop.",
+   "people": "Charming and carefree, until the bill comes.",
+   "work": "Elixir and stimulants, in some places legal and in most places not.",
+   "ruler": "Madame Coralie Vey owns the dens, and is said never to have touched a drop."
+  },
+  "brinehall": {
+   "world": "Sealed halls deep under the water, joined by long glass passages.",
+   "people": "The people of the Tidal Reach, altered long ago to live down here. They're gracious, private, and pleased when you admire the view.",
+   "work": "Food, and what the law calls medicine. Machinery has to come from off-world.",
+   "ruler": "The hatch-keeper, Neri Anoa, decides who comes in, and counts everything twice."
+  },
+  "fathom": {
+   "world": "A laboratory on the floor of a dark ocean, lit up like a lantern.",
+   "people": "Brilliant, distracted and hungry for conversation about anything but fish.",
+   "work": "Medicines and instruments.",
+   "ruler": "Director Halia Moku runs it by leaving notes on people's doors."
+  },
+  "buoy": {
+   "world": "A small round waystation, floating on an endless swell.",
+   "people": "Weathered and calm. They've seen every kind of ship, and most kinds of trouble.",
+   "work": "Fuel, beds, and a little of everything at a fair price.",
+   "ruler": "Keeper Tam Ellery took the job for a season, thirty years ago."
+  },
+  "crossing": {
+   "world": "A market under two suns, where there's hardly any night.",
+   "people": "Every sort of person, all bargaining at once. They're neutral about everything except prices.",
+   "work": "If it can be bought, it's bought here, and nobody asks whose side you're on.",
+   "ruler": "A council of nine runs it, and they've never agreed on who should be chair. This week it's Ravi Santangelo."
+  },
+  "envoy": {
+   "world": "A polished city of embassies, each with its own flag and its own fountain.",
+   "people": "Courteous to the point of pain. Everyone's listening to the next table.",
+   "work": "Treaties, letters and fine electronics. They'll pay well for luxuries.",
+   "ruler": "The city governs itself by committee. The person who matters is Envoy Pry, who has never been heard to say an unkind word, or an unexpected one."
+  },
+  "quad": {
+   "world": "A square of old college buildings on a windy green hill.",
+   "people": "Curious and argumentative, and they'll want to know what you think.",
+   "work": "Medicine, instruments and opinions.",
+   "ruler": "Provost Adaeze Okonjo says that running scholars is like carrying water in a sieve."
+  },
+  "gutter": {
+   "world": "A smugglers' moon with a sour yellow sky. The streetlights are all stolen from somewhere better.",
+   "people": "Quick, funny, and not to be trusted with your coat.",
+   "work": "Things that fell off ships, at very good prices. They can't steal enough medicine.",
+   "ruler": "A thief called Auntie Bao runs it. If you're polite to her, you'll get your wallet back."
+  },
+  "hulk": {
+   "world": "A graveyard of dead ships, lashed together, with people living in the ones that still hold air.",
+   "people": "Handy, superstitious, and kind to strays. They say sorry to a ship before they cut it up.",
+   "work": "Second-hand parts, some of them nearly new.",
+   "ruler": "Breaker Jonah Teague picks which wreck goes next, and holds a short service."
+  },
+  "tether": {
+   "world": "A penal colony made of old hulls, held together with cables. It creaks.",
+   "people": "The prisoners are friendlier than the guards. Many of them finished their sentences a while ago.",
+   "work": "Contract labour. The company sells the work, and is slow to let go of the workers.",
+   "ruler": "Warden Silas Crane thinks that hungry people are less trouble."
+  },
+  "skerry": {
+   "world": "A lonely waystation in a field of rubble, with one very bright lamp.",
+   "people": "Watchful at first. Raiders come through here. Once they've decided that you aren't one, there's stew.",
+   "work": "Fuel, food, and news of who's been seen on the lanes.",
+   "ruler": "Lampkeeper Ines Dahl has kept that light burning through four raids."
+  },
+  "verger": {
+   "world": "A mining outpost in the belt, painted with old Choir prayers that the miners have added jokes to.",
+   "people": "Decent and forgotten. They're so used to being let down that a ship on time makes them suspicious.",
+   "work": "Metal, sold cheaply because nobody comes to buy it.",
+   "ruler": "The foreman, Osric Bell, wrote to the owners about the food. He's still waiting to hear."
+  },
+  "cantor": {
+   "world": "A grey monastery cut into a mountain. You can hear the singing before you land.",
+   "people": "The Cold Choir. Some of them are more metal than not. They're patient, plain-spoken, and in no hurry at all.",
+   "work": "They keep their watch, and sell the gifts that pilgrims bring.",
+   "ruler": "The elder at the lock has no title, and will tell you that nobody's in charge of a song."
+  },
+  "antiphon": {
+   "world": "A listening post on a bare moon, with its dishes turned up to the sky.",
+   "people": "Technicians on long contracts. They hum the Choir's songs without noticing.",
+   "work": "They listen to the lanes for whoever is paying. The equipment eats coolant.",
+   "ruler": "Station Manager Corin Achterberg sends a report every night, and wonders if anybody reads it."
+  },
+  "reliquary": {
+   "world": "A field of broken stone and dark glass, much older than people. There's one small hut.",
+   "people": "A handful of monks, who sweep the paths and watch where you put your feet.",
+   "work": "They guard the site. They have almost nothing, and don't ask for much.",
+   "ruler": "Sister Amaranth keeps the key to the hut. There's nothing in the hut."
+  },
+  "beacon": {
+   "world": "A great tidy station with a light on top that can be seen from every lane into Lantern.",
+   "people": "Brisk, fair-minded and fond of rules. They'll give you a leaflet.",
+   "work": "Trade, records and law. If something's been signed, there's a copy here.",
+   "ruler": "Magistrate Leopold Ansah reads every petition, even the rude ones."
+  },
+  "gaslight": {
+   "world": "A pleasure city, where it's always just after dark.",
+   "people": "Glittering, tired and good company. Half of them are musicians, and the other half owe money to a casino.",
+   "work": "Shows, cards and electronics. They can't get enough luxuries.",
+   "ruler": "The casino owners take turns to be mayor. Just now it's Delphine Marchetti, who's quite good at it."
+  },
+  "glimmer": {
+   "world": "A research station in a cloud of shining dust. All the windows face outwards.",
+   "people": "Warm, sleepless and excited. Someone will try to show you a graph.",
+   "work": "Medicine, instruments, and a kitchen garden that got out of hand.",
+   "ruler": "Professor Ife Lindgren is in charge, when anybody can find her."
+  },
+  "wick": {
+   "world": "A little waystation with a single lit window. It looks like somebody waited up for you.",
+   "people": "Homely and unhurried. The same family has run it for five generations.",
+   "work": "Beds, fuel, and small repairs to clothes.",
+   "ruler": "Old Pa Winslow is in charge. His granddaughter does the work."
+  }
+ },
+ "systems": {
+  "grenzstern": "The border star. Nobody could agree who owned it, so by treaty it belongs to the Free Ports, and everyone trades here.",
+  "halden_gate": "Haldmark's front door. The war is very close here, and people don't mention it.",
+  "cairn": "Haldmark's back country: furnaces, gas and cold lakes, a long way from the front.",
+  "vossens_gap": "The way through the border into the Arc Concord. They count everything that goes past.",
+  "ceder": "The Arc Concord's capital. It's the oldest home that people have, and it likes to be told so.",
+  "terrace": "The Verdant Compact's farmland. It feeds a great many worlds, and it's had some bad years.",
+  "gloam": "Home of the Deepfolk, under a sun that gives hardly any light. They like it that way.",
+  "ashfall": "The Dustborn Clans' country, all dust and digging. Raiders wait out here for ships on their own.",
+  "brine": "Water worlds of the Tidal Reach. The people here were changed long ago to live under the surface.",
+  "meridian_cross": "Two suns, and a crossroads. The Meridian Reaches talk to everybody and take nobody's side.",
+  "the_scatter": "The frontier. It's wreckage and rubble, there's no law to speak of, and there are raiders about.",
+  "choirs_vigil": "The Cold Choir's own system. Visitors are welcome, and relics aren't.",
+  "lantern": "A small red star with a cluster of friendly lights round it. The Free Ports keep it tidy."
+ }
+}

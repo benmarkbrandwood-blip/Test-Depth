@@ -30,7 +30,7 @@ static func can_recall(game) -> bool:
 
 static func recall(game) -> String:
 	if not can_recall(game):
-		return "there is nothing to take back"
+		return "there's nothing to take back"
 	game.job["day"] += game.data.chord.recall_days
 	game.moons["recalled"] = game.moons.get("recalled", 0) + 1
 	game.events.append({"kind": "recalled", "days": game.data.chord.recall_days})

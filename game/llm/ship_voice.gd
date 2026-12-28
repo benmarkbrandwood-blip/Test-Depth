@@ -9,6 +9,7 @@ const Dive = preload("res://core/dive.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
 const Routes = preload("res://core/routes.gd")
+const Places = preload("res://core/places.gd")
 
 const MOST := 160     # characters of a reply
 const PERSONA := """You are the ship Siebenschlaefer, speaking to your Captain. You are the ship's own instrument voice: not an assistant and not a person.
@@ -115,6 +116,65 @@ static func lore_text(game, topic: Dictionary) -> String:
 	return game.data.lore.unknown
 
 
+# Places and trade (docs/plan-g60-places.md): the same facts as the Map shows, from core/places.gd.
+const PLACE_CUES := ["about", "what", "whats", "where", "wheres", "who", "whos", "tell", "describe", "like", "know", "trade", "sell", "buy", "cheap", "people", "governor", "in charge", "runs", "is"]
+const HERE := ["this place", "about here", "this world", "this station", "this system", "the people here", "the governor", "in charge here", "runs this", "cheap here", "scarce here", "expensive here", "plentiful here", "made here", "buy here", "sell here"]
+const BUYING := ["cheap", "cheapest", "buy", "get", "find", "plentiful", "made", "come from", "source"]
+const SELLING := ["sell", "sells", "scarce", "rare", "dear", "expensive", "needs", "need", "wants", "want", "pay", "pays", "short of"]
+
+
+static func goods_told(game, line: String) -> String:
+	var data = game.data
+	if not ["where", "wheres", "which", "who", "what place", "what places"].any(func(w): return Reader._has(line, w)) or Reader._has(line, "recycler"):
+		return ""
+	for good in data.goods:
+		if not Reader._has(line, data.goods[good].name):
+			continue
+		var dear: bool = SELLING.any(func(w): return Reader._has(line, w))
+		if not dear and not BUYING.any(func(w): return Reader._has(line, w)):
+			continue
+		var at: Array = Places.best(game, good, dear)
+		if at.is_empty():
+			return "%s cost%s about the same everywhere we can go." % [data.goods[good].name, "" if data.goods[good].name.ends_with("s") else "s"]
+		var names: Array = at.map(func(p): return "%s in %s" % [data.ports[p].name, data.systems[data.system_of(p)].name] if game.lanes_open() else data.ports[p].name)
+		return "For %s, I'd try %s. %s Prices move, so check before you load." % [data.goods[good].name.to_lower(), Places.listed(names),
+			"They usually pay more there." if dear else "It's usually cheap there."]
+	return ""
+
+
+static func place_told(game, line: String) -> String:
+	var data = game.data
+	var asked: bool = PLACE_CUES.any(func(w): return Reader._has(line, w))
+	for port in data.ports:
+		var name: String = data.ports[port].name
+		if not (Reader._has(line, name) and (asked or line == Reader.plain(name))):
+			continue
+		if data.crew.values().any(func(c): return Array(Reader.plain(c.name).split(" ")).any(func(part): return Reader._has(line, part))):
+			return ""                    # "where was Teller at Haven" is about Teller
+		if not port in Places.known(game):
+			return "%s is in %s. We haven't been cleared to use the lanes yet, Captain. Ask me again when we have." % [name, data.systems[data.system_of(port)].name]
+		return _said(Places.about(game, port))
+	if game.voyage.is_empty() and HERE.any(func(w): return Reader._has(line, w)):
+		return Places.system_line(data, data.system_of(game.port)) if Reader._has(line, "this system") else _said(Places.about(game, game.port))
+	return ""
+
+
+static func system_told(game, line: String) -> String:
+	var data = game.data
+	var asked: bool = PLACE_CUES.any(func(w): return Reader._has(line, w))
+	for id in data.systems:
+		if Reader._has(line, data.systems[id].name) and (asked or line == Reader.plain(data.systems[id].name)):
+			var out: String = Places.system_line(data, id)
+			if game.lanes_open() or id == data.system_of(game.port):
+				out += " The places there are %s." % Places.listed(data.systems[id].ports.map(func(p): return data.ports[p].name))
+			return out
+	return ""
+
+
+static func _said(lines: Array) -> String:
+	return "%s. %s" % [lines[0], " ".join(lines.slice(1))]
+
+
 # The subjects the ship will be asked about, for the console's hint line: only those it can say something of by now.
 static func lore_subjects(game) -> Array:
 	var woken: bool = _stage(game) == "woken"
@@ -126,15 +186,24 @@ static func written(game, said: String) -> String:
 	var told := cold(game, line)
 	if told != "":
 		return told
+	var goods := goods_told(game, line)
+	if goods != "":
+		return goods
 	var tip := advice(game, line)
 	if not tip.is_empty() and game.data.ship_voice.cues.any(func(w): return Reader._has(line, w)):    # "how do I ...": a way to play
 		return tip.answer
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)
+	var system := system_told(game, line)      # before the lore: "Choir's Vigil" is a system, and "Choir" a subject
+	if system != "":
+		return system
 	var lore: Dictionary = lore_entry(game, line)
 	if not lore.is_empty():
 		return lore_text(game, lore)
+	var place := place_told(game, line)
+	if place != "":
+		return place
 	var general := overview(game, line)
 	if general != "":
 		return general

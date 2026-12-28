@@ -140,7 +140,7 @@ static func moves(game) -> Array:
 static func talk(game, post: Variant, how: Variant) -> String:
 	var key: String = find(game, post) if post is String else ""
 	if key == "" or not how in ["gentle", "firm"]:
-		return "there is nothing to settle there"
+		return "there's nothing to settle there"
 	var open: Dictionary = open_of(game)
 	if open[key].tried == game.day():
 		return "you have tried today; give it a day"
@@ -185,7 +185,7 @@ static func bring_together(game, post: Variant) -> String:
 # Looking over a room, its door log, the food count and the bunk record: finds a hidden matter early. Once a day.
 static func check_room(game, post: Variant) -> String:
 	if not post is String or not post in aboard(game) or game.at != "":
-		return "there is nothing to look over"
+		return "there's nothing to look over"
 	if game.matters.get("checked", 0) == game.day():
 		return "you have looked at the records today"
 	game.matters["checked"] = game.day()

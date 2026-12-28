@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -35,6 +35,7 @@ var matters: Dictionary = {}
 var shifts: Dictionary = {}
 var flavour: Dictionary = {}
 var lore: Dictionary = {}
+var places: Dictionary = {}         # what each place and system is like: see places.gd
 var reel: Dictionary = {}
 var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
 var peril: Dictionary = {}          # lost in warp, warp bombs, ruin: see peril.gd
@@ -87,6 +88,13 @@ func load_from(dir: String) -> bool:
 	shifts = raw.shifts
 	flavour = raw.flavour
 	lore = raw.lore
+	places = raw.places
+	for id in ports:
+		if not places.places.has(id) or not places.places[id].has_all(["world", "people", "work", "ruler"]):
+			errors.append("places: nothing written about %s" % id)
+	for id in systems:
+		if not places.systems.has(id):
+			errors.append("places: nothing written about the system %s" % id)
 	reel = raw.reel
 	storylets = raw.storylets
 	peril = raw.peril

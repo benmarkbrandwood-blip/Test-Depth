@@ -120,7 +120,7 @@ static func can_sell(game, good: String) -> int:
 
 static func buy(game, good: Variant, crates: Variant) -> String:
 	if not game.data.goods.has(good) or not crates is int or crates < 1 or crates > can_buy(game, good):
-		return "that cannot be bought here now"
+		return "that can't be bought here now"
 	var cost: int = crates * price(game, good, "buy")
 	var key: String = game.port + ":" + good
 	game.bought_n[key] = _taken(game, good) + crates
@@ -134,7 +134,7 @@ static func buy(game, good: Variant, crates: Variant) -> String:
 
 static func sell(game, good: Variant, crates: Variant) -> String:
 	if not game.data.goods.has(good) or not crates is int or crates < 1 or crates > can_sell(game, good):
-		return "that cannot be sold here now"
+		return "that can't be sold here now"
 	var got: int = crates * price(game, good, "sell")
 	var cost: int = game.cargo_cost[good] * crates / game.cargo[good]
 	game.cash += got - Career.repay(game, got - cost)      # out of the profit only, never the stake

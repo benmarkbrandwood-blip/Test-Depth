@@ -123,7 +123,7 @@ static func can_decide(game) -> bool:
 
 static func decide(game, choice: Variant) -> String:
 	if not can_decide(game) or not choice is int or choice < 0 or choice >= game.data.passenger.fates.size():
-		return "there is nothing to decide yet"
+		return "there's nothing to decide yet"
 	var fate: Dictionary = game.data.passenger.fates[choice]
 	game.change_standing({"haldmark": fate.haldmark})
 	game.change_morale(fate.morale)

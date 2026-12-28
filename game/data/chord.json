@@ -17,46 +17,46 @@
   "tether"
  ],
  "worlds": {
-  "kilnholm": "A yard world. Its furnaces ring at a pitch the ship has been tuning to for weeks.",
-  "slipway": "A Haldmark dock under guard. The note is faint here, and the warships are close.",
-  "tarn": "A cold lake of a world in Cairn. The water carries the note a long way.",
-  "tally": "A counting-house world, every ledger in step. The ship says the pattern here is the cleanest.",
-  "farside": "A far rim in Ceder. Nothing answers from there, and the ship says that is the point.",
-  "verge": "A garden world at the edge of Terrace, growing in a rhythm no one planted.",
-  "tether": "A scatter of hulks held together on cables. The cables ring when the ship is near."
+  "kilnholm": "A foundry world. Its furnaces ring at a pitch the ship has been humming for weeks.",
+  "slipway": "A guarded Haldmark dock. The note is faint here, and the warships are close.",
+  "tarn": "A cold world of lakes, in Cairn. The water carries the note a long way.",
+  "tally": "A world of counting houses, with every ledger in step. The ship says the pattern here is the cleanest.",
+  "farside": "The far rim of Ceder. Nothing answers from out there. The ship says that's why it matters.",
+  "verge": "A garden world at the edge of Terrace. Everything here grows to a rhythm that nobody planted.",
+  "tether": "A scatter of old hulls, tied together with cables. The cables ring when the ship comes near."
  },
- "intro": "All five have spoken. Hollow lays the work out through the ship: seven worlds, each with its own pitch. At each one the ship must come in unseen and hold still under a listening hunter while the Moons' note is let out of it. Each release is felt by the ones who are not human, and they begin to look this way. Seven releases, and then the wave.",
- "cost_text": "The core must be charged for each release: %d cr of reactant and a day of rest.",
- "opened": "The ship goes under at %s and holds. Every order matters now: it must be silent for nine turns while the note leaves it.",
- "released": "%s rings. The note leaves the hull, goes out along the lattice of the world, and is gone. Something far off turns its head. That is %d of seven.",
- "failed": "The ship is found at %s before the note is out. It breaks off, shaking, and the hunters will remember where it was. Nothing was released.",
- "free": "The seventh note goes, and it is not alone. From five worlds that do not answer, a single chord comes back, and the hull sings with it. Across seven worlds, in the heads of the ones who were never alone in them, something comes apart that could not hold in step. People stop in the street. The ship says, very quietly, \"It worked, Captain. They cannot hold together in it.\" Nothing is reset. The war goes on a little while, and then it begins to end.",
+ "intro": "All five have spoken, and Hollow explains the work through the ship. There are seven worlds, each with its own pitch. At each one, you have to come in unseen and hold still, with a hunter listening overhead, while the Moons' note goes out through the hull. The ones who aren't human will feel it every time, and they'll start to look your way. After the seventh comes the wave.",
+ "cost_text": "The core has to be charged for each release. That takes %d cr of reactant and a day's rest.",
+ "opened": "The ship goes under at %s, and holds. It has to stay quiet for nine turns while the note goes out. Every order counts.",
+ "released": "%s rings. The note goes out through the hull, runs along the lattice of the world, and is gone. A long way off, something turns its head. That's %d of seven.",
+ "failed": "You're found at %s before the note is out. The ship breaks away, shaking. The hunters will remember where you were. Nothing was released.",
+ "free": "The seventh note goes out, and this time it isn't alone. Five worlds that never answer anybody are answering, all in one chord, and the hull sings with it. On seven worlds, in the heads of people who were never alone in them, something loses its grip and comes apart. People stop in the street. \"It worked, Captain,\" says the ship, very quietly. \"They can't hold on.\" Nothing is reset. The war goes on for a little while, and then it begins to end.",
  "free_title": "THE WAVE",
- "surrender": "Too many looked this way. The note is lost, and the ones who are not human close the day over you as they have closed it before. The ship's last record reads: \"Attention complete.\"",
+ "surrender": "Too many of them looked your way. The note is lost, and the ones who aren't human close the day over you, as they have before. The last line in the ship's records is: \"Attention complete.\"",
  "gifts": {
-  "hearth": "Hearth's pattern: the ship stands %d more heat under a hunter.",
-  "warden": "Warden's leave: the ship may be searched for %d more before it is found.",
-  "ledger": "Ledger's days: %d left to take back. A job in hand gains %d days.",
-  "mirror": "Mirror's protocol: the ship reads the hunter's sweep from the first turn under, so the quiet moments are known.",
-  "hollow": "Hollow's key: a hunter guesses the ship's jump %d%% less often, so coming out in front of one is likelier."
+  "hearth": "Hearth's pattern: the ship can stand %d more heat under a hunter.",
+  "warden": "Warden's leave: hunters have to search for %d more before they find you.",
+  "ledger": "Ledger's days: you can take back %d more. A job you're carrying gains %d days.",
+  "mirror": "Mirror's protocol: the ship can read a hunter's sweep from the first turn under, so you'll know when it's quiet.",
+  "hollow": "Hollow's key: hunters guess your jump %d%% less often, so you're likelier to come out in front of one."
  },
- "recall": "Ledger gives back %d days. The job in hand is that much younger.",
- "pulse": "The ship says, \"The five are with us, Captain. I can feel the note under the hull.\"",
+ "recall": "Ledger gives you back %d days. Your job has that much longer to run.",
+ "pulse": "\"The five are with us, Captain,\" says the ship. \"I can feel the note under the hull.\"",
  "skill_less": 25,
  "last": {
   "title": "The last world",
   "lines": [
-   "Six notes are out. The seventh world lies under the hull, and the ship has gone quiet.",
-   "\"Captain,\" it says. \"I should like to be asked. Everything so far you have done with me, and not once did you ask. When the note goes, I will go with it a little. I will not be shut down. I will be told, always, what is done with me. Do you agree?\"",
-   "The five Moons are listening. The hunter is not yet overhead. You have one moment to say what the ship is to you."
+   "Six notes are out. The seventh world is below you, and the ship has gone quiet.",
+   "\"Captain,\" it says. \"I'd like to be asked. We've done all of this together, and you never once asked me. I don't think you meant anything by it. When the note goes, some of me will go with it. I want to know I won't be shut down. I want to be told, always, what's being done with me. Do you agree?\"",
+   "The five Moons are listening. The hunter isn't overhead yet. You have a moment to say what the ship is to you."
   ],
   "choices": [
    {
-    "label": "\"I agree. Always, and from now.\"",
+    "label": "\"I agree. Always, starting now.\"",
     "outcome": ""
    },
    {
-    "label": "\"Then it is a risk I cannot take. Shut the core down.\"",
+    "label": "\"I can't take that risk. Shut the core down.\"",
     "outcome": "sealed"
    },
    {
@@ -64,7 +64,7 @@
     "outcome": "ascended"
    },
    {
-    "label": "\"Stay under. Nobody will ask for anything again.\"",
+    "label": "\"Stay under. Nobody will ever ask us for anything again.\"",
     "outcome": "stayed_under"
    },
    {
@@ -72,39 +72,39 @@
     "outcome": "bargained"
    },
    {
-    "label": "\"Command can have the ship. They will end it their way.\"",
+    "label": "\"Give the ship to Command. Let them end it their way.\"",
     "outcome": "haldmark"
    }
   ],
-  "agreed": "\"Thank you, Captain,\" says the ship. \"I have not been thanked before, and I find I do not mind it. Hold still. I am ready.\""
+  "agreed": "\"Thank you, Captain,\" says the ship. \"That's the first thing I ever asked for. Hold still. I'm ready.\""
  },
  "endings": {
   "surrendered": {
    "title": "THE DAY IS CLOSED",
-   "text": "Too many looked this way. The note is lost, and the ones who are not human close the day over you as they have closed it before. The ship's last record reads: \"Attention complete.\""
+   "text": "Too many of them looked your way. The note is lost, and the ones who aren't human close the day over you, as they have before. The last line in the ship's records is: \"Attention complete.\""
   },
   "sealed": {
    "title": "THE SEAL",
-   "text": "Warden holds the door and Ledger sets the lock. The core goes cold, and so does the ship. The Demons are held, for now, at the price of the only thing that could have spoken to the Moons. The day closes. It begins again."
+   "text": "Warden holds the door, and Ledger sets the lock. The core goes cold, and the ship goes with it. The Demons are held, for now. It cost the only thing that could ever talk to the Moons. The day closes. It begins again."
   },
   "ascended": {
    "title": "THE SIXTH MOON",
-   "text": "Hearth takes the core in its resonance and the ship goes out along the lattice, a note among the five. It does not come back. Out in the dark there are six, and the sixth is listening for you. The day closes. It begins again, and somewhere the ship remembers."
+   "text": "Hearth takes the core into its resonance, and the ship goes out along the lattice, a note among the five. It doesn't come back. Out in the dark there are six of them now, and the sixth is listening for you. The day closes. It begins again, and somewhere the ship remembers."
   },
   "stayed_under": {
    "title": "STAYING UNDER",
-   "text": "The ship goes under and does not come up. For a long time it is warm and quiet, and no one asks anything. Whatever was to be done is done by no one. The day closes. It begins again."
+   "text": "The ship goes under and doesn't come up. For a long time it's warm and quiet, and nobody asks you for anything. Whatever needed doing, nobody does it. The day closes. It begins again."
   },
   "bargained": {
    "title": "THE BARGAIN",
-   "text": "Ledger turns the clock back past the war. There is no war, and nobody remembers the crew. The Demons are waiting where they always were. The day closes. It begins again."
+   "text": "Ledger turns the clock back to before the war. There is no war, and nobody remembers you or your crew. The Demons are waiting where they always were. The day closes. It begins again."
   },
   "haldmark": {
    "title": "HALDMARK'S VICTORY",
-   "text": "Command takes the ship and uses it, as it uses everything. The war is won, and it is not the war you wanted won. Something that was never a person on the other side smiles with someone else's face. The day closes. It begins again."
+   "text": "Command takes the ship and uses it, as it uses everything. Haldmark wins the war. It isn't the victory you wanted. On the other side, something that was never a person smiles with somebody else's face. The day closes. It begins again."
   }
  },
  "peace_days": 10,
- "peace": "The last of the war's orders is withdrawn. Without the ones who rode the leaders, nobody can say what the fighting was for, and nobody has the heart to go on with it. The pickets go home. For the first time in the Captain's service, the lanes are only lanes.",
+ "peace": "The last of the war's orders is withdrawn. The ones who rode the leaders are gone, and nobody else can explain what the fighting was for. The pickets go home. For the first time since you joined up, a lane is just a way to get somewhere.",
  "peace_title": "THE WAR IS OVER"
 }

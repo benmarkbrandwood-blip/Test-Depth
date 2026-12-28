@@ -94,14 +94,14 @@ static func is_return_place(game, id: String) -> bool:
 
 static func can_unfit(game, id: String) -> String:
 	if not id in game.pods:
-		return "that pod is not fitted"
+		return "that pod isn't fitted"
 	if id in ["brig", "lab"] and game.passenger.has("id") and not game.passenger.has("done"):
 		return "there is someone aboard who needs it"
 	if id == "lab" and game.lab_deal.owed > 0:
-		return "the laboratory is not paid for"
+		return "the laboratory isn't paid for"
 	var theirs: String = {"tracking": "antenna", "bounty": "brig", "kidnap": "brig"}.get(game.career.get("id", ""), "")      # what Command fitted on payments
 	if id == theirs and game.career.get("owed", 0) > 0 and not (id == "antenna" and stowable(game)):
-		return "it is not paid for"
+		return "it isn't paid for"
 	if not (game.port in game.data.pods[id].yards and game.at == "") and not is_return_place(game, id):
 		return "this yard does not take that off"
 	if not game.voyage.is_empty():
@@ -113,7 +113,7 @@ static func can_unfit(game, id: String) -> String:
 
 static func unfit(game, id: Variant) -> String:
 	if not id is String:
-		return "that pod is not fitted"
+		return "that pod isn't fitted"
 	var why := can_unfit(game, id)
 	if why != "":
 		return why

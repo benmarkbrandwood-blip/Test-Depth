@@ -6,9 +6,9 @@
   "wear": 3,
   "start_morale": -1,
   "text": {
-   "omen": "The water recycler gurgles and runs warm.",
-   "started": "The water recycler has failed.",
-   "patched": "The recycler is patched. It will not last.",
+   "omen": "The water recycler is gurgling, and the water's coming out warm.",
+   "started": "The water recycler has broken down.",
+   "patched": "The recycler's been patched. It won't last.",
    "repaired": "The recycler is repaired.",
    "sign": "Water recycler: failed.",
    "patch_failed": "The patch does not take."
@@ -44,11 +44,11 @@
   "wear": 0,
   "start_morale": 0,
   "text": {
-   "omen": "The array drops out for a moment, as if something small had struck the hull.",
-   "started": "A micro-meteoroid has struck the array. The Signals Room hears less, and cannot catch a drone.",
-   "patched": "The array is taped and patched. It will not last.",
+   "omen": "The array cuts out for a moment, as if something small had hit the hull.",
+   "started": "A tiny meteoroid has hit the array. The Signals Room can't hear as well, and won't be able to catch a drone.",
+   "patched": "The array's been taped back together. It won't last.",
    "repaired": "The array is repaired.",
-   "sign": "Array: struck by a micro-meteoroid, hearing less.",
+   "sign": "Array: hit by a tiny meteoroid, and not hearing well.",
    "patch_failed": "The patch does not take."
   },
   "effects": {
@@ -81,11 +81,11 @@
   "wear": 0,
   "start_morale": 0,
   "text": {
-   "omen": "A faint hum runs through the deck plates and fades.",
-   "started": "A hum has started in the warp engine, and the heat record no longer adds up. It rings loudest when a hunter sweeps.",
-   "patched": "The engine is retuned. It will drift again.",
-   "repaired": "The engine's harmonics are put right.",
-   "sign": "Warp engine: harmonic hum; heat runs high.",
+   "omen": "The deck hums under your feet for a moment, then stops.",
+   "started": "The warp engine has started to hum, and the heat readings don't add up any more. It's loudest when a hunter sweeps.",
+   "patched": "The engine's been retuned. It'll drift again.",
+   "repaired": "The engine is running true again.",
+   "sign": "Warp engine: humming, and running hot.",
    "patch_failed": "The retune does not hold."
   },
   "effects": {
@@ -112,11 +112,11 @@
   "wear": 0,
   "start_morale": 0,
   "text": {
-   "omen": "A radiator panel ticks oddly as it cools.",
-   "started": "A radiator fin is stuck. The ship cannot shed heat as fast.",
-   "patched": "The fin is freed by hand. It may jam again.",
-   "repaired": "The radiator fin is replaced.",
-   "sign": "Radiator: a fin is stuck; venting is weaker.",
+   "omen": "One of the radiator panels is ticking in a way it doesn't usually.",
+   "started": "A radiator fin is stuck. The ship can't get rid of heat as quickly.",
+   "patched": "Someone's freed the fin by hand. It may jam again.",
+   "repaired": "The radiator fin's been replaced.",
+   "sign": "Radiator: a fin is stuck, so venting is weaker.",
    "patch_failed": "The fin will not budge."
   },
   "effects": {
@@ -145,9 +145,9 @@
   "wear": 0,
   "start_morale": 0,
   "text": {
-   "omen": "The scanner's display flickers and the Signals Room smells of hot dust.",
-   "started": "The long-range scanner has burned out its front end. It cannot be used until it is mended.",
-   "patched": "The scanner is patched with spares. It will not last.",
+   "omen": "The scanner's screen flickers, and the Signals Room smells of hot dust.",
+   "started": "The long-range scanner has burned out. You can't use it until it's mended.",
+   "patched": "The scanner's been patched up with spares. It won't last.",
    "repaired": "The scanner is repaired.",
    "sign": "Long-range scanner: burned out.",
    "patch_failed": "The patch does not take."
@@ -179,11 +179,11 @@
   "wear": 0,
   "start_morale": 0,
   "text": {
-   "omen": "The food dispenser jams on one tray, and the mess smells of scorched starch.",
-   "started": "The food dispenser has failed. Meals are being doled out by hand, and tempers are short.",
-   "patched": "The dispenser is patched with a bent spoon and tape. It will not last.",
-   "repaired": "The food dispenser is repaired.",
-   "sign": "Food dispenser: failed; rations are served by hand.",
+   "omen": "The food dispenser has jammed on one tray, and the mess smells of burnt porridge.",
+   "started": "The food dispenser has broken down. Meals are being ladled out by hand, and tempers are short.",
+   "patched": "The dispenser's been fixed with tape and a bent spoon. It won't last.",
+   "repaired": "The food dispenser is mended.",
+   "sign": "Food dispenser: broken. Meals are being served by hand.",
    "patch_failed": "The patch does not take."
   },
   "effects": {

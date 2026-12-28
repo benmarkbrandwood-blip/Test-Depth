@@ -139,7 +139,7 @@ func under_way() -> void:
 		ui.look_at("tab", name)
 		await process_frame
 		await process_frame
-		check(ui.find_child("Under", true, false) != null and _on_screen(ui, "UNDER: the ship is in subspace"), name + ": shown as under")
+		check(ui.find_child("Under", true, false) != null and _on_screen(ui, "UNDER: you're in subspace"), name + ": shown as under")
 		check(_visible_text(ui, []).is_empty(), name + ": readable while under")
 		var others: Array = chips(ui, []).filter(func(c): return not c.get_meta("action").type in ["order", "hunt"])
 		seen += others.size()
@@ -159,12 +159,12 @@ func screens() -> void:
 	var kept_tab: String = ui.tab
 	ui.look_at("tab", "Dock")
 	ui.refresh()
-	check(ui.find_child("Radar", true, false) == null and _on_screen(ui, "Signals room"), "on a journey the Dock only points to the Signals room")
+	check(ui.find_child("Radar", true, false) == null and _on_screen(ui, "Signals Room"), "on a journey the Dock only points to the Signals room")
 	check("Signals" in ui.tabs(), "the Signals tab is there under way")
 	ui.look_at("tab", "Signals")
 	check(ui.find_child("Radar", true, false) != null and _on_screen(ui, "SIGNALS ROOM"), "and it has the scanner's scope")
 	ui.look_at("tab", "Console")
-	check(not _on_screen(ui, "Demons") and not _on_screen(ui, "parasites") and not _on_screen(ui, "Resets") and _on_screen(ui, "You may ask me about"), "the console's hint leaves out the Demons, parasites and Resets")
+	check(not _on_screen(ui, "Demons") and not _on_screen(ui, "parasites") and not _on_screen(ui, "Resets") and _on_screen(ui, "You can ask me about"), "the console's hint leaves out the Demons, parasites and Resets")
 	ui.look_at("tab", "Signals")
 	scan(ui)
 	var scan_chip: Button = find_chip({"type": "scan"})
@@ -270,6 +270,9 @@ func map_marks() -> void:
 	await process_frame
 	var view := ui.find_child("Map", true, false) as Control
 	var flagged: Array = view.marks().map(func(m): return "%s:%s" % [m.port, m.text])
+	var on_offer: Array = flagged.filter(func(f): return f.ends_with(" job") or f.ends_with(" jobs"))
+	check(not on_offer.is_empty(), "the Map shows where the jobs on offer go")
+	flagged = flagged.filter(func(f): return not f in on_offer)
 	check(flagged == ["greenreach:job 8d", "haven:Vell 8d", "rafe:Vell 8d", "kilnholm:Vell 8d"] or flagged == ["greenreach:job 8d", "haven:Vell 8d", "kilnholm:Vell 8d", "rafe:Vell 8d"], "dots: %s" % [flagged])
 	check(view.ship_at() == view.data.spots.haven, "in port")
 	check(_on_screen(ui, "lost after day 9") and _on_screen(ui, "paid at Haven, Rafe or Kilnholm") or _on_screen(ui, "paid at Haven, Kilnholm or Rafe"), "said in words too")
@@ -315,7 +318,7 @@ func map_marks() -> void:
 	ui.game.port = "greenreach"
 	ui.look_at("tab", "Money")
 	await process_frame
-	check(chips(ui, []).all(func(c): return c.get_meta("action").type != "repay") and _on_screen(ui, "Takes payment only at"), "not payable here")
+	check(chips(ui, []).all(func(c): return c.get_meta("action").type != "repay") and _on_screen(ui, "You can only pay at"), "not payable here")
 
 
 # The list of what can be done is ticked from the notes, the same whoever the spy is.
@@ -711,7 +714,7 @@ func adrift() -> void:
 	check(ui.find_child("cashMore", true, false).disabled and not ui.find_child("payMore", true, false).disabled, "starting cash is fixed once the game is on")
 	ui.find_child("payMore", true, false).pressed.emit()
 	await process_frame
-	check(ui.game.difficulty.pay == ui.data.rules.difficulty.presets.hard.pay + 10 and ui.game.difficulty.preset == "custom" and _on_screen(ui, "No figure for custom"), "and pay can be changed")
+	check(ui.game.difficulty.pay == ui.data.rules.difficulty.presets.hard.pay + 10 and ui.game.difficulty.preset == "custom" and _on_screen(ui, "no figure for custom"), "and pay can be changed")
 	ui.look_at("setup", false)
 	ui.chosen = {}
 
@@ -741,7 +744,7 @@ func adrift() -> void:
 	ui.look_at("tab", "Map")
 	ui.look_at("port_pick", "rafe")
 	await process_frame
-	check(_on_screen(ui, "goes under to wait for the drone"), "warned before leaving")
+	check(_on_screen(ui, "go under and wait for the drone"), "warned before leaving")
 	ui.act({"type": "travel", "to": "rafe"})
 	ui.act({"type": "wait", "watches": 12})
 	await process_frame
@@ -750,7 +753,7 @@ func adrift() -> void:
 	check(_visible_text(ui, []).is_empty(), "readable")
 	ui.act({"type": "order", "order": "listen"})
 	await process_frame
-	check(_on_screen(ui, "has the hunter's rhythm") and (_on_screen(ui, "The drone passes")), "and listening tells when")
+	check(_on_screen(ui, "has worked out the hunter's rhythm") and (_on_screen(ui, "The drone passes")), "and listening tells when")
 	scan(ui)
 
 
@@ -950,14 +953,14 @@ func boarding() -> void:
 		check(_visible_text(ui, []).is_empty(), "readable")
 		var bar := ui.find_child("Top", true, false) as Control
 		check(bar != null and bar.get_global_rect().end.x <= 1280.0 and chips(ui, []).all(func(c): return c.get_global_rect().end.x <= 1280.0), "nothing off the side of the screen")
-		check(_on_screen(ui, "Alongside the ship you stopped"), "and says where")
+		check(_on_screen(ui, "Alongside the ship you've stopped"), "and says where")
 		scan(ui)
 		var choices: Array = chips(ui, []).filter(func(c): return c.get_meta("action").type == "decide")
 		check(choices.size() == [3, 2, 2][i], "its choices: %d" % choices.size())
 		if choices.is_empty():
 			return
 		choices[1].pressed.emit()
-	check(ui.game.deciding.is_empty() and ui.message.contains("Back aboard"), "and back: " + ui.message)
+	check(ui.game.deciding.is_empty() and ui.message.contains("back aboard"), "and back: " + ui.message)
 
 
 # Film clips over pictures (plan-g43): which clip comes next, the Videos setting, and that every clip belongs to a picture the game has.
@@ -1117,6 +1120,8 @@ func two_jobs_page() -> void:
 	ui.refresh()
 	await process_frame
 	check(ui.find_child("MapTake_tz1", true, false) != null and ui.find_child("MapJob_tz3", true, false) != null and ui.find_child("MapTake_tz3", true, false) == null, "the Map lists the jobs that go to the place picked, with Take it where it can be taken")
+	check(ui.find_child("PlaceAbout", true, false) != null and _on_screen(ui, ui.data.places.places[base.to_port].world), "the Map says what the place picked is like")
+	check(ui.find_child("JobsByPlace", true, false) != null and _on_screen(ui, "(your direction)"), "and where the jobs on offer go, with those in the Captain's direction marked")
 	ui.find_child("MapTake_tz1", true, false).pressed.emit()
 	await process_frame
 	check(ui.game.matters.get("jobs", []).size() == 1, "and Take it there takes it")
@@ -1127,7 +1132,7 @@ func two_jobs_page() -> void:
 	ui.tab = "Dock"
 	ui.refresh()
 	await process_frame
-	check(_on_screen(ui, "Also in hand"), "and so does the Dock")
+	check(_on_screen(ui, "You're also carrying"), "and so does the Dock")
 	for id in ["tz1", "tz2", "tz3"]:
 		ui.data.jobs.erase(id)
 	ui.game = null
@@ -1152,7 +1157,7 @@ func trouble_page() -> void:
 	ui.refresh()
 	await process_frame
 	check(ui.find_child("TroubleHead", true, false) != null and ui.find_child("Send_teller", true, false) != null and ui.find_child("Send_okoye", true, false) != null, "trouble aboard: the page names it and offers each person")
-	check(_on_screen(ui, "Sending someone takes the turn") and _on_screen(ui, "Chief Engineer"), "and says who would know")
+	check(_on_screen(ui, "If you send someone, that's your turn") and _on_screen(ui, "Chief Engineer"), "and says who would know")
 	ui.find_child("Send_teller", true, false).pressed.emit()
 	await process_frame
 	check(not Troubles.is_open(g) and ui.find_child("TroubleHead", true, false) == null, "sending the engineer mends it and the box goes")
@@ -1176,7 +1181,7 @@ func journey_page() -> void:
 	for tab in ["Dock", "Helm"]:
 		ui.look_at("tab", tab)
 		await process_frame
-		check(ui.find_child("ContinueJourney", true, false) != null and _on_screen(ui, "The journey goes on"), "%s: a trip in progress says how to go on" % tab)
+		check(ui.find_child("ContinueJourney", true, false) != null and _on_screen(ui, "You're still travelling"), "%s: a trip in progress says how to go on" % tab)
 	ui.look_at("tab", "Dock")
 	await process_frame
 	ui.find_child("ContinueJourney", true, false).pressed.emit()
@@ -1251,7 +1256,7 @@ func dock_hand_over() -> void:
 	ui.look_at("tab", "Dock")
 	await process_frame
 	await process_frame
-	check(_on_screen(ui, "to be handed over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
+	check(_on_screen(ui, "Hand them over here") and _on_screen(ui, "Hand over " + w.name), "the Dock tells of the prisoner to hand over, with the button")
 
 
 # The settle-in question on the Dock, the Test Save button, and the quick storyline setting.
@@ -1262,8 +1267,8 @@ func pace_screens() -> void:
 	ui.game.chapter = {"outcome": "test", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
 	ui.refresh()
 	await process_frame
-	check(ui.find_child("Settle in for 7 days", true, false) != null or _on_screen(ui, "Settle in for 7 days"), "Brandt asks how long to settle in, after the spy")
-	check(_on_screen(ui, "Settle in for 14 days") and not _on_screen(ui, "Take up"), "with 7 or 14 days to choose, and no career yet")
+	check(_on_screen(ui, "Rest here for 7 days"), "Brandt asks how long to settle in, after the spy")
+	check(_on_screen(ui, "Rest here for 14 days") and not _on_screen(ui, "Take up"), "with 7 or 14 days to choose, and no career yet")
 	ui.act({"type": "embed", "days": 14})
 	await process_frame
 	check(not _on_screen(ui, "Settle in for 7 days") and not _on_screen(ui, "Take up"), "the question is asked once, and the offer waits")
@@ -1373,8 +1378,8 @@ func deck_screens() -> void:
 	ui.tab = "Dock"
 	ui.refresh()
 	await process_frame
-	check(ui.find_child("DeckBand", true, false) != null and _on_screen(ui, "even") and _on_screen(ui, "Strike a card"), "the deck shows its odds and a strike")
-	check(_on_screen(ui, "Study it a day longer"), "and the day's study")
+	check(ui.find_child("DeckBand", true, false) != null and _on_screen(ui, "even") and _on_screen(ui, "Cross out a card"), "the deck shows its odds and a strike")
+	check(_on_screen(ui, "Take another day over it"), "and the day's study")
 	game.apply({"type": "study"})
 	ui.refresh()
 	await process_frame
@@ -1428,7 +1433,7 @@ func yard_pause() -> void:
 			ui.act({"type": "wait", "watches": 4})
 	game = ui.game
 	check(game.port == "kilnholm" and ui.route == ["rafe"] and game.voyage.is_empty(), "the route paused at the yard with the recycler broken")
-	check(ui.message.contains("paused") and ui.find_child("CarryRoute", true, false) != null, "and says so, with Carry on")
+	check(ui.message.contains("You've stopped at") and ui.find_child("CarryRoute", true, false) != null, "and says so, with Carry on")
 	game.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
 	ui.carry_on()
 	check(not ui.game.voyage.is_empty() and ui.game.voyage.to == "rafe" and ui.route.is_empty(), "Carry on sails the next leg")
@@ -1503,7 +1508,7 @@ func console() -> void:
 	var before: String = Save.to_text(ui.game)
 	for pair in [["Who is the spy?", "", "No record identifies a person as an agent."],
 			["Do you like the dark?", "Outside the hull it is cold. I measure no more.", "Outside the hull it is cold."],
-			["And the stars?", "The spy is Rauth.", ""], ["Say something.", "There are 40 contacts.", ""], ["Hello.", null, "Captain. The instruments report in."], ["Do you ever wonder?", null, ""]]:
+			["And the stars?", "The spy is Rauth.", ""], ["Say something.", "There are 40 contacts.", ""], ["Hello.", null, "Good to hear from you, Captain. All instruments reporting."], ["Do you ever wonder?", null, ""]]:
 		stub.talk = pair[1]
 		(ui.find_child("Speak", true, false) as LineEdit).text_submitted.emit(pair[0])
 		await process_frame
@@ -1561,14 +1566,14 @@ func new_player() -> void:
 		seen_panels += 1
 	check(seen_panels == ui.data.intro.panels.size() and ui.find_child("Take", true, false) != null, "the last panel leads to the orders")
 	await process_frame
-	for words in ["asteroid field", "sister ship", "subspace", "Blend in", "spy may be on board"]:
+	for words in ["asteroid field", "sister ship", "subspace", "Pass for an ordinary ship", "a spy on board"]:
 		check(_on_screen(ui, words), "the story opens the game: " + words)
 	for secret in ["emon", "arasite", "Reset", "Loop"]:
 		check(not _on_screen(ui, secret), "and gives nothing later away: " + secret)
 	check(chips(ui, []).is_empty() and _visible_text(ui, []).is_empty(), "nothing to do but read it, and all of it shows")
 	(ui.find_child("Take", true, false) as Button).pressed.emit()
 	await process_frame
-	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "from day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "from the Helm") and _on_screen(ui, "The Ship map shows") and _on_screen(ui, "Emission Array Receiver") and _on_screen(ui, "pursuit"), "a new game opens on how to play")
+	check(ui.tab == "Help" and _on_screen(ui, "How to play") and _on_screen(ui, "before they give you away") and _on_screen(ui, "night on the town") and _on_screen(ui, "by day 20") and _on_screen(ui, "before day 6") and _on_screen(ui, "stop answering") and _on_screen(ui, "can be altered") and _on_screen(ui, "Go to the Helm") and _on_screen(ui, "The Ship map shows") and _on_screen(ui, "Emission Array Receiver") and _on_screen(ui, "more interested in you"), "a new game opens on how to play")
 	ui.look_at("tab", "Officers' Mess")
 	await process_frame
 	check(_on_screen(ui, "Rauth: nothing against them yet") and not _on_screen(ui, ": None"), "the board says it in words")
@@ -1667,7 +1672,7 @@ func station() -> void:
 	ui.game.cargo_cost = {"staples": 40}
 	ui.look_at("tab", "Station")
 	await process_frame
-	check(_on_screen(ui, "Store 2 ") and _on_screen(ui, "Yours as a store: 0 of 12"), "once claimed, goods can be stored")
+	check(_on_screen(ui, "Store 2 ") and _on_screen(ui, "This is your store. It has 0 of 12"), "once claimed, goods can be stored")
 	ui.act({"type": "leave"})
 	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
 	check(not "Station" in ui.tabs() and ui.game.port == "haven", "and left again")

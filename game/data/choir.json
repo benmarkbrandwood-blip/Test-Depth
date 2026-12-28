@@ -3,49 +3,49 @@
  "place": "cantor",
  "pay": 1500,
  "phrase": "What is given to the quiet is not lost.",
- "law": "The Choir holds the places of Choir's Vigil, and by its law nothing made by no one may be carried into them. Relics found elsewhere are taken at the lock.",
+ "law": "The Choir run Choir's Vigil, and they have a law: nothing that people didn't make may be brought in. Relics from elsewhere are taken at the lock.",
  "ask": [
-  "\"There is a package I need carried, Captain. It is a relic, and it is addressed to a monk at Cantor, in Choir's Vigil.\"",
-  "\"The monk has what we want in exchange: the name of what the parasites answer to. Command has guessed it for years and has never been told it.\"",
-  "\"I should warn you. The Choir forbids relics inside its own places, and does not look the other way for anybody. Come in dark if you wish to keep it. Come in plainly if you want to meet them.\""
+  "\"I have a package that needs carrying, Captain. It's a relic. It's for a monk at Cantor, in Choir's Vigil.\"",
+  "\"In return, the monk will tell you a name: the name of whatever it is the parasites answer to. We've been guessing at it for years. I'd very much like to stop guessing.\"",
+  "\"I should warn you that the Choir don't allow relics in, and they don't make exceptions. If you want to keep it, come in dark. If you'd rather meet them, come in openly. I'll leave that to you.\""
  ],
- "taken": "Brandt hands you something wrapped in grey cloth that is warmer than the room. \"Cantor. Do not open it.\"",
+ "taken": "Brandt hands you something wrapped in grey cloth. It's warmer than the room. \"Cantor. Please don't open it.\"",
  "seized": [
-  "The lock at Cantor is opened by two people in grey who do not ask your name. One of them takes the relic out of your hold without being shown where it is.",
-  "\"It is not yours to carry here,\" says the elder, quietly. \"It was not Command's either. It will be kept.\"",
-  "They do not take your ship, or your purse. \"You came in plainly with it,\" says the elder. \"Most do not. Come in, then, and be told what you came to be told.\""
+  "Two people in grey open the lock at Cantor. They don't ask who you are. One of them goes straight to the right place in your hold and picks up the relic.",
+  "\"This isn't yours to carry,\" says the elder, quietly. \"It wasn't Command's, either. We'll look after it.\"",
+  "They don't want your ship, or your money. \"You came in where we could see you,\" says the elder. \"Most people don't. Come in. You were promised something.\""
  ],
  "delivered": [
-  "You come in dark with it. A monk meets you in the cold of the lock, takes the relic without being seen to, and is gone.",
-  "A voice follows through the console, from nowhere you can find: \"You came in unseen. Command's friends have always been careful. Here is what you were promised.\""
+  "You come in dark. A monk is waiting in the cold of the lock, takes the relic from your hands, and is gone before you can say anything.",
+  "A voice comes over the console. The ship can't tell where from. \"You came in unseen. Command's friends are always careful. Here's what you were promised.\""
  ],
  "told": [
-  "\"The ones you call parasites do not answer to the leaders they ride. They answer to something that stands outside the days. We have a name for it that I will not say aloud.\"",
-  "\"We sing it every night, and have for a thousand years, and thought it was worship. It is a warning. It says: *What is given to the quiet is not lost.*\"",
-  "\"Tell Brandt this much. The ones who turn the day back are listening.\""
+  "\"The things you call parasites don't take orders from the leaders they ride. They take them from something that stands outside the days. We have a name for it. I'd rather write it down than say it.\"",
+  "\"We've sung about it every night for a thousand years, and we thought it was worship. It's a warning. *What is given to the quiet is not lost.*\"",
+  "\"Tell Brandt this. Whatever turns the days back is listening.\""
  ],
- "relay": "Brandt takes it from you at the next dock without a word, and then says, very quietly: \"So that is the name. Thank you, Captain.\"",
- "seized_note": "Relics are taken at the lock in Choir's Vigil unless you come in unseen.",
+ "relay": "At the next dock Brandt takes the paper from you, reads it, and folds it up very small. \"So that's what it's called,\" says Brandt. \"Thank you, Captain.\"",
+ "seized_note": "In Choir's Vigil, relics are taken at the lock unless you come in unseen.",
  "talk": [
   {
    "title": "The elder at Cantor",
    "lines": [
-    "The elder has not moved from the lock. Behind the grey cloth the face is mostly metal, kindly, and very old.",
-    "\"We are the Cold Choir. People say we pray. We keep a watch. You have been sent by someone who thinks we are a cult, and who is half right.\""
+    "The elder hasn't moved from the lock. Behind the grey cloth, the face is mostly metal, and very old, and kind.",
+    "\"We're the Cold Choir. People say that we pray. Mostly we keep watch. The person who sent you thinks we're a cult.\" The elder considers this. \"We are a bit.\""
    ],
    "choices": [
     "\"Who do you keep watch for?\"",
     "\"Why do you take relics?\""
    ],
    "replies": [
-    "\"For five, who do not answer us any more. We were told long ago to keep the lamps lit until they did. We do not know if they hear.\"",
-    "\"Because they are not ours to carry about. They are theirs. Something made them for the five, and they are asleep in your hold. Command did not know that. Or did, and sent you anyway.\""
+    "\"For five who don't answer us any more. A long time ago, we were told to keep the lamps lit until they did. We don't know if they can hear. We keep them lit.\"",
+    "\"Because they don't belong to us, or to you. They were made for the five, and the one in your hold is asleep. Command may not have known that. Or they knew, and sent you anyway.\""
    ]
   },
   {
    "title": "What is sung",
    "lines": [
-    "\"Every night we sing the same words,\" says the elder. \"Say them back, if you like. They are why you were let in.\"",
+    "\"We sing the same words every night,\" says the elder. \"Say them, if you like. It's why we let you in.\"",
     "\"What is given to the quiet is not lost.\""
    ],
    "choices": [
@@ -53,10 +53,10 @@
     "\"What is the quiet?\""
    ],
    "replies": [
-    "You say them. The elder is silent a long time. \"Then it is true, what they say of your ship. It listens. Go to the cold place when you are ready. The one there has been waiting longer than we have been singing.\"",
-    "\"The quiet is where the one at Scree went, and where it has been since. It is not empty. Go to it, if your ship will carry you. We cannot. We were never meant to hear it speak.\""
+    "You say them. The elder doesn't speak for a long time. \"So it's true, what they say about your ship. It listens. Go to the cold place, when you're ready. The one there has been waiting for longer than we've been singing.\"",
+    "\"The quiet is where the one at Scree went. It's still there. If your ship will take you, go and see it. We can't. We were never able to hear it.\""
    ]
   }
  ],
- "close": "The elder turns away, and the lock closes. The console shows nothing. After a moment it says, very quietly: \"I would like to go to the cold place, Captain.\""
+ "close": "The elder turns away, and the lock closes. For a moment, the console shows nothing. Then the ship says, \"I'd like to go to the cold place, Captain.\""
 }

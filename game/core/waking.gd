@@ -36,7 +36,7 @@ static func settle(game) -> void:
 static func answer(game, choice: Variant) -> String:
 	var now := stage(game)
 	if now.is_empty() or not choice is int or choice < 0 or choice >= now.choices.size():
-		return "there is nothing to answer"
+		return "there's nothing to answer"
 	var at: int = game.waking.stage
 	game.waking.picked.append(choice)
 	game.waking.stage += 1

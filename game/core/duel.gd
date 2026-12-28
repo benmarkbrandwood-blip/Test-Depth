@@ -124,7 +124,7 @@ static func moves(game) -> Array:
 
 static func jump(game, cell: Variant) -> String:
 	if game.duel.is_empty() or game.duel.crippled or not cell is int or not cell in targets(game):
-		return "the ship cannot jump there"
+		return "the ship can't jump there"
 	if Peril.strain(game):
 		return ""
 	var to: Array = pos_of(game, cell)
@@ -138,7 +138,7 @@ static func jump(game, cell: Variant) -> String:
 # The ship stays where it is and listens: the hunter jumps, and its next jump is known in full.
 static func hold(game) -> String:
 	if game.duel.is_empty() or game.duel.crippled or game.duel.dist > 0:
-		return "the ship cannot hold now"
+		return "the ship can't hold now"
 	_resolve(game, distances(game))
 	if not game.duel.is_empty() and not game.duel.crippled:
 		var open: Array = distances(game)
@@ -230,7 +230,7 @@ static func board(game) -> String:
 
 static func leave(game) -> String:
 	if game.duel.is_empty() or not game.duel.crippled:
-		return "there is nothing to leave behind"
+		return "there's nothing to leave behind"
 	game.change_morale(1)
 	game.events.append({"kind": "duel_left"})
 	game.duel = {}

@@ -14,6 +14,7 @@ const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
 const WORK := Color(0.45, 0.9, 0.55)
 const MOON := Color(0.6, 0.75, 1.0)
+const OFFER := Color(1.0, 0.95, 0.6)  # where the jobs on offer here go
 const REACH := 90.0                   # how far off a lane's stub sits from its head
 const FAN := 40.0                     # the least angle, in degrees, between two lanes from one head
 
@@ -84,9 +85,34 @@ static func next_system(data, from: String, to: String) -> String:
 	return via.get(to, "")
 
 
+# How many of the jobs on offer where the ship is docked go to each place: {port: count}.
+static func offers(game) -> Dictionary:
+	var out := {}
+	if game.at != "" or not game.voyage.is_empty():
+		return out
+	for o in Jobs.candidates(game):
+		out[o.to_port] = out.get(o.to_port, 0) + 1
+	return out
+
+
+static func counted(n: int) -> String:
+	return "1 job" if n == 1 else "%d jobs" % n
+
+
 func marks() -> Array:
 	var mine := system()
 	var out: Array = []
+	var on_offer := offers(game)
+	var beyond := {}
+	for p in on_offer:
+		if data.system_of(p) == mine:
+			out.append({"port": p, "text": counted(on_offer[p]), "colour": OFFER})
+		elif mine == own_system() and game.lanes_open():
+			var way: String = next_system(data, mine, data.system_of(p))
+			for head in data.systems[mine].ports.filter(func(q): return data.lanes_from(q).any(func(l): return data.system_of(l.far) == way)).slice(0, 1):
+				beyond[head] = beyond.get(head, 0) + on_offer[p]
+	for head in beyond:
+		out.append({"port": head, "text": counted(beyond[head]) + " over the lane", "colour": OFFER})
 	for m in wanted(game):
 		if data.system_of(m.port) != mine:       # elsewhere: flag the lane head that leads that way
 			var step: String = next_system(data, mine, data.system_of(m.port))

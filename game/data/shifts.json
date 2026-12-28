@@ -1,39 +1,39 @@
 {
  "hint_percent": 45,
  "hints": {
-  "ration": "The stores are drawing down faster than the meal count explains.",
-  "lights": "A bunk light has burned all night, more than once.",
-  "cleaning": "A room has gone uncleaned for longer than the roster allows.",
-  "upkeep": "A maintenance round was signed off and nobody remembers doing it.",
-  "quarrel": "Two of the crew have stopped sharing a table."
+  "ration": "The stores are going down faster than they should be, for the meals we've had.",
+  "lights": "There's a bunk light that's been on all night. It isn't the first time.",
+  "cleaning": "One of the rooms hasn't been cleaned when it should have been.",
+  "upkeep": "Someone's signed off a maintenance round, and nobody remembers them doing it.",
+  "quarrel": "Two of the crew have stopped sitting at the same table."
  },
  "morale": {
   "high": [
-   "Spirits are good. The watch is easy.",
-   "The watch is cheerful. Someone is whistling in the mess.",
-   "Good humour all round. The galley even has some left over.",
-   "The crew are easy with one another tonight.",
-   "A calm watch, and a contented ship.",
+   "Everyone's in good spirits. It was an easy watch.",
+   "Cheerful lot tonight. Somebody's whistling in the mess.",
+   "Good humour all round. There are even leftovers.",
+   "They're getting on well tonight. I left them to it.",
+   "A calm watch, and a happy ship.",
    "People are sleeping well, and it shows."
   ],
   "middle": [
-   "A quiet watch. Nobody is complaining.",
-   "Nothing out of place. The ship hums along.",
+   "Quiet watch. Nobody's complaining.",
+   "Nothing out of place. She's humming along.",
    "An ordinary watch. A few grumbles, nothing more.",
-   "The watch passes without incident.",
-   "Everyone is where they should be, doing what they should.",
-   "A plain, steady watch."
+   "Nothing happened, Captain. I checked.",
+   "Everyone's where they should be, doing more or less what they should.",
+   "A steady watch. I've had worse."
   ],
   "low": [
-   "Tempers are short below decks. It is not a happy ship.",
-   "The watch is sullen. People speak only when they must.",
-   "The mess was quiet at supper, and not the good kind of quiet.",
-   "Short words and long faces. The ship needs a lift.",
-   "Somebody slammed a hatch tonight. Nobody would say who.",
-   "The crew are tired and it shows. They want something to look forward to."
+   "Tempers are short. It's not a happy ship at the moment.",
+   "Nobody's talking unless they have to.",
+   "It was quiet at supper, and not the good kind of quiet.",
+   "A lot of long faces, Captain. They could do with a lift.",
+   "Somebody slammed a hatch tonight. Nobody would tell me who.",
+   "They're tired, and it shows. They need something to look forward to."
   ]
  },
- "thin": "The strongbox is thin. The next payday will pinch.",
+ "thin": "We're nearly out of money. The next payday's going to hurt.",
  "clear": "Nothing else to report.",
  "head": "%s, on watch: \"%s\"",
  "title": "Shift report"

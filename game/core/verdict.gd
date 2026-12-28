@@ -20,7 +20,7 @@ static func accusable(game) -> Array:
 
 static func accuse(game, person: Variant) -> String:
 	if not person in accusable(game):
-		return "you cannot make that charge stick"
+		return "you can't make that charge stick"
 	game.accused.append(person)
 	game.held = {"person": person, "level": Strength.level(game.notes, person)}
 	game.events.append({"kind": "accused", "person": person, "brig": game.pods.has("brig")})
@@ -50,7 +50,7 @@ static func name_spy(game, person: Variant) -> String:
 
 static func name_none(game) -> String:
 	if not asking(game):
-		return "there is nothing to answer"
+		return "there's nothing to answer"
 	game.verdict = "told"
 	game.events.append({"kind": "named_no_one"})
 	return ""

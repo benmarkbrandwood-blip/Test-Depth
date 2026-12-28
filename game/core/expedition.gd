@@ -79,7 +79,7 @@ static func tier(data, id: String) -> String:
 static func why_not_survey(game) -> String:
 	var kind := kind_of(game)
 	if kind == "":
-		return "there is nothing to explore here"
+		return "there's nothing to explore here"
 	if not game.expedition.is_empty():
 		return "the landing party is already out"
 	if Market.space(game) < 1:
@@ -126,7 +126,7 @@ static func survey(game) -> String:
 static func take(game, index: Variant) -> String:
 	var out: Dictionary = game.expedition
 	if out.is_empty() or not index is int or index < 0 or index >= out.finds.size() or out.left < 1 or Market.space(game) < 1:
-		return "that cannot be taken now"
+		return "that can't be taken now"
 	var id: String = out.finds[index]
 	out.finds.remove_at(index)
 	out.left -= 1
@@ -159,7 +159,7 @@ static func why_not_test(game) -> String:
 	if not game.expedition.is_empty():
 		return "the landing party is still out"
 	if testable(game).is_empty():
-		return "there is nothing raw to test, or no lab to test it in"
+		return "there's nothing raw to test, or no lab to test it in"
 	return ""
 
 
@@ -206,7 +206,7 @@ static func scrap_here(game, id: String) -> bool:
 # Throws every crate of one find overboard; nothing is paid, and the hold is freed.
 static func discard(game, id: Variant) -> String:
 	if not id is String or not game.finds.has(id) or not game.expedition.is_empty():
-		return "there is nothing of that to throw out now"
+		return "there's nothing of that to throw out now"
 	var n: int = game.finds[id].raw + game.finds[id].tested
 	game.finds.erase(id)
 	game.events.append({"kind": "discarded_finds", "item": id, "crates": n})
@@ -293,7 +293,7 @@ static func can_salvage(game) -> bool:
 
 static func salvage(game) -> String:
 	if not can_salvage(game):
-		return "there is nothing to bring aboard"
+		return "there's nothing to bring aboard"
 	game.pods.append("lab")
 	game.lab_deal["salvaged"] = true
 	game.visit.erase("wreck")

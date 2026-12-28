@@ -149,7 +149,7 @@ static func holds(game, id: String) -> bool:
 
 static func tell(game, id: Variant) -> String:
 	if not id is String or not id in untold(game):
-		return "there is nothing new to tell of them"
+		return "there's nothing new to tell of them"
 	var held := holds(game, id)
 	var kinds: Array = []
 	for f in game.dossier.seen:

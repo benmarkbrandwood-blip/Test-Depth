@@ -129,7 +129,7 @@ static func look(game, action: Dictionary) -> String:
 		if action.person in game.gone:
 			return "they are no longer aboard"
 		if type.begins_with("ask_") and game.trust[action.person] <= 0:
-			return "they will not speak to you"
+			return "they won't speak to you"
 		note.person = action.person
 	if type == "ask_about":
 		if not action.get("who") in game.case.crew or action.who == action.person:
@@ -146,7 +146,7 @@ static func look(game, action: Dictionary) -> String:
 		elif type == "read_record":
 			rooms = rules.logged_rooms
 		if not action.get("room") in rooms:
-			return "there is nothing of that kind there"
+			return "there's nothing of that kind there"
 		note.room = action.room
 	if type == "read_ship":
 		if not action.get("record") in rules.ship_records:

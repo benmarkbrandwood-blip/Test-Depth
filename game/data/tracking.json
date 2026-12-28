@@ -7,7 +7,7 @@
   {
    "id": "lantern_jenny",
    "ship": "Second Harvest",
-   "why": "a grower wants to know who is buying its seed",
+   "why": "a grower wants to know who's been buying up the seed",
    "from": "greenreach",
    "stops": [
     "haven",
@@ -21,7 +21,7 @@
   {
    "id": "ledger",
    "ship": "Fair Measure",
-   "why": "a partner suspects the other of running a private trade",
+   "why": "one business partner thinks the other is trading on the side",
    "from": "haven",
    "stops": [
     "rafe",
@@ -35,7 +35,7 @@
   {
    "id": "slagrunner",
    "ship": "Long Shift",
-   "why": "the foundry thinks its ore is being sold twice",
+   "why": "the foundry thinks somebody is selling its ore twice",
    "from": "kilnholm",
    "stops": [
     "rafe",
@@ -49,7 +49,7 @@
   {
    "id": "quietman",
    "ship": "Mild Weather",
-   "why": "someone is carrying messages for people who will not be named",
+   "why": "someone is carrying messages, and won't say who for",
    "from": "rafe",
    "stops": [
     "haven",
@@ -63,7 +63,7 @@
   {
    "id": "grey_tern",
    "ship": "Grey Margin",
-   "why": "a yard wants to know where its missing fittings go",
+   "why": "a shipyard's fittings keep going missing, and it wants to know where",
    "from": "respite",
    "stops": [
     "tarn",
@@ -77,7 +77,7 @@
   {
    "id": "tallow",
    "ship": "Tallow Light",
-   "why": "a factor is being undercut and wants to know by whom",
+   "why": "a trader is being undercut and wants to know who's doing it",
    "from": "tarn",
    "stops": [
     "skimmer",
@@ -91,7 +91,7 @@
   {
    "id": "toll",
    "ship": "Open Hand",
-   "why": "the gate is losing fees to somebody who slips by",
+   "why": "somebody keeps slipping past the gate without paying",
    "from": "tally",
    "stops": [
     "pennant",
@@ -105,7 +105,7 @@
   {
    "id": "oxide",
    "ship": "Deep Credit",
-   "why": "miners think their owner is meeting a rival",
+   "why": "the miners think their boss is meeting a rival",
    "from": "tinker",
    "stops": [
     "citadel",
@@ -119,7 +119,7 @@
   {
    "id": "relief",
    "ship": "Kind Offices",
-   "why": "relief cargo is arriving light",
+   "why": "relief cargo keeps arriving with less in it than it should have",
    "from": "harrow",
    "stops": [
     "sill",
@@ -133,7 +133,7 @@
   {
    "id": "hush",
    "ship": "No Remarks",
-   "why": "a listening post has lost a ship it paid for",
+   "why": "a listening post paid for a ship and has lost sight of it",
    "from": "pall",
    "stops": [
     "ember",
@@ -147,7 +147,7 @@
   {
    "id": "rigg",
    "ship": "Plain Dealing",
-   "why": "a platform boss wants a deserter's new friends named",
+   "why": "a platform boss wants to know who a deserter has made friends with",
    "from": "rigg",
    "stops": [
     "hollow",
@@ -161,7 +161,7 @@
   {
    "id": "brine",
    "ship": "Soft Answer",
-   "why": "a family wants to know where its heir is being taken",
+   "why": "a family wants to know where their heir is being taken",
    "from": "buoy",
    "stops": [
     "spindrift",
@@ -175,7 +175,7 @@
   {
    "id": "envoy",
    "ship": "Clear Title",
-   "why": "an envoy believes they are being followed, and wants the follower followed",
+   "why": "an envoy thinks they're being followed, and wants the follower followed",
    "from": "envoy",
    "stops": [
     "crossing",
@@ -189,7 +189,7 @@
   {
    "id": "fringe",
    "ship": "Widow's Share",
-   "why": "a skipper swears this one scouts for raiders",
+   "why": "a skipper swears this one is a scout for raiders",
    "from": "skerry",
    "stops": [
     "gutter",
@@ -203,7 +203,7 @@
   {
    "id": "choir",
    "ship": "Evensong",
-   "why": "the monks' alms ship keeps odd hours",
+   "why": "the monks' charity ship keeps some very odd hours",
    "from": "antiphon",
    "stops": [
     "verger",
@@ -217,7 +217,7 @@
   {
    "id": "gaslight",
    "ship": "Lucky Seventh",
-   "why": "a house wants to know where its debtors gather",
+   "why": "a casino wants to know where the people who owe it money go",
    "from": "gaslight",
    "stops": [
     "beacon",

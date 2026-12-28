@@ -4,7 +4,11 @@
  "test_days": 2,
  "survey_finds": 4,
  "picks_max": 3,
- "scrap": {"raw": 30, "tested": 55, "who": "A dock hand"},
+ "scrap": {
+  "raw": 30,
+  "tested": 55,
+  "who": "A dock hand"
+ },
  "buyer_cap": 6,
  "deal": {
   "visits": 3,
@@ -54,7 +58,7 @@
    ],
    "pod": "lab",
    "noun": "alien relic",
-   "ground": "Something not made by people lies here, if the talk was true.",
+   "ground": "If the story's true, there's something here that people didn't make.",
    "richness": {
     "reliquary": 45,
     "hulk": 25
@@ -63,35 +67,35 @@
     {
      "id": "shardglass",
      "name": "Shardglass",
-     "text": "a splinter of black glass that stays warm",
+     "text": "a splinter of black glass that never goes cold",
      "value": 90,
      "danger": 0
     },
     {
      "id": "knotwire",
      "name": "Knotwire",
-     "text": "a coil of metal that will not stay straight",
+     "text": "a coil of metal that won't stay straight",
      "value": 140,
      "danger": 0
     },
     {
      "id": "tallystone",
      "name": "Tally stone",
-     "text": "a smooth stone marked in rows",
+     "text": "a smooth stone with rows of marks on it",
      "value": 200,
      "danger": 1
     },
     {
      "id": "lampseed",
      "name": "Lamp seed",
-     "text": "a bead that lights when held",
+     "text": "a bead that lights up when you hold it",
      "value": 290,
      "danger": 1
     },
     {
      "id": "quietengine",
      "name": "Quiet engine",
-     "text": "a fist-sized machine that hums without power",
+     "text": "a machine the size of your fist, humming, with nothing to power it",
      "value": 420,
      "danger": 2
     }
@@ -130,7 +134,7 @@
   },
   "botanical": {
    "site": "garden world",
-   "ground": "Nobody farms this world; whatever grows here is free to take.",
+   "ground": "Nobody farms this world. Whatever grows here is yours if you can find it.",
    "pod": "lab",
    "noun": "plant sample",
    "richness": {
@@ -186,14 +190,14 @@
     {
      "id": "bloodvine",
      "name": "Bloodvine",
-     "text": "a red climbing vine, sticky to the touch",
+     "text": "a red climbing vine that sticks to your gloves",
      "value": 180,
      "danger": 2
     },
     {
      "id": "stillbloom",
      "name": "Stillbloom",
-     "text": "a single pale flower that never moves, even in wind",
+     "text": "a single pale flower that never moves, even in the wind",
      "value": 270,
      "danger": 1
     }
@@ -316,7 +320,7 @@
      "glimmer"
     ]
    ],
-   "wild_ground": "Away from the people here, things grow that nobody tends and nobody claims.",
+   "wild_ground": "There are things growing out here, away from the farms, that nobody planted and nobody owns.",
    "rest_days": 60,
    "season_days": 90,
    "glut_percent": 60

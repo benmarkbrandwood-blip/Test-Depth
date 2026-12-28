@@ -204,7 +204,7 @@ static func can_chime(game) -> bool:
 
 static func answer(game, choice: Variant) -> String:
 	if not talking(game) or not choice is int or choice < -1 or choice >= stage(game).choices.size():
-		return "there is nothing to answer"
+		return "there's nothing to answer"
 	var at: int = game.moons.talk.stage
 	if choice == stage(game).right:
 		game.moons.talk.stage += 1

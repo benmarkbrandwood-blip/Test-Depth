@@ -72,7 +72,7 @@ static func strike(game) -> String:
 
 static func study(game) -> String:
 	if not active(game) or state(game).bad <= 0 or state(game).studied >= game.data.storylets.decks.study_max:
-		return "there is nothing more to study"
+		return "there's nothing more to study"
 	var d: Dictionary = state(game)
 	d.studied += 1
 	game.lay_up(1)

@@ -62,7 +62,7 @@ static func price(game) -> int:
 
 static func bring(game, who: Variant) -> String:
 	if not (can_drink(game) or mustering(game)) or not who is String or not who in companions(game):
-		return "they cannot come"
+		return "they can't come"
 	var with: Dictionary = game.visit.get("with", {}).duplicate()
 	if who in with:
 		with.erase(who)

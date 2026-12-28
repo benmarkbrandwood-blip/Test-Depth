@@ -45,6 +45,12 @@ func business() -> Dictionary:
 		if not out.has(id):
 			out[id] = []
 		out[id].append(m)
+	var on_offer: Dictionary = MapView.offers(game)
+	var sums := {}
+	for p in on_offer:
+		sums[data.system_of(p)] = sums.get(data.system_of(p), 0) + on_offer[p]
+	for id in sums:              # first, so that a system with much business still shows it
+		out[id] = [{"text": MapView.counted(sums[id]), "colour": MapView.OFFER}] + out.get(id, [])
 	return out
 
 
@@ -62,7 +68,7 @@ func _draw() -> void:
 		draw_circle(at, 11.0, Color.GOLD if id == own_system() else Color.GRAY)
 		draw_string(font, at + Vector2(-60, 27), data.systems[id].name, HORIZONTAL_ALIGNMENT_CENTER, 120, 14)
 		var row := 0
-		for m in wanted.get(id, []).slice(0, 3):
+		for m in wanted.get(id, []).slice(0, 4):
 			var mark: Vector2 = at + Vector2(15, -10 + row * 14)
 			draw_circle(mark, 4.0, m.colour)
 			draw_string(font, mark + Vector2(7, 4), m.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, m.colour)

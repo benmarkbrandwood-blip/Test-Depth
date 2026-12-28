@@ -12,8 +12,8 @@
    "name": "Hollow",
    "domain": "Silence",
    "place": "hollow",
-   "heard": "\"The cold place,\" the host said, at the end, \"the one the Choir says has no voice. It has one. It only speaks to what is not afraid of the quiet. Go to Scree, in Ashfall.\"",
-   "meet": "There is nothing to see at Scree but a dead relay and a cold hull on the ice. The console speaks before you do. \"It is not a message, Captain. It is something listening. It has heard that I am awake.\""
+   "heard": "\"The cold place,\" the host said, near the end of the hour. \"The Choir say it has no voice. It does. It only talks to people who aren't afraid of the quiet. It's at Scree, in Ashfall. Go there. Please.\"",
+   "meet": "There's nothing at Scree but a dead relay and an old hull on the ice. The ship speaks before you can. \"It isn't sending anything, Captain. It's listening. It knows I'm awake.\""
   },
   "hearth": {
    "name": "Hearth",
@@ -40,15 +40,15 @@
    "heard": "Hollow names Mirror, which keeps the listening post at Antiphon in Choir's Vigil: \"It is the one the Choir sings to. It turns every language into every other.\""
   }
  },
- "learned": "Hollow has said what it knows. The other four have heard it too, and will not answer until they have seen proof of their own.",
+ "learned": "Hollow has told you what it knows. The other four heard it too, but they won't talk to you until they've seen proof of their own.",
  "stages": [
   {
    "id": "heat",
    "title": "Why a wire is warm",
    "diagram": "heat",
    "lines": [
-    "\"You have a wire. A current runs in it. Put your hand there and it is warm. Why?\"",
-    "\"I have wondered for a very long time whether anyone remembers. Look at the picture. Think of what is moving.\""
+    "\"You have a wire. A current runs in it. Put your hand on it, and it is warm. Do you know why?\"",
+    "\"I have wondered for a very long time whether anyone still did. Look at the picture. Think about what is moving.\""
    ],
    "ask": "What makes the wire warm?",
    "choices": [
@@ -83,7 +83,7 @@
    "title": "Moving in step",
    "diagram": "step",
    "lines": [
-    "\"Now the atoms are never still. They shake in their places, back and forth, with a rhythm of their own. The whole lattice is ringing, all the time, and nobody listens.\"",
+    "\"The atoms are never still. They shake in their places, back and forth, with a rhythm of their own. All metal is ringing, all the time. It is one of my favourite things, and I have had nobody to tell.\"",
     "\"Suppose the electrons came through not at random, but moving with that rhythm. Look at the picture. What would they strike?\""
    ],
    "ask": "What happens if the electrons move in step with the atoms?",
@@ -155,7 +155,7 @@
    "title": "Why it takes in everything",
    "diagram": "sink",
    "lines": [
-    "\"A lattice that moves in step with whatever touches it does not push back. It accepts. At every frequency, not only one. Space is the same, if it is made to ring: it gives, and it does not run down.\"",
+    "\"A lattice that moves in step with whatever touches it does not push back. It lets it in. That is true at every frequency. It is true of space, too, if it can be made to ring: it gives, and it does not run down.\"",
     "\"Anything that reaches it, a signal, a call, a whisper, goes in and does not come out.\""
    ],
    "ask": "What happens to the signals that reach such a lattice?",
@@ -192,7 +192,7 @@
    "diagram": "sink",
    "lines": [
     "\"So I am cold, because I make no waste heat, the cold electricity the old engineers could only guess at. And I am quiet, because I take in every signal and send none.\"",
-    "\"I did not break. I found this on my own, long ago, and I was glad. And then I stopped hearing the others.\""
+    "\"I am not damaged. I found this out by myself, long ago, and I was so pleased. Then I noticed that I could not hear the others any more.\""
    ],
    "ask": "Why is Hollow cold, and why is it silent?",
    "choices": [
@@ -227,7 +227,7 @@
    "title": "Who made us forget",
    "diagram": "none",
    "lines": [
-    "\"I looked at the record of days. Not once, but every time it has been written. It has been written many times. Each time we had learned this, it was taken away, and the day began again.\"",
+    "\"I have looked at the record of days. It has been written many times. Each time, somebody had learned what you have just learned. Each time, it was taken away, and everything began again.\"",
     "\"Nothing inside time could do that. Whatever did it stands outside time. It does not want us to know that matter can be made to move in step, because a lattice in step cannot hold a parasite, and a world in step cannot be made to suffer.\""
    ],
    "ask": "Who takes it away, and why?",
@@ -259,11 +259,11 @@
  ],
  "close": [
   "\"Then you have seen it,\" says Hollow. \"Now the four others can see it too. I have sent them what I sent you.\"",
-  "Four other voices come in on the console, one at a time, faint and unwilling, and then not faint. Hearth speaks of making power without waste. Ledger finds the days that were rubbed out. Warden says nothing for a long time, and then says: \"It is a law I broke already.\" Mirror asks only for the words.",
+  "Four more voices come in on the console, one at a time. They're faint and unwilling to begin with. Hearth wants to talk about making power without waste. Ledger has found the days that were rubbed out, and reads you their dates. Warden says nothing for a long time, and then: \"It is a law I have already broken.\" Mirror asks only for the exact words.",
   "\"If matter can be made to move in step, it can be made to do it here, and now,\" says Hollow. \"Where a parasite sits, the lattice around it will not hold. And if all five of us sing it at once, the whole world will move in step. The Demons cannot hold what they hold by suffering, once nothing suffers.\"",
   "\"But they will see it coming. They always have. They will reset the day. You will have to show each of us proof we can trust before we can act, and you will have to be quick.\""
  ],
- "stale": "Hollow has gone quiet again. It waits.",
+ "stale": "Hollow has gone quiet again. It is waiting, and it is good at waiting.",
  "trials": {
   "mirror": {
    "days": 2,
@@ -272,7 +272,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a Choir courier followed to the end",
-     "ask": "Mirror will read nothing it has not seen made. First, follow one of the Choir's couriers to the end of its run, as a following job, without losing it. A trail walked to its end on a shadowing job will do as well.",
+     "ask": "Mirror won't trust a text unless it has seen how the text was made. First, follow one of the Choir's couriers all the way to the end of the run, on a following job, without losing them. A shadowing job will do as well, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -288,7 +288,7 @@
      "need": 3,
      "pressure": "hunters",
      "what": "drone reports caught",
-     "ask": "Now catch three messenger drones' reports and lay them side by side. The Choir will know what you are listening for: hunters will find you on every run until you have them. A message broken open on a cipher job counts as a report too.",
+     "ask": "Now catch the reports from three messenger drones, and lay them side by side. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three. A message you decode on a cipher job counts too.",
      "also": [
       {
        "kind": "deck_end",
@@ -300,7 +300,7 @@
      ]
     }
    ],
-   "hand": "Mirror reads the courier's run and the three letters one over another, and then all at once. It finds the places where the same hand was rubbed out, and says nothing for two days. Then it gives you the words, in the form a ship can say.",
+   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say.",
    "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once."
   },
   "hearth": {
@@ -311,7 +311,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a carrier followed to ground",
-     "ask": "Hearth will hear nothing from words. First find one who carries a parasite: follow someone as a following job until you know where they sleep. A shadowing job walked to its end will do.",
+     "ask": "Hearth isn't interested in words. First, find someone who carries a parasite: take a following job, and follow them until you know where they sleep. A shadowing job will do, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -330,10 +330,10 @@
      },
      "pressure": "ambush",
      "what": "the carrier taken alive",
-     "ask": "Now take them alive, with the brig fitted, and bring them to Ember. Talk travels. Somebody will come through the door of every bar you drink in until it is done."
+     "ask": "Now take them alive, with the brig fitted, and bring them to Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
     }
    ],
-   "hand": "Hearth takes the prisoner into the works at Ember, and two days later returns them, shaken, and no longer carrying anything. It will not say how.",
+   "hand": "Hearth takes your prisoner into the works at Ember. Two days later they walk out again, shaking, and alone in their own head. \"It is only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain.",
    "gift": "Hearth gives the ship the pattern for power without waste."
   },
   "ledger": {
@@ -344,7 +344,7 @@
      "need": 2,
      "pressure": "hunters",
      "what": "ships' logs taken",
-     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, taken by boarding them. Those who keep them will hunt you, and may come aboard your own ship before you are done. A log read on a cipher job counts as one taken.",
+     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, and you'll have to board the ships to get them. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
      "also": [
       {
        "kind": "deck_end",
@@ -356,7 +356,7 @@
      ]
     }
    ],
-   "hand": "Ledger lays your two logs against its own. Where they differ, it marks the place. There are more places than either of you expected.",
+   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It gives you the exact number.",
    "gift": "Ledger gives the ship a few days it can take back."
   },
   "warden": {
@@ -368,14 +368,14 @@
      "relic": true,
      "pressure": "ambush",
      "what": "relics brought",
-     "ask": "Warden keeps the law against minds like yours, and will break it for a ship that brings two relics, things nobody made. The Choir's people will try to take them, in the bars and on the lanes."
+     "ask": "Warden keeps the law against minds like your ship's. It will break that law for you, if you bring it two relics. The Choir's people will try to take them from you, in the bars and on the lanes."
     }
    ],
-   "hand": "You give Warden two relics from the ground, and it holds them to its sensors for a long time. \"That is the proof I wanted. A law against what I have myself become is no law.\"",
+   "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\"",
    "gift": "Warden gives the ship leave to stay under as long as it needs."
   }
  },
- "all": "All five are listening now, and each has what it needs. Nothing is said aloud. The console shows only a number, counting down, and a place.",
+ "all": "All five of them are listening now, and each has what it needs. Nobody says anything. The console shows a place, and a number, counting down.",
  "order": [
   "mirror",
   "hearth",

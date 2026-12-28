@@ -81,7 +81,7 @@ static func can_release(game) -> bool:
 # The dive is started by the caller (Dive.start); this pays, and marks the dive as a hold.
 static func open(game) -> String:
 	if not can_release(game):
-		return "the window cannot be held here"
+		return "the window can't be held here"
 	game.cash -= game.data.chord.cost
 	game.events.append({"kind": "chord_open", "world": game.port})
 	return ""

@@ -8,68 +8,68 @@
  "kinds": [
   {
    "id": "ration",
-   "report": "%s has been taking more than their ration, and the others have noticed.",
-   "gentle": "You mention that the stores are counted for everyone. %s nods, and the extra helpings stop.",
-   "firm": "You tell %s plainly that the ration is the ration. It is not argued.",
-   "fail_gentle": "%s smiles and says nothing will change. It does not.",
-   "fail_firm": "%s takes it badly, and there is a silence at the next meal.",
-   "found": "The galley count shows %s has been drawing more than their ration for days."
+   "report": "%s has been helping themselves to extra rations, and the others have noticed.",
+   "gentle": "You mention that the stores have to last all of you. %s goes a bit pink. The extra helpings stop.",
+   "firm": "You tell %s that a ration's a ration. There's no argument.",
+   "fail_gentle": "%s smiles, and says it won't happen again. It happens again at supper.",
+   "fail_firm": "%s takes it badly, and nobody says much at the next meal.",
+   "found": "The galley count shows that %s has been taking more than their share for days."
   },
   {
    "id": "lights",
-   "report": "%s keeps the bunk lights on through the night, and the rest of the room cannot sleep.",
-   "gentle": "You ask %s, quietly, to use a hand lamp. They do.",
-   "firm": "You order %s to put the lights out. They are out that night.",
-   "fail_gentle": "%s says they will try. The lights stay on.",
-   "fail_firm": "%s obeys for an hour, then the lights come back on, and the bunk room is angrier than before.",
-   "found": "The bunk room log shows %s's lights burning all night, again and again."
+   "report": "%s keeps the lights on in the bunk room all night, and nobody else can sleep.",
+   "gentle": "You ask %s, quietly, if they'd mind using a hand lamp. They don't mind at all. They just hadn't thought.",
+   "firm": "You order %s to put the lights out. They're out that night.",
+   "fail_gentle": "%s says they'll try. The lights stay on.",
+   "fail_firm": "%s puts them out for an hour. Then they come back on, and now everyone in the bunk room is awake and angry.",
+   "found": "According to the bunk room log, %s's lights have been on all night, night after night."
   },
   {
    "id": "cleaning",
-   "report": "%s has let their share of the cleaning slide, and the room they keep has begun to smell.",
-   "gentle": "You offer to go over the rota with %s. By morning the room is scrubbed.",
-   "firm": "You read %s the cleaning rota. They scrub the room that watch.",
-   "fail_gentle": "%s agrees, and does nothing.",
-   "fail_firm": "%s does it badly, on purpose, and everyone sees.",
-   "found": "The cleaning rota is blank beside %s's name, and the room shows it."
+   "report": "%s hasn't been doing their share of the cleaning, and you can tell which room is theirs by the smell.",
+   "gentle": "You offer to go through the rota with %s. By morning the room's been scrubbed.",
+   "firm": "You read the cleaning rota aloud to %s. The room's clean by the end of the watch.",
+   "fail_gentle": "%s agrees with every word, and does nothing.",
+   "fail_firm": "%s does it badly, on purpose, where everyone can see.",
+   "found": "There's nothing beside %s's name on the cleaning rota. Then you see the room."
   },
   {
    "id": "upkeep",
-   "report": "%s has been skipping the maintenance rounds, and small faults are piling up.",
-   "gentle": "You walk the rounds once with %s. After that they keep them.",
-   "firm": "You tell %s the rounds are not optional. The log fills in again.",
-   "fail_gentle": "%s says the rounds are pointless. The log stays empty.",
-   "fail_firm": "%s keeps the rounds to the letter and no further, and the crew can feel it.",
-   "found": "The maintenance log has no entries from %s for days."
+   "report": "%s has been skipping the maintenance rounds, and the small faults are adding up.",
+   "gentle": "You walk the rounds with %s once, and talk about other things. After that, they keep them up.",
+   "firm": "You tell %s that the rounds aren't optional. The log starts to fill up again.",
+   "fail_gentle": "%s says the rounds are a waste of time. The log stays empty.",
+   "fail_firm": "%s does exactly what the rounds require and not one thing more, and makes sure everyone knows it.",
+   "found": "%s hasn't put anything in the maintenance log for days."
   },
   {
    "id": "quarrel",
    "pair": true,
    "report": "%s and %s have fallen out, and the rest of the crew are taking sides.",
-   "found": "The door log and the mess tables say it plainly: %s and %s are keeping apart, and not by chance.",
-   "gentle": "You talk quietly with %s about %s. Some of the heat goes out of it, and they are civil again.",
-   "firm": "You tell %s that the quarrel with %s ends today. It does, on the surface.",
-   "fail_gentle": "%s listens, and then says the trouble with %s is not going anywhere.",
+   "found": "You can see it in the door log, and at the mess tables: %s and %s have been going out of their way not to meet.",
+   "gentle": "You talk to %s about %s, and mostly you listen. It helps. They're civil to each other again.",
+   "firm": "You tell %s that the quarrel with %s stops today. It does, at least where you can see it.",
+   "fail_gentle": "%s hears you out. \"That's kind of you, Captain,\" they say. \"But you don't have to share a table with %s.\"",
    "fail_firm": "%s hears you out, and is colder to %s than before.",
-   "together": "You sit %s and %s down together. Each says their piece, and by the end the two of them are almost laughing.",
-   "fail_together": "You sit %s and %s down together. It goes nowhere, and they leave by separate doors."
+   "together": "You sit %s and %s down together. They both have their say, and by the end of it they're almost laughing.",
+   "fail_together": "You sit %s and %s down together. It goes nowhere, and they leave by different doors."
   }
  ],
  "texts": {
-  "brought": "Someone comes to the Captain's door of their own accord, before it can grow. ",
-  "festers": "Nothing has been done about %s, and the ship feels it. Morale falls.",
-  "settled": "The matter with %s is settled. The ship is easier for it.",
-  "calm": "You have a quiet word with %s about nothing in particular. They seem glad of it.",
+  "brought": "Someone comes to your door of their own accord, before it can get any worse. ",
+  "festers": "Nothing's been done about %s, and everyone aboard can feel it. Morale falls.",
+  "settled": "The matter with %s is settled, and the ship's a happier place for it.",
+  "calm": "You stop to talk with %s, about nothing in particular. They seem glad you did.",
   "gentle_label": "Have a quiet word with %s",
   "firm_label": "Take %s to task",
   "calm_label": "Have a friendly word with %s, to keep things easy",
   "fail_trust": "%s will remember it.",
-  "festers_pair": "Nothing has been done about the quarrel between %s and %s, and the ship feels it. Morale falls.",
-  "unease": "The ship is ill at ease, and no one will say why. Morale falls.",
+  "festers_pair": "Nothing's been done about the quarrel between %s and %s, and everyone aboard can feel it. Morale falls.",
+  "unease": "Something's bothering the crew, and nobody will tell you what. Morale falls.",
   "together_label": "Sit %s and %s down together",
   "check_label": "Look over %s's room and records",
-  "clear": "You look over %s's room and records. Nothing is amiss.",
-  "already": "You have looked at the records today. Leave it until tomorrow."
+  "clear": "You look over %s's room and records. Everything's as it should be.",
+  "already": "You've looked at the records once today. Leave it until tomorrow."
  },
  "come_percent": 30,
  "notice_days": 2,

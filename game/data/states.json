@@ -2,7 +2,7 @@
  {
   "id": "famine",
   "name": "Famine",
-  "headline": "Famine in %s. Food and water fetch high prices.",
+  "headline": "There's a famine in %s. Food and water are selling for high prices.",
   "days_low": 14,
   "days_high": 30,
   "cooldown": 30,
@@ -16,7 +16,7 @@
  {
   "id": "strike",
   "name": "Strike",
-  "headline": "The yards of %s are on strike. Alloys and parts are short.",
+  "headline": "The shipyards of %s are on strike. Alloys and parts are hard to get.",
   "days_low": 10,
   "days_high": 20,
   "cooldown": 30,
@@ -29,7 +29,7 @@
  {
   "id": "plague",
   "name": "Plague",
-  "headline": "Plague in %s. Medicine is wanted badly.",
+  "headline": "There's plague in %s. They need medicine badly.",
   "days_low": 12,
   "days_high": 24,
   "cooldown": 40,
@@ -42,7 +42,7 @@
  {
   "id": "harvest",
   "name": "Harvest",
-  "headline": "A great harvest in %s. Food is cheap.",
+  "headline": "It's been a wonderful harvest in %s. Food is cheap.",
   "days_low": 12,
   "days_high": 20,
   "cooldown": 30,
@@ -55,7 +55,7 @@
  {
   "id": "war_surge",
   "name": "War surge",
-  "headline": "%s is arming. Coolant, electronics and parts are dear.",
+  "headline": "%s is getting ready for war. Coolant, electronics and parts are expensive.",
   "days_low": 14,
   "days_high": 28,
   "cooldown": 30,
@@ -70,7 +70,7 @@
  {
   "id": "blockade",
   "name": "Blockade",
-  "headline": "%s is blockaded: no ship may use its lanes, and prices inside climb.",
+  "headline": "%s is under blockade. No ship may use its lanes, and prices inside are climbing.",
   "days_low": 8,
   "days_high": 16,
   "cooldown": 60,

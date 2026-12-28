@@ -18,10 +18,10 @@
   "pay": 700,
   "crates": 6,
   "decision": {
-   "situation": "Drive parts for Kilnholm. At the dock a buyer offers more for them, now.",
+   "situation": "You reach Kilnholm with the Consortium's drive parts. Before you've finished docking, a buyer comes up and offers you more money for them, in cash, right now.",
    "options": [
     {
-     "text": "Deliver to the Consortium",
+     "text": "Deliver the parts to the Consortium, as agreed",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -35,7 +35,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell to the buyer",
+     "text": "Sell them to the buyer instead",
      "pay": 1000,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -62,10 +62,10 @@
   "pay": 1100,
   "crates": 4,
   "decision": {
-   "situation": "Sealed medicine for the miners; a patrol hails you outside Rafe.",
+   "situation": "You're nearly at Rafe with the medicine when a patrol ship hails you. They'd like to know what's in the hold.",
    "options": [
     {
-     "text": "Dive and wait it out (2 extra days)",
+     "text": "Go under and wait for the patrol to leave",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -79,7 +79,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "text": "Bluff your way past",
      "pay": 1430,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -93,7 +93,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay the patrol 400",
+     "text": "Pay the patrol to forget it saw you",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -131,10 +131,10 @@
   "pay": 800,
   "crates": 2,
   "decision": {
-   "situation": "A drifting shuttle from the farm world. Two survivors; one is a wanted union organiser. The crew dislike the risk of carrying them openly.",
+   "situation": "There are two survivors aboard, and one of them turns out to be a union organiser with a price on their head. They've asked you to land them both quietly. The crew would rather not be caught with a wanted passenger.",
    "options": [
     {
-     "text": "Deliver both, as asked",
+     "text": "Deliver both of them, as you were asked",
      "pay": 800,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -149,7 +149,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hand the organiser to the local authorities for the bounty",
+     "text": "Hand the organiser over for the reward",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -163,7 +163,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Get the organiser off the ship secretly first. On a fail the Guild hears of it",
+     "text": "Get the organiser away quietly first",
      "pay": 1040,
      "roll_needed": 3,
      "fail_cost": 0,
@@ -202,10 +202,10 @@
   "pay": 1150,
   "crates": 0,
   "decision": {
-   "situation": "Copy a Guild seed ledger for the Consortium.",
+   "situation": "You're alone with the Guild's seed ledger, and you don't know for how long. The Consortium would like a copy of all of it.",
    "options": [
     {
-     "text": "Copy everything. On a fail you are caught: no pay",
+     "text": "Copy all of it",
      "pay": 1500,
      "roll_needed": 3,
      "fail_cost": 0,
@@ -222,7 +222,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Copy only the prices",
+     "text": "Copy only the prices, and leave",
      "pay": 450,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -234,7 +234,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Warn the Guild instead: no pay",
+     "text": "Warn the Guild instead",
      "pay": 0,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -261,10 +261,10 @@
   "pay": 1050,
   "crates": 4,
   "decision": {
-   "situation": "Ore that is on no manifest, for a Haven buyer.",
+   "situation": "Haven customs are checking manifests today, and your ore isn't on one.",
    "options": [
     {
-     "text": "Run it through. On a fail it is seized and you are fined 300",
+     "text": "Try to slip it past them",
      "pay": 1500,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -281,7 +281,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Declare it at customs",
+     "text": "Declare it, and take a lower price",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -398,10 +398,10 @@
   "pay": 700,
   "crates": 2,
   "decision": {
-   "situation": "Families from a lost colony, waiting at the camp for a berth. The fortress will take a few under Mandate seal. The camp has more than that.",
+   "situation": "The Mandate has given you sealed permits for a few of the families. When you open the hatch, far more than a few are waiting.",
    "options": [
     {
-     "text": "Carry the sealed families, as the Mandate asks",
+     "text": "Take only the families with permits",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -415,7 +415,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Take more than the seal allows. On a fail the fortress fines you 250 and keeps the cargo",
+     "text": "Take more than you're allowed to",
      "pay": 950,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -431,7 +431,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Bribe the quartermaster 150 to look away from the extras",
+     "text": "Pay the quartermaster to count badly",
      "pay": 950,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -568,10 +568,10 @@
   "pay": 900,
   "crates": 6,
   "decision": {
-   "situation": "Sealed coolant and rig parts from the yard, for the platform's overdue skimmers. The yard seal says: no stops, no sales. The platform foreman says the rigs are closing one by one.",
+   "situation": "The yard told you not to stop and not to sell. But the foreman on Skimmer has rigs shutting down one after another, and you're carrying exactly what he needs. He asks you what it would cost.",
    "options": [
     {
-     "text": "Deliver it sealed, as the yard asks",
+     "text": "Deliver it sealed, as the yard asked",
      "pay": 900,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -585,7 +585,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell the foreman half at his price. On a fail the yard fines you 250",
+     "text": "Sell half of it to the foreman, at his price",
      "pay": 1150,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -601,7 +601,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Break the seal and lend the rigs a day's fuel (1 extra day)",
+     "text": "Break the seal, and lend the rigs a day's coolant",
      "pay": 1000,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -700,10 +700,10 @@
   "pay": 450,
   "crates": 4,
   "decision": {
-   "situation": "Four crates for the customs gate, marked as spares. The packing list says electronics. The gate officer reads every list twice.",
+   "situation": "The list says \"electronics\". The crates say \"spares\". The gate officer has now read the list twice, and is starting again from the top.",
    "options": [
     {
-     "text": "Declare it as it is and pay the duty (100)",
+     "text": "Say what's really in them, and pay the duty",
      "pay": 450,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -717,7 +717,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Let the 'spares' stand. On a fail the gate keeps the cargo and fines you 300",
+     "text": "Stick to \"spares\"",
      "pay": 580,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -731,7 +731,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay the officer 150 to read it once",
+     "text": "Pay the officer to stop reading",
      "pay": 580,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -865,10 +865,10 @@
   "pay": 1100,
   "crates": 2,
   "decision": {
-   "situation": "A sealed ledger from the Combine's capital offices, for a quiet station far out. A clerk presses it into your hands and does not say why it must leave the city on a free ship.",
+   "situation": "The clerk who gave you the ledger wouldn't say why it had to leave the city on a neutral ship. It's sitting on your desk, sealed. You're not the only one who has noticed it.",
    "options": [
     {
-     "text": "Carry it to Rime unopened",
+     "text": "Take it to Rime unopened",
      "pay": 1100,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -882,7 +882,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Copy it first. On a fail the clerk's watchers take the ship's papers and fine you 300",
+     "text": "Make a copy first",
      "pay": 1500,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -898,7 +898,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Let the Syndicates' man on the dock look first, for a fee",
+     "text": "Let the Syndicates' man have a look, for a fee",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1015,10 +1015,10 @@
   "pay": 640,
   "crates": 5,
   "decision": {
-   "situation": "Grain for the relief station, with the quota stamped on every crate. The station queue is longer than the quota, and a trader on the dock is offering twice the price for the same crates.",
+   "situation": "The queue at the relief station is longer than your grain will feed. A trader has been walking along beside you since you docked, offering double for a couple of crates.",
    "options": [
     {
-     "text": "Deliver the full quota to the station",
+     "text": "Deliver all of it to the station",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1032,7 +1032,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell the trader two crates. On a fail the Guild stamps your papers and fines you 200",
+     "text": "Sell the trader two of the crates",
      "pay": 900,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -1164,10 +1164,10 @@
   "pay": 700,
   "crates": 3,
   "decision": {
-   "situation": "Ceramic cases for the listening post. The Deepfolk ask that the ship runs unlit, and the post asks that it arrives on time. Both cannot be had, and the post's people are watching the lane for the ship's heat.",
+   "situation": "The Deepfolk asked you to come in dark. The listening post asked you to come in on time. You can't do both, and the post is already watching the lane for your heat.",
    "options": [
     {
-     "text": "Run unlit and slow (2 extra days)",
+     "text": "Come in dark, and late",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1181,7 +1181,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run on time and warm. On a fail the post turns you away and the Deepfolk think less of you",
+     "text": "Come in on time, and warm",
      "pay": 900,
      "roll_needed": 3,
      "fail_cost": 0,
@@ -1197,7 +1197,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Dive and drift in. The cases are fine; the crew grumble",
+     "text": "Go under and drift in. The crew will complain",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1313,10 +1313,10 @@
   "pay": 430,
   "crates": 6,
   "decision": {
-   "situation": "The pickers on Dune are out on strike. The platform at Rigg needs its parts and its water. The clan on the dock says no ship moves a crate until the strike ends; the platform says they will pay double.",
+   "situation": "The pickers on Dune are on strike, and the clan has asked every ship to stay put until it's settled. The platform at Rigg is short of water, and it's offering you double to leave now.",
    "options": [
     {
-     "text": "Honour the picket and wait out two days",
+     "text": "Respect the strike, and wait",
      "pay": 430,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1330,7 +1330,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Slip out in the night. On a fail the pickets mark the ship and fine you 250",
+     "text": "Slip away during the night",
      "pay": 600,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -1346,7 +1346,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay the strike fund 100 for the right to go",
+     "text": "Give to the strike fund, and leave with their blessing",
      "pay": 430,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1462,10 +1462,10 @@
   "pay": 550,
   "crates": 4,
   "decision": {
-   "situation": "Elixir for a buyer in the habitats, packed as medicine. The Tidal dock wardens search every ship that comes in loaded. The buyer is already waiting.",
+   "situation": "The dock wardens at Brinehall search every loaded ship, and there's elixir packed in with your medicine. Your buyer is waiting on the other side of them, trying to look like someone who isn't waiting.",
    "options": [
     {
-     "text": "Run it past the wardens. On a fail they seize the crates and fine you 300",
+     "text": "Try to get it past the wardens",
      "pay": 800,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -1481,7 +1481,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hand it to the dens' own runner and take a small fee",
+     "text": "Let a local smuggler take it from here, for a small fee",
      "pay": 330,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1495,7 +1495,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Carry only the medicine and leave the elixir on the dock",
+     "text": "Leave the elixir behind, and deliver the medicine",
      "pay": 330,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1593,10 +1593,10 @@
   "pay": 450,
   "crates": 1,
   "decision": {
-   "situation": "A sealed letter for the embassy. Two courtiers asked you to carry one each: one from the Haldmark side, one from the Arc side. Both pay, and both say theirs must arrive first.",
+   "situation": "You have two sealed letters for the embassy, one from Haldmark and one from the Arc. Both senders paid you. Both were promised that theirs would get there first.",
    "options": [
     {
-     "text": "Carry the Haldmark letter",
+     "text": "Deliver Haldmark's letter first",
      "pay": 450,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1611,7 +1611,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Carry the Arc letter",
+     "text": "Deliver the Arc's letter first",
      "pay": 450,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1626,7 +1626,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Carry both and deliver them at once. On a fail neither side forgives it",
+     "text": "Try to deliver both at exactly the same moment",
      "pay": 700,
      "roll_needed": 4,
      "fail_cost": 0,
@@ -1745,10 +1745,10 @@
   "pay": 600,
   "crates": 6,
   "decision": {
-   "situation": "The colony's contract workers ask passage out. The colony says they are bound for another two years. The ship has room for a few, and the gate watch is lazy.",
+   "situation": "The workers on Tether have finished their contracts. The colony has just told them they owe it another two years. They're asking you for a way out, you have room for a few, and the gate guard is half asleep.",
    "options": [
     {
-     "text": "Refuse, and take the colony's own cargo to Gutter",
+     "text": "Turn them down, and take the colony's cargo to Gutter",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1762,7 +1762,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Carry the workers out. On a fail the colony takes the ship's papers and fines you 300",
+     "text": "Smuggle the workers out",
      "pay": 900,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -1778,7 +1778,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Carry them and the cargo, and bribe the watch 150",
+     "text": "Take them and the cargo, and pay the guard to stay asleep",
      "pay": 900,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1894,10 +1894,10 @@
   "pay": 900,
   "crates": 2,
   "decision": {
-   "situation": "Two sealed boxes of liturgy for the relic site at the edge of the system. A buyer on the dock offers triple, no questions, for what is in them.",
+   "situation": "The monks trusted you with two sealed boxes. A buyer offers you three times your fee for what's inside, and is careful not to ask what that might be.",
    "options": [
     {
-     "text": "Deliver them sealed",
+     "text": "Deliver both boxes sealed",
      "pay": 900,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -1911,7 +1911,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell one to the buyer. On a fail the Choir learns of it",
+     "text": "Sell one of them to the buyer",
      "pay": 1500,
      "roll_needed": 3,
      "fail_cost": 0,
@@ -1927,7 +1927,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Deliver them and stay for the vigil (2 extra days)",
+     "text": "Deliver them, and stay for the vigil",
      "pay": 900,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2043,10 +2043,10 @@
   "pay": 650,
   "crates": 1,
   "decision": {
-   "situation": "A stranger in the bar slides over a sealed envelope. 'For the hub's dock office. Say nothing of who gave it to you.' He pays well and he looks over his shoulder.",
+   "situation": "You've brought the stranger's envelope as far as Beacon. \"Don't tell them who gave it to you,\" he'd said, looking over his shoulder. It would be very easy to open.",
    "options": [
     {
-     "text": "Deliver it to the dock office",
+     "text": "Hand it in at the dock office",
      "pay": 650,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2060,7 +2060,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Read it first. On a fail the stranger's friends find you",
+     "text": "Read it first",
      "pay": 850,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2076,7 +2076,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Turn it in to the dock office unopened, with the stranger's description",
+     "text": "Hand it in unopened, and describe the stranger",
      "pay": 350,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2175,10 +2175,10 @@
   "pay": 1000,
   "crates": 4,
   "decision": {
-   "situation": "A dockside fixer has crates that are to reach Saltmere without a manifest.",
+   "situation": "You dock at Saltmere with crates that aren't on any manifest. There's an inspector at the end of the ramp, and a clerk beside them who looks badly paid.",
    "options": [
     {
-     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "text": "Try to slip it past the inspectors",
      "pay": 1000,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2194,7 +2194,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay a clerk 200 to stamp it through",
+     "text": "Pay the clerk to stamp it",
      "pay": 1000,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2221,10 +2221,10 @@
   "pay": 900,
   "crates": 4,
   "decision": {
-   "situation": "Rig parts that left the Foundry by the back door. The buyer at Rafe asks no questions.",
+   "situation": "The rig parts in your hold left the Foundry without anyone's permission. At Rafe, the inspectors are going from ship to ship, and yours is next.",
    "options": [
     {
-     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "text": "Try to slip it past the inspectors",
      "pay": 900,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2240,7 +2240,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay a clerk 200 to stamp it through",
+     "text": "Pay the clerk to stamp it",
      "pay": 900,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2267,10 +2267,10 @@
   "pay": 950,
   "crates": 3,
   "decision": {
-   "situation": "Stimulants for someone inside the monastery walls, packed as candle wax.",
+   "situation": "The crates say \"candle wax\". The inspector picks one up, sniffs it, and frowns.",
    "options": [
     {
-     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "text": "Try to slip it past the inspectors",
      "pay": 950,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2286,7 +2286,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay a clerk 200 to stamp it through",
+     "text": "Pay the clerk to stamp it",
      "pay": 950,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2313,10 +2313,10 @@
   "pay": 1050,
   "crates": 3,
   "decision": {
-   "situation": "A sealed case for a farm on Greenreach. The seller will not say what is in it, and nor will the case.",
+   "situation": "You still don't know what's in the case. Nor does the inspector at Greenreach, who thinks that one of you ought to.",
    "options": [
     {
-     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "text": "Try to slip it past the inspectors",
      "pay": 1050,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2332,7 +2332,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay a clerk 200 to stamp it through",
+     "text": "Pay the clerk to stamp it",
      "pay": 1050,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2359,10 +2359,10 @@
   "pay": 880,
   "crates": 5,
   "decision": {
-   "situation": "Seed stock the Compact has not licensed, for a grower who pays in cash.",
+   "situation": "The Compact hasn't licensed this seed, and at Kilnholm they do check. Your grower is waving at you from the far side of the barrier. You wish they'd stop.",
    "options": [
     {
-     "text": "Slip it past the inspectors. On a fail they seize it and fine you 300",
+     "text": "Try to slip it past the inspectors",
      "pay": 880,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2378,7 +2378,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay a clerk 200 to stamp it through",
+     "text": "Pay the clerk to stamp it",
      "pay": 880,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2404,10 +2404,10 @@
   "pay": 1800,
   "crates": 4,
   "decision": {
-   "situation": "Sealed medicine for the besieged yards. Haldmark's pickets sit across every lane in; only a ship that comes in dark will not be boarded.",
+   "situation": "Haldmark's pickets are stretched across every lane into Bulwark. One of them has seen something, and it's turning your way.",
    "options": [
     {
-     "text": "Dive and wait it out (2 extra days)",
+     "text": "Go under and wait for the patrol to leave",
      "pay": 1800,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2421,7 +2421,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "text": "Bluff your way past",
      "pay": 2340,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2435,7 +2435,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay the patrol 400",
+     "text": "Pay the patrol to forget it saw you",
      "pay": 1800,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2463,10 +2463,10 @@
   "pay": 1700,
   "crates": 4,
   "decision": {
-   "situation": "Parts for a yard the blockade has starved. The customer pays double for a ship that does not appear on any picket's log.",
+   "situation": "You're almost at Slipway when a picket ship starts to close in. The yard has been waiting weeks for these parts, and isn't supposed to be getting them.",
    "options": [
     {
-     "text": "Dive and wait it out (2 extra days)",
+     "text": "Go under and wait for the patrol to leave",
      "pay": 1700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2480,7 +2480,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Bluff. On a fail the cargo is lost and you are fined 300",
+     "text": "Bluff your way past",
      "pay": 2210,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -2494,7 +2494,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Pay the patrol 400",
+     "text": "Pay the patrol to forget it saw you",
      "pay": 1700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2578,10 +2578,10 @@
   "pay": 520,
   "crates": 10,
   "decision": {
-   "situation": "Grain and water for the relief station. The queue at the gate is longer than the stock, and a trader on the dock is offering double for the same crates.",
+   "situation": "The queue at Sill goes out of the gate and round the corner. You haven't brought enough for everyone in it. A trader wants to pay you double for the same crates.",
    "options": [
     {
-     "text": "Deliver every crate to the people waiting",
+     "text": "Give all of it to the people who are waiting",
      "pay": 520,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2595,7 +2595,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "text": "Keep two crates back to sell",
      "pay": 702,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2611,7 +2611,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stay a day and help unload by hand",
+     "text": "Deliver it, and stay a day to help unload",
      "pay": 520,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2637,10 +2637,10 @@
   "pay": 500,
   "crates": 9,
   "decision": {
-   "situation": "Blankets, water and ration packs for the refugee habitat. A quartermaster would like to know why they cannot be sold on instead.",
+   "situation": "Children from the habitat are already carrying the blankets off, two to a bundle. The quartermaster takes you aside to ask, very casually, whether all of them need to arrive.",
    "options": [
     {
-     "text": "Deliver every crate to the people waiting",
+     "text": "Give all of it to the people who are waiting",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2654,7 +2654,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "text": "Keep two crates back to sell",
      "pay": 675,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2670,7 +2670,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stay a day and help unload by hand",
+     "text": "Deliver it, and stay a day to help unload",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2696,10 +2696,10 @@
   "pay": 480,
   "crates": 8,
   "decision": {
-   "situation": "Staples for the sealed habitats, where the stores ran short in the last blockade. The hatch-keeper wants every crate counted twice.",
+   "situation": "The hatch-keeper at Brinehall counts every crate twice. It isn't rudeness, they explain. The last time the stores ran short, it was the hatch-keeper who had to tell everyone.",
    "options": [
     {
-     "text": "Deliver every crate to the people waiting",
+     "text": "Give all of it to the people who are waiting",
      "pay": 480,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2713,7 +2713,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "text": "Keep two crates back to sell",
      "pay": 648,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2729,7 +2729,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stay a day and help unload by hand",
+     "text": "Deliver it, and stay a day to help unload",
      "pay": 480,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2755,10 +2755,10 @@
   "pay": 540,
   "crates": 9,
   "decision": {
-   "situation": "A hold of staples for the colony. The warden would rather they stayed hungry and quiet, and says so.",
+   "situation": "The warden at Tether signs for the food without any pleasure. \"They're less trouble hungry,\" says the warden, as if you'd agree.",
    "options": [
     {
-     "text": "Deliver every crate to the people waiting",
+     "text": "Give all of it to the people who are waiting",
      "pay": 540,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2772,7 +2772,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "text": "Keep two crates back to sell",
      "pay": 729,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2788,7 +2788,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stay a day and help unload by hand",
+     "text": "Deliver it, and stay a day to help unload",
      "pay": 540,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2814,10 +2814,10 @@
   "pay": 500,
   "crates": 8,
   "decision": {
-   "situation": "Food and water for the belt hands, left a month without a ship. The foreman has stopped asking when.",
+   "situation": "Nobody has sent the belt hands at Verger a ship for a month. The foreman looks at your crates, then at you. \"Right,\" he says, and has to stop for a moment. \"Right. Good.\"",
    "options": [
     {
-     "text": "Deliver every crate to the people waiting",
+     "text": "Give all of it to the people who are waiting",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2831,7 +2831,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Hold two crates back for resale. On a fail the dock officers fine you 200 and note it",
+     "text": "Keep two crates back to sell",
      "pay": 675,
      "roll_needed": 3,
      "fail_cost": 200,
@@ -2847,7 +2847,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stay a day and help unload by hand",
+     "text": "Deliver it, and stay a day to help unload",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2873,10 +2873,10 @@
   "pay": 640,
   "crates": 3,
   "decision": {
-   "situation": "Fever serum for the deep mine. The chilled case must stay chilled, and the clock on it is not a long one.",
+   "situation": "The serum for Umbra will only keep for so long. You're about to set your pace when a call comes in, from a crew stranded just off your lane.",
    "options": [
     {
-     "text": "Go straight through at the usual pace",
+     "text": "Keep to a steady pace",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2890,7 +2890,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "text": "Push hard, and get there early",
      "pay": 896,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -2904,7 +2904,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stop for a stranded crew on the way (2 days)",
+     "text": "Stop and help the stranded crew",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2930,10 +2930,10 @@
   "pay": 700,
   "crates": 3,
   "decision": {
-   "situation": "Clinic stock for an ice-moon station where the doctor is also the cook. She does not say what the sickness is.",
+   "situation": "The doctor at Rime is also the cook. She asks how soon you can be there. When you ask her what the sickness is, she asks how soon you can be there. There's a stranded crew on the way, too.",
    "options": [
     {
-     "text": "Go straight through at the usual pace",
+     "text": "Keep to a steady pace",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2947,7 +2947,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "text": "Push hard, and get there early",
      "pay": 979,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -2961,7 +2961,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stop for a stranded crew on the way (2 days)",
+     "text": "Stop and help the stranded crew",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -2987,10 +2987,10 @@
   "pay": 620,
   "crates": 4,
   "decision": {
-   "situation": "Antibiotics for the gas platform. A man on the dock offers a good price for half the case.",
+   "situation": "Skimmer needs the antibiotics, and the lane there is a long one. You could hurry. You could also answer the faint call for help you've been picking up for the last hour.",
    "options": [
     {
-     "text": "Go straight through at the usual pace",
+     "text": "Keep to a steady pace",
      "pay": 620,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3004,7 +3004,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "text": "Push hard, and get there early",
      "pay": 868,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -3018,7 +3018,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stop for a stranded crew on the way (2 days)",
+     "text": "Stop and help the stranded crew",
      "pay": 620,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3044,10 +3044,10 @@
   "pay": 660,
   "crates": 3,
   "decision": {
-   "situation": "Medicine for the miners at Slag. The foreman signs the paper and does not look at the crates.",
+   "situation": "The miners at Slag need the medicine quickly, and the crates don't like being shaken. Halfway there, a stranded crew asks if anyone can hear them.",
    "options": [
     {
-     "text": "Go straight through at the usual pace",
+     "text": "Keep to a steady pace",
      "pay": 660,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3061,7 +3061,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "text": "Push hard, and get there early",
      "pay": 923,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -3075,7 +3075,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stop for a stranded crew on the way (2 days)",
+     "text": "Stop and help the stranded crew",
      "pay": 660,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3101,10 +3101,10 @@
   "pay": 600,
   "crates": 3,
   "decision": {
-   "situation": "Reagents for the marine laboratory, and a letter that is to be handed to nobody else.",
+   "situation": "The laboratory at Fathom needs its reagents, and somebody there needs a letter handed to them in person. You can take your time or take a risk. And there's a ship in trouble, not far off your lane.",
    "options": [
     {
-     "text": "Go straight through at the usual pace",
+     "text": "Keep to a steady pace",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3118,7 +3118,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Run the lane hard to save a day. On a fail the load spoils and you are fined 250",
+     "text": "Push hard, and get there early",
      "pay": 840,
      "roll_needed": 3,
      "fail_cost": 250,
@@ -3132,7 +3132,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Stop for a stranded crew on the way (2 days)",
+     "text": "Stop and help the stranded crew",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3158,10 +3158,10 @@
   "pay": 520,
   "crates": 0,
   "decision": {
-   "situation": "Four people with one bag each want a quiet lift, and ask that nobody check their papers.",
+   "situation": "Your four passengers have a bag each, and they've been no trouble at all. Now the dock officer at Skerry would like to see everyone's papers, and all four have gone very quiet.",
    "options": [
     {
-     "text": "Carry them openly, with their papers as they are",
+     "text": "Show their papers, just as they are",
      "pay": 520,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3175,7 +3175,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "text": "Say as little as possible, and hope nobody checks",
      "pay": 728,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3191,7 +3191,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Refuse the passengers and take the cargo only",
+     "text": "Put the passengers off, and carry on with the cargo",
      "pay": 260,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3215,10 +3215,10 @@
   "pay": 480,
   "crates": 0,
   "decision": {
-   "situation": "A family wants out of Spindrift before a debt is called. They pay in small coin, all at once.",
+   "situation": "The family from Spindrift paid you in small coins, all of it counted out. At Buoy an officer asks for their papers. The youngest starts to explain about the debt, and is hushed.",
    "options": [
     {
-     "text": "Carry them openly, with their papers as they are",
+     "text": "Show their papers, just as they are",
      "pay": 480,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3232,7 +3232,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "text": "Say as little as possible, and hope nobody checks",
      "pay": 672,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3248,7 +3248,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Refuse the passengers and take the cargo only",
+     "text": "Put the passengers off, and carry on with the cargo",
      "pay": 240,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3272,10 +3272,10 @@
   "pay": 540,
   "crates": 0,
   "decision": {
-   "situation": "A researcher and her assistant wish to reach Quad without the embassy hearing of it.",
+   "situation": "The researcher at Quad mustn't be found by the embassy. The dock officer has only asked for her papers, quite pleasantly. Her assistant has dropped his twice.",
    "options": [
     {
-     "text": "Carry them openly, with their papers as they are",
+     "text": "Show their papers, just as they are",
      "pay": 540,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3289,7 +3289,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "text": "Say as little as possible, and hope nobody checks",
      "pay": 756,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3305,7 +3305,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Refuse the passengers and take the cargo only",
+     "text": "Put the passengers off, and carry on with the cargo",
      "pay": 270,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3329,10 +3329,10 @@
   "pay": 500,
   "crates": 0,
   "decision": {
-   "situation": "Three musicians who have worn out their welcome ask for a berth. One of them is not what he says.",
+   "situation": "Of your three musicians, one can't play. He's been holding the trumpet the wrong way round since breakfast. The officer at Wick is asking for their papers.",
    "options": [
     {
-     "text": "Carry them openly, with their papers as they are",
+     "text": "Show their papers, just as they are",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3346,7 +3346,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "text": "Say as little as possible, and hope nobody checks",
      "pay": 700,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3362,7 +3362,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Refuse the passengers and take the cargo only",
+     "text": "Put the passengers off, and carry on with the cargo",
      "pay": 250,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3386,10 +3386,10 @@
   "pay": 560,
   "crates": 0,
   "decision": {
-   "situation": "A man who says he is a clerk and carries a very expensive coat asks for passage to Hush and a closed door.",
+   "situation": "\"I'm a clerk,\" your passenger tells the officer at Hush, in a coat that cost more than the officer's house. The officer turns to you and asks for his papers.",
    "options": [
     {
-     "text": "Carry them openly, with their papers as they are",
+     "text": "Show their papers, just as they are",
      "pay": 560,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3403,7 +3403,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Say nothing of the papers. On a fail the dock holds the ship and fines you 300",
+     "text": "Say as little as possible, and hope nobody checks",
      "pay": 784,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3419,7 +3419,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Refuse the passengers and take the cargo only",
+     "text": "Put the passengers off, and carry on with the cargo",
      "pay": 280,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3443,10 +3443,10 @@
   "pay": 620,
   "crates": 1,
   "decision": {
-   "situation": "A cold sealed case with a lock you have not seen before. The sender watches you board and keeps watching.",
+   "situation": "You've never seen a lock like the one on this case, and it's cold to the touch. The sender watched you all the way to your ship. At Tinker, a stranger seems to know what you're carrying.",
    "options": [
     {
-     "text": "Deliver it sealed, as asked",
+     "text": "Deliver it sealed",
      "pay": 620,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3460,7 +3460,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "text": "Take a look inside first",
      "pay": 930,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -3476,7 +3476,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell it to a stranger who offers more",
+     "text": "Sell it to the stranger",
      "pay": 744,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3502,10 +3502,10 @@
   "pay": 580,
   "crates": 1,
   "decision": {
-   "situation": "One package from the hub's records office to the research station. It is light, and it hums faintly.",
+   "situation": "The package weighs almost nothing, and it hums. Your crew have been arguing for days about the tune. At Glimmer, a stranger offers to take it off your hands.",
    "options": [
     {
-     "text": "Deliver it sealed, as asked",
+     "text": "Deliver it sealed",
      "pay": 580,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3519,7 +3519,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "text": "Take a look inside first",
      "pay": 870,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -3535,7 +3535,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell it to a stranger who offers more",
+     "text": "Sell it to the stranger",
      "pay": 696,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3561,10 +3561,10 @@
   "pay": 660,
   "crates": 1,
   "decision": {
-   "situation": "Diplomatic bag, unsealed on one side. You are told not to look. You are told twice.",
+   "situation": "\"Don't look inside,\" they said at the embassy. Then they said it again. One side of the bag isn't sealed. At Quad, a stranger would like to buy it.",
    "options": [
     {
-     "text": "Deliver it sealed, as asked",
+     "text": "Deliver it sealed",
      "pay": 660,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3578,7 +3578,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "text": "Take a look inside first",
      "pay": 990,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -3594,7 +3594,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell it to a stranger who offers more",
+     "text": "Sell it to the stranger",
      "pay": 792,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3620,10 +3620,10 @@
   "pay": 560,
   "crates": 1,
   "decision": {
-   "situation": "A ledger page, folded small, that the customs master would very much like not to leave the gate.",
+   "situation": "It's one page from a ledger, folded very small. The customs master at the Tollhouse didn't want it to leave. At Tally, a stranger asks what you'd want for it.",
    "options": [
     {
-     "text": "Deliver it sealed, as asked",
+     "text": "Deliver it sealed",
      "pay": 560,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3637,7 +3637,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "text": "Take a look inside first",
      "pay": 840,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -3653,7 +3653,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell it to a stranger who offers more",
+     "text": "Sell it to the stranger",
      "pay": 672,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3679,10 +3679,10 @@
   "pay": 640,
   "crates": 1,
   "decision": {
-   "situation": "A drive core's service record from the deep yard. The yard says it is routine. The yard has never said that before.",
+   "situation": "It's only a drive core's service record. \"Purely routine,\" the yard told you, and yards don't usually say that. At Anvil, a stranger makes you an offer for it.",
    "options": [
     {
-     "text": "Deliver it sealed, as asked",
+     "text": "Deliver it sealed",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3696,7 +3696,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Look inside first. On a fail the lock marks it and you are fined 300",
+     "text": "Take a look inside first",
      "pay": 960,
      "roll_needed": 4,
      "fail_cost": 300,
@@ -3712,7 +3712,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Sell it to a stranger who offers more",
+     "text": "Sell it to the stranger",
      "pay": 768,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3738,10 +3738,10 @@
   "pay": 600,
   "crates": 4,
   "decision": {
-   "situation": "A derelict hull claim, three days out. The map shows where the wreck is, and says nothing of who has been there.",
+   "situation": "The claim says that the wreck is yours to strip. It doesn't mention that other people have been here lately, or that one of the cabins has been sealed from the outside.",
    "options": [
     {
-     "text": "Take the claim in the open, as filed",
+     "text": "Work the claim openly, by the rules",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3755,7 +3755,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "text": "Strip it fast, before anyone else gets here",
      "pay": 840,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3769,7 +3769,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Leave the sealed cabin as it is, and report it",
+     "text": "Leave the sealed cabin alone, and report it",
      "pay": 420,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3795,10 +3795,10 @@
   "pay": 580,
   "crates": 4,
   "decision": {
-   "situation": "Stripped plating from a dead hauler, and a quiet ask: the cabin must not be opened until Rigg.",
+   "situation": "The hauler has been dead for years, and the plating comes away easily. You were asked not to open the cabin until you got to Rigg. Nobody said why. There are other crews on their way here.",
    "options": [
     {
-     "text": "Take the claim in the open, as filed",
+     "text": "Work the claim openly, by the rules",
      "pay": 580,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3812,7 +3812,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "text": "Strip it fast, before anyone else gets here",
      "pay": 812,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3826,7 +3826,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Leave the sealed cabin as it is, and report it",
+     "text": "Leave the sealed cabin alone, and report it",
      "pay": 406,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3852,10 +3852,10 @@
   "pay": 560,
   "crates": 3,
   "decision": {
-   "situation": "A crashed seed-ship's laboratory glass, to be delivered with a claim form that is not quite filled in.",
+   "situation": "A seed-ship came down hard here, and the laboratory glass is somehow in one piece. The claim form has a gap where the name should go. One cabin is still sealed, and other crews are coming.",
    "options": [
     {
-     "text": "Take the claim in the open, as filed",
+     "text": "Work the claim openly, by the rules",
      "pay": 560,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3869,7 +3869,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "text": "Strip it fast, before anyone else gets here",
      "pay": 784,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3883,7 +3883,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Leave the sealed cabin as it is, and report it",
+     "text": "Leave the sealed cabin alone, and report it",
      "pay": 392,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3909,10 +3909,10 @@
   "pay": 590,
   "crates": 4,
   "decision": {
-   "situation": "Parts from a wreck the yard says it never lost.",
+   "situation": "The yard says it never lost a ship like this. The parts in it have the yard's stamp on them. One of the cabins is sealed, and you won't have the place to yourself for long.",
    "options": [
     {
-     "text": "Take the claim in the open, as filed",
+     "text": "Work the claim openly, by the rules",
      "pay": 590,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3926,7 +3926,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Strip it before the other claimants arrive. On a fail they report you and fine you 300",
+     "text": "Strip it fast, before anyone else gets here",
      "pay": 826,
      "roll_needed": 3,
      "fail_cost": 300,
@@ -3940,7 +3940,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Leave the sealed cabin as it is, and report it",
+     "text": "Leave the sealed cabin alone, and report it",
      "pay": 413,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3966,10 +3966,10 @@
   "pay": 640,
   "crates": 0,
   "decision": {
-   "situation": "A woman who saw something at the monastery wishes to give her account at Verger. Someone would like her not to arrive.",
+   "situation": "Your passenger saw something happen at the monastery, and is going to say so at Verger. She's been practising it under her breath. On the way, someone sends you an envelope with a good deal of money in it.",
    "options": [
     {
-     "text": "Deliver them safely, by the direct lane",
+     "text": "Take them straight there",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3983,7 +3983,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "text": "Take the long way round, where nobody's looking",
      "pay": 640,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -3997,7 +3997,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Accept a fat envelope from someone who wants them kept away",
+     "text": "Take the money, and see that they don't arrive",
      "pay": 1024,
      "roll_needed": 3,
      "fail_cost": 350,
@@ -4025,10 +4025,10 @@
   "pay": 680,
   "crates": 0,
   "decision": {
-   "situation": "A bartender who has seen too much must be at the magistrate's door by the end of the week.",
+   "situation": "\"People tell bartenders everything,\" says your passenger. \"I wish they wouldn't.\" There's a magistrate waiting at Beacon, and somebody who would pay well for him not to get there.",
    "options": [
     {
-     "text": "Deliver them safely, by the direct lane",
+     "text": "Take them straight there",
      "pay": 680,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4042,7 +4042,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "text": "Take the long way round, where nobody's looking",
      "pay": 680,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4056,7 +4056,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Accept a fat envelope from someone who wants them kept away",
+     "text": "Take the money, and see that they don't arrive",
      "pay": 1088,
      "roll_needed": 3,
      "fail_cost": 350,
@@ -4084,10 +4084,10 @@
   "pay": 600,
   "crates": 0,
   "decision": {
-   "situation": "A clerk who kept a second set of books. The first set's owner has been asking after him.",
+   "situation": "The clerk has the second set of books inside his coat, and he hasn't taken the coat off since Tally. The owner of the first set has been in touch. There's money in it, if the clerk doesn't arrive.",
    "options": [
     {
-     "text": "Deliver them safely, by the direct lane",
+     "text": "Take them straight there",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4101,7 +4101,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "text": "Take the long way round, where nobody's looking",
      "pay": 600,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4115,7 +4115,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Accept a fat envelope from someone who wants them kept away",
+     "text": "Take the money, and see that they don't arrive",
      "pay": 960,
      "roll_needed": 3,
      "fail_cost": 350,
@@ -4143,10 +4143,10 @@
   "pay": 700,
   "crates": 0,
   "decision": {
-   "situation": "A yard hand who knows which weld failed on the last launch. Command wants the answer, and nobody else does.",
+   "situation": "Your passenger knows which weld failed, and who signed for it. Command wants to hear it. Someone else has sent you a thick envelope and a hope that you'll be delayed.",
    "options": [
     {
-     "text": "Deliver them safely, by the direct lane",
+     "text": "Take them straight there",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4160,7 +4160,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Take the long way round, quiet, and arrive a little late (2 days)",
+     "text": "Take the long way round, where nobody's looking",
      "pay": 700,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4174,7 +4174,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Accept a fat envelope from someone who wants them kept away",
+     "text": "Take the money, and see that they don't arrive",
      "pay": 1120,
      "roll_needed": 3,
      "fail_cost": 350,
@@ -4202,10 +4202,10 @@
   "pay": 500,
   "crates": 2,
   "decision": {
-   "situation": "A friend of a friend needs something small delivered to the foundry, and a polite word said on arrival.",
+   "situation": "The parcel's safe, and the foundry is just ahead. Your friend's friend did say to be nice about it, and to wait for an answer. You could also just drop it off and go.",
    "options": [
     {
-     "text": "Deliver it and say the polite word",
+     "text": "Deliver it, and be nice about it",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4219,7 +4219,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Wait for the reply they asked for (1 day)",
+     "text": "Deliver it, and wait for the answer",
      "pay": 500,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4233,7 +4233,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "text": "Drop it off, and hurry away",
      "pay": 625,
      "roll_needed": 3,
      "fail_cost": 150,
@@ -4257,10 +4257,10 @@
   "pay": 520,
   "crates": 2,
   "decision": {
-   "situation": "Seedlings in a heated case, for a woman in Saltmere who will not say what they are for.",
+   "situation": "The seedlings have come through the trip well, and one has flowered. The woman at Saltmere has asked you to wait while she writes a reply. You could be on your way sooner if you didn't.",
    "options": [
     {
-     "text": "Deliver it and say the polite word",
+     "text": "Deliver it, and be nice about it",
      "pay": 520,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4274,7 +4274,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Wait for the reply they asked for (1 day)",
+     "text": "Deliver it, and wait for the answer",
      "pay": 520,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4288,7 +4288,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "text": "Drop it off, and hurry away",
      "pay": 650,
      "roll_needed": 3,
      "fail_cost": 150,
@@ -4312,10 +4312,10 @@
   "pay": 480,
   "crates": 2,
   "decision": {
-   "situation": "A package from the mining office to a man at the Haven brokers. The miners ask you to wait for his reply.",
+   "situation": "The man at the brokers takes the package. The miners asked you to wait while he reads it, and he reads slowly. You could be gone by then.",
    "options": [
     {
-     "text": "Deliver it and say the polite word",
+     "text": "Deliver it, and be nice about it",
      "pay": 480,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4329,7 +4329,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Wait for the reply they asked for (1 day)",
+     "text": "Deliver it, and wait for the answer",
      "pay": 480,
      "roll_needed": 0,
      "fail_cost": 0,
@@ -4343,7 +4343,7 @@
      "paid_on_fail": false
     },
     {
-     "text": "Skip the stop and make the lane in half the time. On a fail you lose a day and pay 150",
+     "text": "Drop it off, and hurry away",
      "pay": 600,
      "roll_needed": 3,
      "fail_cost": 150,
@@ -4367,7 +4367,7 @@
   "pay": 700,
   "crates": 0,
   "deck": {
-   "situation": "An intercepted transmission the Union wants read before it is stale. The cipher is old and cranky.",
+   "situation": "The Union's intercepted message is up on the screen. The code is an old one, and it doesn't like being hurried. If you take too long, the news won't be news.",
    "good": 3,
    "bad": 3,
    "fail_cost": 200,
@@ -4389,7 +4389,7 @@
   "pay": 900,
   "crates": 0,
   "deck": {
-   "situation": "A coded ledger off a Combine relay. Whoever sent it will know if it is broken badly.",
+   "situation": "The ledger came off a Combine relay, and it's in code. If you get this wrong, whoever sent it will know that somebody's been trying.",
    "good": 3,
    "bad": 3,
    "fail_cost": 300,
@@ -4411,7 +4411,7 @@
   "pay": 800,
   "crates": 0,
   "deck": {
-   "situation": "Three packets of listening-post chatter in a cipher the Deepfolk made themselves.",
+   "situation": "You have three messages from a listening post, in a code the Deepfolk invented for themselves. Your crew think that part of it might be music.",
    "good": 3,
    "bad": 3,
    "fail_cost": 250,
@@ -4433,7 +4433,7 @@
   "pay": 650,
   "crates": 0,
   "deck": {
-   "situation": "A buyer's agent who meets nobody twice. Find where he goes, and who he sees.",
+   "situation": "There he is: the buyer's agent who never meets the same person twice. He's paid his bill, he's putting his hat on, and he's heading into the crowd.",
    "good": 3,
    "bad": 3,
    "fail_cost": 200,
@@ -4455,7 +4455,7 @@
   "pay": 850,
   "crates": 0,
   "deck": {
-   "situation": "A yard clerk who has been selling drawings. Follow him through the market district.",
+   "situation": "The clerk who's been selling the yard's drawings has just left work, with a long cardboard tube under one arm. He's making for the market district.",
    "good": 3,
    "bad": 3,
    "fail_cost": 250,
@@ -4477,7 +4477,7 @@
   "pay": 600,
   "crates": 0,
   "deck": {
-   "situation": "A courier on the Guild's books who is spending too much. Trace the money back.",
+   "situation": "The Guild's courier has bought three rounds, a new coat and a watch, all on a courier's pay. You'd like to know whose money it is.",
    "good": 3,
    "bad": 3,
    "fail_cost": 200,

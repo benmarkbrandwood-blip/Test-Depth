@@ -159,7 +159,7 @@ static func repay(game, who: Variant) -> String:
 	if not game.debts.has(who):
 		return "you owe them nothing"
 	if not paid_here(game, who):
-		return "they are not paid here"
+		return "they aren't paid here"
 	var owed: int = game.debts[who].owed
 	if game.cash < owed:
 		return "not enough cash"
@@ -175,7 +175,7 @@ static func repay(game, who: Variant) -> String:
 # One shark buys everything owed, dearer.
 static func rollover(game) -> String:
 	if shark_debts(game).is_empty():
-		return "there is nothing to roll over"
+		return "there's nothing to roll over"
 	if game.visit.rolled > 0:
 		return "once a visit is enough for them"
 	var total := 0

@@ -212,7 +212,7 @@ static func accept(game, id: Variant) -> String:
 			game.events.append({"kind": "accepted", "job": offer.id, "pay": offer.pay, "day": game.day()})
 			Pods.lend(game, offer)
 			return ""
-	return "that job is not on offer here"
+	return "that job isn't on offer here"
 
 
 # The ship can run silent into any place one leg away (E7b). The way there is a Silent Running dive. Not on a run that
@@ -246,7 +246,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to, dark):
 		return "no such journey"
 	if dark and not can_run_dark(game, to):
-		return "the ship cannot run silent on this run"
+		return "the ship can't run silent on this run"
 	var days: int = Fuel.days(game, game.port, to)
 	if (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
@@ -455,7 +455,7 @@ static func _pay(game, amount: int, late: int, job_id := "") -> void:
 # Delays chosen here cost wages and fuel but no late penalty.
 static func decide(game, choice: Variant) -> String:
 	if game.deciding.is_empty():
-		return "there is nothing to decide"
+		return "there's nothing to decide"
 	if game.deciding.has("deck"):
 		return "the cards are on the table"
 	if game.data.jobs[game.job.id].has("boarding"):

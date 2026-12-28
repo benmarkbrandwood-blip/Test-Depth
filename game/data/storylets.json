@@ -3,7 +3,7 @@
   "cargo": [
    {
     "crew": "rauth",
-    "text": "{name} haggles with the consignee for a better rate",
+    "text": "{name} haggles, and gets you a better rate",
     "pay_percent": 115,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -16,7 +16,7 @@
    },
    {
     "crew": "kovac",
-    "text": "{name} finds a faster lane, and the ship is early: the consignee pays a bonus",
+    "text": "{name} finds a faster lane, and you get a bonus for being early",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -31,7 +31,7 @@
   "smuggling": [
    {
     "crew": "kovac",
-    "text": "{name} takes a blind lane round the watch (1 extra day)",
+    "text": "{name} knows a way round that nobody watches",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -44,7 +44,7 @@
    },
    {
     "crew": "okoye",
-    "text": "{name} faces down the inspectors. On a fail you are fined 200",
+    "text": "{name} goes and has a word with the inspectors, face to face",
     "pay_percent": 125,
     "roll_needed": 2,
     "fail_cost": 200,
@@ -59,7 +59,7 @@
   "rescue": [
    {
     "crew": "okoye",
-    "text": "{name} sees everyone safely handed over, and keeps the crew calm",
+    "text": "{name} sees everyone safely off, and keeps things calm",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -72,7 +72,7 @@
    },
    {
     "crew": "rauth",
-    "text": "{name} arranges a quiet berth for the one who must not be found. On a fail you are not paid",
+    "text": "{name} finds somewhere quiet for the one who can't be seen",
     "pay_percent": 120,
     "roll_needed": 2,
     "fail_cost": 0,
@@ -87,7 +87,7 @@
   "espionage": [
    {
     "crew": "kovac",
-    "text": "{name} plots the run so the copying goes unseen. On a fail you are not paid",
+    "text": "{name} times it so that nobody sees you copying",
     "pay_percent": 130,
     "roll_needed": 2,
     "fail_cost": 0,
@@ -100,7 +100,7 @@
    },
    {
     "crew": "okoye",
-    "text": "{name} watches the door while you copy. On a fail you are fined 150",
+    "text": "{name} watches the door while you copy",
     "pay_percent": 120,
     "roll_needed": 2,
     "fail_cost": 150,
@@ -115,7 +115,7 @@
   "relief": [
    {
     "crew": "teller",
-    "text": "{name} stretches the stores, so every crate arrives and the crew eats well",
+    "text": "{name} makes the stores go further, so everyone eats, crew included",
     "pay_percent": 120,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -128,7 +128,7 @@
    },
    {
     "crew": "rauth",
-    "text": "{name} talks the quartermaster into paying a fair price for the rest",
+    "text": "{name} talks the quartermaster into a fair price",
     "pay_percent": 115,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -143,7 +143,7 @@
   "medical": [
    {
     "crew": "teller",
-    "text": "{name} rigs the chiller so the case can take the fast lane",
+    "text": "{name} rigs up the chiller, so you can go faster",
     "pay_percent": 125,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -156,7 +156,7 @@
    },
    {
     "crew": "kovac",
-    "text": "{name} finds the quickest lane through",
+    "text": "{name} finds a quicker way through",
     "pay_percent": 115,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -171,7 +171,7 @@
   "passage": [
    {
     "crew": "rauth",
-    "text": "{name} sorts out papers that will pass. On a fail you are fined 200",
+    "text": "{name} finds them some papers that will pass",
     "pay_percent": 130,
     "roll_needed": 2,
     "fail_cost": 200,
@@ -184,7 +184,7 @@
    },
    {
     "crew": "okoye",
-    "text": "{name} looks the passengers over before they board, and the crew sleep easier",
+    "text": "{name} has a quiet talk with the passengers, and everyone sleeps better",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -199,7 +199,7 @@
   "courier": [
    {
     "crew": "rauth",
-    "text": "{name} reads the seal and knows the hand behind it: deliver it sealed, and ask for more",
+    "text": "{name} recognises the seal, and thinks you should ask for more",
     "pay_percent": 120,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -212,7 +212,7 @@
    },
    {
     "crew": "okoye",
-    "text": "{name} keeps an eye on the case and the sender both: safe and quiet",
+    "text": "{name} keeps an eye on the case, and on whoever's following it",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -227,7 +227,7 @@
   "salvage": [
    {
     "crew": "teller",
-    "text": "{name} strips it fast and clean. On a fail you are not paid",
+    "text": "{name} can strip it quickly without breaking anything",
     "pay_percent": 135,
     "roll_needed": 2,
     "fail_cost": 0,
@@ -240,7 +240,7 @@
    },
    {
     "crew": "kovac",
-    "text": "{name} charts the wreck's drift and finds the best way in",
+    "text": "{name} works out the wreck's drift, and the best way in",
     "pay_percent": 115,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -255,7 +255,7 @@
   "witness": [
    {
     "crew": "okoye",
-    "text": "{name} guards the witness every watch",
+    "text": "{name} stands guard, every watch",
     "pay_percent": 120,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -268,7 +268,7 @@
    },
    {
     "crew": "kovac",
-    "text": "{name} takes a lane nobody watches",
+    "text": "{name} takes a lane that nobody uses",
     "pay_percent": 110,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -283,7 +283,7 @@
   "favour": [
    {
     "crew": "kovac",
-    "text": "{name} cuts the lane, so the word is said and the reply waited for too",
+    "text": "{name} saves enough time to wait for the answer",
     "pay_percent": 125,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -296,7 +296,7 @@
    },
    {
     "crew": "rauth",
-    "text": "{name} says the polite word better than you could",
+    "text": "{name} does the being nice. It goes better that way",
     "pay_percent": 115,
     "roll_needed": 0,
     "fail_cost": 0,
@@ -317,26 +317,26 @@
    "strong"
   ],
   "study_max": 2,
-  "strike": "Strike a card, blind",
-  "study": "Study it a day longer (removes a bad card, costs a day)",
+  "strike": "Cross out a card at random",
+  "study": "Take another day over it (crosses out a bad card)",
   "kinds": {
    "decrypt": {
     "title": "The message",
     "talents": {
-     "teller": "{name} gives the cipher engine more power: a bad card goes",
-     "rauth": "{name} knows the sender's habits: a bad card goes"
+     "teller": "{name} coaxes more power out of the code-breaker (crosses out a bad card)",
+     "rauth": "{name} recognises how the sender writes (crosses out a bad card)"
     },
     "win": "You break the code, and the client is delighted.",
     "lose": "You get the code wrong, and the sender finds out that someone tried to read it. The client won't pay.",
     "pods": {
-     "decryption": "The decryption core grinds at the cipher: a bad card goes"
+     "decryption": "Let the decryption core work on it (crosses out a bad card)"
     }
    },
    "shadow": {
     "title": "The trail",
     "talents": {
-     "okoye": "{name} watches your back through the crowd: a bad card goes",
-     "kovac": "{name} knows every way out of the district: a bad card goes"
+     "okoye": "{name} watches your back in the crowd (crosses out a bad card)",
+     "kovac": "{name} knows every way out of the district (crosses out a bad card)"
     },
     "win": "You follow them all the way without being seen, and bring back what the client wanted to know.",
     "lose": "You've been spotted. The trail goes cold, and the client won't pay.",

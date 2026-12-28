@@ -6,6 +6,7 @@ const Words = preload("words.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
+const Places = preload("res://core/places.gd")
 const Pace = preload("pace.gd")
 const Reel = preload("res://core/reel.gd")
 const Fuel = preload("res://core/fuel.gd")
@@ -216,7 +217,7 @@ static func settings(ui, box: Node) -> void:
 		ui.refresh()
 	_button(_row(box), "Back", ui.look_at.bind("setup", false)).name = "SettingsBack"
 	_text(box, "SETTINGS", true)
-	_text(box, "These change this game from now on; the change is noted in the save." if playing else "These are used by the next new game.")
+	_text(box, "These change this game from now on, and your save keeps a note of it." if playing else "The next new game will use these.")
 	var presets := _row(box)
 	for name in rules.presets:
 		var button := _button(presets, name.capitalize(), func(): put.call(rules.presets[name].duplicate()))
@@ -243,7 +244,7 @@ static func settings(ui, box: Node) -> void:
 	for pair in [["always", "Always"], ["first", "First time only"], ["off", "Off"]]:
 		_button(modes, pair[1] + (" (on)" if Clips.mode == pair[0] else ""), func(): Clips.set_mode(pair[0]); ui.refresh()).name = "Videos" + pair[1].replace(" ", "")
 	_text(box, "JOB HINTS", true)
-	_button(box, "Say when a job is on the route, just past it, or in your direction: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
+	_button(box, "Tell you when a job is on your route, just past it, or in your direction: " + JobHints.label(), func(): JobHints.set_mode(JobHints.next_mode()); ui.refresh()).name = "JobHints"
 	_text(box, "STORY PACE", true)
 	_button(box, "Quick storyline: " + ("on (no days to settle in; Command's brief comes sooner)" if Career.quick else "off"), func(): Pace.set_quick(not Career.quick); ui.refresh()).name = "QuickStory"
 	_text(box, "CONSOLE SCREEN", true)
@@ -256,8 +257,8 @@ static func settings(ui, box: Node) -> void:
 static func _survival(preset: String) -> String:
 	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/difficulty_table.json"))
 	if preset == "":
-		return "No figure for custom settings. The figures are for Easy, Normal and Hard."
-	return "A guide, not a promise: of %d games played by the ship's test player (jobs only, the spy chapter set aside, hunters hardly ever met, %d days, %s), %d%% were still afloat at %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
+		return "There's no figure for custom settings, only for Easy, Normal and Hard."
+	return "This is a guide, not a promise. A computer player played %d games of %d days each (last tried on %s), doing nothing but jobs, with no spy and hardly any hunters. It still had its ship at the end of %d%% of them on %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
 # The jump duel on the Helm: the scope (duel_scope.gd) with a button on every square the ship can jump to.
@@ -276,14 +277,14 @@ static func duel(ui, page: Node) -> void:
 	split.add_child(beside)
 	if not state.crippled:
 		_text(beside, "Turn %d of %d. It will jump %s, %s." % [state.turn + 1, ui.data.rules.duel.turns, _way(state.heading), "%d squares" % state.dist if state.dist > 0 else "one square or two"])
-		_text(beside, "Come out right in FRONT of it and space collapses on it. Come out right BEHIND it and its drive fails.")
-		_text(beside, "Green: destroys it. Blue: knocks out its drive. Red: it catches us. A number: only if it jumps that far. Point at a square for details.")
+		_text(beside, "Come out right in FRONT of it, and space collapses on it. Come out right BEHIND it, and its drive fails.")
+		_text(beside, "Green: you destroy it. Blue: you knock out its drive. Red: it catches you. A number means only if it jumps that far. Point at a square for details.")
 	else:
-		_text(beside, "The hunter's drive is out. It drifts.")
+		_text(beside, "The hunter's drive is out, and it's drifting.")
 		_picture(beside, "events/duel-disabled", 220)
 	_party_chips(ui, beside)
 	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
-		_text(beside, "No square can win this turn: jump clear, or hold still and read it.")
+		_text(beside, "You can't win this turn. Jump clear, or hold still and work out what it'll do next.")
 	var row := VBoxContainer.new()
 	beside.add_child(row)
 	for a in game.legal_actions():
@@ -300,14 +301,14 @@ static func duel(ui, page: Node) -> void:
 				var sure: bool = looks.values().all(func(k): return k == looks[n])
 				words.append({"destroy": "KILL", "disable": "DRIVE", "exposed": "RISK"}[looks[n]] + ("" if sure else " %d" % n))
 				var far: String = "" if looks.size() == 1 else " if it jumps %d" % n
-				told.append({"destroy": "destroys it", "disable": "knocks out its drive", "exposed": "leaves us exposed to it"}[looks[n]] + far)
+				told.append({"destroy": "destroys it", "disable": "knocks out its drive", "exposed": "leaves you exposed to it"}[looks[n]] + far)
 		var button := _chip(ui, scope, "\n".join(words), a)
 		button.flat = true
 		button.add_theme_font_size_override("font_size", 12)
 		button.position = DuelScope.square(a.cell, Duel.width(ui.data))
 		button.size = Vector2.ONE * DuelScope.CELL
 		var face: Array = Duel.facing(state.you, Duel.pos_of(game, a.cell))
-		button.tooltip_text = "Jump here. We come out facing %s%s." % [_way(face), ". This " + ", and ".join(told) if not told.is_empty() else ""]
+		button.tooltip_text = "Jump here. You'll come out facing %s%s." % [_way(face), ". This " + ", and ".join(told) if not told.is_empty() else ""]
 
 
 # The hunt on the Helm: the same scope as a hologram, showing only what the array has told; a button on each square to surface on.
@@ -328,9 +329,9 @@ static func hunt(ui, page: Node) -> void:
 	var age: int = state.turn - state.seen_turn
 	_text(beside, "Turn %d of %d. Last fix %s, heading %s. It has felt %d of %d sweeps." % [state.turn + 1, ui.data.rules.hunt.turns, "just now" if age == 0 else "%d turn%s old" % [age, "" if age == 1 else "s"], _way(state.way), state.alert, ui.data.rules.hunt.alert_max])
 	if Hunt.quiet(game):
-		_text(beside, "Stay within %d squares of it to take down what it sends: %d of %d so far. Listen or creep quietly; too many sweeps and it sees you." % [ui.data.tracking.reach, state.got, ui.data.tracking.need])
+		_text(beside, "Stay within %d squares of it to write down what it sends. You have %d of %d so far. Listen, or creep quietly. If you sweep too often, it'll see you." % [ui.data.tracking.reach, state.got, ui.data.tracking.need])
 	else:
-		_text(beside, "Click a square to surface there. Green should destroy it, blue should knock out its drive, IF it is where the hologram guesses. A miss means a duel.")
+		_text(beside, "Click a square to surface there. Green should destroy it, and blue should knock out its drive, IF it's where the hologram thinks it is. If you miss, it's a duel.")
 	var compass := GridContainer.new()
 	compass.name = "Compass"
 	compass.columns = 3
@@ -345,7 +346,7 @@ static func hunt(ui, page: Node) -> void:
 			_chip(ui, compass, ["E  >", "S  v", "<  W", "N  ^"][a.way], a).tooltip_text = Words.action(game, a)
 		else:
 			var expect: String = {"destroy": " (should destroy it)", "disable": " (should knock out its drive)", "": ""}[Hunt.outlook(game, a.cell)]
-			_chip(ui, compass, "SURFACE" + expect, a).tooltip_text = "Come out of subspace where the ship now lies. If we are not right in front of it or behind it, it is a duel."
+			_chip(ui, compass, "SURFACE" + expect, a).tooltip_text = "Come out of subspace right here. If you aren't directly in front of it or behind it, it's a duel."
 	var row := _row(beside)
 	for a in game.legal_actions():
 		if a.type == "creep" or a.type == "surface" and a.cell == Hunt.here(game):
@@ -460,12 +461,12 @@ static func guide(ui, box: Node) -> void:
 
 # What the Captain is told at the outset, and no more: Command keeps the rest to itself.
 const STORY := [
-	"Haldmark is losing a long war. One after another, the other space nations have fallen under leaders who do not behave like people: calm, cruel, without feeling.",
-	"Haldmark's answer was built in secret, at a station deep in an asteroid field where experimental ships were made. A ship of this design can vanish into subspace while part of it stays in real space. It cannot shed its heat there, so sooner or later it must surface.",
-	"The station was attacked. It was destroyed, and every sister ship with it. Yours, the Siebenschlaefer, got away.",
-	"Your orders come from Command. Blend in with ordinary spacefarers: take work, trade, give nobody a reason to look twice. Find out about the enemy that controls the other nations, and how it can be fought.",
-	"One thing more, Captain. Command informs you that a spy may be on board.",
-	"The tabs along the top are your tools. The Officers' Mess lists what can be done about the spy and what you have done so far, and later keeps Command's file. The Jobs tab tracks the job in hand. The ship's console will tell you what the ship knows about itself.",
+	"Haldmark is losing a long war. One after another, the other nations have come under leaders who don't behave the way people do. They're calm, they're cruel, and they don't seem to feel a thing.",
+	"Haldmark's answer was built in secret, on a station deep in an asteroid field. A ship like yours can slip into subspace while part of it stays in real space, and hide there. But it can't get rid of its heat while it's under, so sooner or later it has to come up.",
+	"Then someone found the station. It was destroyed, and every sister ship with it. Only yours, the Siebenschlaefer, got away.",
+	"Your orders come from Command. Pass for an ordinary ship. Take jobs, trade, and don't give anyone a reason to look twice. Find out what you can about the people who control the other nations, and how they can be beaten.",
+	"One more thing, Captain. Command thinks there may be a spy on board.",
+	"The tabs down the side are your tools. The Officers' Mess shows what you can do about the spy, and what you've done so far. Jobs shows the work you've taken on. And if you want to know about the ship, go to the Console and ask it.",
 ]
 
 
@@ -523,20 +524,20 @@ static func top_bar(ui, box: Node) -> void:
 	if game.verdict == "" and Investigate.open(game):
 		line += "   |   name the spy by day %d" % game.deadline
 	if not game.held.is_empty():
-		line += "   |   %s is %s" % [Words.crew(ui.data, game.held.person), "in the brig" if game.pods.has("brig") else "cuffed in the bunk room"]
+		line += "   |   %s is %s" % [Words.crew(ui.data, game.held.person), "in the brig" if game.pods.has("brig") else "handcuffed in the bunk room"]
 	if game.pursuit > 0:
 		line += "   |   pursuit %d of %d" % [game.pursuit, ui.data.rules.pursuit_limit]
 	_text(box, line, true).name = "Top"
 	_music(ui, _row(box))
 	if not game.dive.is_empty():     # shown on every tab while under
 		var rules: Dictionary = ui.data.rules.dive
-		var under := _text(box, "UNDER: the ship is in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
+		var under := _text(box, "UNDER: you're in subspace.   %s, turn %d of %d.   Search %d of %d.   Heat %d of %d." % [
 			"Waiting for the drone" if game.dive.has("drone") else "Silent running", game.dive.turn + 1, game.dive.get("turns", rules.turns), game.dive.search, rules.search_max, game.dive.heat, rules.heat_max])
 		under.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 		under.name = "Under"
 		_flash(under)
 	elif not game.voyage.is_empty() and game.voyage.get("dark", 0) == 1 and game.voyage.to != game.port and game.at == "":
-		var quiet := _text(box, "SILENT RUNNING: the ship is hidden in subspace until it arrives. Choose \"Wait until arrival\" below; the other pages open once it has docked.")
+		var quiet := _text(box, "SILENT RUNNING: you're hidden in subspace until you arrive. Choose \"Wait until arrival\" below. The other pages will open once you've docked.")
 		quiet.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
 		quiet.name = "Under"
 		_flash(quiet)
@@ -622,7 +623,7 @@ static func bottom_bar(ui, box: Node) -> void:
 	_button(row, "Report a fault", ui.report_fault).name = "Report"
 	_button(row, "Main menu", func():
 		ui.game = null
-		ui.message = "Choose a new game or load a saved one."
+		ui.message = "Start a new game, or load a saved one."
 		ui.refresh())
 
 
@@ -664,14 +665,14 @@ static func signals_on(game) -> bool:
 # On the Dock page, a pointer only: the scanner itself is in the Signals room.
 static func _sensors(ui, page: Node) -> bool:
 	if signals_on(ui.game):
-		_text(page, "The long-range scanner is in the Signals room (the Signals tab).")
+		_text(page, "The long-range scanner is in the Signals Room (the Signals tab).")
 	return false
 
 
 static func _signals(ui, page: Node) -> void:
 	var game = ui.game
 	if not signals_on(game):
-		_text(page, "The signals room has nothing to listen to until the ship is under way.")
+		_text(page, "There's nothing to listen to in the Signals Room until you leave the dock.")
 		return
 	_text(page, "SIGNALS ROOM: the long-range scanner", true)
 	_picture(page, "events/scanner-room", 220)
@@ -683,12 +684,12 @@ static func _signals(ui, page: Node) -> void:
 	view.picket = game.voyage.get("picket", 0) == 1
 	page.add_child(view)
 	if not c.is_empty():
-		_text(page, ("A call is on the open band." if c.kind == "distress" else "A wake is on the scope.") + " It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
+		_text(page, ("Someone is calling on the open channel." if c.kind == "distress" else "There's a ship on the scope.") + " It will fade in %d watches." % maxi(1, c.until - game.watch + 1))
 	elif view.picket:
-		_text(page, "Pickets of Haldmark are ahead, in real space.")
-	_text(page, "Scans this leg: %d of %d. A scan takes %d watches and %d cr of power and rations, wears the rig, and mostly finds nothing. Waiting out the leg costs none of that." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
+		_text(page, "There are Haldmark pickets ahead, in real space.")
+	_text(page, "Scans on this trip: %d of %d. A scan takes %d watches, costs %d cr in power and rations, and wears out the equipment. Most of them find nothing. You don't have to scan at all." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
 	if Faults.has_effect(game, "scanner_out"):
-		_text(page, "The scanner is burned out. A yard, or a good mechanic in a bar, can mend it.")
+		_text(page, "The scanner is burned out. A shipyard can mend it, and so can a good mechanic in a bar.")
 	var row := _row(page)
 	if Scanner.can_scan(game):
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
@@ -704,19 +705,19 @@ static func _journey(ui, page: Node) -> void:
 	var left: int = game.voyage.arrive - game.watch
 	if left <= 0:
 		return
-	_text(page, "The journey goes on: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
+	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
 
 static func _busy(ui, page: Node) -> bool:
 	if ui.game.at != "":
-		_text(page, "The ship is at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
+		_text(page, "You're at the %s. Use the Station tab, or leave." % ui.data.stations[ui.game.at].name.to_lower())
 	elif not ui.game.deciding.is_empty():
-		_text(page, "Settle the choice on the Dock page first.")
+		_text(page, "You have a decision to make first, on the Dock page.")
 	elif not ui.game.voyage.is_empty() and ui.game.voyage.get("dark", 0) == 1:
-		_text(page, "The ship is running silent in subspace, hidden until it arrives. Choose \"Continue the journey\" or \"Wait until arrival\"; the pages open once it has docked.")
+		_text(page, "You're running silent, hidden in subspace until you arrive. Choose \"Continue the journey\" or \"Wait until arrival\". The pages will open once you've docked.")
 	elif not ui.game.voyage.is_empty():
-		_text(page, "Not possible until the ship has docked and you are on your feet.")
+		_text(page, "You can't do that until you've docked and you're back on your feet.")
 	else:
 		return false
 	_journey(ui, page)
@@ -726,7 +727,7 @@ static func _busy(ui, page: Node) -> bool:
 static func _mind(changes: Dictionary) -> String:
 	var out: Array = []
 	for faction in changes:
-		out.append("%s %s" % [Words.faction(faction), "will be pleased" if changes[faction] > 0 else "will mind"])
+		out.append("%s %s" % [Words.the_faction(faction), "will be pleased" if changes[faction] > 0 else "will mind"])
 	return ", ".join(out)
 
 
@@ -819,7 +820,7 @@ static func _career(ui, page: Node) -> void:
 	_text(page, "Word from Haldmark Command", true)
 	_liaison(ui, page, "face/brandt", ui.data.liaison.offer)
 	var given := Career.grant(game, "trade") > 0
-	_text(page, "Any one of these, with its backing. It stops you doing none of the others.")
+	_text(page, "Choose one, and Command will help you start. You can still do any of the others.")
 	var groups := [["Trade and independence", ["trade", "freelance"]], ["Work that needs a fitted pod", ["bounty", "kidnap", "tracking"]],
 		["Work in the field", ["botany", "relics"]], ["Sworn and dark work", ["marque", "assassin"]]]
 	for group in groups:
@@ -835,13 +836,13 @@ static func _career(ui, page: Node) -> void:
 			if kind == "assassin":
 				terms.append("needs a mercenary aboard")
 			if kind == "marque":
-				terms.append("Haldmark's letter makes ships of the Arc Concord and the Meridian Reaches lawful prizes: boarding one pays a third more, destroying one earns %d cr, and no lane takes it amiss. Everyone else's ships are not covered" % ui.data.scanner.marque_bounty)
+				terms.append("With Haldmark's letter, you can legally attack ships of the Arc Concord and the Meridian Reaches. Boarding one pays a third more, destroying one earns you %d cr, and nobody will hold it against you. It doesn't cover anyone else's ships" % ui.data.scanner.marque_bounty)
 			if kind == "freelance":
-				_text(page, "Freelance: no money from Command and no loan to repay. Buy a pod when you can, and any of the lines of work is still open to you.")
+				_text(page, "Freelance: you get no money from Command, and you've no loan to repay. You can still do any of this work, once you can afford the pod for it.")
 			elif not terms.is_empty():
 				_text(page, "%s: %s." % [Career.name_of(ui.data, kind).capitalize(), ", ".join(terms)])
 	if Career.advance(game, "bounty") > 0:
-		_text(page, "An advance has no interest and no date. It comes back out of %d%% of all you earn." % ui.data.rules.career.share)
+		_text(page, "There's no interest on an advance, and no deadline. Command takes %d%% of what you earn until it's paid." % ui.data.rules.career.share)
 	var row := _row(page)
 	for group in groups:
 		for kind in group[1]:
@@ -853,28 +854,28 @@ static func _port(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	if game.deciding.has("step"):
-		_text(page, "Alongside the ship you stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
+		_text(page, "Alongside the ship you've stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
 	elif adrift(game):
 		_text(page, "In open space, out from the wrecked station", true)
 	else:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.voyage.is_empty() and game.voyage.get("from", "") != "wreck" and game.voyage.to != game.port and game.voyage.has("from") and Fuel.stop_days(game, game.voyage.from, game.voyage.to) > 0:
-		_text(page, "At a depot on the way, taking on reactant." if Fuel.at_depot(game) else "A long lane: one of the days is spent at a depot on the way, taking on reactant.")
+		_text(page, "You've stopped at a depot on the way, to take on reactant." if Fuel.at_depot(game) else "It's a long lane. You'll spend one of the days at a depot, taking on reactant.")
 	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty():
 		var stops: Array = ui.route.map(func(p): return data.ports[p].name)
-		_text(page, "The route in hand goes on: %s." % ", ".join(stops))
+		_text(page, "You still have a route to finish: %s." % ", ".join(stops))
 		_button(_row(page), "Carry on to %s" % data.ports[ui.route[0]].name, ui.carry_on).name = "CarryRoute"
 		if game.deciding.is_empty() and game.vacancy == "":
 			_cry(ui, page, "guides")
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
-		_text(page, "In hand: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
+		_text(page, "You're carrying: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
 		for job in game.matters.get("jobs", []):
-			_text(page, "Also in hand: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, due_text(game, job)])
+			_text(page, "You're also carrying: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, due_text(game, job)])
 	_dock_picture(ui, page)
 	if game.deciding.is_empty() and Bounty.can_deliver(game):       # a second matter that waits here: told on the Dock as well as in the Bar
 		var held := Bounty.entry(game, game.prisoner.id)
-		_text(page, ("%s is dead, and the fee for it is owed here: %d cr." if Bounty.kind(held) == "mark" else "%s is aboard under guard and is to be handed over here: %d cr. It is also done in the Bar.") % [held.name, Bounty.pay_for(game)], true)
+		_text(page, ("%s is dead, and this is where you get paid for it: %d cr." if Bounty.kind(held) == "mark" else "You have %s aboard, under guard. Hand them over here for %d cr. You can do it in the Bar as well.") % [held.name, Bounty.pay_for(game)], true)
 		_chip(ui, _row(page), Words.action(game, {"type": "deliver"}), {"type": "deliver"})
 	if not game.deciding.is_empty():
 		_choice(ui, page)
@@ -889,7 +890,7 @@ static func _port(ui, page: Node) -> void:
 		_last_call(ui, page)
 		return
 	if game.kept_in_port():
-		_text(page, "The ship is held at %s until %s. Trade, jobs and the yard wait; your own crew can still patch things." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
+		_text(page, "The ship is being held at %s until %s. You can't trade, take jobs or use the yard until then, but your own crew can still patch things up." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": game.voyage.arrive - game.watch})
 		_faults(ui, page)
 		return
@@ -926,7 +927,7 @@ static func _port(ui, page: Node) -> void:
 			return commands(data, a)
 		return a.type < b.type if a.type != b.type else a.id < b.id)
 	if offers.is_empty():
-		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
+		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job you have first.")
 	elif not game.job.is_empty():
 		_text(page, "You already have a job. You can take another if it fits in the hold and you can still deliver everything on time.")
 	var known: String = Words.reputation(game, game.port)
@@ -955,7 +956,7 @@ static func _port(ui, page: Node) -> void:
 		if offer.get("intercept", false):
 			_text(page, "Halfway there, you'll go into silent running and wait for the drone, which carries mail faster than light. Listen for the moment it drops out of its lane, then capture its report.")
 		if offer.get("faction_job", false):
-			var owner: String = Words.faction(data.ports[offer.from_port].faction)
+			var owner: String = Words.the_faction(data.ports[offer.from_port].faction)
 			_text(page, "This job is for %s directly. If you let them down, they'll close their doors to you." % owner)
 		if offer.has("lends"):
 			_text(page, "This is more than your hold can take, so Command will fit a %s for free. It's yours to keep afterwards." % data.pods[offer.lends].name.to_lower())
@@ -967,7 +968,7 @@ static func _port(ui, page: Node) -> void:
 		_on_map(ui, choices, offer.to_port)
 	_faults(ui, page)
 	if data.has_yard(game.port):
-		_text(page, "There is a shipyard here: see the Shipyard tab.")
+		_text(page, "There's a shipyard here. Go to the Shipyard tab.")
 	for id in data.stations:
 		if game.stations[id].known == 1 and game.port == data.stations[id].from and game.voyage.is_empty():
 			_text(page, "%s: %d days out of the way. %s" % [data.stations[id].name, data.stations[id].days, "Yours as a store." if game.stations[id].claimed == 1 else "Not yet claimed."], true)
@@ -987,7 +988,7 @@ static func _faults(ui, page: Node) -> void:
 		var record: Dictionary = data.faults[id]
 		if record.picture.has("broken"):
 			_picture(page, record.picture.broken if state.broken else record.picture.patched, 200)
-		_text(page, "%s: %s" % [record.name, "BROKEN" if state.broken else "patched, and will fail again"], true)
+		_text(page, "%s: %s" % [record.name, "BROKEN" if state.broken else "patched, and it won't last"], true)
 		if state.broken:
 			_text(page, record.text.sign)
 			_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
@@ -1002,10 +1003,10 @@ static func _station(ui, page: Node) -> void:
 	_text(page, station.name, true)
 	_picture(page, "places/" + id if ResourceLoader.exists("res://art/pic/places/%s.webp" % id) else "places/wreck", 220)
 	if state.claimed == 0:
-		_text(page, "Dark and cold, its docking ring still sound. Nobody has claimed it. Claiming it is a die roll (a %d or better; a miserable crew rolls worse). Failing costs a day and is seen." % station.claim_roll)
+		_text(page, "It's dark and cold, but the docking ring still works. Nobody has claimed it. To claim it, you need to roll %d or better on a die, and an unhappy crew rolls worse. If you fail, you lose a day, and somebody will notice." % station.claim_roll)
 		_chip(ui, _row(page), Words.action(game, {"type": "claim"}), {"type": "claim"})
 	else:
-		_text(page, "Yours as a store: %d of %d crates in it. Nothing is stolen here. The more often you come, the more ships learn of it." % [Stations.stored(game, id), station.capacity])
+		_text(page, "This is your store. It has %d of %d crates in it. Nothing gets stolen here, but the more often you come, the more people know about it." % [Stations.stored(game, id), station.capacity])
 		for good in game.cargo:
 			_chip(ui, _row(page), Words.action(game, {"type": "stash", "good": good, "crates": game.cargo[good]}), {"type": "stash", "good": good, "crates": game.cargo[good]})
 		for good in state.stock:
@@ -1013,7 +1014,7 @@ static func _station(ui, page: Node) -> void:
 		for pod in game.pods:
 			if Pods.can_unfit(game, pod) == "" and pod in game.loaned:
 				_chip(ui, _row(page), Words.action(game, {"type": "unfit", "pod": pod}), {"type": "unfit", "pod": pod})
-	_text(page, "Seen here lately: %d (more than %d gets you hunted)." % [state.traffic, station.traffic_free])
+	_text(page, "Times you've been seen here lately: %d (more than %d gets you hunted)." % [state.traffic, station.traffic_free])
 	_chip(ui, _row(page), "Leave the station", {"type": "leave"})
 
 
@@ -1033,10 +1034,10 @@ static func _shipyard(ui, page: Node) -> void:
 				any = true
 				if data.faults[id].picture.has("broken"):
 					_picture(page, data.faults[id].picture.broken if state.broken else data.faults[id].picture.patched, 160)
-				_text(page, "%s: %s" % [data.faults[id].name, "BROKEN" if state.broken else "patched, and will fail again"])
+				_text(page, "%s: %s" % [data.faults[id].name, "BROKEN" if state.broken else "patched, and it won't last"])
 				_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
 		if not any:
-			_text(page, "Nothing aboard needs the yard's tools.")
+			_text(page, "Nothing aboard needs the yard at the moment.")
 	if game.port == data.rules.repair_port:
 		_text(page, "Better parts", true)
 		for id in data.rules.upgrades:
@@ -1051,7 +1052,7 @@ static func _shipyard(ui, page: Node) -> void:
 				_text(page, "It costs %d cr." % part.cost)
 	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards or Pods.is_return_place(game, id))
 	if game.port in data.rules.command_return_at:
-		_text(page, "Command's yard. Pods Command has lent can be handed back here.")
+		_text(page, "This is one of Command's yards. If Command has given you a pod, you can hand it back here.")
 	if here.is_empty():
 		return
 	_text(page, "Pods", true)
@@ -1064,7 +1065,7 @@ static func _shipyard(ui, page: Node) -> void:
 		_text(page, "%s: %s" % [pod.name, pod.text])
 		var why: String = Pods.can_unfit(game, id) if id in game.pods else Pods.can_fit(game, id)
 		if why != "":
-			_text(page, ("It cannot come off now: %s." if id in game.pods else "Cannot fit it now: %s.") % why)
+			_text(page, ("It can't come off now: %s." if id in game.pods else "Cannot fit it now: %s.") % why)
 		else:
 			var kind: String = "unfit" if id in game.pods else "fit"
 			_chip(ui, _row(page), Words.action(game, {"type": kind, "pod": id}), {"type": kind, "pod": id})
@@ -1078,7 +1079,7 @@ static func _ship_state(ui, page: Node) -> void:
 	if not game.pods.is_empty():
 		lines.append("Fitted: %s. Bays %d of %d. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Pods.bays_used(game), Pods.bays(game), Market.hold(game)])
 	for id in Faults.active_ids(game):
-		lines.append("%s: %s" % [data.faults[id].name, data.faults[id].text.sign if game.faults[id].broken else "patched, and will fail again."])
+		lines.append("%s: %s" % [data.faults[id].name, data.faults[id].text.sign if game.faults[id].broken else "patched, and it won't last."])
 	if game.director.omen != "":
 		lines.append("Engineer's note: %s" % data.faults[game.director.omen].text.omen)
 	for id in data.stations:
@@ -1111,7 +1112,7 @@ static func _jobs(ui, page: Node) -> void:
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
-		_text(page, "None. Delivery jobs are on offer on the Dock page when the ship is docked.")
+		_text(page, "You don't have a job. When you're docked, you'll find some on the Dock page.")
 		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
@@ -1136,33 +1137,33 @@ static func _jobs(ui, page: Node) -> void:
 	var lines: Array = []
 	var under: bool = not game.dive.is_empty()
 	if not game.deciding.is_empty():
-		lines.append("A choice is waiting. Settle it on the Dock page.")
+		lines.append("You have a decision to make, on the Dock page.")
 	elif not game.voyage.is_empty() and game.voyage.to != game.port:
-		lines.append("On the way from %s to %s, due in on day %d watch %d." % [Words.port(data, game.voyage.from), Words.port(data, game.voyage.to), 1 + game.voyage.arrive / 4, game.voyage.arrive % 4 + 1])
+		lines.append("You're on your way from %s to %s, and you'll arrive on day %d, watch %d." % [Words.port(data, game.voyage.from), Words.port(data, game.voyage.to), 1 + game.voyage.arrive / 4, game.voyage.arrive % 4 + 1])
 	else:
 		lines.append("Docked at %s." % Words.port(data, game.port))
 	if entry.to_port != game.port or not game.voyage.is_empty():
 		lines.append("The job ends at %s." % Words.port(data, entry.to_port))
 	if entry.has("boarding"):
 		if game.job.has("got"):
-			lines.append("The ship has been boarded. Nothing more to do but deliver.")
+			lines.append("You've boarded the ship. All you have to do now is deliver.")
 		elif game.deciding.has("step"):
-			lines.append("You are alongside the ship you stopped.")
+			lines.append("You're alongside the ship you stopped.")
 		else:
-			lines.append("Halfway there the Navigator jumps across the bow of %s. You choose what is done." % entry.boarding.target)
+			lines.append("Halfway there, your Navigator will jump across the path of %s. After that, it's up to you." % entry.boarding.target)
 	elif entry.get("hunt", "") != "":
-		lines.append("A raider has been boarded. Deliver the proof." if game.job.has("got") else "No raider boarded yet. Find one on the scanner, or let it find you.")
+		lines.append("You've boarded a raider. Now deliver the proof." if game.job.has("got") else "You haven't boarded a raider yet. Find one on the scanner, or let one find you.")
 		if not game.job.has("got") and Faults.has_effect(game, "scanner_out"):
-			lines.append("The scanner is burned out, so the hunt is harder: the raiders will have to find you. A yard, or a good mechanic in a bar, can mend it.")
+			lines.append("The scanner is burned out, so you'll have to wait for the raiders to find you. A shipyard can mend it, and so can a good mechanic in a bar.")
 	elif entry.get("intercept", false):
-		lines.append("Halfway there the ship goes under to wait for the messenger drone. Miss it and the job is lost." if not game.job.has("got") else "The drone's report is in hand.")
+		lines.append("Halfway there, you'll go under and wait for the messenger drone. If you miss it, you lose the job." if not game.job.has("got") else "You have the drone's report.")
 	elif entry.has("deck"):
 		lines.append("On arrival: %s" % entry.deck.situation)
 	elif entry.has("decision"):
 		lines.append("On arrival: %s" % entry.decision.situation)
 	else:
-		lines.append("Deliver it and you are paid on arrival.")
-	lines.append("The ship is %s." % ("under (Silent Running): the Helm tab is the way out" if under else "on the surface, not hiding"))
+		lines.append("Deliver it, and you'll be paid when you arrive.")
+	lines.append("The ship is %s." % ("under (Silent Running): go to the Helm tab" if under else "on the surface, not hiding"))
 	for line in lines:
 		_text(page, line)
 	_ship_state(ui, page)
@@ -1203,7 +1204,7 @@ static func due_text(game, job := {}) -> String:
 	var due: int = of.day + game.data.jobs[of.id].days_allowed
 	var left: int = Jobs.last_day(game, of) - game.day()
 	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
-	return "Due by day %d, then paid less for each day late; %s." % [due, lost]
+	return "Due by day %d. You'll be paid less for each day you're late; %s." % [due, lost]
 
 
 # A cost the purse cannot meet: who to borrow from, or what to sell.
@@ -1211,7 +1212,7 @@ static func _short(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules
 	_text(page, "SHORT OF CASH", true)
-	_text(page, "A cost fell due and the purse is %d cr short. Choose how to cover it. Nothing else can be done until it is covered." % -game.cash)
+	_text(page, "You have a bill to pay, and you're %d cr short. You can't do anything else until you've covered it." % -game.cash)
 	var row := _row(page)
 	for a in Money.options(game):
 		if a.type == "borrow":
@@ -1219,12 +1220,12 @@ static func _short(ui, page: Node) -> void:
 			var got: int = rules.bank.loan if bank else rules.loan_amount
 			var owe: int = Money.bank_repayment(game) if bank else Money.repayment(game)
 			var days: int = rules.bank.days if bank else rules.loan_days
-			_text(page, "%s: you get %d cr and owe %d cr within %d days.%s" % [Words.shark(a.shark), got, owe, days, "" if bank or not game.debts.has(a.shark) else " You already owe them: this is added to it."])
+			_text(page, "%s: you get %d cr and owe %d cr within %d days.%s" % [Words.shark(a.shark), got, owe, days, "" if bank or not game.debts.has(a.shark) else " This is added to what you already owe them."])
 			_chip(ui, row, Words.action(game, a), a)
 	if not game.debts.has("bank"):
 		var why: String = Money.bank_refuses(game)
 		if why != "":
-			_text(page, "The bank will not lend: %s." % why)
+			_text(page, "The bank won't lend to you: %s." % why)
 	var sells: Array = Money.options(game).filter(func(a): return a.type != "borrow")
 	if not sells.is_empty():
 		_text(page, "Or sell something:", true)
@@ -1236,7 +1237,7 @@ static func _short(ui, page: Node) -> void:
 static func _last_call(ui, page: Node) -> void:
 	_text(page, "THE TIME IS UP", true)
 	_text(page, ui.data.rules.last_call_text)
-	_text(page, "What you have on each of them is on the Board tab. You may name anyone, whatever the notes say; a wrong name costs what a wrong charge costs, and the spy still goes.")
+	_text(page, "The Board tab has what you know about each of them. You can name anyone you like. If you're wrong, it'll cost you just as much as a wrong charge, and the spy still gets away.")
 	for person in Verdict.nameable(ui.game):
 		var support: Array = Strength.support(ui.game.notes, person)
 		_text(page, "%s: %s" % [Words.crew(ui.data, person), "nothing against them" if support.is_empty() else Strength.LEVELS[mini(support.size(), 3)] + " (" + "; ".join(support.map(func(k): return Strength.WORDS[k])) + ")"])
@@ -1246,7 +1247,7 @@ static func _last_call(ui, page: Node) -> void:
 
 static func _vacancy(ui, page: Node) -> void:
 	var post: String = ui.game.vacancy
-	_text(page, "The %s's post is empty. Choose who fills it." % ui.data.crew[post].role, true)
+	_text(page, "You need a new %s. Choose who gets the job." % ui.data.crew[post].role, true)
 	for c in ui.data.replacements[post].candidates:
 		var line := HBoxContainer.new()
 		page.add_child(line)
@@ -1260,7 +1261,7 @@ static func _helm(ui, page: Node) -> void:
 	var game = ui.game
 	var rules: Dictionary = ui.data.rules.dive
 	if game.dive.is_empty():          # not under: nothing to order here
-		_text(page, "No hunter is overhead. Nothing to do at the helm.")
+		_text(page, "There's no hunter overhead, and nothing for you to do at the helm.")
 		_journey(ui, page)
 		return
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
@@ -1272,19 +1273,19 @@ static func _helm(ui, page: Node) -> void:
 	_picture(row, "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
 	_scene(row, "signals", [_holder(game, post)], 200)
 	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text(page, "On the EAR (Emission Array Receiver, the ship's only sense while under): %s. The crew take turns." % who)
+	_text(page, "On the EAR (the Emission Array Receiver, which is all you can hear with while you're under): %s. The crew take turns." % who)
 	if game.dive.has("sun"):
-		_text(page, "A sun is close and drowns the array: listening learns nothing. An active search will, and is heard.")
+		_text(page, "There's a sun close by, and it's drowning out the array. You won't learn anything by listening. An active search will work, but the hunter will hear it.")
 	if game.dive.known:
-		_text(page, "%s has the hunter's rhythm: %s" % [who, "a sweep passes this turn." if Dive.sweeping(game) else "quiet this turn."])
+		_text(page, "%s has worked out the hunter's rhythm: %s" % [who, "there's a sweep this turn." if Dive.sweeping(game) else "quiet this turn."])
 		if game.dive.has("drone") and not game.dive.got:
 			var turns: int = game.dive.drone - game.dive.turn
-			_text(page, "The drone passes " + ("this turn: capture it now." if turns == 0 else ("in %d turn%s." % [turns, "" if turns == 1 else "s"] if turns > 0 else "no more: it has gone by.")))
+			_text(page, "The drone passes " + ("this turn. Capture it now." if turns == 0 else ("in %d turn%s." % [turns, "" if turns == 1 else "s"] if turns > 0 else "no more. It's gone.")))
 	else:
-		_text(page, "A sweep passes every %d turns. %s to learn which." % [rules.cycle, "Search" if game.dive.has("sun") else "Listen"])
+		_text(page, "There's a sweep every %d turns. %s to find out which." % [rules.cycle, "Search" if game.dive.has("sun") else "Listen"])
 	if game.dive.has("drone") and game.dive.got:
-		_text(page, "The report is caught. Stay unfound until the end.")
-	_text(page, "If found, or too hot, you are forced up. Running quiet throughout is safe, but not free.")
+		_text(page, "You've got the report. Now stay hidden until the end.")
+	_text(page, "If you're found, or you get too hot, you'll be forced up. You can stay quiet the whole way through. That's safe, but it isn't free.")
 	_heat(ui, page, game.dive)
 	for name in Dive.orders_now(game):
 		var order: Dictionary = rules.orders[name]
@@ -1294,7 +1295,7 @@ static func _helm(ui, page: Node) -> void:
 			{"type": "order", "order": name})
 	_trouble(ui, page)
 	if Hunt.offered(game):
-		_chip(ui, _row(page), "Turn and hunt it: find it, then surface in front of it or behind", {"type": "hunt"})
+		_chip(ui, _row(page), "Turn round and hunt it. Find it, then surface in front of it or behind it", {"type": "hunt"})
 
 
 # Something wrong aboard while under: what it is, who would know, and the orders that send someone (each takes the turn).
@@ -1309,7 +1310,7 @@ static func _trouble(ui, page: Node) -> void:
 		text += " %s and %s." % [Words.holder(game, open.pair[0]), Words.holder(game, open.pair[1])]
 	_text(page, "TROUBLE ABOARD: %s %s" % [kind.name, kind.where], true).name = "TroubleHead"
 	_text(page, text + (" It is getting worse." if open.age >= game.data.peril.troubles.worse_at else "")).name = "TroubleText"
-	_text(page, kind.hint + " Sending someone takes the turn.")
+	_text(page, kind.hint + " If you send someone, that's your turn.")
 	for act in Dive.sends(game):
 		var span: Vector2i = Dive.range_of(game, "send", act.post)
 		var noise: String = "%+d" % span.x if span.x == span.y else "%+d to %+d" % [span.x, span.y]
@@ -1354,7 +1355,7 @@ static func _console(ui, page: Node) -> void:
 		_console_line(box, crt, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_console_line(box, crt, "Logged: " + line)
-	_console_line(box, crt, "You may ask me about the powers, places and people we have met, and what we have found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
+	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -1392,7 +1393,7 @@ static func _console_line(box: Node, crt: bool, words: String, heading := false,
 
 
 static func _notes(ui, page: Node) -> void:
-	_text(page, "Your own notes on this game. They are kept as you type.", true)
+	_text(page, "Your own notes on this game. They're saved as you type.", true)
 	var pad := TextEdit.new()
 	pad.name = "Notes"
 	pad.text = ui.jottings
@@ -1413,12 +1414,12 @@ static func _deck(ui, page: Node) -> void:
 	var room: String = ui.deck_pick
 	_text(page, Words.room(data, room), true)
 	_text(page, data.rooms[room].holds)
-	_text(page, "Door sensor: the ship logs each time the door opens, not who went through." if room in data.spy_case.door_sensor_rooms
-		else "No door sensor: nothing records who comes or goes.")
+	_text(page, "There's a door sensor. It logs each time the door opens, but not who went through." if room in data.spy_case.door_sensor_rooms
+		else "There's no door sensor, so nothing records who comes and goes.")
 	if room == "mess":
-		_text(page, "The ration dispenser records who draws a ration.")
+		_text(page, "The ration dispenser records everyone who takes a ration.")
 	if room == "bunks":
-		_text(page, "The bunk monitor records who is in a bunk.")
+		_text(page, "The bunk monitor records who's in bed.")
 	var records: Array = data.spy_case.ship_records.values().filter(func(r): return r.room == room).map(func(r): return r.name)
 	if not records.is_empty():
 		_text(page, "Ship records from here: %s." % ", ".join(records))
@@ -1442,7 +1443,7 @@ static func _pods(ui, page: Node) -> void:
 			_picture(row, "pods/" + id, 110, 200)
 		_text(row, "%s%s. %s" % [ui.data.pods[id].name, " (lent by Command)" if id in game.loaned else "", ui.data.pods[id].text])
 	if game.pods.is_empty():
-		_text(page, "No pod is fitted. A shipyard can fit one.")
+		_text(page, "You haven't fitted any pods. A shipyard can do it.")
 
 
 static func _reel(ui, box: Node) -> void:
@@ -1487,7 +1488,7 @@ static func ending(ui, box: Node) -> void:
 		_reel_button(ui, out)
 		_button(out, "Main menu", func():
 			ui.game = null
-			ui.message = "Choose a new game or load a saved one."
+			ui.message = "Start a new game, or load a saved one."
 			ui.refresh())
 		return
 	if ui.data.peril.endings.has(ui.game.ending.outcome):
@@ -1496,20 +1497,20 @@ static func ending(ui, box: Node) -> void:
 		_reel_button(ui, gone)
 		_button(gone, "Main menu", func():
 			ui.game = null
-			ui.message = "Choose a new game or load a saved one."
+			ui.message = "Start a new game, or load a saved one."
 			ui.refresh())
 		return
 	if ui.game.pods.has("brig"):
 		_picture(box, "places/brig", 220)
-		_text(box, "Here it ends, in the brig.", true)
+		_text(box, "This is where it ends, in the brig.", true)
 	else:
 		_picture(box, "events/cuffed", 220)
-		_text(box, "Here it ends, in the bunk room, in cuffs.", true)
+		_text(box, "This is where it ends, in the bunk room, in handcuffs.", true)
 	var row := _row(box)
 	_reel_button(ui, row)
 	_button(row, "Main menu", func():
 		ui.game = null
-		ui.message = "Choose a new game or load a saved one."
+		ui.message = "Start a new game, or load a saved one."
 		ui.refresh())
 
 
@@ -1573,11 +1574,11 @@ static func closed(ui, box: Node) -> void:
 		return
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
 	_picture(box, "events/brandt-table", 220)
-	_text(box, "Command: \"Good. The agent is off your ship. There is more you will need to know, and more for you to do. Stand by.\"", true)
+	_text(box, "Command: \"Good work, Captain. The agent is off your ship. There's more you'll need to know, and more we'd like you to do. We'll be in touch.\"", true)
 	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
-	_text(box, "With the spy off the ship, Command has cleared the ship's papers. The lanes out of Grenzstern now show on the Map, and eleven more systems lie beyond them, each with its own places, prices and work. A lane takes days; the ship pays wages, reactant and a docking fee for every leg, as it does between any two places (the tanks are filled with reactant at each departure, at the price of the place it leaves). Pick a place in another system on the Map and the ship plans the route and follows it leg by leg, stopping whenever something needs the Captain. Trade and jobs go on, and Command will be in touch.")
-	_text(box, "From here you are to manage the ship and its crew yourself, paying them, feeding them and keeping them in good heart, while you look into the enemy on Haldmark Command's behalf. Command will tell you what it needs; the rest is your own affair.")
+	_text(box, "Now that the spy is gone, Command has cleared your papers. You'll find the lanes out of Grenzstern on the Map, with more systems beyond them, each with its own places, prices and work. A lane takes several days, and every stretch costs you wages, fuel and a docking fee. Pick a place in another system, and the ship will plan the route and follow it, stopping whenever it needs you.")
+	_text(box, "From here on, the ship is yours to run. Keep the crew paid, fed and cheerful, and look into the enemy when Command asks you to. The rest is up to you.")
 	_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 
 
@@ -1587,7 +1588,7 @@ static func job_done(ui, box: Node) -> void:
 		var won: bool = ui.done.duel == "destroyed"
 		_picture(box, "events/duel-" + ui.done.duel, 320)
 		_text(box, "THE HUNTER IS DESTROYED" if won else "WE ARE HIT", true)
-		_text(box, "Space closed on it, and nothing came out." if won else "The collapse caught the ship and threw it clear. There will be repairs to pay for.")
+		_text(box, "Space closed on it, and nothing came out." if won else "The collapse caught your ship and threw it clear. You'll have repairs to pay for.")
 		_button(_row(box), "Carry on", func(): ui.look_at("done", {})).name = "CarryOn"
 		return
 	var entry: Dictionary = ui.data.jobs[ui.done.job]
@@ -1636,12 +1637,12 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
 		return
 	_text(box, title, true)
-	_text(box, {"exposed": "You set it out from three directions. %s does not deny it, and is put off the ship." % who,
-		"removed": "%s denies it to the last. You put them off the ship all the same, and you were right." % who,
-		"arrested": "%s slipped off the ship before you could name them, and reported it. It is taken, and you and your crew are arrested." % who}[end.outcome])
+	_text(box, {"exposed": "You lay it all out, from three directions. %s doesn't deny it. You put them off the ship." % who,
+		"removed": "%s denies it right to the end. You put them off the ship all the same, and you were right." % who,
+		"arrested": "%s slipped off the ship before you could name them, and reported you. The ship is seized, and you and your crew are arrested." % who}[end.outcome])
 	_text(box, end.reason)
 	if not end.wrong.is_empty():
-		_text(box, "Wrongly accused on the way: %s." % ", ".join(end.wrong.map(func(p): return data.crew[p].name)))
+		_text(box, "You wrongly accused: %s." % ", ".join(end.wrong.map(func(p): return data.crew[p].name)))
 	for post in end.hired.keys().filter(func(k): return end.hired[k] != ""):
 		_text(box, "New %s: %s." % [data.crew[post].role, Words.candidate(data, post, end.hired[post]).name])
 	_text(box, "Day %d. %d cr in hand, %d cr owed, morale %d of 5." % [end.day, end.cash, end.owed, end.morale])
@@ -1682,14 +1683,14 @@ static func _checklist(ui, page: Node) -> void:
 	var looked: int = asked.keys().filter(func(r): return seen.get("inspect", {}).has(r)).size()
 	var items: Array = [
 		["Get to know the crew: %d of %d" % [count.call("ask_home"), crew], count.call("ask_home") >= crew, "Crew"],
-		["Ask what gives each of them away: %d of %d described" % [count.call("ask_about"), crew], count.call("ask_about") >= crew, "Crew"],
+		["Ask how you'd recognise each of them: %d of %d described" % [count.call("ask_about"), crew], count.call("ask_about") >= crew, "Crew"],
 		["Inspect where things happened: %d of %d rooms" % [looked, asked.size()], not asked.is_empty() and looked == asked.size(), "Ship"],
 		["Read door logs and records", count.call("read_door") > 0 and count.call("read_record") > 0, "Ship"],
 		["Check the records for tampering", count.call("read_integrity") > 0, "Ship"],
 		["Ask where they were", count.call("ask_where") > 0, "Crew"],
 		["Ask who they saw, and who passed", count.call("ask_saw") > 0, "Crew"],
 		["Search lockers: %d of %d" % [count.call("search"), crew], count.call("search") >= crew, "Crew"],
-		["Put what you have found to someone", count.call("confront") > 0, "Crew"],
+		["Confront someone with what you've found", count.call("confront") > 0, "Crew"],
 	]
 	_text(page, "What you can do", true)
 	for item in items:
@@ -1706,7 +1707,7 @@ static func _party_chips(ui, page: Node) -> void:
 	var game = ui.game
 	if not Bar.mustering(game):
 		return
-	_text(page, "Who goes across with you? Their crew may make a stand.%s" % ("" if Bar.limit(game) >= 4 else " It is a small ship: the lock takes only %d with you." % Bar.limit(game)))
+	_text(page, "Who's going across with you? Their crew may put up a fight.%s" % ("" if Bar.limit(game) >= 4 else " It's a small ship, and only %d can fit through the airlock with you." % Bar.limit(game)))
 	var mates := _row(page)
 	for who in Bar.companions(game):
 		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
@@ -1723,17 +1724,17 @@ static func _boarding(ui, page: Node) -> void:
 		var option: Dictionary = scene.options[i]
 		var facts: Array = []
 		if option.has("roll_needed"):
-			facts.append("needs %d or better on a die%s; if not, it takes a day" % [option.roll_needed, " (yours: -1)" if ui.game.morale <= 2 else ""])
+			facts.append("you need to roll %d or better on a die%s; if you don't, it takes a day" % [option.roll_needed, " (yours: -1)" if ui.game.morale <= 2 else ""])
 		if option.has("watches"):
 			facts.append("takes a day, and the hunters notice")
 		if option.get("abort", false):
 			facts.append("the job is lost")
 		if option.get("loot", false):
-			facts.append("room in the hold for %d" % maxi(0, Market.space(ui.game)))
+			facts.append("you have room for %d crates" % maxi(0, Market.space(ui.game)))
 		if option.get("victim", false):
 			facts.append("they will remember it")
 		if option.get("morale", 0) < 0:
-			facts.append("the crew will not like it")
+			facts.append("the crew won't like it")
 		if option.get("morale", 0) > 0:
 			facts.append("the crew will approve")
 		if option.get("pursuit", false):
@@ -1749,9 +1750,9 @@ static func _cards(ui, page: Node) -> void:
 	var d: Dictionary = Deck.state(game)
 	var kind: Dictionary = ui.data.storylets.decks.kinds[ui.data.jobs[game.job.id].type]
 	if game.deciding.late > 0:
-		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
-	_text(page, "%s. %d cards lie face down; the chance of a good outcome is %s." % [kind.title, d.good + d.bad, Deck.band(game)], true).name = "DeckBand"
-	_text(page, "Cards are struck until only good ones or only bad ones are left. Pay if it goes well: %d cr; if it goes badly you pay %d cr and are not paid." % [Jobs.scaled(ui.data.jobs[game.job.id].pay, game.job.scale), ui.data.jobs[game.job.id].deck.fail_cost])
+		_text(page, "You're %d days late, so your pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
+	_text(page, "%s. There are %d cards face down. Your chances are %s." % [kind.title, d.good + d.bad, Deck.band(game)], true).name = "DeckBand"
+	_text(page, "Some of the cards are good and some are bad. Cross them out until only one kind is left. If the good ones are left, you're paid %d cr. If the bad ones are, you aren't paid, and you owe %d cr." % [Jobs.scaled(ui.data.jobs[game.job.id].pay, game.job.scale), ui.data.jobs[game.job.id].deck.fail_cost])
 	for move in Deck.moves(game):
 		_chip(ui, _row(page), Words.action(game, move), move)
 
@@ -1767,7 +1768,7 @@ static func _choice(ui, page: Node) -> void:
 		_cards(ui, page)
 		return
 	if game.deciding.late > 0:
-		_text(page, "You are %d days late: any pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
+		_text(page, "You're %d days late, so your pay is cut by %d%%." % [game.deciding.late, mini(100, game.deciding.late * ui.data.rules.late_percent_per_day)])
 	for i in decision.options.size():
 		var option: Dictionary = decision.options[i]
 		if Storylets.missed(game, option):        # the post stands empty: a hint, not a choice
@@ -1783,18 +1784,18 @@ static func _choice(ui, page: Node) -> void:
 		if option.extra_days > 0:
 			facts.append("%d more days" % option.extra_days)
 		if option.morale < 0:
-			facts.append("the crew will not like it")
+			facts.append("the crew won't like it")
 		if option.roll_needed > 0:
 			var bonus: int = ui.data.rules.risk_bonus if game.day() <= game.nerve_until else 0
 			var low: int = 1 if game.morale <= 2 else 0
-			facts.append("needs %d or better on a die (yours: %+d)" % [option.roll_needed, bonus - low])
+			facts.append("you need to roll %d or better on a die (yours: %+d)" % [option.roll_needed, bonus - low])
 			var fail: Array = []
 			if option.fail_cost > 0:
 				fail.append("fined %d cr" % option.fail_cost)
 			fail.append("still paid" if option.paid_on_fail else "not paid")
 			if not option.standing_fail.is_empty():
 				fail.append(_mind(option.standing_fail))
-			facts.append("on a fail: " + ", ".join(fail))
+			facts.append("if it goes wrong: " + ", ".join(fail))
 		if not option.standing_pass.is_empty():
 			facts.append(_mind(option.standing_pass))
 		_text(page, "%s\n%s." % [Words.option_text(game, option), "; ".join(facts)])
@@ -1830,7 +1831,7 @@ static func _map(ui, page: Node) -> void:
 		if view.system() != view.own_system():
 			_button(turn, "Where the ship is", ui.show_system.bind(view.own_system())).name = "Home"
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where the job in hand goes. Green: bar work. Red: where a debt can be paid. A yellow sun marks a way that passes close to one.")
+	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs on offer here go. Green: work from the bar. Red: where you can pay a debt. A yellow sun marks a route that passes close to one.")
 	if not game.job.is_empty():
 		_text(page, "%s. %s" % [Words.job_name(game, game.job.id), due_text(game)])
 	for who in game.debts:
@@ -1842,7 +1843,39 @@ static func _course(ui, page: Node) -> void:
 	_selected(ui, page)
 	if ui.port_pick != "" and ui.port_pick != ui.game.port and ui.game.deciding.is_empty():
 		_jobs_to(ui, page, ui.port_pick)        # below the orders to set out, so the buttons keep their place
+	_place(ui, page, ui.port_pick if ui.port_pick != "" else ui.game.port)
+	_jobs_by_place(ui, page)
 	_destinations(ui, page)
+
+
+# What the place picked is like (core/places.gd); with none picked, the one the ship is at.
+static func _place(ui, page: Node, port: String) -> void:
+	if ui.map_system != "" and ui.port_pick == "":        # looking at another system: that is told instead
+		_text(page, Places.system_line(ui.data, ui.map_system)).name = "SystemAbout"
+		return
+	var lines: Array = Places.about(ui.game, port)
+	_text(page, lines[0], true).name = "PlaceAbout"
+	_text(page, "\n".join(lines.slice(1)))
+
+
+# Where the jobs on offer here go, a button for each place, those in the Captain's direction first.
+static func _jobs_by_place(ui, page: Node) -> void:
+	var game = ui.game
+	var going: Dictionary = MapView.offers(game)
+	if going.is_empty():
+		return
+	var targets: Array = direction_targets(game, ui.data)
+	var places: Array = going.keys()
+	var toward := {}
+	for p in places:
+		toward[p] = JobHints.direction(game, p, targets)
+	places.sort_custom(func(a, b): return a < b if (toward[a] == "") == (toward[b] == "") else toward[a] != "")
+	_text(page, "Where the jobs on offer here go", true).name = "JobsByPlace"
+	for p in places.filter(func(q): return toward[q] != ""):
+		_text(page, toward[p])
+	var row := _row(page)
+	for p in places:
+		_pick(ui, row, "%s: %s%s" % [Words.port(ui.data, p), MapView.counted(going[p]), " (your direction)" if toward[p] != "" else ""], "port_pick", p)
 
 
 static func _destinations(ui, page: Node) -> void:
@@ -1863,6 +1896,7 @@ static func _destinations(ui, page: Node) -> void:
 		if ui.route_system != "" and ui.data.systems.has(ui.route_system):
 			_picture(page, "systems/" + ui.route_system, 180)
 			_text(page, "%s: %s." % [ui.data.systems[ui.route_system].name, ui.data.systems[ui.route_system].sovereign])
+			_text(page, ui.data.places.systems[ui.route_system])
 			var places := _row(page)
 			for place in ui.data.systems[ui.route_system].ports:
 				_pick(ui, places, Words.port(ui.data, place), "port_pick", place)
@@ -1872,13 +1906,18 @@ static func _destinations(ui, page: Node) -> void:
 static func direction_targets(game, data) -> Array:
 	var out: Array = []
 	for job in Jobs.held(game):
-		out.append({"port": data.jobs[job.id].to_port, "label": "a job in hand"})
+		out.append({"port": data.jobs[job.id].to_port, "label": "you have a delivery to make"})
 	for item in plot_items(game, data):
 		if item.port != "":
-			out.append({"port": item.port, "label": "a task in hand (%s)" % item.title})
+			out.append({"port": item.port, "label": "you have a task (%s)" % item.title})
 	var leader: Dictionary = Dossier.leader(game)
 	if not leader.is_empty():
-		out.append({"port": leader.port, "label": "Command's brief"})
+		out.append({"port": leader.port, "label": "you have Command's brief to follow"})
+	for mark in MapView.wanted(game):          # everything else the Map flags: whatever it shows as business is a direction to go in
+		if mark.colour != MapView.DEBT and not out.any(func(t): return t.port == mark.port):
+			out.append({"port": mark.port, "label": "you have something to do"})
+	for t in out:
+		t["path"] = Routes.plan(game, t.port)
 	return out
 
 
@@ -1890,11 +1929,12 @@ static func _jobs_to(ui, page: Node, to: String) -> void:
 	var here: Array = Jobs.candidates(game).filter(func(o): return o.to_port == to)
 	if here.is_empty():
 		return
+	var targets: Array = direction_targets(game, ui.data)
 	_text(page, "Jobs on offer here that go to %s" % Words.port(ui.data, to), true)
 	for offer in here:
 		var why: String = Jobs.refusal(game, offer)
 		_text(page, "%s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
-		var toward: String = JobHints.direction(game, offer.to_port, direction_targets(game, ui.data))
+		var toward: String = JobHints.direction(game, offer.to_port, targets)
 		if toward != "":
 			_text(page, toward, true)
 		if why == "":
@@ -1912,43 +1952,43 @@ static func _selected(ui, page: Node) -> void:
 	if to == "" or to == game.port:
 		_text(page, "Pick a destination.")
 		return
-	_text(page, "Reactant costs %d cr a day here; the tanks are topped up when the ship sets out." % Money.fuel(game, game.port))
+	_text(page, "Reactant costs %d cr a day here. The tanks are filled up when you leave." % Money.fuel(game, game.port))
 	if not game.can_sail(game.port, to):
 		var path: Array = Routes.plan(game, to)
 		if path.is_empty():
-			_text(page, "There is no way to %s from here." % Words.port(ui.data, to))
+			_text(page, "You can't get to %s from here." % Words.port(ui.data, to))
 			return
 		var sum: Dictionary = Routes.summary(game, path)
-		_text(page, "Route to %s: %s. %d days, about %d cr in wages, reactant and docking." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
+		_text(page, "Route to %s: %s. It takes %d days, and costs about %d cr in wages, fuel and docking fees." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
 		var yards: Array = path.slice(0, path.size() - 1).filter(func(p): return ui.data.rules.repair_port == p)
 		if not yards.is_empty():
-			_text(page, "The way passes %s, which has the shipyard. If anything is broken the route will wait there for you." % Words.port(ui.data, yards[0]))
+			_text(page, "You'll pass %s, which has a shipyard. If anything's broken, the ship will wait there for you." % Words.port(ui.data, yards[0]))
 		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
 		if path.any(func(p): return World.cordon(game, game.port, p)):
-			_text(page, "Haldmark's warships hold the lanes in. The leg that crosses them is run silent on its own.")
+			_text(page, "Haldmark's warships are holding the lanes. The ship will run silent by itself to get past them.")
 		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window"]:
-			_text(page, "There is a reason to come in unseen at the end.")
+			_text(page, "You have a reason to arrive unseen.")
 			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
 		return
 	var days: int = Fuel.days(game, game.port, to)
-	_text(page, "%s: %d days, %d cr (wages, reactant and docking)." % [Words.port(ui.data, to), days, _fare(game, to)])
+	_text(page, "%s: %d days, %d cr (wages, fuel and docking fees)." % [Words.port(ui.data, to), days, _fare(game, to)])
 	if Fuel.stop_days(game, game.port, to) > 0:
-		_text(page, "The lane is longer than the tanks reach: it includes a day at a depot for reactant. An extended fuel tank, fitted at a yard, would take it straight through.")
+		_text(page, "It's too far for one tank of fuel, so you'll spend a day at a depot on the way. With an extended fuel tank, from a shipyard, you could go straight through.")
 	if Dive.near_sun(ui.data, game.port, to):
-		_text(page, "This way passes close to a sun: under there, listening learns nothing.")
+		_text(page, "This route passes close to a sun. If you have to hide there, listening won't tell you anything.")
 	if Jobs.intercepting(game, to):
-		_text(page, "Halfway there the ship goes under to wait for the drone.")
+		_text(page, "Halfway there, you'll go under and wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
 	if Jobs.can_run_dark(game, to):
 		var reason: String = Jobs.dark_reason(game, to)
-		var told := {"closed": "%s's market is closed to you. A ship that runs silent can reach its black market.", "smuggling": "This job is not one to be seen arriving with. A ship that runs silent to %s is not inspected.",
-			"contraband": "There are goods aboard that an inspector would seize. A ship that runs silent to %s is not inspected.",
-			"taking": "Someone worth taking is kept at %s, behind guards. Nobody can be taken from a ship that docks in the light; run silent and come in unseen.",
-			"window": "%s is one of the seven worlds. The hold can only be made by a ship that arrives unseen: run silent in.",
-			"blockade": "Haldmark's warships hold the way to %s. Only a ship that runs silent gets through.",
-			"choir": "The Choir takes relics at the lock of any place in Choir's Vigil. A ship that runs silent to %s keeps what it carries.",
-			"": "There is nothing to hide at %s. Running silent there would upset the crew and draw hunters."}
-		_text(page, (told[reason] % Words.port(ui.data, to)) + " The approach is a dive; being found on the way loses the chance.")
+		var told := {"closed": "%s's market is closed to you. If you run silent, you can get to its black market.", "smuggling": "You don't want to be seen arriving with this job. If you run silent to %s, you won't be inspected.",
+			"contraband": "You have goods aboard that an inspector would seize. If you run silent to %s, you won't be inspected.",
+			"taking": "The person you want is at %s, behind guards. You'll never reach them if they see you dock. Run silent, and come in unseen.",
+			"window": "%s is one of the seven worlds. You have to arrive unseen, so run silent.",
+			"blockade": "Haldmark's warships are across the way to %s. You'll only get through if you run silent.",
+			"choir": "The Choir take relics at every lock in Choir's Vigil. If you run silent to %s, you can keep yours.",
+			"": "You have nothing to hide at %s. Running silent there would upset the crew and attract hunters."}
+		_text(page, (told[reason] % Words.port(ui.data, to)) + " You'll be hiding all the way in. If you're found, you lose your chance.")
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
 
 
@@ -1980,14 +2020,14 @@ static func _traveller(ui, page: Node) -> void:
 	var loop: Dictionary = Bar.round_trip(game)
 	if not loop.is_empty() and loop.legs.size() >= 3:
 		var steps: Array = loop.legs.map(func(l): return "%s from %s to %s" % [Words.good(data, l.good).to_lower(), Words.port(data, l.from), Words.port(data, l.to)])
-		_text(page, "A trader at the stalls leans over: \"There is a round here that pays. Take %s. About %d cr a crate over the whole round, in %d days, if prices hold.\"" % [", then ".join(steps), loop.per_crate, loop.days])
+		_text(page, "A trader leans over from the next stall. \"You want a round that pays? Take %s. You'd make about %d cr a crate, there and back, in %d days. If prices hold. Don't come shouting at me if they don't.\"" % [", then ".join(steps), loop.per_crate, loop.days])
 		return
 	var tip: Dictionary = Bar.tip(game)
 	if not tip.is_empty():
-		_text(page, "A traveller at the stalls says: \"%s fetches more at %s than it costs here: %d against %d a crate, if prices hold.\"" % [Words.good(data, tip.good), Words.port(data, tip.to), tip.sell, tip.buy])
+		_text(page, "\"You know they'll pay more for %s at %s?\" says a traveller, eating something on a stick. \"%d a crate, and it's %d here. If prices hold.\"" % [Words.good(data, tip.good), Words.port(data, tip.to), tip.sell, tip.buy])
 	elif not loop.is_empty():
 		var leg: Dictionary = loop.legs[0]
-		_text(page, "A trader at the stalls says there is a little to be made carrying %s to %s and back." % [Words.good(data, leg.good).to_lower(), Words.port(data, leg.to)])
+		_text(page, "One of the traders says you could make a little money taking %s to %s and back." % [Words.good(data, leg.good).to_lower(), Words.port(data, leg.to)])
 
 
 # A line of local colour, one for the place and the day: vendors on the market page, guides on the dock.
@@ -2003,7 +2043,7 @@ static func _market(ui, page: Node) -> void:
 		return
 	_picture(page, _place_picture(ui.data, "market", game.port, game), 220)
 	if not Market.is_open(game):
-		_text(page, "No one here will trade with you.")
+		_text(page, "Nobody here will trade with you.")
 		return
 	_cry(ui, page, "vendors")
 	_traveller(ui, page)
@@ -2055,35 +2095,35 @@ static func _bar(ui, page: Node) -> void:
 	if game.legal_actions().has({"type": "bar_round"}):
 		_chip(ui, _row(page), Words.action(game, {"type": "bar_round"}), {"type": "bar_round"})
 	else:
-		_text(page, "Nobody has more to say this visit." if game.visit.get("rounds", 0) >= ui.data.bar.rounds_per_visit else "Not enough cash for a round.")
+		_text(page, "Nobody has anything else to tell you this time." if game.visit.get("rounds", 0) >= ui.data.bar.rounds_per_visit else "You can't afford a round.")
 	for post in Losses.empty_posts(game):
-		_text(page, "The post of %s is empty. Looking for a berth:" % ui.data.crew[post].role)
+		_text(page, "You need a new %s. These people are looking for a ship:" % ui.data.crew[post].role)
 		var hands := _row(page)
 		for c in Losses.looking(game, post):
 			_chip(ui, hands, Words.action(game, {"type": "sign_on", "post": post, "candidate": c.id}), {"type": "sign_on", "post": post, "candidate": c.id}).tooltip_text = c.about
 	var sell := Losses.for_hire(game)
 	if sell != "":
 		var offer: Dictionary = Losses.merc(ui.data, sell)
-		_text(page, "A mercenary is looking for work: %s. %s Not the equal of your crew." % [offer.name, offer.about])
+		_text(page, "There's a mercenary looking for work: %s. %s They're not as good as your own crew." % [offer.name, offer.about])
 		if game.cash >= ui.data.bar.merc_fee:
 			_chip(ui, _row(page), Words.action(game, {"type": "hire_merc", "who": sell}), {"type": "hire_merc", "who": sell})
 	if game.legal_actions().has({"type": "treat"}):
-		_text(page, "The crew would take well to a night out, on you.")
-		_chip(ui, _row(page), "Shout the crew a night out (%d cr): lifts spirits and mends trust" % ui.data.rules.treat_cost, {"type": "treat"})
+		_text(page, "The crew would love a night out, if you're paying.")
+		_chip(ui, _row(page), "Take the crew out for the night (%d cr): better morale, and some trust back" % ui.data.rules.treat_cost, {"type": "treat"})
 	for id in Bar.mendable(game):
-		_text(page, "%s: %s. Someone here would mend it, for a price." % [ui.data.faults[id].name, "BROKEN" if game.faults[id].broken else "patched, and will fail again"])
+		_text(page, "%s: %s. Someone here could mend it, for a price." % [ui.data.faults[id].name, "BROKEN" if game.faults[id].broken else "patched, and it won't last"])
 		_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
 	_warrants(ui, page)
 	_traces(ui, page)
 	var sites: Array = game.heard.filter(func(id): return id.begins_with("relic:")).map(func(id): return Words.port(ui.data, id.trim_prefix("relic:")))
 	if not sites.is_empty():
 		if game.career.get("id", "") == "relics" or game.known.keys().any(func(id): return Expedition.kind_of_item(ui.data, id) == "relic"):
-			_text(page, "Relics are talked of at: %s." % ", ".join(sites))
+			_text(page, "You've heard there are relics at: %s." % ", ".join(sites))
 		else:      # not this Captain's trade: one old story at a time
-			_text(page, "Heard of: relics at %s." % sites[game.day() / Notices.TURN_DAYS % sites.size()])
+			_text(page, "You've heard about relics at %s." % sites[game.day() / Notices.TURN_DAYS % sites.size()])
 	for id in game.heard:
 		if not id.begins_with("relic:") and ui.data.jobs[id].from_port == game.port:
-			_text(page, "Heard here: a job to %s, listed under Jobs." % Words.port(ui.data, ui.data.jobs[id].to_port))
+			_text(page, "You heard about a job to %s here. It's on your Jobs page." % Words.port(ui.data, ui.data.jobs[id].to_port))
 
 
 # A ship to follow: the work on offer here, and the one in hand.
@@ -2091,7 +2131,7 @@ static func _traces(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
-		_text(page, "Work: follow the %s, because %s. %d cr on telling your client here, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
+		_text(page, "Follow the %s, because %s. You'll be paid %d cr when you come back and tell your client, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
 		return
@@ -2112,7 +2152,7 @@ static func _warrants(ui, page: Node) -> void:
 		if Bounty.can_ask(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
 		if Bounty.can_confront(game):
-			_text(page, "Choose who goes with you above. They will have friends, and will make for a door if it goes badly.")
+			_text(page, "Choose who goes with you, above. Your target will have friends, and will make a run for it if things go badly.")
 			_chip(ui, _row(page), Words.action(game, {"type": "seize"}), {"type": "seize"})
 	if not game.prisoner.is_empty():
 		_prisoner_in_hand(ui, page)
@@ -2128,20 +2168,20 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 	var days: int = offer.get("days", ui.data.bounty.days)
 	var which: String = Bounty.kind(offer)
 	if which == "snatch":
-		_text(page, "Unlawful work: %s, who %s. %d cr to bring them here unharmed, within %d days. It will be seen." % [offer.name, offer.crime, pay, days], true)
+		_text(page, "Illegal: %s, who %s. You'll be paid %d cr to bring them here unharmed, within %d days. People will see you do it." % [offer.name, offer.crime, pay, days], true)
 	elif which == "mark":
-		_text(page, "Unlawful work: a death. %s, who %s. %d cr when it is done and claimed here, within %d days." % [offer.name, offer.crime, pay, days], true)
+		_text(page, "Illegal, and it's murder: %s, who %s. You'll be paid %d cr when it's done and you come back here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	else:
-		_text(page, "A warrant: %s, who %s. %d cr on delivery here, alive, within %d days." % [offer.name, offer.crime, pay, days], true)
+		_text(page, "Wanted alive: %s, who %s. You'll be paid %d cr for bringing them here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	var choices := _row(page)
 	if not Bounty.can_hold(game, offer):
-		_text(page, "Only with a mercenary aboard." if which == "mark" else "Nobody will give you this one without a brig. A yard can fit one.")
+		_text(page, "You'd need a mercenary aboard." if which == "mark" else "Nobody will give you this one unless you have a brig. A shipyard can fit one.")
 	else:
 		if which == "" and not Pods.has(game, "brig"):
-			_text(page, "With no brig they would ride in the bunk room, and might slip away.")
+			_text(page, "You don't have a brig, so they'd have to stay in the bunk room, and they might get away.")
 		_chip(ui, choices, Words.action(game, {"type": "take_warrant", "warrant": offer.id}), {"type": "take_warrant", "warrant": offer.id})
 	if offer.get("command", false):
-		_text(page, "Command sent you out here. Serving this would be remembered; so would telling them.")
+		_text(page, "This is one of Command's own people, and Command sent you out here. If you do it, they'll remember. If you warn them, they'll remember that too.")
 		_chip(ui, choices, Words.action(game, {"type": "report_warrant"}), {"type": "report_warrant"})
 
 
@@ -2151,7 +2191,7 @@ static func _warrant_in_hand(ui, page: Node) -> void:
 	var seen: String = Words.port(ui.data, w.hides[game.warrant.seen_a])
 	if game.warrant.seen_b != game.warrant.seen_a:
 		seen += " or " + Words.port(ui.data, w.hides[game.warrant.seen_b])
-	_text(page, "%s: %s. Last talked of at %s. They move on every %d days. Deliver to %s by day %d." % [{"": "Wanted", "snatch": "To be taken", "mark": "The mark"}[Bounty.kind(w)], w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
+	_text(page, "%s: %s. Last heard of at %s. They move on every %d days. Bring them to %s by day %d." % [{"": "Wanted", "snatch": "To be taken", "mark": "The mark"}[Bounty.kind(w)], w.name, seen, ui.data.bounty.move_days, Words.port(ui.data, w.from), game.warrant.day + w.get("days", ui.data.bounty.days)], true)
 
 
 static func _prisoner_in_hand(ui, page: Node) -> void:
@@ -2162,21 +2202,21 @@ static func _prisoner_in_hand(ui, page: Node) -> void:
 	if Bounty.kind(w) == "mark":
 		_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
 	else:
-		_text(page, "Aboard under guard: %s, to be handed over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+		_text(page, "Aboard, under guard: %s. Hand them over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
 
 
 static func _trace_in_hand(ui, page: Node) -> void:
 	var game = ui.game
 	var t := Tracking.entry(game, game.trace.id)
 	if game.trace.heard == 0 and Tracking.rigged(game):
-		_text(page, "Following the %s. The rig puts it at %s today; your client waits until day %d." % [t.ship, Words.port(ui.data, Tracking.place(game)), game.trace.day + ui.data.tracking.days], true)
+		_text(page, "You're following the %s. The rig says it's at %s today. Your client will wait until day %d." % [t.ship, Words.port(ui.data, Tracking.place(game)), game.trace.day + ui.data.tracking.days], true)
 	elif game.trace.heard == 0:
 		var places := PackedStringArray()
 		for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
 			places.append(Words.port(ui.data, p))
-		_text(page, "Following the %s. Talked of at %s. It moves every %d days; your client waits until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
+		_text(page, "You're following the %s. It was last heard of at %s. It moves on every %d days, and your client will wait until day %d." % [t.ship, " or ".join(places), ui.data.tracking.move_days, game.trace.day + ui.data.tracking.days], true)
 	else:
-		_text(page, "You have what the %s said. Your client at %s pays %d cr; Command would pay %d cr, from anywhere, and its owners would feel it." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
+		_text(page, "You know what the %s has been saying. Your client at %s will pay you %d cr for it. Command would pay you %d cr, from anywhere, and that would go badly for the ship's owners." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
 
 
 static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
@@ -2225,7 +2265,7 @@ static func _courier(ui, page: Node) -> void:
 			if a.type == "choir_say":
 				_chip(ui, row, now.choices[a.choice], a)
 	elif not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
-		_text(page, "Command's package is in the hold, for Cantor in Choir's Vigil. The Choir takes relics at the lock unless the ship comes in unseen.")
+		_text(page, "Command's package is in the hold. It's for Cantor, in Choir's Vigil. The Choir will take it at the lock, unless you come in unseen.")
 
 
 # Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.
@@ -2233,7 +2273,7 @@ static func _moons(ui, page: Node) -> void:
 	var game = ui.game
 	if Moons.can_visit(game):
 		_text(page, "The cold place", true)
-		_text(page, "Scree is a dead relay and a hull on the ice. Nothing answers a call. Something is listening.")
+		_text(page, "There's only a dead relay here, and an old hull on the ice. If you call, nobody answers. But something is listening.")
 		_chip(ui, _row(page), "Listen at the cold place", {"type": "visit_moon"})
 		return
 	if Moons.met(game, "hollow"):
@@ -2261,9 +2301,9 @@ static func _moons(ui, page: Node) -> void:
 	if Chord.begun(game):
 		_text(page, "The seven worlds" if not Chord.freed(game) else "The seven worlds: the wave has gone", true)
 		if not Chord.freed(game):
-			_text(page, "Attention %d of %d. Released %d of 7. A release is a silent hold under a hunter: come in unseen, then hold still." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+			_text(page, "Attention %d of %d. Released %d of 7. For each one, come in unseen, then hold still under the hunter until the note is out." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
 		else:
-			_text(page, "Nothing is watching the ship now: Attention is spent. %s" % ("The war is over." if game.moons.has("peace") else "The war is running down."))
+			_text(page, "Nothing is watching you any more. Attention is spent. %s" % ("The war is over." if game.moons.has("peace") else "The war is running down."))
 		for p in game.data.chord.order:
 			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
 		if Chord.here(game) != "":
@@ -2280,7 +2320,7 @@ static func _moons(ui, page: Node) -> void:
 				if Chord.can_release(game):
 					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})
 			else:
-				_text(page, "The ship came in plainly. A hold can only be made by a ship that arrived unseen: leave, and come back running silent.")
+				_text(page, "They saw you come in. You can only do this if you arrive unseen. Leave, and come back running silent.")
 	if not (Moons.talking(game) and Moons.docked_at(game)):
 		return
 	var now: Dictionary = Moons.stage(game)
@@ -2311,7 +2351,7 @@ static func _moons(ui, page: Node) -> void:
 	line.text_submitted.connect(func(t: String): ui.moon_type(t))
 	page.add_child(line)
 	if Moons.can_chime(game):
-		_text(page, "Hollow waits. Others are listening, and one of them may speak.")
+		_text(page, "Hollow is waiting. The others are listening, and one of them may say something.")
 		_chip(ui, _row(page), "Let the others speak", {"type": "moon_chime"})
 
 
@@ -2338,12 +2378,12 @@ static func _passenger(ui, page: Node) -> void:
 				held.append("%s at %s" % [ui.data.dossier.leaders[id].name, Words.port(ui.data, ui.data.dossier.leaders[id].port)])
 		_text(page, "Files that hold: %s." % ", ".join(held))
 		if not game.prisoner.is_empty():
-			_text(page, "The person already aboard must be handed in first.")
+			_text(page, "You already have someone in the brig. Hand them over first.")
 	elif not game.passenger.has("assayed"):
 		_picture(page, "events/parasite-dish", 200)
-		_text(page, "%s is in the brig. The surgeon needs the laboratory, and a day docked anywhere." % ui.data.dossier.leaders[game.passenger.id].name)
+		_text(page, "%s is in the brig. The surgeon needs your laboratory, and a day at any dock." % ui.data.dossier.leaders[game.passenger.id].name)
 	else:
-		_text(page, "The hour is running. Decide what becomes of %s." % ui.data.dossier.leaders[game.passenger.id].name)
+		_text(page, "You don't have long. Decide what happens to %s." % ui.data.dossier.leaders[game.passenger.id].name)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type in ["take_host", "assay", "host_fate"]:
@@ -2391,12 +2431,12 @@ static func _file(ui, page: Node) -> void:
 		_text(page, "Chapter closed on day %d: Cold Conduct." % game.dossier.closed)
 	var who: Dictionary = Dossier.leader(game)
 	if not who.is_empty():
-		_text(page, "Watch %s at %s. Brandt wants one thing you can swear to." % [who.name, Words.port(ui.data, who.port)])
+		_text(page, "Watch %s at %s. Brandt wants one thing you'd be willing to swear to." % [who.name, Words.port(ui.data, who.port)])
 		_on_map(ui, _row(page), who.port, "Show on map")
 	else:
 		if not Dossier.closed(game):
-			_text(page, "The chapter closes when the file holds on all four leaders. Still to hold: %s." % ", ".join(Dossier.remaining(game).map(func(id): return ui.data.dossier.leaders[id].name)))
-			_text(page, "Brandt wants two kinds of proof on a leader. Talk in bars, messages you take down, people who take your cargo, prisoners, relics, collecting and whoever you follow may all add to it. Tell Brandt from the Dock page.")
+			_text(page, "The chapter closes when you have a file that holds on all four leaders. You still need: %s." % ", ".join(Dossier.remaining(game).map(func(id): return ui.data.dossier.leaders[id].name)))
+			_text(page, "Brandt wants two different kinds of proof about each leader. It can come from anywhere: bar talk, messages, the people who take your cargo, prisoners, relics, plant sites, or someone you're following. Report to Brandt from the Dock page.")
 	for id in ui.data.dossier.leaders:
 		var leader: Dictionary = ui.data.dossier.leaders[id]
 		var seen: Array = game.dossier.seen.filter(func(f): return f.leader == id)
@@ -2407,7 +2447,7 @@ static func _file(ui, page: Node) -> void:
 		for f in seen:
 			_text(page, "Day %d. %s: %s" % [f.day, ui.data.dossier.ways.get(f.way, ui.data.dossier.passive.get(f.way, {})).source, ui.data.dossier.facts[id][f.way]])
 		if open:
-			_text(page, "Not yet watched in person.")
+			_text(page, "You haven't watched them yourself yet.")
 			_on_map(ui, _row(page), leader.port, "Show on map")
 
 
@@ -2416,10 +2456,10 @@ static func _file(ui, page: Node) -> void:
 static func plot_items(game, data) -> Array:
 	var items: Array = []
 	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
-		items.append({"title": "Command's package for Cantor", "text": "Carry it to Cantor, in Choir's Vigil. Relics are taken at the lock unless the ship runs silent in. Plainly, you meet the Choir; unseen, the package is delivered quietly. Pay %d cr and a name Command wants." % data.choir.pay, "port": data.choir.place})
+		items.append({"title": "Command's package for Cantor", "text": "Take it to Cantor, in Choir's Vigil. If you arrive openly, you'll meet the Choir, and they'll take it at the lock. If you run silent, you can deliver it quietly. You'll be paid %d cr, and get a name that Command wants." % data.choir.pay, "port": data.choir.place})
 	if game.passenger.has("asked") and not Passenger.done(game):
 		if game.passenger.has("id"):
-			items.append({"title": "A host aboard", "text": "%s is in the brig. Have them assayed at a dock (a day), then decide what becomes of them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
+			items.append({"title": "A host aboard", "text": "%s is in the brig. Have the surgeon examine them at a dock (a day), then decide what happens to them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
 		else:
 			var wants := PackedStringArray()
 			if game.extra_bay == 0:
@@ -2428,7 +2468,7 @@ static func plot_items(game, data) -> Array:
 				if not pod in game.pods:
 					wants.append("the %s fitted at a yard" % data.pods[pod].name.to_lower())
 			var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
-			var text := "Brandt wants one leader alive, whose file holds. "
+			var text := "Brandt wants one of the leaders alive, one whose file holds. "
 			if not wants.is_empty():
 				text += "Still wanted: " + ", ".join(wants) + ". "
 			if held.is_empty():
@@ -2437,7 +2477,7 @@ static func plot_items(game, data) -> Array:
 				text += "Run silent into %s and fight through the guard." % Words.port(data, data.dossier.leaders[held[0]].port)
 			items.append({"title": "One of them, alive", "text": text, "port": data.dossier.leaders[held[0]].port if not held.is_empty() else ""})
 	if Choir.courier(game).has("done"):
-		items.append({"title": "What the Choir told you", "text": "%s They sing it every night: \"%s\" The one at Scree has waited longer than they have sung." % [data.choir.told[0], data.choir.phrase], "port": ""})
+		items.append({"title": "What the Choir told you", "text": "%s They sing it every night: \"%s\" The one at Scree has been waiting for longer than they've been singing." % [data.choir.told[0], data.choir.phrase], "port": ""})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
 		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)
@@ -2489,7 +2529,7 @@ static func _fight(ui, page: Node) -> void:
 	var units: Array = game.fight.units
 	if ui.fight_pick < 0 or ui.fight_pick >= units.size() or units[ui.fight_pick].side != "us" or not Fight.up(units[ui.fight_pick]):
 		ui.fight_pick = 0
-	_text(page, "A fight in %s, turn %d. Click one of yours (blue), then a lit square. Nothing moves until you carry out the orders." % [ui.data.fight.maps[game.fight.map].name, game.fight.turn], true)
+	_text(page, "A fight in %s, turn %d. Click one of your people (blue), then a lit square. Nobody moves until you press \"Carry out the orders\"." % [ui.data.fight.maps[game.fight.map].name, game.fight.turn], true)
 	var across := HBoxContainer.new()
 	page.add_child(across)
 	var view := FightView.new()
@@ -2506,7 +2546,7 @@ static func _fight(ui, page: Node) -> void:
 	for u in units:
 		if u.side == "us":
 			_text(side, "%s: %s %s, %d of %d%s" % [(Words.crew(ui.data, u.id) if u.id == "captain" else Words.holder(game, u.id)).capitalize(), ui.data.fight.skill.names[u.get("rank", 0)], ui.data.fight.styles[u.style].name, u.hp, u.max, ", gone" if u.gone else ""])
-	_text(side, "Guard beats Runner, Runner beats Pole, Pole beats Guard. Raised places strike harder. A Guard who holds still is harder to hurt. Green lights mark the doors. G, R and P beside a face give the style.")
+	_text(side, "Guard beats Runner, Runner beats Pole, and Pole beats Guard. You hit harder from raised ground. A Guard who stands still is harder to hurt. Green lights mark the doors. The G, R or P beside a face is their style.")
 
 
 # Expeditions (docs/plan-g19-botanicals.md): explore a site, pick finds without knowing their worth, test them, sell them to places that cannot find them.
@@ -2517,7 +2557,7 @@ static func _samples(ui, page: Node) -> void:
 		return
 	_text(page, "Finds", true)
 	if not game.expedition.is_empty():
-		_text(page, "The landing party is out. %d more may be taken, and each takes a crate of the hold. Nobody can say what they are worth until they are tested or sold." % game.expedition.left)
+		_text(page, "The landing party is out. You can take %d more, and each one fills a crate. You won't know what they're worth until you test them or sell them." % game.expedition.left)
 	else:
 		var held: PackedStringArray = []
 		for id in game.finds:
@@ -2531,7 +2571,7 @@ static func _samples(ui, page: Node) -> void:
 			var why: String = Expedition.why_not_survey(game)
 			_text(page, ui.data.expeditions.kinds[kind].get("wild_ground" if Expedition.wild_now(ui.game, ui.data.expeditions.kinds[kind], ui.game.port) else "ground") if why == "" else "Exploring: %s." % why)
 			if Expedition.picked_over(game, ui.data.expeditions.kinds[kind]):
-				_text(page, "The rare growth here has been taken lately; there will be no more for a while.")
+				_text(page, "Someone's already picked the rare plants here. It'll be a while before there are more.")
 		if not game.finds.is_empty() and not Expedition.buys_here(game):
 			var shown: PackedStringArray = []
 			for id in game.finds:
@@ -2541,26 +2581,26 @@ static func _samples(ui, page: Node) -> void:
 						if not name in shown:
 							shown.append(name)
 			var cheap: bool = game.finds.keys().any(func(id): return Expedition.scrap_here(game, id))
-			_text(page, "Nobody here buys finds properly. %s%s" % ["A dock hand will take plants for a low price, or they can be thrown out to free the hold." if cheap else "They can be thrown out to free the hold.", " They sell for more at: %s." % ", ".join(shown) if not shown.is_empty() else ""])
+			_text(page, "Nobody here pays a proper price for finds. %s%s" % ["A dock hand will give you a little for plants, or you can throw them out to make room." if cheap else "You can throw them out to make room.", " They sell for more at: %s." % ", ".join(shown) if not shown.is_empty() else ""])
 		if Expedition.buys_here(game):
-			_text(page, "This place buys finds, and pays more for tested ones; %d crates of each a visit." % ui.data.expeditions.buyer_cap)
+			_text(page, "They buy finds here, and pay more for tested ones. They'll take %d crates of each per visit." % ui.data.expeditions.buyer_cap)
 			if ui.data.expeditions.kinds.values().any(func(k): return ui.data.ports[game.port].kind in k.get("premium", {}).get("places", [])):
-				_text(page, "Gene-splicing, medical and technical firms buy here, and pay whatever it takes for the scarce plants.")
+				_text(page, "Medical and gene-splicing firms buy here, and they'll pay whatever it takes for the rarest plants.")
 			if Expedition.certified(game):
-				_text(page, "Your laboratory is certified: the firms' agents take tested fine and rare plants at any market.")
+				_text(page, "Your laboratory is certified, so you can sell tested fine and rare plants at any market.")
 			elif game.pods.has("lab") and game.lab_deal.get("firm", 0) > 0:
-				_text(page, "The firms are getting to know your laboratory (%d of %d dealings). A certified one may sell through their agents at any market." % [game.lab_deal.firm, ui.data.expeditions.kinds.botanical.premium.certify])
+				_text(page, "The firms are getting to know your laboratory (%d of %d sales). Once it's certified, you'll be able to sell to them at any market." % [game.lab_deal.firm, ui.data.expeditions.kinds.botanical.premium.certify])
 			var visits: int = game.lab_deal.visits.get(game.port, 0)
 			if not game.pods.has("lab") and visits > 0 and visits < ui.data.expeditions.deal.visits:
-				_text(page, "The buyer here remembers you (%d of %d selling visits). A regular may be offered a laboratory on payments." % [visits, ui.data.expeditions.deal.visits])
+				_text(page, "The buyer here remembers you (%d of %d visits). They sometimes help a regular to buy a laboratory." % [visits, ui.data.expeditions.deal.visits])
 		if game.visit.get("wreck", 0) == 1 and not game.pods.has("lab"):
-			_text(page, "A wrecked ship lies near the growing ground, its laboratory whole. It needs a free bay, and is lost track of if the ship leaves.")
+			_text(page, "There's a wrecked ship near the plants, and its laboratory still works. You'd need a free bay for it. If you leave without it, you won't find it again.")
 		if Expedition.backing_offered(game):
-			_text(page, "The consortium behind the buyers will lend %d cr against your samples: %d cr back, out of %d%% of each sale of plants, no date and nobody sent after you." % [ui.data.expeditions.backing.loan, ui.data.expeditions.backing.repay, ui.data.expeditions.backing.share])
+			_text(page, "The buyers' consortium will lend you %d cr against your samples. You'd owe %d cr, and they'd take %d%% of each sale of plants until it's paid. There's no deadline, and they don't send people after you." % [ui.data.expeditions.backing.loan, ui.data.expeditions.backing.repay, ui.data.expeditions.backing.share])
 		if game.lab_deal.get("loan", 0) > 0:
-			_text(page, "Still owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
+			_text(page, "You still owe the plant consortium %d cr, taken from your sales of plants." % game.lab_deal.loan)
 		if game.lab_deal.owed > 0:
-			_text(page, "Still to pay on the laboratory: %d cr, taken from sales of finds." % game.lab_deal.owed)
+			_text(page, "You still owe %d cr for the laboratory, taken from your sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "discard_finds", "lab_deal", "salvage_lab", "take_backing"]:
@@ -2626,7 +2666,7 @@ static func _money(ui, page: Node) -> void:
 	page.add_child(trend)
 	var trading: bool = not _busy(ui, page)
 	_text(page, "Crew", true)
-	_text(page, "Morale %d of 5. A night on the town is expected by day %d. Waiting while docked costs %d cr a day." % [game.morale, game.next_treat, Money.wage(game)])
+	_text(page, "Morale is %d of 5. The crew are expecting a night on the town by day %d. Each day you stay docked costs %d cr." % [game.morale, game.next_treat, Money.wage(game)])
 	if trading and game.legal_actions().has({"type": "treat"}):
 		_chip(ui, _row(page), "A night on the town (%d cr): mends trust" % rules.treat_cost, {"type": "treat"})
 	_text(page, "Standing", true)
@@ -2635,34 +2675,34 @@ static func _money(ui, page: Node) -> void:
 	_text(page, "The bank", true)
 	var bank: Dictionary = rules.bank
 	if game.debts.has("bank"):
-		_text(page, "You owe Quillon Bank %d cr by day %d, paid from anywhere. The day after, it takes the ship." % [game.debts.bank.owed, game.debts.bank.due])
+		_text(page, "You owe Quillon Bank %d cr by day %d. You can pay from anywhere. The day after that, they take the ship." % [game.debts.bank.owed, game.debts.bank.due])
 		if trading and game.cash >= game.debts.bank.owed:
 			_chip(ui, _row(page), "Repay: leaves %d cr" % (game.cash - game.debts.bank.owed), {"type": "repay", "shark": "bank"})
 	else:
-		_text(page, "Quillon Bank lends %d cr against %d cr within %d days, paid from anywhere. An unpaid loan loses you the ship." % [bank.loan, Money.bank_repayment(game), bank.days])
+		_text(page, "Quillon Bank will lend you %d cr if you pay back %d cr within %d days. You can pay from anywhere. If you don't pay, you lose the ship." % [bank.loan, Money.bank_repayment(game), bank.days])
 		var why: String = Money.bank_refuses(game)
 		if why != "":
 			_text(page, "Not now: %s." % why)
 		elif trading:
 			_chip(ui, _row(page), "Borrow from Quillon Bank", {"type": "borrow", "shark": "bank"})
 	if game.lab_deal.get("loan", 0) > 0:
-		_text(page, "Owed to the plant consortium: %d cr, taken from sales of plants." % game.lab_deal.loan)
+		_text(page, "You owe the plant consortium %d cr, taken from your sales of plants." % game.lab_deal.loan)
 	if game.career.get("owed", 0) > 0:
-		_text(page, "Owed to Haldmark Command: %d cr, taken from what your line of work earns." % game.career.owed)
+		_text(page, "You owe Haldmark Command %d cr, taken from what your line of work earns." % game.career.owed)
 	_text(page, "Loan sharks", true)
-	_text(page, "Pay late and their people come looking: the first two times a beating and your money, after that it can be your life.")
+	_text(page, "If you pay late, their people come looking for you. The first two times, they'll beat you and take your money. After that, they may kill you.")
 	var cheapest := 1 << 30
 	for place in data.ports:
 		if game.can_sail(game.port, place):
 			cheapest = mini(cheapest, _fare(game, place))
 	for who in rules.sharks:
-		var row_text := "%s lends %d cr against %d cr within %d days." % [Words.shark(who), rules.loan_amount, Money.repayment(game), rules.loan_days]
+		var row_text := "%s will lend you %d cr if you pay back %d cr within %d days." % [Words.shark(who), rules.loan_amount, Money.repayment(game), rules.loan_days]
 		if game.debts.has(who):
 			row_text = "You owe %s %d cr by day %d." % [Words.shark(who), game.debts[who].owed, game.debts[who].due]
 		var line := HBoxContainer.new()
 		page.add_child(line)
 		_picture(line, "face/" + who, 120, 80)
-		_text(line, row_text + " Takes payment only at %s." % Words.places(data, rules.repay_at[who]))
+		_text(line, row_text + " You can only pay at %s." % Words.places(data, rules.repay_at[who]))
 		if not trading:
 			continue
 		var row := _row(page)
@@ -2670,16 +2710,16 @@ static func _money(ui, page: Node) -> void:
 			_chip(ui, row, "Borrow", {"type": "borrow", "shark": who})
 		if game.debts.has(who) and game.cash >= game.debts[who].owed and Money.paid_here(game, who):
 			_chip(ui, row, "Repay: leaves %d cr; cheapest journey %d cr" % [game.cash - game.debts[who].owed, cheapest], {"type": "repay", "shark": who})
-	_text(page, "A shark lends even to one who owes already. Let a debt run late and their people come looking for you.")
-	_text(page, "Repaying one of them and borrowing from the other in one visit costs extra, even if the loan is forced on you by the fare.")
+	_text(page, "A loan shark will lend to you even if you already owe money. If you pay late, their people come looking for you.")
+	_text(page, "If you pay one of them back and borrow from the other on the same visit, it costs extra, even if you only borrowed to pay for the trip.")
 	if trading and not game.debts.is_empty() and game.visit.rolled == 0:
-		_chip(ui, _row(page), "Roll everything over (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
+		_chip(ui, _row(page), "Put it all into one loan (+%d%%)" % (rules.rollover_percent - 100), {"type": "rollover"})
 
 
 static func _watch_picker(ui, page: Node) -> int:
 	var last: int = Investigate.last_watch(ui.game)
 	if last < 0:
-		_text(page, "Nothing is on record yet: ask again tomorrow.")
+		_text(page, "There's nothing on record yet. Ask again tomorrow.")
 		return -1
 	var chosen: int = last if ui.watch_pick < 0 or ui.watch_pick > last else ui.watch_pick
 	var list := OptionButton.new()
@@ -2698,7 +2738,7 @@ static func _ship(ui, page: Node) -> void:
 	_text(page, "The Siebenschlaefer", true)
 	_ship_state(ui, page)
 	if not Faults.active_ids(game).is_empty():
-		_text(page, "Repairs: your crew can patch from the Dock page (scroll down, under the jobs).")
+		_text(page, "Repairs: your crew can patch things from the Dock page (scroll down, under the jobs).")
 		_text(page, Words.repair_advice(game))
 		_button(_row(page), "Go to the Dock page", ui.look_at.bind("tab", "Dock")).name = "ToRepairs"
 	var row := _row(page)
@@ -2709,7 +2749,7 @@ static func _ship(ui, page: Node) -> void:
 		_scene(page, ui.room_pick, [], 200)
 		return
 	if Investigate.left_today(game) <= 0:
-		_text(page, "No more time for looking into things today.")
+		_text(page, "You've no more time to look into things today.")
 		_scene(page, ui.room_pick, [], 200)
 		return
 	var room: String = ui.room_pick
@@ -2784,7 +2824,7 @@ static func _matter(ui, page: Node, person: String) -> void:
 		var shown := {"kind": "matter_begun", "post": key, "with": open[key].get("with", ""), "matter": kind.id}
 		_text(page, "A MATTER: " + Words.event(ui.data, shown, 0), true)
 		if open[key].tried == game.day():
-			_text(page, "You have tried today. Give it a day.")
+			_text(page, "You've already tried today. Leave it until tomorrow.")
 		var row := _row(page)
 		for how in ["gentle", "firm"]:
 			var action := {"type": "talk", "post": person, "how": how}
@@ -2868,11 +2908,11 @@ static func _crew(ui, page: Node) -> void:
 	if answers and Investigate.attack_talk(game) and not Investigate.asked(game, "ask_attack", person):
 		_chip(ui, _row(page), "What did you make of the attack?", {"type": "ask_attack", "person": person})
 	if Investigate.left_today(game) <= 0:
-		_text(page, "No more time for questions today.")
+		_text(page, "You've no more time for questions today.")
 		_at_post(ui, page, person)
 		return
 	if answers:
-		_text(page, "Ask about another of the crew:")
+		_text(page, "Ask about someone else in the crew:")
 		row = _row(page)
 		for other in data.crew:
 			if other != person:
@@ -2890,7 +2930,7 @@ static func _crew(ui, page: Node) -> void:
 	for ask in Investigate.confrontations(game):
 		if ask.person != person:
 			continue
-		var what: String = {"secret": "what was in the locker", "alibi": "the record against their story"}.get(ask.about, "")
+		var what: String = {"secret": "what was in the locker", "alibi": "the record that contradicts their story"}.get(ask.about, "")
 		if ask.about == "trace":
 			what = data.spy_case.trace_items[ask.ref].clue
 		_chip(ui, row, "Confront: %s" % what, ask)
@@ -2911,11 +2951,11 @@ static func _crew(ui, page: Node) -> void:
 static func _board(ui, page: Node) -> void:
 	var game = ui.game
 	_text(page, "Running silent (coming in unseen)", true)
-	_text(page, "On the Map tab, pick a place. When it is one leg away, a second button under 'Set course' reads 'Run silent to ...'; for a far place, 'Follow the route, and run silent on the last leg'. It appears only when there is a reason: a market closed to you, a smuggling job, contraband, relics bound for Choir's Vigil, someone worth taking, or the blockade. A silent approach is a dive, and being found on the way loses it.")
+	_text(page, "Pick a place on the Map tab. If you have a reason to arrive unseen, there's a second button under 'Set course': 'Run silent to ...', or for somewhere further off, 'Follow the route, and run silent on the last leg'. A reason might be a market that's closed to you, a smuggling job, contraband, relics for Choir's Vigil, a person you've come to capture, or the blockade. You'll be hiding all the way in, and if you're found, you lose your chance.")
 	_text(page, "The case", true)
 	var accusable: Array = Verdict.accusable(game)
 	if game.day() < Verdict.first_day(game):
-		_text(page, "Charges can be brought from day %d, when these first days are on record in full." % Verdict.first_day(game))
+		_text(page, "You can charge someone from day %d, once there's enough on record." % Verdict.first_day(game))
 	for person in ui.data.crew:
 		var support: Array = Strength.support(game.notes, person)
 		var line := "%s: %s" % [Words.crew(ui.data, person), "nothing against them yet" if support.is_empty() else Strength.LEVELS[mini(support.size(), 3)]]
@@ -2928,7 +2968,7 @@ static func _board(ui, page: Node) -> void:
 		_text(page, line)
 		if person in accusable:
 			_chip(ui, _row(page), "Accuse %s (no going back)" % Words.crew(ui.data, person), {"type": "accuse", "person": person})
-	_text(page, "What you have seen and been told", true)
+	_text(page, "What you've seen and been told", true)
 	var row := _row(page)
 	_pick(ui, row, "Everything", "board_pick", "")
 	_pick(ui, row, "Reports", "board_pick", "reports")
@@ -2954,23 +2994,23 @@ static func _help(ui, page: Node) -> void:
 	_button(_row(page), "Read your orders again", func(): ui.look_at("intro", true))
 	_button(_row(page), "Open the player guide (with pictures)", ui.look_at.bind("guide", true)).name = "GuideFromHelp"
 	_button(_row(page), "Report a fault (saves one file to send us)", ui.report_fault).name = "ReportFromHelp"
-	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away. Once they are off the ship, that chapter closes and trade goes on.")
+	_text(page, "Someone aboard is working for the enemy. Find out who before they give you away. Once they're off the ship, that chapter's over, and the rest of the galaxy opens up.")
 	_text(page, "The case", true)
-	_text(page, "Each morning the crew tell you what has happened aboard. That is free.")
-	_text(page, "You have %d questions a day. Ask someone where they were, who they saw, or what gives a crewmate away (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
-	_text(page, "Only watches that are over can be asked about, so there is little to ask on day 1. Waiting passes the time.")
-	_text(page, "The Officers' Mess keeps a list of what you can do, everything you have seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you join two things together.")
-	_text(page, "Walking between rooms takes far less than a watch: a record shows someone was there, not that they stayed. Ask who was seen in the passage.")
-	_text(page, "Records can be altered: read what matters early, and check records for tampering (Ship).")
-	_text(page, "What you find, or a record that contradicts someone, can be put to them.")
-	_text(page, "Searching costs %d of a crew member's %d trust and confronting %d. With none left they stop answering. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
-	_text(page, "A charge needs a Strong case (two kinds of evidence) and can be brought from day %d. Be sure: a wrong one costs you dearly." % ui.game_first_charge())
+	_text(page, "Each morning, the crew tell you what's happened aboard. That doesn't cost you anything.")
+	_text(page, "You have %d questions a day. Ask someone where they were, who they saw, or how they'd recognise a crewmate in the dark (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
+	_text(page, "You can only ask about watches that are over, so there isn't much to ask on day 1. Waiting passes the time.")
+	_text(page, "The Officers' Mess has a list of what you can do, everything you've seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you decide that two things go together.")
+	_text(page, "It takes far less than a watch to walk between rooms. A record tells you that someone was there, not that they stayed. Ask who was seen in the passage.")
+	_text(page, "Records can be altered. Read the important ones early, and check for tampering (Ship).")
+	_text(page, "If you find something, or a record contradicts someone, you can confront them with it.")
+	_text(page, "Searching someone's locker costs you %d of their %d trust, and confronting them costs %d. If they've no trust left, they stop answering you. A night on the town wins a little back." % [rules.trust_search_cost, rules.trust_start, rules.trust_confront_cost])
+	_text(page, "To charge someone, you need a Strong case (two kinds of evidence), and you can't do it before day %d. Be sure. If you're wrong, it'll cost you dearly." % ui.game_first_charge())
 	_text(page, "The ship", true)
-	_text(page, "Meanwhile the ship must pay its way. Take jobs (Dock), trade goods (Market) and borrow if you must (Money). A job not delivered within three days of its due day is lost, and so is your standing. Each loan shark takes payment only in certain places (Money, Map), and comes looking for a late payer. The bank takes it anywhere, but takes the ship if it is late. The crew must be paid, and a night on the town when in dock will improve morale.")
-	_text(page, "A hunter may find you. Then give orders from the Helm until it passes: listening tells you when to hold still. Every other page can still be read.")
-	_text(page, "Under, the ship senses only through the EAR (Emission Array Receiver) in the Signals Room. Near a sun it is blinded: an active search works, but is heard. Active searches%s raise the hunters' pursuit, and enough of it brings one after you." % (" and intercept jobs" if Jobs.knows_drones(ui.game) else ""))
-	_text(page, "The Ship map shows each room and what it records, and lets you eat in the Mess or sleep in your cabin. Notes keeps your own notes on this game. On the Console you can speak to the ship; it answers, and nothing you say there changes anything.")
-	_text(page, "Everything can be done with buttons. You may also type an order in the box at the foot of the screen, then press Enter or the button it offers.")
+	_text(page, "Meanwhile, the ship has to earn its keep. Take jobs (Dock), trade goods (Market), and borrow if you have to (Money). If a job is more than three days late, you lose it, and people think less of you. Loan sharks only take payment in certain places (Money, Map), and they come looking for you if you're late. You can pay the bank from anywhere, but if you're late it takes the ship. The crew need paying too, and a night on the town will cheer them up.")
+	_text(page, "Sometimes a hunter will come looking for you. Go to the Helm and give orders until it's gone. If you listen first, you'll know when to hold still. You can still read all the other pages.")
+	_text(page, "While you're under, all you have is the EAR (Emission Array Receiver) in the Signals Room. Near a sun, it can't hear anything. An active search still works, but the hunters can hear it. Active searches%s make the hunters more interested in you, and sooner or later one will come." % (" and intercept jobs" if Jobs.knows_drones(ui.game) else ""))
+	_text(page, "The Ship map shows each room and what it records. You can eat in the Mess there, or sleep in your cabin. Notes is for your own notes. On the Console you can talk to the ship. It'll answer, and nothing you say there changes anything.")
+	_text(page, "You can do everything with the buttons. If you'd rather, type an order in the box at the bottom of the screen, then press Enter or the button it offers.")
 
 
 static func _log(ui, page: Node) -> void:

@@ -37,7 +37,7 @@ static func offered(game) -> bool:
 # A ship found on the scanner is stalked: the same hunt, but it knows nothing of the ship, never fights back, and losing it costs nothing.
 static func stalk(game) -> String:
 	if not Scanner.can_stalk(game):
-		return "there is nothing to stalk"
+		return "there's nothing to stalk"
 	var c: Dictionary = Scanner.contact(game)
 	Scanner._clear(game)
 	if c.kind == "distress":
@@ -178,7 +178,7 @@ static func _after(game) -> void:
 
 static func sweep(game) -> String:
 	if game.hunt.is_empty():
-		return "there is nothing to sweep for"
+		return "there's nothing to sweep for"
 	_step(game)
 	_warm(game, 2)
 	var hunt: Dictionary = game.hunt
@@ -204,7 +204,7 @@ static func sweep(game) -> String:
 
 static func listen(game) -> String:
 	if game.hunt.is_empty():
-		return "there is nothing to listen for"
+		return "there's nothing to listen for"
 	_step(game)
 	_warm(game, 1)
 	game.hunt.way = game.hunt.heading.duplicate()
@@ -215,7 +215,7 @@ static func listen(game) -> String:
 
 static func creep(game, way: Variant) -> String:
 	if game.hunt.is_empty() or not way is int or way < 0 or way > 3:
-		return "the ship cannot creep that way"
+		return "the ship can't creep that way"
 	var dir: Array = Duel.DIRS[way]
 	game.hunt.you = [game.hunt.you[0] + dir[0], game.hunt.you[1] + dir[1]]
 	_step(game)
@@ -228,7 +228,7 @@ static func creep(game, way: Variant) -> String:
 
 static func surface(game, cell: Variant) -> String:
 	if game.hunt.is_empty() or quiet(game) or not cell is int or not cell in targets(game) and cell != here(game):
-		return "the ship cannot surface there"
+		return "the ship can't surface there"
 	if Peril.strain(game):
 		return ""
 	var to: Array = pos_of(game, cell)

@@ -92,7 +92,7 @@ static func can_report(game) -> bool:
 
 static func report(game) -> String:
 	if not can_report(game):
-		return "there is nothing to tell"
+		return "there's nothing to tell"
 	var id: String = offered(game).id
 	var who: String = offered(game).name
 	game.cash += game.data.bounty.report - Career.repay(game, game.data.bounty.report)

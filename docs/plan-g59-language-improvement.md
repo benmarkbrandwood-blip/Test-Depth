@@ -215,4 +215,6 @@ No new jobs, prices, rules or plot, apart from the Moons' origin in §6 if agree
 - **Notices:** a first group (customs, late debts, lost jobs, assassins, accidents, the endings for unpaid loans), and the sea words in them.
 - **Tests:** descriptions, their length, the Risk line against the job's penalties, reputation, and a voice for every place.
 
-**Still to do:** the scenes and choices on arrival (they still say "On a fail"); vendors and guides; crew matters and shift reports; bounties and tracking; the rest of the notices and screens; the ship's console answers; the Choir, the Moons and the endings; then the guide.
+**Then the rest of the game, same day:** the scenes and choices on arrival; crew matters, remarks and shift reports; bounties, tracking and expeditions; peril, faults, the scanner and station texts; the Choir, the Moons and the last chapter; the ship's console; the player guide; about 190 notices and buttons and about 235 screen texts; the refusals.
+
+**Still to do:** read through `fight.json`, `pods.json`, `rooms.json`, `replacements.json`, `spy_case.json`, `systems.json`, the text in `rules.json` and the `narration.json` variants; retake the guide pictures, which show the old wording. What places are like is in `plan-g60-places.md`.

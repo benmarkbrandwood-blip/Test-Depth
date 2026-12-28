@@ -118,7 +118,7 @@ static func bomb_extra(game) -> int:
 # Someone is sent. Settles it or not; the caller makes the turn pass. Returns "" or why not.
 static func send(game, post: Variant) -> String:
 	if not is_open(game):
-		return "there is nothing wrong aboard"
+		return "there's nothing wrong aboard"
 	if not post is String or not post in sendable(game):
 		return "nobody like that can be sent"
 	var t: Dictionary = open(game)
