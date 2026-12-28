@@ -1,6 +1,6 @@
 # Jobs, careers and trade (draft)
 
-**Audit 2026-12-29:** still the design draft; its simulated figures in section 2 are history. As built: 206 jobs of 16 kinds (cargo 134), wages 95 cr a day, some offers come hurried, slack, harder, easier or generous (`rules.json` "job_turns"), and there are ordered prizes and jobs between systems (G61). Measured with bots alive at day 120, the average of ten styles is Easy 79%, Normal 54%, Hard 32%; trade and plain jobs come to 80, 55 and 31 (`audit-balance-2026-12-28.md`). So trade no longer beats jobs by the margin feared in section 2.
+**Audit 2026-12-29:** still the design draft; its simulated figures in section 2 are history. As built: 206 jobs of 16 kinds (cargo 134), wages 95 cr a day, some offers come hurried, slack, harder, easier or generous (`rules.json` "job_turns"), and there are ordered prizes and jobs between systems (G61). Measured with bots alive at day 120, the average of ten styles is Easy 79%, Normal 54%, Hard 32%; trade and plain jobs come to 80, 55 and 31 (`audit-balance-2026-12-28.md`). That measures survival, not profit, so it doesn't settle section 2's question of trade against jobs.
 
 **Audit 2026-12-27:** the design here stands. The jobs file now holds 194 jobs of 16 kinds (cargo 131, smuggling 10, hunt 5, relief, medical, passage and courier 5 each, and others), so section 3.3's wish for a moment for every career is met by data, not by this draft. Up to three plain deliveries may now be held at once (`docs/plan-g55-more-than-one-job.md`).
 
