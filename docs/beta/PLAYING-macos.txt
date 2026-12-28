@@ -7,4 +7,3 @@ TEST DEPTH - macOS
    c) Terminal:   xattr -dr com.apple.quarantine "/path/to/Test Depth.app"
    You only have to do this once.
 Saves and settings: ~/Library/Application Support/Godot/app_userdata/Test Depth/
-This build is not offered publicly; it is for family and friends.

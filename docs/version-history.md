@@ -6,10 +6,11 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### 0.1.4 (in progress, not released, no tag)
-Save format 38: saves from 0.1.3 load, with an empty diary that starts from that day; a 0.1.4 save does not open in 0.1.3.
+### 0.1.4 (2026-12-28), tag `v0.1.4`
+Save format 38: saves from 0.1.3 and earlier load, with an empty diary that starts from that day; a 0.1.4 save does not open in 0.1.3. Packs: Linux, Windows, macOS (unsigned).
 - The Captain's diary (G63): a Diary tab with the Captain's own thoughts about what happened, about three pages a week; a line of it on the screen after a big moment; now and then a page left open, with three ways to finish it. It changes nothing else in the game.
 - Two tests (`test_guide`, `test_console_without_model`) still expected the wording from before G59, and had been left out of the quick test list when 0.1.3 was cut. The game's text was right; the tests are corrected.
+- Known problems: diary pages thin out in games of more than a year, because no line is used twice. The Windows and macOS packs have not been run by us. Those of 0.1.3 still stand.
 
 ### 0.1.3 (2026-12-28), tag `v0.1.3`, commit `a33d96b`
 Save format 37: saves from 0.1.2 load; a 0.1.3 save does not open in 0.1.2. Packs: Linux, Windows, macOS (unsigned).
