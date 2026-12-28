@@ -10,42 +10,53 @@
    "still_after_breaker"
   ],
   "after/cantor": [
+   "scene_after_cantor",
    "still_after_cantor"
   ],
   "after/citadel": [
    "still_after_citadel"
   ],
   "after/farside": [
-   "still_after_farside"
+   "still_after_farside",
+   "scene_after_farside"
   ],
   "after/gaslight": [
+   "scene_after_gaslight",
    "still_after_gaslight"
   ],
   "after/glimmer": [
-   "still_after_glimmer"
+   "still_after_glimmer",
+   "scene_after_glimmer"
   ],
   "after/good-year": [
+   "scene_after_good-year",
    "still_after_good-year"
   ],
   "after/hidden-ship": [
-   "still_after_hidden-ship"
+   "still_after_hidden-ship",
+   "scene_after_hidden-ship"
   ],
   "after/liner": [
+   "scene_after_liner",
    "still_after_liner"
   ],
   "after/nowhere": [
-   "still_after_nowhere"
+   "still_after_nowhere",
+   "scene_after_nowhere"
   ],
   "after/peace": [
+   "scene_after_peace",
    "still_after_peace"
   ],
   "after/reliquary": [
    "still_after_reliquary"
   ],
   "after/rime": [
-   "still_after_rime"
+   "still_after_rime",
+   "scene_after_rime"
   ],
   "after/supper": [
+   "scene_after_supper",
    "still_after_supper"
   ],
   "after/tinker": [

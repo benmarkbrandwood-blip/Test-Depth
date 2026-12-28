@@ -1544,6 +1544,38 @@ func part_two_screens() -> void:
 	ui.act({"type": "after_settle", "choice": 0})
 	ui.find_child("CarryOn", true, false).pressed.emit()
 	ui.look_at("tab", "New World")
+	check(_on_screen(ui, "Places mended: 0 of 4") and ui.find_child("WorkInHand", true, false) != null, "knowing who did it isn't the same as putting it right")
+	var Work = load("res://core/work.gd")
+	for id in ui.data.work.strands:                      # every step has its buttons
+		for at in ui.data.work.strands[id].stages.size():
+			for x in ui.data.work.strands[id].stages[at]:
+				ui.game.matters.after["work"] = {"strand": id, "stage": at, "done": [], "play": {}, "picked": {}}
+				ui.game.voyage = {}
+				ui.game.dive = {}
+				ui.game.port = x.port
+				ui.game.visit = ui.game.new_visit()
+				ui.game.cash = 9000
+				ui.look_at("tab", "Dock")
+				var offered: Array = chips(ui, []).map(func(c): return c.get_meta("action"))
+				check(ui.find_child("AfterWork", true, false) != null and After.moves(ui.game).all(func(m): return m.type == "after_try" or m in offered), "%s %d at %s has its buttons" % [id, at, x.port])
+				check((ui.find_child("LampsTry", true, false) != null) == x.has("lock"), "and a lock has its lamps")
+	ui.game.matters.after["work"] = {"strand": "mend0", "stage": ui.data.work.strands.mend0.stages.find_custom(func(s): return s[0].has("lock")), "done": [], "play": {}, "picked": {}}
+	ui.game.port = Work.stage(ui.game)[0].port
+	ui.look_at("tab", "Dock")
+	check(ui.find_child("LampsTry", true, false).disabled, "a lock wants four lamps")
+	var code: Array = Work.code(ui.game, 0)
+	for lamp in [code[1], code[0], code[2], code[3]]:
+		ui.find_child("Lamp%d" % lamp, true, false).pressed.emit()
+	ui.find_child("LampsTry", true, false).pressed.emit()
+	check(Work.play(ui.game, 0).tries.size() == 1 and ui.lamps.is_empty(), "a wrong try is counted, and the lamps are clear again")
+	for lamp in code:
+		ui.find_child("Lamp%d" % lamp, true, false).pressed.emit()
+	ui.find_child("LampsTry", true, false).pressed.emit()
+	check(Work.state(ui.game).stage > 0 and ui.card, "the right four open it, and the card says so")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	ui.game.matters.after["work"] = {"strand": "", "stage": 0, "done": [], "play": {}, "picked": {}}
+	After.worked(ui.game, "mend0")
+	ui.look_at("tab", "New World")
 	check(_on_screen(ui, "Places mended: 1 of 4") and _on_screen(ui, ui.data.after.incidents[1].title), "one is mended, and the next opens")
 	var a: Dictionary = ui.game.matters.after         # on to the end: all four settled, and both of the others known
 	a.terms = "self"

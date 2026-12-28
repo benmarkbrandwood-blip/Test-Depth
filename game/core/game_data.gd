@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -40,6 +40,7 @@ var orders: Dictionary = {}         # Command's prize orders: see orders.gd
 var places: Dictionary = {}         # what each place and system is like: see places.gd
 var reel: Dictionary = {}
 var after: Dictionary = {}          # Part 2: see after.gd
+var work: Dictionary = {}           # and its work: see work.gd
 var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
 var peril: Dictionary = {}          # lost in warp, warp bombs, ruin: see peril.gd
 var dossier: Dictionary = {}
@@ -92,6 +93,7 @@ func load_from(dir: String) -> bool:
 	scanner = raw.scanner
 	chances = raw.chances
 	after = raw.after
+	work = raw.work
 	matters = raw.matters
 	shifts = raw.shifts
 	flavour = raw.flavour

@@ -63,6 +63,8 @@ def gather():
     out.append(("People in warrants and contracts", ["Name", "Kind", "Offered at"], [[w["name"], kinds[w.get("kind", "")], place[w["from"]]] for w in load("bounty")["warrants"]]))
     out.append(("Ships to follow (tracking)", ["Ship", "Offered at"], [[t["ship"], place[t["from"]]] for t in load("tracking")["traces"]]))
     out.append(("Ships on prize orders", ["Ship", "Kind", "Between"], [[o["ship"], o["kind"], " and ".join(place[p] for p in o["between"])] for o in load("orders")["orders"]]))
+    out.append(("Part 2: people in the work around the mystery (spoilers)", ["Name", "Part"], load("work")["names"]))
+    out.append(("Ships in Part 2's work", ["Ship", "Part"], load("work")["ships"]))
     return out, place
 
 

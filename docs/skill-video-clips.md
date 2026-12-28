@@ -157,3 +157,9 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - Steam over a supper table: with only a first key an arm reached in from the edge; with the same picture as first and last key the steam stood still (operator). It is now `tools/video/steam_rise.py`: the steam is lifted off the wall and carried upwards, no model. Lane streaks: with one key they burned out to white; pinned at both ends they flow well.
 - **A clip pinned at both ends can come out frozen: compare two middle frames, not only the sheet.**
 - **Rotation:** a picture's clips play in turn, and the game now remembers the last one between sittings (`game/ui/clips.gd`).
+
+### 8f. Part 2's pictures, 2026-12-28 (`tools/video/part_two.py`)
+
+- **A detailed round hull seen through a window can't take a camera move** (`liner`, "glide"): the ship melted into its own inside for the first half of the reversed clip. A locked camera with only the lanterns and the band moving is clean.
+- **A crowd told to walk smears** (`good-year`): fine for about three seconds, then people double. Keep the people still, and move the awnings and the dust.
+- Locked cameras worked first time for steam (`supper`), smoke with a planet behind it (`farside`), mist round a ship (`hidden-ship`), an old man with cards (`gaslight`) and scribes by candlelight (`cantor`). A glide worked for a ring of flat girders (`nowhere`).

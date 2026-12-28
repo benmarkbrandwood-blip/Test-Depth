@@ -28,6 +28,15 @@ static func shadow(game) -> void:
 	game.hunt = {"turn": 0, "you": [0, 0], "it": it, "heading": heading, "seen": it.duplicate(), "seen_turn": 0, "way": heading.duplicate(), "alert": 0, "quiet": 1, "got": 0, "heat": 0, "trail": {}}
 
 
+# A night's listening for Part 2 (work.gd) is over: it is told how it went.
+static func _listened(game, ok: bool) -> bool:
+	if not game.hunt.has("after"):
+		return false
+	game.hunt = {}
+	load("res://core/work.gd").tried(game, ok)
+	return true
+
+
 static func near(game) -> bool:
 	return absi(game.hunt.you[0] - game.hunt.it[0]) + absi(game.hunt.you[1] - game.hunt.it[1]) <= game.data.tracking.reach
 
@@ -160,6 +169,8 @@ static func _after(game) -> void:
 			_lose_prey(game)
 		return
 	if game.hunt.get("heat", 0) >= Gifts.heat_max(game) and not (quiet(game) and near(game) and game.hunt.got + 1 >= game.data.tracking.need):
+		if _listened(game, false):
+			return
 		if quiet(game):
 			game.hunt = {}
 			game.events.append({"kind": "slipped_away"})
@@ -172,9 +183,13 @@ static func _after(game) -> void:
 			game.hunt.got += 1
 			game.events.append({"kind": "overheard", "got": game.hunt.got, "need": game.data.tracking.need})
 		if game.hunt.got >= game.data.tracking.need:
+			if _listened(game, true):
+				return
 			game.hunt = {}
 			Tracking.heard(game)
 		elif game.hunt.turn >= game.data.rules.hunt.turns:
+			if _listened(game, false):
+				return
 			game.hunt = {}
 			game.events.append({"kind": "slipped_away"})
 		return
@@ -197,6 +212,8 @@ static func sweep(game) -> String:
 	if hunt.alert >= game.data.rules.hunt.alert_max:
 		if prey(game):
 			_lose_prey(game)
+			return ""
+		if _listened(game, false):
 			return ""
 		if quiet(game):
 			game.hunt = {}
@@ -280,6 +297,8 @@ static func break_off(game) -> String:
 		return "there is no hunt to break off"
 	if prey(game):
 		_lose_prey(game)
+		return ""
+	if _listened(game, false):
 		return ""
 	if quiet(game):
 		game.hunt = {}

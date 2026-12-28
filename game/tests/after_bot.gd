@@ -1,7 +1,7 @@
 # Plays the whole of Part 2 through apply(), with real travel, wages, hunters and trouble, from "Start Part 2" or from a finished game.
 # It names people only from what the player is shown: the clues, the open register, and what the guilty say. It does know which line of
 # a money puzzle is right; the scenes state every rule for those, and test_mystery holds that one line alone keeps them all (docs/plan-g64-part-two.md).
-#   godot --headless --path game -s tests/after_bot.gd -- from=1 count=4 preset=normal [begin=SAVE] [talk=1] [days=500]
+#   godot --headless --path game -s tests/after_bot.gd -- from=1 count=4 preset=normal [begin=SAVE] [talk=1] [days=900] [keep=FOLDER]
 # Prints one line per game. Not part of tests/run.sh.
 extends "res://tests/bot.gd"
 
@@ -9,9 +9,11 @@ const After = preload("res://core/after.gd")
 const Mystery = preload("res://core/mystery.gd")
 const AfterPages = preload("res://ui/after_pages.gd")
 const Comms = preload("res://core/comms.gd")
+const Work = preload("res://core/work.gd")
 
 var begin := ""
 var talks := false
+var keep := ""              # keep=FOLDER: a save there after each step of the story, and the last one
 var been := {}
 
 
@@ -23,7 +25,7 @@ func _init() -> void:
 	style = "jobber"
 	var from := 1
 	var count := 1
-	cap_days = 500
+	cap_days = 900
 	for arg in OS.get_cmdline_user_args():
 		var kv: PackedStringArray = arg.split("=")
 		match kv[0]:
@@ -33,6 +35,7 @@ func _init() -> void:
 			"begin": begin = kv[1]
 			"days": cap_days = int(kv[1])
 			"talk": talks = kv[1] == "1"
+			"keep": keep = kv[1]
 	for s in range(from, from + count):
 		_part(s)
 	quit()
@@ -91,9 +94,19 @@ func _part(s: int) -> void:
 				mended.append(game.day() - first)
 		most = maxi(most, game.cash)
 		_told(game, odd)
+		if keep != "" and String(action.type).begins_with("after_"):
+			_keep(game, "%s-%d-%d" % [preset, s, step])
+	if keep != "":
+		_keep(game, "%s-%d-last" % [preset, s])
 	var a: Dictionary = game.matters.after
-	print("AFTER %s seed %d: %s after %d days, cash %d, morale %d, mended on days %s, end step %d, wrong names %d, hired hunters %d, fights lost %d, diary %s, ending %s, odd %s" % [preset, s, "FINISHED" if After.over(game) else "not finished",
+	print("AFTER %s seed %d: %s in %d acts after %d days, cash %d, morale %d, mended on days %s, end step %d, wrong names %d, hired hunters %d, fights lost %d, diary %s, ending %s, odd %s" % [preset, s, "FINISHED" if After.over(game) else "not finished", game.history.size(),
 		game.day() - first, game.cash, game.morale, mended, a.fin, seen.get("after_wrong", 0), seen.get("hired_hunter", 0), seen.get("after_failed", 0), game.diary.used.keys().filter(func(k): return k.begins_with("after_")), game.ending, JSON.stringify(odd)])
+
+
+func _keep(game, name: String) -> void:
+	var file := FileAccess.open(keep.path_join(name + ".save"), FileAccess.WRITE)
+	file.store_string(Save.to_text(game))
+	file.close()
 
 
 # Everything that would be said is put into words, so that a missing or unfinished line is found.
@@ -122,7 +135,23 @@ func choose(game, legal: Array, pick) -> Dictionary:
 	return super(game, legal, pick)
 
 
+# A step of the work in hand. It asks everybody everything, tries the locks as a careful player would, and carries goods when it has them.
+func _work(game, legal: Array) -> Dictionary:
+	var s: Dictionary = Work.stage(game)[Work.here(game)]
+	if s.has("lock"):
+		return legal.filter(func(a): return a.type == "after_try")[0]
+	if s.has("talk"):
+		var asks: Array = legal.filter(func(a): return a.type == "after_ask")
+		return asks[0] if not asks.is_empty() else {"type": "after_doubt", "ask": int(s.talk.wrong)}
+	var ways: Array = legal.filter(func(a): return a.type == "after_work" and s.choices[a.choice].get("cash", 0) <= maxi(0, game.cash - 300) and (s.choices[a.choice].get("start", "") != "fight" or not Peril.tired(game)))
+	return ways[(game.game_seed + game.day()) % ways.size()] if not ways.is_empty() else {}
+
+
 func _step(game, legal: Array) -> Dictionary:
+	if Work.here(game) >= 0:
+		var doing: Dictionary = _work(game, legal)
+		if not doing.is_empty():
+			return doing
 	for kind in ["after_terms", "after_settle"]:
 		if has(legal, kind):
 			var all: Array = legal.filter(func(a): return a.type == kind)

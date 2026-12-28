@@ -720,7 +720,7 @@ func apply(action: Dictionary) -> String:
 			why = Dossier.watch(self, action.get("way"))
 		"embed":
 			why = Career.embed(self, action.get("days"))
-		"after_terms", "after_do", "after_line", "after_name", "after_settle", "after_face", "after_favour":
+		"after_terms", "after_do", "after_line", "after_name", "after_settle", "after_face", "after_favour", "after_work", "after_ask", "after_doubt", "after_hint", "after_try":
 			why = After.apply(self, action)
 		"take_order":
 			why = Orders.take(self, action.get("order"))

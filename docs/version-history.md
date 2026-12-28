@@ -6,6 +6,12 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
+### 0.1.6 (not released yet)
+Save format 38, as in 0.1.5: older saves load. A Part 2 save made in 0.1.5 goes on as it was; if it is before the end, it meets the new work from the next thing it settles. A save with the new work in it should not be opened in 0.1.5.
+- Part 2 is about three times as long (G65, `docs/plan-g65-part-two-longer.md`): after each incident is solved the place still has to be put right, eleven people have ordered the thing that puts out lamps and have to be dealt with, and the yard has its own people to meet. 61 new steps: talks where one answer can't be true, locks to open with the ship, silent running, listening, fights and choices. By the bots' measure it takes about 7.9 hours, 52% of the main game (0.1.5: 2.7 hours).
+- The yard's hired hunters come half as often, since Part 2 lasts twice as many days. Bots that finished: Easy 20, Normal 19, Hard 11 of 20 (0.1.5: 20, 18, 9).
+- Part 2's pictures have clips made by the video model, taking turns with the slow zooms.
+
 ### 0.1.5 (2026-12-28), tag `v0.1.5`
 Save format 38, as in 0.1.4: older saves load. A save that has begun Part 2 should not be opened in 0.1.4, which knows nothing of it. Packs: Linux, Windows, macOS (unsigned).
 - Part 2 (G64, `docs/plan-g64-part-two.md`): after the end of the war the player is asked whether to carry on. Four incidents to solve, two people behind them, an end, and play goes on after it. "Start Part 2" on the start page begins there with a captain made ready.

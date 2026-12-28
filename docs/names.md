@@ -258,6 +258,47 @@ Made by `tools/names/list.py` from `game/data/`. Don't edit the lists by hand: c
 | Fair Exchange | freighter | Haven and Crossing |
 | Both Sides | freighter | Envoy and Quad |
 
+## Part 2: people in the work around the mystery (spoilers)
+
+| Name | Part |
+|---|---|
+| Wynn Addery | miller at Greenreach |
+| Bettina Coyne | speaks for the camp by the lake |
+| Osbert Lyle | clerk at Kilnholm |
+| Zora Quill | pilot of the Regular Customer |
+| Anwen Sturrock | skipper of the Nothing Personal |
+| Mrs Sturrock | Anwen's mother, at Haven |
+| Cass Webley | crate checker at Oxide |
+| Odd Larsen | fitter at Tinker |
+| Gil Tranter | shut the valve at Farside |
+| Hob Jessop | of the Waste Not |
+| Marguerite Jessop | of the Waste Not |
+| Robin Ashdown | the youngest of the three at Verger |
+| Percival Stroud | collector at Verger |
+| Digby Fenwick | purser of the Long Weekend |
+| Mattie Roe | once a raider, at Gaslight |
+| Sal Dunnock | raider who wants to come in |
+| Dusty | Dunnock's nephew |
+| Fairly Goode | lender at Gaslight |
+| Tobias Garrick | cook at Pennant |
+| Alder Finial | who doesn't exist, at Tally |
+| Casimir Blount | dealer at Crossing |
+| Philippa Tansy | scholar at Quad |
+| Barnaby | scholar at Quad |
+| Jocasta Prynne | director at Tether |
+| Olive Bidewell | canteen at Nowhere |
+| Imogen Sallow | made the thing at Nowhere |
+
+## Ships in Part 2's work
+
+| Ship | Part |
+|---|---|
+| Regular Customer | the grocer's ship |
+| Nothing Personal | the grey ship |
+| Waste Not | the Jessops' tug |
+| Kind Regards | Stroud's ship |
+| No Fixed Address | courier at Wick |
+
 ## Surnames used more than once
 
 Already in the game; don't add to them.
@@ -267,6 +308,7 @@ Already in the game; don't add to them.
 - Eskel: 2
 - Gull: 2
 - Iversen: 2
+- Jessop: 2
 - Lund: 2
 - Nyberg: 2
 - Orrey: 3
@@ -274,5 +316,6 @@ Already in the game; don't add to them.
 - Pryce: 2
 - Rook: 2
 - Sennet: 3
+- Sturrock: 2
 - Thorne: 2
 - Vant: 3

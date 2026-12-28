@@ -55,6 +55,8 @@ var sale_pick := ""           # where the finances page sells the goods; "": wor
 var seed_text := ""
 var part_two := false            # the start page shows the warning before Part 2
 var after_card: Dictionary = {}   # Part 2: what has just happened, as a card
+var lamps: Array = []             # Part 2: the lamps picked for a lock, before the ship tries them, and after which try
+var lamps_for := -1
 var wave_reel := false             # the wave has gone out: its card leads on into the whole reel
 var reel_at := 0                   # the reel after an ending: 0 is the ending page, 1 and on are its parts
 var _auto_key := ""           # where and when the newest autosave was made
@@ -398,7 +400,7 @@ func act(action: Dictionary) -> void:
 			message += "\n\nYOUR DIARY\n" + game.thought
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing", "after_under"]):
+		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing", "after_under", "after_work_under", "after_work_shadow"]):
 			tab = "Helm"
 		elif not game.fight.is_empty():
 			tab = "Fight"

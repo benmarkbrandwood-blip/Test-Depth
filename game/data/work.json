@@ -1,0 +1,2090 @@
+{
+ "pay": 1000,
+ "fine": 200,
+ "paid_said": "The Fund sends you %d cr for the work.",
+ "signs": [
+  "Star",
+  "Ring",
+  "Bar",
+  "Cross",
+  "Wave",
+  "Dot"
+ ],
+ "lock": {
+  "how": "Pick four different lamps, in order, and the ship will try them. It'll tell you how many were right, and how many belong somewhere else in the row.",
+  "hint": "Ask the ship what it can hear",
+  "hinted": "\"The first one clicks when it's %s,\" says the ship. \"I don't know the others. I'm only listening at the door.\"",
+  "tried": "The ship tries it. %s",
+  "right": [
+   "None of them are where they should be.",
+   "One of them is right.",
+   "Two of them are right.",
+   "Three of them are right."
+  ],
+  "near": [
+   "",
+   "One more belongs somewhere else in the row.",
+   "Two more belong somewhere else in the row.",
+   "Three more belong somewhere else in the row.",
+   "All four belong in it, but in other places."
+  ],
+  "rests": "The lock's had enough, and shuts itself down until tomorrow. You lose a day. Whatever you've worked out still holds."
+ },
+ "talk": {
+  "how": "Ask what you like. One of the answers can't be true, if you listen to the rest. When you know which, say so.",
+  "doubt": "That can't be right: \"%s\"",
+  "denied": "\"It's as I told you,\" they say, and they mean it, and they're hurt. You've lost their good temper, and it takes a day to get it back. That answer was true."
+ },
+ "shadow": "You put the lights out and lie down in the dark near them, to listen. Stay close, and don't let them hear you.",
+ "under": "You put the lights out and go under. Somebody up there is listening.",
+ "strands": {
+  "mend0": {
+   "title": "Putting Haven right",
+   "opens": "You know who sent the grey ship. That doesn't mend anything by itself. There's a relief ship on the dock at Haven with no drive in her, and a queue outside the bakery, and somewhere there's a crew of five who were hired once and can be hired again.",
+   "turns": [
+    "",
+    "The flour didn't go missing. It went to a camp by the lake at Greenreach. If there's been bread there, there hasn't been anything else.",
+    "\"Six tonnes,\" says Matteo Finch, when you tell it in the kitchen. \"Well. It got eaten by somebody.\" Then: \"That skipper of theirs left a strongbox at Kilnholm to have the hinge done. It's been ready a week. And your cook at Rafe's still not sleeping. I'd start there.\"",
+    "The strongbox came in over a counter, and somebody was behind the counter.",
+    "So there's a small ship that brings the skipper their groceries. It's called the Regular Customer, and it ties up at Saltmere.",
+    "The pilot of the Regular Customer would like a word, somewhere that isn't the dock.",
+    "The Regular Customer's next call is out past Sanctum, on the dark side of the rock, where the lamps don't reach.",
+    "They've come in as far as Sanctum, and they've stopped there.",
+    "Five coats are on, and the Nothing Personal's a day behind you. There's one more door to knock on first, at Haven.",
+    "They've come in. All five of them, and the ship, behind you, with their lights on. Haven's waiting."
+   ],
+   "stages": [
+    [
+     {
+      "port": "haven",
+      "title": "A ship with no drive",
+      "picture": "things/relief-ship",
+      "friend": "finch",
+      "lines": [
+       "The Small Mercies has got a new housing for her drive, scrubbed and painted, and nothing whatever to put in it. The bakery's queue goes past her twice a day, and people have started to pat her on the way.",
+       "\"Two crates of parts,\" says Matteo Finch. \"That's all she wants. There's a list. Everybody's very sorry, and nobody's got any.\"",
+       "The Fund will pay you as you go. \"It isn't much,\" says Finch. \"It's mostly buttons.\""
+      ],
+      "choices": [
+       {
+        "label": "Give them two crates of parts",
+        "good": "parts",
+        "crates": 2,
+        "morale": 1,
+        "said": "You bring the parts up the dock on a trolley with a bad wheel. By the time that you get there you've been joined by eleven people and a dog. Her engineer signs for them, and then holds on to the pencil for a while, and has to be asked for it back."
+       },
+       {
+        "label": "Pay to have them sent from the yard",
+        "cash": 700,
+        "said": "They come up from Kilnholm on the next ore hauler, packed in straw. Her engineer reads every label out loud, like a letter from home."
+       },
+       {
+        "label": "Help her engineer make do (5 days)",
+        "days": 5,
+        "said": "It takes five days, two kettles, and part of a bakery oven that was past its best. It isn't in any manual. When it turns over for the first time the whole queue cheers, and loses its place."
+       }
+      ]
+     },
+     {
+      "port": "greenreach",
+      "title": "Six tonnes short",
+      "picture": "places/market-guild",
+      "lines": [
+       "The next forty tonnes of flour have come up from the mill at Greenreach, and there are thirty-four of them. Haven's already saying that it was Haldmark again.",
+       "The miller's called Wynn Addery, and has flour in both eyebrows, and is very pleased to see you, and would rather that you hadn't come."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How much went out?",
+         "a": "Forty tonnes. It's on the ticket. I've been doing this for thirty years, and I've never sent out a ticket that was wrong."
+        },
+        {
+         "q": "Who loaded it?",
+         "a": "The four Ashe cousins, same as always. They started after dinner, and they were done by dark. They sing. I wish they wouldn't."
+        },
+        {
+         "q": "Was anyone else about that afternoon?",
+         "a": "Not a soul. I'd sent everyone home at noon, for the rain. There was only me, and the cat, until I locked up."
+        },
+        {
+         "q": "Where was the cat?",
+         "a": "On the roof, till supper. It can't stand the singing."
+        },
+        {
+         "q": "Has any gone missing before?",
+         "a": "Only to mice, and they don't take it by the sack."
+        }
+       ],
+       "wrong": 2,
+       "said": "Addery looks at the floor for a bit. \"There was a woman,\" says Addery. \"She came with a handcart, while the lads were loading. There were two little ones on it. She said that they'd been meant to have the Small Mercies, out at the camp by the lake, and then there wasn't a Small Mercies. So I gave her six tonnes. I knew what it'd say on the ticket.\" You write it down as mice."
+      }
+     }
+    ],
+    [
+     {
+      "port": "greenreach",
+      "title": "The camp by the lake",
+      "picture": "places/market-palengke-1",
+      "lines": [
+       "There are about two hundred people at the camp by the lake. They were on their way home when the lanes shut, and then there was a war, and nobody ever came back to say that they could go. They've made bread out of Addery's flour, and they've got nothing to put on it.",
+       "\"We're not beggars,\" says the woman with the handcart, whose name's Bettina Coyne. \"We've got a choir and a football team. We've just run out of dinner.\""
+      ],
+      "choices": [
+       {
+        "label": "Give them two crates of staples",
+        "said": "You unload the crates in the rain, and the football team carries them, and drops one. There's a lot of soup. Later there's the choir, which is very bad and very loud, and nobody leaves until it's over.",
+        "good": "staples",
+        "crates": 2,
+        "morale": 1
+       },
+       {
+        "label": "Buy what Greenreach can spare",
+        "said": "The farms can spare a surprising amount, once somebody's asked them out loud. Reeve Ashe brings the last of it down on the tractor, and stays for the singing.",
+        "cash": 450
+       },
+       {
+        "label": "Ask round the farms yourself (3 days)",
+        "said": "You go from door to door for three days in borrowed boots. Nobody says no. A good many say, \"What camp?\" and then go quiet, and then go and get their coats.",
+        "days": 3
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "kilnholm",
+      "title": "The skipper's box",
+      "picture": "places/dock-consortium",
+      "lines": [
+       "The strongbox is on the counter at the yard, with a new hinge, and a bill for the hinge. It's a good box. It's got six little lamps along the front, and it'll open for whoever lights four of them in the right order.",
+       "\"I can hear it thinking,\" says the ship, over your collar. \"May I? I'd want you to do it with me. I can try them, but I'm not good at guessing. You are. I've watched you play cards.\""
+      ],
+      "lock": {
+       "said": "The lid comes up. There's no money in it. There are five envelopes, with five names on them, and in each there's a month's rent, paid ahead, for a room somewhere warm. There's a grocer's bill, from a little ship called the Regular Customer, out of Saltmere. And there's a drawing of a yellow dog. \"Oh,\" says the ship. \"I thought that they'd be worse than that.\" You pay for the hinge."
+      }
+     },
+     {
+      "port": "rafe",
+      "title": "What Tibbs left out",
+      "picture": "places/bar-cellar",
+      "friend": "ferrars",
+      "lines": [
+       "Tibbs has got a job in the canteen at Rafe, and has put on a little weight, and still doesn't sleep. Nell Ferrars sits you both down in the corner and brings a plate of something.",
+       "\"I told you all that I knew,\" says Tibbs. Nell looks at Tibbs. \"I told you nearly all,\" says Tibbs."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What was the skipper like?",
+         "a": "Fair. Strict about boots. Never raised their voice, not once, not even that day. They went and sat with the engine for an hour, after."
+        },
+        {
+         "q": "What did the skipper do with the money?",
+         "a": "Posted it. Every time, before we'd even eaten. Always to the same door on the lantern side of Haven."
+        },
+        {
+         "q": "Was there anything odd about the ship?",
+         "a": "Not odd. There was a drawing over the chart table, a yellow dog, done in crayon. There'd be a new one every month. The dog was getting better."
+        },
+        {
+         "q": "Has the skipper got any family?",
+         "a": "No. Nobody at all. They told me so when I signed on. It was only ever the ship."
+        },
+        {
+         "q": "Would the rest of the crew do it again?",
+         "a": "They'd not know how to say no. They've been hungry before. It makes you agreeable."
+        }
+       ],
+       "wrong": 3,
+       "said": "\"I promised,\" says Tibbs. Nell puts a hand flat on the table, and doesn't say anything, and it's better than anything you'd thought of. \"There's a little girl,\" says Tibbs. \"She's with her gran. The skipper's name's Anwen Sturrock, and that's who the money's for, and if you go frightening that child I'll never cook for you.\" You say that you won't. You're given a pie to take."
+      }
+     }
+    ],
+    [
+     {
+      "port": "kilnholm",
+      "title": "The clerk at the counter",
+      "picture": "places/market-consortium",
+      "lines": [
+       "You've got the skipper's box, and a grocer's bill. The clerk who took the box in is called Osbert Lyle, and has written down everything that's ever crossed the counter. It's all in the book. Lyle says so three times.",
+       "Somebody brought that box in, and somebody was meant to fetch it. You'd like to know which of the crew still comes to town."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "Who brought the box in?",
+         "a": "A big fellow, very quiet. He held the door for my sister, and she had the pram with her, so it took some holding."
+        },
+        {
+         "q": "Had you ever seen them before?",
+         "a": "Never. Not before, and not since. I've a perfect memory for customers. It's all in the book."
+        },
+        {
+         "q": "What did they talk about?",
+         "a": "Bolts, chiefly. And he asked if the baby's tooth had come through yet. It had, on the Sunday."
+        },
+        {
+         "q": "Did they pay for the hinge?",
+         "a": "Half. It's in the book. The other half on collection."
+        },
+        {
+         "q": "What else do they buy here?",
+         "a": "One bolt. It's always the one bolt. I've started keeping them by for him."
+        }
+       ],
+       "wrong": 1,
+       "said": "Lyle goes pink. \"It's not in the book,\" says Lyle. \"They asked me not to put it in the book, and they gave the baby a hat.\" It was the grey ship's engineer, a big shy man, who comes in on the grocer's ship on the last day of the month and buys one drive bolt. \"He doesn't need the bolt,\" says Lyle. \"I think that he likes the shop.\" So the grocer carries people, as well as eggs."
+      }
+     }
+    ],
+    [
+     {
+      "port": "saltmere",
+      "title": "The Regular Customer",
+      "picture": "places/dock-syndicates",
+      "lines": [
+       "The Regular Customer is about as big as a bakery van, and it's loading eggs. The pilot tells everyone who asks that they're for a wedding. It's been a very long wedding.",
+       "If you were close enough when the pilot calls ahead, you'd hear where the eggs are going."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and lie close to it",
+        "start": "shadow",
+        "said": "\"Two dozen, and the soft bread,\" says the pilot, to somebody a long way off. \"And I got the crayons. No. No, they'd only got the box of twelve.\" There's a place, and a time. The ship writes it down for you, and then says, \"I don't think I like being the one who's hiding, this time.\"",
+        "failed": "The pilot hears something, and stops talking, and sits there with the lights off for a very long time. Then somebody comes round the dock and fines you 200 cr for being parked in a fairway. You can try again."
+       },
+       {
+        "label": "Load eggs until somebody tells you (4 days)",
+        "days": 4,
+        "said": "You load eggs for four days. You break three. On the last evening the pilot sits down beside you on a crate, and says, \"You're not really here about eggs, are you?\" and it turns out that they've been worried sick about those people for a year."
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "saltmere",
+      "title": "What the pilot carries",
+      "picture": "places/market-syndicates",
+      "lines": [
+       "The pilot of the Regular Customer is called Zora Quill, and has decided that if you're going to know then you'd better know properly.",
+       "\"I can tell you where they are. I can't tell you how to get close,\" says Quill. \"They keep a lock on the gangway. I just shout. They'd not open it for a voice that they don't know.\" There's a spare of the lock in the grocery drawer, under the string."
+      ],
+      "lock": {
+       "said": "The spare opens. \"It's the same maker as the strongbox,\" says the ship. \"I like this maker. They always put the fiddly one third.\" Quill watches the lamps go out, one after the other, and says, \"They think that somebody died, you know. On that relief ship. I didn't like to ask.\" You tell Quill that nobody did. Quill sits down on the eggs."
+      }
+     }
+    ],
+    [
+     {
+      "port": "sanctum",
+      "title": "The dark side of the rock",
+      "picture": "things/hunter-black",
+      "friend": "brock",
+      "lines": [
+       "\"There she sits,\" says Hester Brock, and passes you the glass. The grey ship's got no name on it, but Tibbs told you what the crew call it. It's the Nothing Personal.",
+       "They've a good set of ears, and they'll run if they hear you. If you came up close beside them, before they knew, you could knock on the hull."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and come up beside them",
+        "start": "under",
+        "said": "You come up so close that you could pass the salt across. Nobody runs. After a bit the hatch opens, and there's a tall, tired person in good boots, looking at the pie. \"That's Tibbs's crust,\" says Anwen Sturrock. You say that everybody on the Small Mercies lived. It turns out that nobody had told them.",
+        "failed": "They hear you when you're still a mile off, and there's a lot of bad language and a cloud of drive smoke. It costs you 200 cr in scorched paint. They'll be back. They've nowhere else to go."
+       },
+       {
+        "label": "Put a lamp in your window, and wait (5 days)",
+        "days": 5,
+        "said": "You put one lamp in the window, with the pie in front of it, and go to bed. On the fifth night there's a knock on the hull. \"That's Tibbs's crust,\" says a tall, tired person in good boots. You say that everybody on the Small Mercies lived. It turns out that nobody had told them."
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "sanctum",
+      "title": "Why they won't come in",
+      "picture": "places/dock-choir",
+      "friend": "brock",
+      "lines": [
+       "The Nothing Personal has tied up beside the monastery, because Hester Brock told it to. Anwen Sturrock drinks tea standing up, and is very polite, and isn't coming to Haven.",
+       "\"There's no point,\" says Sturrock. \"Thank you for the pie.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What happened, on the day?",
+         "a": "We were told that she was empty. A decoy. I came out behind her and put her drive out, and then I heard them talking. You can't unhear people."
+        },
+        {
+         "q": "Who told you that she was empty?",
+         "a": "A letter. I've still got it. I read it quite often."
+        },
+        {
+         "q": "Would your crew go to Haven?",
+         "a": "They've had their coats on since you knocked."
+        },
+        {
+         "q": "So what's stopping you?",
+         "a": "It's the fuel. We've not got enough to reach Haven, or we'd be there by now."
+        },
+        {
+         "q": "How did you get here from the dark side?",
+         "a": "Twice round the rock first, to see if you'd follow. We've full tanks. Quill sees to that."
+        },
+        {
+         "q": "Is there anybody at Haven you'd want to see?",
+         "a": "No. Yes. It isn't that simple."
+        }
+       ],
+       "wrong": 3,
+       "said": "Sturrock puts the cup down. \"She thinks that I fly medicine,\" says Sturrock. \"I told her so. I've been drawing on that for three years. If I come in, she'll find out what I do.\" Brock snorts. \"She draws you a dog every month,\" says Brock. \"I don't think that she's marking you on the medicine.\" It's quiet for some time. Then Sturrock asks which side Haven's dock is on, these days."
+      }
+     }
+    ],
+    [
+     {
+      "port": "haven",
+      "title": "The door on the lantern side",
+      "picture": "places/market-brokers",
+      "lines": [
+       "It's a blue door, with a row of small boots outside it. The old lady who opens it is called Mrs Sturrock, and she's got flour on her, like everybody else in this story, and she looks at you for a long time before she says that you'd better come in.",
+       "A small girl under the table says that you can sit on the good chair if you don't mind the dog. There isn't a dog."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "Do you know what your child does for a living?",
+         "a": "Flies medicine, for the hospitals. It's lovely work. That's what I've always understood."
+        },
+        {
+         "q": "What do you spend the money on?",
+         "a": "It goes in the tin. We manage on what I get for the baking."
+        },
+        {
+         "q": "How often does a letter come?",
+         "a": "Every month, with the envelope. I don't believe a word of them, but they've got a nice hand."
+        },
+        {
+         "q": "What does the little one know?",
+         "a": "That there's a dog coming. I said not to promise. Nobody listens to me."
+        },
+        {
+         "q": "What would you say, if they came through that door?",
+         "a": "I'd say wipe your feet."
+        }
+       ],
+       "wrong": 0,
+       "said": "\"I've known since the second envelope,\" says Mrs Sturrock, quietly, and shuts the kitchen door. \"Medicine runs don't pay like that, and they don't pay in cash. I've put it all by. I never spent a credit of it. I thought that one day somebody would come and want it back.\" She gets down a biscuit tin. \"Would it buy a drive?\" says Mrs Sturrock. It'd buy most of one. \"Good,\" she says. \"And tell that child of mine to come home for supper.\""
+      }
+     }
+    ],
+    [
+     {
+      "port": "haven",
+      "title": "Six chairs",
+      "picture": "places/bar-hall",
+      "friend": "finch",
+      "lines": [
+       "Matteo Finch has put out six chairs on one side of the kitchen and six on the other. The crew of the Small Mercies have come in their good coats. The crew of the Nothing Personal have come in what they've got. Tibbs is in the middle, holding a ladle.",
+       "Nobody's said anything yet. They're all looking at you."
+      ],
+      "choices": [
+       {
+        "label": "Ask them to fly the flour together",
+        "morale": 1,
+        "key": "crew",
+        "said": "There's a long silence. Then the engineer of the Small Mercies says, \"I'd want somebody who knows how to get up behind a ship like that. So I'd know what to listen for.\" They're gone by the end of the week, two ships, nose to tail, with forty tonnes between them. There's a small girl on the dock with her gran, and she's drawn them both. The grey one's got a dog on it."
+       },
+       {
+        "label": "Let Haven's court decide",
+        "standing": {
+         "haldmark": 1
+        },
+        "said": "It takes a morning. Speaker Marrant asks them each what they did, and they each say so. They're to work it off: a year on the flour run, at half pay, with their boots off in the galley. Anwen Sturrock asks if the half pay can go to the same address. The Speaker finds something to look at out of the window, and says that she doesn't see why not."
+       },
+       {
+        "label": "Give them their fare, and let them go",
+        "cash": 500,
+        "said": "You give them the fare to anywhere. Four of them go, and thank you, and one writes. Anwen Sturrock gets as far as the end of the dock. There's a small girl there with her gran, and a yellow dog, a real one. In the morning the Nothing Personal's got a new name chalked on it, and a load of flour."
+       }
+      ]
+     }
+    ]
+   ],
+   "pay": 1500
+  },
+  "mend1": {
+   "title": "Putting Farside right",
+   "opens": "The gas store's a black hole in the platform, and there are forty-one people in a canteen. Nobody in Ceder will unload anything from Saltmere, so nothing's coming. And there was a crate with a mark on it, which somebody put there to be found.",
+   "turns": [
+    "",
+    "The new door's on, and Cass Webley's list is in your pocket. The store's old shield box is at Tinker, with Odd Larsen, who's been told not to touch it, and has.",
+    "Larsen says there was somebody on the platform that night who isn't on anybody's list. They were taken to Rime with burned hands, and they won't give a name.",
+    "He's called Gil Tranter, and he's got one more thing to say, now that he's started. It's about a ship called the Waste Not.",
+    "The Waste Not works the scrap round the Citadel, behind the buoys. Whoever's aboard set the fire, and Gil says that they never meant it to be that big.",
+    "There's washing in the Waste Not's airlock, and somebody's put a kettle on.",
+    "The water tanks at Oxide were next, and now they aren't. But the miners there are voting on whether to shut the lanes to Saltmere for good. They've agreed not to finish until you've come.",
+    "It's carried, by eleven votes. The first crate from Saltmere is on the dock at Farside, and nobody wants to be the one who opens it."
+   ],
+   "stages": [
+    [
+     {
+      "port": "farside",
+      "title": "A door for the gas store",
+      "picture": "after/farside",
+      "friend": "ferrars",
+      "lines": [
+       "You can see the stars through the gas store, which you're not meant to. Until there's a door on it they can't fill it, and until they can fill it nobody on the platform has a job.",
+       "\"Three crates of alloys,\" says the rig chief, Sunniva Holt. \"I've had a great many people out here to be shocked. I've not had one who brought a door.\""
+      ],
+      "choices": [
+       {
+        "label": "Give them three crates of alloys",
+        "said": "Holt reads the plates over as if they were a good book. They cut the door that same shift. Somebody chalks a birthday cake on it before the paint's dry.",
+        "good": "alloys",
+        "crates": 3,
+        "morale": 1
+       },
+       {
+        "label": "Order one from the Citadel",
+        "said": "It comes with a brass handle, because the Citadel only makes one kind of door. People go in and out of the gas store just to use it.",
+        "cash": 800
+       },
+       {
+        "label": "Cut one out of the wreck (5 days)",
+        "said": "There's a dead hauler a day out with a good thick bulkhead. It takes five days to cut and one very quiet afternoon to bring it home. You all lean on it at the end, and it shuts with a click.",
+        "days": 5
+       }
+      ]
+     },
+     {
+      "port": "oxide",
+      "title": "Not that crate",
+      "picture": "places/market-union",
+      "lines": [
+       "The canteen at Oxide goes quiet when you ask for the crate checker, and then points with its spoons. Cass Webley checked the ship that brought the crate with the Syndicates' mark on it, and found the mark, and told everybody.",
+       "\"I've said all this,\" says Webley. \"I said it to the meeting. They clapped.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What do you do, when a ship comes in?",
+         "a": "Every crate, every side, top and bottom. I turn them over. You could eat your dinner off my lists."
+        },
+        {
+         "q": "How many crates were there?",
+         "a": "Sixteen. All ours, Union pallets. Every one signed for by me."
+        },
+        {
+         "q": "When did you see the mark?",
+         "a": "Straight off, when I checked it in, the day before the fire. You couldn't miss it. Red paint, as big as your hand."
+        },
+        {
+         "q": "Is it on your list?",
+         "a": "No. It... no. There's sixteen crates on my list, and nothing by any of them."
+        },
+        {
+         "q": "Wouldn't a red mark go on the list?",
+         "a": "It's the first thing I'd put. I once wrote down a moth."
+        }
+       ],
+       "wrong": 2,
+       "said": "\"All right,\" says Webley. \"It wasn't on there when I checked it. I saw it after the fire, in the ash, clean as you like, and I thought, well, somebody'll say that I missed it. So I said that I'd seen it.\" There's a long breath. \"And then they clapped.\" You ask if Webley would say that at a meeting. Webley asks if you've ever met the miners of Oxide. But it isn't a no."
+      }
+     }
+    ],
+    [
+     {
+      "port": "tinker",
+      "title": "The box that Larsen mustn't touch",
+      "picture": "after/tinker",
+      "friend": "brock",
+      "lines": [
+       "The shield box from the gas store is on Odd Larsen's bench, in about ninety pieces, in order. \"I've not touched it,\" says Larsen.",
+       "The middle of it's still sealed. That's the part that remembers things. It'll have written down the second that the shield went out, and what was next to it at the time."
+      ],
+      "lock": {
+       "said": "The middle of the box comes open like a nut. \"It wasn't switched off,\" says the ship. \"It was put out, from outside, by something about sixty paces away. And there were two heartbeats on the platform that weren't on the shift list. One of them left. The other one ran the wrong way.\" It stops. \"It ran towards the fire. I don't know why somebody'd do that.\" Larsen does. \"To shut the valve,\" says Larsen."
+      }
+     }
+    ],
+    [
+     {
+      "port": "rime",
+      "title": "The man with the bandages",
+      "picture": "after/rime",
+      "friend": "applegarth",
+      "lines": [
+       "The doctor at Rime has a patient who came in on an ore hauler with both hands burned, the night after the fire. He eats his dinner, and says thank you, and won't tell anyone who he is.",
+       "\"He keeps asking after the canteen at Farside,\" says the doctor. \"I thought that you might want to know that. Mind the soup, it's hot.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How did you burn your hands?",
+         "a": "A kettle. It was my own fault. It was a big kettle."
+        },
+        {
+         "q": "Both of them, on the palms?",
+         "a": "I picked it up. You know how it is. You pick a thing up, and then you can't put it down until you've finished with it."
+        },
+        {
+         "q": "What were you finishing?",
+         "a": "Shutting it. The... the lid. It turns to the right. It took four turns."
+        },
+        {
+         "q": "Have you ever been to Farside?",
+         "a": "Never been near the place. I couldn't find it on a chart."
+        },
+        {
+         "q": "Then why do you ask about the canteen?",
+         "a": "I only wondered if they'd put the blankets out again. On the rail, by the gas store, where they dry them. Are they all right?"
+        },
+        {
+         "q": "Is there anybody we should write to?",
+         "a": "There's my sister. I'd rather she didn't hear about it, though. About the kettle."
+        }
+       ],
+       "wrong": 3,
+       "said": "He looks at his hands. \"Gil,\" he says. \"Gil Tranter. I'd only gone along to hold the lamp. They said it'd be a bang and a bit of smoke, with nobody there. And then I saw that there were blankets hung out, and I thought, people live here.\" So he'd gone back in, and shut the main valve with his bare hands. \"The whole platform would've gone,\" says the doctor, not quite steadily. \"The whole platform, and all of that cake.\""
+      }
+     }
+    ],
+    [
+     {
+      "port": "rime",
+      "title": "A cook for Farside",
+      "picture": "places/bar-cafe",
+      "lines": [
+       "The doctor wants him kept for a week. He wants to go to Farside and say it to their faces, and he can't hold a spoon.",
+       "\"There's a ship,\" says Gil. \"The Waste Not. They're not bad. They're just always behind with the rent. I'd rather that you found them before somebody else gives them a job.\""
+      ],
+      "choices": [
+       {
+        "label": "Take him to Farside yourself (3 days)",
+        "said": "He doesn't say a word the whole way. At the canteen he stands there with his bandages held out in front of him, and says it all, very fast. Nell Ferrars says, \"You're the valve?\" Then somebody gets him a chair, and somebody else gets him some cake, and has to feed it to him.",
+        "days": 3,
+        "morale": 1,
+        "key": "gil"
+       },
+       {
+        "label": "Write to the canteen for him",
+        "said": "You write it down as he says it, and leave in the bit about the kettle. Two weeks on, a parcel comes to Rime from forty-one people. It's a blanket. Everybody's sewn a bit of it, and some of them can't sew."
+       },
+       {
+        "label": "Tell Command what he did, both halves",
+        "said": "Brandt reads it, and reads it again. \"I'm obliged to have somebody arrest him,\" says Brandt. \"I'm also obliged to give him a medal. I believe that I can make the forms cancel out.\"",
+        "standing": {
+         "haldmark": 1
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "citadel",
+      "title": "Behind the buoys",
+      "picture": "after/citadel",
+      "friend": "finch",
+      "lines": [
+       "There's a cloud of scrap that goes round the Citadel, two hundred years of it, and small ships that live on it. The Waste Not's somewhere in the middle. The buoys are still counting everybody, and the patrol's still cross.",
+       "You'll have to go in with everything off."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and drift in with the scrap",
+        "said": "You drift in between half a satellite and somebody's bath. The buoys don't so much as blink. \"There,\" says the ship. \"Behind the big one. Somebody's playing a mouth organ, and they only know the one tune.\"",
+        "start": "under",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Hire on with the scrap crews (5 days)",
+        "said": "You pick scrap for five days. It's peaceful. You find a kettle, and a wheel, and a letter from two hundred years ago that says that the rent's late. On the fifth day somebody points out the Waste Not without being asked.",
+        "days": 5
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "citadel",
+      "title": "The Waste Not",
+      "picture": "things/prey-tug",
+      "lines": [
+       "She's small, and very clean, and there's washing in the airlock. There are two of them aboard, Hob and Marguerite Jessop, and they've been married for thirty years, and they've already packed.",
+       "\"We knew somebody'd come,\" says Marguerite. \"I said that they'd come on a Tuesday.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What were you told about Farside?",
+         "a": "That it'd been closed down. That it was for the insurance. We've done that before, for people. An old shed. It's not nice, but there's nobody in a shed."
+        },
+        {
+         "q": "When did you find out about the canteen?",
+         "a": "When we saw the blankets. Gil went back. We couldn't make him come. We waited as long as we could, and then we thought that he was dead."
+        },
+        {
+         "q": "What did you do then?",
+         "a": "Nothing. We've not worked since. She can't sleep, and I play the mouth organ."
+        },
+        {
+         "q": "What's in the envelope behind the clock?",
+         "a": "That's... that's the rent. For the berth. We've not opened it."
+        },
+        {
+         "q": "Have they asked you to do anything else?",
+         "a": "No. We'd have said no. There's not been another word from anyone since Farside."
+        },
+        {
+         "q": "Then why have you packed?",
+         "a": "So as not to be here if they came to ask how it was going."
+        }
+       ],
+       "wrong": 4,
+       "said": "\"Don't, Hob,\" says Marguerite. \"There was a second job,\" she says. \"There was half the money, up front, in an envelope. It was the water tanks at Oxide. We were to do it this week. We've been sitting here not doing it.\" Hob takes the envelope down from behind the clock and gives it to you, as if it were hot. It hasn't been opened. \"We thought, if we just stayed in the scrap,\" says Hob."
+      }
+     }
+    ],
+    [
+     {
+      "port": "oxide",
+      "title": "The vote",
+      "picture": "places/bar-hall",
+      "lines": [
+       "The meeting's in the big hall at Oxide, and it's been going for five hours. It's about shutting the lanes to Saltmere, and everybody from Saltmere, and anything that's ever been to Saltmere. The hall smells of dust and soup. Cass Webley's at the back, by the door, not looking at anybody.",
+       "\"There's a speaker's list,\" says somebody with a clipboard. \"You could be on it.\""
+      ],
+      "choices": [
+       {
+        "label": "Say what's in the envelope",
+        "said": "You hold up the envelope, and you say whose water it was for. You don't have to say much else. Then a voice at the back says, \"It wasn't on the crate,\" and says it again, louder, and it's Webley, walking down the middle of the hall with a list.",
+        "key": "vote"
+       },
+       {
+        "label": "Go and stand next to Webley",
+        "said": "You don't say anything. You just go and stand there. After about a minute Webley says a very bad word, and walks to the front, and tells four hundred miners about a moth. Nobody claps. But they put the soup back on, and that's better.",
+        "morale": 1
+       },
+       {
+        "label": "Stand up to the three who start shouting",
+        "said": "There are three of them, and they aren't miners, and somebody's paid for their beer. It goes over two tables and out through the kitchen. When you come back in, with your coat torn, the hall's very quiet. \"I move that we let the Captain finish,\" says somebody.",
+        "start": "fight",
+        "foes": 3,
+        "map": "bar",
+        "failed": "There were more than three. You're put out into the dust, and the door's shut, and the meeting's put off until tomorrow because of the state of the hall. You can try again."
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "farside",
+      "title": "Reading aloud",
+      "picture": "after/farside",
+      "friend": "ferrars",
+      "lines": [
+       "The crate from Saltmere's on the dock. It's got the mark on it, the real one, in blue. All of Farside has come to look at it, and nobody's going any closer.",
+       "It's nearly time for the reading. Sunniva Holt has got the intercom in one hand and a book in the other, and is looking at you over the top of it."
+      ],
+      "choices": [
+       {
+        "label": "Open it yourself",
+        "said": "It's coolant, and a cake. There's a card on the cake, and it says, \"Sorry for your trouble. It wasn't us. Lucien says to say that it's a good cake.\" It is a good cake. Somebody goes and gets a blanket, and puts it round the crate, and nobody ever explains why.",
+        "morale": 1
+       },
+       {
+        "label": "Ask Holt to read the label out",
+        "said": "So that's what she reads. She does it properly, with all the voices. Two crates of coolant, one cake, handle with care. There's a silence on every deck. Then somebody on the night shift says, over the intercom, \"What sort of cake?\""
+       },
+       {
+        "label": "Ask the night shift's children",
+        "said": "They've got it open before you've finished the question. There's icing on the intercom. Holt does the reading with a child on each knee, and gives up on the plot.",
+        "morale": 1
+       }
+      ]
+     }
+    ]
+   ],
+   "pay": 1500
+  },
+  "mend2": {
+   "title": "Putting Antiphon right",
+   "opens": "Antiphon's got air in half of it, and no archive, and the Choir won't buy candles from Verger. Three people sit at the back of the bar at Verger with a tool bag. And somebody's got a list of old things that were buried on purpose.",
+   "turns": [
+    "",
+    "The harp's strung. The youngest of the three at Verger is called Robin Ashdown, and there's a mother, and a debt, and somebody who collects it.",
+    "The collector works out of a small ship, and it'll be back at Verger for its next payment.",
+    "It isn't a bank, and it never was. The collector's ledger is in your hands, and it's locked, and Cantor's the best place to sit and think.",
+    "So the list was never meant to be sold. It was being followed, one hole at a time. The next hole's at Reliquary.",
+    "They've gone, and they've left their spades. But one of the monks saw all of it, and hasn't told anybody.",
+    "It's a long time since anyone at Verger was invited to anything. The Choir's asked them to Cantor. It isn't going well.",
+    "There's a concert at Antiphon. It's the first since the seal was cut. They've put out chairs for everybody, and nobody knows who's coming."
+   ],
+   "stages": [
+    [
+     {
+      "port": "antiphon",
+      "title": "Strings",
+      "picture": "after/antiphon",
+      "friend": "brock",
+      "lines": [
+       "The very old harp has come through a hull breach, a tool bag and four of your crew, and it's lost nineteen strings. The technicians have been humming its part for it.",
+       "\"They don't make them,\" says the station manager, Corin Achterberg. \"I put it in my report. I don't suppose that anybody'll have read that bit, either.\""
+      ],
+      "choices": [
+       {
+        "label": "Give them two crates of electronics",
+        "said": "There's a kind of wire in the winding of a signal coil that's very nearly the right note. It takes all night, and eleven technicians, and one of them turns out to have been taught by her grandmother. Nobody's humming by the end.",
+        "good": "electronics",
+        "crates": 2,
+        "morale": 1
+       },
+       {
+        "label": "Send to Quad for proper ones",
+        "said": "They come by courier from the college at Quad, coiled up in a hatbox, with a page of instructions and a page of opinions.",
+        "cash": 600
+       },
+       {
+        "label": "Draw the wire yourselves (4 days)",
+        "said": "It takes four days and a lathe. The first eighteen are fence wire. The nineteenth sings.",
+        "days": 4
+       }
+      ]
+     },
+     {
+      "port": "verger",
+      "title": "The youngest one",
+      "picture": "places/bar-cellar",
+      "friend": "ferrars",
+      "lines": [
+       "The other two have gone. The youngest one's still at the table at Verger, with a different drink. The name's Robin Ashdown. They're nineteen, and they've started to help with the glasses.",
+       "\"It was only for the once,\" says Robin. \"It's all paid off now. So.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What was the money for?",
+         "a": "Medicine, for my mam. It wasn't a lot. She's better now. She's on her feet and everything."
+        },
+        {
+         "q": "So the debt's cleared?",
+         "a": "Yeah. All of it. They said, do this one thing, and that's us square. We're square."
+        },
+        {
+         "q": "Who did you owe?",
+         "a": "A man with a little ship. He's got a satchel and a cough. He comes to us, so you don't have to go to an office. He says it's part of the service."
+        },
+        {
+         "q": "When did you last see him?",
+         "a": "Friday. He'll be here Friday next, and all. He's never missed one."
+        },
+        {
+         "q": "What does he come for, if you're square?",
+         "a": "Just to... he has a sit down. He has a coffee."
+        },
+        {
+         "q": "What are you saving the tips for?",
+         "a": "Friday."
+        }
+       ],
+       "wrong": 1,
+       "said": "\"It went up,\" says Robin. \"I paid it, and it went up. They said it was the interest on it being paid late, but it wasn't late, it was the same day.\" There's a piece of paper, folded very small. It started at two hundred credits, for medicine. It's at nine thousand now. \"Mam thinks that I'm on the candles,\" says Robin. You look at the paper for some time. There isn't a bank in the world that writes its sevens like that."
+      }
+     }
+    ],
+    [
+     {
+      "port": "verger",
+      "title": "The man with the cough",
+      "picture": "things/courier",
+      "lines": [
+       "His ship's called the Kind Regards. It ties up at the end of the dock at Verger every Friday, and he takes his satchel round, and then he goes back and reads the day's takings to somebody, over the air, in a very low voice.",
+       "You'd need to be close."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and lie under his window",
+        "said": "\"Ashdown, forty,\" he says, and coughs. \"Bell, sixty. Yes, the foreman. Yes, I thought so too.\" It goes on for a long time. It's half of Verger. At the end he says, \"And when do they want the next hole dug?\" and the ship goes very still. \"He isn't reading that to a bank,\" it says.",
+        "start": "shadow",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Take him a coffee every day until he talks (6 days)",
+        "said": "He's lonely. It isn't a job that people like you for. By the sixth coffee you've heard about his chest, his landlady, and the voice on the other end, which never says good morning. \"It isn't really debts that they're after,\" he says. \"It's people who can't say no. I just make them.\" Then he hears himself, and stops, and pushes the satchel across the table.",
+        "days": 6
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "verger",
+      "title": "Everybody's Friday",
+      "picture": "places/bar-watch",
+      "lines": [
+       "He's called Percival Stroud, and he's sitting at the back of the bar with his satchel on his knees, and so is half of Verger. Osric Bell, the foreman, has got his sleeves rolled up. They'd each thought that they were the only one.",
+       "\"Now, then,\" says Bell. \"The Captain'll see fair play.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How do you work out what's owed?",
+         "a": "There's a rate. It's all quite regular. It's different for different people, depending."
+        },
+        {
+         "q": "Depending on what?",
+         "a": "On what I'm told, of a Friday night. I write down what I'm told."
+        },
+        {
+         "q": "Who sets the rate?",
+         "a": "The bank. It's a proper bank. It's got a sign, and an office, and a very nice carpet."
+        },
+        {
+         "q": "Where's the office?",
+         "a": "I've never been. They call me. I couldn't tell you which system it's in."
+        },
+        {
+         "q": "Has anybody ever paid one off?",
+         "a": "No. Now that you say it. No, not ever."
+        },
+        {
+         "q": "What does the voice sound like?",
+         "a": "Clean. Like somebody reading out a parts list. It's never once asked about my chest."
+        }
+       ],
+       "wrong": 2,
+       "said": "\"It's not a real rate,\" says Stroud, at last. \"There isn't one. The voice tells me what to say. If they need somebody for a job, then that person's debt goes up.\" You could hear a candle burn. \"Whose went up last month?\" says Bell. Stroud looks at Robin. Nobody touches him. Somebody takes his cup away, though, when he hasn't finished. After a while he opens the satchel and turns out the book that he writes it all in, and it's got a lock on it."
+      }
+     }
+    ],
+    [
+     {
+      "port": "cantor",
+      "title": "A book of other people's Fridays",
+      "picture": "after/cantor",
+      "friend": "applegarth",
+      "lines": [
+       "Cantor lends you a desk, and a candle, and a very old monk to bring you water. The book's lock has six lamps, like the others.",
+       "\"It's the same maker,\" says the ship. \"Somebody buys these by the dozen. I've started to dislike them. I liked them so much when there was only the one.\""
+      ],
+      "lock": {
+       "said": "The front of the book is debts. The back is holes. There are nine places written down, all off the stolen list, with the day they were dug and what came out, and in eight of them what came out was nothing. \"They're looking for another one,\" says the ship. \"They've got the first thing, and it isn't enough. They want the other half.\" The ninth line says Reliquary, and there's no day beside it yet. Josephine Applegarth's already putting a line through the debts, one at a time, with a ruler."
+      }
+     }
+    ],
+    [
+     {
+      "port": "reliquary",
+      "title": "People with spades",
+      "picture": "after/reliquary",
+      "friend": "finch",
+      "lines": [
+       "There's a light where there shouldn't be, past the old spire. Somebody's digging. You can hear the spades from the hut.",
+       "\"We don't stop people,\" says Sister Amaranth. \"We ask them to put it back.\" She's got a broom. \"There are five of them, and they've asked me very nicely to go indoors.\""
+      ],
+      "choices": [
+       {
+        "label": "Go and take the spades off them",
+        "said": "It's short and dusty, and it's fought mostly round the edge of a hole. One of them falls into it. When it's over Sister Amaranth hands out brooms to both sides, and there's something about the way that she does it, and everybody sweeps.",
+        "start": "fight",
+        "foes": 4,
+        "map": "bar",
+        "failed": "They've dug a good deep trench, and they're on the right side of it. You're helped back to your ship by a nun with a broom. \"You could try being boring at them,\" she says. \"It works for us.\""
+       },
+       {
+        "label": "Come up under them with your lights off",
+        "said": "You come up right behind the spire, without a sound, and then you turn every lamp on at once. There are five long shadows, and then there aren't any people attached to them. They've left the spades, and a flask, and one boot.",
+        "start": "under",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Sweep the path next to them (5 days)",
+        "said": "You sweep. The monks sweep. It's extremely boring. By the third day the five are keeping off the clean bits. On the fifth one of them puts down the spade, and says that he used to like gardening, and goes home, and then they all do.",
+        "days": 5,
+        "morale": 1
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "reliquary",
+      "title": "What Sister Amaranth keeps",
+      "picture": "places/dock-choir",
+      "lines": [
+       "Sister Amaranth makes you tea in the hut. There's nothing in the hut. She's said so to every visitor for thirty years, and she says it to you, and she's a very bad liar, and there isn't any reason to think that she knows it."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How long have you kept the hut?",
+         "a": "Thirty years this winter. Somebody has to. It's the only door we've got."
+        },
+        {
+         "q": "What's in it?",
+         "a": "Nothing. There's nothing in the hut. A rug, and a chair."
+        },
+        {
+         "q": "Why does it need a key?",
+         "a": "It keeps the wind from getting... it's just the rule. The sister before me had a rule about it."
+        },
+        {
+         "q": "Why's it so dark in here?",
+         "a": "Oh, the lamps won't stay lit. They never have. I'm on my fourth hundred box of matches."
+        },
+        {
+         "q": "Did those five want to come in?",
+         "a": "Not once they'd seen how small it was. I told them there was only a rug."
+        },
+        {
+         "q": "Do you ever get lonely?",
+         "a": "No. I've company. I mean, there's the wind."
+        }
+       ],
+       "wrong": 1,
+       "said": "She moves the rug. There's a stone under it as big as a loaf, and as black as anything you've ever seen, and round it there are thirty years of dead matches. \"It puts lamps out,\" says Sister Amaranth. \"It doesn't mean any harm. I sit with it. I thought that if I told anyone, somebody'd want it.\" You think of the yard, wherever it is, and the eggshell of a thing that they've got there, wanting its other half. \"I'd go on saying that there's nothing in the hut,\" you tell her. \"I'm not very good at it,\" she says. You tell her that she's been very good."
+      }
+     }
+    ],
+    [
+     {
+      "port": "cantor",
+      "title": "Candles",
+      "picture": "places/market-choir",
+      "lines": [
+       "Eleven miners from Verger are standing on one side of the hall at Cantor in clean shirts. Thirty of the Cold Choir are standing on the other. In between there's a trestle table, with one box of candles on it. It's been like this since breakfast.",
+       "\"They think that we think that they did it,\" says Osric Bell. \"We did think that they did it,\" says the elder at the lock. This hasn't helped."
+      ],
+      "choices": [
+       {
+        "label": "Buy the box of candles, and light one",
+        "said": "You put down your money, and take out a candle, and light it. The elder looks at it, and leans in, and sniffs. \"That's the good wax,\" says the elder. \"You told us that you'd stopped doing the good wax.\" \"We told you that it'd gone up,\" says Bell. And then they're off, and it takes until dark, and it's about wax, and it always was.",
+        "cash": 50
+       },
+       {
+        "label": "Let Robin tell them",
+        "said": "Robin walks out into the middle on their own, and tells the Choir about the torch, and the seal, and Friday. It takes a long time, and nobody helps. When it's done the elder comes across the floor, all metal and patience, and says, \"Can you sing?\" Robin can't. They find that out together.",
+        "morale": 1,
+        "key": "robin"
+       },
+       {
+        "label": "Wait for somebody to get hungry (2 days)",
+        "said": "It takes two days. It's the Choir that breaks. They've been smelling the miners' sandwiches.",
+        "days": 2
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "antiphon",
+      "title": "The harp",
+      "picture": "after/antiphon",
+      "friend": "brock",
+      "lines": [
+       "Every chair's taken. There are miners on the floor. The Choir's come, and stands along the back wall, because it doesn't really do chairs. The very old harp's in the middle, with nineteen new strings that don't match.",
+       "The technician who's going to play it has locked herself in a cupboard."
+      ],
+      "choices": [
+       {
+        "label": "Go and sit outside the cupboard",
+        "said": "You sit down with your back against the door. After a bit you say that you were sick in a bucket before your first command. That isn't in any report. There's a long silence. \"What sort of bucket?\" says the cupboard. She plays it beautifully. She plays it twice.",
+        "morale": 1
+       },
+       {
+        "label": "Ask the ship if it knows the tune",
+        "said": "\"I know it,\" says the ship. \"I've never done it in front of people.\" It hums the first line, very quietly, through every speaker in Antiphon, and gets the second line a bit wrong. The cupboard opens. \"It goes down there,\" says the technician. \"Not up.\" She sits down to show it."
+       },
+       {
+        "label": "Ask everyone to hum",
+        "said": "They've been humming it for months. All of them start at once, the technicians, then the Choir, low down, like a machine starting up a long way off, and then the miners, who've put words to it, and they aren't clean words. By the second verse there's a harp in it.",
+        "morale": 1
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  "mend3": {
+   "title": "Putting the lanes right",
+   "opens": "The Long Weekend's still at Beacon with her holidaymakers sitting on their luggage. Nobody will fly through the Scatter. And out in the Scatter there are people who used to be raiders, and would like to stop, and have just been blamed for somebody else's raid.",
+   "turns": [
+    "",
+    "There's a second crate, from the same sender. It's in the lost luggage at Glimmer, and it's humming.",
+    "The label on the crate was printed at Wick, and whoever sends them collects their post there.",
+    "So that's how they did it. And three raiders' ships are sitting outside Lantern with their lights off, waiting to hear if it's safe to come in.",
+    "They're in. Magistrate Ansah will hear them at Beacon, one at a time, with a clerk, and a leaflet.",
+    "The magistrate's heard them, and there's one thing left to settle, at a card table in Gaslight, with the people that they owe.",
+    "The Long Weekend goes out again in the morning, if there's anyone brave enough to be on her."
+   ],
+   "stages": [
+    [
+     {
+      "port": "beacon",
+      "title": "A ticket for nobody",
+      "picture": "after/liner",
+      "friend": "finch",
+      "lines": [
+       "The purser of the Long Weekend is Digby Fenwick. He's got three hundred passengers, two hundred and ninety-nine lunches, and a headache.",
+       "\"The crate wasn't on my list,\" says Fenwick. \"I've been through it with a ruler. I run a very tidy hold.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How many passengers are there?",
+         "a": "Three hundred tickets. Three hundred keys. I've got them all on hooks."
+        },
+        {
+         "q": "Have all the keys been given out?",
+         "a": "All but... they're all spoken for. Nineteen's still on its hook. People do lose track of time."
+        },
+        {
+         "q": "How many lunches do you serve?",
+         "a": "Two hundred and ninety-nine. It's been worrying the cook."
+        },
+        {
+         "q": "Who packs the hold?",
+         "a": "I do, myself. Trunks go in by berth number. It's a lovely sight."
+        },
+        {
+         "q": "Did everybody who'd bought a ticket come aboard?",
+         "a": "Every one. I welcomed them all myself, and shook hands. I never forget a face."
+        },
+        {
+         "q": "Is there anyone you didn't like the look of?",
+         "a": "I liked all the ones I saw."
+        }
+       ],
+       "wrong": 4,
+       "said": "\"Berth nineteen,\" says Fenwick, and sits down on a suitcase. \"I thought that I'd miscounted. I've never miscounted. A ticket was bought, and a trunk was sent on ahead, and nobody ever came for the key. I made up the bed. I turned it down every night, and put a chocolate on the pillow, because it'd have looked odd in the book if I hadn't.\" So whoever sent the crate had bought it a holiday. \"I ate the chocolates,\" says Fenwick. \"I'd like that kept out of it.\""
+      }
+     },
+     {
+      "port": "gaslight",
+      "title": "Captain Roe's friends",
+      "picture": "places/bar-den",
+      "friend": "ferrars",
+      "lines": [
+       "Captain Mattie Roe has a private room, and in it there are six of the worst-dressed people you've ever seen, being very careful with the furniture.",
+       "\"They want to come in,\" says Roe. \"They've had enough. One of them's got a grandson. But they've all got a price on them, and they don't know how you stop. I never told them. I just got old.\" The biggest is called Sal Dunnock, and does the talking, and it isn't quite the truth."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How many of you are there?",
+         "a": "Forty-three, over three ships. Forty-four at meals."
+        },
+        {
+         "q": "What do you live on, now?",
+         "a": "Turnips, mostly. Dusty does a thing with turnips. It's getting better."
+        },
+        {
+         "q": "Who's Dusty?",
+         "a": "My nephew. He died. It was two winters back, in the cold. We don't talk about it."
+        },
+        {
+         "q": "Why do you want to stop?",
+         "a": "You can't bring... you can't grow old out there. There aren't any schools. I mean that there aren't any doctors."
+        },
+        {
+         "q": "Did you raid the Long Weekend?",
+         "a": "No! Three hundred people in paper hats? What'd we do with them?"
+        },
+        {
+         "q": "What are you frightened of?",
+         "a": "Not for me. I'd do my time standing on my head."
+        }
+       ],
+       "wrong": 2,
+       "said": "\"He's not dead,\" says Sal Dunnock. \"Dusty's not dead. I only say that so nobody goes looking. He's fourteen. He's my sister's. He's been on my ship since he was nine, and he's never held a blade, I swear it, he does the cooking. If we come in, what do they do with him?\" All the badly dressed people look at you. You say that where you come from they'd send him to school. Dunnock thinks about that. \"He'll hate it,\" says Dunnock, and starts to cry."
+      }
+     }
+    ],
+    [
+     {
+      "port": "glimmer",
+      "title": "Lost luggage",
+      "picture": "after/glimmer",
+      "friend": "applegarth",
+      "lines": [
+       "There's a second trunk. It was sent on to Glimmer for a guest who never came, and it's been in the lost luggage for a month, and every lamp in the corridor's gone out one by one.",
+       "\"We've written a paper about it,\" says Professor Ife Lindgren. \"We thought that it was the damp.\" There's a lock on it. You know the maker."
+      ],
+      "lock": {
+       "said": "There's a lot of straw, and in it there's a splinter of black stone, as long as your thumb. \"It's a sample,\" says the ship. \"You'd send it to somebody who was thinking of buying a bigger one. They'd put it by their own shield, and watch what happened, and then they'd send you their money.\" So that's what was in the hold of the Long Weekend, and the people who'd posted it got nervous, and wanted it back. Three hundred people nearly lost their air over a sample. There's a return label. It's a box number, at Wick."
+      }
+     }
+    ],
+    [
+     {
+      "port": "wick",
+      "title": "Box forty",
+      "picture": "after/wick",
+      "friend": "brock",
+      "lines": [
+       "Old Pa Winslow's granddaughter does the post at Wick. She isn't supposed to tell you who has box forty, and she's very firm about it, and then she says that they'll be here at nine.",
+       "It's a courier ship called the No Fixed Address. It collects, and then it calls somebody up, and then it goes."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and lie next to it",
+        "said": "\"Four samples out,\" says the courier. \"One back. One lost, that was the liner. And two have ordered.\" There's a pause, for somebody else's voice. \"That makes eleven,\" says the courier. \"Yes. I'll tell the yard.\" The ship doesn't say anything until you're a long way off. \"Eleven what?\" it says. You both know.",
+        "start": "shadow",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Help with the post (5 days)",
+        "said": "You sort letters for five days, and it's the best job you've ever had. On the last night the courier sits by the stove, and gets talking to old Pa Winslow about how far it is to the yard, and how there are eleven orders in, and nobody'll say for what. Old Pa Winslow's deaf. You aren't.",
+        "days": 5
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "wick",
+      "title": "Bringing them in",
+      "picture": "things/prey-raider",
+      "friend": "brock",
+      "lines": [
+       "Three ships are lying outside Lantern with everything turned off. There are forty-four people in them. They can see the light at Beacon, and so can the patrol, and the patrol's never been told that anyone might be coming in to give up.",
+       "Somebody'll have to go out and show them the way."
+      ],
+      "choices": [
+       {
+        "label": "Go out under the patrol, and lead them in",
+        "said": "You go out in the dark, and come up in the middle of them, and turn on one small lamp at the back. They follow it. The patrol goes over your heads twice. \"I'm holding my breath,\" says the ship. \"I know that I don't have any.\" At the inside end Dusty's handing round something hot, and it's turnips, and it's not at all bad.",
+        "start": "under",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Talk to the patrol first (4 days)",
+        "said": "It takes four days, and it goes all the way up to somebody with a carpet. In the end the patrol comes out to meet them with its lights on, very slowly, and somebody on the leading ship waves, and you can see all three of the raiders try to work out what to do about that. Then one of them waves back.",
+        "days": 4
+       },
+       {
+        "label": "Ask Brandt to call the patrol off",
+        "said": "\"There'll be nothing in that part of the sky between two and four,\" says Brandt. \"A clerical error. I've several saved up.\"",
+        "cash": 300,
+        "standing": {
+         "haldmark": -1
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "beacon",
+      "title": "The hearing",
+      "picture": "places/bar-city",
+      "friend": "finch",
+      "lines": [
+       "Magistrate Leopold Ansah has read every page. There are a great many pages. Forty-three raiders sit in rows with their hats on their knees, and somebody's given each of them a leaflet called \"Your Day in Court\".",
+       "\"I have to ask what they'd do instead,\" says Ansah. \"It isn't on the form, but I find that it's the only question that matters. Captain, you've met them.\""
+      ],
+      "choices": [
+       {
+        "label": "\"Give them the lanes to look after\"",
+        "said": "\"They know every place that a ship could be hit,\" you say, \"because they've hit ships there.\" Ansah writes for a long time. It's to be five years as pilots in the Scatter, at a pilot's wage, and Sal Dunnock's to wear the hat. There's a hat. It's the hat that does it, in the end. Several of them ask if they get one.",
+        "key": "pilots",
+        "morale": 1
+       },
+       {
+        "label": "\"Let the people they robbed decide\"",
+        "said": "It takes all day, and forty people come, and some of them shout. An old lady from Skerry wants her clock back. It turns out that Dusty's been winding it. They're to give back what they can, and work for the rest. Ansah thanks everyone for coming, and gives the old lady a leaflet.",
+        "key": "robbed"
+       },
+       {
+        "label": "\"The law's the law, and it's been kind before\"",
+        "said": "It's two years, and out in one, and all of them together, and not at Tether. Ansah's careful about that. Dusty goes to school in Beacon, and lives with the clerk. \"I'd worried that you'd say something clever,\" says Ansah to you, afterwards.",
+        "standing": {
+         "haldmark": 1
+        },
+        "key": "law"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "gaslight",
+      "title": "What they owe",
+      "picture": "after/gaslight",
+      "lines": [
+       "Raiders borrow, like anybody. These ones borrowed from a man called Fairly Goode, who's got a table at Gaslight and four large friends. He's heard that his customers are giving up the trade, and he'd like his money before they get honest.",
+       "\"Nine thousand,\" says Goode, \"or I'll have the ships. Or we could do it the old way.\" Captain Roe looks at the ceiling. \"He cheats,\" says Roe. \"I taught him.\""
+      ],
+      "choices": [
+       {
+        "label": "Do it the old way",
+        "said": "The table goes first. Captain Roe holds your drink. Around the time that the second large friend goes through the scenery, Fairly Goode remembers that he's got an appointment, and that it might only have been a small loan.",
+        "start": "fight",
+        "foes": 4,
+        "map": "bar",
+        "failed": "They really are very large. You wake up on a sofa, with Captain Roe putting a steak on you. \"He'll be here tomorrow,\" says Roe. \"He lives here. Try again. Or try cards.\""
+       },
+       {
+        "label": "Play him for it, with Roe behind you (3 days)",
+        "said": "It takes three nights. Roe stands behind you, and coughs, and scratches, and drops things. On the third night you turn over the last card, and Goode goes white, and says, \"But I put that one...\" and then stops. It's so quiet that you can hear the fountain. \"Go on, dear,\" says Roe. \"You put it where?\"",
+        "days": 3,
+        "morale": 1
+       },
+       {
+        "label": "Buy the debt off him",
+        "said": "You offer a tenth. He takes it so fast that you wonder whether you should have offered less. Sal Dunnock's never had anybody pay for anything, and goes very red, and gives you a clock.",
+        "cash": 900
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "beacon",
+      "title": "All aboard",
+      "picture": "after/liner",
+      "friend": "finch",
+      "lines": [
+       "The band's playing. The Long Weekend's got her lights on, all of them, and the gangway's down, and three hundred people are standing at the bottom of it looking at each other. Nobody wants to be first.",
+       "\"She goes by way of the Scatter,\" says Digby Fenwick. \"It's on the ticket.\""
+      ],
+      "choices": [
+       {
+        "label": "Take berth nineteen",
+        "said": "You go up the gangway on your own, with your bag, and Fenwick gives you the key off the hook as if it were a medal. Behind you there's a silence, and then an old man in a paper hat says, \"Well, if the Captain's going,\" and then it's all elbows. There's a chocolate on the pillow. You get off at Wick. You sleep like a stone.",
+        "days": 2,
+        "morale": 1
+       },
+       {
+        "label": "Send for the pilots",
+        "said": "Three patched ships come up on either side of her, and one in front, with their lamps lit. Sal Dunnock's in the first of them, wearing a hat. \"Good morning, ladies and gentlemen,\" says every speaker on the liner. \"This is your pilot speaking. I know this bit like the back of my hand. I used to be the worst thing in it.\" There's a pause, and then somebody starts to clap."
+       },
+       {
+        "label": "Ask the band to go aboard still playing",
+        "said": "They go up the gangway backwards, playing, and lose the drum, and get it back. The music goes in through the door and gets fainter. The three hundred look at each other. \"They'll be at the buffet,\" says somebody, and there's a rush."
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  "orders": {
+   "title": "Eleven orders",
+   "opens": "There's a list pasted inside the lid of the hatbox, in very small lamps and very small writing. Somebody at that yard has been taking orders. \"Eleven,\" says Brandt. \"Then it's no use only shutting the yard, is it? If eleven people still want one, somebody'll build them one. I'd like there to be nobody waiting at the other end, Captain. Please.\"",
+   "turns": [
+    "",
+    "Eleven names. Three of them have already written to say that they've changed their minds, and could everyone please forget about it. That leaves eight. But there are the letters to see to first.",
+    "The nearest two are a commandant at Bulwark, and a man who runs the kitchen at Pennant.",
+    "Two down, nearly. The commandant wants a word with you outside. And one order's been paid for by somebody who doesn't exist, out of an office at Tally.",
+    "Five to go. There's a dealer at Crossing who's ordered one to sell on, and a department at Quad that's ordered one by mistake.",
+    "The dealer's called Casimir Blount, and now you know who his customer is, and it's nobody. He was going to hold an auction.",
+    "Three left, and they're all in the Scatter: a thief, a lampkeeper and a prison.",
+    "The thief's settled. The prison's not a place that you can just walk into, but now you've got something to say to the director. And the lampkeeper at Skerry's put the stew on.",
+    "That's ten. The last is at Tether, and it's the one that you were worried about. And Auntie Bao's sent word that she's got something of yours.",
+    "That's all eleven. There's nobody waiting for one any more. Now there's only the yard, and it's past Hulk, down a turning that isn't on anybody's chart. Somebody at Hulk must have seen it."
+   ],
+   "stages": [
+    [
+     {
+      "port": "haven",
+      "title": "What was in the lid",
+      "picture": "places/bar-hall",
+      "lines": [
+       "The hatbox is on the kitchen table at Haven, with nothing left in it but tissue paper. The lid's too thick.",
+       "\"It's that maker again,\" says the ship. \"It's their best one, I think. I've been looking forward to it, and I feel bad about that.\""
+      ],
+      "lock": {
+       "said": "The lining folds back. There's a list, and a price, and a drawing of something like an egg with a handle. Next to each name there's a reason, in the same neat hand: frightened, greedy, frightened, grieving, frightened. \"They wrote down why,\" says the ship. \"So that they'd know what to say to them.\""
+      }
+     }
+    ],
+    [
+     {
+      "port": "haven",
+      "title": "Other people's letters",
+      "picture": "after/supper",
+      "lines": [
+       "There were some letters that you didn't burn. They aren't secrets, or not bad ones. They're what the letter-writer kept to frighten people with, and most of them are only sad. There's one from a boy to his father. There's a recipe.",
+       "There are thirty-one of them, and the names are on the backs."
+      ],
+      "choices": [
+       {
+        "label": "Take them round yourself (3 days)",
+        "said": "It takes three days, up and down every crooked stair in Haven. Some people shut the door. One old man reads his on the step, and folds it up, and asks if you'd like to know how it ended. It ended all right.",
+        "days": 3,
+        "morale": 1
+       },
+       {
+        "label": "Give them to your crew to deliver",
+        "said": "They each take a handful. They're gone for hours, and they come back one at a time, not saying very much, and that night the mess is full until late, and everybody's writing home."
+       },
+       {
+        "label": "Pay the post to do it, with no name on them",
+        "said": "It's better, for some things, if nobody has to see anybody's face. A week later there's a pie on the gangway, with no name on it.",
+        "cash": 120
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "bulwark",
+      "title": "A commandant with no war",
+      "picture": "places/dock-haldmark",
+      "lines": [
+       "Bulwark's got eleven thousand soldiers in it, and nothing for them to do. They're very clean. Commandant Harke Dorn gives you a chair, and half of a very small dinner.",
+       "\"I ordered a piece of equipment,\" says Dorn. \"It's quite usual. I can't think why it should be of interest.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What was the equipment for?",
+         "a": "Trials. One tests a thing, and one writes a report."
+        },
+        {
+         "q": "How many soldiers have you got?",
+         "a": "Eleven thousand and six. I could give you the names. I've been going through them, in the evenings."
+        },
+        {
+         "q": "What happens to them, now that it's peace?",
+         "a": "Nothing changes. Bulwark's stood for two hundred years. There's no question of its being closed."
+        },
+        {
+         "q": "What do they do all day?",
+         "a": "They polish. They've polished the guns, and the rails. On Tuesday they polished the coal."
+        },
+        {
+         "q": "Why have you got a map of farms on the wall?",
+         "a": "It's... one likes to know who needs labour, by the spring. It's a hobby."
+        },
+        {
+         "q": "When was your last posting order?",
+         "a": "There hasn't been one in a month. They've stopped sending boots."
+        }
+       ],
+       "wrong": 2,
+       "said": "Dorn puts the fork down, and lines it up. \"They're closing us,\" says Dorn. \"In the spring. Eleven thousand of them, and most came here at sixteen, and I've taught them to stand in a line. I thought, if there were some small thing. A little war. Just until I'd found them all somewhere to go.\" It's a long time before anybody says anything. \"That's an extraordinary sentence,\" says Dorn. \"I hadn't heard it out loud.\""
+      }
+     },
+     {
+      "port": "pennant",
+      "title": "Table six",
+      "picture": "places/bar-transit",
+      "lines": [
+       "There's a flag at Pennant for every ship that's ever stopped, and there's one over the kitchen door that's been cut in half. The cook's called Tobias Garrick. His boy was on that ship.",
+       "\"I know what you've come about,\" says Garrick. He goes on chopping. \"I know which ship did it, too. It's a grain hauler now. It comes through here every second month, and they sit at table six, and I do them eggs.\" He'd ordered one egg-shaped thing, and he'd paid for it with the restaurant."
+      ],
+      "choices": [
+       {
+        "label": "Ask him what the boy liked to eat",
+        "said": "He stops chopping. Then he shows you. It's a kind of dumpling, and it takes two people, and it's four in the morning before they're right. He gives you the receipt for the thing with flour all over it. \"I'd have put out their lamps,\" he says. \"And then what? There'd be somebody's dad, wouldn't there, doing eggs.\"",
+        "morale": 1
+       },
+       {
+        "label": "Wait with him until they come (5 days)",
+        "said": "There are four of them, and they're very young. Garrick takes out the eggs himself. He stands there with the plates. Then he says a name, and one of them goes as white as the cloth, and gets up, and says, \"I've been wanting to ask you if I could...\" You go and look at the flags for a while.",
+        "days": 5
+       },
+       {
+        "label": "Tell him that the yard's going to be shut",
+        "said": "\"Then I've lost my restaurant,\" says Garrick, and laughs, not very well. You find that you've bought a share in a restaurant. The dumplings are named after somebody.",
+        "cash": 600
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "bulwark",
+      "title": "Eleven thousand and six",
+      "picture": "places/dock-haldmark",
+      "lines": [
+       "Dorn walks you along the wall, past the guns. Below you there are eleven thousand people standing in lines, because it's four o'clock.",
+       "\"I've cancelled it,\" says Dorn. \"But they'll still be here in the spring, Captain. I don't have a clever idea. I wondered if you'd got one.\""
+      ],
+      "choices": [
+       {
+        "label": "\"The farms want hands\"",
+        "said": "You've been to Greenreach, and Harrow, and you know who's short. Dorn's got it all worked out already, under the blotter, and has only been waiting for somebody to say it. The first two hundred go off in the morning, in step. By the evening they've stopped being in step. Dorn watches that through a telescope.",
+        "morale": 1
+       },
+       {
+        "label": "\"Who mended the lanes, last time?\"",
+        "said": "Nobody had. There are two hundred years of dead lamps out there. \"Lamps,\" says Dorn slowly. \"They do like polishing.\" It becomes the Bulwark Lamp Company. They turn out to be frighteningly good at it.",
+        "standing": {
+         "haldmark": 1
+        }
+       },
+       {
+        "label": "\"Have you asked them?\"",
+        "said": "Dorn hasn't. It isn't done. It's done that afternoon, with a box, and slips of paper. There's a baker. There are nine hundred people who'd like to go home, and don't know if they can say so. There's one that says \"Dancer?\" with a question mark. Dorn reads every one of them."
+       }
+      ]
+     },
+     {
+      "port": "tally",
+      "title": "Nobody's account",
+      "picture": "places/market-consortium",
+      "lines": [
+       "One order's in the name of a Mr Alder Finial, who lives at Tally, in an office on Fourth Street, and who doesn't exist. \"We're most upset,\" says Chief Auditor Wim Falk. \"He pays his taxes.\"",
+       "The office is one room, with one chair, and a cabinet with six little lamps on it."
+      ],
+      "lock": {
+       "said": "It's full of money, and it isn't anybody's. It turns out that there's a company in it, and another company inside that one, and the last one's owned by the first. \"It's an investment fund,\" says the ship. \"It bought one because the price was going up. The price was going up because it bought one. I don't think that there's a person in here at all.\" Falk's gone pale with joy. It'll take years. The order's cancelled, for want of a signature, and the money goes to mend the roof at Respite."
+      }
+     }
+    ],
+    [
+     {
+      "port": "crossing",
+      "title": "A man with a catalogue",
+      "picture": "places/market-night",
+      "lines": [
+       "Casimir Blount has sold guns that didn't work to people who weren't fighting for thirty years, and has never hurt a fly. Then somebody sent him a splinter of black stone in a box.",
+       "He won't talk to you. But he talks to his customers every night from a little ship on the end of the dock, with the curtains drawn."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and listen at the curtains",
+        "said": "\"No, madam, only the one,\" says Blount. \"That's why there's to be an auction. No, I don't know who'll... No, I hadn't asked myself that. I sell umbrellas, madam, I don't make it rain.\" He rings off. Then there's a long silence, and he says, to nobody, \"Oh dear.\" The ship writes that down as well.",
+        "start": "shadow",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Go to his shop every day and buy something (5 days)",
+        "said": "You buy a brass telescope, a sword stick and an umbrella. On the fifth day he wraps up the umbrella very slowly. \"You're from the hatbox, aren't you?\" says Blount. \"I've not been sleeping. I thought it'd be another thing that didn't work.\"",
+        "days": 5
+       }
+      ]
+     },
+     {
+      "port": "quad",
+      "title": "The Department of Old Lamps",
+      "picture": "places/dock-guild",
+      "lines": [
+       "There are three scholars in the Department of Old Lamps, and they've ordered one out of the departmental tea money. They're extremely excited, and they've made a space for it on the shelf.",
+       "\"We only want to look at it,\" says the oldest, whose name's Philippa Tansy. The youngest one's trying to get your attention from behind a bookcase."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "Did you know what it was for?",
+         "a": "For putting out lamps. We thought that was the charm of it. One doesn't often see a thing whose only purpose is the dark."
+        },
+        {
+         "q": "Did they send you a sample?",
+         "a": "Yes, a splinter, in a little box. It's in the biscuit tin. In the garden. At the far end of the garden."
+        },
+        {
+         "q": "Why's it in the garden?",
+         "a": "The hospital asked if we'd mind... we like it to have some air."
+        },
+        {
+         "q": "What did it do, when you opened the box?",
+         "a": "Nothing at all. It was a dull little thing. It sat there. We were quite disappointed."
+        },
+        {
+         "q": "Why are there candles all over the college?",
+         "a": "It was a power cut, on a Wednesday. It only lasted four minutes. People made such a fuss."
+        },
+        {
+         "q": "How did you pay for it?",
+         "a": "Out of the tea money. We haven't had tea since the spring."
+        }
+       ],
+       "wrong": 3,
+       "said": "\"Barnaby,\" says Dr Tansy. \"Well, it did hum,\" says Barnaby. It turns out that the sample had put out every light in the college, and the shield over the hospital, for four minutes, on a Wednesday. They'd worked out why on the Thursday. They'd been too frightened to tell anybody, and then too embarrassed, and then there'd been marking. \"Is there somewhere that it could be taken?\" says Dr Tansy. \"Somewhere without a hospital?\" You leave with a biscuit tin on a very long string."
+      }
+     }
+    ],
+    [
+     {
+      "port": "crossing",
+      "title": "The auction",
+      "picture": "places/market-brokers",
+      "lines": [
+       "There are nine people in a back room at Crossing, on gold chairs, not looking at each other. Casimir Blount's at the front in a velvet coat, with a little hammer. He hasn't got anything to sell. They don't know that yet.",
+       "He sees you come in, and the hammer shakes."
+      ],
+      "choices": [
+       {
+        "label": "Bid",
+        "said": "You bid one credit. There's some laughing. Then you tell them what it is, and who'd be standing next to whoever bought it, and that it works just as well on them. You say that you'll put a list of everyone in this room on the board at the dock by noon, with the bids. The hammer comes down. \"Sold,\" says Blount, faintly, \"for one credit.\"",
+        "morale": 1
+       },
+       {
+        "label": "Let Blount do it himself",
+        "said": "He takes a very long breath. \"Ladies and gentlemen,\" says Blount, \"I find that I'm out of stock.\" He says that he's out of stock of everything. He says that it's all been umbrellas, for thirty years, and he'd rather like to sell umbrellas. Two people hiss. One old lady claps, and buys an umbrella."
+       },
+       {
+        "label": "Lock the doors",
+        "said": "It turns out that people who sit on gold chairs bring people with them who don't sit. It gets as far as the fountain. By the end there are nine quiet bidders, and one broken chandelier, and Command has got a very interesting guest list.",
+        "start": "fight",
+        "foes": 4,
+        "map": "bar",
+        "failed": "They'd brought more people than you had. You go out through the window, which was open, and into the fountain, which was on. The auction's put off because of the noise. You can try again.",
+        "standing": {
+         "haldmark": 1
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "gutter",
+      "title": "Auntie Bao's bank job",
+      "picture": "places/bar-night",
+      "lines": [
+       "Auntie Bao gives you back your wallet before you've noticed. She's ordered one, of course she has. She was going to put out the shield on Quillon Bank, on a Sunday, and walk in.",
+       "\"I'm eighty-one,\" says Auntie Bao. \"I've wanted to do that bank since I was nine. Don't you look at me like that. It isn't as if I need the money.\""
+      ],
+      "choices": [
+       {
+        "label": "Tell her what's next door to the bank",
+        "said": "It's a hospital. She didn't know. She has a boy sent to find out, and he comes back and nods, and she sits there for a bit, turning somebody's watch over. \"Well, that's that,\" says Auntie Bao. \"Seventy years. That's a shame.\" She gives you back your watch.",
+        "morale": 1
+       },
+       {
+        "label": "Say that anybody could do it with one of those",
+        "said": "\"What?\" says Auntie Bao. You say that it's only turning the lights off. A child could do it. You'd thought that she'd have wanted to do it properly. There's a terrible silence. \"Who's got the plans to that building?\" says Auntie Bao, over her shoulder, and three people run. The order's in the bin."
+       },
+       {
+        "label": "Buy it from her",
+        "said": "She'd have taken half. She tells you so, afterwards, and counts it again in front of you, and gives you a boiled sweet.",
+        "cash": 500
+       }
+      ]
+     },
+     {
+      "port": "skerry",
+      "title": "The lamp at Skerry",
+      "picture": "places/dock-night",
+      "lines": [
+       "You can see the lamp at Skerry for a day before you get there. Lampkeeper Ines Dahl has been raided four times, and has got stew on.",
+       "\"I'm not ashamed of it,\" says Dahl, about the order. \"You try it. You try sitting here, with one lamp, and hearing them dock.\" There's a boy's coat on the hook by the door, and it's too small for anybody here."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "How many times have they raided you?",
+         "a": "Four. I count them on the door frame. There, and there. The last was different."
+        },
+        {
+         "q": "How was it different?",
+         "a": "They were looking for something. They didn't take the fuel. They'd left something behind."
+        },
+        {
+         "q": "Whose coat is that?",
+         "a": "It got left. It was too small for him by the end. For whoever it was."
+        },
+        {
+         "q": "Do you know any of the raiders?",
+         "a": "No. They're raiders. I've never spoken to one, and I never want to."
+        },
+        {
+         "q": "Why do you cook so much stew?",
+         "a": "Habit. I got used to doing it for two. Boys eat."
+        },
+        {
+         "q": "Would you use it, if it came?",
+         "a": "I'd... it's in case. It's only in case."
+        }
+       ],
+       "wrong": 3,
+       "said": "\"He came with them, the last time,\" says Dahl. \"He was about twelve. They'd left him behind, and he was hiding in the coal. I gave him his supper. He was here for a month, and then they came back for him, and he went, because one of them was his aunt.\" She turns the lamp up a little. \"If I put their lights out, he's on that ship, isn't he? I'd ordered it before I thought.\" You say that it's cancelled, then. \"I cancelled it in my head weeks ago,\" says Dahl. \"I just didn't like to write.\""
+      }
+     },
+     {
+      "port": "tether",
+      "title": "Over the wire",
+      "picture": "things/warship",
+      "lines": [
+       "The company that runs Tether has ordered one, and Director Jocasta Prynne won't see you. There are four hundred people inside who've finished their sentences, and every ship that comes near gets sent away.",
+       "One of them's got a list. It's just a matter of getting to the end of cell block nine without being seen."
+      ],
+      "choices": [
+       {
+        "label": "Go under, right up to the hull",
+        "said": "You come up against the outside of cell block nine, so close that you can hear them snoring. There's a tap on the hull, and then another. It's the old code, and the ship answers it before you can ask. It takes all night. It's four hundred names, and the day that each of them should have gone home.",
+        "start": "under",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Go in with the laundry (5 days)",
+        "said": "You go in with the laundry. It's five days of other people's socks. The list's sewn into a pillowcase, in tiny stitches, by somebody who was a tailor, and who should have gone home eleven years ago.",
+        "days": 5
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "tether",
+      "title": "The director",
+      "picture": "places/brig",
+      "lines": [
+       "Director Jocasta Prynne has got a small, neat office with a view of nothing. She's got nine minutes. She'd like you to know that the company takes its duties very seriously.",
+       "You've got the list in your coat."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What's the thing that you've ordered?",
+         "a": "A safety device. It's for the protection of our guests."
+        },
+        {
+         "q": "How many are here who've done their time?",
+         "a": "None. Everyone's released on the day. We're very strict about it."
+        },
+        {
+         "q": "Who does the work on the pump order?",
+         "a": "The guests do. We've four hundred very experienced people. Some of them have been at it for ten years over... for ten years."
+        },
+        {
+         "q": "Why do you send ships away?",
+         "a": "They upset people. They bring relatives."
+        },
+        {
+         "q": "How long's the shortest sentence?",
+         "a": "Two years. It's mostly two years, for debt."
+        },
+        {
+         "q": "And who's been here the longest?",
+         "a": "Our tailor. Thirteen years. He came for two. He... I'd have to look it up."
+        }
+       ],
+       "wrong": 1,
+       "said": "You put the list down on her desk. It's four hundred names, with the dates, in very small stitches. She doesn't touch it. \"They'd leave,\" says Prynne. \"If the lanes are open, and anyone can just come, then they'd all leave, and there's the contract, there's a pump order, I've got nobody to...\" She stops. \"I was going to put out the lights on the relief ships,\" says Prynne. \"So that nobody'd come.\" It sounds different in a small room. It's twelve minutes, by now."
+      }
+     },
+     {
+      "port": "skerry",
+      "title": "The coat",
+      "picture": "places/dock-night",
+      "lines": [
+       "Ines Dahl has written the letter, to say that she doesn't want it, and has asked you to read it through. It's four lines long. There's a parcel next to it.",
+       "\"It's a bigger coat,\" says Dahl. \"I don't suppose that you'd know where he is.\" You do. He's called Dusty, and he's in Lantern, and he's learning long division."
+      ],
+      "choices": [
+       {
+        "label": "Take the parcel to him",
+        "said": "She's put a pie in the pocket. She holds the door open for you, with the big lamp behind her. When you get to the end of the dock she's still there.",
+        "morale": 1
+       },
+       {
+        "label": "Say that he'd like it better if she brought it (4 days)",
+        "said": "\"I can't leave the lamp,\" says Dahl. Your navigator says that they've always wanted to mind a lamp. It takes four days, there and back, and your navigator burns the stew, and doesn't let the lamp go out once. Dahl comes home with a drawing of a turnip.",
+        "days": 4,
+        "morale": 1
+       },
+       {
+        "label": "Ask if he could come here in the holidays",
+        "said": "She doesn't say anything. She goes and looks in the back room, and then you can hear furniture being moved."
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "tether",
+      "title": "Four hundred coats",
+      "picture": "places/dock-union",
+      "lines": [
+       "Prynne has cancelled the order. She hasn't opened the gate. She's waiting for a form, from the company, and the company's waiting for one from her.",
+       "On the other side of the gate there are four hundred people, with bundles, in the cold. The guards are looking at their boots. Warden Silas Crane's got the key, and he's looking at you."
+      ],
+      "choices": [
+       {
+        "label": "Hold out your hand for the key",
+        "said": "It's a long moment. Then Crane says that he's never liked that form, and that he's hungry, and drops it into your hand. The gate wants oil. The first one through is a very old man with a needle case. He gets about ten steps, and stops, and somebody has to tell him that he can keep going.",
+        "morale": 1
+       },
+       {
+        "label": "Take the key off him",
+        "said": "He's got four guards with him who'd like to be seen to try. They do try. It's all over in a few minutes, and you've a feeling that two of them fell down on purpose. The tailor sews up your sleeve while everybody's going past.",
+        "start": "fight",
+        "foes": 4,
+        "map": "bar",
+        "failed": "They tried harder than they'd meant to. You're put out, and the gate's still shut, and there's a good deal of apologising. \"Come back tomorrow,\" says Crane, holding something cold on his eye. \"We'll do it better.\""
+       },
+       {
+        "label": "Fill in the form (3 days)",
+        "said": "It's got ninety-four pages. You fill it in at Prynne's desk, and she tells you what goes where, and by the second day she's telling you which bits don't matter. On page ninety it asks for the reason for release. She looks at it for a while, and takes the pen, and writes, \"They'd finished.\"",
+        "days": 3
+       }
+      ]
+     },
+     {
+      "port": "gutter",
+      "title": "Something of yours",
+      "picture": "places/market-syndicates",
+      "lines": [
+       "\"This came through my hands,\" says Auntie Bao, and puts a small brass box on the table. \"It fell off a ship. It had a bit of help.\" It was on its way to the yard. She hasn't been able to open it, and it's hurting her pride.",
+       "\"I've got a nephew who can do any lock there is,\" she says. \"He's crying.\""
+      ],
+      "lock": {
+       "said": "It's a key, or it's half of a lamp, or it's both. \"It's for a gap,\" says the ship. \"You'd put this in your window, and the people on the other side would know to let you by.\" So there's a gap. \"There's nothing past Hulk,\" says Auntie Bao. \"Everybody knows that.\" She thinks about it. \"I've had that from eleven different people, now,\" she says. \"In the same words.\" The nephew asks if he can keep the box."
+      }
+     }
+    ],
+    [
+     {
+      "port": "hulk",
+      "title": "What the breakers don't look at",
+      "picture": "places/wreck",
+      "lines": [
+       "Breaker Jonah Teague holds a short service for each ship before he cuts it up. You wait at the back, with your hat off. Then you ask him what's past Hulk.",
+       "\"Nothing's past Hulk,\" says Teague."
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What's past Hulk?",
+         "a": "Nothing. It's just rubble. There's no way in, and nobody's ever been to look."
+        },
+        {
+         "q": "Why's there a man standing over there with his hat off?",
+         "a": "He's on his turn. We all take a turn. It's only respectful."
+        },
+        {
+         "q": "Respectful of what?",
+         "a": "It's not my place to say. We were asked not to."
+        },
+        {
+         "q": "Who sweeps the gap?",
+         "a": "We do. Of a Sunday. You wouldn't want bits blowing in on them."
+        },
+        {
+         "q": "Do ships ever go through?",
+         "a": "Family, we were told. They go in with their lights off. You don't stare at a family."
+        },
+        {
+         "q": "Do you ever hear anything?",
+         "a": "A bell. About noon. We thought that it was a very nice touch."
+        }
+       ],
+       "wrong": 0,
+       "said": "Teague takes his cap off, and looks into it. \"They told us that it was a grave,\" says Teague. \"There was a hospital ship, they said, in there past the gap, with everyone still aboard, and would we leave it be. So we left it be. We've had a man on the gap, all year, with his hat off. We've sent flowers.\" You tell him what's in there. It's some time before he can talk. \"There's two hundred people in there,\" says Teague at last, \"having their dinner?\" He walks you to the gap himself."
+      }
+     }
+    ]
+   ]
+  },
+  "yard": {
+   "title": "The yard called Nowhere",
+   "opens": "From close to, it's just a place where people work. There's a noticeboard, with a lost glove on it, and a rota. Nobody's looking for you, because nobody's ever come. You could walk about in here all day with a spanner in your hand. The end workshop's guarded, and you'd rather know what you're walking into.",
+   "turns": [
+    "",
+    "It isn't a lamp switch, and at least one person in the canteen has started to wonder. The foreman's office is up the iron stairs, and it's lunchtime.",
+    "The drawings say who thought of it. She's called Imogen Sallow, and she's got a workshop to herself, and hasn't been seen in the canteen for a month.",
+    "Doctor Sallow says that there's a call every night from the big gantry, out to somebody who's waiting for the goods.",
+    "So there's a second ship, and it's to leave as soon as it's got a floor. It's got no crew yet. It's got a very good lock."
+   ],
+   "stages": [
+    [
+     {
+      "port": "hulk",
+      "title": "The canteen at Nowhere",
+      "picture": "places/bar-cafe",
+      "lines": [
+       "Dinner's at noon, and there's a bell. Olive Bidewell runs the canteen, and gives you a tray, and a look, and a second potato.",
+       "\"You're new,\" says Bidewell. \"You'll want to know what we make here. Everybody does, the first week.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What do they make here?",
+         "a": "A new sort of lamp switch. For big places. It'll save a great deal of walking about, they say."
+        },
+        {
+         "q": "Is it safe?",
+         "a": "Oh, yes. I've never given it a thought. It's as safe as houses, is that."
+        },
+        {
+         "q": "Why have you got candles on every table?",
+         "a": "For the tests. It's every other day, now. You get so that you can peel in the dark."
+        },
+        {
+         "q": "Why do you count under your breath?",
+         "a": "Do I? It's how long till the lights come back. It was four, at first. It was thirty, yesterday."
+        },
+        {
+         "q": "Where do people say that they work?",
+         "a": "Nowhere. It started off as a joke. You can't tell your mother that you're not allowed to tell her."
+        },
+        {
+         "q": "Does everybody come in for dinner?",
+         "a": "All but the doctor, down the end. I leave a tray. It comes back full."
+        }
+       ],
+       "wrong": 1,
+       "said": "Bidewell wipes the counter, and wipes it again. \"It's the lamps in here,\" she says. \"They go out, when they do a test down the end. All of them. And the shield over the yard flickers, and I think, that's what's keeping the air in. I've got two hundred dinners on, and I'm standing there in the dark, counting.\" She hasn't told anyone. She'd thought that it was only her. \"What sort of a lamp switch does that?\" says Bidewell."
+      }
+     }
+    ],
+    [
+     {
+      "port": "hulk",
+      "title": "The iron stairs",
+      "picture": "places/dock-union",
+      "lines": [
+       "The foreman's gone to dinner. The office has got a window over the whole yard, and a kettle that's still warm, and a plan chest with six little lamps on the top drawer.",
+       "\"This one's old,\" says the ship. \"I think that it might be the first one they ever made. There's a fingerprint in the paint.\""
+      ],
+      "lock": {
+       "said": "There are drawings, hundreds of them, all in one hand. They're beautiful. The early ones are of lamps: tall ones, for streets, and little ones, for a child's room, that'd never need a wire. Then they change. \"She was trying to make a lamp that couldn't go out,\" says the ship. \"She found out how they do. I suppose that you'd have to.\" On the last one there's an egg, with a handle, in a different hand. Someone's written \"Eleven\" on it, and underlined it."
+      }
+     }
+    ],
+    [
+     {
+      "port": "hulk",
+      "title": "Doctor Sallow",
+      "picture": "places/market-guild",
+      "lines": [
+       "There are four trays outside the door, and a cat eating off one of them. Doctor Imogen Sallow's about sixty, and hasn't slept, and thinks that you've come to fix the ventilator. You fix the ventilator.",
+       "\"I'm told that it's going to the hospitals,\" says Sallow. \"I'm told that it's for the hospitals.\""
+      ],
+      "talk": {
+       "asks": [
+        {
+         "q": "What did you want to make?",
+         "a": "A lamp that doesn't go out. My mother was afraid of the dark. It's as silly as that."
+        },
+        {
+         "q": "What did they want you to make?",
+         "a": "The other thing. It's the same sum. You only have to change the sign."
+        },
+        {
+         "q": "Why's it taking so long?",
+         "a": "Mistakes. There are a great many mistakes. I'm getting old."
+        },
+        {
+         "q": "Were you always bad at arithmetic?",
+         "a": "I took the college medal in it. Twice. They had to make up a second one."
+        },
+        {
+         "q": "Do you know what's been done with the first one?",
+         "a": "No. Nothing's been done with it. It's never left this bench. I'd have heard."
+        },
+        {
+         "q": "Then why aren't you eating?",
+         "a": "I read the news. It's a mistake, I expect, to read the news."
+        }
+       ],
+       "wrong": 4,
+       "said": "\"I heard,\" says Sallow. \"I heard about the ship, with the flour. I heard about the shield. There's only one thing that does that, and it was on this bench.\" Her hands are quite steady. \"I've been getting the sums wrong,\" she says. \"Every night, I get one wrong, and every morning they have to build it again. It's the only thing that I could think of. I'm really very good at sums, you know. It's harder than it looks.\" You find that you've picked up one of the trays, and you're holding it out to her. She eats all of it."
+      }
+     }
+    ],
+    [
+     {
+      "port": "hulk",
+      "title": "The nightly call",
+      "picture": "things/hunter",
+      "lines": [
+       "Every night at ten somebody climbs the big gantry, where the second ship is, and calls out over the wrecks to a ship that's lying off in the dark. It's a different voice from any that you know.",
+       "From down here you can't hear a word."
+      ],
+      "choices": [
+       {
+        "label": "Go under, and come up beneath the gantry",
+        "said": "\"It wants a floor, and a drive, and somebody to fly it,\" says the voice. \"Three weeks. Then we'll bring them out ourselves, all eleven, and nobody'll see us come. No. No, I've not heard from any of the customers. Not one. Is that usual?\" There's a silence. \"What do you mean, they've all cancelled?\" says the voice. The ship's laughing. You've never heard it do that before.",
+        "start": "shadow",
+        "failed": "They hear you, and that's that for tonight. Somebody fines you 200 cr for being where you shouldn't. You can try again."
+       },
+       {
+        "label": "Get yourself put on the gantry crew (4 days)",
+        "said": "You rivet for four days. You aren't bad at it. On the fourth night the caller comes up past you, in a good coat, and stands there talking about floors, and drives, and three weeks, and customers who won't write back. Nobody ever looks at a person with a rivet gun.",
+        "days": 4
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "port": "hulk",
+      "title": "The second ship",
+      "picture": "after/nowhere",
+      "lines": [
+       "You can stand inside her. She's all ribs, with the stars between them. She's a good ship, or she'd like to be. Somebody's chalked \"mind your head\" on every beam.",
+       "\"She's like me,\" says the ship. \"Before I was anybody. I don't want to break her. Could we just make it so that nobody can take her?\" There's a lock on the drive housing, open. It only wants setting."
+      ],
+      "lock": {
+       "said": "It shuts. \"There,\" says the ship. \"Only we know it.\" It's quiet for a bit, in the way that it is when it's working up to something. \"I left her a note,\" it says. \"It's in the part that remembers. I said that it's all right down there, once you're used to it. And I said to be careful who you let aboard.\" You put your hand on one of the ribs. It's quite warm."
+      }
+     }
+    ]
+   ]
+  },
+  "shift": {
+   "title": "Coming off shift",
+   "opens": "Outside, it's nearly the end of the day. There are two hundred people in this yard who still don't know what they've been making.",
+   "turns": [
+    ""
+   ],
+   "stages": [
+    [
+     {
+      "port": "hulk",
+      "title": "Coming off shift",
+      "picture": "places/market-union",
+      "lines": [
+       "The bell goes. Two hundred people come down off the gantries with their dinner tins, talking about their feet. They've got a football match on Sunday. Olive Bidewell's standing at the canteen door with her arms folded, and Doctor Sallow's next to her, blinking.",
+       "Someone ought to tell them. You've got the noticeboard, and the bell, and yourself."
+      ],
+      "choices": [
+       {
+        "label": "Ring the bell, and tell them",
+        "said": "You tell them about the flour, and the gas store, and the seal, and three hundred people in paper hats. It's very quiet. Then a big riveter at the front says, \"My sister was on that liner.\" Nobody shouts. One after another they put their tools down on the canteen steps. It makes a pile. It's as high as your chest.",
+        "morale": 1
+       },
+       {
+        "label": "Let Doctor Sallow do it",
+        "said": "She's never spoken to more than four people. She says it to her shoes. She says that it was meant to be a lamp. When she's finished, Olive Bidewell puts a coat round her, and somebody at the back says, \"Could you still make the lamp?\" She looks up. \"Oh,\" says Doctor Sallow. \"Yes. Yes, that's the easy one.\"",
+        "morale": 1
+       },
+       {
+        "label": "Pin the drawings up on the noticeboard",
+        "said": "You pin them up in order, next to the lost glove. They come up in ones and twos, to look, and stand there. The last one's the egg. Nobody says a word. In the morning there isn't one tool in its rack, and the gates are open, and somebody's drawn a line through \"Nowhere\" on the rota, and hasn't thought of anything to put instead."
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ "names": [
+  [
+   "Wynn Addery",
+   "miller at Greenreach"
+  ],
+  [
+   "Bettina Coyne",
+   "speaks for the camp by the lake"
+  ],
+  [
+   "Osbert Lyle",
+   "clerk at Kilnholm"
+  ],
+  [
+   "Zora Quill",
+   "pilot of the Regular Customer"
+  ],
+  [
+   "Anwen Sturrock",
+   "skipper of the Nothing Personal"
+  ],
+  [
+   "Mrs Sturrock",
+   "Anwen's mother, at Haven"
+  ],
+  [
+   "Cass Webley",
+   "crate checker at Oxide"
+  ],
+  [
+   "Odd Larsen",
+   "fitter at Tinker"
+  ],
+  [
+   "Gil Tranter",
+   "shut the valve at Farside"
+  ],
+  [
+   "Hob Jessop",
+   "of the Waste Not"
+  ],
+  [
+   "Marguerite Jessop",
+   "of the Waste Not"
+  ],
+  [
+   "Robin Ashdown",
+   "the youngest of the three at Verger"
+  ],
+  [
+   "Percival Stroud",
+   "collector at Verger"
+  ],
+  [
+   "Digby Fenwick",
+   "purser of the Long Weekend"
+  ],
+  [
+   "Mattie Roe",
+   "once a raider, at Gaslight"
+  ],
+  [
+   "Sal Dunnock",
+   "raider who wants to come in"
+  ],
+  [
+   "Dusty",
+   "Dunnock's nephew"
+  ],
+  [
+   "Fairly Goode",
+   "lender at Gaslight"
+  ],
+  [
+   "Tobias Garrick",
+   "cook at Pennant"
+  ],
+  [
+   "Alder Finial",
+   "who doesn't exist, at Tally"
+  ],
+  [
+   "Casimir Blount",
+   "dealer at Crossing"
+  ],
+  [
+   "Philippa Tansy",
+   "scholar at Quad"
+  ],
+  [
+   "Barnaby",
+   "scholar at Quad"
+  ],
+  [
+   "Jocasta Prynne",
+   "director at Tether"
+  ],
+  [
+   "Olive Bidewell",
+   "canteen at Nowhere"
+  ],
+  [
+   "Imogen Sallow",
+   "made the thing at Nowhere"
+  ]
+ ],
+ "ships": [
+  [
+   "Regular Customer",
+   "the grocer's ship"
+  ],
+  [
+   "Nothing Personal",
+   "the grey ship"
+  ],
+  [
+   "Waste Not",
+   "the Jessops' tug"
+  ],
+  [
+   "Kind Regards",
+   "Stroud's ship"
+  ],
+  [
+   "No Fixed Address",
+   "courier at Wick"
+  ]
+ ]
+}

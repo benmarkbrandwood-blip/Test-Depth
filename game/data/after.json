@@ -828,7 +828,7 @@
    "title": "Nowhere",
    "picture": "after/nowhere",
    "lines": [
-    "It's a proper yard: gantries, a canteen, two hundred people. Most of them build pumps for a living, or did. They were told it was a new sort of lamp switch. On the big gantry there's a second ship like the last one, half finished, with its ribs showing.",
+    "Two hundred people work in this yard, and most of them build pumps for a living, or did. They were told it was a new sort of lamp switch. The second ship's still up on the big gantry, half finished, with its ribs showing.",
     "What you've come for is in the end workshop, behind a guard."
    ],
    "choices": [
@@ -989,7 +989,7 @@
  },
  "hired": {
   "from": 2,
-  "percent": 12
+  "percent": 6
  },
  "spoken": "Every one of the places they hurt is mended now."
 }

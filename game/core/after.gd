@@ -3,6 +3,7 @@
 # carried on is never touched by any of it.
 #   day, case (mystery.gd), terms ("", "command" or "self"), hands {payer, squeezer: id or ""}, struck {payer, squeezer: [ids]},
 #   fin (how many steps of the end are done), weapon, friend (what was chosen there), favours {moon: day}, over (day),
+#   work: what is being put right just now, or the eleven orders (work.gd); a save from before 0.1.6 has none
 #   list: one for each incident opened so far {know: {fact: day}, kind, crossed: [lines], ruled: [ids], named, settled, solved, tell}
 # A scene is the same thing everywhere: words, and choices that cost days, money or a risk (data/after.json).
 extends RefCounted
@@ -11,8 +12,11 @@ const Mystery = preload("mystery.gd")
 const Money = preload("money.gd")
 const Chord = preload("chord.gd")
 const Rng = preload("rng.gd")
+const Work = preload("work.gd")
 
 const FORMAT := 2
+const YARD := {1: "yard", 3: "shift"}       # what there is to do at Nowhere, after that many steps of the end
+const WORK := ["after_work", "after_ask", "after_doubt", "after_hint", "after_try"]
 
 
 static func on(game) -> bool:
@@ -137,7 +141,7 @@ static func scene(game) -> Dictionary:
 
 # Both are known, and there is only the yard left to deal with.
 static func finishing(game) -> bool:
-	return on(game) and state(game).hands.payer != "" and state(game).hands.squeezer != "" and state(game).fin < cfg(game).finale.size()
+	return on(game) and not Work.on(game) and state(game).hands.payer != "" and state(game).hands.squeezer != "" and state(game).fin < cfg(game).finale.size()
 
 
 static func puzzle(game) -> Array:
@@ -176,7 +180,7 @@ static func suspect_here(game) -> String:
 
 # The supper, where one of four friends has to be named, twice.
 static func supper(game) -> bool:
-	return _docked(game) and all_solved(game) and game.port == cfg(game).hands.port and state(game).hands.values().has("")
+	return _docked(game) and all_solved(game) and not Work.on(game) and game.port == cfg(game).hands.port and state(game).hands.values().has("")
 
 
 static func favour_here(game) -> String:
@@ -214,6 +218,8 @@ static func moves(game) -> Array:
 				for id in cfg(game).friends:
 					if not id in state(game).struck[role] and not id in state(game).hands.values():
 						out.append({"type": "after_face", "role": role, "who": id})
+	if Work.on(game):
+		out.append_array(Work.moves(game))
 	if favour_here(game) != "":
 		out.append({"type": "after_favour", "moon": favour_here(game)})
 	return out
@@ -240,6 +246,8 @@ static func choices(game) -> Array:
 
 
 static func apply(game, action: Dictionary) -> String:
+	if action.type in WORK:
+		return Work.apply(game, action) if _docked(game) and Work.on(game) else "there's nothing like that to do here"
 	if not moves(game).has(action):
 		return "there's nothing like that to do here"
 	match action.type:
@@ -297,12 +305,17 @@ static func _do(game, i: int) -> void:
 
 
 static func dived(game, ok: bool) -> void:
+	if Work.trying(game):
+		Work.tried(game, ok)
+		return
 	_tried(game, ok)
 
 
 static func fought(game, e: Dictionary) -> void:
 	load("res://core/bar.gd").after(game, e)
-	if game.ending.is_empty():
+	if game.ending.is_empty() and Work.trying(game):
+		Work.tried(game, e.result == "won")
+	elif game.ending.is_empty():
 		_tried(game, e.result == "won")
 
 
@@ -347,6 +360,8 @@ static func _done(game, i: int) -> void:
 			state(game)["weapon" if state(game).weapon == "" else "friend"] = c.key
 		state(game).fin += 1
 	_effects(game, c)
+	if where[0] < 0 and state(game).fin in YARD:
+		Work.begin(game, YARD[state(game).fin])
 	if where[0] < 0 and state(game).fin == cfg(game).finale.size():
 		state(game).over = game.day()
 		game.cash += cfg(game).nowhere_pay
@@ -419,10 +434,24 @@ static func _settle(game, choice: int) -> void:
 		game.change_standing({cfg(game).people[i.named].faction: c.side})
 	game.change_standing({game.data.ports[incident(game).place].faction: 1 if hired else 2})
 	game.events.append({"kind": "after_settled", "role": role, "choice": choice, "amount": pay})
+	Work.begin(game, "mend%d" % at(game))
+
+
+# The work in hand is all done: a place is mended, and the next one's trouble comes to light; or nobody is waiting for the yard's goods.
+static func worked(game, strand: String) -> void:
+	if strand == "orders":
+		game.events.append({"kind": "after_way"})
+	if not strand.begins_with("mend"):
+		return
 	game.events.append({"kind": "after_mended", "at": at(game)})
 	if at(game) + 1 < cfg(game).incidents.size():
 		state(game).list.append(_fresh())
 		game.events.append({"kind": "after_opens", "at": at(game)})
+
+
+# How many places have been put right.
+static func mended_count(game) -> int:
+	return solved_count(game) - (1 if Work.on(game) and state(game).work.strand.begins_with("mend") else 0)
 
 
 # What the guilty have said about each of the two: {habit: value}, only from those already settled.
@@ -443,7 +472,7 @@ static func _face(game, role: String, who: String) -> void:
 	state(game).hands[role] = who
 	game.events.append({"kind": "after_face", "role": role, "who": who, "ok": 1})
 	if not state(game).hands.values().has(""):
-		game.events.append({"kind": "after_way"})
+		Work.begin(game, "orders")
 
 
 # ---- On the lanes ----
@@ -463,6 +492,8 @@ static func watching(game, to: String) -> bool:
 static func places(game) -> Array:
 	if not on(game) or over(game):
 		return []
+	if Work.on(game):
+		return Work.places(game)
 	if finishing(game):
 		var step: Dictionary = cfg(game).finale[state(game).fin]
 		return [{"port": step.port, "title": step.title.replace("{payer}", game.data.after.friends[state(game).hands.payer].name)}]
@@ -478,6 +509,8 @@ static func good(s: Variant, data) -> bool:
 		return false
 	var people: Array = data.after.people.keys()
 	var friends: Array = data.after.friends.keys()
+	if s.has("work") and not Work.good(s.work, data):
+		return false
 	if not Mystery.good(s.case, people, friends) or not ["day", "fin", "over"].all(func(k): return s[k] is int and s[k] >= 0) or s.fin > data.after.finale.size():
 		return false
 	if not (s.terms in ["", "command", "self"] and s.weapon in ["", "broken", "command", "charter"] and s.friend in ["", "law", "kitchen"] and s.hands is Dictionary and s.struck is Dictionary and s.favours is Dictionary):

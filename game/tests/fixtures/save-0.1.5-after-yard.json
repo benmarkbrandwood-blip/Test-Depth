@@ -1,0 +1,3124 @@
+{
+	"accused": [
+		"rauth"
+	],
+	"at": "",
+	"bought_day": {},
+	"bought_n": {},
+	"career": {
+		"day": 30,
+		"id": "freelance",
+		"owed": 0
+	},
+	"cargo": {},
+	"cargo_cost": {},
+	"cash": 2706,
+	"chapter": {
+		"cash": 0,
+		"day": 24,
+		"embed": 7,
+		"embed_day": 24,
+		"hired": {
+			"rauth": "krol"
+		},
+		"morale": 4,
+		"outcome": "removed",
+		"owed": 0,
+		"reason": "Rauth's family were held as leverage.",
+		"spy": "rauth",
+		"wrong": []
+	},
+	"dead": [],
+	"deadline": 20,
+	"debts": {},
+	"deciding": {},
+	"delivered": {},
+	"diary": {
+		"ask": {},
+		"been": [
+			"haven",
+			"rafe",
+			"sanctum",
+			"saltmere",
+			"kilnholm",
+			"crossing",
+			"envoy",
+			"tollhouse",
+			"citadel",
+			"farside",
+			"tinker",
+			"rime",
+			"cantor",
+			"antiphon",
+			"verger",
+			"beacon",
+			"gaslight",
+			"glimmer",
+			"wick",
+			"oxide",
+			"gutter",
+			"hulk"
+		],
+		"best": {},
+		"day": 582,
+		"due": [],
+		"last_tail": 0,
+		"pages": [
+			{
+				"day": 401,
+				"id": "after_begun",
+				"port": "haven",
+				"text": "New notebook. The old one ended with the war, and I'd thought that would be a good place to stop. Then somebody left a relief ship drifting outside Haven with a dead drive, and painted themselves grey to do it. There were forty tonnes of flour aboard. I keep coming back to the flour.",
+				"to": ""
+			},
+			{
+				"day": 404,
+				"id": "arrive_first",
+				"port": "rafe",
+				"text": "We've put in at Rafe. It's all new to us, and I like that better than I let on. Teller and I got lost looking for the parts shop, and found a man selling pies instead.",
+				"to": "sanctum"
+			},
+			{
+				"day": 406,
+				"id": "arrive_first",
+				"port": "sanctum",
+				"text": "First night at Sanctum. I lay awake listening to it. Every dock has its own noise, and you can't sleep through a new one.",
+				"to": ""
+			},
+			{
+				"day": 410,
+				"id": "matter_failed",
+				"port": "sanctum",
+				"text": "Said the wrong thing to Teller today. They were very correct with me at supper. I miss them being rude.",
+				"to": "saltmere"
+			},
+			{
+				"day": 412,
+				"id": "matter_festers",
+				"port": "saltmere",
+				"text": "There's something going on with Teller, and I've been leaving it alone and hoping. It isn't working. It's in the air at every meal, like a gas leak.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 414,
+				"id": "luck_company",
+				"port": "saltmere",
+				"text": "An old hauler asked to travel along with us, for safety. For OUR safety, by the look of their ship. The skipper talked to me on the radio for three hours about soup. I miss them already.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 416,
+				"id": "matter_festers",
+				"port": "kilnholm",
+				"text": "Kovac is still not right, and by now everyone's walking round it like a hole in the floor. I'm the one who's supposed to fetch a plank.",
+				"to": "haven"
+			},
+			{
+				"day": 418,
+				"id": "arrive_home",
+				"port": "haven",
+				"text": "Back at Haven. It smells of hot metal and frying onions, and I hadn't noticed that I'd missed it.",
+				"to": "crossing"
+			},
+			{
+				"day": 424,
+				"id": "matter_festers",
+				"port": "crossing",
+				"text": "I ought to have dealt with this business with Teller days ago. It was small then. I've watched it get bigger, the way you watch a stain.",
+				"to": "envoy"
+			},
+			{
+				"day": 426,
+				"id": "after_right_paid",
+				"port": "envoy",
+				"text": "It was Envoy Pry. For money. There wasn't anything behind it, no plan and no hatred. They'd been offered a sum, and they'd thought about it for an afternoon. I kept waiting for the rest of the explanation.\n\nThey had to stand there and say it to the people they'd done it to. It took all afternoon. Nobody shouted. An old man asked them if they'd been cold, and then he answered for them. \"No,\" he said, \"I don't suppose you were.\"",
+				"to": "crossing"
+			},
+			{
+				"day": 433,
+				"id": "after_mended",
+				"port": "haven",
+				"text": "Somebody's selling bread from the wrong side again, and somebody else is complaining about the price of it. I could listen to that all day.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 439,
+				"id": "arrive_first",
+				"port": "tollhouse",
+				"text": "Tollhouse, for the first time. I sent the crew off for an hour and walked around by myself. People were buying vegetables, and arguing about the price. You can forget that this is going on all the time.",
+				"to": "citadel"
+			},
+			{
+				"day": 443,
+				"id": "arrive_first",
+				"port": "citadel",
+				"text": "My first time at Citadel. Every new place has the same ten minutes, when you don't know which way is out and everyone can tell. I bought something I didn't need, just to have a reason to stand still.",
+				"to": "farside"
+			},
+			{
+				"day": 445,
+				"id": "after_farside",
+				"port": "farside",
+				"text": "Farside smells of smoke and wet blankets. Everyone I spoke to knew who'd done it, and they all said the same name, and none of them had seen a thing. That's the part that frightens me. It fits so well. Somebody knew that it would.",
+				"to": ""
+			},
+			{
+				"day": 448,
+				"id": "after_quiet_case",
+				"port": "citadel",
+				"text": "Slept right through. I woke up in a panic, because nothing had woken me up.",
+				"to": ""
+			},
+			{
+				"day": 451,
+				"id": "treat_missed",
+				"port": "citadel",
+				"text": "No night out this time. I explained the reasons. They were good reasons. I've never seen six people nod so slowly.",
+				"to": "tinker"
+			},
+			{
+				"day": 453,
+				"id": "arrive_first",
+				"port": "tinker",
+				"text": "Tinker. I'd only ever seen it as a dot on the chart, with a note beside it about docking fees. There are people hanging out washing. There's a brass band, for some reason, and it's terrible.",
+				"to": ""
+			},
+			{
+				"day": 455,
+				"id": "treat",
+				"port": "tinker",
+				"text": "Took them all out. I'd meant to say a few words, and I got as far as \"I just want to say,\" and they threw bread at me.",
+				"to": "rime"
+			},
+			{
+				"day": 458,
+				"id": "arrive_first",
+				"port": "rime",
+				"text": "So this is Rime. I'd had a picture of it in my head, and I've had to throw it away. The real one has better food.",
+				"to": "citadel"
+			},
+			{
+				"day": 466,
+				"id": "treat_missed",
+				"port": "tollhouse",
+				"text": "They were hoping for a night out, and I said no. It was the right decision, and it was very unpopular, and I had to eat with it afterwards.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 472,
+				"id": "arrive_home",
+				"port": "haven",
+				"text": "Haven again. The dock crew know us now. One of them asked how the ship was before they asked how I was, and I can't blame them.",
+				"to": "crossing"
+			},
+			{
+				"day": 475,
+				"id": "luck_supper",
+				"port": "haven",
+				"text": "Nothing happened today. We ate together, all of us, and stayed at the table long after the food had gone. If I'm ever asked what I was fighting for, I'll have to say it was mostly this, and it'll sound silly.",
+				"to": "crossing"
+			},
+			{
+				"day": 478,
+				"id": "after_right_made",
+				"port": "crossing",
+				"text": "It was Corwin Thackeray, and it was hardly Corwin Thackeray at all. Somebody had found out the worst thing that ever happened to them, and used it like a handle. I went in there angry, and I came out not knowing where to put it.\n\nI gave Command the name. It was the right thing to do, and they went quietly, and they thanked me, which I hadn't expected and would rather not have had.",
+				"to": "haven"
+			},
+			{
+				"day": 481,
+				"id": "snag_coolant",
+				"port": "crossing",
+				"text": "We spent the day stopped, chipping frost off things with a ladle. You join up thinking there'll be more to it than that.",
+				"to": "haven"
+			},
+			{
+				"day": 485,
+				"id": "after_mended",
+				"port": "haven",
+				"text": "I've mended a few things in my time, mostly by hitting them. This is slower. Someone has to go round and tell everybody, one at a time, that it wasn't who they thought.",
+				"to": "sanctum"
+			},
+			{
+				"day": 489,
+				"id": "treat",
+				"port": "sanctum",
+				"text": "A night on the town. Teller got into a long argument with a fountain about water pressure, and I believe the engineer won.",
+				"to": "cantor"
+			},
+			{
+				"day": 497,
+				"id": "arrive_first",
+				"port": "cantor",
+				"text": "I'd never been to Cantor before today. A child asked me if I was a real captain. I said yes, and she looked at my boots, and I could see that she had her doubts.",
+				"to": "antiphon"
+			},
+			{
+				"day": 499,
+				"id": "after_antiphon",
+				"port": "antiphon",
+				"text": "You wouldn't think that you could steal a room full of singing. The shelves are empty, and the Choir walk round them as if they were still there. One of them hummed a bit of what was on the third shelf, and stopped, because that was all that they had left of it.",
+				"to": ""
+			},
+			{
+				"day": 501,
+				"id": "after_hired",
+				"port": "antiphon",
+				"text": "We were hunted today, and it wasn't the war. Somebody had paid for it. There's an invoice somewhere with my ship's name on it. I lay there in the dark, listening to them look for us, and found that I was wondering what we'd cost.",
+				"to": "verger"
+			},
+			{
+				"day": 503,
+				"id": "treat",
+				"port": "cantor",
+				"text": "We went out tonight, all of us. Okoye won a stuffed bird at a stall, and it's now sitting on the chart table. It's looking at me as I write this.",
+				"to": "sanctum"
+			},
+			{
+				"day": 511,
+				"id": "matter_failed",
+				"port": "sanctum",
+				"text": "It didn't go well with Teller. I'd practised it in the mirror and everything. I said my part, and then they said something that I hadn't practised for.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 512,
+				"id": "hunt_costly",
+				"port": "sanctum",
+				"text": "It shook us half to pieces before it gave up. No one's hurt. Teller has a list, and has started a second sheet.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 518,
+				"id": "after_right_made",
+				"port": "tollhouse",
+				"text": "Governor Orrey told me before I'd finished asking. I think they'd been waiting for someone to ask. I wanted a villain today, and what I got was a person who hadn't slept since spring.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 522,
+				"id": "after_mended",
+				"port": "kilnholm",
+				"text": "They say that it's all right again there. It isn't the same, but it's all right. I'm beginning to think that's what the word means.",
+				"to": "haven"
+			},
+			{
+				"day": 523,
+				"id": "hunt_costly",
+				"port": "kilnholm",
+				"text": "We're away, but it had a good go at us first. There's a new rattle in my cabin. I've tried wedging it with a sock.",
+				"to": "haven"
+			},
+			{
+				"day": 526,
+				"id": "matter_quarrel",
+				"port": "haven",
+				"text": "Krol and Teller have made it up. I wasn't there for the important part. I'd left them alone in the galley with one knife and a sack of potatoes, and when I came back it was finished, and so were the potatoes.",
+				"to": "beacon"
+			},
+			{
+				"day": 527,
+				"id": "after_weekend",
+				"port": "beacon",
+				"text": "A liner, this time. Holidaymakers. Somebody's grandfather told me about it with his party hat on, because he'd forgotten that he was wearing it. I wrote down everything he said, and I didn't mention the hat.",
+				"to": ""
+			},
+			{
+				"day": 530,
+				"id": "rich",
+				"port": "gaslight",
+				"text": "We're doing well. Kovac has started talking about cushions. I'd like to be the kind of captain who can say yes to cushions.",
+				"to": "glimmer"
+			},
+			{
+				"day": 531,
+				"id": "matter_quarrel",
+				"port": "glimmer",
+				"text": "Peace between Krol and Okoye. I asked what it had been about, and they looked at each other, and neither of them could remember, or they'd agreed to say so.",
+				"to": "wick"
+			},
+			{
+				"day": 533,
+				"id": "rich",
+				"port": "wick",
+				"text": "There's more money in the safe than I've ever seen in one place, and I keep checking the door. I slept better when we were poor. No, I didn't. That's a stupid thing to write.",
+				"to": "beacon"
+			},
+			{
+				"day": 535,
+				"id": "treat",
+				"port": "beacon",
+				"text": "We had a night out. I went home early so they could talk about me. From what I could hear coming back up the ramp, they were kinder than I'd expected.",
+				"to": "haven"
+			},
+			{
+				"day": 539,
+				"id": "matter_lights",
+				"port": "haven",
+				"text": "It turns out that Teller reads at night, that's all, and had been too shy to say what. I've lent them a hand lamp. I've also asked to borrow it when they've finished.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 540,
+				"id": "hunt_costly",
+				"port": "haven",
+				"text": "We got away, but she's been knocked about, and I heard something go that I haven't been able to find. I walked round afterwards with my hand on the bulkhead, like you would with a horse.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 543,
+				"id": "snag_lost",
+				"port": "kilnholm",
+				"text": "We got lost. Properly lost, with a chart in two halves that didn't agree with each other. Kovac took it as a personal insult. For a while there I was the captain of a ship that wasn't anywhere.",
+				"to": "tollhouse"
+			},
+			{
+				"day": 546,
+				"id": "news_plague",
+				"port": "tollhouse",
+				"text": "Plague in Cairn. They need medicine, and we could take it, and we'd be paid. All three of those are true. I keep putting them in different orders.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 550,
+				"id": "matter_failed",
+				"port": "kilnholm",
+				"text": "I tried to talk to Krol, and I made it worse. I could see it going wrong, and I kept on talking. It's a gift.",
+				"to": "tollhouse"
+			},
+			{
+				"day": 554,
+				"id": "matter_quarrel",
+				"port": "tollhouse",
+				"text": "Got Krol and Okoye round a table. There was a long silence, and then Okoye said \"You hum,\" and Krol said \"I KNOW I hum,\" and somehow after that it was all right.",
+				"to": "citadel"
+			},
+			{
+				"day": 558,
+				"id": "hunt_costly",
+				"port": "citadel",
+				"text": "It gave up in the end. The lights are flickering in the passage, and everyone's voices are a bit too bright. I've told them all to get some sleep, and we can all hear each other not doing it.",
+				"to": "oxide"
+			},
+			{
+				"day": 559,
+				"id": "after_right_paid",
+				"port": "oxide",
+				"text": "Dagny Tull did it, and said so, and wanted to know if there'd be any trouble about the paint. I've met people who tried to kill me that I liked better.",
+				"to": "citadel"
+			},
+			{
+				"day": 564,
+				"id": "after_mended",
+				"port": "tollhouse",
+				"text": "We had word today of how they're getting on there. It'll have a scar, and people will point at it and say, \"That's where it was.\" But the doors are open again. I read the letter twice, and then I read it out.",
+				"to": "kilnholm"
+			},
+			{
+				"day": 568,
+				"id": "fault_dispenser",
+				"port": "kilnholm",
+				"text": "The food dispenser's broken. It'll only make one thing, and it won't tell us what it is. Kovac has named it \"beige.\"",
+				"to": "haven"
+			},
+			{
+				"day": 570,
+				"id": "after_face_right",
+				"port": "haven",
+				"text": "It was Josephine Applegarth. They'd carried blankets for people they'd made cold. I don't think it was a mask. I think that they meant every one of those blankets. I'd find it so much easier if they hadn't.\n\nSo it's a yard, out past Hulk, where the chart says that there isn't anything. They told us the turning. I've gone over it with Kovac three times. We leave in the morning. Krol asked if I was frightened, and I said yes, and then we both felt better.",
+				"to": "rafe"
+			},
+			{
+				"day": 573,
+				"id": "matter_upkeep",
+				"port": "rafe",
+				"text": "I walked the maintenance rounds with Okoye. We talked about everything except the maintenance rounds. They'll do them now.",
+				"to": "gutter"
+			},
+			{
+				"day": 576,
+				"id": "raider_hunt",
+				"port": "rafe",
+				"text": "We were hunted by raiders today. You can tell them from the Concord's people straight away. The Concord wants you caught. This lot just wanted our things.",
+				"to": "gutter"
+			},
+			{
+				"day": 580,
+				"id": "long_trip",
+				"port": "gutter",
+				"text": "Nothing to report. We're in the lane, and it's humming, and I've read the same page four times.",
+				"to": "hulk"
+			}
+		],
+		"port": "hulk",
+		"record": 1000,
+		"to": "",
+		"tones": {
+			"hard": 0,
+			"warm": 0,
+			"wry": 0
+		},
+		"used": {
+			"after_antiphon": [
+				0
+			],
+			"after_begun": [
+				0
+			],
+			"after_face_right": [
+				0
+			],
+			"after_facing": [
+				0
+			],
+			"after_farside": [
+				0
+			],
+			"after_hired": [
+				0
+			],
+			"after_mended": [
+				1,
+				2,
+				3,
+				0
+			],
+			"after_quiet_case": [
+				6
+			],
+			"after_right_made": [
+				0,
+				1
+			],
+			"after_right_paid": [
+				0,
+				1
+			],
+			"after_told": [
+				0
+			],
+			"after_way": [
+				0
+			],
+			"after_weekend": [
+				0
+			],
+			"arrive_first": [
+				4,
+				6,
+				2,
+				0,
+				5,
+				1,
+				3
+			],
+			"arrive_home": [
+				1,
+				0
+			],
+			"death_first": [
+				0
+			],
+			"fault_dispenser": [
+				0
+			],
+			"first_page": [
+				0
+			],
+			"hunt_costly": [
+				1,
+				2,
+				0,
+				3
+			],
+			"long_trip": [
+				0
+			],
+			"luck_company": [
+				0
+			],
+			"luck_supper": [
+				1
+			],
+			"matter_failed": [
+				1,
+				2,
+				0
+			],
+			"matter_festers": [
+				0,
+				1,
+				2
+			],
+			"matter_lights": [
+				1
+			],
+			"matter_quarrel": [
+				2,
+				3,
+				1
+			],
+			"matter_upkeep": [
+				0
+			],
+			"news_plague": [
+				0
+			],
+			"raider_hunt": [
+				0
+			],
+			"rich": [
+				1,
+				0
+			],
+			"snag_coolant": [
+				1
+			],
+			"snag_lost": [
+				0
+			],
+			"treat": [
+				4,
+				2,
+				3,
+				1
+			],
+			"treat_missed": [
+				1,
+				0
+			]
+		},
+		"way": 0
+	},
+	"difficulty": {
+		"cash": 100,
+		"changed": 0,
+		"costs": 100,
+		"deadline": 100,
+		"enemies": 100,
+		"faults": 100,
+		"hunters": 100,
+		"loan": 100,
+		"luck": 100,
+		"offers": 100,
+		"pay": 100,
+		"preset": "normal",
+		"thieves": 100,
+		"trouble": 100
+	},
+	"director": {
+		"asked": 582,
+		"due": 565,
+		"last": 565,
+		"omen": ""
+	},
+	"dive": {},
+	"dive_in": 0,
+	"dossier": {
+		"brief": "",
+		"closed": 130,
+		"held": 122,
+		"orders": 0,
+		"seen": []
+	},
+	"duel": {},
+	"ending": {},
+	"expedition": {},
+	"extra_bay": 1,
+	"faults": {
+		"array": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"dispenser": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"fin": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"harmonics": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"recycler": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		},
+		"scanner": {
+			"broken": 0,
+			"in": 0,
+			"patched": 0
+		}
+	},
+	"fight": {},
+	"finds": {},
+	"glut": {},
+	"gone": [
+		"rauth"
+	],
+	"heard": [],
+	"held": {},
+	"hired": {
+		"rauth": "krol"
+	},
+	"history": [
+		{
+			"choice": 1,
+			"type": "after_terms"
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "rafe",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"type": "wait",
+			"watches": 2
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"fault": "array",
+			"type": "repair"
+		},
+		{
+			"to": "sanctum",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 1,
+			"type": "after_do"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "saltmere",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"line": 2,
+			"type": "after_line"
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"fault": "recycler",
+			"type": "repair"
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "kovac",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"to": "crossing",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "rauth",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 24
+		},
+		{
+			"fault": "scanner",
+			"type": "repair"
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "envoy",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"how": "mend",
+			"type": "snag"
+		},
+		{
+			"type": "wait",
+			"watches": 7
+		},
+		{
+			"type": "after_name",
+			"who": "pry"
+		},
+		{
+			"choice": 1,
+			"type": "after_settle"
+		},
+		{
+			"to": "crossing",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "kovac",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 24
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "citadel",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"fault": "dispenser",
+			"type": "repair"
+		},
+		{
+			"to": "farside",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "citadel",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 1,
+			"type": "after_do"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"to": "tinker",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "rauth",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 1,
+			"type": "after_do"
+		},
+		{
+			"how": "gentle",
+			"post": "kovac",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "rime",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"line": 1,
+			"type": "after_line"
+		},
+		{
+			"fault": "scanner",
+			"type": "repair"
+		},
+		{
+			"to": "citadel",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "crossing",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "kovac",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 24
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"type": "after_name",
+			"who": "thackeray"
+		},
+		{
+			"choice": 1,
+			"type": "after_settle"
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 24
+		},
+		{
+			"how": "mend",
+			"type": "snag"
+		},
+		{
+			"post": "okoye",
+			"type": "bring_together"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"fault": "scanner",
+			"type": "repair"
+		},
+		{
+			"to": "sanctum",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "cantor",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 32
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "antiphon",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"how": "gentle",
+			"post": "kovac",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "verger",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"choice": 2,
+			"type": "after_do"
+		},
+		{
+			"to": "cantor",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"line": 3,
+			"type": "after_line"
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "sanctum",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 32
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 6
+		},
+		{
+			"fault": "dispenser",
+			"type": "repair"
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"type": "after_name",
+			"who": "orrey"
+		},
+		{
+			"choice": 1,
+			"type": "after_settle"
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"how": "gentle",
+			"post": "okoye",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "beacon",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"post": "rauth",
+			"type": "bring_together"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "gaslight",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"to": "glimmer",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"choice": 0,
+			"type": "after_do"
+		},
+		{
+			"to": "wick",
+			"type": "travel"
+		},
+		{
+			"post": "rauth",
+			"type": "bring_together"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"line": 3,
+			"type": "after_line"
+		},
+		{
+			"to": "beacon",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"how": "gentle",
+			"post": "okoye",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"fault": "fin",
+			"type": "repair"
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"how": "mend",
+			"type": "snag"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"fault": "array",
+			"type": "repair"
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"post": "rauth",
+			"type": "bring_together"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "citadel",
+			"type": "travel"
+		},
+		{
+			"post": "rauth",
+			"type": "bring_together"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"to": "oxide",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 2
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"type": "after_name",
+			"who": "tull"
+		},
+		{
+			"choice": 1,
+			"type": "after_settle"
+		},
+		{
+			"to": "citadel",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 4
+		},
+		{
+			"to": "tollhouse",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "teller",
+			"type": "talk"
+		},
+		{
+			"how": "gentle",
+			"post": "okoye",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "kilnholm",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "okoye",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 16
+		},
+		{
+			"fault": "dispenser",
+			"type": "repair"
+		},
+		{
+			"type": "treat"
+		},
+		{
+			"to": "haven",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"role": "payer",
+			"type": "after_face",
+			"who": "applegarth"
+		},
+		{
+			"role": "squeezer",
+			"type": "after_face",
+			"who": "ferrars"
+		},
+		{
+			"to": "rafe",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 12
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 6
+		},
+		{
+			"to": "gutter",
+			"type": "travel"
+		},
+		{
+			"how": "gentle",
+			"post": "okoye",
+			"type": "talk"
+		},
+		{
+			"type": "wait",
+			"watches": 28
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "vent",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"order": "quiet",
+			"type": "order"
+		},
+		{
+			"type": "wait",
+			"watches": 14
+		},
+		{
+			"to": "hulk",
+			"type": "travel"
+		},
+		{
+			"type": "wait",
+			"watches": 8
+		},
+		{
+			"choice": 1,
+			"type": "after_do"
+		}
+	],
+	"hunt": {},
+	"job": {},
+	"known": {},
+	"lab_deal": {
+		"owed": 0,
+		"visits": {}
+	},
+	"ledger": [
+		[
+			1,
+			1500,
+			0
+		],
+		[
+			401,
+			8405,
+			0
+		],
+		[
+			402,
+			7980,
+			0
+		],
+		[
+			403,
+			7980,
+			0
+		],
+		[
+			404,
+			7934,
+			0
+		],
+		[
+			406,
+			8054,
+			0
+		],
+		[
+			410,
+			7726,
+			0
+		],
+		[
+			412,
+			7645,
+			0
+		],
+		[
+			414,
+			7845,
+			0
+		],
+		[
+			416,
+			6829,
+			0
+		],
+		[
+			418,
+			6007,
+			0
+		],
+		[
+			424,
+			5224,
+			0
+		],
+		[
+			426,
+			9017,
+			0
+		],
+		[
+			427,
+			8183,
+			0
+		],
+		[
+			433,
+			7710,
+			0
+		],
+		[
+			435,
+			7154,
+			0
+		],
+		[
+			439,
+			6430,
+			0
+		],
+		[
+			443,
+			5892,
+			0
+		],
+		[
+			445,
+			6297,
+			0
+		],
+		[
+			446,
+			5941,
+			0
+		],
+		[
+			448,
+			6156,
+			0
+		],
+		[
+			451,
+			5862,
+			0
+		],
+		[
+			453,
+			6172,
+			0
+		],
+		[
+			455,
+			5586,
+			0
+		],
+		[
+			458,
+			5196,
+			0
+		],
+		[
+			462,
+			4612,
+			0
+		],
+		[
+			466,
+			4051,
+			0
+		],
+		[
+			470,
+			3735,
+			0
+		],
+		[
+			472,
+			2763,
+			0
+		],
+		[
+			475,
+			2763,
+			0
+		],
+		[
+			478,
+			8429,
+			0
+		],
+		[
+			481,
+			8274,
+			0
+		],
+		[
+			485,
+			7454,
+			0
+		],
+		[
+			489,
+			6196,
+			0
+		],
+		[
+			497,
+			5749,
+			0
+		],
+		[
+			499,
+			6154,
+			0
+		],
+		[
+			500,
+			5844,
+			0
+		],
+		[
+			501,
+			5694,
+			0
+		],
+		[
+			502,
+			6020,
+			0
+		],
+		[
+			503,
+			5334,
+			0
+		],
+		[
+			511,
+			4858,
+			0
+		],
+		[
+			512,
+			4708,
+			0
+		],
+		[
+			514,
+			3852,
+			0
+		],
+		[
+			518,
+			9641,
+			0
+		],
+		[
+			522,
+			9325,
+			0
+		],
+		[
+			523,
+			9175,
+			0
+		],
+		[
+			524,
+			8599,
+			0
+		],
+		[
+			526,
+			8599,
+			0
+		],
+		[
+			527,
+			9004,
+			0
+		],
+		[
+			528,
+			8514,
+			0
+		],
+		[
+			530,
+			8477,
+			0
+		],
+		[
+			531,
+			8693,
+			0
+		],
+		[
+			533,
+			8871,
+			0
+		],
+		[
+			534,
+			9151,
+			0
+		],
+		[
+			535,
+			8417,
+			0
+		],
+		[
+			539,
+			8094,
+			0
+		],
+		[
+			540,
+			7944,
+			0
+		],
+		[
+			541,
+			6938,
+			0
+		],
+		[
+			543,
+			6843,
+			0
+		],
+		[
+			546,
+			6282,
+			0
+		],
+		[
+			550,
+			5376,
+			0
+		],
+		[
+			554,
+			4652,
+			0
+		],
+		[
+			558,
+			4319,
+			0
+		],
+		[
+			559,
+			7951,
+			0
+		],
+		[
+			560,
+			7367,
+			0
+		],
+		[
+			564,
+			6656,
+			0
+		],
+		[
+			568,
+			5890,
+			0
+		],
+		[
+			570,
+			5465,
+			0
+		],
+		[
+			571,
+			5315,
+			0
+		],
+		[
+			573,
+			4412,
+			0
+		],
+		[
+			576,
+			4262,
+			0
+		],
+		[
+			580,
+			3966,
+			0
+		],
+		[
+			582,
+			2706,
+			0
+		]
+	],
+	"loaned": [],
+	"looks": {
+		"day": 1,
+		"n": 0
+	},
+	"matters": {
+		"after": {
+			"case": {
+				"facts": {
+					"colquhoun": {
+						"bank": 0,
+						"lanes": 0,
+						"orders": 0,
+						"yard": 0
+					},
+					"hurst": {
+						"bank": 1,
+						"lanes": 0,
+						"orders": 0,
+						"yard": 1
+					},
+					"orrey": {
+						"bank": 0,
+						"lanes": 0,
+						"orders": 1,
+						"yard": 1
+					},
+					"pry": {
+						"bank": 1,
+						"lanes": 0,
+						"orders": 1,
+						"yard": 0
+					},
+					"sarrazin": {
+						"bank": 0,
+						"lanes": 1,
+						"orders": 0,
+						"yard": 1
+					},
+					"thackeray": {
+						"bank": 1,
+						"lanes": 1,
+						"orders": 0,
+						"yard": 0
+					},
+					"tull": {
+						"bank": 0,
+						"lanes": 1,
+						"orders": 1,
+						"yard": 0
+					},
+					"vant": {
+						"bank": 1,
+						"lanes": 1,
+						"orders": 1,
+						"yard": 1
+					}
+				},
+				"format": 1,
+				"habits": {
+					"applegarth": {
+						"cup": 0,
+						"hours": 0,
+						"pen": 0
+					},
+					"brock": {
+						"cup": 0,
+						"hours": 1,
+						"pen": 1
+					},
+					"ferrars": {
+						"cup": 1,
+						"hours": 1,
+						"pen": 0
+					},
+					"finch": {
+						"cup": 1,
+						"hours": 0,
+						"pen": 1
+					}
+				},
+				"order": [
+					"pry",
+					"thackeray",
+					"orrey",
+					"tull"
+				],
+				"payer": "applegarth",
+				"roles": {
+					"orrey": "squeezed",
+					"pry": "willing",
+					"thackeray": "squeezed",
+					"tull": "willing"
+				},
+				"squeezer": "ferrars",
+				"tells": {
+					"orrey": "hours",
+					"pry": "hours",
+					"thackeray": "cup",
+					"tull": "cup"
+				}
+			},
+			"day": 401,
+			"favours": {},
+			"fin": 1,
+			"format": 2,
+			"friend": "",
+			"hands": {
+				"payer": "applegarth",
+				"squeezer": "ferrars"
+			},
+			"list": [
+				{
+					"crossed": [],
+					"kind": 1,
+					"know": {
+						"bank": 412,
+						"lanes": 406,
+						"orders": 404,
+						"yard": 401
+					},
+					"named": "pry",
+					"ruled": [],
+					"settled": 1,
+					"solved": 426,
+					"tell": {
+						"habit": "hours",
+						"value": 0
+					}
+				},
+				{
+					"crossed": [],
+					"kind": 1,
+					"know": {
+						"bank": 458,
+						"lanes": 448,
+						"orders": 445,
+						"yard": 453
+					},
+					"named": "thackeray",
+					"ruled": [],
+					"settled": 1,
+					"solved": 478,
+					"tell": {
+						"habit": "cup",
+						"value": 1
+					}
+				},
+				{
+					"crossed": [],
+					"kind": 1,
+					"know": {
+						"bank": 503,
+						"lanes": 499,
+						"orders": 502
+					},
+					"named": "orrey",
+					"ruled": [],
+					"settled": 1,
+					"solved": 518,
+					"tell": {
+						"habit": "hours",
+						"value": 1
+					}
+				},
+				{
+					"crossed": [],
+					"kind": 1,
+					"know": {
+						"bank": 533,
+						"lanes": 530,
+						"orders": 531,
+						"yard": 527
+					},
+					"named": "tull",
+					"ruled": [],
+					"settled": 1,
+					"solved": 559,
+					"tell": {
+						"habit": "cup",
+						"value": 0
+					}
+				}
+			],
+			"over": 0,
+			"struck": {
+				"payer": [],
+				"squeezer": []
+			},
+			"terms": "self",
+			"weapon": ""
+		},
+		"calm": {},
+		"open": {},
+		"part2": 1,
+		"peril": {
+			"neglect": 0
+		},
+		"runs": {
+			"the_scatter": 1
+		},
+		"seen": 582
+	},
+	"mercs": [],
+	"moons": {
+		"back": -1,
+		"choir": 214,
+		"choir_talk": 2,
+		"chord": {
+			"attention": 7,
+			"consent": 391,
+			"freed": 391,
+			"released": [
+				"kilnholm",
+				"slipway",
+				"tarn",
+				"tally",
+				"farside",
+				"verge",
+				"tether"
+			]
+		},
+		"courier": {
+			"day": 200,
+			"done": 214,
+			"seen": 1
+		},
+		"day": 330,
+		"heard": [
+			"hollow",
+			"hearth",
+			"ledger",
+			"warden",
+			"mirror"
+		],
+		"met": [
+			"hollow",
+			"hearth",
+			"ledger",
+			"warden",
+			"mirror"
+		],
+		"peace": 401,
+		"proof": {
+			"hearth": 2,
+			"ledger": 2,
+			"mirror": 4,
+			"warden": 2
+		},
+		"talk": {}
+	},
+	"morale": 3,
+	"nerve_until": 0,
+	"next_treat": 585,
+	"notes": [
+		{
+			"day": 2,
+			"incident": 0,
+			"result": {
+				"reporter": "captain",
+				"room": "cargo",
+				"text": "a beacon is hidden in the outbound freight",
+				"window": [
+					2,
+					3
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 3,
+			"incident": 1,
+			"result": {
+				"reporter": "teller",
+				"room": "control",
+				"text": "the surfacing order has been altered",
+				"window": [
+					6,
+					7
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 4,
+			"incident": 2,
+			"result": {
+				"reporter": "teller",
+				"room": "captain",
+				"text": "the order safe has been opened",
+				"window": [
+					10,
+					11
+				]
+			},
+			"type": "report"
+		},
+		{
+			"day": 5,
+			"incident": 3,
+			"result": {
+				"reporter": "rauth",
+				"room": "keel",
+				"text": "a charge cartridge is gone from the drive spares",
+				"window": [
+					12,
+					13
+				]
+			},
+			"type": "report"
+		}
+	],
+	"notoriety": {
+		"brokers": 0,
+		"choir": 0,
+		"consortium": 0,
+		"guild": 0,
+		"haldmark": 0,
+		"syndicates": 0,
+		"union": 0
+	},
+	"passenger": {
+		"asked": 171,
+		"assayed": 189,
+		"done": 190,
+		"fate": 1,
+		"id": "sennet"
+	},
+	"pay_percent": {},
+	"picked": {},
+	"pods": [
+		"brig",
+		"antenna"
+	],
+	"port": "hulk",
+	"prisoner": {},
+	"pursuit": 0,
+	"quotes": {
+		"antiphon": {
+			"alloys": 52,
+			"coolant": 100,
+			"electronics": 158,
+			"elixir": 143,
+			"luxuries": 254,
+			"medicine": 118,
+			"parts": 92,
+			"staples": 12,
+			"stimulants": 128,
+			"water": 9
+		},
+		"beacon": {
+			"alloys": 54,
+			"coolant": 79,
+			"electronics": 165,
+			"elixir": 148,
+			"luxuries": 229,
+			"medicine": 120,
+			"parts": 97,
+			"staples": 9,
+			"stimulants": 124,
+			"water": 7
+		},
+		"cantor": {
+			"alloys": 69,
+			"coolant": 83,
+			"electronics": 207,
+			"elixir": 144,
+			"luxuries": 202,
+			"medicine": 125,
+			"parts": 97,
+			"staples": 11,
+			"stimulants": 137,
+			"water": 7
+		},
+		"citadel": {
+			"alloys": 57,
+			"coolant": 80,
+			"electronics": 144,
+			"elixir": 143,
+			"luxuries": 326,
+			"medicine": 134,
+			"parts": 96,
+			"staples": 11,
+			"stimulants": 135,
+			"water": 7
+		},
+		"crossing": {
+			"alloys": 56,
+			"coolant": 83,
+			"electronics": 168,
+			"elixir": 141,
+			"luxuries": 244,
+			"medicine": 127,
+			"parts": 99,
+			"staples": 8,
+			"stimulants": 129,
+			"water": 7
+		},
+		"envoy": {
+			"alloys": 54,
+			"coolant": 79,
+			"electronics": 128,
+			"elixir": 133,
+			"luxuries": 328,
+			"medicine": 123,
+			"parts": 100,
+			"staples": 11,
+			"stimulants": 125,
+			"water": 7
+		},
+		"farside": {
+			"alloys": 55,
+			"coolant": 44,
+			"electronics": 161,
+			"elixir": 136,
+			"luxuries": 260,
+			"medicine": 114,
+			"parts": 138,
+			"staples": 13,
+			"stimulants": 129,
+			"water": 9
+		},
+		"gaslight": {
+			"alloys": 58,
+			"coolant": 83,
+			"electronics": 142,
+			"elixir": 143,
+			"luxuries": 354,
+			"medicine": 132,
+			"parts": 104,
+			"staples": 12,
+			"stimulants": 145,
+			"water": 7
+		},
+		"glimmer": {
+			"alloys": 50,
+			"coolant": 75,
+			"electronics": 126,
+			"elixir": 140,
+			"luxuries": 238,
+			"medicine": 99,
+			"parts": 95,
+			"staples": 10,
+			"stimulants": 124,
+			"water": 7
+		},
+		"gutter": {
+			"alloys": 55,
+			"coolant": 79,
+			"electronics": 114,
+			"elixir": 106,
+			"luxuries": 197,
+			"medicine": 169,
+			"parts": 64,
+			"staples": 12,
+			"stimulants": 90,
+			"water": 7
+		},
+		"haven": {
+			"alloys": 56,
+			"coolant": 83,
+			"electronics": 166,
+			"elixir": 148,
+			"luxuries": 258,
+			"medicine": 120,
+			"parts": 102,
+			"staples": 9,
+			"stimulants": 139,
+			"water": 7
+		},
+		"hulk": {
+			"alloys": 56,
+			"coolant": 86,
+			"electronics": 147,
+			"elixir": 142,
+			"luxuries": 244,
+			"medicine": 169,
+			"parts": 84,
+			"staples": 12,
+			"stimulants": 143,
+			"water": 9
+		},
+		"kilnholm": {
+			"alloys": 50,
+			"coolant": 66,
+			"electronics": 117,
+			"elixir": 177,
+			"luxuries": 285,
+			"medicine": 120,
+			"parts": 61,
+			"staples": 12,
+			"stimulants": 152,
+			"water": 8
+		},
+		"oxide": {
+			"alloys": 34,
+			"coolant": 86,
+			"electronics": 236,
+			"elixir": 155,
+			"luxuries": 265,
+			"medicine": 163,
+			"parts": 107,
+			"staples": 14,
+			"stimulants": 134,
+			"water": 13
+		},
+		"rafe": {
+			"alloys": 34,
+			"coolant": 100,
+			"electronics": 200,
+			"elixir": 177,
+			"luxuries": 311,
+			"medicine": 156,
+			"parts": 122,
+			"staples": 13,
+			"stimulants": 181,
+			"water": 10
+		},
+		"rime": {
+			"alloys": 58,
+			"coolant": 68,
+			"electronics": 166,
+			"elixir": 154,
+			"luxuries": 247,
+			"medicine": 120,
+			"parts": 129,
+			"staples": 12,
+			"stimulants": 133,
+			"water": 4
+		},
+		"saltmere": {
+			"alloys": 69,
+			"coolant": 63,
+			"electronics": 206,
+			"elixir": 84,
+			"luxuries": 246,
+			"medicine": 217,
+			"parts": 126,
+			"staples": 6,
+			"stimulants": 119,
+			"water": 6
+		},
+		"sanctum": {
+			"alloys": 40,
+			"coolant": 79,
+			"electronics": 107,
+			"elixir": 141,
+			"luxuries": 197,
+			"medicine": 137,
+			"parts": 68,
+			"staples": 10,
+			"stimulants": 158,
+			"water": 7
+		},
+		"tinker": {
+			"alloys": 37,
+			"coolant": 84,
+			"electronics": 163,
+			"elixir": 141,
+			"luxuries": 254,
+			"medicine": 109,
+			"parts": 119,
+			"staples": 12,
+			"stimulants": 134,
+			"water": 11
+		},
+		"tollhouse": {
+			"alloys": 63,
+			"coolant": 83,
+			"electronics": 165,
+			"elixir": 143,
+			"luxuries": 267,
+			"medicine": 150,
+			"parts": 111,
+			"staples": 12,
+			"stimulants": 131,
+			"water": 7
+		},
+		"verger": {
+			"alloys": 40,
+			"coolant": 82,
+			"electronics": 172,
+			"elixir": 154,
+			"luxuries": 246,
+			"medicine": 127,
+			"parts": 134,
+			"staples": 13,
+			"stimulants": 139,
+			"water": 12
+		},
+		"wick": {
+			"alloys": 60,
+			"coolant": 77,
+			"electronics": 167,
+			"elixir": 146,
+			"luxuries": 264,
+			"medicine": 144,
+			"parts": 113,
+			"staples": 11,
+			"stimulants": 131,
+			"water": 8
+		}
+	},
+	"rng": {
+		"dice": 4019790666,
+		"director": 942763536,
+		"events": 1628967237,
+		"market": 2428401946,
+		"spy": 2286133056,
+		"world": 76659471
+	},
+	"seed": 1,
+	"seen": {
+		"antiphon": {
+			"alloys": 52,
+			"coolant": 100,
+			"electronics": 158,
+			"elixir": 143,
+			"luxuries": 254,
+			"medicine": 118,
+			"parts": 92,
+			"staples": 12,
+			"stimulants": 128,
+			"water": 9
+		},
+		"beacon": {
+			"alloys": 54,
+			"coolant": 79,
+			"electronics": 165,
+			"elixir": 148,
+			"luxuries": 229,
+			"medicine": 120,
+			"parts": 97,
+			"staples": 9,
+			"stimulants": 124,
+			"water": 7
+		},
+		"cantor": {
+			"alloys": 69,
+			"coolant": 83,
+			"electronics": 207,
+			"elixir": 144,
+			"luxuries": 202,
+			"medicine": 125,
+			"parts": 97,
+			"staples": 11,
+			"stimulants": 137,
+			"water": 7
+		},
+		"citadel": {
+			"alloys": 57,
+			"coolant": 80,
+			"electronics": 144,
+			"elixir": 143,
+			"luxuries": 326,
+			"medicine": 134,
+			"parts": 96,
+			"staples": 11,
+			"stimulants": 135,
+			"water": 7
+		},
+		"crossing": {
+			"alloys": 56,
+			"coolant": 83,
+			"electronics": 168,
+			"elixir": 141,
+			"luxuries": 244,
+			"medicine": 127,
+			"parts": 99,
+			"staples": 8,
+			"stimulants": 129,
+			"water": 7
+		},
+		"envoy": {
+			"alloys": 54,
+			"coolant": 79,
+			"electronics": 128,
+			"elixir": 133,
+			"luxuries": 328,
+			"medicine": 123,
+			"parts": 100,
+			"staples": 11,
+			"stimulants": 125,
+			"water": 7
+		},
+		"farside": {
+			"alloys": 55,
+			"coolant": 44,
+			"electronics": 161,
+			"elixir": 136,
+			"luxuries": 260,
+			"medicine": 114,
+			"parts": 138,
+			"staples": 13,
+			"stimulants": 129,
+			"water": 9
+		},
+		"gaslight": {
+			"alloys": 58,
+			"coolant": 83,
+			"electronics": 142,
+			"elixir": 143,
+			"luxuries": 354,
+			"medicine": 132,
+			"parts": 104,
+			"staples": 12,
+			"stimulants": 145,
+			"water": 7
+		},
+		"glimmer": {
+			"alloys": 50,
+			"coolant": 75,
+			"electronics": 126,
+			"elixir": 140,
+			"luxuries": 238,
+			"medicine": 99,
+			"parts": 95,
+			"staples": 10,
+			"stimulants": 124,
+			"water": 7
+		},
+		"gutter": {
+			"alloys": 55,
+			"coolant": 79,
+			"electronics": 114,
+			"elixir": 106,
+			"luxuries": 197,
+			"medicine": 169,
+			"parts": 64,
+			"staples": 12,
+			"stimulants": 90,
+			"water": 7
+		},
+		"haven": {
+			"alloys": 56,
+			"coolant": 83,
+			"electronics": 166,
+			"elixir": 148,
+			"luxuries": 258,
+			"medicine": 120,
+			"parts": 102,
+			"staples": 9,
+			"stimulants": 139,
+			"water": 7
+		},
+		"hulk": {
+			"alloys": 56,
+			"coolant": 86,
+			"electronics": 147,
+			"elixir": 142,
+			"luxuries": 244,
+			"medicine": 169,
+			"parts": 84,
+			"staples": 12,
+			"stimulants": 143,
+			"water": 9
+		},
+		"kilnholm": {
+			"alloys": 50,
+			"coolant": 66,
+			"electronics": 117,
+			"elixir": 177,
+			"luxuries": 285,
+			"medicine": 120,
+			"parts": 61,
+			"staples": 12,
+			"stimulants": 152,
+			"water": 8
+		},
+		"oxide": {
+			"alloys": 34,
+			"coolant": 86,
+			"electronics": 236,
+			"elixir": 155,
+			"luxuries": 265,
+			"medicine": 163,
+			"parts": 107,
+			"staples": 14,
+			"stimulants": 134,
+			"water": 13
+		},
+		"rafe": {
+			"alloys": 34,
+			"coolant": 100,
+			"electronics": 200,
+			"elixir": 177,
+			"luxuries": 311,
+			"medicine": 156,
+			"parts": 122,
+			"staples": 13,
+			"stimulants": 181,
+			"water": 10
+		},
+		"rime": {
+			"alloys": 58,
+			"coolant": 68,
+			"electronics": 166,
+			"elixir": 154,
+			"luxuries": 247,
+			"medicine": 120,
+			"parts": 129,
+			"staples": 12,
+			"stimulants": 133,
+			"water": 4
+		},
+		"saltmere": {
+			"alloys": 69,
+			"coolant": 63,
+			"electronics": 206,
+			"elixir": 84,
+			"luxuries": 246,
+			"medicine": 217,
+			"parts": 126,
+			"staples": 6,
+			"stimulants": 119,
+			"water": 6
+		},
+		"sanctum": {
+			"alloys": 40,
+			"coolant": 79,
+			"electronics": 107,
+			"elixir": 141,
+			"luxuries": 197,
+			"medicine": 137,
+			"parts": 68,
+			"staples": 10,
+			"stimulants": 158,
+			"water": 7
+		},
+		"tinker": {
+			"alloys": 37,
+			"coolant": 84,
+			"electronics": 163,
+			"elixir": 141,
+			"luxuries": 254,
+			"medicine": 109,
+			"parts": 119,
+			"staples": 12,
+			"stimulants": 134,
+			"water": 11
+		},
+		"tollhouse": {
+			"alloys": 63,
+			"coolant": 83,
+			"electronics": 165,
+			"elixir": 143,
+			"luxuries": 267,
+			"medicine": 150,
+			"parts": 111,
+			"staples": 12,
+			"stimulants": 131,
+			"water": 7
+		},
+		"verger": {
+			"alloys": 40,
+			"coolant": 82,
+			"electronics": 172,
+			"elixir": 154,
+			"luxuries": 246,
+			"medicine": 127,
+			"parts": 134,
+			"staples": 13,
+			"stimulants": 139,
+			"water": 12
+		},
+		"wick": {
+			"alloys": 60,
+			"coolant": 77,
+			"electronics": 167,
+			"elixir": 146,
+			"luxuries": 264,
+			"medicine": 144,
+			"parts": 113,
+			"staples": 11,
+			"stimulants": 131,
+			"water": 8
+		}
+	},
+	"served": {},
+	"skill": {
+		"captain": 12,
+		"kovac": 8,
+		"krol": 8,
+		"okoye": 8,
+		"teller": 8
+	},
+	"standing": {
+		"brokers": 2,
+		"choir": 0,
+		"consortium": 1,
+		"guild": 0,
+		"haldmark": 2,
+		"syndicates": 0,
+		"union": 2
+	},
+	"states": {
+		"ashfall": {
+			"id": "",
+			"until": 610
+		},
+		"brine": {
+			"id": "",
+			"until": 476
+		},
+		"cairn": {
+			"id": "",
+			"until": 602
+		},
+		"ceder": {
+			"id": "",
+			"until": 557
+		},
+		"grenzstern": {
+			"id": "",
+			"until": 564
+		},
+		"halden_gate": {
+			"id": "festival",
+			"until": 584
+		},
+		"meridian_cross": {
+			"id": "plague",
+			"until": 594
+		},
+		"terrace": {
+			"id": "",
+			"until": 593
+		},
+		"the_scatter": {
+			"id": "",
+			"until": 522
+		},
+		"vossens_gap": {
+			"id": "",
+			"until": 528
+		}
+	},
+	"states_day": 582,
+	"stations": {
+		"relay": {
+			"claimed": 0,
+			"cost": {},
+			"known": 0,
+			"last": 0,
+			"stock": {},
+			"traffic": 0
+		}
+	},
+	"surveyed": {},
+	"taken": {},
+	"times": {},
+	"trace": {},
+	"trust": {
+		"kovac": 3,
+		"okoye": 3,
+		"rauth": 3,
+		"teller": 3
+	},
+	"vacancy": "",
+	"verdict": "removed",
+	"version": 38,
+	"visit": {
+		"borrowed": {},
+		"extra_treat": 0,
+		"repaid": {},
+		"rolled": 0,
+		"sold": {}
+	},
+	"voyage": {
+		"arrive": 2357,
+		"to": "hulk"
+	},
+	"waking": {
+		"day": 171,
+		"done": 171,
+		"picked": [
+			0,
+			0,
+			0,
+			0
+		],
+		"stage": 4
+	},
+	"warrant": {},
+	"watch": 2325,
+	"wrong": []
+}

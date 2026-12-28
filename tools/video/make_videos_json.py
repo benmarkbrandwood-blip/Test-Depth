@@ -69,6 +69,9 @@ for end in ["vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds"]
 for key, clip in {"ship": "title_loop", "events/waking": "story_waking", "events/awakening": "story_waking+story_terminal", "events/wave": "story_wave", "events/brandt-table": "story_brandt-table", "events/file-wall": "story_file-wall"}.items():
     add(key, clip, True)
 add("places/dock", "passage_berth", True)
+after = sorted(n[12:] for n in names if n.startswith("scene_after_"))      # Part 2: the model's clip and the push-in take turns, half of the pictures starting with each
+for i, n in enumerate(after):
+    add("after/" + n, "scene_after_" + n, i % 2 == 0)
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:
     add("mood/moon-" + moon, "story_moon-" + moon, True)
 m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k.split("@")[0] + ".webp"))}   # only pictures the game has

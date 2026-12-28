@@ -95,6 +95,9 @@ func _init() -> void:
 		test_mystery()
 		test_after()
 		test_after_story()
+		test_after_work()
+		test_after_old_saves()
+		test_after_clips()
 		test_after_lanes()
 		test_part_two()
 		test_guide()
@@ -2436,7 +2439,7 @@ func _after_through(n: int) -> void:
 	var poor: bool = n % 4 == 3
 	var wrong := 0
 	var steps := 0
-	while not After.over(game) and steps < 200:
+	while not After.over(game) and steps < 1500:
 		steps += 1
 		if poor:                        # no money to spare, no spirits, a bad name
 			game.cash = 0
@@ -2454,6 +2457,14 @@ func _after_through(n: int) -> void:
 				if u.side == ("us" if (steps + n) % 3 == 0 and u.id != "captain" else "them"):
 					u.hp = 0
 			game.apply({"type": "fight_go"})
+			continue
+		if not game.hunt.is_empty():         # a night's listening: every third is broken off
+			if (steps + n) % 3 == 0:
+				game.apply({"type": "break_off"})
+			else:
+				game.hunt.got = data.tracking.need - 1
+				game.hunt.you = game.hunt.it.duplicate()
+				load("res://core/hunt.gd")._after(game)
 			continue
 		var places: Array = After.places(game).map(func(p): return p.port)
 		var left: Array = Mystery.fits(game.matters.after.case.facts, After.known(game)).filter(func(id): return not id in After.now(game).ruled) if After.searching(game) else []
@@ -2512,6 +2523,167 @@ func _after_through(n: int) -> void:
 			game.cargo_cost[f.good] = 0
 		check(game.apply({"type": "after_favour", "moon": id}) == "" and not game.cargo.has(f.good), id + " is pleased")
 	_after_reload(game)
+
+
+# The work around the mystery (work.gd): every step whole, with a way that asks no money and no risk, and nobody left standing.
+func test_after_work() -> void:
+	var Work = load("res://core/work.gd")
+	var After = load("res://core/after.gd")
+	var w: Dictionary = data.work
+	check(w.strands.keys() == ["mend0", "mend1", "mend2", "mend3", "orders", "yard", "shift"], "a strand for each place, the orders and the yard")
+	for id in w.strands:
+		var s: Dictionary = w.strands[id]
+		check(s.turns.size() == s.stages.size() and s.turns[0] == "" and not s.turns.slice(1).has(""), id + " tells what comes next at every turn")
+		for at in s.stages.size():
+			var ports: Array = s.stages[at].map(func(x): return x.port)
+			for i in ports.size():
+				var x: Dictionary = s.stages[at][i]
+				var where := "%s %d.%d" % [id, at, i]
+				check(ports.count(x.port) == 1 and data.ports.has(x.port), where + " has a place to itself")
+				check(ResourceLoader.exists("res://art/pic/%s.webp" % x.picture) and (not x.has("friend") or data.after.friends.has(x.friend)), where + " has its picture")
+				check([x.has("choices"), x.has("talk"), x.has("lock")].count(true) == 1, where + " is one kind of step")
+				if x.has("choices"):
+					check(x.choices.any(func(c): return c.get("cash", 0) <= 0 and not c.has("good") and not c.has("start")), where + " has a way that needs no money, goods or risk")
+					check(x.choices.all(func(c): return c.has("start") == c.has("failed") and (not c.has("good") or data.goods.has(c.good))), where + " says what happens when it goes wrong")
+				if x.has("talk"):
+					check(x.talk.wrong >= 0 and x.talk.wrong < x.talk.asks.size() and x.talk.asks.size() >= 5, where + " has a hole to find")
+	var picked := {}
+	for n in 24:                             # every lock gives in to a careful player well before it costs much
+		var game = freed_game(n)
+		game.apply({"type": "carry_on"})
+		game.matters.after.terms = "self"
+		for id in w.strands:
+			for at in w.strands[id].stages.size():
+				for i in w.strands[id].stages[at].size():
+					if not w.strands[id].stages[at][i].has("lock"):
+						continue
+					game.matters.after["work"] = {"strand": id, "stage": at, "done": [], "play": {}, "picked": {}}
+					_after_dock(game, w.strands[id].stages[at][i].port)
+					var tries := 0
+					while Work.on(game) and Work.state(game).stage == at and not i in Work.state(game).done and tries < 12:
+						tries += 1
+						game.voyage = {}             # a day lost over it is slept through
+						check(game.apply({"type": "after_try", "code": Work.likely(game, i)[0]}) == "", "a try is a try")
+					check(tries <= 7, "%s %d opens in %d tries" % [id, at, tries])
+					picked[tries] = 1
+	check(picked.size() > 2, "and they aren't all alike")
+	var g = freed_game(3)
+	g.apply({"type": "carry_on"})
+	g.matters.after.terms = "self"
+	Work.begin(g, "mend0")
+	_after_dock(g, "rafe")
+	check(not After.moves(g).any(func(a): return a.type in After.WORK) and g.apply({"type": "after_work", "choice": 0}) != "", "nothing to do where nothing waits")
+	_after_dock(g, "haven")
+	g.cash = 0
+	g.cargo = {}
+	check(After.moves(g).filter(func(a): return a.type == "after_work").size() == 1, "with empty hands there is still a way")
+	g.matters.after.work.stage = w.strands.mend0.stages.find_custom(func(s): return s[0].has("lock"))
+	_after_dock(g, Work.stage(g)[0].port)
+	for bad in [[], [0, 1, 2], [0, 0, 1, 2], [0, 1, 2, 9], ["a", 1, 2, 3], null]:
+		check(g.apply({"type": "after_try", "code": bad}) != "", "four different lamps, and nothing else")
+	check(Work.marks([0, 1, 2, 3], [0, 2, 1, 5]) == [1, 2] and Work.marks([0, 1, 2, 3], [3, 2, 1, 0]) == [0, 4], "the ship counts right")
+	var wrong: Array = [0, 1, 2, 3] if Work.code(g, 0) != [0, 1, 2, 3] else [3, 2, 1, 0]
+	var day: int = g.day()
+	for i in 5:
+		g.apply({"type": "after_try", "code": wrong})
+	check(g.day() == day and g.voyage.get("arrive", 0) == g.watch + g.WATCHES_PER_DAY, "every fifth wrong try costs a day, and no other")
+	_after_reload(g)
+	for bad in [{"strand": "nobody"}, {"stage": 99}, {"done": [7]}, {"play": {"0": {"tries": [[1, 1, 1, 1]], "hint": 0}}}, {"trying": [0, 9]}, {"picked": 4}]:
+		var h: Dictionary = g.matters.after.work.duplicate(true)
+		h.merge(bad, true)
+		check(not Work.good(h, data), "not a sound piece of work: %s" % bad)
+	for start in ["under", "shadow", "fight"]:       # a try that fails can be tried again, and costs what it says
+		for ok in [false, true]:
+			g = freed_game(5)
+			g.apply({"type": "carry_on"})
+			g.matters.after.terms = "self"
+			var found := false
+			for at in w.strands.orders.stages.size():
+				for x in w.strands.orders.stages[at]:
+					var c: int = x.get("choices", []).find_custom(func(y): return y.get("start", "") == start)
+					if c < 0 or found:
+						continue
+					found = true
+					g.matters.after["work"] = {"strand": "orders", "stage": at, "done": [], "play": {}, "picked": {}}
+					_after_dock(g, x.port)
+					g.cash = 5000
+					check(g.apply({"type": "after_work", "choice": c}) == "" and Work.trying(g), start + " begins")
+					g = _after_reload(g)
+					g.dive = {}
+					g.hunt = {}
+					g.fight = {}
+					var had: int = g.cash
+					Work.tried(g, ok)
+					check(not Work.trying(g), "and is over")
+					if ok:
+						check(g.cash >= had + w.pay - 1 or g.day() > 0 and Work.here(g) < 0, "it's done, and paid")
+					else:
+						check(Work.here(g) >= 0 and g.cash == had - (0 if start == "fight" else int(w.fine)), "it can be tried again")
+			check(found, "the orders have a step that starts with " + start)
+
+
+# Saves made by 0.1.5, before there was any work: they load, nothing is added behind the player's back, and they go on.
+func test_after_old_saves() -> void:
+	var After = load("res://core/after.gd")
+	for name in ["searching", "supper", "yard", "done"]:
+		var text: String = FileAccess.get_file_as_string("res://tests/fixtures/save-0.1.5-after-%s.json" % name)
+		var back: Dictionary = Save.from_text(text, data)
+		check(back.game != null, "a 0.1.5 save loads (%s): %s" % [name, back.error])
+		if back.game == null:
+			continue
+		var game = back.game
+		check(not load("res://core/work.gd").on(game) and After.over(game) == (name == "done"), name + " is where it was left")
+		check(name == "done" or not After.places(game).is_empty(), name + " has somewhere to go")
+		check(not game.legal_actions().is_empty(), name + " can be played on")
+		if name == "yard":
+			var fin: int = game.matters.after.fin
+			for n in 60:
+				if After.over(game):
+					break
+				game.dive = {}
+				game.fight = {}
+				if game.matters.after.has("trying"):
+					game.matters.after.erase("trying")
+				_after_dock(game, "hulk")
+				game.cash = 5000
+				if load("res://core/work.gd").on(game):
+					game.apply(After.moves(game)[0])
+					continue
+				var ways: Array = After.moves(game).filter(func(a): return a.type == "after_do" and not After.scene(game).choices[a.choice].has("start"))
+				if ways.is_empty():
+					ways = After.moves(game).filter(func(a): return a.type == "after_do")
+					game.apply(ways[0])
+					game.dive = {}
+					game.fight = {}
+					After._tried(game, true)
+				else:
+					game.apply(ways[0])
+			check(After.over(game) and game.matters.after.fin > fin and not load("res://core/work.gd").on(game), "a game that was already past the gap comes to its end as it was: %s" % [game.matters.after.fin])
+
+
+# Part 2's pictures: the model's clip and the slow zoom are seen as often as each other, from the first showing on.
+func test_after_clips() -> void:
+	var Clips = load("res://ui/clips.gd")
+	var first := [0, 0]
+	var all := [0, 0]
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/videos.json")).clips
+	for pic in map:
+		if not pic.begins_with("after/"):
+			continue
+		var list: Array = map[pic]
+		for c in list:
+			check(ResourceLoader.exists("res://art/video/%s.ogv" % c), c + " is in the game")
+		if list.size() < 2:
+			continue
+		var last := -1
+		for n in 10:
+			var pick: String = Clips.choose(list, last, {}, "always")
+			last = list.find(pick)
+			var made: int = 0 if pick.begins_with("scene_") else 1
+			all[made] += 1
+			if n == 0:
+				first[made] += 1
+	check(all[0] > 0 and all[0] == all[1] and absi(first[0] - first[1]) <= 1, "half and half: %s of all showings, %s of first ones" % [all, first])
 
 
 func _after_reload(game):

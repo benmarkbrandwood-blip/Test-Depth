@@ -6,8 +6,10 @@ const After = preload("res://core/after.gd")
 const Mystery = preload("res://core/mystery.gd")
 const Words = preload("res://ui/words.gd")
 const AfterWords = preload("res://ui/after_words.gd")
+const Work = preload("res://core/work.gd")
 
-const CARDS := ["after_begun", "after_said", "after_failed", "after_line", "after_clue", "after_wrong", "after_right", "after_settled", "after_mended", "after_opens", "after_face", "after_way", "after_over", "after_favour"]
+const CARDS := ["after_begun", "after_said", "after_failed", "after_line", "after_clue", "after_wrong", "after_right", "after_settled", "after_mended", "after_opens", "after_face", "after_way", "after_over", "after_favour",
+	"after_work_opens", "after_work_turns", "after_work_done", "after_work_failed", "after_work_paid", "after_owned", "after_opened"]
 
 
 static func _p():
@@ -63,6 +65,12 @@ static func card_of(game) -> Dictionary:
 				var s: Dictionary = a.incidents[e.at].scenes.filter(func(x): return x.has("puzzle") if e.kind == "after_line" else x.fact == e.fact)[0]
 				title = s.title
 				picture = s.picture
+			"after_work_opens", "after_work_turns":
+				title = game.data.work.strands[e.strand].title
+				picture = game.data.work.strands[e.strand].stages[e.get("stage", 0)][0].picture
+			"after_work_done", "after_work_failed", "after_owned", "after_opened":
+				title = AfterWords.step(game.data, e).title
+				picture = AfterWords.step(game.data, e).picture
 			"after_right", "after_wrong":
 				title = a.people[e.suspect].name
 				picture = "face/after-" + e.suspect
@@ -81,7 +89,7 @@ static func card_of(game) -> Dictionary:
 		if out.title == "":
 			out.title = title
 			out.picture = picture
-		elif e.kind == "after_opens":        # the next one is news of its own, under what has just been settled
+		elif e.kind in ["after_opens", "after_work_opens"]:        # the next one is news of its own, under what has just been settled
 			out.lines.append("")
 			out.lines.append(title.to_upper())
 		out.lines.append(AfterWords.event(game.data, e))
@@ -144,7 +152,9 @@ static func dock(ui, page: Node) -> void:
 	if After.now(game).named != "" and After.now(game).settled < 0:
 		_settle(ui, page)
 		return
-	if After.supper(game):
+	if Work.here(game) >= 0:
+		_work(ui, page)
+	elif After.supper(game):
 		_supper(ui, page)
 	elif not After.scene(game).is_empty():
 		_scene(ui, page)
@@ -218,6 +228,83 @@ static func _scene(ui, page: Node) -> void:
 		P._text(page, "Pick the right one. A wrong one costs you a day.")
 
 
+# A step of the work in hand: a choice, somebody to talk to, or a lock.
+static func _work(ui, page: Node) -> void:
+	var P = _p()
+	var game = ui.game
+	var n: int = Work.here(game)
+	var s: Dictionary = Work.stage(game)[n]
+	P._text(page, s.title, true).name = "AfterWork"
+	P._picture(page, s.picture, 280)
+	var side: Node = _portrait(page, "face/after-" + s.friend) if s.has("friend") else page
+	for line in s.lines:
+		P._text(side, line)
+	for i in s.get("choices", []).size():
+		var c: Dictionary = s.choices[i]
+		if Work.may(game, c):
+			_chip(ui, page, {"type": "after_work", "choice": i})
+			match c.get("start", ""):
+				"fight": P._text(page, "This is a fight. Your security officer and one other will go with you.")
+				"under", "shadow": P._text(page, "You'll have to go under and stay quiet. If you're heard, it costs you %d cr, and you can try again." % ui.data.work.fine)
+		elif c.has("good"):
+			P._text(page, "(%s: you need %d crate%s of %s aboard.)" % [c.label, c.crates, "" if c.crates == 1 else "s", ui.data.goods[c.good].name.to_lower()])
+		else:
+			P._text(page, "(%s: you can't afford the %d cr.)" % [c.label, c.cash])
+	if s.has("talk"):
+		_talk(ui, page, s.talk, Work.play(game, n))
+	if s.has("lock"):
+		_lock(ui, page, Work.play(game, n))
+
+
+static func _talk(ui, page: Node, talk: Dictionary, p: Dictionary) -> void:
+	var P = _p()
+	P._text(page, ui.data.work.talk.how)
+	for i in p.get("asked", []):
+		P._text(page, talk.asks[i].q, true)
+		P._text(page, "\"%s\"%s" % [talk.asks[i].a, " (This was true.)" if i in p.out else ""])
+	for a in After.moves(ui.game):
+		if a.type == "after_ask":
+			_chip(ui, page, a)
+	var doubts: Array = After.moves(ui.game).filter(func(a): return a.type == "after_doubt")
+	if not doubts.is_empty():
+		P._text(page, "Which of these can't be true? If you're wrong, it costs you a day.", true)
+		for a in doubts:
+			_chip(ui, page, a)
+
+
+# The four lamps chosen so far are kept by the screen, not the game: nothing has happened until the ship tries them.
+static func _lock(ui, page: Node, p: Dictionary) -> void:
+	var P = _p()
+	var signs: Array = ui.data.work.signs
+	P._text(page, ui.data.work.lock.how)
+	if p.get("hint", 0) == 1:
+		P._text(page, ui.data.work.lock.hinted % signs[Work.code(ui.game, Work.here(ui.game))[0]])
+	else:
+		_chip(ui, page, {"type": "after_hint"})
+	var tries: Array = p.get("tries", [])
+	for t in tries:
+		var m: Array = Work.marks(Work.code(ui.game, Work.here(ui.game)), t)
+		P._text(page, "%s.   %s" % [AfterWords.lamps(ui.data, t), AfterWords.marks(ui.data, m[0], m[1])])
+	if ui.lamps_for != tries.size():
+		ui.lamps = []
+		ui.lamps_for = tries.size()
+	P._text(page, "Your four lamps: " + (AfterWords.lamps(ui.data, ui.lamps) if not ui.lamps.is_empty() else "none yet"), true).name = "Lamps"
+	var row = P._row(page)
+	for i in signs.size():
+		var b: Button = P._button(row, signs[i], func():
+			ui.lamps.append(i)
+			ui.refresh())
+		b.name = "Lamp%d" % i
+		b.disabled = i in ui.lamps or ui.lamps.size() >= Work.LONG
+	var last = P._row(page)
+	P._button(last, "Start again", func():
+		ui.lamps = []
+		ui.refresh()).name = "LampsClear"
+	var go: Button = P._button(last, "Let the ship try them", func(): ui.act({"type": "after_try", "code": ui.lamps.duplicate()}))
+	go.name = "LampsTry"
+	go.disabled = ui.lamps.size() < Work.LONG
+
+
 static func _settle(ui, page: Node) -> void:
 	var P = _p()
 	var who: String = After.now(ui.game).named
@@ -252,7 +339,7 @@ static func case_page(ui, page: Node) -> void:
 	var game = ui.game
 	var a: Dictionary = ui.data.after
 	var s: Dictionary = After.state(game)
-	P._text(page, "Places mended: %d of %d" % [After.solved_count(game), a.incidents.size()], true).name = "Mended"
+	P._text(page, "Places mended: %d of %d" % [After.mended_count(game), a.incidents.size()], true).name = "Mended"
 	for n in After.solved_count(game):
 		var done: Dictionary = s.list[n]
 		P._text(page, "%s: %s. %s" % [a.incidents[n].title, a.people[done.named].name, After.settled_label(game, n)])
@@ -260,7 +347,12 @@ static func case_page(ui, page: Node) -> void:
 		P._text(page, "It's over. The yard makes pumps.")
 		_favours(ui, page)
 		return
-	if After.finishing(game):
+	if Work.on(game):
+		var n: Array = Work.count(game)
+		P._text(page, "%s: %d of %d done" % [Work.strand(game).title, n[0], n[1]], true).name = "WorkInHand"
+		P._text(page, Work.strand(game).opens if Work.state(game).stage == 0 else Work.strand(game).turns[Work.state(game).stage])
+		_goto(ui, page)
+	elif After.finishing(game):
 		P._text(page, "The yard", true)
 		P._text(page, a.hands.both)
 		_goto(ui, page)
