@@ -1,19 +1,23 @@
 {
  "clips": {
   "after/antiphon": [
+   "scene_after_antiphon",
    "still_after_antiphon"
   ],
   "after/bench": [
-   "still_after_bench"
+   "still_after_bench",
+   "scene_after_bench"
   ],
   "after/breaker": [
+   "scene_after_breaker",
    "still_after_breaker"
   ],
   "after/cantor": [
-   "scene_after_cantor",
-   "still_after_cantor"
+   "still_after_cantor",
+   "scene_after_cantor"
   ],
   "after/citadel": [
+   "scene_after_citadel",
    "still_after_citadel"
   ],
   "after/farside": [
@@ -49,23 +53,27 @@
    "still_after_peace"
   ],
   "after/reliquary": [
-   "still_after_reliquary"
+   "still_after_reliquary",
+   "scene_after_reliquary"
   ],
   "after/rime": [
-   "still_after_rime",
-   "scene_after_rime"
+   "scene_after_rime",
+   "still_after_rime"
   ],
   "after/supper": [
-   "scene_after_supper",
-   "still_after_supper"
+   "still_after_supper",
+   "scene_after_supper"
   ],
   "after/tinker": [
+   "scene_after_tinker",
    "still_after_tinker"
   ],
   "after/watch": [
-   "still_after_watch"
+   "still_after_watch",
+   "scene_after_watch"
   ],
   "after/wick": [
+   "scene_after_wick",
    "still_after_wick"
   ],
   "backdrops/galaxy": [

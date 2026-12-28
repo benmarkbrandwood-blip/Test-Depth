@@ -74,6 +74,7 @@ SHOTS = {
     "events/lane-hauler": (D % "hauler", "right", 500, 60, 40, 85),
     "events/lane-crates": (D % "crates", "right", 640, 60, 330, 95),
     "events/lane-fast": (D % "fast-lane", "right", 640, 480, 290, 105),
+    "after/citadel": (D % "buoys", "right", 620, 560, 568, 42),       # under the line of buoys, with its lights off
 }
 
 book = json.load(open(BOOK))

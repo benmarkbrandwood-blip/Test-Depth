@@ -11,11 +11,11 @@ os.makedirs(KEYS, exist_ok=True)
 AWAY = "The camera glides slowly and steadily backwards away from %s. It does not rotate and nothing changes shape, every detail stays fixed and sharp, rigid, steady smooth motion, no people moving"
 LOCKED = "Static tripod shot, the camera is completely locked and does not move. %s. Everything else stays perfectly still, sharp and unchanged"
 SHOTS = {
-    "antiphon": ("locked", "The flame in the oil lantern flickers and its warm light moves softly on the shelves, fine dust drifts through the air, the harp stands still"),
+    "antiphon": ("locked", "The small steady glow inside the glass of the closed lantern dims and brightens gently, its warm light shifts softly on the shelves, fine dust floats in the air, the harp stands still. No smoke and no open flame"),
     "bench": ("locked", "The ceiling lamp flickers and dims and brightens again, the stars outside the window twinkle, fine dust drifts under the lamp"),
     "breaker": ("locked", "Dust drifts slowly through the beams of the two work lamps, the lamp light dims and flickers and comes back, the black stone stays still"),
     "cantor": ("locked", "Candle flames flicker and the hooded scribes at their desks write slowly with small movements of their hands"),
-    "citadel": ("locked", "The row of small bright lamps above the planet twinkle and pulse one after another, the city lights below shimmer, the planet does not turn"),
+    "citadel": ("locked", "The amber lamps on top of the row of space beacons blink on and off one after another, the beacons hang perfectly still"),
     "farside": ("locked", "Thick orange smoke and steam drift slowly from left to right around the scorched doorway and the lamps flicker"),
     "gaslight": ("locked", "The old man in the velvet jacket slowly smiles and gently slides one playing card across the green table with his fingertips"),
     "glimmer": ("locked", "The glowing blue jars pulse slowly brighter and dimmer and bubbles rise inside them"),
@@ -31,13 +31,14 @@ SHOTS = {
     "watch": ("locked", "The small fire under the black stone flickers and glows and thin smoke rises, the four people in warm coats sit and shift a little in their chairs"),
     "wick": ("locked", "The tired clerk breathes slowly and nods, the head sinking a little lower on the hand, the green desk lamp flickers"),
 }
+BARE = {"citadel": ROOT + "/images/backdrops/buoys.webp"}      # drawn without the ship; lay it over afterwards with ship_over.py after/citadel
 for name in sys.argv[1:] or SHOTS:
     kind, words = SHOTS[name]
     out = "%s/scene_after_%s.mp4" % (OUT, name)
     if os.path.exists(out):
         continue
     key = "%s/%s.png" % (KEYS, name)
-    subprocess.run(["convert", "%s/images/after/%s.webp" % (ROOT, name), "-resize", "576x320!", key], check=True)
+    subprocess.run(["convert", BARE.get(name, "%s/images/after/%s.webp" % (ROOT, name)), "-resize", "576x320!", key], check=True)
     raw = out.replace(".mp4", "_fwd.mp4")
     done = subprocess.run([ROOT + "/tools/video/run.sh", "gen_clip.py", "--image", key, "--width", "576", "--height", "320", "--frames", "73" if kind == "glide" else "97",
                            "--steps", "40", "--seed", os.environ.get("SEED", "3"), "--out", raw, "--prompt", (AWAY if kind == "glide" else LOCKED) % words])

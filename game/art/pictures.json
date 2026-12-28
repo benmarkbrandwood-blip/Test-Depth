@@ -6091,17 +6091,6 @@
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  },
  {
-  "file": "images/after/citadel.webp",
-  "seed": 6454,
-  "width": 1536,
-  "height": 864,
-  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
-  "steps": 8,
-  "shift": 3,
-  "prompt": "Cinematic realistic space scene: a long line of small round monitoring satellites with single soft amber lamps, evenly spaced in black space, curving away toward a huge glittering city-covered planet, a small dark spacecraft gliding unlit beneath them. No text.",
-  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
- },
- {
   "file": "images/after/antiphon.webp",
   "seed": 6455,
   "width": 1536,
@@ -6264,6 +6253,27 @@
   "steps": 8,
   "shift": 3,
   "prompt": "Cinematic realistic shot of a small circle of folding chairs and a little stove on a vast frozen plain under a brilliant starry sky, in the middle a black egg-shaped stone on a low plinth, four people from different walks of life wrapped in blankets playing cards and stirring supper, peaceful, tiny against the ice. No text.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/after/citadel.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/buoys.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 620,
+  "left": 560,
+  "top": 568,
+  "brightness": 42
+ },
+ {
+  "file": "images/backdrops/buoys.webp",
+  "seed": 11,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Cinematic photograph, wide shot in deep black outer space. A long straight row of eight identical unmanned space beacons recedes from the upper left foreground into the distance on the right. Each beacon is a sturdy boxy grey metal frame with two flat square solar panels and one large bright amber warning lamp on top. The nearest beacon is large and sharp and clearly mechanical, the others get smaller with distance. Far away on the right, very small, a round white orbital city platform with a glass dome glows softly. The lower half of the picture is empty black space with a few faint stars. Realistic hard sunlight from the left, crisp detail, muted colours, no planet, no people, no lettering",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
