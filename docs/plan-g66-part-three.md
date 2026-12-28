@@ -11,7 +11,8 @@ Part 2 ended with a friend who'd paid for "a small fright", and who was told not
 ## Decided by the operator (2026-12-28)
 
 - **The enemy is the polite firm**, and the people who run it are likely to have psychopathic traits: charming, calm, and with nothing behind it.
-- **The second ship is in.**
+- **The second ship is in, and she decides for herself** at the end whether to stay with you.
+- **The pirates are allies.** Some were hired by the Syndicate and never properly paid.
 - **Part 3 finishes the story.** No last door is left open.
 - **No Haldmark traitor.** It would be out of character for Haldmark to start a war unless humanity's survival needed it. If anyone in Part 3 says that Haldmark is behind the Syndicate, they're lying or mistaken.
 
@@ -90,6 +91,4 @@ Whatever you choose, the second ship decides for herself. The last picture is tw
 
 ## To decide before any plan proper
 
-1. **The second ship at the end.** The draft lets her choose, by how she's been treated: she may stay with you or go her own way. Is that right, or should she always stay?
-2. **The false name.** Can you be found out and thrown out of Fallow (and find another way in), or only lose the trust of one place?
-3. **The pirates.** G57 had them mostly hired by the Syndicate, and some ready to turn. Part 2 has already brought three of their ships in. Should the rest be Part 3's allies?
+1. **The false name.** Can you be found out and thrown out of Fallow (and find another way in), or only lose the trust of one place?
