@@ -11,7 +11,7 @@ This version makes the galaxy less predictable. Trips can go wrong, or go surpri
 - **A living map.** Read what each place is like, who runs it, and which jobs are on your way.
 - **Rival crews at relic digs.** Share the find, or fight for it. Mind the dust: digging can make you ill.
 - **Something to spend your money on.** The shipyard sells a medical bay, padded vests and reinforced hatches, and Quillon Bank will keep your savings where thieves can't reach.
-- **The main story pays its way.** Haldmark Command now pays you for each step you take for it, and later on, so does somebody else. You shouldn't have to give up on the story because the ship needs a new coolant line.
+- **The main story pays its way.** Haldmark Command now pays you for each step you take for it. You shouldn't have to give up on the story because the ship needs a new coolant line.
 - **New pictures and short films**, and a title screen.
 
 **Difficulty**

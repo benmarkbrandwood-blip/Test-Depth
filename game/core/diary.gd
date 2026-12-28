@@ -167,7 +167,7 @@ static func holds(game, need: String, e: Dictionary, type: String) -> bool:
 		"morale_low": return game.morale <= c.morale_low
 		"morale_high": return game.morale >= c.morale_high
 		"six_released": return Chord.released(game).size() == 6
-		"war_over": return game.moons.has("peace")
+		"war_over": return game.moons.has("peace") and game.moons.peace <= game.diary.day      # the day the page is about, not the morning after
 	return false
 
 

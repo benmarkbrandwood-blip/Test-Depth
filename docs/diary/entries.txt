@@ -541,7 +541,7 @@
 - We rang a world today. That's the only way that I can put it. We lay there with a hunter over us, not breathing, and the note went out through the hull, and for a second every ache I've got simply stopped.
 @chord_mid | on=chord_released | w=4
 - That's {n} of the seven done. They know that something's happening now, the others, the ones who aren't people. {navigator} says it's like walking through a dark house, ringing a bell.
-- {n}. The ship hums for hours afterwards. I've caught the crew humming along with it over the washing up, and I don't think they know they're doing it.
+- That's {n} now. The ship hums for hours afterwards. I've caught the crew humming along with it over the washing up, and I don't think they know they're doing it.
 @chord_failed | on=chord_failed | w=5
 - They found us before the note was out. We'll have to do it over again, and they'll be listening for it this time. I told the crew that we'd nearly had it. It's true. I'm so tired of nearly.
 @last_night | on=quiet | needs=six_released | w=5 | once

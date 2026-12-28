@@ -5991,6 +5991,11 @@ func test_diary_words() -> void:
 		check(entry.lines.all(func(l): return Diary._filled(game, Diary._words(l), all) != ""), id + ": every gap can be filled")
 		for need in entry.get("needs", []):
 			check(need in FileAccess.get_file_as_string("res://core/diary.gd"), id + ": the code knows " + need)
+	game.diary.day = 9
+	game.moons["peace"] = 10
+	check(not Diary.holds(game, "war_over", {}, ""), "no page of peace for the day before it")
+	game.diary.day = 10
+	check(Diary.holds(game, "war_over", {}, ""), "and then there may be")
 	var source := FileAccess.get_file_as_string("res://core/diary.gd")
 	check(not "game.case." in source.replace("never game.case.", "") and not "game.roll" in source and not "rng.between" in source, "the diary never looks at the case or the dice")
 

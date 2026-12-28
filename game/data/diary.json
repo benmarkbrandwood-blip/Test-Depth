@@ -2390,7 +2390,7 @@
    "weight": 4,
    "lines": [
     "That's {n} of the seven done. They know that something's happening now, the others, the ones who aren't people. {navigator} says it's like walking through a dark house, ringing a bell.",
-    "{n}. The ship hums for hours afterwards. I've caught the crew humming along with it over the washing up, and I don't think they know they're doing it."
+    "That's {n} now. The ship hums for hours afterwards. I've caught the crew humming along with it over the washing up, and I don't think they know they're doing it."
    ],
    "on": [
     "chord_released"
