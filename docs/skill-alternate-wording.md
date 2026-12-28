@@ -1,5 +1,7 @@
 # Skill: alternate wordings for narration
 
+**Audit 2026-12-29:** the method and steps stand. The plainer English pass (G59, `plan-g59-language-improvement.md`) reworded lines in `narration.json` and `patterns.json`; the steps don't quote them, so nothing here changes. Read a new wording against `guide-voices.md` too. `make_wordings.py` starts work at once and has no dry run: give it an output file.
+
 **Librarian type:** skill
 **Status:** in use, 2026-12-14. The method that worked for `plan-f10-rewording.md`.
 

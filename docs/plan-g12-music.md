@@ -1,5 +1,7 @@
 # G12: music
 
+**Audit 2026-12-29:** built. The list under "Events to sounds" is partly out of date; `STINGS` in `game/ui/music.gd` is the full one. Added since: paid or a real distress call `coins`; a false call, a lure or a thief `lure`; stalking begins `fold`; the Waking `waking`; a duel, a fight, a hunt or a hired hunter `alert`; a duel won `objective_solved`, lost `defeat`; in Part 2, naming the right person `objective_solved`, the wrong one `defeat`, the end `victory`. Fights also play `battle`. A volume slider is still not offered.
+
 **Audit 2026-12-27:** built. Newer: the room in the Bar tab picks the mood (bar liveliest, cafe lighter, garden and watch room calmest; `game/ui/music.gd`), and trouble in the bar plays the risk track. A volume slider is still not offered.
 
 **Audit 2026-12-20:** built. A volume slider is still not offered.

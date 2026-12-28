@@ -1,5 +1,7 @@
 # G18: pictures for everything (plan)
 
+**Audit 2026-12-29:** the table in section 2 is as of 2026-12-17 and is kept as history. Since then: five plants (`things/plant-*`), so the botanicals row is no longer empty; eight lane events (`events/lane-*`); and Part 2's 19 scenes and 13 faces. `game/art/pictures.json` (557 records) is the full record.
+
 **Audit 2026-12-27:** the list below is as of 2026-12-17. Since then the ship pictures grew (prey ships, a warship, ending ships) and every place gained dock, market and bar pictures; see `game/art/pictures.json` for the full record.
 
 **Audit 2026-12-24 (night):** bar-room pictures were added (nine styles); the Helm now shows the ship going under.

@@ -1,5 +1,7 @@
 # Plan: the ship's console (row 14)
 
+**Audit 2026-12-29:** built; the checks on a model reply are unchanged. Newer: the ship's written lines are in plainer English (G59), and it answers questions about places, systems, and where a good is cheap or dear from the same facts as the Map (G60, `game/core/places.gd`). It speaks only of places the player has been cleared to reach. The live run under Results is of 2026-12-14 and hasn't been repeated.
+
 **Audit 2026-12-27:** built. Newer: with no language model the console answers from written advice and key words (`docs/plan-g53-console-without-model.md`); the checks on a model reply below are unchanged.
 
 **Audit 2026-12-24:** built. Newer: the console answers questions about the world (Haldmark, the Combine, the Moons and so on) from authored entries that change as the ship wakes, and shows a hint line of subjects it can speak of (`plan-g40-encyclopedia.md`). Facts and lore are still chosen by code; the model words only small talk. (Earlier audit: 2026-12-20:** built.)

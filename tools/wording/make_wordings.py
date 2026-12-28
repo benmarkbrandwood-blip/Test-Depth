@@ -53,7 +53,7 @@ def templatize(text, holes):
 
 
 def main():
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
     out_path = pathlib.Path(sys.argv[1]).resolve()
     if out_path.is_relative_to(ROOT / "game"):

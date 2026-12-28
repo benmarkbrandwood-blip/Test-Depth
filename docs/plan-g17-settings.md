@@ -1,4 +1,14 @@
-# G17: a settings page with difficulty (plan only, not built)
+# G17: a settings page with difficulty
+
+**Audit 2026-12-29:** built, and wider than sections 2 and 7 say. **Twelve** figures now, each a percent of Normal, 50 to 200 in steps of 10; the page scrolls. This table is the current one (`rules.json` "difficulty"):
+
+| Preset | Pay | Costs | Faults | Hunters | Attackers' strength | Thieves | Trouble | Lucky breaks | Work on offer | Cash | Deadline | Loan |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Easy | 100 | 95 | 80 | 90 | 95 | 80 | 80 | 130 | 110 | 130 | 150 | 70 |
+| Normal | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Hard | 95 | 120 | 150 | 110 | 105 | 150 | 150 | 50 | 70 | 70 | 80 | 130 |
+
+The survival figure on the page is now for 120 days: Easy 79%, Normal 54%, Hard 32% (600 games, 2026-12-28; `audit-balance-2026-12-28.md`). How often a job comes hurried, slack, harder, easier or generous (`job_turns`) follows the preset and isn't a figure the player sets.
 
 **Audit 2026-12-27:** built. The rule `jobs_held` (three plain deliveries at once, `game/data/rules.json`) is a rule, not a setting; it is not in the table of what the player can change, and does not change with difficulty. The job hints ('on the route', 'in your direction') follow the setting on Hard: off.
 
@@ -6,7 +16,7 @@
 
 **Audit 2026-12-24 (evening):** the design here is unchanged. Since it was written the game gained a Signals tab, shift reports, pirate-hunt jobs, a piracy career, a freelance start and a night out in the bar (`plan-g40-playtest-fixes.md`).
 
-**Audit 2026-12-20:** built 2026-12-19, though the title below says plan only.
+**Audit 2026-12-20:** built 2026-12-19, though the title then said plan only.
 
 **Status:** built 2026-12-19. The preset numbers are placeholders for the operator to confirm.
 

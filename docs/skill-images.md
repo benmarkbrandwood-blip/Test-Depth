@@ -1,5 +1,7 @@
 # Making pictures for the game
 
+**Audit 2026-12-29:** the method and the allowance stand (plan on about 200 runs a day; what we add to the game doesn't change it). `pictures.json` has 557 records. New since: eight lane events and their backdrops, a title picture, and Part 2's 19 scenes (`images/after/`) and 13 faces (`images/people/after/`). Lesson from the Citadel picture, redrawn because nobody could tell what was in it: name one clear subject, keep it large, and lay the real ship over it with `ship_at.py` instead of asking the model for a small dark ship.
+
 **Audit 2026-12-27:** the method stands. The day's allowance is about 200 runs (not a measured ceiling); count runs and stop before asking for more. Picture kinds now include the guide's screenshots (taken from the game, not made by the model; `tools/guide/shots.sh`).
 
 **Audit 2026-12-24 (night):** pictures now also cover bar rooms by kind of place (hall, city, den, cellar, farm, transit, garden, watch room, cafe); same recipe and tool.
