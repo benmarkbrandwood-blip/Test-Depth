@@ -1,7 +1,7 @@
 # Audit: jobs between systems, and whether piracy pays, 2026-12-28
 
 **Librarian type:** audit
-**Status:** findings and recommendations. Nothing here is built.
+**Status:** findings; the recommendations were built the same day (`plan-g61-piracy-and-lane-jobs.md`).
 
 ## Jobs between systems
 
@@ -39,7 +39,9 @@ The bot hunts less well than a person and never lifts morale in a bar, so its lo
 
 1. **No boarding party after a stalk.** When a stalked ship is caught (`Hunt.surface`), nobody is picked to go across by default. After a duel, the security officer and one other are (`Bar.muster`). A player who doesn't notice boards alone. In a test with more ships to rob, 12 of 16 captains died in fights; with the usual two along, none did.
 2. **A promise not kept.** The letter says that destroying a ship earns 300 cr. That is paid only in a duel. Destroying a stalked ship pays nothing and lowers morale.
-3. **The letter doesn't cover the warship.** Three boardings close together in one system bring a warship (`area_warship`), even when every one was lawful.
+3. ~~The letter doesn't cover the warship.~~ **This was wrong, and is corrected here.** Robbing a stalked ship was never counted toward the warship at all: `Scanner.note_piracy` counted only `boarded` and `looted`, which boarding jobs give, not `prey_boarded`. So the real fault was the other way round: a pirate with no letter could rob one area for ever, which is what G50 was built to stop.
+
+**Bot results above are too low.** The bot used here never dealt with crew troubles, so morale stayed at the bottom, the ship was neglected and it was lost. See `audit-balance-2026-12-28.md` for the repaired bot. The table of chances does not depend on the bot.
 
 ## Recommended, in this order
 

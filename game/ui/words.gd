@@ -7,6 +7,7 @@ const Chord = preload("res://core/chord.gd")
 const Matters = preload("res://core/matters.gd")
 const Choir = preload("res://core/choir.gd")
 const Routes = preload("res://core/routes.gd")
+const Orders = preload("res://core/orders.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Pods = preload("res://core/pods.gd")
@@ -328,6 +329,8 @@ static func action(game, a: Dictionary) -> String:
 			return data.dossier.ways[a.way].label % data.dossier.leaders[Dossier.here(game)].name + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
 		"embed":
 			return "Rest here for %d days" % a.days
+		"take_order":
+			return "Take the order: the %s" % Orders.entry(game, a.order).ship
 		"take_career":
 			return "Take up %s" % game.data.rules.career.names[a.career]
 		"report_warrant":
@@ -464,6 +467,15 @@ static func option_text(game, option: Dictionary) -> String:
 static func profile(game, job_id: String) -> String:
 	var p: Dictionary = Storylets.profile(game, job_id)
 	return "About %d day%s' travel and %d cr of fuel." % [p.days, "" if p.days == 1 else "s", p.fuel]
+
+
+# How a job on offer differs from its usual self this time; "" for the usual (core/jobs.gd, turn_of).
+static func turn(data, offer: Dictionary) -> String:
+	return data.flavour.turns.get(offer.get("turn", ""), "")
+
+
+static func _order(data, id: String) -> Dictionary:
+	return data.orders.orders.filter(func(o): return o.id == id)[0]
 
 
 # What can go wrong with a job and what it costs, taken from the job's own record; "" when there is nothing to lose but time.
@@ -926,6 +938,17 @@ static func _plain(data, e: Dictionary) -> String:
 			return "\n\n".join(said)
 		"file_note":
 			return "%s\n\nYou add it to the file on %s." % [data.dossier.facts[e.leader][e.way], data.dossier.leaders[e.leader].name]
+		"order_taken":
+			var wanted := _order(data, e.order)
+			return data.orders.texts.taken % [wanted.ship, port(data, wanted.between[0]), port(data, wanted.between[1])]
+		"order_contact":
+			return data.orders.texts.contact % _order(data, e.order).ship
+		"order_done":
+			return data.orders.texts.done % [_order(data, e.order).ship, e.amount]
+		"order_wasted":
+			return data.orders.texts.wasted % _order(data, e.order).ship
+		"order_lapsed":
+			return data.orders.texts.lapsed % _order(data, e.order).ship
 		"trace_taken":
 			return "You take the job of following the %s." % ship(data, e.trace)
 		"ship_sighted":

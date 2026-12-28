@@ -2459,7 +2459,7 @@
   "to_port": "slipway",
   "type": "smuggling",
   "about": "The yard at Slipway can't get parts through the blockade. Bring some in without being seen, and the owner will pay very well.",
-  "days_allowed": 6,
+  "days_allowed": 8,
   "pay": 1700,
   "crates": 4,
   "decision": {
@@ -4488,5 +4488,557 @@
     "brokers": -1
    }
   }
+ },
+ {
+  "id": "j219",
+  "from_port": "citadel",
+  "to_port": "haven",
+  "type": "passage",
+  "about": "A retired clerk from the Citadel archive wants to go and live in Haven. She has three trunks with her, and she'd like you to be the only person who knows about them.",
+  "days_allowed": 13,
+  "pay": 3300,
+  "crates": 0,
+  "decision": {
+   "situation": "You're a day out from Haven when the archivist opens one of her trunks to show you. It's thirty years of records that the Concord says never existed. She's planning to give them to the Speaker. Somebody from the Consortium is waiting on the dock, with a warrant for the trunks.",
+   "options": [
+    {
+     "text": "Walk her past them, and act as if nothing's wrong",
+     "pay": 4000,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Wait two days, until they've given up and gone",
+     "pay": 3300,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Hand over the trunks, and deliver only her",
+     "pay": 2300,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j220",
+  "from_port": "brinehall",
+  "to_port": "crossing",
+  "type": "courier",
+  "about": "The hatch-keeper at Brinehall has a case for a doctor at Crossing. It has something alive in it, and it has to be sung to twice a day.",
+  "days_allowed": 12,
+  "pay": 3000,
+  "crates": 1,
+  "decision": {
+   "situation": "It's a sort of eel, and it's taken a liking to your ship's cook. At Crossing the doctor is waiting, and so is a collector with a large bag and a larger purse.",
+   "options": [
+    {
+     "text": "Give the doctor the case",
+     "pay": 3000,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Get the two of them bidding against each other",
+     "pay": 3750,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {},
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day, and teach the doctor the song",
+     "pay": 3000,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j221",
+  "from_port": "harrow",
+  "to_port": "bulwark",
+  "type": "relief",
+  "about": "The farmers at Harrow have put together a grain shipment for the families at Bulwark. It isn't for the army, they say, and would you please make sure the army knows that.",
+  "days_allowed": 13,
+  "pay": 3400,
+  "crates": 8,
+  "decision": {
+   "situation": "The quartermaster at Bulwark meets you at the lock. He's very polite. He says that everything landing here belongs to the garrison, and that the families will certainly get their share in due course.",
+   "options": [
+    {
+     "text": "Stand in front of the crates until the families come",
+     "pay": 3400,
+     "roll_needed": 3,
+     "fail_cost": 200,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Let the quartermaster have it",
+     "pay": 3400,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1,
+      "guild": -1
+     },
+     "standing_fail": {},
+     "morale": -1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Give him a third of it, to look the other way",
+     "pay": 3050,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j222",
+  "from_port": "gaslight",
+  "to_port": "crossing",
+  "type": "passage",
+  "about": "A dance band from Gaslight has a booking at Crossing. There are seven of them, they've got a great many drums, and they rehearse.",
+  "days_allowed": 14,
+  "pay": 3600,
+  "crates": 2,
+  "decision": {
+   "situation": "The band's been wonderful company, and nobody aboard has slept. Now they tell you there isn't exactly a booking. There's a hall, and a crowd, and a manager who'd rather see some money first.",
+   "options": [
+    {
+     "text": "Take your fee out of the door money, and hope for a good night",
+     "pay": 4400,
+     "roll_needed": 4,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask to be paid now, and wish them luck",
+     "pay": 3600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Lend them the hall deposit, and stay for the show",
+     "pay": 3950,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 2,
+     "extra_days": 1,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j223",
+  "from_port": "slag",
+  "to_port": "kilnholm",
+  "type": "salvage",
+  "about": "The clans at Slag have dug up part of an old drive that nobody can identify. The foundry at Kilnholm will pay to look at it. Keep it cold, and don't stand behind it.",
+  "days_allowed": 10,
+  "pay": 2500,
+  "crates": 6,
+  "decision": {
+   "situation": "It started ticking yesterday. The foundry says that's either very good or very bad, and would you mind telling them which.",
+   "options": [
+    {
+     "text": "Open it up, and find out",
+     "pay": 3100,
+     "roll_needed": 3,
+     "fail_cost": 350,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave it alone, and deliver it ticking",
+     "pay": 2500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Drop it overnight on an empty moon, and deliver what's left",
+     "pay": 1500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j224",
+  "from_port": "cantor",
+  "to_port": "beacon",
+  "type": "courier",
+  "about": "The Choir at Cantor has a letter for the magistrate at Beacon. It took them eleven years to agree on the wording, so they'd like it to get there.",
+  "days_allowed": 19,
+  "pay": 4900,
+  "crates": 0,
+  "decision": {
+   "situation": "The magistrate reads the letter standing up, and then asks you to sit down. It asks for a pardon for somebody who's been dead for sixty years. The magistrate would like to know what the Choir are really asking.",
+   "options": [
+    {
+     "text": "Say that you think they just want it put right",
+     "pay": 4900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Offer to carry an answer back in your own words, and guess at it",
+     "pay": 5900,
+     "roll_needed": 4,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {
+      "choir": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Stay a day, while the magistrate finds the old file",
+     "pay": 4900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "choir": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 1,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j225",
+  "from_port": "respite",
+  "to_port": "greenreach",
+  "type": "passage",
+  "about": "Eleven children from Respite are going to spend a season on the farms at Greenreach. Most of them have never been outdoors. A teacher is coming with them, for what that's worth.",
+  "days_allowed": 10,
+  "pay": 2400,
+  "crates": 0,
+  "decision": {
+   "situation": "Greenreach is ahead, and all eleven of them are at the window. They've never seen so much of one colour. The teacher takes you aside. Two of the children aren't on the list, and the dock officer will count.",
+   "options": [
+    {
+     "text": "Count them yourself, out loud, and get it wrong",
+     "pay": 2400,
+     "roll_needed": 2,
+     "fail_cost": 150,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {
+      "guild": -1
+     },
+     "morale": 2,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Tell the dock officer the truth, and pay for two more permits",
+     "pay": 2150,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "guild": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Leave the two of them aboard, and take them home",
+     "pay": 2400,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {},
+     "standing_fail": {},
+     "morale": -2,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j226",
+  "from_port": "umbra",
+  "to_port": "haven",
+  "type": "favour",
+  "about": "The Listener at Umbra wants to hear what Haven sounds like. She can't leave the mine, so she'd like you to make a recording and see that it gets to her cousin. She's lent you the equipment.",
+  "days_allowed": 14,
+  "pay": 3600,
+  "crates": 0,
+  "decision": {
+   "situation": "You've got the whole market on the recording: the bell, the shouting, a dog, somebody proposing marriage. You've also got two traders talking quietly about a shipment that isn't on anybody's books.",
+   "options": [
+    {
+     "text": "Give the cousin the recording, dog and all",
+     "pay": 3600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Sell a copy of the traders to the Brokers first",
+     "pay": 4500,
+     "roll_needed": 3,
+     "fail_cost": 250,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Cut the traders out, and tell them that you have",
+     "pay": 3900,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j227",
+  "from_port": "kettle",
+  "to_port": "kilnholm",
+  "type": "witness",
+  "about": "An engineer from the hidden yard at Kettle wants to go home to Kilnholm. He signed a paper that says he can't. He'll pay well for a ship that doesn't ask about the paper.",
+  "days_allowed": 12,
+  "pay": 3150,
+  "crates": 0,
+  "decision": {
+   "situation": "Your engineer has been very quiet for a day. Now he says there's a fault in the frames they're welding at Kettle, and nobody there would listen. A yard officer has called ahead to Kilnholm to have him sent back.",
+   "options": [
+    {
+     "text": "Get him to the foundry before the officer finds him",
+     "pay": 3850,
+     "roll_needed": 3,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "haldmark": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Take him to the officer, and make them listen to him",
+     "pay": 3150,
+     "roll_needed": 4,
+     "fail_cost": 0,
+     "standing_pass": {
+      "haldmark": 1,
+      "union": 1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 1,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": true
+    },
+    {
+     "text": "Land him quietly, and take the long way round",
+     "pay": 3150,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 2,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j228",
+  "from_port": "beacon",
+  "to_port": "bulwark",
+  "type": "cargo",
+  "days_allowed": 10,
+  "pay": 2350,
+  "crates": 8
+ },
+ {
+  "id": "j229",
+  "from_port": "brinehall",
+  "to_port": "beacon",
+  "type": "cargo",
+  "days_allowed": 11,
+  "pay": 2700,
+  "crates": 7
+ },
+ {
+  "id": "j230",
+  "from_port": "crossing",
+  "to_port": "tollhouse",
+  "type": "cargo",
+  "days_allowed": 14,
+  "pay": 3700,
+  "crates": 6
  }
 ]

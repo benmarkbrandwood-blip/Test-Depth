@@ -33,6 +33,7 @@ const World = preload("world.gd")
 const Moons = preload("moons.gd")
 const Chord = preload("chord.gd")
 const Scanner = preload("scanner.gd")
+const Orders = preload("orders.gd")
 const Matters = preload("matters.gd")
 const Gifts = preload("gifts.gd")
 const Choir = preload("choir.gd")
@@ -458,6 +459,8 @@ func _moves() -> Array:
 	for kind in Career.KINDS:
 		if Career.can_take(self, kind):
 			out.append({"type": "take_career", "career": kind})
+	for o in Orders.offered(self):
+		out.append({"type": "take_order", "order": o.id})
 	if Tracking.can_report(self):
 		out.append({"type": "report_trace"})
 	if Tracking.can_tell_command(self):
@@ -679,6 +682,8 @@ func apply(action: Dictionary) -> String:
 			why = Dossier.watch(self, action.get("way"))
 		"embed":
 			why = Career.embed(self, action.get("days"))
+		"take_order":
+			why = Orders.take(self, action.get("order"))
 		"take_career":
 			why = Career.take(self, action.get("career"))
 		"report_warrant":
@@ -765,6 +770,7 @@ func apply(action: Dictionary) -> String:
 	Jobs.expire(self)
 	Bounty.expire(self)
 	Tracking.expire(self)
+	Orders.expire(self)
 	if voyage.is_empty():            # collectors and the crew's patience wait for port
 		Ship.missed_treats(self)
 		Money.overdue(self)

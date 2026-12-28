@@ -4,9 +4,9 @@
  "skill": {"names": ["untried", "blooded", "seasoned", "veteran"], "top_hp": 12, "merc_hp": 8, "merc_most": 2, "edge": 2, "master": 3},
  "turns": 12,
  "styles": {
-  "guard": {"name": "Guard", "text": "blade and heavy shield; steadier when holding still", "move": 2, "reach": 1, "beats": "runner"},
-  "runner": {"name": "Runner", "text": "two short blades; covers ground", "move": 3, "reach": 1, "beats": "pole"},
-  "pole": {"name": "Pole", "text": "a long haft that strikes two squares off", "move": 2, "reach": 2, "beats": "guard"}
+  "guard": {"name": "Guard", "text": "a blade and a heavy shield; stronger when standing still", "move": 2, "reach": 1, "beats": "runner"},
+  "runner": {"name": "Runner", "text": "two short blades, and quick on their feet", "move": 3, "reach": 1, "beats": "pole"},
+  "pole": {"name": "Pole", "text": "a long pole that can hit someone two squares away", "move": 2, "reach": 2, "beats": "guard"}
  },
  "crew": {
   "captain": {"style": "guard", "hp": 10},

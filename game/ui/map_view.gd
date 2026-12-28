@@ -8,6 +8,7 @@ const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Moons = preload("res://core/moons.gd")
+const Orders = preload("res://core/orders.gd")
 const Chord = preload("res://core/chord.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
@@ -50,6 +51,9 @@ static func wanted(game) -> Array:
 		else:
 			for p in (t.stops if game.trace.seen < 0 else [t.stops[game.trace.seen]]):
 				out.append({"port": p, "text": "ship?", "colour": WORK})
+	if not Orders.held(game).is_empty():
+		for p in Orders.held(game).between:
+			out.append({"port": p, "text": "prize order", "colour": WORK})
 	for id in data.dossier.leaders:
 		if Dossier.open(game, id):
 			out.append({"port": data.dossier.leaders[id].port, "text": "watch", "colour": WORK})

@@ -189,7 +189,7 @@
  ],
  "lure": "The pay is far better than a job like this deserves, and the client already knows how much you can carry.",
  "texts": {
-  "rich_warning": "There is talk on the dock about a ship with a full strongbox. Your crew are proud of you, and drink too freely in front of strangers. Careful who you carry for, and keep your hold close.",
+  "rich_warning": "People on the dock are talking about a ship with a full strongbox. Your crew are proud of you, and they've been saying so in bars. Be careful who you work for.",
   "thief": "Someone who had heard too much in the bar has been in the strongbox: %d cr gone while the crew were out at the stalls.",
   "lure_sprung": "The client at the other end is not there. Instead, a ship is waiting on the lane, and its crew come aboard before the lines are made fast. They knew what you carried, because your crew told them."
  },
@@ -251,5 +251,12 @@
    "The dock crew are very young, and very correct, and they salute your cook.",
    "\"It isn't much,\" says the quartermaster, \"but it's what we've got, and it's all there. See that it stays all there.\""
   ]
+ },
+ "turns": {
+  "hurry": "They're in more of a hurry than usual, and they'll pay for it.",
+  "slack": "There's no great rush this time, so it pays a little less.",
+  "harder": "People say it's harder than it used to be. The pay has gone up to match.",
+  "easier": "Things have been quiet there lately, so it should be easier than usual. It pays a little less.",
+  "generous": "They're paying more than usual this time. Nobody else wanted it."
  }
 }

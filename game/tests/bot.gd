@@ -3,6 +3,7 @@
 # Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
 extends "res://tests/run.gd"
 
+const Storylets = preload("res://core/storylets.gd")
 const Peril = preload("res://core/peril.gd")
 const Troubles = preload("res://core/troubles.gd")
 const Dossier = preload("res://core/dossier.gd")
@@ -21,6 +22,10 @@ var preset := "normal"    # the difficulty, set through the game as a player's c
 var duel_turns := 0       # turns of the jump duel played, over all games
 var quiet := false          # no director (no new faults): to see what the faults cost
 var repays := false     # repay=1: when cash covers a debt, go to where it can be paid
+var tend := true          # tend=0: crew troubles are left to fester, as the bot played before 2026-12-28
+var along := true         # along=0: a career bot never takes an ordinary job that lies on its way
+var greedy := false       # greedy=1: jobs by listed pay alone, and always the first choice, as the bot played before 2026-12-28
+var scans := 2            # scans=N: how often the pirate scans on each trip
 var nosend := false      # nosend=1: never sends anyone to trouble aboard, to see what it costs
 var single := false      # single=1: only one job at a time (the old way), to compare
 var nocareer := false    # nocareer=1: Command's offer is never taken (the freelance player)
@@ -52,6 +57,16 @@ func _init() -> void:
 				for w in data.bounty.warrants:
 					w.pay = w.pay * int(kv[1]) / 100
 			"escape": data.bounty.escape = int(kv[1])
+			"tend": tend = kv[1] == "1"
+			"along": along = kv[1] == "1"
+			"greedy": greedy = kv[1] == "1"
+			"scans": scans = int(kv[1])
+			"tune":               # tune=peril.warp.step:2 changes one number in any data table for this run
+				var way: PackedStringArray = kv[1].split(":")[0].split(".")
+				var into: Variant = data.get(way[0])
+				for i in range(1, way.size() - 1):
+					into = into[way[i]]
+				into[way[-1]] = int(kv[1].split(":")[1])
 			"backing":        # Command's advance for the unlawful trades and relics
 				for line in ["kidnap", "assassin", "relics"]:
 					data.rules.career.advance[line] = {"normal": int(kv[1]), "hard": int(kv[1])}
@@ -263,13 +278,21 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return choose_decision(game, legal, pick)
 	if style == "random":
 		return vary(game, legal[pick.between("events", 0, legal.size() - 1)], pick)
+	if tend:
+		var eased: Dictionary = tend_crew(game, legal)
+		if not eased.is_empty():
+			return eased
 	if not game.voyage.is_empty():
+		if style == "pirate":
+			for type in ["stalk", "scan"]:
+				if has(legal, type) and (type != "scan" or (game.voyage.get("scans", 0) < scans and game.cash > 200)):
+					return first_of(legal, type)
 		return wait_to_arrival(game)
 	if game.at != "":
 		return at_station(game, legal)
 	if not duo.is_empty():          # the first line of work is the career; every few days the other kind is worked
 		style = duo[(game.day() / duo_days) % duo.size()]
-	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics"}.get(duo[0] if not duo.is_empty() else style, "trade")     # Command's offer, taken at once
+	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics", "pirate": "marque"}.get(duo[0] if not duo.is_empty() else style, "trade")     # Command's offer, taken at once
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
@@ -302,7 +325,73 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"assassin": return contract_move(game, legal, "mark")
 		"relic": return relic_run(game, legal)
 		"mixed": return mixed_move(game, legal, pick)
+		"pirate": return pirate_move(game, legal, pick)
 		_: return job_run(game, legal, pick)
+
+
+# A quarrel or a trouble the crew have brought up is dealt with once a day, as the Crew tab prompts a player to.
+func tend_crew(game, legal: Array) -> Dictionary:
+	if has(legal, "bring_together"):
+		return first_of(legal, "bring_together")
+	for a in legal:
+		if a.type == "talk" and a.how == "gentle":
+			return a
+	return {}
+
+
+# On the way to the nearest of these places. A job in hand is delivered first; an ordinary job that ends on the way is taken along;
+# with nowhere to go, ordinary work fills the time.
+func head_for(game, legal: Array, goal: Array) -> Dictionary:
+	goal = goal.filter(func(p): return p != game.port)
+	if not along:
+		var plain: Dictionary = toward(game, legal, goal)
+		return plain if not plain.is_empty() else {"type": "wait", "watches": 4}
+	if not game.job.is_empty():
+		return job_run(game, legal, seen_pick)
+	if goal.is_empty():
+		return job_run(game, legal, seen_pick)
+	var best: Array = []
+	var least := 1 << 30
+	for p in goal:
+		var path: Array = Routes.plan(game, p)
+		var days := 0
+		var at: String = game.port
+		for stop in path:
+			days += data.days_between(at, stop)
+			at = stop
+		if not path.is_empty() and days < least:
+			least = days
+			best = path
+	var offers: Array = legal.filter(func(a): return a.type == "accept" and data.jobs[a.job].to_port in best and Jobs.plain(data.jobs[a.job]))
+	if not offers.is_empty():
+		offers.sort_custom(func(a, b): return data.jobs[a.job].pay > data.jobs[b.job].pay)
+		return offers[0]
+	var hop: Dictionary = toward(game, legal, goal)
+	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+
+
+# The privateer: Command's prize orders first, ordinary work in the lands the letter covers, watching the lanes on every trip.
+func pirate_move(game, legal: Array, pick) -> Dictionary:
+	if has(legal, "take_order"):
+		var open: Array = legal.filter(func(a): return a.type == "take_order")
+		open.sort_custom(func(a, b): return _order_days(game, a.order) < _order_days(game, b.order))
+		return open[0]
+	for a in legal:
+		if a.type == "bar_repair" and game.cash >= 600:
+			return a
+	var sale: Dictionary = sell_all(game, legal)
+	if not sale.is_empty():
+		return sale
+	if game.matters.has("order"):
+		var ends: Array = data.orders.orders.filter(func(o): return o.id == game.matters.order.id)[0].between
+		return head_for(game, legal, [ends[1] if game.port == ends[0] else ends[0]] if game.port in ends else ends)
+	if not data.systems[data.system_of(game.port)].sovereign in data.scanner.marque_sovereigns:
+		return head_for(game, legal, data.ports.keys().filter(func(p): return data.systems[data.system_of(p)].sovereign in data.scanner.marque_sovereigns))
+	return job_run(game, legal, pick)
+
+
+func _order_days(game, id: String) -> int:
+	return data.orders.orders.filter(func(o): return o.id == id)[0].between.map(func(p): return route_days(game, p)).min()
 
 
 # Takes what it has learned is worth most; what it does not know, in the order laid out.
@@ -363,8 +452,7 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):       # the sharks are far off: go back once a debt can be cleared, with the fare to spare
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
-	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
-	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, legal, goal)
 
 
 # The bounty hunter: take the warrant on offer, ask after them where they were talked of, fight, take them back.
@@ -394,8 +482,7 @@ func bounty_move(game, legal: Array) -> Dictionary:
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
-	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
-	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, legal, goal)
 
 
 # The unlawful trades: a contract on offer, the trail, the fight, the fee. Hires a mercenary when it needs one.
@@ -422,8 +509,7 @@ func contract_move(game, legal: Array, which: String) -> Dictionary:
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
-	var hop: Dictionary = toward(game, mine, goal.filter(func(p): return p != game.port))
-	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, mine, goal)
 
 
 # The relic hunter: dig at the sites Command named, sell where it pays.
@@ -441,8 +527,7 @@ func relic_run(game, legal: Array) -> Dictionary:
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
-	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
-	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, legal, goal)
 
 
 # Whatever can be done about a warrant where the ship is. A strong party goes after anyone with friends.
@@ -485,8 +570,7 @@ func tracker_move(game, legal: Array) -> Dictionary:
 	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
-	var hop: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
-	return hop if not hop.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, legal, goal)
 
 
 # Ordinary jobs, with whatever warrant can be served on the way.
@@ -538,6 +622,13 @@ func _strike_score(game, me: Dictionary, cell: Array) -> int:
 func hunt_move(game, legal: Array, pick) -> Dictionary:
 	if style == "random":
 		return legal[pick.between("events", 0, legal.size() - 1)]
+	if game.hunt.has("prey"):          # come up behind it, never in front: the crew and the hold are wanted whole
+		var behind: Array = legal.filter(func(a): return a.type == "surface" and Hunt.outlook(game, a.cell) == "disable")
+		if not behind.is_empty():
+			return behind[0]
+		var at: Array = Hunt.estimate(game)
+		var off: Array = [at[0] - game.hunt.you[0], at[1] - game.hunt.you[1]]
+		return {"type": "creep", "way": Duel.DIRS.find([signi(off[0]), 0] if absi(off[0]) >= absi(off[1]) and off[0] != 0 else [0, signi(off[1]) if off[1] != 0 else 1])}
 	if Hunt.quiet(game):      # creep toward where it should be; listen when close; one sweep if the fix is old
 		var guess: Array = Hunt.estimate(game)
 		var dx: int = guess[0] - game.hunt.you[0]
@@ -556,7 +647,12 @@ func duel_move(game, legal: Array, pick) -> Dictionary:
 	if style == "random":
 		return legal[pick.between("events", 0, legal.size() - 1)]
 	if has(legal, "board_hunter"):
-		return first_of(legal, "leave_hunter")
+		if not game.duel.has("prey"):
+			return first_of(legal, "leave_hunter")
+		for a in legal:
+			if a.type == "bring" and Bar.party(game).size() < Bar.limit(game) and not a.who in Bar.party(game):
+				return a
+		return first_of(legal, "board_hunter")
 	var jumps: Array = legal.filter(func(a): return a.type == "jump")
 	var good: Array = jumps.filter(func(a): return Duel.outlook(game, a.cell).values().any(func(k): return k in ["destroy", "disable"]))
 	var pool: Array = good if not good.is_empty() else jumps
@@ -583,7 +679,47 @@ func choose_decision(game, legal: Array, pick) -> Dictionary:
 	var n: int = legal.size()
 	if style == "random":
 		return legal[pick.between("events", 0, n - 1)]
-	return legal[0]          # the plain, lawful first choice
+	if greedy or not has(legal, "decide") or game.job.is_empty() or not data.jobs[game.job.id].has("decision"):
+		return legal[0]          # the first choice, whatever its odds: how the bot played before 2026-12-28
+	var options: Array = Storylets.options(game, game.job.id)
+	var best: Dictionary = legal[0]
+	var top := -1000000.0
+	for a in legal:
+		if a.type == "decide":
+			var worth: float = option_worth(game, options[a.option], game.job.scale)
+			if worth > top:
+				top = worth
+				best = a
+	return best
+
+
+# What a choice brings on average, as a careful player would judge it from the odds and sums shown.
+func option_worth(game, option: Dictionary, scale: int) -> float:
+	var chance: float = 1.0 if option.roll_needed <= 0 else (7 - option.roll_needed) / 6.0
+	var pay: float = Jobs.scaled(option.pay, scale)
+	return chance * pay + (1.0 - chance) * ((pay if option.get("paid_on_fail", false) else 0.0) - option.fail_cost) - option.get("up_front_cost", 0) - option.extra_days * Jobs._day_cost(game, game.port) + option.get("morale", 0) * 60
+
+
+# What a job on the board leaves over for each day it takes: its pay on average, less fuel, wages and docking on the way.
+func job_rate(game, offer: Dictionary) -> float:
+	var entry: Dictionary = data.jobs[offer.id]
+	var pay: float = offer.pay
+	if entry.has("decision"):
+		var most := -1000000.0
+		for option in entry.decision.options:
+			most = maxf(most, option_worth(game, option, offer.scale))
+		pay = most
+	elif entry.has("deck") or entry.has("boarding"):
+		pay *= 0.75
+	var days := 0
+	var cost := 0
+	var at: String = game.port
+	for stop in Routes.plan(game, entry.to_port):
+		var leg: int = data.days_between(at, stop)
+		days += leg
+		cost += leg * Jobs._day_cost(game, at) + Money.mooring(game, stop)
+		at = stop
+	return (pay - cost) / maxf(1.0, days)
 
 
 func at_station(game, legal: Array) -> Dictionary:
@@ -611,6 +747,9 @@ func keep_house(game, legal: Array) -> Dictionary:
 		for a in legal:
 			if a.type == "travel" and a.to == data.rules.repair_port and game.port != data.rules.repair_port and game.cash >= 400:
 				return a
+		var yard: Dictionary = toward(game, legal, [data.rules.repair_port]) if game.port != data.rules.repair_port and game.cash >= 1000 else {}
+		if not yard.is_empty():
+			return yard
 		for a in legal:
 			if a.type == "patch":
 				return a
@@ -684,6 +823,15 @@ func trade(game, legal: Array, pick) -> Dictionary:
 	return job_run(game, legal, pick)          # no trade worth the trip: work
 
 
+func route_days(game, to: String) -> int:
+	var days := 0
+	var at: String = game.port
+	for stop in Routes.plan(game, to):
+		days += data.days_between(at, stop)
+		at = stop
+	return days
+
+
 func job_run(game, legal: Array, pick) -> Dictionary:
 	if not game.job.is_empty() and not single and Jobs.held(game).size() < data.rules.jobs_held:
 		var more: Array = legal.filter(func(a): return a.type == "accept")      # the game lists only those that fit the hold and the time
@@ -697,20 +845,22 @@ func job_run(game, legal: Array, pick) -> Dictionary:
 			return {"type": "wait", "watches": 4}       # nothing left to do here; the arrival should have settled it
 		if has(legal, "travel"):
 			var to: String = entry.to_port
-			for a in legal:
-				if a.type == "travel" and a.to == to:
-					return a
-			var trips: Array = legal.filter(func(a): return a.type == "travel")      # no direct leg: the lane head first
-			var heads: Array = trips.filter(func(a): return data.linked(a.to, to))
-			return (heads if not heads.is_empty() else trips)[pick.between("events", 0, (heads if not heads.is_empty() else trips).size() - 1)]
+			var hop: Dictionary = toward(game, legal, [to])
+			if not hop.is_empty():
+				return hop
+			var trips: Array = legal.filter(func(a): return a.type == "travel")
+			return trips[pick.between("events", 0, trips.size() - 1)]
 		return {"type": "wait", "watches": 4}
 	var offers: Array = legal.filter(func(a): return a.type == "accept")
 	if not offers.is_empty():
 		var best: Dictionary = offers[0]
-		var best_rate := -1.0
+		var best_rate := -1000000.0
+		var on_board := {}
+		for offer in Jobs.offers(game):
+			on_board[offer.id] = offer
 		for a in offers:
 			var e: Dictionary = data.jobs[a.job]
-			var rate: float = float(e.pay) / maxf(1.0, float(data.days_between(e.from_port, e.to_port)))
+			var rate: float = float(e.pay) / maxf(1.0, float(route_days(game, e.to_port))) if greedy else job_rate(game, on_board[a.job])
 			if rate > best_rate:
 				best_rate = rate
 				best = a

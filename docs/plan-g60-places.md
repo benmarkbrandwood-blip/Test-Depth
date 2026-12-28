@@ -1,5 +1,7 @@
 # Plan G60: what places are like, and which jobs go your way
 
+Who is in charge of each place is also listed, with every other name in the game, in `names.md` (run `tools/names/list.py` after changing one).
+
 *2026-12-28. Asked for by the operator during the language work (G59).*
 
 ## 1. Which jobs are in your direction

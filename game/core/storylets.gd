@@ -12,6 +12,12 @@ const Routes = preload("routes.gd")
 static func options(game, job_id: String) -> Array:
 	var entry: Dictionary = game.data.jobs[job_id]
 	var out: Array = entry.decision.options.duplicate()
+	var edge: int = game.job.get("edge", 0) if game.job.get("id", "") == job_id else 0
+	if edge != 0:                 # harder or easier than usual this time (Jobs.turn_of)
+		for i in out.size():
+			if out[i].roll_needed > 0:
+				out[i] = out[i].duplicate()
+				out[i]["roll_needed"] = clampi(out[i].roll_needed + edge, 2, 6)
 	for template in game.data.storylets.crew_options.get(entry.type, []):
 		var option: Dictionary = template.duplicate(true)
 		option["pay"] = entry.pay * option.pay_percent / 100

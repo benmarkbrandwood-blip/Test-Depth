@@ -26,7 +26,7 @@ static func band(game) -> String:
 
 
 static func start(game, entry: Dictionary, late: int) -> void:
-	game.deciding = {"late": late, "deck": 1, "good": entry.deck.good, "bad": entry.deck.bad, "studied": 0}
+	game.deciding = {"late": late, "deck": 1, "good": entry.deck.good, "bad": maxi(1, entry.deck.bad + game.job.get("edge", 0)), "studied": 0}
 	game.events.append({"kind": "decision", "job": entry.id})
 
 
@@ -78,7 +78,7 @@ static func study(game) -> String:
 	game.lay_up(1)
 	Money.pay(game, Jobs._day_cost(game, game.port))
 	d.bad -= 1
-	d.late = maxi(0, game.day() + d.studied - game.job.day - game.data.jobs[game.job.id].days_allowed)      # the day spent is not yet gone, but it is counted against the deadline
+	d.late = maxi(0, game.day() + d.studied - game.job.day - Jobs.allowed(game, game.job))      # the day spent is not yet gone, but it is counted against the deadline
 	game.events.append({"kind": "deck_studied"})
 	_check(game)
 	return ""

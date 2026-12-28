@@ -47,6 +47,34 @@ static func refusal(game, offer: Dictionary) -> String:
 	return ""
 
 
+# The days a job in hand allows: as agreed when it was taken (a job from an older save has only the listed number).
+static func allowed(game, job: Dictionary) -> int:
+	return job.get("days", game.data.jobs[job.id].days_allowed)
+
+
+# How this job differs from its usual self this time (rules.job_turns): a hurry, a harder case, an easier one, better pay. Chosen by
+# the game, the job and the week, so another game, or the same job later, is not the same. {} for the usual.
+static func turn_of(game, entry: Dictionary) -> Dictionary:
+	var cfg: Dictionary = game.data.rules.job_turns
+	if cfg.on != 1:
+		return {}
+	var chancy: bool = entry.has("deck") or entry.get("decision", {}).get("options", []).any(func(o): return o.roll_needed > 0)
+	var week: int = game.taken.get(entry.id, 0) + game.day() / cfg.days
+	var roll: int = Rng._fnv1a("%d:turn:%s:%d" % [game.game_seed, entry.id, week]) % 100
+	var kind: String = "easy" if game.difficulty.pay > 100 else ("hard" if game.difficulty.pay < 100 else "normal")
+	for turn in cfg.kinds:
+		roll -= turn.percent[kind]
+		if roll < 0:
+			if turn.get("chancy", false) and not chancy or turn.get("days", 0) < 0 and entry.days_allowed - _listed_days(game, entry) < 3:
+				return {}
+			return turn
+	return {}
+
+
+static func _listed_days(game, entry: Dictionary) -> int:
+	return _days(game, entry.from_port, entry.to_port, {})
+
+
 # The jobs in hand, the first taken first. `game.job` is the first; the rest wait in game.matters.jobs.
 static func held(game) -> Array:
 	return [] if game.job.is_empty() else [game.job] + game.matters.get("jobs", [])
@@ -82,7 +110,7 @@ static func _days(game, from: String, to: String, memo: Dictionary) -> int:
 
 # Can the jobs in hand and this one all be delivered by their last days, going to their places in some order from here?
 static func fits(game, offer: Dictionary) -> bool:
-	var stops: Array = held(game).map(func(j): return {"to": game.data.jobs[j.id].to_port, "due": j.day + game.data.jobs[j.id].days_allowed})
+	var stops: Array = held(game).map(func(j): return {"to": game.data.jobs[j.id].to_port, "due": j.day + allowed(game, j)})
 	stops.append({"to": offer.to_port, "due": game.day() + offer.days_allowed})
 	return _order_ok(game, game.port, game.day(), stops, {})
 
@@ -129,7 +157,11 @@ static func candidates(game) -> Array:
 		var low: int = data.rules.low_standing_pay_percent if game.standing[data.ports[entry.from_port].faction] < 0 or game.notoriety[data.ports[entry.from_port].faction] >= data.rules.notoriety_wary else 100
 		var memory: int = client_percent(game, entry.from_port)
 		var lured: bool = lure(game, entry)
-		offer.scale = percent * low * game.difficulty.pay / 100 * memory / 100      # exact at 100
+		var turn: Dictionary = turn_of(game, entry)
+		offer.turn = turn.get("id", "")
+		offer.edge = turn.get("edge", 0)
+		offer.days_allowed = entry.days_allowed + turn.get("days", 0)
+		offer.scale = percent * low * game.difficulty.pay / 100 * memory / 100 * turn.get("pay", 100) / 100      # exact at 100
 		offer.client = "warm" if memory > 100 else ("cold" if memory < 100 else "")
 		offer.pay = scaled(entry.pay, offer.scale * (game.data.rules.lure_pay_percent if lured else 100) / 100)
 		offer.lure = lured
@@ -199,7 +231,9 @@ static func _closed(game, place: String) -> bool:
 static func accept(game, id: Variant) -> String:
 	for offer in offers(game):
 		if offer.id == id:
-			var taken_job := {"id": offer.id, "day": game.day(), "pay": offer.pay, "scale": offer.scale}
+			var taken_job := {"id": offer.id, "day": game.day(), "pay": offer.pay, "scale": offer.scale, "days": offer.days_allowed}
+			if offer.edge != 0:
+				taken_job["edge"] = offer.edge
 			if offer.get("lure", false):
 				taken_job["lure"] = 1
 			if game.job.is_empty():
@@ -303,7 +337,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 # The last day on which the job in hand can still be delivered.
 static func last_day(game, job := {}) -> int:
 	var of: Dictionary = job if not job.is_empty() else game.job
-	return of.day + game.data.jobs[of.id].days_allowed + game.data.rules.job_grace_days
+	return of.day + allowed(game, of) + game.data.rules.job_grace_days
 
 
 static func forfeit_cost(data, id: String) -> int:
@@ -392,7 +426,7 @@ static func arrive(game) -> void:
 	_deliver_more(game, to)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
-		var late: int = maxi(0, game.day() - game.job.day - entry.days_allowed)
+		var late: int = maxi(0, game.day() - game.job.day - allowed(game, game.job))
 		if game.job.has("lure"):         # the trap: the client never existed, and the ship is boarded as it docks
 			game.job = {}
 			game.events.append({"kind": "lure_sprung"})
@@ -430,7 +464,7 @@ static func _deliver_more(game, to: String) -> void:
 		if entry.to_port != to:
 			continue
 		more.erase(job)
-		_pay(game, job.pay, maxi(0, game.day() - job.day - entry.days_allowed), job.id)
+		_pay(game, job.pay, maxi(0, game.day() - job.day - allowed(game, job)), job.id)
 		game.delivered[entry.from_port] = game.delivered.get(entry.from_port, 0) + 1
 		if game.delivered[entry.from_port] % 2 == 0:
 			game.change_standing({game.data.ports[entry.from_port].faction: 1})

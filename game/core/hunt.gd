@@ -11,6 +11,9 @@ const Troubles = preload("troubles.gd")
 const Tracking = preload("tracking.gd")
 const Scanner = preload("scanner.gd")
 const Money = preload("money.gd")
+const Bar = preload("bar.gd")
+const Career = preload("career.gd")
+const Orders = preload("orders.gd")
 
 
 # Listening (docs/plan-g26-tracking.md): the same hunt, but the aim is to stay close and unheard until enough is taken down.
@@ -39,7 +42,11 @@ static func stalk(game) -> String:
 	if not Scanner.can_stalk(game):
 		return "there's nothing to stalk"
 	var c: Dictionary = Scanner.contact(game)
+	var named: bool = game.voyage.has("contact_named")
 	Scanner._clear(game)
+	game.voyage.erase("named")
+	if named:
+		game.voyage["named"] = 1
 	if c.kind == "distress":
 		return Scanner.answer(game)
 	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
@@ -56,6 +63,7 @@ static func prey(game) -> bool:
 
 static func _lose_prey(game) -> void:
 	game.hunt = {}
+	game.voyage.erase("named")
 	game.events.append({"kind": "contact_lost"})
 
 
@@ -241,6 +249,11 @@ static func surface(game, cell: Variant) -> String:
 		if prey(game):
 			game.events.append({"kind": "prey_destroyed", "ship": game.hunt.prey})
 			game.change_morale(-1)
+			if Scanner.lawful(game):          # the letter pays for it all the same
+				var pay: int = game.data.scanner.marque_bounty
+				game.cash += pay - Career.repay(game, pay)
+				game.events.append({"kind": "marque_bounty", "amount": pay})
+			Orders.destroyed(game)
 		else:
 			game.events.append({"kind": "duel_destroyed"})
 			game.change_morale(1)
@@ -250,6 +263,7 @@ static func surface(game, cell: Variant) -> String:
 		game.duel = {"turn": 0, "you": to, "face": face, "it": game.hunt.it, "its_face": game.hunt.heading, "heading": game.hunt.heading, "dist": 0, "crippled": 1}
 		if prey(game):
 			game.duel["prey"] = game.hunt.prey
+			Bar.muster(game)                  # somebody goes across with the Captain, unless told otherwise
 		game.events.append({"kind": "duel_crippled"})
 		game.hunt = {}
 		return ""

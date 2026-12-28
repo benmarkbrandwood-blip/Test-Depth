@@ -1,0 +1,162 @@
+{
+ "days": 22,
+ "gap": 4,
+ "again": 45,
+ "turn_days": 6,
+ "find_percent": 60,
+ "orders": [
+  {
+   "id": "polite_fiction",
+   "ship": "Polite Fiction",
+   "kind": "courier",
+   "between": [
+    "tollhouse",
+    "kilnholm"
+   ],
+   "pay": 1500,
+   "why": "it carries the Concord's bribes to the border, in a very good briefcase"
+  },
+  {
+   "id": "second_helping",
+   "ship": "Second Helping",
+   "kind": "freighter",
+   "between": [
+    "tollhouse",
+    "tally"
+   ],
+   "pay": 1200,
+   "why": "it feeds a Concord garrison that Command would like to see go home hungry"
+  },
+  {
+   "id": "fine_print",
+   "ship": "Fine Print",
+   "kind": "courier",
+   "between": [
+    "tally",
+    "pennant"
+   ],
+   "pay": 1300,
+   "why": "it has the Concord's shipping plans aboard, and a clerk who can't stop talking about them"
+  },
+  {
+   "id": "gate_money",
+   "ship": "Gate Money",
+   "kind": "freighter",
+   "between": [
+    "tollhouse",
+    "pennant"
+   ],
+   "pay": 1300,
+   "why": "it takes the week's tolls to the capital, and the crew have started spending them"
+  },
+  {
+   "id": "state_visit",
+   "ship": "State Visit",
+   "kind": "liner",
+   "between": [
+    "tollhouse",
+    "citadel"
+   ],
+   "pay": 1800,
+   "why": "three Concord ministers are aboard, travelling as a family of florists"
+  },
+  {
+   "id": "cedar_queen",
+   "ship": "Cedar Queen",
+   "kind": "liner",
+   "between": [
+    "citadel",
+    "rime"
+   ],
+   "pay": 1600,
+   "why": "it's carrying officers on leave, and Command wants a few days of their conversation"
+  },
+  {
+   "id": "red_ledger",
+   "ship": "Red Ledger",
+   "kind": "freighter",
+   "between": [
+    "citadel",
+    "oxide"
+   ],
+   "pay": 1300,
+   "why": "it carries metal for warships that haven't been built yet, and Command would like to keep it that way"
+  },
+  {
+   "id": "odd_socks",
+   "ship": "Odd Socks",
+   "kind": "tug",
+   "between": [
+    "citadel",
+    "tinker"
+   ],
+   "pay": 1200,
+   "why": "it's towing something under a sheet, and nobody at Tinker will say what"
+  },
+  {
+   "id": "cold_comfort",
+   "ship": "Cold Comfort",
+   "kind": "tanker",
+   "between": [
+    "rime",
+    "farside"
+   ],
+   "pay": 1300,
+   "why": "it's the only fuel the Concord's far pickets will see this month"
+  },
+  {
+   "id": "good_manners",
+   "ship": "Good Manners",
+   "kind": "courier",
+   "between": [
+    "crossing",
+    "envoy"
+   ],
+   "pay": 1500,
+   "why": "it carries letters between two governments that say they aren't speaking"
+  },
+  {
+   "id": "open_secret",
+   "ship": "Open Secret",
+   "kind": "courier",
+   "between": [
+    "crossing",
+    "quad"
+   ],
+   "pay": 1300,
+   "why": "a scholar aboard has worked out Haldmark's codes, and keeps telling people"
+  },
+  {
+   "id": "fair_exchange",
+   "ship": "Fair Exchange",
+   "kind": "freighter",
+   "between": [
+    "haven",
+    "crossing"
+   ],
+   "pay": 1700,
+   "why": "it's taking weapon parts to the Reaches, marked as musical instruments"
+  },
+  {
+   "id": "both_sides",
+   "ship": "Both Sides",
+   "kind": "freighter",
+   "between": [
+    "envoy",
+    "quad"
+   ],
+   "pay": 1300,
+   "why": "it sells to everyone in the war, and Command has seen the receipts"
+  }
+ ],
+ "texts": {
+  "head": "Command's prize orders",
+  "offer": "The %s, %s, because %s. It travels between %s and %s. Board it by day %d and Command will pay you %d cr, on top of whatever you find.",
+  "held": "Command wants the %s, %s. It travels between %s and %s. Make that trip, use the scanner in the Signals Room, and go after it when it shows up. If it gets away, you can try again. You have until day %d, and it's worth %d cr.",
+  "taken": "You accept the order. The %s, somewhere between %s and %s. Command wishes you good hunting, in a tone that suggests a form has been filled in.",
+  "contact": "There it is. The scope gives you a name as well as a shape: it's the %s, the ship on your order. It hasn't seen you.",
+  "done": "The %s is yours, and everyone aboard her is alive and complaining. You signal Command, and %d cr arrives before you've finished your tea.",
+  "wasted": "The %s is gone, and so is whatever Command wanted from it. The order's closed, and nobody thanks you.",
+  "lapsed": "The %s has finished its run and gone home. Command's order has lapsed."
+ }
+}

@@ -11,6 +11,7 @@ const Money = preload("money.gd")
 const Faults = preload("faults.gd")
 const Upgrades = preload("upgrades.gd")
 const Losses = preload("losses.gd")
+const Orders = preload("orders.gd")
 
 
 static func roll(game, salt: String) -> int:
@@ -32,7 +33,7 @@ static func contact(game) -> Dictionary:
 
 
 static func _clear(game) -> void:
-	for key in ["contact_kind", "contact_until", "contact_bearing", "picket"]:
+	for key in ["contact_kind", "contact_until", "contact_bearing", "contact_named", "picket"]:
 		game.voyage.erase(key)
 
 
@@ -49,13 +50,16 @@ static func fringe(game) -> bool:
 # What a boarded ship yields, by kind. Takes piracy on a merchant as a deed against the lane's owner; a raider is bounty.
 static func prize(game, prey: String) -> Dictionary:
 	var cfg: Dictionary = game.data.scanner.prizes.get(prey, {})
+	var special: bool = lawful(game) and game.data.scanner.marque.prizes.has(prey)       # with the letter, some ships are worth taking whole
+	if special:
+		cfg = game.data.scanner.marque.prizes[prey]
 	var out := {"ship": prey, "cash": 0, "goods": {}, "ransom": 0}
 	if prey == "raider" and hunting(game):
 		game.job["got"] = 1
 		out["hunt"] = 1
 	if cfg.is_empty():
 		return out
-	var more: int = game.data.scanner.marque_percent if lawful(game) else 100
+	var more: int = game.data.scanner.marque_percent if lawful(game) and not special else 100
 	if cfg.has("crates"):
 		var goods: Array = game.data.goods.keys().filter(func(g): return game.data.goods[g].legal == "legal")
 		goods.sort()
@@ -74,6 +78,7 @@ static func prize(game, prey: String) -> Dictionary:
 		game.change_morale(cfg.morale)
 	if not cfg.has("bounty") and not lawful(game):      # a merchant robbed is a deed against whoever holds the lane, unless Command's letter covers it
 		game.change_standing({game.data.ports[game.voyage.to].faction: -1}, true)
+		out["deed"] = 1
 	return out
 
 
@@ -113,7 +118,13 @@ static func result(game) -> void:
 		game.voyage["picket"] = 1
 		game.events.append({"kind": "scan_picket"})
 		return
-	if not blockaded(game) and roll(game, "ship") <= cfg.ship_chance:
+	if Orders.on_leg(game) and roll(game, "named") <= game.data.orders.find_percent:       # the ship on Command's order
+		_contact(game, Orders.held(game).kind)
+		game.voyage["contact_named"] = 1
+		game.events.append({"kind": "order_contact", "order": Orders.held(game).id})
+		return
+	var letter: bool = lawful(game)
+	if not blockaded(game) and roll(game, "ship") <= (cfg.marque.ship_chance if letter else cfg.ship_chance):
 		var kinds: Array = []
 		var total := 0
 		for k in cfg.kinds:
@@ -129,15 +140,19 @@ static func result(game) -> void:
 			if pick < run:
 				kind = pair[0]
 				break
-		if roll(game, "lost") <= cfg.lost_at_once - (game.data.rules.deep_scanner_lost if Upgrades.has(game, "deep_scanner") else 0):
+		if roll(game, "lost") <= (cfg.marque.lost_at_once if letter else cfg.lost_at_once) - (game.data.rules.deep_scanner_lost if Upgrades.has(game, "deep_scanner") else 0):
 			game.events.append({"kind": "scan_faint", "ship": kind.id})
 			return
-		game.voyage["contact_kind"] = kind.id
-		game.voyage["contact_until"] = game.watch + cfg.stalk_window
-		game.voyage["contact_bearing"] = roll(game, "bearing") * 36 / 10
+		_contact(game, kind.id)
 		game.events.append({"kind": "scan_contact", "ship": kind.id})
 		return
 	game.events.append({"kind": "scan_empty"})
+
+
+static func _contact(game, kind: String) -> void:
+	game.voyage["contact_kind"] = kind
+	game.voyage["contact_until"] = game.watch + game.data.scanner.stalk_window
+	game.voyage["contact_bearing"] = roll(game, "bearing") * 36 / 10
 
 
 # A call for help on the open band: usually from people who need it and are grateful, sometimes bait for a raider.
@@ -225,7 +240,7 @@ static func patrol(game) -> bool:
 	return true
 
 
-# Boardings and lootings in a system are counted; the count falls by one every `forget_days` of quiet.
+# Boardings, lootings and ships robbed without a letter to cover it are counted by system; the count falls by one every `forget_days` of quiet.
 static func piracy(game, system: String) -> int:
 	var e: Dictionary = game.matters.get("piracy", {}).get(system, {})
 	if e.is_empty():
@@ -242,7 +257,7 @@ static func area_warship(game) -> bool:
 static func note_piracy(game) -> void:
 	var acts := 0
 	for e in game.events:
-		if e.kind in ["boarded", "looted"]:
+		if e.kind in ["boarded", "looted"] or e.kind == "prey_boarded" and e.has("deed"):
 			acts = 1
 	if acts == 0:
 		return

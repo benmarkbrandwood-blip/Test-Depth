@@ -8,6 +8,7 @@ const Gifts = preload("gifts.gd")
 const Money = preload("money.gd")
 const Career = preload("career.gd")
 const Scanner = preload("scanner.gd")
+const Orders = preload("orders.gd")
 const Fight = preload("fight.gd")
 const Bar = preload("bar.gd")
 const Faults = preload("faults.gd")
@@ -216,7 +217,7 @@ static func board(game) -> String:
 	if won and prey != "":
 		game.duel = {}
 		game.voyage.erase("prey")
-		game.events.append(_prey_event(game, prey))
+		_prey_taken(game, prey)
 		return ""
 	if won:
 		game.cash += rules.loot - Career.repay(game, rules.loot)
@@ -246,7 +247,7 @@ static func after(game, e: Dictionary) -> void:
 		var prey: String = game.voyage.get("prey", "")
 		game.voyage.erase("prey")
 		if e.result == "won" and prey != "":
-			game.events.append(_prey_event(game, prey))
+			_prey_taken(game, prey)
 		elif e.result == "won":
 			game.cash += game.data.rules.duel.loot - Career.repay(game, game.data.rules.duel.loot)
 			game.events.append({"kind": "duel_boarded", "won": true, "amount": game.data.rules.duel.loot})
@@ -269,6 +270,11 @@ static func _prey_event(game, prey: String) -> Dictionary:
 	var got: Dictionary = Scanner.prize(game, prey)
 	got["kind"] = "prey_boarded"
 	return got
+
+
+static func _prey_taken(game, prey: String) -> void:
+	game.events.append(_prey_event(game, prey))
+	Orders.taken(game)
 
 
 # Declining the fight costs what losing it costs.

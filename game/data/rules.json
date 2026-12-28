@@ -408,5 +408,62 @@
   "distress": 3,
   "raider": 3,
   "courier": 2
+ },
+ "job_turns": {
+  "on": 1,
+  "days": 8,
+  "kinds": [
+   {
+    "id": "hurry",
+    "percent": {
+     "easy": 8,
+     "normal": 12,
+     "hard": 17
+    },
+    "days": -1,
+    "pay": 115
+   },
+   {
+    "id": "slack",
+    "percent": {
+     "easy": 14,
+     "normal": 10,
+     "hard": 6
+    },
+    "days": 2,
+    "pay": 94
+   },
+   {
+    "id": "harder",
+    "percent": {
+     "easy": 8,
+     "normal": 12,
+     "hard": 17
+    },
+    "chancy": true,
+    "edge": 1,
+    "pay": 118
+   },
+   {
+    "id": "easier",
+    "percent": {
+     "easy": 14,
+     "normal": 10,
+     "hard": 6
+    },
+    "chancy": true,
+    "edge": -1,
+    "pay": 92
+   },
+   {
+    "id": "generous",
+    "percent": {
+     "easy": 7,
+     "normal": 6,
+     "hard": 5
+    },
+    "pay": 120
+   }
+  ]
  }
 }

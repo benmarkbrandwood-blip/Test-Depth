@@ -60,6 +60,7 @@ func _init() -> void:
 	load("res://core/career.gd").quick = true         # the older tests play the story without the days of settling in
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
+	data.rules.job_turns.on = 0       # the listed terms of every job; test_turns turns it on
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
 	data.rules.raid_fight = 0
@@ -157,6 +158,9 @@ func _init() -> void:
 		test_ship_voice()
 		test_encyclopedia()
 		test_places()
+		test_prize_orders()
+		test_turns()
+		test_lane_jobs()
 		test_directions()
 		test_lane()
 		test_lanes_closed_and_routes()
@@ -206,9 +210,9 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 194, "194 jobs")
+	check(data.jobs.size() == 206, "206 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 55, "55 jobs with a decision")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 64, "64 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -2284,6 +2288,139 @@ func test_console_without_model() -> void:
 		for w in tip.words:
 			check(Voice.advice(game, Reader.plain("how do I " + w)).get("answer", "") != "", "%s: '%s' finds advice" % [tip.name, w])
 	check(Save.to_text(game) == before, "asking changes nothing")
+
+
+# G61: prize orders, the letter's better scanning, and the faults put right.
+func test_prize_orders() -> void:
+	var Orders = load("res://core/orders.gd")
+	var Scanner = load("res://core/scanner.gd")
+	var game = fresh(5)
+	game.chapter = _closed()
+	game.port = "citadel"
+	check(Orders.offered(game).is_empty() and not game.legal_actions().any(func(a): return a.type == "take_order"), "no orders without the letter")
+	game.career = {"id": "marque", "owed": 0, "day": 0}
+	var open: Array = Orders.offered(game)
+	check(open.size() == 2 and game.legal_actions().has({"type": "take_order", "order": open[0].id}), "two orders to choose from")
+	check(game.apply({"type": "take_order", "order": "nonsense"}) != "", "and no others")
+	check(game.apply({"type": "take_order", "order": open[0].id}) == "" and Orders.held(game).ship == open[0].ship and Orders.offered(game).is_empty(), "one at a time")
+	check(load("res://ui/map_view.gd").wanted(game).any(func(m): return m.port in open[0].between and m.text == "prize order"), "the Map shows where")
+	var text: String = Save.to_text(game)
+	var back = Save.from_text(text, data).game
+	check(back != null and Orders.held(back).id == open[0].id and Save.to_text(back) == text, "an order is saved")
+	# on its stretch the ship is found, usually within a trip or two
+	var ends: Array = open[0].between
+	var found := 0
+	for n in 40:
+		game.voyage = {"from": ends[0], "to": ends[1], "left": n * 7, "arrive": game.watch + 12}
+		for s in 3:
+			Scanner.result(game)
+			if game.voyage.has("contact_named"):
+				found += 1
+				break
+	check(found >= 30, "looked for on its own stretch it is nearly always found: %d of 40" % found)
+	game.voyage = {"from": ends[0], "to": ends[1], "left": 0, "arrive": game.watch + 12, "contact_kind": open[0].kind, "contact_until": game.watch + 2, "contact_bearing": 0, "contact_named": 1}
+	game.events = []
+	check(Hunt.stalk(game) == "" and game.hunt.prey == open[0].kind and game.voyage.has("named"), "and can be stalked")
+	var lost = Save.from_text(Save.to_text(game), data).game
+	Hunt.break_off(lost)
+	check(not lost.voyage.has("named") and not Orders.held(lost).is_empty(), "if it slips away the order stands")
+	# caught from behind: somebody goes across too, and Command pays
+	game.hunt.merge({"you": [0, 0], "it": [1, 0], "heading": [1, 0], "seen": [1, 0], "way": [1, 0]}, true)
+	var caught := false
+	for n in 60:
+		var trial = Save.from_text(Save.to_text(game), data).game
+		trial.hunt.it = [1, 0]
+		trial.game_seed += n
+		trial.rng.setup(n + 1)
+		for cell in Hunt.targets(trial):
+			if Hunt.outlook(trial, cell) == "disable":
+				Hunt.surface(trial, cell)
+				break
+		if trial.duel.is_empty():
+			continue
+		caught = true
+		check(Bar.party(trial).size() == mini(2, Bar.limit(trial)), "the usual two are ready to go across")
+		var cash: int = trial.cash
+		trial.events = []
+		Duel._prey_taken(trial, open[0].kind)
+		check(trial.cash >= cash + Orders.pay(trial, open[0]) and trial.events.any(func(e): return e.kind == "order_done") and not trial.matters.has("order"), "the order is paid at once")
+		check(Orders.offered(trial).is_empty(), "with a few days before the next")
+		trial.events = [trial.events.filter(func(e): return e.kind == "prey_boarded")[0]]
+		Scanner.note_piracy(trial)
+		check(trial.matters.get("piracy", {}).is_empty(), "a lawful prize does not bring a warship")
+		for e in ["order_taken", "order_contact", "order_wasted", "order_lapsed", "order_done"]:
+			check(Words.event(data, {"kind": e, "order": open[0].id, "amount": 5}, 1).contains(open[0].ship), "%s is told" % e)
+		break
+	check(caught, "the ship can be caught")
+	game.watch += (data.orders.days + 1) * 4
+	Orders.expire(game)
+	check(Orders.held(game).is_empty() and game.events.any(func(e): return e.kind == "order_lapsed"), "an order lapses")
+	# robbing without the letter is counted, and a lawful kill is paid
+	var rogue = _long_leg(5)
+	rogue.events = [{"kind": "prey_boarded"}.merged(Scanner.prize(rogue, "courier"))]
+	Scanner.note_piracy(rogue)
+	check(rogue.matters.get("piracy", {}).values().any(func(e): return e.n == 1), "a ship robbed with no letter counts toward the warship")
+	var plain := 0
+	var letter := 0
+	for n in 400:
+		for kind in ["", "marque"]:
+			var g = fresh(5)
+			g.chapter = _closed()
+			g.career = {} if kind == "" else {"id": kind, "owed": 0, "day": 0}
+			g.voyage = {"from": "citadel", "to": "rime", "left": n, "arrive": g.watch + 16}
+			Scanner.result(g)
+			if g.voyage.has("contact_kind"):
+				if kind == "":
+					plain += 1
+				else:
+					letter += 1
+	check(letter > plain * 2, "with the letter, far more ships are found in the lands it covers: %d against %d" % [letter, plain])
+
+
+# G61: the same job is not always quite the same.
+func test_turns() -> void:
+	data.rules.job_turns.on = 1
+	var seen := {}
+	for s in 60:
+		var game = fresh(s)
+		for offer in Jobs.candidates(game):
+			var turn: String = offer.get("turn", "")
+			seen[turn] = seen.get(turn, 0) + 1
+			var listed: Dictionary = data.jobs[offer.id]
+			check(Words.turn(data, offer) != "" or turn == "", "%s is told" % turn)
+			if turn == "hurry":
+				check(offer.days_allowed == listed.days_allowed - 1 and offer.days_allowed - data.days_between(listed.from_port, listed.to_port) >= 2, "a hurry still leaves time to spare")
+				if Jobs.refusal(game, offer) == "":
+					Jobs.accept(game, offer.id)
+					check(Jobs.last_day(game) == game.day() + offer.days_allowed + data.rules.job_grace_days, "the days agreed are the days that count")
+					break
+	check(seen.get("", 0) > seen.values().reduce(func(a, b): return a + b) / 2, "most jobs are their usual selves: %s" % seen)
+	check(["hurry", "slack", "harder", "easier", "generous"].all(func(k): return seen.has(k)), "and every sort of change turns up")
+	data.rules.job_turns.on = 0
+	var held = fresh(3)
+	held.job = {"id": "j08", "day": 0, "pay": 100, "scale": 10000, "edge": 1}
+	check(load("res://core/storylets.gd").options(held, "j08")[0].roll_needed == data.jobs.j08.decision.options[0].roll_needed + 1 and data.jobs.j08.decision.options[0].roll_needed == 3, "a harder job needs a better roll, and the listed job is untouched")
+	held.job = {"id": "j08", "day": 0, "pay": 100, "scale": 10000}
+	check(Jobs.last_day(held) == data.jobs.j08.days_allowed + data.rules.job_grace_days, "a job from an older save keeps its listed days")
+
+
+func test_lane_jobs() -> void:
+	var far := 0
+	for job in data.jobs.values():
+		if data.system_of(job.from_port) == data.system_of(job.to_port):
+			continue
+		var game = fresh()
+		game.chapter = _closed()
+		var path: Array = Routes.plan(game, job.to_port, job.from_port)
+		var days := 0
+		var at: String = job.from_port
+		for stop in path:
+			days += data.days_between(at, stop)
+			at = stop
+		check(not path.is_empty() and job.days_allowed >= days + 2, "%s can be delivered in time: %d days, %d allowed" % [job.id, days, job.days_allowed])
+		if path.size() >= 3 or job.has("decision"):
+			far += 1
+	check(far >= 12, "work that goes further than one lane, some of it with a choice: %d" % far)
 
 
 # G60: every place is described, the trade part follows the prices, and the ship can tell it.

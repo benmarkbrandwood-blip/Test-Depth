@@ -6,6 +6,7 @@ const Words = preload("words.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
+const Orders = preload("res://core/orders.gd")
 const Places = preload("res://core/places.gd")
 const Pace = preload("pace.gd")
 const Reel = preload("res://core/reel.gd")
@@ -690,6 +691,8 @@ static func _signals(ui, page: Node) -> void:
 	_text(page, "Scans on this trip: %d of %d. A scan takes %d watches, costs %d cr in power and rations, and wears out the equipment. Most of them find nothing. You don't have to scan at all." % [game.voyage.get("scans", 0), game.data.scanner.max_scans, game.data.scanner.cost, game.data.scanner.cost_cr])
 	if Faults.has_effect(game, "scanner_out"):
 		_text(page, "The scanner is burned out. A shipyard can mend it, and so can a good mechanic in a bar.")
+	if Orders.on_leg(game):
+		_text(page, "This is where the %s travels, so there's a good chance of finding it." % Orders.held(game).ship, true)
 	var row := _row(page)
 	if Scanner.can_scan(game):
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
@@ -836,7 +839,7 @@ static func _career(ui, page: Node) -> void:
 			if kind == "assassin":
 				terms.append("needs a mercenary aboard")
 			if kind == "marque":
-				terms.append("With Haldmark's letter, you can legally attack ships of the Arc Concord and the Meridian Reaches. Boarding one pays a third more, destroying one earns you %d cr, and nobody will hold it against you. It doesn't cover anyone else's ships" % ui.data.scanner.marque_bounty)
+				terms.append("With Haldmark's letter, you can legally attack ships of the Arc Concord and the Meridian Reaches. You'll find more of them on the scanner there, and they're worth more to you. Command will also give you prize orders: a named ship, where to find it, and good money for boarding it. Destroying a ship earns you %d cr, and nobody will hold any of it against you. It doesn't cover anyone else's ships" % ui.data.scanner.marque_bounty)
 			if kind == "freelance":
 				_text(page, "Freelance: you get no money from Command, and you've no loan to repay. You can still do any of this work, once you can afford the pod for it.")
 			elif not terms.is_empty():
@@ -848,6 +851,36 @@ static func _career(ui, page: Node) -> void:
 		for kind in group[1]:
 			if Career.can_take(game, kind):
 				_chip(ui, row, Words.action(game, {"type": "take_career", "career": kind}), {"type": "take_career", "career": kind})
+
+
+# Command's prize orders, for a Captain with the letter of marque (core/orders.gd).
+static func _orders(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	_order_held(ui, page)
+	var open: Array = Orders.offered(game)
+	if open.is_empty():
+		return
+	_text(page, data.orders.texts.head, true).name = "PrizeOrders"
+	for o in open:
+		_text(page, data.orders.texts.offer % [o.ship, _ship_kind(data, o.kind), o.why, Words.port(data, o.between[0]), Words.port(data, o.between[1]), game.day() + data.orders.days, Orders.pay(game, o)])
+		_chip(ui, _row(page), Words.action(game, {"type": "take_order", "order": o.id}), {"type": "take_order", "order": o.id})
+
+
+static func _order_held(ui, page: Node) -> void:
+	var game = ui.game
+	var data = ui.data
+	var o: Dictionary = Orders.held(game)
+	if o.is_empty():
+		return
+	_text(page, data.orders.texts.head, true)
+	_text(page, data.orders.texts.held % [o.ship, _ship_kind(data, o.kind), Words.port(data, o.between[0]), Words.port(data, o.between[1]), Orders.last_day(game), Orders.pay(game, o)]).name = "OrderHeld"
+	for p in o.between:
+		_on_map(ui, _row(page), p, "Show %s on map" % Words.port(data, p))
+
+
+static func _ship_kind(data, id: String) -> String:
+	return data.scanner.kinds.filter(func(k): return k.id == id)[0].label
 
 
 static func _port(ui, page: Node) -> void:
@@ -904,6 +937,7 @@ static func _port(ui, page: Node) -> void:
 	_moons(ui, page)
 	_embed(ui, page)
 	_career(ui, page)
+	_orders(ui, page)
 	_case_pointer(ui, page)
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
@@ -940,6 +974,9 @@ static func _port(ui, page: Node) -> void:
 		_text(page, Words.brief(game, offer.id))
 		_text(page, "%s %d days allowed.%s Pays %s." % [Words.profile(game, offer.id), offer.days_allowed,
 			" %d crates." % offer.crates if offer.crates > 1 else (" 1 crate." if offer.crates == 1 else ""), _job_pay(offer, offer.pay)]).name = "Profile"
+		var turn: String = Words.turn(data, offer)
+		if turn != "":
+			_text(page, turn).name = "Turn"
 		var risk: String = Words.risk(game, offer.id)
 		if risk != "":
 			_text(page, risk).name = "Risk"
@@ -1109,6 +1146,7 @@ static func _jobs(ui, page: Node) -> void:
 	var data = ui.data
 	_file(ui, page)
 	_plot(ui, page)
+	_order_held(ui, page)
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
@@ -1201,7 +1239,7 @@ static func _dock_picture(ui, page: Node) -> void:
 # When the job in hand falls due, and when it is lost.
 static func due_text(game, job := {}) -> String:
 	var of: Dictionary = job if not job.is_empty() else game.job
-	var due: int = of.day + game.data.jobs[of.id].days_allowed
+	var due: int = of.day + Jobs.allowed(game, of)
 	var left: int = Jobs.last_day(game, of) - game.day()
 	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
 	return "Due by day %d. You'll be paid less for each day you're late; %s." % [due, lost]

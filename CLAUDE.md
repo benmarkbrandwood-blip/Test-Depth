@@ -38,6 +38,8 @@ Tests: `game/tests/run.sh` (headless, Godot 4.8 in `~/Applications/godot-4.8/`, 
 | docs/design-draft-play-structure.md | Session/fail/save/menus, scene engine, deduction ruleset |
 | docs/design-draft-tech-and-budget.md | Engine, audio, rating, writing budget |
 | docs/guide-careers.md | What botany taught; follow it for every later career |
+| docs/names.md | Every named person, ship and Moon, and the rules for new names (spoilers). Made by `tools/names/list.py`: look here before inventing a name, and run the tool after adding one |
+| docs/guide-voices.md | How each people, faction and character talks |
 | docs/Test Depth *.md | v0.1/v0.2 design bible and subsystem docs |
 
 ## 6. Constraints and Engineering Notes

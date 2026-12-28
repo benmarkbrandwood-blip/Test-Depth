@@ -1918,6 +1918,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ui.save_dir)
 	root.add_child(ui)
 	load("res://core/career.gd").quick = true      # a game starts the settings from the player's file; the older tests play the story straight through
+	ui.data.rules.job_turns.on = 0       # the listed terms of every job; test_turns turns it on
 	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
 	ui.data.rules.board_fight = 0
 	ui.data.rules.raid_fight = 0

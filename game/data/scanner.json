@@ -165,5 +165,26 @@
   "percent": 80,
   "warn": "News: ships have been boarded and robbed near %s. The authorities are looking for a ship like yours.",
   "warship": "News: a warship has been sent to hunt down the pirate working near %s. Go in or out of there, and it'll come for you."
+ },
+ "marque": {
+  "ship_chance": 35,
+  "lost_at_once": 15,
+  "prizes": {
+   "freighter": {
+    "crates": [
+     6,
+     10
+    ]
+   },
+   "tanker": {
+    "crates": [
+     6,
+     10
+    ]
+   },
+   "courier": {
+    "cash": 500
+   }
+  }
  }
 }

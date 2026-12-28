@@ -2,7 +2,7 @@
  {
   "id": "cargo",
   "name": "Cargo extension",
-  "text": "A bolt-on hold. Eight more crates, but a slower, bulkier ship: it is harder to Snare another.",
+  "text": "An extra hold, bolted on. It takes eight more crates, but the ship's bigger and slower with it, so it's harder to snare another one.",
   "bays": 1,
   "offered": true,
   "yards": [
@@ -16,7 +16,7 @@
  {
   "id": "brig",
   "name": "Brig",
-  "text": "A cell off the crew's decks, for a prisoner or anyone who must be kept apart.",
+  "text": "A cell, away from the crew's decks, for a prisoner or anyone else who has to be kept apart.",
   "bays": 1,
   "offered": true,
   "yards": [
@@ -42,7 +42,7 @@
  {
   "id": "lab",
   "name": "Laboratory",
-  "text": "A sealed bench for samples and relics. It tests what the ship gathers, for the buyers who pay most.",
+  "text": "A sealed bench for testing samples and relics. The buyers who pay the most won't touch anything that hasn't been tested.",
   "bays": 1,
   "offered": true,
   "yards": [
@@ -56,7 +56,7 @@
  {
   "id": "antenna",
   "name": "Listening rig",
-  "text": "An array that reads a ship's place from its wake, and hears it better.",
+  "text": "An extra set of receivers. It can tell you where a ship has got to from the trail it leaves, and what it's saying once you're close.",
   "bays": 1,
   "offered": true,
   "yards": [
@@ -130,7 +130,7 @@
  {
   "id": "tank",
   "name": "Extended fuel tank",
-  "text": "Strapped to the hull outside the bays, so it takes none. More reactant on board: the long lanes between systems go straight through, with no stop at a depot on the way.",
+  "text": "Strapped to the outside of the hull, so it doesn't take up a bay. With more reactant aboard, you can go straight down the long lanes without stopping at a depot.",
   "bays": 0,
   "offered": true,
   "yards": [

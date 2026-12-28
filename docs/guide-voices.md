@@ -1,6 +1,8 @@
 # Who sounds like what: a voice guide
 
 **Librarian type:** reference
+
+Names already in use, and the rules for new ones: `names.md`.
 **Written:** 2026-12-28, for `plan-g59-language-improvement.md`. Drawn from the Design Bible (§4, §6, §9, §12), `game-primer.md` (§2, §4), `design-factions.md`, the Galaxy paper (§5) and the voice cards in `design-draft-narrative.md` (§8). **Contains plot spoilers.** The manners of speaking for peoples and factions are new here; the characters keep their existing cards.
 
 **How to use it.** Before writing a line, ask: who is this, what do they want from the Captain today, and what would they avoid saying? A voice comes from what someone notices and leaves out, more than from odd words. No spelled-out accents. Nobody stands for their whole people: most lines should sound like a person first and a faction second.

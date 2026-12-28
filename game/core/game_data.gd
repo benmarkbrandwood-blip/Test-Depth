@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -35,6 +35,7 @@ var matters: Dictionary = {}
 var shifts: Dictionary = {}
 var flavour: Dictionary = {}
 var lore: Dictionary = {}
+var orders: Dictionary = {}         # Command's prize orders: see orders.gd
 var places: Dictionary = {}         # what each place and system is like: see places.gd
 var reel: Dictionary = {}
 var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
@@ -89,6 +90,7 @@ func load_from(dir: String) -> bool:
 	flavour = raw.flavour
 	lore = raw.lore
 	places = raw.places
+	orders = raw.orders
 	for id in ports:
 		if not places.places.has(id) or not places.places[id].has_all(["world", "people", "work", "ruler"]):
 			errors.append("places: nothing written about %s" % id)
@@ -252,6 +254,10 @@ func _check() -> void:
 			for good in goods:
 				if not ports[a][table].has(good):
 					errors.append("port %s has no %s price for %s" % [a, table, good])
+	for o in orders.orders:
+		if not o.has_all(["id", "ship", "kind", "between", "pay", "why"]) or not linked(o.between[0], o.between[1]) or not scanner.prizes.has(o.kind) \
+				or not o.between.any(func(p): return systems[system_of(p)].sovereign in scanner.marque_sovereigns):
+			errors.append("order %s: wrong, or not on a stretch the letter covers" % o.id)
 	for job in jobs.values():
 		for key in ["from_port", "to_port"]:
 			if not ports.has(job[key]):
