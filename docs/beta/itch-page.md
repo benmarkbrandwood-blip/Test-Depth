@@ -22,7 +22,7 @@ Somebody aboard is a spy. You have a crew you don't trust yet, and orders that f
 
 It's a game of text and maps, with buttons, pictures and short film clips. You can play all of it with the mouse.
 
-**Optional: talk to your ship.** If you install [Ollama](https://ollama.com) with the `qwen3:4b-instruct` model, you can also type your orders and chat with the ship. It runs on your own computer, and a graphics card with 8 GB of memory is comfortable. Without it, the buttons do everything.
+**Best with Ollama, but it's optional.** Install [Ollama](https://ollama.com) and download the `qwen3:4b-instruct` model, and you can also type your orders and chat with the ship. The model runs on your own computer, and a graphics card with 8 GB of memory is comfortable. Without it, the buttons do everything.
 
 **It's private.** Nothing is sent over the internet, and the game collects nothing about you.
 
