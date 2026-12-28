@@ -116,16 +116,13 @@ static func _period(game, id: String) -> int:
 	return day / game.data.rules.job_renew_days
 
 
-# A line from the client, chosen the same way.
+# What the job is, in plain words (written for the job, if it is more than a plain delivery), then a touch of colour chosen the same way.
 static func brief(game, id: String) -> String:
 	var lines: Array = game.data.flavour.briefs.get(game.data.jobs[id].type, [])
 	var line: String = "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
-	var memory: int = Jobs.client_percent(game, game.data.jobs[id].from_port)
 	if game.job.is_empty() and Jobs.lure(game, game.data.jobs[id]):
 		line = game.data.flavour.lure + " " + line
-	if game.job.is_empty() and memory != 100:
-		line = game.data.flavour.client[("warm" if memory > 100 else "cold")] + " " + line
-	return line
+	return (game.data.jobs[id].get("about", "") + " " + line).strip_edges()
 
 
 static func _names(data, ids: Array) -> String:
@@ -459,7 +456,42 @@ static func option_text(game, option: Dictionary) -> String:
 # What a job costs the ship: days, fuel and heat (core/storylets.gd).
 static func profile(game, job_id: String) -> String:
 	var p: Dictionary = Storylets.profile(game, job_id)
-	return "Heat: %s. %s About %d days under and %d cr of fuel." % [p.word, p.note, p.days, p.fuel]
+	return "About %d day%s' travel and %d cr of fuel." % [p.days, "" if p.days == 1 else "s", p.fuel]
+
+
+# What can go wrong with a job and what it costs, taken from the job's own record; "" when there is nothing to lose but time.
+static func risk(game, job_id: String) -> String:
+	var entry: Dictionary = game.data.jobs[job_id]
+	if entry.has("deck"):
+		var names: Array = entry.deck.standing_fail.keys().map(func(f): return faction(f))
+		return "Risk: if it goes wrong you won't be paid, you'll owe %d cr, and your standing with %s will fall." % [entry.deck.fail_cost, " and ".join(names)]
+	if entry.get("hunt", "") != "":
+		return "Risk: raiders fight back, and you won't be paid unless you catch one."
+	if entry.has("boarding"):
+		return "Risk: the other crew may fight back, and people could get hurt."
+	if entry.get("intercept", false):
+		return "Risk: if you miss the drone, you lose the job."
+	var chancy: Array = entry.get("decision", {}).get("options", []).filter(func(o): return o.roll_needed > 0)
+	if chancy.is_empty():
+		return ""
+	var fine: int = chancy.map(func(o): return o.fail_cost).max()
+	var losses: Array = []
+	if chancy.any(func(o): return not o.paid_on_fail):
+		losses.append("lose your pay")
+	if fine > 0:
+		losses.append("be fined %d cr" % fine)
+	if losses.is_empty():
+		losses.append("lose standing with %s" % " and ".join(chancy[0].standing_fail.keys().filter(func(f): return chancy[0].standing_fail[f] < 0).map(func(f): return faction(f))))
+	return "Risk: you'll have a choice to make when you arrive. You can play it safe, or take a chance. If that goes wrong, you could %s." % " and ".join(losses)
+
+
+# How the last job from this place went, told once above its offers (core/jobs.gd, client_percent); "" when nobody remembers.
+static func reputation(game, place: String) -> String:
+	var percent: int = Jobs.client_percent(game, place)
+	if percent == 100:
+		return ""
+	var lines: Array = game.data.flavour.reputation["warm" if percent > 100 else "cold"]
+	return lines[Rng._fnv1a("%s:reputation:%d" % [place, game.day() / game.data.rules.job_renew_days]) % lines.size()].replace("{n}", str(absi(percent - 100)))
 
 
 static func person(data, id: String) -> String:
@@ -578,27 +610,27 @@ static func _plain(data, e: Dictionary) -> String:
 		"borrowed":
 			return "%s lends you %d cr." % [shark(e.shark), e.got]
 		"refinanced":
-			return "%s notices where the money went: %d cr more is owed." % [shark(e.shark), e.extra]
+			return "%s has noticed where the money went, and adds %d cr to what you owe." % [shark(e.shark), e.extra]
 		"repaid":
 			return "%s is repaid %d cr." % [shark(e.shark), e.cost]
 		"rolled_over":
 			return "%s buys your debts: you owe %d cr." % [shark(e.shark), e.owed]
 		"overdue":
-			return "Late payment to %s: you now owe %d cr, and a collector takes %d crates." % [shark(e.shark), e.owed, e.taken]
+			return "You're late paying %s. You now owe %d cr, and a collector has taken %d crates." % [shark(e.shark), e.owed, e.taken]
 		"assassin":
-			return "An assassin finds you. You are wounded, and cannot travel for a while." if e.wounded else "An assassin misses you. The crew are shaken."
+			return "An assassin finds you. You're wounded, and can't travel for a while." if e.wounded else "Someone tries to kill you, and misses. The crew are shaken."
 		"recycler_failed":
 			return "The water recycler has failed."
 		"seized":
-			return "Customs seize your %s and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
+			return "Customs find your %s. They take it all and fine you %d cr." % [", ".join(e.goods.map(func(g): return good(data, g))), e.fine]
 		"treat":
 			return "You give the crew a night on the town."
 		"forfeited":
-			return "The job %s is forfeit: its cargo is taken back, and %s think less of you." % [job(data, e.job, e.get("day", 0) / data.rules.job_renew_days), faction(data.ports[data.jobs[e.job].from_port].faction)]
+			return "You've lost the job \"%s\". Its cargo has been taken back, and your standing with %s falls." % [job(data, e.job, e.get("day", 0) / data.rules.job_renew_days), faction(data.ports[data.jobs[e.job].from_port].faction)]
 		"treat_missed":
-			return "The crew expected a night on the town. Morale falls."
+			return "The crew were expecting a night on the town. Morale falls."
 		"accident":
-			return "A careless crew: an accident."
+			return "The crew are tired and careless, and there's been an accident."
 		"patched":
 			return "The recycler is patched. It will not last."
 		"repaired":
@@ -693,7 +725,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"fight_left":
 			return "%s is out of the door." % fighter(data, e.who).capitalize()
 		"bank_took_ship":
-			return "The day has passed. Quillon Bank has the ship taken from the quay, and the crew sent away with what they stand in. Then the bank's people come for you."
+			return "You didn't pay in time. Quillon Bank takes the ship from its dock and turns the crew out with nothing but the clothes they're wearing. Then the bank's people come for you."
 		"shark_demand":
 			if e.again:
 				return "The lenders' man is back, and not smiling. \"%d cr, and you know it. Pay it down below 20,000 by day %d, or I stop being patient.\"" % [e.owed, e.by]

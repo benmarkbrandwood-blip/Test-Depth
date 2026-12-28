@@ -309,9 +309,9 @@ func _check() -> void:
 				errors.append("job %s: its deck is wrong" % job.id)
 			if job.has("decision") or job.has("boarding"):
 				errors.append("job %s: a deck replaces the decision" % job.id)
-	for kind in kinds:
-		if not storylets.profiles.has(kind) or storylets.profiles[kind].heat < 0 or storylets.profiles[kind].heat >= storylets.heat_words.size():
-			errors.append("storylets: job kind %s has no heat profile" % kind)
+	for job in jobs.values():
+		if job.get("about", "") == "" and (job.type != "cargo" or job.has("decision")):
+			errors.append("job %s says nothing about what it is" % job.id)
 	for kind in storylets.crew_options:
 		if not kinds.has(kind):
 			errors.append("storylets: crew options for %s, which no job has" % kind)

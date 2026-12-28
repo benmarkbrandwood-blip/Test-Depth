@@ -928,16 +928,20 @@ static func _port(ui, page: Node) -> void:
 	if offers.is_empty():
 		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job in hand first.")
 	elif not game.job.is_empty():
-		_text(page, "You have a job in hand. A second can be taken if it fits the hold and everything can still be delivered in time.")
+		_text(page, "You already have a job. You can take another if it fits in the hold and you can still deliver everything on time.")
+	var known: String = Words.reputation(game, game.port)
+	if known != "" and not offers.is_empty():
+		_text(page, known).name = "Reputation"
 	for offer in offers:
 		if commands(data, offer):
 			_text(page, "Command's job", true)
-		var pay: String = "about %d cr, settled by a choice on arrival" % offer.pay if offer.has("decision") or offer.has("deck") else "%d cr" % offer.pay
-		var load: String = "%d crates, " % offer.crates if offer.crates > 0 else ""
-		_text(page, "%s: %d days allowed, %d days' travel, %s%s." % [Words.job_name(game, offer.id), offer.days_allowed,
-			Fuel.days(game, game.port, offer.to_port), load, pay])
+		_text(page, Words.job_name(game, offer.id), true)
 		_text(page, Words.brief(game, offer.id))
-		_text(page, Words.profile(game, offer.id)).name = "Profile"
+		_text(page, "%s %d days allowed.%s Pays %s." % [Words.profile(game, offer.id), offer.days_allowed,
+			" %d crates." % offer.crates if offer.crates > 1 else (" 1 crate." if offer.crates == 1 else ""), _job_pay(offer, offer.pay)]).name = "Profile"
+		var risk: String = Words.risk(game, offer.id)
+		if risk != "":
+			_text(page, risk).name = "Risk"
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
 			_text(page, along, true).name = "RouteHint"
@@ -945,16 +949,16 @@ static func _port(ui, page: Node) -> void:
 		if toward != "":
 			_text(page, toward, true).name = "DirectionHint"
 		if offer.get("hunt", "") != "":
-			_text(page, "Raiders work these lanes. Find one on the scanner, or let it find you, and board it: the bounty is paid on top. Reach the end without one and there is no pay.%s" % (" The scanner is burned out; mend it first, or the raiders will have to find you." if Faults.has_effect(game, "scanner_out") else ""))
+			_text(page, "Look for a raider with the long-range scanner, or wait for one to find you, then board it. There's a bounty on top of the pay.%s" % (" Your scanner is burned out, so mend it first, or you'll have to wait for them to come to you." if Faults.has_effect(game, "scanner_out") else ""))
 		if offer.has("boarding"):
-			_text(page, "Halfway there, the Navigator jumps across the bow of %s, stopping its drive. No guns: the crew go over, and you choose what is done." % offer.boarding.target)
+			_text(page, "Halfway there, your Navigator will jump across the path of %s and stop its drive. There's no shooting: your crew go aboard, and you decide what happens next." % offer.boarding.target)
 		if offer.get("intercept", false):
-			_text(page, "Halfway there the ship goes under to wait for a messenger drone, the mail that travels faster than light. Listen to learn when it drops out, then capture its report. Miss it, and the job is lost.")
+			_text(page, "Halfway there, you'll go into silent running and wait for the drone, which carries mail faster than light. Listen for the moment it drops out of its lane, then capture its report.")
 		if offer.get("faction_job", false):
 			var owner: String = Words.faction(data.ports[offer.from_port].faction)
-			_text(page, "For %s themselves: lose it and they will close their doors to you." % owner)
+			_text(page, "This job is for %s directly. If you let them down, they'll close their doors to you." % owner)
 		if offer.has("lends"):
-			_text(page, "More than the hold takes. Command will fit a %s for it, free, and you may keep it." % data.pods[offer.lends].name.to_lower())
+			_text(page, "This is more than your hold can take, so Command will fit a %s for free. It's yours to keep afterwards." % data.pods[offer.lends].name.to_lower())
 		var choices := _row(page)
 		if refused.has(offer.id):
 			_text(page, "Not now: %s." % refused[offer.id]).name = "Refused_" + offer.id
@@ -1091,6 +1095,13 @@ static func _ship_state(ui, page: Node) -> void:
 		_text(page, line)
 
 
+# A job's pay in words: a choice on arrival changes it, and a deck pays only if it goes well.
+static func _job_pay(entry: Dictionary, pay: int) -> String:
+	if entry.has("deck"):
+		return "%d cr if it goes well" % pay
+	return "about %d cr, depending on what you choose when you arrive" % pay if entry.has("decision") else "%d cr" % pay
+
+
 # The job in hand: where it stands, what comes next, and what is and is not yet earned.
 static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
@@ -1107,9 +1118,11 @@ static func _jobs(ui, page: Node) -> void:
 	_text(page, "%s%s." % [Words.job_name(game, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
 	_text(page, Words.brief(game, game.job.id))
 	_text(page, Words.profile(game, game.job.id))
+	var risk: String = Words.risk(game, game.job.id)
+	if risk != "":
+		_text(page, risk)
 	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
-	var pay: String = "about %d cr, settled by a choice on arrival" % game.job.pay if entry.has("decision") or entry.has("deck") else "%d cr" % game.job.pay
-	_text(page, "Pay: %s. Not yours yet: it is paid when the job is done, and less if late." % pay)
+	_text(page, "Pays %s, once the job is done. If you're late, you'll be paid less." % _job_pay(entry, game.job.pay))
 	_on_map(ui, _row(page), entry.to_port)
 	for job in game.matters.get("jobs", []):
 		var more: Dictionary = data.jobs[job.id]
@@ -1117,7 +1130,7 @@ static func _jobs(ui, page: Node) -> void:
 		_text(page, "%s, %d crates." % [Words.job_name(game, job.id), more.crates]).name = "AlsoInHand"
 		_text(page, Words.brief(game, job.id))
 		_text(page, "Taken on day %d. %s" % [job.day, due_text(game, job)])
-		_text(page, "Pay: %d cr, when it is delivered, and less if late." % job.pay)
+		_text(page, "Pays %d cr on delivery. If you're late, you'll be paid less." % job.pay)
 		_on_map(ui, _row(page), more.to_port)
 	_text(page, "Where things stand", true)
 	var lines: Array = []
@@ -1616,10 +1629,10 @@ static func _case_told(ui, box: Node, end: Dictionary, title: String) -> void:
 		return
 	var who: String = data.crew[end.spy].name
 	if end.outcome in ["impounded", "killed", "fell"]:
-		_text(box, "THE VOYAGE IS OVER", true)
-		_text(box, {"impounded": "Quillon Bank was not paid. The ship is impounded at the quay, and the crew are put ashore with what they stand in.",
-			"fell": "You went down in a fight you could not win, and did not get up. The ship lies at the quay with no Captain.",
-			"killed": "You owed the wrong people for too long. They found you, and the ship lies at the quay with no Captain."}[end.outcome])
+		_text(box, "YOUR JOURNEY IS OVER", true)
+		_text(box, {"impounded": "Quillon Bank was not paid. They've taken the ship, and the crew have been put off it with nothing but the clothes they're wearing.",
+			"fell": "You went down in a fight you couldn't win, and you didn't get up. The ship is still at its dock, without a Captain.",
+			"killed": "You owed money to the wrong people for too long, and they found you. The ship is still at its dock, without a Captain."}[end.outcome])
 		_text(box, "Day %d. %d cr in hand, %d cr owed." % [end.day, end.cash, end.owed])
 		return
 	_text(box, title, true)

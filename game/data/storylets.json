@@ -309,78 +309,6 @@
    }
   ]
  },
- "heat_words": [
-  "cool",
-  "warm",
-  "hot",
-  "very hot"
- ],
- "profiles": {
-  "cargo": {
-   "heat": 0,
-   "note": "Quiet on the lanes."
-  },
-  "favour": {
-   "heat": 0,
-   "note": "Quiet on the lanes."
-  },
-  "relief": {
-   "heat": 0,
-   "note": "Quiet on the lanes, and the crew like it."
-  },
-  "courier": {
-   "heat": 1,
-   "note": "Mostly quiet; someone may watch the case."
-  },
-  "medical": {
-   "heat": 1,
-   "note": "A race against the clock more than against anyone."
-  },
-  "passage": {
-   "heat": 1,
-   "note": "Quiet unless the passengers are looked for."
-  },
-  "salvage": {
-   "heat": 1,
-   "note": "Quiet in, loud while stripping a wreck."
-  },
-  "rescue": {
-   "heat": 2,
-   "note": "Someone may be looking for who you carry."
-  },
-  "witness": {
-   "heat": 2,
-   "note": "Someone does not want this one to arrive."
-  },
-  "espionage": {
-   "heat": 2,
-   "note": "Loud if the copy is noticed."
-  },
-  "smuggling": {
-   "heat": 3,
-   "note": "Patrols and inspections: a dive is likely."
-  },
-  "intercept": {
-   "heat": 3,
-   "note": "Hunting a drone is loud work."
-  },
-  "snare": {
-   "heat": 3,
-   "note": "A snare is loud work, and so is what follows."
-  },
-  "hunt": {
-   "heat": 3,
-   "note": "Hunting a raider draws hunters."
-  },
-  "decrypt": {
-   "heat": 1,
-   "note": "A power draw more than a flare; a bad break alerts the sender."
-  },
-  "shadow": {
-   "heat": 2,
-   "note": "Quiet work on foot, loud if you are seen."
-  }
- },
  "decks": {
   "bands": [
    "slim",
@@ -398,8 +326,8 @@
      "teller": "{name} gives the cipher engine more power: a bad card goes",
      "rauth": "{name} knows the sender's habits: a bad card goes"
     },
-    "win": "The message opens, and the client is pleased.",
-    "lose": "The cipher fights back and the sender is alerted; the client pays nothing.",
+    "win": "You break the code, and the client is delighted.",
+    "lose": "You get the code wrong, and the sender finds out that someone tried to read it. The client won't pay.",
     "pods": {
      "decryption": "The decryption core grinds at the cipher: a bad card goes"
     }
@@ -410,8 +338,8 @@
      "okoye": "{name} watches your back through the crowd: a bad card goes",
      "kovac": "{name} knows every way out of the district: a bad card goes"
     },
-    "win": "You follow to the end, unseen, and bring back what was asked.",
-    "lose": "You are spotted and the trail goes cold; the client pays nothing.",
+    "win": "You follow them all the way without being seen, and bring back what the client wanted to know.",
+    "lose": "You've been spotted. The trail goes cold, and the client won't pay.",
     "pods": {}
    }
   }

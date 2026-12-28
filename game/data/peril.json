@@ -202,7 +202,7 @@
    "harmonics": {
     "name": "Drive harmonics",
     "where": "in the drive",
-    "text": "The drive is ringing in step with the charges. The next one will shake the hole twice as hard.",
+    "text": "The bombs have set the drive vibrating. Until someone steadies it, the next one will hit the hole we're hiding in twice as hard.",
     "hint": "The Navigator reads the drive's note; the Chief Engineer can damp it.",
     "best": [
      "kovac",

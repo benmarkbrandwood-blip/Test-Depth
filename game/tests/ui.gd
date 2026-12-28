@@ -917,7 +917,7 @@ func lender_endings() -> void:
 		load("res://core/verdict.gd").close(ui.game, outcome)
 		ui.look_at("tab", "Dock")
 		await process_frame
-		check(_on_screen(ui, "THE VOYAGE IS OVER"), "%s: the ending is told" % outcome)
+		check(_on_screen(ui, "YOUR JOURNEY IS OVER"), "%s: the ending is told" % outcome)
 	for outcome in ui.data.peril.endings:        # the new ways to be lost: each tells its title and shows its picture
 		ui.start(6)
 		load("res://core/verdict.gd").close(ui.game, outcome)
@@ -1319,7 +1319,7 @@ func reel_screens() -> void:
 	ui.reel_at = 0
 
 
-# Jobs as storylets: a heat and fuel profile on every job, and a choice from each crew member the job calls on.
+# Jobs as storylets: days, fuel and risk on every job, and a choice from each crew member the job calls on.
 func storylet_screens() -> void:
 	ui.start(6)
 	var game = ui.game
@@ -1327,7 +1327,7 @@ func storylet_screens() -> void:
 	ui.tab = "Dock"
 	ui.refresh()
 	await process_frame
-	check(ui.find_child("Profile", true, false) != null and _on_screen(ui, "Heat:"), "a job offer shows its heat and fuel")
+	check(ui.find_child("Profile", true, false) != null and _on_screen(ui, "cr of fuel") and _on_screen(ui, "Risk:") and not _on_screen(ui, "Heat:"), "a job offer shows its fuel and its risk")
 	game.apply({"type": "accept", "job": "j02"})
 	game.port = "kilnholm"
 	game.deciding = {"late": 0}

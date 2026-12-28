@@ -1,5 +1,5 @@
 # Jobs as storylets (docs/plan-g47-e8-storylets.md): the choices a job offers on arrival are its own options plus one special
-# option for each crew member aboard whose post the job's kind calls on; and every job has a heat and fuel profile.
+# option for each crew member aboard whose post the job's kind calls on; and every job says what it costs in days and fuel.
 extends RefCounted
 
 const Losses = preload("losses.gd")
@@ -31,7 +31,7 @@ static func missed(game, option: Dictionary) -> bool:
 	return option.has("crew") and not game.chapter.is_empty() and Losses.holder(game, option.crew) == ""
 
 
-# What the job costs the ship in days, fuel and heat. Heat is how loud the work is: 0 cool to 3 very hot.
+# What the job costs the ship in days and fuel.
 static func profile(game, job_id: String) -> Dictionary:
 	var entry: Dictionary = game.data.jobs[job_id]
 	var days := 0
@@ -41,5 +41,4 @@ static func profile(game, job_id: String) -> Dictionary:
 		days += Fuel.days(game, from, place)
 		from = place
 	days = maxi(days, 1)
-	var kind: Dictionary = game.data.storylets.profiles[entry.type]
-	return {"days": days, "fuel": days * Money.fuel(game, entry.from_port), "heat": kind.heat, "word": game.data.storylets.heat_words[kind.heat], "note": kind.note}
+	return {"days": days, "fuel": days * Money.fuel(game, entry.from_port)}

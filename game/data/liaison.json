@@ -2,35 +2,35 @@
  "name": "Orla Brandt",
  "post": "Liaison, the Deep Office",
  "offer": [
-  "Brandt comes aboard in uniform, the last time you are likely to see it, and does not sit down.",
-  "\"This comes from Command, Captain, and so does the money. We are at war, and we will lose it unless we reach the head of the thing quickly.\"",
-  "\"From today you are nobody's navy. Take up a trade, so that there is a reason for you to be where you are. While you are there, watch and listen for anything of the enemy.\"",
-  "\"And when Command has a job for you, it comes first.\""
+  "Brandt comes aboard in uniform and doesn't sit down. You probably won't see the uniform again.",
+  "\"This comes from Command, Captain, and so does the money. We're at war, and we'll lose it unless we get to the head of this thing quickly.\"",
+  "\"From today you don't work for any navy. Pick a trade, so you've got a reason to be wherever you are. Then keep your eyes open and tell me what the enemy is up to.\"",
+  "\"And when Command has a job for you, that job comes first.\""
  ],
  "reminders": [
-  "\"We have less time than you would like to think. Do not get comfortable in your trade.\"",
-  "\"Who is buying, who has gone quiet, who is suddenly not himself: bring me the odd things. You will not know which one matters.\"",
-  "\"Command's work before your own, Captain. The rest is there to explain you.\"",
-  "\"Another week the line has given ground. Whatever you have heard out here, I want it.\"",
-  "\"Keep your name off things. A ship people talk about is a ship somebody is looking for.\"",
-  "\"I am not asking how you make your money. I am asking what you saw while you made it.\"",
-  "\"Prices tell you where the war is before the news does. Watch what gets dear.\"",
-  "\"Be useful to somebody, Captain. A ship that is useful is a ship nobody asks about.\"",
-  "\"Ships go quiet before an attack. If a lane empties, tell me.\"",
-  "\"I do not need proof. I need a pattern. Bring me three odd things and I will find the fourth.\"",
-  "\"Your crew will talk, in time. Let them. What they say when they think you are not listening is worth more than what they say to you.\"",
-  "\"The other side does not shout. If somebody is very calm and very kind, remember where you met them.\"",
-  "\"Do not take the first offer that sounds like the war. The enemy likes a keen buyer.\"",
-  "\"A repair crew hears everything at a dock. So does a bartender. Buy them both a drink.\"",
-  "\"We are short of ships, short of money and short of time. You are the only one of the three I can spend.\"",
-  "\"If you find a place that has gone quiet in the wrong way, do not go in. Mark it and come out.\"",
-  "\"Keep your own books straight. A captain in debt is a captain someone else can lead.\"",
-  "\"I have read your logs, Captain. They are tidier than you are. That is a compliment, and a warning.\""
+  "\"We've got less time than you'd like to think. Don't get too comfortable in that trade of yours.\"",
+  "\"Tell me who's buying, who's gone quiet, and who isn't acting like themselves. You won't know which part matters. I might.\"",
+  "\"Command's work first, Captain, then your own. The trade is only there to explain what you're doing here.\"",
+  "\"We lost more ground this week. If you've heard anything out here, anything at all, I want it.\"",
+  "\"Try not to get famous. If people are talking about a ship, somebody's looking for it.\"",
+  "\"I'm not asking how you make your money. I'm asking what you saw while you were making it.\"",
+  "\"Prices know where the war's going before the news does. If something suddenly gets expensive, tell me.\"",
+  "\"Make yourself useful, Captain. Nobody asks questions about a ship they need.\"",
+  "\"Things go quiet before an attack. If a lane empties, I want to know that day.\"",
+  "\"I don't need proof yet, I need a pattern. Bring me three odd things and I'll find the fourth.\"",
+  "\"Your crew will talk when they think you're not listening. Let them. It'll be worth more than anything they tell you to your face.\"",
+  "\"The other side doesn't shout. If you meet someone who's very calm and very kind, remember where.\"",
+  "\"If somebody offers you exactly what we're looking for, walk away the first time. The enemy loves a keen buyer.\"",
+  "\"Repair crews hear everything on a dock, and so do bartenders. Buy them both a drink. No, I can't refund it.\"",
+  "\"We're short of ships, money and time, Captain. You're the only thing I've got to spend.\"",
+  "\"If you find a place that's gone quiet and it feels wrong, don't go in. Mark it, get out, and tell me.\"",
+  "\"Stay out of debt if you can. When a captain owes money, somebody else gets to give the orders.\"",
+  "\"I've read your logs, Captain. They're tidier than you are. Take that as a compliment, and a warning.\""
  ],
  "every": 6,
  "embed": [
-  "Brandt comes aboard in uniform and does not sit down.",
-  "\"The spy is off your ship, Captain. Before Command asks anything more of you, look about. Learn the ship, take jobs, make the docks used to seeing you. A ship that is known is not looked at twice.\"",
-  "\"How long do you want? A week will do if you are quick. Two will let you settle properly. Then I will come back with Command's offer of a trade to fit your cover.\""
+  "Brandt comes aboard in uniform and doesn't sit down.",
+  "\"The spy's off your ship, Captain. Well done. Before Command asks for anything else, take some time to settle in. Learn the ship, take a few jobs, let the docks get used to you. Nobody looks twice at a ship they know.\"",
+  "\"How long do you want? A week will do, if you're quick. Two would let you settle in properly. Then I'll be back with an offer from Command: a trade to fit your cover.\""
  ]
 }

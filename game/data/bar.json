@@ -29,116 +29,116 @@
  ],
  "leads": [
   {
-   "text": "\"Some work never reaches a board. Buy the right rounds and you hear of it.\""
+   "text": "\"The best jobs never make it onto a board. Buy a few rounds for the right people, and you'll hear about them.\""
   },
   {
-   "text": "\"A ship that runs silent gets into places where the market is shut, and out with what inspectors would seize.\""
+   "text": "\"If a market's closed to you, go in by silent running. You can get in, trade, and be gone before an inspector's finished breakfast.\""
   },
   {
-   "text": "\"Rescue work wants a ship whose water is in order. Nobody hires one with a failed recycler.\""
+   "text": "\"If you want rescue work, fix your water recycler first. Nobody's going to put survivors on a ship with nothing to drink.\""
   },
   {
-   "text": "\"Some contracts want a ship stopped and boarded. They pay well, and people get hurt.\""
+   "text": "\"There are people who'll pay you to stop a ship and board it. Good money. But people get hurt, and it isn't always them.\""
   },
   {
-   "text": "\"There is alien work on remote worlds, so they say. Nobody will tell you where sober.\"",
+   "text": "\"They say there are alien relics out on the far worlds. Nobody will tell you where until they've had a few.\"",
    "needs_lanes": true
   },
   {
-   "text": "\"Nobody farms the garden worlds in Terrace, Verge and Canopy. Gene-splicing, medical and technical firms will pay whatever the scarce ones cost, and a laboratory they have certified sells through their agents anywhere.\"",
+   "text": "\"Nobody farms the garden worlds in Terrace, Verge and Canopy. You wouldn't believe what the medical and gene-splicing firms pay for the rare plants. Get your laboratory certified, and their agents will buy from you anywhere.\"",
    "needs_lanes": true
   },
   {
-   "text": "\"Short of room? A yard that fits a cargo extension gives you eight more crates. Kilnholm has one.\""
+   "text": "\"Short of space? Get a cargo extension. It holds eight more crates, and the yard at Kilnholm can fit you one.\""
   },
   {
-   "text": "\"Some people pay to have a drone caught. You want a signals room that works, and a captain who has run silent at least once.\""
+   "text": "\"Some people will pay you to catch a messenger drone. You'll need a working signals room, and they'll want a captain who's done at least one silent run.\""
   },
   {
-   "text": "\"Mind your standing. A faction that has turned against you offers no work at all.\""
+   "text": "\"Watch who you upset. Once a faction's really turned against you, you can forget about getting work from them.\""
   },
   {
-   "text": "\"There is a place nobody flies to. They say it went cold, and the instruments there read nothing at all.\"",
+   "text": "\"There's a place out there that nobody flies to. They say it went cold, and the instruments don't read anything there. Not one thing.\"",
    "needs": "chapter"
   },
   {
-   "text": "\"The Choir counts five of something. Ask them what, and they change the subject.\"",
+   "text": "\"The Choir are always counting five of something. Ask them five of what, and suddenly they want to talk about the weather.\"",
    "needs": "chapter"
   },
   {
-   "text": "\"A drone came through here with a message nobody could open. The carrier said it was addressed to a moon.\"",
+   "text": "\"We had a drone come through with a message nobody could open. The carrier swore it was addressed to a moon.\"",
    "needs": "chapter"
   },
   {
-   "text": "\"They say the cold place does not answer anyone, and that is why somebody wants it left alone.\"",
+   "text": "\"I've heard about that cold place. They say it never answers anybody, and somebody would like it kept that way.\"",
    "needs": "chapter"
   },
   {
-   "text": "\"Five lights that were never made by anyone we know. The Choir keeps the names, and sells nothing from Vigil to those who ask.\"",
+   "text": "\"Five lights, and nobody we know made any of them. The Choir know their names. Ask about it in Vigil, though, and they won't sell you so much as a candle.\"",
    "needs": "waking"
   },
   {
-   "text": "\"A woken ship, they say, can hear the Moons. I would not like to be the Captain of one.\"",
+   "text": "\"They say that if a ship ever woke up, it'd be able to hear the Moons. I wouldn't want to be the captain of that one.\"",
    "needs": "waking"
   },
   {
-   "text": "\"Haldmark's warships sit across every lane into Halden Gate and Cairn. The yards there are starving. A ship that comes in dark is paid very well.\"",
+   "text": "\"Haldmark's warships are across every lane into Halden Gate and Cairn, and the yards there are starving. Slip in by silent running and they'll pay you a fortune.\"",
    "needs": "blockade"
   },
   {
-   "text": "\"They say the pickets are thin at Cairn, if you come in with your lamps out. Nobody says it twice.\"",
+   "text": "\"I heard there aren't many warships watching Cairn. Go in with your lights out and you might be fine. You didn't hear that from me.\"",
    "needs": "blockade"
   },
   {
-   "text": "\"The warships have gone from Halden Gate. Everyone is saying it will not last.\"",
+   "text": "\"The warships have left Halden Gate! Enjoy it while you can. Nobody thinks it'll last.\"",
    "needs": "lifted"
   },
   {
-   "text": "\"The brothers keep a ledger of who comes to hide here. Ships that pay to have a passenger forgotten, a week at a time. Somebody pays more to find them.\"",
+   "text": "\"The brothers keep a list of the people who come here to hide. Some ships pay by the week to have a passenger forgotten. Other people pay more to find them.\"",
    "venue": "garden"
   },
   {
-   "text": "\"A ship was here that never left its berth lights on. We were asked to say nothing. We say nothing, to you least of all, and yet.\"",
+   "text": "\"There was a ship here that never once put its lights on. We were asked not to mention it. So I'm not mentioning it.\"",
    "venue": "garden"
   },
   {
-   "text": "\"The old ones say there are people who are very calm and very kind and have never once been sorry. Be careful whom you trust to be gentle.\"",
+   "text": "\"The old ones say there are people who are very calm, and very kind, and have never been sorry in their lives. Be careful who you think is gentle.\"",
    "venue": "garden"
   },
   {
-   "text": "\"Relics are carried through here for blessing, and sometimes for sale. Ask at the gate which houses have lost one.\"",
+   "text": "\"People bring relics here to be blessed, and sometimes to be sold. Ask at the gate which houses have lost one lately.\"",
    "venue": "garden"
   },
   {
-   "text": "\"We track a ship that comes into the lane from nowhere, stays three days, and goes out again. Someone paid us to log it, and then did not come back.\"",
+   "text": "\"There's a ship that turns up in the lane from nowhere, stays three days, and leaves again. Someone paid us to keep a record of it, and never came back for the record.\"",
    "venue": "watch"
   },
   {
-   "text": "\"Our instruments read a patch of the lane that is wrong. Not empty. Wrong. Ships that cross it are never quite on time afterward.\"",
+   "text": "\"There's a patch of the lane that our instruments don't like. It isn't empty. It's just wrong. Ships that cross it are never quite on time afterwards.\"",
    "venue": "watch"
   },
   {
-   "text": "\"A man was here asking after a certain captain, who owes somebody a great deal. He said the pay for the right information would be handsome.\"",
+   "text": "\"Someone was in here asking about a captain who owes a lot of money. They said they'd pay very nicely for the right answer.\"",
    "venue": "watch"
   },
   {
-   "text": "\"If you want to follow a ship, do not follow its drive. Follow what it leaves behind. The lane remembers.\"",
+   "text": "\"If you're following a ship, don't chase its drive. Look for the trail it leaves. The lane remembers who's been through.\"",
    "venue": "watch"
   },
   {
-   "text": "\"There is a woman at the next table who has been watching the dock all morning. She says she is waiting for someone worth a good deal to somebody.\"",
+   "text": "\"See the woman at the next table? She's been watching the dock all morning. She says she's waiting for someone who's worth a lot of money.\"",
    "venue": "cafe"
   },
   {
-   "text": "\"Mind the work that pays too well. The best-paid jobs are the ones where somebody will want you to forget you took them.\"",
+   "text": "\"Be careful with any job that pays too well. Sooner or later, someone will want you to forget you ever did it.\"",
    "venue": "cafe"
   },
   {
-   "text": "\"Warrants come round again, you know. The same names, a few weeks later, with a little more on them.\"",
+   "text": "\"If you miss a warrant, don't worry. The same names come round again in a few weeks, usually with a bit more money on them.\"",
    "venue": "cafe"
   },
   {
-   "text": "\"The owner here hears everything and says half of it. Buy a second round and ask about the lane.\"",
+   "text": "\"The owner hears everything that goes on here, and will tell you about half of it. Buy a second round and ask about the lanes.\"",
    "venue": "cafe"
   }
  ],

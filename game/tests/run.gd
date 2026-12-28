@@ -3134,8 +3134,15 @@ func test_storylets() -> void:
 	check(Storylets.missed(game, Jobs.scene(game).options[2]) and not Storylets.missed(game, Jobs.scene(game).options[3]), "an empty post is a hint, and the other crew still offer theirs")
 	for id in data.jobs:
 		var p: Dictionary = Storylets.profile(game, id)
-		check(p.days >= 1 and p.fuel >= 0 and p.heat >= 0 and p.word != "", "job %s has a profile" % id)
-	check(Storylets.profile(game, "j03").heat == 3 and Storylets.profile(game, "j01").heat == 0, "smuggling runs hot and plain cargo cool")
+		check(p.days >= 1 and p.fuel >= 0, "job %s says what it costs" % id)
+		var entry: Dictionary = data.jobs[id]
+		var risk: String = Words.risk(game, id)
+		var chancy: Array = entry.get("decision", {}).get("options", []).filter(func(o): return o.roll_needed > 0)
+		check((risk != "") == (entry.has("deck") or entry.has("boarding") or entry.has("hunt") or entry.has("intercept") or not chancy.is_empty()), "job %s names a risk only when there is one" % id)
+		for cost in chancy.map(func(o): return o.fail_cost) + ([entry.deck.fail_cost] if entry.has("deck") else []):
+			check(cost == 0 or risk.contains("%d cr" % cost), "job %s names what a failure costs" % id)
+		check(entry.get("about", "").split(" ").size() <= 45, "job %s is explained briefly" % id)
+		check(entry.get("about", "") == "" or Words.brief(game, id).contains(entry.about), "job %s is explained" % id)
 
 
 func test_board_party() -> void:
@@ -4375,7 +4382,7 @@ func test_loose_tongues() -> void:
 				break
 		if offer != null:
 			break
-	check(offer != null and offer.pay >= data.jobs[offer.id].pay * 2 and Words.brief(game, offer.id).contains("generous beyond"), "a lure pays far too well, and says something odd")
+	check(offer != null and offer.pay >= data.jobs[offer.id].pay * 2 and Words.brief(game, offer.id).contains("far better than a job"), "a lure pays far too well, and says something odd")
 	game.apply({"type": "accept", "job": offer.id})
 	check(game.job.has("lure"), "taking it marks the job")
 	game.cargo = {data.goods.keys()[0]: 5}
@@ -4405,8 +4412,9 @@ func test_clients() -> void:
 	check(Jobs.client_percent(game, "haven") == 100, "and forgets in time")
 	Jobs.remember_client(game, "haven", false)
 	check(Jobs.offers(game).any(func(o): return o.client == "cold" and o.pay < plain[o.id]), "a client let down pays less")
-	var text: String = Words.brief(game, Jobs.offers(game)[0].id)
-	check(text.contains("not forgotten"), "and the offer says so")
+	check(Words.reputation(game, "haven").contains("%d%% less" % (100 - data.rules.client_cold_percent)), "and the place says so, with the amount")
+	Jobs.remember_client(game, "haven", true)
+	check(Words.reputation(game, "haven").contains("%d%%" % (data.rules.client_warm_percent - 100)) and Words.reputation(game, "rafe") == "", "a good name is told too, and only where it was earned")
 
 
 func test_hunts_and_reports() -> void:

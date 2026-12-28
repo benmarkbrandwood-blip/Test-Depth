@@ -2,199 +2,171 @@
  "titles": {
   "cargo": [
    "Cargo, {from} to {to}",
-   "Haulage from {from} to {to}",
-   "A hold to fill: {from} for {to}",
-   "Freight for {to}, out of {from}",
-   "The {from} run to {to}",
-   "Crates from {from}, bound for {to}"
+   "Freight for {to}",
+   "A delivery to {to}",
+   "A load of crates for {to}",
+   "The {to} run",
+   "{to} needs a delivery"
   ],
   "smuggling": [
-   "A quiet run, {from} to {to}",
+   "A quiet delivery to {to}",
    "Off the books: {from} to {to}",
-   "Goods that do not appear on the manifest, {from} to {to}",
-   "Under the lamp: {from} for {to}",
-   "A run nobody will ask about, {from} to {to}"
+   "No paperwork: cargo for {to}",
+   "A cargo nobody mentioned, {from} to {to}"
   ],
   "rescue": [
-   "Relief for {to}, out of {from}",
-   "Help wanted at {to}: a run from {from}",
    "A rescue run, {from} to {to}",
-   "They are waiting at {to}: leave {from} quickly"
+   "Help wanted: {from} to {to}",
+   "People and supplies for {to}"
   ],
   "espionage": [
-   "A sealed errand, {from} to {to}",
-   "Papers for {to}, from {from}",
-   "Something that must not be opened, {from} to {to}",
-   "A quiet courier job, {from} for {to}"
+   "A discreet errand to {to}",
+   "Sensitive work, {from} to {to}",
+   "Something secret for {to}"
   ],
   "intercept": [
-   "Catch a drone off {from} for {to}",
-   "A message to be caught: {from} to {to}",
-   "Listen in the dark, {from} to {to}"
+   "Catch a drone on the way to {to}",
+   "Intercept a message, {from} to {to}",
+   "Somebody else's mail, {from} to {to}"
   ],
   "snare": [
-   "Stop a ship between {from} and {to}",
-   "A boarding on the way from {from} to {to}",
-   "Jump ahead of someone, {from} to {to}"
+   "Stop a ship on the way to {to}",
+   "Boarding job, {from} to {to}"
   ],
   "hunt": [
-   "A raider to find, {from} to {to}",
-   "Bounty on a raider: {from} to {to}",
-   "Hunt on the {from} lanes, ending at {to}"
+   "Hunt a raider, {from} to {to}",
+   "Bounty on a raider, paid at {to}",
+   "Raider trouble near {from}"
   ],
   "relief": [
-   "Food and water for {to}, out of {from}",
-   "Relief stores, {from} to {to}",
-   "They are short at {to}: a run from {from}",
-   "A hold of staples for {to}"
+   "Relief supplies for {to}",
+   "Emergency stores, {from} to {to}",
+   "They're running short at {to}"
   ],
   "medical": [
-   "Medicine against the clock, {from} to {to}",
-   "Clinic stock for {to}, from {from}",
-   "Fever supplies, {from} to {to}",
-   "Antibiotics for {to}: do not stop at {from}"
+   "Medical supplies for {to}",
+   "Urgent: medical run to {to}",
+   "A clinic run, {from} to {to}"
   ],
   "passage": [
-   "Passengers wanted at {to}, from {from}",
-   "A quiet berth, {from} to {to}",
-   "They need a lift: {from} to {to}",
-   "People who would rather not be seen, {from} to {to}"
+   "Passengers for {to}",
+   "A lift from {from} to {to}",
+   "A quiet trip to {to}"
   ],
   "courier": [
-   "A sealed case, {from} to {to}",
-   "Courier work, {from} to {to}",
-   "One package, {from} to {to}, no questions",
-   "A hand-off at {to}, out of {from}"
+   "Courier job, {from} to {to}",
+   "Special delivery for {to}",
+   "One package for {to}"
   ],
   "salvage": [
-   "A salvage claim near {to}, papers from {from}",
-   "Wreckage to be collected, {from} to {to}",
-   "Strip a derelict: {from}, then {to}"
+   "Salvage for {to}",
+   "A salvage job, {from} to {to}",
+   "Pickings from a wreck, for {to}"
   ],
   "witness": [
-   "A witness to deliver, {from} to {to}",
-   "Take a woman to testify at {to}, from {from}",
-   "Someone is wanted at {to}: collect them at {from}"
+   "Bring a witness to {to}",
+   "Witness protection, {from} to {to}",
+   "Someone with a story to tell at {to}"
   ],
   "favour": [
-   "A favour for a friend, {from} to {to}",
-   "Small trade, {from} to {to}",
-   "A little something for {to}, out of {from}",
-   "An errand, {from} to {to}"
+   "A favour, {from} to {to}",
+   "A small errand to {to}",
+   "A friendly delivery to {to}"
   ],
   "decrypt": [
-   "A cipher to break, {from} to {to}",
-   "Read this before it goes stale: {to}",
-   "A message nobody should read, for {to}"
+   "Break a code for {to}",
+   "Code work, {from} to {to}",
+   "A message to decode at {to}"
   ],
   "shadow": [
-   "Someone to follow, {from} to {to}",
-   "A quiet watch on a stranger, for {to}",
-   "Keep an eye on him: {from} to {to}"
+   "Follow someone around {to}",
+   "Surveillance job at {to}",
+   "Eyes open at {to}"
   ]
  },
  "briefs": {
   "cargo": [
-   "The client throws in a bag of dried mango and says to tell everyone at the other end that she sent you.",
-   "The crates are plain and heavier than they look. The dock boys cheer when you take them.",
-   "A foreman who has not slept pats the lid twice for luck.",
-   "Somebody's whole shop is in these crates. They ask you, very politely, to be careful.",
-   "The client's daughter has drawn a smiley face on the manifest. Nobody has the heart to remove it.",
-   "Everything on the list is ordinary, and everything on the list is needed.",
-   "A grandmother at the rail hands you rice cakes for the road and a message for her cousin.",
-   "Not glamorous. Someone has to haul it, and today it is you."
+   "The client adds a bag of dried mango for the crew. \"Tell them at the other end that I sent you!\"",
+   "The crates are heavier than they look. The dock crew cheer when the last one's aboard.",
+   "The foreman pats the last crate twice for luck, then once more to be sure.",
+   "\"That's my whole shop in there,\" the client says. \"So, you know. Gently.\"",
+   "The client's daughter has drawn a smiling face on the paperwork. Nobody has the heart to replace it.",
+   "It's all ordinary stuff, and somebody at the other end has been waiting for every bit of it.",
+   "A grandmother on the dock hands you rice cakes for the trip and a message for her cousin.",
+   "It isn't glamorous, but someone has to do it, and you've got the ship."
   ],
   "smuggling": [
-   "Do not stop in the middle of the lane, and smile at the patrol if you must.",
-   "The man at the dock is cheerful about it, which is more worrying than if he were not.",
-   "Everyone calls it parts. Nobody says whose, and the pay is generous.",
-   "If a patrol hails you, you are a humble hauler of vegetables.",
-   "He pays in small notes, a little damp, and wishes your mother good health.",
-   "The quiet ones pay best. Keep your hands busy and your answers short."
+   "\"If anyone asks, you haul vegetables,\" says the contact. \"You love vegetables.\"",
+   "The contact is very cheerful about all this, which doesn't help.",
+   "The money is good. Nobody will say why it's that good.",
+   "\"Smile at the inspectors,\" you're told. \"Not that much.\""
   ],
   "rescue": [
-   "They have been waiting longer than they should have, and they have kept the lamp lit anyway.",
-   "The message is short and badly spelled, which is how you know it is true.",
-   "Nobody at the station asked for a price. They only asked how soon.",
-   "The queue at the gate is long, and orderly, and every face in it is hoping.",
-   "They have chalked a tally of days on the door. Help them cross it out."
+   "Nobody here asked what it would cost. They only asked how soon you could leave.",
+   "The dock crew load the ship in half the usual time, without being asked.",
+   "There's a tally of the days chalked on the wall. Everyone would like to stop counting."
   ],
   "espionage": [
-   "It is sealed. It will stay sealed, or you will be asked why.",
-   "The client wears a coat too good for this dock and a smile that is trying hard.",
-   "You are told not to read it. You are told twice, with warmth.",
-   "Someone has already asked about it. You were not told who."
+   "The client has a good coat, a nervous smile and no name to give you.",
+   "\"We never spoke,\" says the client, and shakes your hand for slightly too long.",
+   "Somebody else has already been asking about this job. The client thought you should know."
   ],
   "intercept": [
-   "The mail travels faster than the ship, and a little of it will stop for you.",
-   "It will pass in a few minutes. Patience, a quiet ship and a flask of tea.",
-   "The array hums. Listen with your whole crew."
+   "It's mostly waiting. Bring a flask of tea and somebody who can sit still.",
+   "The drone only listens for trouble in front of it. That's what the client says, anyway."
   ],
   "snare": [
-   "The target does not know it is the target. Be polite about it.",
-   "A clean jump, a dead drive, and everyone goes home for supper.",
-   "Nobody gets hurt, they say. Make sure of it."
+   "\"Be polite,\" says the client. \"They're only doing their jobs. So are you.\"",
+   "\"Nobody gets hurt,\" says the client. You both know that part is up to you."
   ],
   "hunt": [
-   "The raiders know the lanes better than the lanes know themselves, and the lanes have had enough of them.",
-   "Whole villages have chipped in for this bounty. It is not a large purse. It is a large hope.",
-   "Haldmark wants them gone. The people on the lanes want them gone more."
+   "Everybody on the dock has chipped in for the bounty, even the noodle seller.",
+   "A pilot who lost a cargo to them last month buys you a drink for luck.",
+   "\"They think nobody's coming,\" says the dock agent. \"I'd love to see their faces.\""
   ],
   "relief": [
-   "There are children at the other end who have not had a proper meal in days. The foreman tries to hide it.",
-   "Somebody has chalked a tally on the door of the warehouse. It is long, and they are still counting.",
-   "The stevedores load faster for this one. Nobody tells them to.",
-   "The whole dock has chipped in a little extra for the road. Take it, they insist.",
-   "This is the sort of job nobody argues about."
+   "The dock crew load this one faster than anything else all week. Nobody told them to.",
+   "The stallholders have slipped a few extra bags in among the crates.",
+   "The foreman won't let you leave until he's checked every crate himself."
   ],
   "medical": [
-   "There is a fever on the lower decks and a clock on it. The nurse will meet you at the lock with a lantern.",
-   "The crates are cold to the touch and must stay that way. Carry them like eggs.",
-   "The doctor does not say what it is. She says only: hurry, please, and thank you.",
-   "The crew of the clinic stand in a line at the rail and wave you off like a wedding."
+   "The nurse shakes your hand with both of hers and tells you to hurry, please.",
+   "\"Carry them like eggs,\" says the clinic's porter, and shows you how to carry eggs.",
+   "The clinic staff come out to the dock to wave you off."
   ],
   "passage": [
-   "They carry one bag each, and between them a guitar. The youngest asks if the ship is fast, and then if it is brave.",
-   "A child asks if the ship is safe. You tell her it is the safest one you know.",
-   "Their papers are not quite in order, and not quite out of it. They have brought sandwiches enough for the crew.",
-   "They pay in small coin, all at once, and bless the ship in three languages."
+   "They've brought enough sandwiches for your whole crew.",
+   "They thank you before you've agreed to anything.",
+   "They've packed light, and they keep looking back at the dock gate."
   ],
   "courier": [
-   "The case is cold and light and has a lock you have not seen before. The sender gives you a pastry for the trip.",
-   "You sign, and your name goes into a ledger kept by a woman who has outlived three governments.",
-   "Do not open it. Do not leave it. Do not be late. She says all this kindly.",
-   "The sender waves you off from the gantry, and goes on waving until you are out of sight."
+   "You sign for it in a very old ledger. The clerk has been keeping it since before the war.",
+   "\"Don't open it, don't lose it, don't be late,\" says the sender, and hands you a pastry.",
+   "The sender waves from the gantry until you're out of sight."
   ],
   "salvage": [
-   "The claim is real, and so are the other claimants, who are all cousins.",
-   "It has been dead for years. Something is still keeping the lights faint, and the old ones say it is a good sign.",
-   "Strip what is worth taking, and leave a lamp for whoever comes next.",
-   "The map shows where the wreck is, and a hand-drawn heart where somebody once was happy there."
+   "There are other people with an eye on it. They all seem to be cousins.",
+   "The old salvagers always leave a lamp for whoever comes next. It's good manners.",
+   "\"Mind the sharp bits,\" says the clerk, stamping your papers. \"It's all sharp bits.\""
   ],
   "witness": [
-   "She has not slept in two days and does not look at the door. The whole dock has quietly made a path for her.",
-   "Somebody would rather she did not arrive. Half the district would like her to.",
-   "The magistrate pays. So do the neighbours, in dumplings, and a letter to read on the way.",
-   "He says very little, and all of it matters, and a crowd goes with him to the gantry."
+   "People on the dock have quietly moved aside to let you both through.",
+   "The neighbours have sent dumplings for the journey, enough for everybody.",
+   "They've hardly slept. Your crew find them the warmest bunk on the ship."
   ],
   "favour": [
-   "It is small, and the favour is not. A friend of a friend has vouched for you.",
-   "An old debt, an old friend, a small and oddly shaped package wrapped in newspaper.",
-   "You are told it is nothing. It is wrapped like something precious.",
-   "The pay is what it is. The thank-you is the real pay, and also dinner."
+   "The pay isn't bad. Dinner is also promised, and you get the feeling dinner is the serious part.",
+   "It's wrapped in newspaper and tied with a very careful bow.",
+   "\"It's nothing, really,\" you're told, by someone who clearly thinks it's something."
   ],
   "decrypt": [
-   "The client wants the words, not the paper. The cipher engine will do the rest, with some help.",
-   "You are told it is old. You are told that twice, as if that helped."
+   "\"It isn't a hard one,\" says the client, who has already tried twice.",
+   "Your crew have started betting on what it says. The favourite is a recipe."
   ],
   "shadow": [
-   "You are paid to watch, and not to be watched. The district is crowded; use that.",
-   "The client wants to know where he goes. Do not let him know you know."
+   "\"Look bored,\" the client advises. \"Nobody ever notices someone who's bored.\"",
+   "Comfortable shoes would be a good idea."
   ]
- },
- "client": {
-  "warm": "They remember the last job you did for them, and the offer shows it.",
-  "cold": "They have not forgotten the last job you let slide, and the offer shows it."
  },
  "vendors": [
   "A vendor leans over her stall: \"Fresh water, clean water, cheaper than the dock! For you, a little cheaper still!\"",
@@ -215,10 +187,25 @@
   "A girl with a handwritten sign says she will take you anywhere on the dock, and tell you which stalls cheat.",
   "A guide in a hat with a small flag collects tourists, strays, and stray Captains, and keeps them all out of trouble."
  ],
- "lure": "The client is generous beyond all reason, and knows exactly what your hold can carry.",
+ "lure": "The pay is far better than a job like this deserves, and the client already knows how much you can carry.",
  "texts": {
   "rich_warning": "There is talk on the dock about a ship with a full strongbox. Your crew are proud of you, and drink too freely in front of strangers. Careful who you carry for, and keep your hold close.",
   "thief": "Someone who had heard too much in the bar has been in the strongbox: %d cr gone while the crew were out at the stalls.",
   "lure_sprung": "The client at the other end is not there. Instead, a ship is waiting on the lane, and its crew come aboard before the lines are made fast. They knew what you carried, because your crew told them."
+ },
+ "reputation": {
+  "warm": [
+   "You have a reputation here for delivering on time. Jobs pay {n}% more.",
+   "Word has got round that you turn up when you say you will. Jobs here pay {n}% more for now.",
+   "\"You again! Good.\" The dock agent adds {n}% to every job without being asked.",
+   "Your last delivery from here arrived on time, and people noticed. Jobs pay {n}% more.",
+   "Clients here have started asking for you by name. They're paying {n}% more."
+  ],
+  "cold": [
+   "People here remember the job you didn't finish. Jobs pay {n}% less.",
+   "\"Will you turn up this time?\" Until you've proved it, jobs here pay {n}% less.",
+   "You let someone down here, and they've told all their friends. Jobs pay {n}% less for now.",
+   "Your name still gets a sigh at this dock. Jobs pay {n}% less until it doesn't."
+  ]
  }
 }

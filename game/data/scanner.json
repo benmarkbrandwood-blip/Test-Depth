@@ -69,7 +69,7 @@
   "prize_liner": "The liner's owners pay %d cr for the passengers you hold, and you let them go. Few aboard will forget it.",
   "prize_raider": "Haldmark and the lanes pay a bounty on raiders: %d cr, and no one asks questions.",
   "hunt_done": "The raider is yours, and the proof of it: Haldmark and the lanes pay a bounty of %d cr on it, and the job in hand will pay when you deliver.",
-  "hunt_empty": "No raider was taken on the way, and the people who set the job have no use for you. It is closed with nothing paid.",
+  "hunt_empty": "You arrived without catching a raider, so the job is over and you won't be paid.",
   "prize_none": "There was nothing worth taking.",
   "tired": "Three long searches in one leg: the crew has gone without sleep and the galley has been running on whatever was to hand. Morale falls.",
   "report": "%s, off the Signals Room watch: \"%s\"",
