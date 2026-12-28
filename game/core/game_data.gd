@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -11,6 +11,7 @@ var wreck := Vector2.ZERO    # the wrecked station, on the start system's map
 var goods: Dictionary = {}
 var jobs: Dictionary = {}
 var rooms: Dictionary = {}
+var chances: Dictionary = {}
 var life: Dictionary = {}
 var ship_voice: Dictionary = {}
 var crew: Dictionary = {}
@@ -85,6 +86,7 @@ func load_from(dir: String) -> bool:
 	chord = raw.chord
 	intro = raw.intro
 	scanner = raw.scanner
+	chances = raw.chances
 	matters = raw.matters
 	shifts = raw.shifts
 	flavour = raw.flavour
@@ -342,7 +344,7 @@ func _check() -> void:
 	for key in ["job_renew_days", "job_renew_pay_percents", "late_percent_per_day", "low_standing_pay_percent", "notoriety_wary", "risk_bonus", "risk_bonus_days",
 			"buy_good_percent", "sell_good_percent", "buy_poor_percent", "sell_poor_percent", "restock_days",
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
-			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "bank", "shark_hunt", "career", "board_fight", "raid_fight", "job_grace_days", "jobs_held", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "late_percent", "collector_crates", "rollover_percent",
+			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "bank", "shark_hunt", "career", "board_fight", "raid_fight", "job_grace_days", "jobs_held", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
 			"repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):

@@ -1,0 +1,174 @@
+{
+ "on": 1,
+ "from_day": 4,
+ "settings": {
+  "easy": {
+   "snag": 6,
+   "luck": 14,
+   "rivals": 6,
+   "sickness": 8
+  },
+  "normal": {
+   "snag": 11,
+   "luck": 9,
+   "rivals": 14,
+   "sickness": 16
+  },
+  "hard": {
+   "snag": 17,
+   "luck": 4,
+   "rivals": 20,
+   "sickness": 24
+  }
+ },
+ "unkept": 8,
+ "snags": [
+  {
+   "id": "coolant",
+   "picture": "events/lane-coolant",
+   "title": "A coolant line has burst",
+   "text": "There's a bang from the keel, and the ship falls out of warp. A coolant line has burst, and half the machinery space is white with frost. The drive can't run without it.",
+   "mend": {
+    "label": "Stop and fit a new line",
+    "watches": 4,
+    "cost": 60,
+    "text": "It takes a day, and everybody's fingers are numb by the end of it. The new line holds."
+   },
+   "push": {
+    "label": "Wrap it up tight, and carry on",
+    "need": 4,
+    "good": "The wrapping holds. Nobody goes near it, and nobody breathes too hard, but it holds.",
+    "bad": "The wrapping lasts for an hour. Then the whole line goes, and takes the pump with it.",
+    "watches": 8,
+    "cost": 220,
+    "morale": -1
+   }
+  },
+  {
+   "id": "lost",
+   "picture": "events/lane-lost",
+   "title": "The chart has come apart",
+   "text": "The ship drops out of warp with no warning. The star chart has split down the middle, and the two halves don't agree about where you are.",
+   "mend": {
+    "label": "Work out where you are from the stars",
+    "watches": 4,
+    "cost": 0,
+    "text": "It takes a day, a lot of paper, and one argument. Then the chart comes back together, and you know where you are."
+   },
+   "push": {
+    "label": "Go by the last position you were sure of",
+    "need": 3,
+    "good": "It was a good guess. The chart catches up with you a few hours later, and agrees.",
+    "bad": "It wasn't a good guess. You come out a long way from anywhere, and have to find your own way back.",
+    "watches": 8,
+    "cost": 0,
+    "morale": 0
+   }
+  },
+  {
+   "id": "debris",
+   "picture": "events/lane-debris",
+   "title": "There's wreckage across the lane",
+   "text": "The drive cuts out by itself, which is what it's meant to do when there's something in the way. A string of old hulls has drifted right across the lane. Nobody's marked it.",
+   "mend": {
+    "label": "Go round it",
+    "watches": 5,
+    "cost": 0,
+    "text": "You go the long way round, and report it, so that the next ship doesn't have to find out the way you did."
+   },
+   "push": {
+    "label": "Pick a way through",
+    "need": 4,
+    "good": "You go through with a few metres to spare on each side. Nobody says anything until it's over.",
+    "bad": "You're nearly through when something catches the hull. It's a long, slow, expensive noise.",
+    "watches": 3,
+    "cost": 350,
+    "morale": 0
+   }
+  },
+  {
+   "id": "hauler",
+   "picture": "events/lane-hauler",
+   "title": "Somebody's calling for help",
+   "text": "A distress call pulls you out of warp. It's an old hauler, stopped dead, with three people aboard and about two days of air. There's nobody else near enough to hear it.",
+   "mend": {
+    "label": "Stop, and get them going again",
+    "watches": 4,
+    "cost": -150,
+    "morale": 1,
+    "text": "It takes most of a day to get their engine running. They haven't got much, but they won't let you go without paying something. Your crew are pleased with themselves."
+   },
+   "push": {
+    "label": "Pass the call on to the next station, and keep going",
+    "need": 0,
+    "good": "You send their position ahead, and you're told that somebody will go. Nobody at supper wants to talk about it.",
+    "watches": 0,
+    "cost": 0,
+    "morale": -1
+   }
+  },
+  {
+   "id": "drive",
+   "picture": "events/lane-adrift",
+   "title": "The drive has stopped",
+   "text": "The drive winds down, all the way to nothing. The lights go with it, and then come back at half. You're adrift, and it's very quiet.",
+   "mend": {
+    "label": "Take the drive apart, and find out why",
+    "watches": 6,
+    "cost": 90,
+    "text": "It was a cracked mounting the size of a thumb. It takes a day and a half to find, and ten minutes to change."
+   },
+   "push": {
+    "label": "Try starting it again",
+    "need": 4,
+    "good": "It coughs, and catches. You don't know why it stopped, and you don't know why it started.",
+    "bad": "It starts, and then it stops again, with a crack that you feel in your teeth. Now there are two things wrong with it.",
+    "watches": 8,
+    "cost": 250,
+    "morale": -1
+   }
+  }
+ ],
+ "luck": [
+  {
+   "id": "crates",
+   "picture": "events/lane-crates",
+   "cash": 280,
+   "text": "There are crates drifting beside the lane, with nobody's name on them. They're good crates, too, and what's in them sells for %d cr."
+  },
+  {
+   "id": "fast",
+   "picture": "events/lane-fast",
+   "watches": 4,
+   "text": "The lane's running fast today. Nobody can say why it does that, but you'll be there sooner than you expected."
+  },
+  {
+   "id": "supper",
+   "picture": "events/lane-supper",
+   "morale": 1,
+   "text": "There's nothing to do, and nowhere to be until morning. Somebody makes a proper supper, and somebody else finds some oranges. It's the best evening that the crew have had in weeks."
+  },
+  {
+   "id": "company",
+   "picture": "events/lane-hauler",
+   "cash": 200,
+   "text": "An old hauler asks if it can follow you as far as you're going. It doesn't like the look of the lane, and it does like the look of you. It pays %d cr for the company."
+  }
+ ],
+ "rivals": {
+  "foes": 2,
+  "title": "You're not the only ones here",
+  "text": "There's another crew at the dig. They say they were here first, and they might even be right. They've got long knives, and they've seen what you found.",
+  "fight": "Tell them to clear off, and mean it",
+  "share": "Let them have most of it, and keep one piece",
+  "shared": "You keep one piece, and they take the rest. They're quite nice about it, once they've got what they want.",
+  "won": "They clear off, and they leave you to it. The whole find is yours.",
+  "lost": "They take everything you found. One of them says that you should have shared."
+ },
+ "sickness": {
+  "days": 2,
+  "text": "The landing party come back with a fever, and a rash that glows a little in the dark. Everybody who's worked at digs knows about it, and nobody told you. The crew spend two days in their bunks, and they won't be fit for a fight for a while.",
+  "treated": "The landing party come back with a fever, and a rash that glows a little in the dark. You put them in the medical bay, and by supper they're complaining about the food."
+ },
+ "per_part": 1
+}

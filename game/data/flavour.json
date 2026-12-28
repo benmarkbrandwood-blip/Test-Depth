@@ -189,7 +189,7 @@
  ],
  "lure": "The pay is far better than a job like this deserves, and the client already knows how much you can carry.",
  "texts": {
-  "rich_warning": "People on the dock are talking about a ship with a full strongbox. Your crew are proud of you, and they've been saying so in bars. Be careful who you work for.",
+  "rich_warning": "People on the dock are talking about a ship with a full strongbox. Your crew are proud of you, and they've been saying so in bars. Be careful who you work for, and think about putting some of it in the bank.",
   "thief": "Someone who had heard too much in the bar has been in the strongbox: %d cr gone while the crew were out at the stalls.",
   "lure_sprung": "The client at the other end is not there. Instead, a ship is waiting on the lane, and its crew come aboard before the lines are made fast. They knew what you carried, because your crew told them."
  },

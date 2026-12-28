@@ -54,7 +54,7 @@
  "start_adrift": true,
  "adrift_watches": 4,
  "pursuit_limit": 3,
- "wage_per_day": 70,
+ "wage_per_day": 95,
  "hold_crates": 16,
  "bays": 1,
  "difficulty": {
@@ -71,8 +71,8 @@
   "step": 10,
   "presets": {
    "easy": {
-    "pay": 120,
-    "costs": 80,
+    "pay": 105,
+    "costs": 90,
     "faults": 60,
     "cash": 150,
     "deadline": 150,
@@ -143,7 +143,6 @@
  "rich_cash": 15000,
  "lure_percent": 12,
  "lure_pay_percent": 250,
- "thief_percent": 15,
  "thief_take_percent": 10,
  "client_warm_days": 20,
  "client_warm_percent": 110,
@@ -181,7 +180,27 @@
   "days": 20,
   "history": 10,
   "gain": 500,
-  "warn": 3
+  "warn": 3,
+  "savings": {
+   "branches": [
+    "haven",
+    "bulwark",
+    "anvil",
+    "tollhouse",
+    "citadel",
+    "harrow",
+    "umbra",
+    "brinehall",
+    "crossing",
+    "beacon"
+   ],
+   "fee_percent": 3,
+   "draft_percent": 10,
+   "sums": [
+    1000,
+    5000
+   ]
+  }
  },
  "board_fight": 3,
  "raid_fight": 2,
@@ -204,11 +223,11 @@
    },
    "botany": {
     "normal": 2000,
-    "hard": 2300
+    "hard": 1500
    },
    "tracking": {
     "normal": 3000,
-    "hard": 3000
+    "hard": 3500
    },
    "kidnap": {
     "normal": 5000,
@@ -228,7 +247,7 @@
    },
    "marque": {
     "normal": 2500,
-    "hard": 2500
+    "hard": 3200
    },
    "freelance": {
     "normal": 0,
@@ -236,24 +255,34 @@
    }
   },
   "warrant_pay": {
-   "normal": 115
+   "normal": 115,
+   "hard": 130
   },
   "trace_pay": {
    "easy": 70,
-   "hard": 90
+   "hard": 110
   },
   "kind_pay": {
    "snatch": {
     "easy": 90,
-    "hard": 77
+    "hard": 110
    },
    "mark": {
     "easy": 95,
-    "hard": 85
+    "hard": 110
    },
    "relic": {
     "easy": 80,
-    "hard": 102
+    "hard": 110,
+    "normal": 90
+   },
+   "botanical": {
+    "normal": 115,
+    "hard": 150
+   },
+   "prize": {
+    "normal": 115,
+    "hard": 170
    }
   },
   "names": {
@@ -277,7 +306,6 @@
   "taken": 2,
   "foes": 3
  },
- "late_percent": 125,
  "collector_crates": 4,
  "rollover_percent": 135,
  "big_debt": 2300,
@@ -361,6 +389,19 @@
   }
  },
  "upgrades": {
+  "padded_vests": {
+   "name": "Padded vests",
+   "fault": "",
+   "cost": 1100,
+   "hp_percent": 125,
+   "text": "A padded vest for everybody aboard, cut to go under a coat. Your people can take more punishment in any fight. Nobody likes wearing them until the first time they need to."
+  },
+  "strong_hatches": {
+   "name": "Reinforced hatches",
+   "fault": "",
+   "cost": 900,
+   "text": "Thicker hatches with better seals. Anyone who boards you has to come through the hard way, so there's one fewer of them by the time they reach you."
+  },
   "sealed_recycler": {
    "name": "Sealed water recycler",
    "fault": "recycler",
@@ -465,5 +506,14 @@
     "pay": 120
    }
   ]
+ },
+ "job_board": {
+  "on": 1,
+  "days": 4,
+  "percent": {
+   "easy": 100,
+   "normal": 85,
+   "hard": 60
+  }
  }
 }

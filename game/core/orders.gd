@@ -40,7 +40,7 @@ static func offered(game) -> Array:
 
 
 static func pay(game, o: Dictionary) -> int:
-	return o.pay * game.difficulty.pay / 100
+	return o.pay * maxi(100, game.difficulty.pay) / 100 * Career.kind_percent(game, "prize") / 100
 
 
 static func take(game, id: Variant) -> String:

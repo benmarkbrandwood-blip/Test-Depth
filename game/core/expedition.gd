@@ -3,6 +3,7 @@
 # Finds are not goods: no market lists them. They ride in the hold, a crate each, raw or tested.
 extends RefCounted
 
+const Chances = preload("chances.gd")
 const Career = preload("career.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
@@ -117,6 +118,9 @@ static func survey(game) -> String:
 		game.picked[game.port] = game.day()
 	game.expedition = {"kind": kind, "finds": found, "left": mini(rules.picks_max, Market.space(game))}
 	game.events.append({"kind": "surveyed", "count": found.size()})
+	if kind == "relic" and Chances.rivals(game):
+		game.expedition["rivals"] = 1          # another crew wants what was found
+		game.events.append({"kind": "rivals"})
 	if kind == "botanical" and not Pods.has(game, "lab") and not game.lab_deal.get("salvaged", false):
 		game.visit["wreck"] = 1          # the party has come on a wrecked ship with a laboratory aboard
 		game.events.append({"kind": "wreck_lab"})
@@ -140,13 +144,16 @@ static func take(game, index: Variant) -> String:
 	game.events.append({"kind": "took", "item": id, "lost": spoiled})
 	if out.left < 1 or out.finds.is_empty() or Market.space(game) < 1:
 		game.expedition = {}
+		Chances.sicken(game, out.kind)
 	return ""
 
 
 static func finish(game) -> String:
 	if game.expedition.is_empty():
 		return "no landing party is out"
+	var kind: String = game.expedition.kind
 	game.expedition = {}
+	Chances.sicken(game, kind)
 	return ""
 
 

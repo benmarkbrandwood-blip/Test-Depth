@@ -61,6 +61,10 @@ func _init() -> void:
 	Money.ask = false                    # the older tests borrow by themselves; test_lenders turns the question on
 	data.matters.daily_percent = 0       # crew matters begin only where test_matters asks
 	data.rules.job_turns.on = 0       # the listed terms of every job; test_turns turns it on
+	data.rules.job_board.on = 0
+	data.rules.wage_per_day = 70                      # the sums in the older tests were worked out at these prices; test_settings_differ reads the shipped ones
+	data.rules.career.kind_pay.erase("botanical")
+	data.chances.on = 0
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
 	data.rules.board_fight = 0           # and board by choices and dice; test_boarding_fights turns these on
 	data.rules.raid_fight = 0
@@ -85,6 +89,7 @@ func _init() -> void:
 		Money.ask = true               # and a few hundred where the Captain chooses the lender
 		test_random_games(300, 7000)
 		Money.ask = false
+		test_random_chance()
 		test_voyage()
 		test_job_rules()
 		test_two_jobs()
@@ -136,6 +141,13 @@ func _init() -> void:
 		test_clients()
 		test_loose_tongues()
 		test_upgrades()
+		test_savings()
+		test_settings_differ()
+		test_snags()
+		test_lucky()
+		test_job_board()
+		test_digs()
+		test_defences()
 		test_distress()
 		test_wording()
 		test_prizes()
@@ -927,7 +939,7 @@ func test_sharks() -> void:
 	game.apply({"type": "wait", "watches": 32})
 	check(game.debts.vell.owed == 1300, "not late on day 9")
 	game.apply({"type": "wait", "watches": 4})
-	check(game.debts.vell == {"owed": 1630, "due": 17, "late": 1}, "a quarter more: %s" % [game.debts.vell])
+	check(game.debts.vell == {"owed": Money._part(1300, data.peril.settings.normal.late), "due": 17, "late": 1} and game.debts.vell.owed > 1300, "more for being late: %s" % [game.debts.vell])
 	check(Market.space(game) == 14, "the collector took 4 of 6 crates")
 
 	game = fresh()                                  # rollover
@@ -1773,8 +1785,8 @@ func test_pods() -> void:
 	check(Reader.actions(game, "fit", "put on an extra hold") == [{"type": "fit", "pod": "cargo"}], "typed orders fit it, by its words")
 	check(Reader.actions(game, "fit", "fit the brig").map(func(a): return a.pod) == ["brig"], "or the brig by name")
 	check(data.has_yard("kilnholm") and not data.has_yard("haven"), "Kilnholm has a yard and Haven has none")
-	check(not game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "medibay"), "and not a pod nobody fits yet")
-	check(game.apply({"type": "fit", "pod": "medibay"}) != "", "a pod not on offer is refused")
+	check(not game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "berths"), "and not a pod nobody fits yet")
+	check(game.apply({"type": "fit", "pod": "berths"}) != "", "a pod not on offer is refused")
 	var cash: int = game.cash
 	var day: int = game.day()
 	check(game.apply({"type": "fit", "pod": "cargo"}) == "", "the cargo pod is fitted")
@@ -2518,7 +2530,7 @@ func test_finances() -> void:
 	var away: Dictionary = Money.picture(game, "greenreach")
 	check(here.have.map(func(p): return [p.kind, p.amount]) == [["cash", game.cash], ["job", 520], ["seen", 3 * game.seen.haven.water]], "what you have: %s" % [here.have])
 	check(away.have.back().kind == "usual" and away.have.back().amount == 3 * Market.average(data, "water", "sell"), "never there: the usual price")
-	check(here.owe.map(func(p): return [p.kind, p.amount]) == [["debt", 1300], ["late", 330]], "what you owe: %s" % [here.owe])
+	check(here.owe.map(func(p): return [p.kind, p.amount]) == [["debt", 1300], ["late", Money._part(1300, data.peril.settings.normal.late) - 1300]], "what you owe: %s" % [here.owe])
 	sail(game, "greenreach")
 	check(game.seen.greenreach.water == Market.price(game, "water", "sell"), "arriving, you see the prices")
 	check(Money.picture(game, "greenreach").have.any(func(p): return p.kind == "seen"), "and remember them")
@@ -2776,7 +2788,7 @@ func test_bounty_grades() -> void:
 	game.port = "kilnholm"
 	check(Bounty.offered(game).pay == 1000, "with no brig, the petty one")
 	game.pods.append("brig")
-	check(Bounty.offered(game).pay == 10000, "with a brig, the better one")
+	check(Bounty.offered(game).pay > 1000 and Bounty.offered(game).get("brig", false), "with a brig, the better one")
 	game.port = "skerry"
 	check(Bounty.offered(game).is_empty(), "pirate warrants wait for the lanes")
 	game.chapter = {"day": 1}
@@ -2793,7 +2805,7 @@ func test_bounty_grades() -> void:
 	other.port = "gutter"
 	other.prisoner = {"id": "varrow", "day": other.day()}
 	cash = other.cash
-	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + 36000 * 115 / 100 and other.standing.haldmark == -2, "or served, at a price")
+	check(other.apply({"type": "deliver"}) == "" and other.cash == cash + int(Bounty.entry(other, "varrow").pay) * data.rules.career.warrant_pay.normal / 100 and other.standing.haldmark == -2, "or served, at a price")
 
 	game = fresh()
 	check(not Expedition.backing_offered(game), "nobody lends against an empty hold")
@@ -3644,7 +3656,7 @@ func test_troubles() -> void:
 		g.morale = 3
 		for t in 3:
 			g.apply({"type": "order", "order": "quiet"})
-		calm += 1 if Troubles.is_open(g) else 0
+		calm += 1 if Troubles.is_open(g) and not g.dive.has("hole") else 0      # a warp bomb may start one at any spirits
 	check(calm == 0, "and no trouble comes of quiet running at ordinary spirits")
 	# the fight is between two people; neither can be sent; the spy case is not touched
 	var f = make.call(7, "fight", ["teller", "kovac"])
@@ -3837,12 +3849,12 @@ func test_doom() -> void:
 	var w = fresh()
 	w.chapter = _closed()
 	w.cash = 40000
-	check(Peril.thief_percent(w) > data.rules.thief_percent, "more money draws more thieves")
+	check(Peril.thief_percent(w) > data.peril.settings.normal.thief, "more money draws more thieves")
+	for n in data.peril.settings.normal.dies_at - 1:
+		Peril.robbed(w)
+	check(w.ending.is_empty() and w.events.any(func(e): return e.kind == "robbed_hurt"), "robbed again and again, hurt but alive")
 	Peril.robbed(w)
-	Peril.robbed(w)
-	check(w.ending.is_empty() and w.events.any(func(e): return e.kind == "robbed_hurt"), "robbed twice, hurt but alive")
-	Peril.robbed(w)
-	check(w.ending.get("outcome", "") == "wounds", "the third time in a short while is the end")
+	check(w.ending.get("outcome", "") == "wounds", "once too often in a short while is the end")
 	var spaced = fresh()
 	spaced.chapter = _closed()
 	for n in 4:
@@ -5780,3 +5792,159 @@ func test_reader_junk() -> void:
 					copy.apply(action)
 		check(Save.to_text(game) == before, "reading a line changes nothing")
 	check(made > 2000, "actions tried: %d" % made)
+
+
+# G62: savings, luck, stops in the lanes, rivals and sickness at digs, better parts. The fixed tests run with chance switched off.
+const Chances = preload("res://core/chances.gd")
+const Setting = preload("res://core/career.gd")
+
+
+func test_savings() -> void:
+	var Money = load("res://core/money.gd")
+	var game = fresh()
+	var cfg: Dictionary = data.rules.bank.savings
+	game.port = cfg.branches[0]
+	game.cash = 6000
+	game.debts.erase("bank")
+	var sum: int = cfg.sums[0]
+	check(game.apply({"type": "bank_in", "amount": sum}) == "" and game.cash == 6000 - sum, "money goes into the bank")
+	var kept: int = Money.savings(game)
+	check(kept == sum - Money.percent(sum, cfg.fee_percent), "less the bank's fee")
+	check(Money.savings(Save.from_text(Save.to_text(game), data).game) == kept, "savings are saved with the game")
+	check(Money.bank_refuses(game) != "", "the bank lends nothing to somebody with savings")
+	check(game.apply({"type": "bank_in", "amount": 7}) != "", "an odd sum is refused")
+	game.cash = 100
+	Money.pay(game, 300)
+	check(game.cash == 0 and Money.savings(game) < kept - 200, "a bill the cash can't meet comes out of savings, with a charge")
+	var left: int = Money.savings(game)
+	game.port = "reliquary"
+	check(game.apply({"type": "bank_out", "amount": left}) != "", "only a branch pays out")
+	game.port = cfg.branches[0]
+	check(game.apply({"type": "bank_out", "amount": left}) == "" and game.cash == left and Money.savings(game) == 0, "everything can be taken out")
+
+
+func test_settings_differ() -> void:
+	var s: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/peril.json")).settings       # as shipped, not as pinned above
+	for key in ["thief", "late", "foe_hp", "radar", "board_on", "alongside"]:
+		check(s.easy[key] <= s.normal[key] and s.normal[key] <= s.hard[key] and s.easy[key] < s.hard[key], key + " is worse on harder settings")
+	for key in ["dies_at", "sound"]:
+		check(s.easy[key] >= s.normal[key] and s.normal[key] >= s.hard[key] and s.easy[key] > s.hard[key], key + " is kinder on easier settings")
+	var c: Dictionary = data.chances.settings
+	for key in ["snag", "rivals", "sickness"]:
+		check(c.easy[key] < c.normal[key] and c.normal[key] < c.hard[key], key + " comes oftener on harder settings")
+	check(c.easy.luck > c.normal.luck and c.normal.luck > c.hard.luck and c.hard.luck > 0, "luck comes less often on Hard, and still comes")
+
+
+func test_snags() -> void:
+	for s in data.chances.snags:
+		for how in ["mend", "push"]:
+			var game = fresh()
+			game.cash = 5000
+			game.port = "haven"
+			check(game.apply({"type": "travel", "to": "kilnholm"}) == "", "away")
+			var due: int = game.voyage.arrive
+			game.matters["snag"] = s.id
+			check(game.legal_actions().size() == 2 and game.legal_actions().all(func(a): return a.type == "snag"), s.id + ": the two answers, and nothing else")
+			check(game.apply({"type": "wait", "watches": 1}) != "", s.id + ": nothing else can be done first")
+			game = Save.from_text(Save.to_text(game), data).game
+			check(game.matters.get("snag") == s.id, s.id + " is still there in a loaded game")
+			check(Words.action(game, {"type": "snag", "how": how}) != "", s.id + ": " + how + " is worded")
+			check(game.apply({"type": "snag", "how": how}) == "" and not Chances.open(game), s.id + ": " + how + " settles it")
+			var over: Dictionary = game.events.filter(func(e): return e.kind == "snag_over")[-1]
+			check(game.voyage.arrive == due + over.watches, s.id + ": the delay is what was said")
+			check(how == "push" or over.watches == s.mend.watches, s.id + ": mending has no surprises")
+			check(Words.event(data, over) != "", s.id + " has its words")
+
+
+func test_lucky() -> void:
+	for n in 40:
+		var game = fresh()
+		game.port = "haven"
+		game.cash = 1000
+		game.apply({"type": "travel", "to": "kilnholm"})
+		game.watch += n % 3
+		game.voyage.arrive = game.watch + 1 + n % 5
+		game.game_seed = n
+		game.cash = 1000
+		Chances.lucky(game)
+		check(game.cash >= 1000 and game.voyage.arrive > game.watch, "luck never costs anything, and never lands the ship in the past")
+
+
+func test_job_board() -> void:
+	data.rules.job_board.on = 0
+	var game = fresh()
+	game.port = "haven"
+	var all: int = Jobs.offers(game).size()
+	data.rules.job_board.on = 1
+	var seen: Dictionary = {}
+	var least := 999
+	for d in 60:
+		game.watch = d * 4 * 4
+		var n: int = Jobs._on_board(game, range(8).map(func(i): return {"id": "t%d" % i})).size()
+		least = mini(least, n)
+		seen[n] = true
+	check(all > 0 and least >= 1, "somebody always has work")
+	check(Jobs._on_board(game, [{"id": "a"}]).size() == 1, "a single offer is never dropped")
+	check(seen.size() > 1 or data.rules.job_board.percent[Setting.setting(game)] >= 100, "who has work changes from visit to visit")
+	data.rules.job_board.on = 0
+
+
+func test_digs() -> void:
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "reliquary"
+	game.expedition = {"kind": "relic", "finds": data.expeditions.kinds.relic["items"].slice(0, 3).map(func(i): return i.id), "left": 3, "rivals": 1}
+	check(game.legal_actions().all(func(a): return a.type == "rivals"), "the other crew has to be answered first")
+	check(game.apply({"type": "take", "index": 0}) != "", "nothing can be taken before that")
+	var fought = Save.from_text(Save.to_text(game), data).game
+	check(game.apply({"type": "rivals", "how": "share"}) == "" and game.expedition.left == 1, "sharing leaves one piece")
+	check(fought.apply({"type": "rivals", "how": "fight"}) == "" and not fought.fight.is_empty(), "or it comes to a fight")
+	var side: Array = fought.fight.units.filter(func(u): return u.side == "them")
+	check(fought.legal_actions().any(func(a): return a.type.begins_with("fight")), "and the fight can be fought")
+	for u in side:
+		u.hp = 0
+	fought.fight = {}
+	Chances.after(fought, {"result": "won", "share": 1.0, "hurt": "", "why": "rivals", "down": []})
+	check(fought.expedition.left == 3 and not fought.expedition.has("rivals"), "won: the whole find is ours")
+
+	data.chances.on = 1
+	var kept: int = data.chances.settings[Setting.setting(game)].sickness
+	data.chances.settings[Setting.setting(game)].sickness = 100
+	var Peril = load("res://core/peril.gd")
+	var sick = fresh()
+	sick.chapter = _closed()
+	Chances.sicken(sick, "botanical")
+	check(sick.voyage.is_empty(), "plants make nobody ill")
+	Chances.sicken(sick, "relic")
+	check(not sick.voyage.is_empty() and Peril.tired(sick), "dig sickness lays the crew up, and leaves them weak")
+	var cared = fresh()
+	cared.chapter = _closed()
+	cared.pods.append("medibay")
+	Chances.sicken(cared, "relic")
+	check(cared.voyage.is_empty() and not Peril.tired(cared), "a medical bay deals with it on board")
+	check(Peril.wound_cost(cared) * 2 == Peril.wound_cost(sick) and Peril.tired_days(cared) < Peril.tired_days(sick), "and the crew are mended sooner, for less")
+	data.chances.settings[Setting.setting(game)].sickness = kept
+	data.chances.on = 0
+
+
+func test_defences() -> void:
+	var plain = fresh(5)
+	var vests = fresh(5)
+	vests.matters["upgrades"] = ["padded_vests"]
+	Fight.start(plain, "home", ["okoye"], 3, "raid")
+	Fight.start(vests, "home", ["okoye"], 3, "raid")
+	check(range(2).all(func(i): return vests.fight.units[i].hp > plain.fight.units[i].hp), "padded vests help everybody on our side")
+	check(vests.fight.units[2].hp == plain.fight.units[2].hp, "and nobody on theirs")
+	var game = fresh()
+	game.port = data.rules.repair_port
+	game.cash = 5000
+	check(game.apply({"type": "upgrade", "part": "strong_hatches"}) == "" and not game.faults.has(""), "hatches are bought like any part, and mend no fault")
+
+
+# The same random games with luck, stops in the lanes and a thin job board switched on, as they are in the real game.
+func test_random_chance() -> void:
+	data.chances.on = 1
+	data.rules.job_board.on = 1
+	test_random_games(150, 9000)
+	data.chances.on = 0
+	data.rules.job_board.on = 0

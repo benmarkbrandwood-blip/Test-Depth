@@ -79,7 +79,7 @@ static func close(game, outcome: String) -> void:
 	for debt in game.debts.values():
 		owed += debt.owed
 	game.ending = {"outcome": outcome, "spy": game.case.spy, "day": game.day(), "reason": game.data.spy_case.crew[game.case.spy].reason,
-		"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash, "owed": owed, "morale": game.morale}
+		"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash + Money.savings(game), "owed": owed, "morale": game.morale}
 	game.deciding = {}
 	game.fight = {}
 	game.duel = {}
@@ -125,7 +125,7 @@ static func settle(game) -> void:
 		for debt in game.debts.values():
 			owed += debt.owed
 		var told := {"outcome": game.verdict, "spy": spy, "day": game.day(), "reason": game.data.spy_case.crew[spy].reason,
-			"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash, "owed": owed, "morale": game.morale}
+			"wrong": game.wrong.duplicate(), "hired": game.hired.duplicate(), "cash": game.cash + Money.savings(game), "owed": owed, "morale": game.morale}
 		if game.verdict == "arrested":
 			game.ending = told
 			game.events.append({"kind": "ended"})

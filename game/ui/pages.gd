@@ -21,6 +21,8 @@ const Storylets = preload("res://core/storylets.gd")
 const Deck = preload("res://core/deck.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
+const Chances = preload("res://core/chances.gd")
+const Peril = preload("res://core/peril.gd")
 const Duel = preload("res://core/duel.gd")
 const HeatView = preload("res://ui/heat_view.gd")
 const DuelScope = preload("res://ui/duel_scope.gd")
@@ -916,6 +918,9 @@ static func _port(ui, page: Node) -> void:
 	if game.vacancy != "":
 		_vacancy(ui, page)
 		return
+	if Chances.open(game):
+		_snag(ui, page)
+		return
 	if Money.short(game) and game.deciding.is_empty():
 		_short(ui, page)
 		return
@@ -1218,6 +1223,12 @@ static func _dock_picture(ui, page: Node) -> void:
 			_picture(page, "things/ore-carrier" if game.job.id == "j22" else ("things/relief-ship" if game.data.jobs[game.job.id].type in ["relief", "medical"] else "things/courier"))
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
+	elif Chances.open(game):
+		var stopped := HBoxContainer.new()
+		page.add_child(stopped)
+		_picture(stopped, "events/lane-adrift", 220)
+		if Chances.now(game).picture != "events/lane-adrift":
+			_picture(stopped, Chances.now(game).picture, 220)
 	elif not game.dive.is_empty():
 		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"))
 	elif Fuel.at_depot(game):
@@ -1270,6 +1281,19 @@ static func _short(ui, page: Node) -> void:
 		var srow := _row(page)
 		for a in sells:
 			_chip(ui, srow, Words.action(game, a), a)
+
+
+# The ship has dropped out of warp. What is wrong, what each choice costs, and what it does to the jobs in hand.
+static func _snag(ui, page: Node) -> void:
+	var game = ui.game
+	var s: Dictionary = Chances.now(game)
+	_text(page, s.title.to_upper(), true)
+	_text(page, s.text)
+	for job in Jobs.held(game):
+		_text(page, "%s is due on day %d. As things stand, you'll reach %s on day %d." % [Words.job_name(game, job.id), job.day + Jobs.allowed(game, job), Words.port(ui.data, game.voyage.to), 1 + game.voyage.arrive / 4])
+	var row := _row(page)
+	for a in Chances.moves():
+		_chip(ui, row, Words.action(game, a), a)
 
 
 static func _last_call(ui, page: Node) -> void:
@@ -1740,12 +1764,19 @@ static func _checklist(ui, page: Node) -> void:
 		row.add_child(label)
 
 
+# Said before any fight the Captain can still avoid: losing one with a hurt crew is the end.
+static func _tired_note(ui, page: Node) -> void:
+	if Peril.tired(ui.game):
+		_text(page, "Your crew are still hurt from the last fight, and won't be themselves until day %d. They'll start with half their strength, and they won't last long. If you lose this one, you won't get away." % Peril.rested_on(ui.game)).name = "TiredWarning"
+
+
 # Who goes across with the Captain, should it come to blades.
 static func _party_chips(ui, page: Node) -> void:
 	var game = ui.game
 	if not Bar.mustering(game):
 		return
 	_text(page, "Who's going across with you? Their crew may put up a fight.%s" % ("" if Bar.limit(game) >= 4 else " It's a small ship, and only %d can fit through the airlock with you." % Bar.limit(game)))
+	_tired_note(ui, page)
 	var mates := _row(page)
 	for who in Bar.companions(game):
 		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
@@ -2594,7 +2625,14 @@ static func _samples(ui, page: Node) -> void:
 	if game.finds.is_empty() and game.expedition.is_empty() and kind == "" and not Expedition.buys_here(game):
 		return
 	_text(page, "Finds", true)
-	if not game.expedition.is_empty():
+	if game.expedition.has("rivals"):
+		_text(page, ui.data.chances.rivals.title.to_upper(), true)
+		_text(page, ui.data.chances.rivals.text)
+		_tired_note(ui, page)
+		var answers := _row(page)
+		for how in ["share", "fight"]:
+			_chip(ui, answers, Words.action(game, {"type": "rivals", "how": how}), {"type": "rivals", "how": how})
+	elif not game.expedition.is_empty():
 		_text(page, "The landing party is out. You can take %d more, and each one fills a crate. You won't know what they're worth until you test them or sell them." % game.expedition.left)
 	else:
 		var held: PackedStringArray = []
@@ -2692,6 +2730,22 @@ static func _finances(ui, page: Node) -> void:
 		_text(page, "You paid %d cr for the goods aboard." % paid)
 
 
+# Money left with the bank: out of reach of thieves, and of the Captain, except at a branch.
+static func _savings(ui, page: Node, trading: bool) -> void:
+	var game = ui.game
+	var rules: Dictionary = ui.data.rules.bank.savings
+	var held: int = Money.savings(game)
+	_text(page, ("You have %d cr saved there. " % held if held > 0 else "") + "Thieves can't touch money that's in the bank, and people talk less about a ship that isn't carrying much. The bank keeps %d%% of whatever you put in. You can only use your savings at a branch. If you run short anywhere else, the bank will pay the bill, but it charges %d%% for doing it." % [rules.fee_percent, rules.draft_percent])
+	_text(page, "Branches: %s." % Words.places(ui.data, rules.branches))
+	var moves: Array = Money.saving_moves(game) if trading else []
+	if not moves.is_empty():
+		var row := _row(page)
+		for a in moves:
+			_chip(ui, row, Words.action(game, a), a)
+	elif trading and Money.branch(game) and game.debts.has("bank"):
+		_text(page, "You can't save with them until you've paid back their loan.")
+
+
 static func _money(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
@@ -2723,6 +2777,7 @@ static func _money(ui, page: Node) -> void:
 			_text(page, "Not now: %s." % why)
 		elif trading:
 			_chip(ui, _row(page), "Borrow from Quillon Bank", {"type": "borrow", "shark": "bank"})
+	_savings(ui, page, trading)
 	if game.lab_deal.get("loan", 0) > 0:
 		_text(page, "You owe the plant consortium %d cr, taken from your sales of plants." % game.lab_deal.loan)
 	if game.career.get("owed", 0) > 0:

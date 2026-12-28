@@ -121,6 +121,42 @@
   "events/kidnap-taking": [
    "still_events_kidnap-taking"
   ],
+  "events/lane-adrift": [
+   "passage_dropout",
+   "still_events_lane-adrift"
+  ],
+  "events/lane-coolant": [
+   "scene_events-lane-coolant",
+   "still_events_lane-coolant"
+  ],
+  "events/lane-crates": [
+   "scene_events-lane-crates",
+   "come_events-lane-crates",
+   "still_events_lane-crates"
+  ],
+  "events/lane-debris": [
+   "scene_events-lane-debris",
+   "come_events-lane-debris",
+   "still_events_lane-debris"
+  ],
+  "events/lane-fast": [
+   "scene_events-lane-fast",
+   "come_events-lane-fast",
+   "still_events_lane-fast"
+  ],
+  "events/lane-hauler": [
+   "scene_events-lane-hauler",
+   "come_events-lane-hauler",
+   "still_events_lane-hauler"
+  ],
+  "events/lane-lost": [
+   "scene_events-lane-lost",
+   "still_events_lane-lost"
+  ],
+  "events/lane-supper": [
+   "scene_events-lane-supper",
+   "still_events_lane-supper"
+  ],
   "events/lanes-open": [
    "passage_lanes",
    "still_events_lanes-open"

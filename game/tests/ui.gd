@@ -1389,6 +1389,45 @@ func deck_screens() -> void:
 	game.voyage = {}
 
 
+# G62: a stop in the lanes, another crew at a dig, the bank's branch and the yard's defences each have their page and their buttons.
+func luck_screens() -> void:
+	for s in ui.data.chances.snags:
+		ui.start(6)
+		var game = ui.game
+		game.port = "haven"
+		game.apply({"type": "travel", "to": "kilnholm"})
+		game.matters["snag"] = s.id
+		ui.refresh()
+		await process_frame
+		check(_on_screen(ui, s.title.to_upper()) and _on_screen(ui, s.text), s.id + ": the page says what has happened")
+		for how in ["mend", "push"]:
+			check(find_chip({"type": "snag", "how": how}) != null, s.id + ": a button to " + how)
+		ui.refresh()
+		for n in 3:
+			await process_frame          # the page has to settle before it can be measured
+		check(_visible_text(ui, []).is_empty(), s.id + ": nothing is cut off: %s" % [_visible_text(ui, [])])
+	ui.start(6)
+	var game = ui.game
+	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	game.port = "reliquary"
+	game.expedition = {"kind": "relic", "finds": [ui.data.expeditions.kinds.relic["items"][0].id], "left": 1, "rivals": 1}
+	game.matters["peril"] = {"hurt_day": game.day()}
+	ui.refresh()
+	await process_frame
+	check(find_chip({"type": "rivals", "how": "share"}) != null and find_chip({"type": "rivals", "how": "fight"}) != null, "the other crew can be answered either way")
+	check(ui.find_child("TiredWarning", true, false) != null, "and a hurt crew is warned about first")
+	ui.start(6)
+	game = ui.game
+	game.port = ui.data.rules.bank.savings.branches[0]
+	game.cash = 9000
+	game.debts.erase("bank")
+	check(find_chip({"type": "bank_in", "amount": ui.data.rules.bank.savings.sums[0]}) != null, "money can be put in the bank")
+	game.port = ui.data.rules.repair_port
+	for id in ["padded_vests", "strong_hatches"]:
+		check(find_chip({"type": "upgrade", "part": id}) != null, "the yard sells " + id)
+	check(find_chip({"type": "fit", "pod": "medibay"}) != null, "and a medical bay")
+
+
 # The wave: its card leads on into the whole reel and the win scene, then play goes on.
 func wave_reel_screens() -> void:
 	ui.start(6)
@@ -1919,6 +1958,8 @@ func _run() -> void:
 	root.add_child(ui)
 	load("res://core/career.gd").quick = true      # a game starts the settings from the player's file; the older tests play the story straight through
 	ui.data.rules.job_turns.on = 0       # the listed terms of every job; test_turns turns it on
+	ui.data.rules.job_board.on = 0
+	ui.data.chances.on = 0
 	ui.data.rules.start_adrift = false      # these tests begin docked; adrift() turns it on
 	ui.data.rules.board_fight = 0
 	ui.data.rules.raid_fight = 0
@@ -2116,6 +2157,7 @@ func _run() -> void:
 	await wave_reel_screens()
 	await storylet_screens()
 	await deck_screens()
+	await luck_screens()
 	await plant_screens()
 	await awakening_wait()
 	await other_wordings()

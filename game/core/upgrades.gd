@@ -33,6 +33,7 @@ static func buy(game, id: Variant) -> String:
 	var ups: Array = game.matters.get("upgrades", [])
 	ups.append(id)
 	game.matters["upgrades"] = ups
-	game.faults[part.fault] = {"broken": 0, "patched": 0, "in": 0}
+	if part.fault != "":
+		game.faults[part.fault] = {"broken": 0, "patched": 0, "in": 0}
 	game.events.append({"kind": "upgraded", "part": id})
 	return ""

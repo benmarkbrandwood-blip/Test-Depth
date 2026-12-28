@@ -14,11 +14,13 @@ static var ask := true
 # (under way, at a station, in a scene) the game borrows from the first lender itself, so cash never stays below zero there.
 static func pay(game, amount: int) -> void:
 	game.cash -= amount
+	_draft(game)
 	if game.cash < 0 and not can_ask(game):
 		cover(game)
 
 
 static func cover(game) -> void:
+	_draft(game)
 	while game.cash < 0:
 		_lend(game, _lender(game))
 
@@ -42,6 +44,7 @@ static func options(game) -> Array:
 
 # After every action: a shortfall nobody can ask about, or nobody can cover, is borrowed at once.
 static func settle_short(game) -> void:
+	_draft(game)
 	if game.cash >= 0:
 		return
 	if not can_ask(game) or (not busy(game) and options(game).is_empty()):
@@ -83,6 +86,65 @@ static func repayment(game) -> int:
 	return rules.loan_amount + percent(rules.loan_repay - rules.loan_amount, game.difficulty.loan)
 
 
+# ---- Savings at Quillon Bank (G62): safe from thieves, but only to be had at a branch ----
+
+static func savings(game) -> int:
+	return game.matters.get("savings", 0)
+
+
+static func branch(game) -> bool:
+	return game.at == "" and game.voyage.is_empty() and game.port in game.data.rules.bank.savings.branches
+
+
+# The sums that can be put in or taken out here. The bank keeps a little of what is put in; everything can be taken out at once.
+static func saving_moves(game) -> Array:
+	if not branch(game):
+		return []
+	var out: Array = []
+	for sum in game.data.rules.bank.savings.sums:
+		if not game.debts.has("bank") and game.cash >= sum:
+			out.append({"type": "bank_in", "amount": sum})
+	for sum in game.data.rules.bank.savings.sums:
+		if savings(game) > sum:
+			out.append({"type": "bank_out", "amount": sum})
+	if savings(game) > 0:
+		out.append({"type": "bank_out", "amount": savings(game)})
+	return out
+
+
+static func save(game, amount: Variant, putting_in: bool) -> String:
+	if not branch(game):
+		return "Quillon Bank has no branch here"
+	if putting_in and game.debts.has("bank"):
+		return "the bank wants its loan back first"
+	var type: String = "bank_in" if putting_in else "bank_out"
+	if not amount is int or not saving_moves(game).has({"type": type, "amount": amount}):
+		return "the bank can't do that"
+	var fee: int = percent(amount, game.data.rules.bank.savings.fee_percent) if putting_in else 0
+	game.cash += -amount if putting_in else amount
+	game.matters["savings"] = savings(game) + (amount - fee if putting_in else -amount)
+	if savings(game) <= 0:
+		game.matters.erase("savings")
+	game.events.append({"kind": type, "amount": amount, "fee": fee, "left": savings(game)})
+	return ""
+
+
+# A bill the cash cannot meet is paid out of savings, for a charge, before anybody is asked for a loan.
+static func _draft(game) -> void:
+	if game.cash >= 0 or savings(game) <= 0:
+		return
+	var by: int = 100 + game.data.rules.bank.savings.draft_percent
+	var got: int = mini(-game.cash, savings(game) * 100 / by)
+	if got <= 0:
+		return
+	var took: int = mini(savings(game), percent(got, by))
+	game.cash += got
+	game.matters["savings"] = savings(game) - took
+	if savings(game) <= 0:
+		game.matters.erase("savings")
+	game.events.append({"kind": "bank_draft", "amount": got, "fee": took - got, "left": savings(game)})
+
+
 # The sharks owed, without the bank.
 static func shark_debts(game) -> Array:
 	return game.data.rules.sharks.filter(func(who): return game.debts.has(who))     # always in the same order: a loaded game sorts its keys
@@ -98,6 +160,8 @@ static func bank_refuses(game) -> String:
 	var bank: Dictionary = game.data.rules.bank
 	if not game.debts.is_empty() or game.lab_deal.get("loan", 0) > 0:
 		return "the bank lends only to those who owe nobody, and one loan at a time"
+	if savings(game) > 0:
+		return "you have savings with them, so they don't see why you'd need a loan"
 	var then: Array = []
 	for row in game.ledger:
 		if row[0] <= game.day() - bank.history:
@@ -195,6 +259,8 @@ static func rollover(game) -> String:
 # Returns {"have": [...], "owe": [...]} of {"kind", "label", "amount"}. Nothing here is a promise.
 static func picture(game, place: String) -> Dictionary:
 	var have: Array = [{"kind": "cash", "label": "Cash in hand", "amount": game.cash}]
+	if savings(game) > 0:
+		have.append({"kind": "saved", "label": "Savings at Quillon Bank", "amount": savings(game)})
 	if not game.job.is_empty():
 		have.append({"kind": "job", "label": "Pay promised for the job in hand (not yours until it is done; less if late)", "amount": game.job.pay})
 	var known := 0
@@ -213,7 +279,7 @@ static func picture(game, place: String) -> Dictionary:
 	for who in game.debts:
 		owe.append({"kind": "debt", "lender": who, "label": "Owed, interest included", "amount": game.debts[who].owed})
 		if who != "bank":
-			late += _part(game.debts[who].owed, game.data.rules.late_percent) - game.debts[who].owed
+			late += _part(game.debts[who].owed, Peril.by_setting(game).late) - game.debts[who].owed
 	if late > 0:
 		owe.append({"kind": "late", "label": "More if paid late", "amount": late})
 	return {"have": have, "owe": owe}
@@ -235,7 +301,7 @@ static func overdue(game) -> void:
 			continue
 		while game.day() > debt.due:
 			debt["late"] = 1
-			debt.owed = maxi(debt.owed, _part(debt.owed, rules.late_percent))      # rounding must never wipe out a tiny debt
+			debt.owed = maxi(debt.owed, _part(debt.owed, Peril.by_setting(game).late))      # rounding must never wipe out a tiny debt
 			debt.due += rules.loan_days
 			var left: int = rules.collector_crates
 			for good in game.data.goods:

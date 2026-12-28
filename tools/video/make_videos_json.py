@@ -52,6 +52,10 @@ for n in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "win"]:      # the 
     add("events/reel-" + n, "story_reel-" + n, True)
 for port in ["kilnholm", "slipway", "tarn", "tally", "farside", "verge", "tether"]:      # the seven worlds at their release: the rings spread
     add("events/release-" + port, "story_release-" + port, True)
+for n in ["debris", "hauler", "crates", "fast", "coolant", "lost", "supper"]:      # what a trip throws up: the kinds of clip take turns
+    add("events/lane-" + n, "come_events-lane-" + n, True)       # the ship comes in
+    add("events/lane-" + n, "scene_events-lane-" + n, True)      # the scene moves (video model), with the real ship laid over it
+add("events/lane-adrift", "passage_dropout", True)
 add("voyage/depot", "loop_depot", True)
 add("voyage/depot-docked", "depot_docked", True)
 add("voyage/fold-in", "passage_fold-in", True)

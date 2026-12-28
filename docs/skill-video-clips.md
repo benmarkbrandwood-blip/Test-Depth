@@ -136,6 +136,9 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 | `tools/video/lights_zoom.sh` | push-in with a distant ship's flashing lights crossing a dark gap |
 | `tools/video/flash_out.sh` | a ship lost in a flash: `collapse` (white, silent) or `vanish` (pale blue), then empty stars; `passage_collapse_<ship>`, `passage_vanish_<ship>` |
 | `tools/video/moon_leaves.py` | intro panel 1b: the cybernetic moon speeds away into space and leaves the earthlike planet (moon cut from its black sky, drawn frame by frame) |
+| `tools/video/dropout.py` | the ship falls out of warp: rides the lane, shudders, a white flash, then drifts to a stop with its lights going down; ends on the picture `events/lane-adrift` (`passage_dropout.mp4`; 2026-12-28) |
+| `tools/video/ship_in.py` | the real ship cut-out comes in from the left and stops where the still has it; since 2026-12-28 also for `events/lane-fast`, `-debris`, `-hauler` and `-crates` (`come_events-lane-*.mp4`) |
+| `tools/video/ship_over.py` | the real ship cut-out laid over a scene that the video model has animated **without** the ship (`scene_events-lane-*.mp4`) |
 | `tools/pictures/fold_stills.py` | the game ship in the vortex for `voyage/fold-in`, `fold-out`, `intro/12-under` |
 - **The faction speakers** (`images/people/speakers/<faction>-body.webp` and `-face.webp`, seeds 4501 to 4515): Haldmark (iron-grey officer in a dark green coat), the Arc Concord (a calm silver-haired leader in a pale grey robe), Brokers (a sleek financier in a charcoal suit), the Guild (a weathered grower in a green work coat), the Consortium (a polished executive in white and pale blue), the Union (a bearded worker in an orange jacket), the Syndicates (a smiling boss in a dark red coat) and the Choir (a serene elder in a pale hood and linen). The body picture and the face portrait share a seed so the two look alike. Reuse these in every clip that shows a politician. Standing-and-breathing clips: `speaker_<faction>.mp4` (portrait, 320x480).
 - **Image models draw the real Moon and the real Earth** unless told "machine" and "invented"; the cybernetic moon needed a 4th try (`images/mood/cyber-moon.webp`, seed 4407). The earthlike planet is `images/mood/earthlike.webp`.
@@ -143,3 +146,14 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 
 
 **Never overwrite a clip in place while the game may be running (2026-12-26).** Re-converting the face and speaker clips with `ffmpeg -y` straight onto the `.ogv` files while the operator's game was open (playing Brandt's face on the Citadel dock) was followed by a crash when the Map tab was opened. The converter now writes `NAME.part.ogv` and swaps it in with an atomic rename. Still: check `pgrep -af godot | grep -v headless` before a bulk convert or an import, and do not run `--import` against a game being played.
+
+### 8f. Lane events, 2026-12-28
+
+- **Never give the video model our ship, even from a sharp key and with "rigid" in the prompt.** In the wreckage scene the dish shrank to a smudge and the aerials went within a second. Render the backdrop alone and lay the ship over it with `ship_over.py`.
+- **Fewer objects read better.** The wreckage picture had thirteen wrecks and was cut to four (operator).
+- Works: vapour from a burst pipe (locked camera, 97 frames); wrecks and a hauler (73 frames, reversed so that it ends on the still).
+- Crates in front of a sun: two of them melt after two seconds; only the first 44 frames are used.
+- A hologram "flickering" goes dark and changes shape. Reversed, that is the chart coming back in pieces, which suited the event.
+- Steam over a supper table: with only a first key an arm reached in from the edge; with the same picture as first and last key the steam stood still (operator). It is now `tools/video/steam_rise.py`: the steam is lifted off the wall and carried upwards, no model. Lane streaks: with one key they burned out to white; pinned at both ends they flow well.
+- **A clip pinned at both ends can come out frozen: compare two middle frames, not only the sheet.**
+- **Rotation:** a picture's clips play in turn, and the game now remembers the last one between sittings (`game/ui/clips.gd`).

@@ -13,7 +13,7 @@
     "tollhouse",
     "kilnholm"
    ],
-   "pay": 1500,
+   "pay": 1870,
    "why": "it carries the Concord's bribes to the border, in a very good briefcase"
   },
   {
@@ -24,7 +24,7 @@
     "tollhouse",
     "tally"
    ],
-   "pay": 1200,
+   "pay": 1500,
    "why": "it feeds a Concord garrison that Command would like to see go home hungry"
   },
   {
@@ -35,7 +35,7 @@
     "tally",
     "pennant"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "it has the Concord's shipping plans aboard, and a clerk who can't stop talking about them"
   },
   {
@@ -46,7 +46,7 @@
     "tollhouse",
     "pennant"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "it takes the week's tolls to the capital, and the crew have started spending them"
   },
   {
@@ -57,7 +57,7 @@
     "tollhouse",
     "citadel"
    ],
-   "pay": 1800,
+   "pay": 2250,
    "why": "three Concord ministers are aboard, travelling as a family of florists"
   },
   {
@@ -68,7 +68,7 @@
     "citadel",
     "rime"
    ],
-   "pay": 1600,
+   "pay": 2000,
    "why": "it's carrying officers on leave, and Command wants a few days of their conversation"
   },
   {
@@ -79,7 +79,7 @@
     "citadel",
     "oxide"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "it carries metal for warships that haven't been built yet, and Command would like to keep it that way"
   },
   {
@@ -90,7 +90,7 @@
     "citadel",
     "tinker"
    ],
-   "pay": 1200,
+   "pay": 1500,
    "why": "it's towing something under a sheet, and nobody at Tinker will say what"
   },
   {
@@ -101,7 +101,7 @@
     "rime",
     "farside"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "it's the only fuel the Concord's far pickets will see this month"
   },
   {
@@ -112,7 +112,7 @@
     "crossing",
     "envoy"
    ],
-   "pay": 1500,
+   "pay": 1870,
    "why": "it carries letters between two governments that say they aren't speaking"
   },
   {
@@ -123,7 +123,7 @@
     "crossing",
     "quad"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "a scholar aboard has worked out Haldmark's codes, and keeps telling people"
   },
   {
@@ -134,7 +134,7 @@
     "haven",
     "crossing"
    ],
-   "pay": 1700,
+   "pay": 2120,
    "why": "it's taking weapon parts to the Reaches, marked as musical instruments"
   },
   {
@@ -145,7 +145,7 @@
     "envoy",
     "quad"
    ],
-   "pay": 1300,
+   "pay": 1620,
    "why": "it sells to everyone in the war, and Command has seen the receipts"
   }
  ],

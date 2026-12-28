@@ -28,11 +28,11 @@ static func neglect(game) -> int:
 
 # The ship is near the point where a warp trip may not end well: time to see to it.
 static func urgent(game) -> bool:
-	return live(game) and neglect(game) >= cfg(game).neglect.gross - cfg(game).neglect.warn_before
+	return live(game) and neglect(game) >= by_setting(game).sound - cfg(game).neglect.warn_before
 
 
 static func gross(game) -> bool:
-	return neglect(game) >= cfg(game).neglect.gross
+	return neglect(game) >= by_setting(game).sound
 
 
 # Run on each docking: every broken thing and every low-spirited day counts against the ship; a sound, cheerful ship recovers.
@@ -47,12 +47,12 @@ static func on_arrival(game) -> void:
 	now = clampi(now + add if add > 0 else now - (3 if game.morale >= 3 else 2), 0, n.most)      # a mended ship, and a crew in heart, recover fast
 	var s: Dictionary = state(game)
 	s["neglect"] = now
-	if now < n.gross - n.warn_before - 2:      # mended: the crew will warn again next time
+	if now < by_setting(game).sound - n.warn_before - 2:      # mended: the crew will warn again next time
 		s.erase("warned")
-	elif now >= n.gross and s.get("warned", 0) < 2:
+	elif now >= by_setting(game).sound and s.get("warned", 0) < 2:
 		s["warned"] = 2
 		game.events.append({"kind": "neglect_warning", "level": 2})
-	elif now >= n.gross - n.warn_before and s.get("warned", 0) < 1:
+	elif now >= by_setting(game).sound - n.warn_before and s.get("warned", 0) < 1:
 		s["warned"] = 1
 		game.events.append({"kind": "neglect_warning", "level": 1})
 
@@ -91,7 +91,7 @@ static func hole_most(game) -> int:
 static func bomb(game) -> bool:
 	if not bombs_on(game) or game.dive.has("drone") or game.dive.has("window"):
 		return false
-	var percent: int = cfg(game).bombs.percent[stage(game)]
+	var percent: int = cfg(game).bombs.percent[stage(game)] * by_setting(game).radar / 100
 	if game.rng.between("events", 1, 100) > percent:
 		return false
 	var first: bool = not state(game).has("bombed")
@@ -111,7 +111,7 @@ static func radar(game) -> String:
 	if not live(game) or stage(game) < 1:
 		return ""
 	var r: Dictionary = cfg(game).radar
-	if game.rng.between("events", 1, 100) > r.percent[stage(game)]:
+	if game.rng.between("events", 1, 100) > r.percent[stage(game)] * by_setting(game).radar / 100:
 		return ""
 	if stage(game) >= r.warship_from and game.rng.between("events", 1, 100) <= r.warship_percent:
 		return "patrol"
@@ -122,7 +122,7 @@ static func radar(game) -> String:
 static func lingers(game) -> bool:
 	if not bombs_on(game):
 		return false
-	return game.rng.between("events", 1, 100) <= cfg(game).linger.percent[stage(game)]
+	return game.rng.between("events", 1, 100) <= cfg(game).linger.percent[stage(game)] * by_setting(game).radar / 100
 
 
 # ---- Fights: tired crews, doomed fights, and the time a fight takes ----
@@ -130,7 +130,22 @@ static func lingers(game) -> bool:
 # Crew hurt badly, or beaten, in a brawl are not mended a few days on: the next brawl finds them tired.
 static func tired(game) -> bool:
 	var day: int = state(game).get("hurt_day", -1000)
-	return live(game) and game.day() - day <= cfg(game).tired.days
+	return live(game) and game.day() - day <= tired_days(game)
+
+
+# A medical bay gets the crew over a fight sooner.
+static func tired_days(game) -> int:
+	return cfg(game).tired.medibay_days if game.pods.has("medibay") else cfg(game).tired.days
+
+
+# What patching somebody up costs.
+static func wound_cost(game) -> int:
+	return game.data.rules.wound_cost / (2 if game.pods.has("medibay") else 1)
+
+
+# The first day the crew are fit to fight again.
+static func rested_on(game) -> int:
+	return state(game).get("hurt_day", -1000) + tired_days(game) + 1
 
 
 # A fight is about to begin. Doomed ones (the bank's, the lenders') cannot be won or left.
@@ -184,7 +199,7 @@ static func fight_time(game, e: Dictionary) -> void:
 		game.voyage["arrive"] += n
 		return
 	var cap: int = game.voyage.arrive
-	for stop in ["hunter", "deep", "board"]:
+	for stop in ["hunter", "deep", "board", "snag", "luck"]:
 		if game.voyage.has(stop):
 			cap = mini(cap, game.voyage[stop])
 	game.watch = mini(game.watch + n, maxi(game.watch, cap - 1))
@@ -243,13 +258,18 @@ static func ruin_check(game, owed: int) -> void:
 				doom(game, "ambushed", r.foes)
 
 
+# How hard the perils of money bite on this setting (peril.json "settings"): thieves, how many robberies kill, late interest.
+static func by_setting(game) -> Dictionary:
+	return cfg(game).settings[load("res://core/career.gd").setting(game)]
+
+
 # ---- Wealth ----
 
 static func thief_percent(game) -> int:
 	var rules: Dictionary = game.data.rules
 	var w: Dictionary = cfg(game).wealth
 	var over: int = maxi(0, game.cash / rules.rich_cash - 1)
-	return mini(rules.thief_percent + over * w.per_rich, w.cap)
+	return mini(by_setting(game).thief + over * w.per_rich, w.cap)
 
 
 # Robbed and hurt for being known to be rich. Too many times in a short while, and the wounds are the end.
@@ -262,7 +282,7 @@ static func robbed(game) -> void:
 		s["robbed"] = 0
 	s["robbed"] = s.get("robbed", 0) + 1
 	s["robbed_day"] = game.day()
-	if s.robbed >= w.dies_at:
+	if s.robbed >= by_setting(game).dies_at:
 		Verdict.close(game, "wounds")
 		return
 	game.events.append({"kind": "robbed_hurt", "times": s.robbed})
@@ -281,7 +301,7 @@ static func departure(game) -> bool:
 	if not live(game) or not gross(game):
 		return false
 	var w: Dictionary = cfg(game).warp
-	var percent: int = mini((neglect(game) - cfg(game).neglect.gross + 1) * w.step + (w.low_morale if game.morale <= 1 else 0), w.cap)
+	var percent: int = mini((neglect(game) - by_setting(game).sound + 1) * w.step + (w.low_morale if game.morale <= 1 else 0), w.cap)
 	if game.rng.between("events", 1, 100) > percent:
 		return false
 	return _lost(game, ["vanished", "trapped"])
@@ -292,7 +312,7 @@ static func strain(game) -> bool:
 	if not live(game) or not gross(game):
 		return false
 	var s: Dictionary = cfg(game).strain
-	var percent: int = mini((neglect(game) - cfg(game).neglect.gross + 1) * s.step, s.cap)
+	var percent: int = mini((neglect(game) - by_setting(game).sound + 1) * s.step, s.cap)
 	if game.rng.between("events", 1, 100) > percent:
 		return false
 	return _lost(game, ["vanished", "trapped"])

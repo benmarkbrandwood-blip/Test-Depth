@@ -166,7 +166,21 @@ static func candidates(game) -> Array:
 		offer.pay = scaled(entry.pay, offer.scale * (game.data.rules.lure_pay_percent if lured else 100) / 100)
 		offer.lure = lured
 		out.append(offer)
-	return out
+	return _on_board(game, out)
+
+
+# Not everybody with work to offer is about on every visit (rules.job_board): fewer on a hard setting, and never nobody at all.
+static func _on_board(game, found: Array) -> Array:
+	var cfg: Dictionary = game.data.rules.job_board
+	var percent: int = cfg.percent[Career.setting(game)]
+	if cfg.on != 1 or percent >= 100 or found.size() < 2:
+		return found
+	var roll := func(o) -> int: return Rng._fnv1a("%d:board:%s:%d" % [game.game_seed, o.id, game.day() / cfg.days]) % 100
+	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or roll.call(o) < percent)
+	if kept.is_empty():
+		found.sort_custom(func(a, b): return roll.call(a) < roll.call(b))
+		return [found[0]]
+	return kept
 
 
 # A word is dropped in a bar: the first time the ship is rich, a warning; after that, now and then, a thief.
@@ -329,6 +343,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 				game.voyage["hunter"] = halfway
 				if sent == "patrol":
 					game.voyage["patrol"] = 1
+	load("res://core/chances.gd").plan(game)
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	Peril.departure(game)
 	return ""

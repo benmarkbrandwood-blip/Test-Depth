@@ -5775,5 +5775,143 @@
   "shift": 3,
   "prompt": "Cinematic realistic science fiction matte painting, a vast glowing nebula in deep space, swirling clouds of deep blue, teal and violet gas with a warm gold glow near the lower left, many bright stars, dark empty area in the centre, no ship, no planet, no text, no lettering.",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/debris.webp",
+  "seed": 5111,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, zero gravity in open deep space, about thirty separate torn hull plates, bent girders and small grey rocks floating weightless far apart from each other, spread over the upper and right side of the frame, black starry space visible between and below all of them, hard cold side light, nothing resting on anything, no ground, no floor, no surface, no ships, no people, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/hauler.webp",
+  "seed": 5112,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, open deep space, one small old spacecraft freighter floating weightless in the upper right of the frame, a stubby box-shaped cabin module joined by an open girder frame to a row of square cargo containers, two dead rocket nozzles at the back, ochre and rust paint, all windows dark, one small orange emergency lamp glowing, black starry space all around it, no wheels, no ground, no surface, no people, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/crates.webp",
+  "seed": 5103,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, deep space, a neat loose cluster of six intact square metal cargo crates with straps, tumbling slowly in warm golden light from a distant sun, in the right third of the frame, the left two thirds are empty dark space with faint stars, no ships, no people, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/fast-lane.webp",
+  "seed": 5104,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, deep space, long smooth parallel ribbons of pale cyan and white light streaming from left to right across black space, thin and straight and calm, brighter toward the right edge, faint stars behind, no ships, no people, no planet, no water, no clouds, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/backdrops/stars.webp",
+  "seed": 5114,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph of an empty starfield, thousands of tiny sharp stars of different brightness on pure black, a faint narrow band of distant grey star dust crossing diagonally, very dark, very lonely, nothing else in the frame, no planet, no horizon, no ships, no people, no text, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/lane-coolant.webp",
+  "seed": 5106,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, inside a cramped starship machinery space with flat dark grey wall panels, a burst coolant pipe joint venting a plume of white frost across the room, frost crusted on the pipes and deck plates, one amber work lamp, an open tool case on the deck, no people, no weapons, no text, no lettering, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/lane-lost.webp",
+  "seed": 5113,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, inside a dark starship chart room with flat grey panels, a square metal table with a glowing three-dimensional cloud of small pale blue star points floating in the air above it, the cloud torn into two halves sliding apart, one half flickering red, thin broken lines between the points, one empty chair, dim low red light, no map, no continents, no planet, no people, no text, no lettering, no numerals, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/lane-supper.webp",
+  "seed": 5115,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, sharp focus, inside a small starship mess with flat grey panels and warm amber lamps, a square metal table laid for a proper supper, a big steaming pot of stew, fresh bread, a bowl of oranges, five mismatched mugs and plates, homely and warm, no playing cards, no people, no text, no lettering, no logos. (Cropped afterwards to 1216x684+320+0.)",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/events/lane-adrift.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/stars.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 820,
+  "left": 340,
+  "top": 270,
+  "brightness": 50
+ },
+ {
+  "file": "images/events/lane-hauler.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/hauler.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 500,
+  "left": 60,
+  "top": 40,
+  "brightness": 85
+ },
+ {
+  "file": "images/events/lane-crates.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/crates.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 640,
+  "left": 60,
+  "top": 330,
+  "brightness": 95
+ },
+ {
+  "file": "images/events/lane-fast.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/fast-lane.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 640,
+  "left": 480,
+  "top": 290,
+  "brightness": 105
+ },
+ {
+  "file": "images/events/lane-debris.webp",
+  "tool": "tools/pictures/ship_at.py (ImageMagick)",
+  "background": "images/backdrops/debris.webp",
+  "ship": "images/ship/cutout-right.png",
+  "width": 480,
+  "left": 40,
+  "top": 560,
+  "brightness": 85
  }
 ]

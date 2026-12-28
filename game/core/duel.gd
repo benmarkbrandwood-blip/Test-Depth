@@ -3,6 +3,7 @@
 # The array reads which way the hunter will jump, not how far (1 or 2 squares); holding still reads that too.
 extends RefCounted
 
+const Upgrades = preload("upgrades.gd")
 const Peril = preload("peril.gd")
 const Gifts = preload("gifts.gd")
 const Money = preload("money.gd")
@@ -181,17 +182,19 @@ static func _resolve(game, open: Array) -> void:
 		if theirs == "front" and Peril.swallow(game):
 			return
 		var raiders: bool = game.voyage.has("raider") and Scanner.raiders_board(game)
-		if raiders or game.data.rules.raid_fight > 0 and game.roll() <= game.data.rules.raid_fight:      # they come across to finish it
-			game.duel = {}
+		if raiders or game.data.rules.raid_fight > 0 and game.roll() <= Peril.by_setting(game).board_on:      # they come across to finish it
 			if raiders:
 				game.events.append({"kind": "raiders_board"})
-			var aboard: Array = Bar.companions(game)
-			Fight.start(game, "home", aboard.slice(0, 4), 3 + game.rng.between("events", 0, 2), "raid")
+			_boarded_by(game)
 			return
 		game.events.append({"kind": "duel_lost"})
 		lose(game)
 		return
 	if duel.turn >= rules.turns:
+		if Peril.live(game) and game.data.rules.raid_fight > 0 and game.rng.between("events", 1, 100) <= Peril.by_setting(game).alongside:      # dodged for too long: it has come alongside
+			game.events.append({"kind": "duel_alongside"})
+			_boarded_by(game)
+			return
 		game.events.append({"kind": "duel_broke_off"})
 		Money.pay(game, game.data.rules.dive.costly_repairs)
 		game.duel = {}
@@ -200,6 +203,12 @@ static func _resolve(game, open: Array) -> void:
 	var view: int = game.data.rules.duel.view           # it keeps up: it never falls off the scope
 	duel.it = [clampi(duel.it[0], duel.you[0] - view, duel.you[0] + view), clampi(duel.it[1], duel.you[1] - view, duel.you[1] + view)]
 	_plan(game)
+
+
+# The enemy's crew come across, and everyone aboard fights for the ship.
+static func _boarded_by(game) -> void:
+	game.duel = {}
+	Fight.start(game, "home", Bar.companions(game).slice(0, 4), 3 + game.rng.between("events", 0, 2) - (1 if Upgrades.has(game, "strong_hatches") else 0), "raid")
 
 
 static func board(game) -> String:
@@ -222,9 +231,9 @@ static func board(game) -> String:
 	if won:
 		game.cash += rules.loot - Career.repay(game, rules.loot)
 	else:
-		Money.pay(game, game.data.rules.wound_cost)
+		Money.pay(game, Peril.wound_cost(game))
 		game.change_morale(-1)
-	game.events.append({"kind": "duel_boarded", "won": won, "amount": rules.loot if won else game.data.rules.wound_cost})
+	game.events.append({"kind": "duel_boarded", "won": won, "amount": rules.loot if won else Peril.wound_cost(game)})
 	game.duel = {}
 	return ""
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Lay the cut-out ship over each place, so it is the same ship in every picture. Needs ImageMagick."""
-import json, os, subprocess
+"""Lay the cut-out ship over each place, so it is the same ship in every picture. Needs ImageMagick.  ship_at.py [name ...]"""
+import json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BOOK = os.path.join(ROOT, "game/art/pictures.json")
@@ -69,10 +69,18 @@ SHOTS = {
     "voyage/sun": (D % "sun", "right", 760, 60, 280, 75),
     "voyage/lane": (D % "lane", "right", 760, 60, 300, 100),
     "voyage/subspace": (D % "subspace", "right", 620, 450, 300, 60),
+    "events/lane-adrift": (D % "stars", "right", 820, 340, 270, 50),
+    "events/lane-debris": (D % "debris", "right", 480, 40, 560, 85),
+    "events/lane-hauler": (D % "hauler", "right", 500, 60, 40, 85),
+    "events/lane-crates": (D % "crates", "right", 640, 60, 330, 95),
+    "events/lane-fast": (D % "fast-lane", "right", 640, 480, 290, 105),
 }
 
 book = json.load(open(BOOK))
+only = sys.argv[1:]          # names to make; none for all of them
 for name, (back, view, width, left, top, light) in SHOTS.items():
+    if only and name not in only:
+        continue
     dest = "images/%s.webp" % name
     os.makedirs(os.path.join(ROOT, os.path.dirname(dest)), exist_ok=True)
     subprocess.run(["convert", back,

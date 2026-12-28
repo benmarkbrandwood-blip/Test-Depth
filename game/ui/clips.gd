@@ -35,6 +35,7 @@ static func load_all() -> void:
 			mode = "always"
 		replay = bool(cfg.get_value("videos", "replay", false))
 		seen = cfg.get_value("videos", "seen", {})
+		_last = cfg.get_value("videos", "last", {})        # so that a rare picture shows its next clip the next time, even in another sitting
 
 
 static func save_settings() -> void:
@@ -43,6 +44,7 @@ static func save_settings() -> void:
 	cfg.set_value("videos", "mode", mode)
 	cfg.set_value("videos", "replay", replay)
 	cfg.set_value("videos", "seen", seen)
+	cfg.set_value("videos", "last", _last)
 	cfg.save(SETTINGS)
 
 

@@ -1,6 +1,5 @@
 {
  "neglect": {
-  "gross": 12,
   "most": 18,
   "morale_low": 0,
   "broken_step": 1,
@@ -88,9 +87,10 @@
   ]
  },
  "tired": {
-  "days": 4,
+  "days": 3,
   "share": 50,
-  "gives_out_turn": 3
+  "gives_out_turn": 3,
+  "medibay_days": 1
  },
  "ruin": {
   "debt": 20000,
@@ -102,7 +102,6 @@
  "wealth": {
   "per_rich": 5,
   "cap": 40,
-  "dies_at": 3,
   "window_days": 25,
   "wound_days": 2
  },
@@ -246,6 +245,38 @@
     "failed": "Hands are still raised.",
     "worse": "The shouting is getting louder."
    }
+  }
+ },
+ "settings": {
+  "easy": {
+   "thief": 5,
+   "dies_at": 5,
+   "late": 115,
+   "foe_hp": 110,
+   "radar": 115,
+   "sound": 13,
+   "board_on": 2,
+   "alongside": 25
+  },
+  "normal": {
+   "thief": 10,
+   "dies_at": 4,
+   "late": 119,
+   "foe_hp": 125,
+   "radar": 150,
+   "sound": 11,
+   "board_on": 3,
+   "alongside": 45
+  },
+  "hard": {
+   "thief": 15,
+   "dies_at": 3,
+   "late": 122,
+   "foe_hp": 130,
+   "radar": 160,
+   "sound": 10,
+   "board_on": 3,
+   "alongside": 45
   }
  }
 }

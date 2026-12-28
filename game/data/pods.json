@@ -30,12 +30,14 @@
  {
   "id": "medibay",
   "name": "Medibay",
-  "text": "No yard offers this.",
+  "text": "A proper medical bay, with two beds and a surgeon's cabinet. Your crew get over a fight in a day instead of three, patching somebody up costs half as much, and dig sickness is dealt with on board.",
   "bays": 1,
-  "offered": false,
-  "yards": [],
-  "cost": 0,
-  "days": 0,
+  "offered": true,
+  "yards": [
+   "kilnholm"
+  ],
+  "cost": 900,
+  "days": 2,
   "hold": 0,
   "snare": 0
  },

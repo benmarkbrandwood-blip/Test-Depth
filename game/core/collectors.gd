@@ -3,6 +3,7 @@
 # knife or worse. Nobody dies at their hands before the spy case is closed.
 extends RefCounted
 
+const Peril = preload("peril.gd")
 const Money = preload("money.gd")
 const Verdict = preload("verdict.gd")
 const Fight = preload("fight.gd")
@@ -40,7 +41,7 @@ static func find(game) -> bool:
 			Verdict.close(game, "killed")
 		else:
 			game.events.append({"kind": "assassin", "wounded": true})
-			Money.pay(game, game.data.rules.wound_cost)
+			Money.pay(game, Peril.wound_cost(game))
 			game.lay_up(game.data.rules.wound_days)
 		return true
 	var foes: int = hunt.foes + Money.shark_debts(game).size() - 1 + game.rng.between("events", 0, 1)

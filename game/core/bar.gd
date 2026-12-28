@@ -2,6 +2,7 @@
 # from its own figures; no model text. Talk also gets the ship noticed by whoever is after it.
 extends RefCounted
 
+const Peril = preload("peril.gd")
 const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Fight = preload("fight.gd")
@@ -217,8 +218,8 @@ static func after(game, e: Dictionary, lay := true) -> void:
 		game.change_morale(-1)
 	if e.result == "lost" or e.share <= 50:
 		var who: String = e.hurt if e.hurt != "" else "captain"
-		game.events.append({"kind": "patched_up", "who": game.hired.get(who, who), "cost": game.data.rules.wound_cost})
-		Money.pay(game, game.data.rules.wound_cost)
+		game.events.append({"kind": "patched_up", "who": game.hired.get(who, who), "cost": Peril.wound_cost(game)})
+		Money.pay(game, Peril.wound_cost(game))
 		if lay:          # nobody lies up in a berth that is under way
 			game.lay_up(game.data.rules.wound_days)
 

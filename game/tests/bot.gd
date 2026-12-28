@@ -25,6 +25,11 @@ var repays := false     # repay=1: when cash covers a debt, go to where it can b
 var tend := true          # tend=0: crew troubles are left to fester, as the bot played before 2026-12-28
 var along := true         # along=0: a career bot never takes an ordinary job that lies on its way
 var greedy := false       # greedy=1: jobs by listed pay alone, and always the first choice, as the bot played before 2026-12-28
+var rash := false         # rash=1: fights again while the crew are still hurt from the last fight
+var shops := true         # shops=0: never buys the permanent parts or a medical bay, as the bot played before 2026-12-28
+var shop_day := -1000     # when it last went to the yard to buy
+var hoard := false        # hoard=1: never uses the bank's savings, and carries every credit
+var story_clock := false  # stage=clock: the story moves on with the days, as for a player who follows it, bringing its hunters and bombs
 var scans := 2            # scans=N: how often the pirate scans on each trip
 var nosend := false      # nosend=1: never sends anyone to trouble aboard, to see what it costs
 var single := false      # single=1: only one job at a time (the old way), to compare
@@ -60,6 +65,9 @@ func _init() -> void:
 			"tend": tend = kv[1] == "1"
 			"along": along = kv[1] == "1"
 			"greedy": greedy = kv[1] == "1"
+			"rash": rash = kv[1] == "1"
+			"shops": shops = kv[1] == "1"
+			"hoard": hoard = kv[1] == "1"
 			"scans": scans = int(kv[1])
 			"tune":               # tune=peril.warp.step:2 changes one number in any data table for this run
 				var way: PackedStringArray = kv[1].split(":")[0].split(".")
@@ -94,7 +102,9 @@ func _init() -> void:
 			"single": single = kv[1] == "1"
 			"nosend": nosend = kv[1] == "1"
 			"nocareer": nocareer = kv[1] == "1"
-			"stage": Peril.forced_stage = int(kv[1])
+			"stage":
+				story_clock = kv[1] == "clock"
+				Peril.forced_stage = -1 if story_clock else int(kv[1])
 			"heed": heed = kv[1] == "1"
 			"dossier": dossier = int(kv[1])
 			"advance":
@@ -153,6 +163,7 @@ func play_one(s: int) -> Dictionary:
 	seen_pick = pick
 	var steps := 0
 	recent = []
+	shop_day = -1000
 	var last_day: int = game.day()
 	var since_move := 0
 	var kinds: Dictionary = {}
@@ -163,6 +174,8 @@ func play_one(s: int) -> Dictionary:
 	var accepted: Dictionary = {}
 	var held_day := -1      # the first day a file on a leader holds
 	while game.ending.is_empty() and game.day() <= cap_days and steps < 4000:
+		if story_clock:
+			Peril.forced_stage = clampi((game.day() - 10) / 20, 0, 5)
 		var legal: Array = game.legal_actions()
 		if legal.is_empty():
 			note("stuck: no legal action", s, "day %d port %s" % [game.day(), game.port])
@@ -205,7 +218,7 @@ func play_one(s: int) -> Dictionary:
 				for d in game.debts.values():
 					owed += d.owed
 				owed += game.lab_deal.get("loan", 0) + game.career.get("owed", 0)
-				worth[mark] = game.cash - owed
+				worth[mark] = game.cash + Money.savings(game) - owed
 		if game.cash < 0:
 			note("cash below zero", s, str(game.cash))
 		if Market.space(game) < 0:
@@ -232,7 +245,7 @@ func play_one(s: int) -> Dictionary:
 	if game.ending.get("outcome", "") in ["killed", "fell", "impounded", "vanished", "trapped", "swallowed", "ambushed", "boarded", "wounds", "surrounded"]:
 		note("endctx:" + game.ending.outcome + ":" + last_ctx, s, "")
 		note("end:" + game.ending.outcome, s, "ctx=%s | %s | day %d cash %d debts %s career %s port %s neglect %d morale %d broken %s" % [last_ctx, " ".join(recent.filter(func(k): return k in ["hunter", "patrol", "raider", "warp_bomb", "hunter_lingers", "dive_over", "duel_lost", "duel_boarded", "raiders_board", "fight_start", "fight_end", "duel_destroyed", "duel_crippled", "ended", "thrown"])), game.day(), game.cash, JSON.stringify(game.debts), game.career.get("id", ""), game.port, game.matters.get("peril", {}).get("neglect", 0), game.morale, str(Faults.broken_ids(game))])
-	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash, "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
+	return {"seed": s, "day": game.day(), "steps": steps, "cash": game.cash + Money.savings(game), "debt": debt, "min_cash": min_cash, "ended": not game.ending.is_empty(),
 		"outcome": game.ending.get("outcome", game.chapter.get("outcome", "")), "worth": worth, "flow": flow, "kinds": kinds, "accepted": accepted, "jobs_done": jobs_done, "held_day": held_day,
 		"pods": game.pods.duplicate(), "stored": Stations.stored(game, "relay") if game.stations.has("relay") else 0,
 		"station_claimed": game.stations.relay.claimed, "standing": game.standing.duplicate()}
@@ -266,12 +279,18 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return duel_move(game, legal, pick)
 	if not game.dive.is_empty():
 		return dive_order(game, legal)
+	if has(legal, "snag"):       # mend it when there is time; press on when a job would be late, or when it only costs a little pride
+		var stop: Dictionary = data.chances.snags.filter(func(x): return x.id == game.matters.snag)[0]
+		var tight: bool = Jobs.held(game).any(func(j): return 1 + (game.voyage.arrive + stop.mend.watches) / 4 > j.day + Jobs.allowed(game, j))
+		return legal[1] if tight or style == "random" and pick.between("events", 0, 1) == 1 else legal[0]
 	if game.vacancy != "":
 		return legal[0]
 	if legal.any(func(a): return a.type == "name_none"):            # the last call: name whoever the notes point at hardest
 		var named: Array = legal.filter(func(a): return a.type == "name_spy")
 		named.sort_custom(func(a, b): return Strength.level(game.notes, a.person) > Strength.level(game.notes, b.person))
 		return named[0] if not named.is_empty() and Strength.level(game.notes, named[0].person) >= 1 else {"type": "name_none"}
+	if has(legal, "rivals"):
+		return legal[0] if Peril.tired(game) or style == "random" and pick.between("events", 0, 1) == 0 else legal[1]
 	if not game.expedition.is_empty():
 		return pick_find(game, legal)
 	if not game.deciding.is_empty():
@@ -285,7 +304,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 	if not game.voyage.is_empty():
 		if style == "pirate":
 			for type in ["stalk", "scan"]:
-				if has(legal, type) and (type != "scan" or (game.voyage.get("scans", 0) < scans and game.cash > 200)):
+				if has(legal, type) and (rash or not Peril.tired(game)) and (type != "scan" or (game.voyage.get("scans", 0) < scans and game.cash > 200)):
 					return first_of(legal, type)
 		return wait_to_arrival(game)
 	if game.at != "":
@@ -535,6 +554,8 @@ func take_quarry(game, legal: Array, which := "") -> Dictionary:
 	legal = legal.filter(func(a): return a.type != "take_warrant" or Bounty.kind(Bounty.entry(game, a.warrant)) == which)
 	for type in ["deliver", "seize", "ask_around", "take_warrant"]:
 		if has(legal, type):
+			if type == "seize" and Peril.tired(game) and not rash:      # the crew are still hurt from the last fight: rest first
+				return {"type": "wait", "watches": 4}
 			if type == "seize":
 				for a in legal:
 					if a.type == "bring" and Bar.party(game).size() < 4 and not a.who in Bar.party(game):
@@ -647,7 +668,7 @@ func duel_move(game, legal: Array, pick) -> Dictionary:
 	if style == "random":
 		return legal[pick.between("events", 0, legal.size() - 1)]
 	if has(legal, "board_hunter"):
-		if not game.duel.has("prey"):
+		if not game.duel.has("prey") or (Peril.tired(game) and not rash):
 			return first_of(legal, "leave_hunter")
 		for a in legal:
 			if a.type == "bring" and Bar.party(game).size() < Bar.limit(game) and not a.who in Bar.party(game):
@@ -764,6 +785,30 @@ func keep_house(game, legal: Array) -> Dictionary:
 	for a in legal:
 		if a.type == "patch" and (game.cash < 700 or smart_patch_only()):
 			return a
+	if not hoard:      # a rich ship banks what it does not need, and draws it out when it runs low
+		for a in legal:
+			if a.type == "bank_in" and a.amount == 5000 and game.cash >= 11000:
+				return a
+			if a.type == "bank_out" and a.amount == Money.savings(game) and game.cash < 800:
+				return a
+	if shops:                   # better parts and a medical bay are for money that is really spare: nothing owed, and a good reserve left
+		var spare: int = game.cash + Money.savings(game) - game.lab_deal.get("loan", 0) - game.career.get("owed", 0)
+		for d in game.debts.values():
+			spare -= d.owed
+		var ups: Array = game.matters.get("upgrades", [])
+		for id in ["padded_vests", "strong_hatches"] + data.rules.upgrades.keys():
+			var cost: int = data.rules.upgrades[id].cost
+			if game.cash >= cost + 1500 and spare >= cost + 4000 and legal.has({"type": "upgrade", "part": id}):
+				return {"type": "upgrade", "part": id}
+		if game.cash >= 2600 and spare >= 5000 and legal.has({"type": "fit", "pod": "medibay"}):
+			return {"type": "fit", "pod": "medibay"}
+		var wanted: bool = ups.size() < data.rules.upgrades.size() or not game.pods.has("medibay")
+		if wanted and game.job.is_empty() and game.warrant.is_empty() and game.prisoner.is_empty() and game.trace.is_empty() and spare >= 7000 and game.day() - shop_day > 20 and game.port != data.rules.repair_port:
+			var yard: Dictionary = toward(game, legal, [data.rules.repair_port])
+			if not yard.is_empty():
+				if yard.to == data.rules.repair_port:
+					shop_day = game.day()
+				return yard
 	if has(legal, "treat") and game.cash > 600 and (game.day() >= game.next_treat - data.rules.treat_early or game.morale <= 2):
 		return first_of(legal, "treat")
 	return {}

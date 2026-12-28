@@ -1,6 +1,7 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Chances = preload("res://core/chances.gd")
 const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
@@ -183,6 +184,24 @@ static func note(data, n: Dictionary) -> String:
 
 
 # What pressing a button for this action would do.
+# How long a delay is: watches are six hours.
+static func shifts(watches: int) -> String:
+	if watches % 4 == 0:
+		return "a day" if watches == 4 else "%d days" % (watches / 4)
+	return "%d hours" % (watches * 6) if watches < 8 else "%d and a half days" % (watches / 4)
+
+
+# What a choice costs when the ship has dropped out of warp, told before it is made.
+static func snag_terms(game, part: Dictionary) -> String:
+	var cost: int = Chances.price(game, part)
+	var sum: String = "" if cost == 0 else (", %d cr" % cost if cost > 0 else ", and they'll pay you")
+	if not part.has("need"):
+		return shifts(part.watches) + sum
+	if part.need <= 0:
+		return "no delay"
+	return "%d in 6 that it works; if not, %s%s" % [7 - part.need, shifts(part.watches), sum]
+
+
 static func action(game, a: Dictionary) -> String:
 	var data = game.data
 	match a.type:
@@ -217,6 +236,15 @@ static func action(game, a: Dictionary) -> String:
 			return "Repay %s" % shark(a.shark)
 		"rollover":
 			return "Put all the debts into one loan"
+		"rivals":
+			return game.data.chances.rivals[a.how]
+		"snag":
+			var snag: Dictionary = Chances.now(game)
+			return "%s (%s)" % [snag[a.how].label, snag_terms(game, snag[a.how])]
+		"bank_in":
+			return "Put %d cr in the bank" % a.amount
+		"bank_out":
+			return "Take %d cr out" % a.amount
 		"treat":
 			return "Give the crew a night on the town"
 		"go_station":
@@ -628,6 +656,26 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Sold %d %s for %d cr." % [e.crates, good(data, e.good), e.got]
 		"borrowed":
 			return "%s lends you %d cr." % [shark(e.shark), e.got]
+		"snag":
+			return data.chances.snags.filter(func(x): return x.id == e.snag)[0].text
+		"rivals":
+			return data.chances.rivals.text
+		"dig_sickness":
+			return data.chances.sickness.treated if e.treated else data.chances.sickness.text
+		"rivals_over":
+			return data.chances.rivals[e.result]
+		"snag_over":
+			var over: Dictionary = data.chances.snags.filter(func(x): return x.id == e.snag)[0]
+			return (over.mend.text if e.result == "mended" else over.push[e.result]) + (" You'll arrive %s later." % shifts(e.watches) if e.watches > 0 else "")
+		"luck":
+			var good_turn: String = data.chances.luck.filter(func(x): return x.id == e.luck)[0].text
+			return good_turn % e.cash if e.cash > 0 else good_turn
+		"bank_in":
+			return "You put %d cr in Quillon Bank, and they keep %d cr for looking after it. You have %d cr there now." % [e.amount, e.fee, e.left]
+		"bank_out":
+			return "You take %d cr out of Quillon Bank. You have %d cr left there." % [e.amount, e.left]
+		"bank_draft":
+			return "You didn't have the cash, so Quillon Bank has paid %d cr out of your savings, and charged %d cr for it. You have %d cr left there." % [e.amount, e.fee, e.left]
 		"refinanced":
 			return "%s has found out where the money went, and adds %d cr to what you owe." % [shark(e.shark), e.extra]
 		"repaid":
@@ -734,6 +782,8 @@ static func _plain(data, e: Dictionary) -> String:
 				return "%s: %d of them, blades drawn, against %d of yours." % [aboard[e.why], e.theirs, e.ours]
 			if e.why == "host":
 				return "The household guard comes out of the dark with blades drawn: %d of them, and %d of you. The one you want is behind them." % [e.theirs, e.ours]
+			if e.why == "rivals":
+				return "They don't clear off. There are %d of them, and %d of you." % [e.theirs, e.ours]
 			if e.why == "doom":
 				return "The doors shut behind you, and there's nobody beside you. There are %d of them, and there's you." % e.theirs
 			if e.why == "sharks":
@@ -839,6 +889,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"scan_faint":
 			return (data.scanner.texts.faint_distress if e.ship == "distress" else data.scanner.texts.faint) % _ship_text(data, e.ship)
 		"upgraded":
+			if data.rules.upgrades[e.part].fault == "":
+				return "The yard hands over the %s. That's one more thing between your crew and the next bad day." % data.rules.upgrades[e.part].name.to_lower()
 			return "The yard fits the %s. That's one part you won't have to worry about again." % data.rules.upgrades[e.part].name.to_lower()
 		"rich_warning":
 			return data.flavour.texts.rich_warning
@@ -1059,6 +1111,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You come out right behind it, and its drive fails."
 		"duel_lost":
 			return "It comes out on top of you. The collapse catches the ship and throws it clear, damaged."
+		"duel_alongside":
+			return "You've been jumping about for too long, and the hunter has worked out where you'll be next. There's a clang as it locks on to the hull. They're coming aboard."
 		"duel_broke_off":
 			return "The hunter gives up. All that jumping has shaken something loose."
 		"duel_boarded":

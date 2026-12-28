@@ -7,6 +7,7 @@ const Jobs = preload("jobs.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
 const Market = preload("market.gd")
+const Chances = preload("chances.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
@@ -285,6 +286,8 @@ func legal_actions() -> Array:
 		return Fight.actions(self)
 	if not duel.is_empty():
 		return Duel.moves(self)
+	if expedition.has("rivals"):
+		return [{"type": "rivals", "how": "share"}, {"type": "rivals", "how": "fight"}]
 	if not expedition.is_empty():
 		var picks: Array = []
 		for i in expedition.finds.size():
@@ -297,6 +300,8 @@ func legal_actions() -> Array:
 		if Hunt.offered(self):
 			orders.append({"type": "hunt"})
 		return orders
+	if Chances.open(self):
+		return Chances.moves()
 	if Money.short(self) and deciding.is_empty():
 		return Money.options(self)
 	if vacancy != "" and deciding.is_empty():
@@ -390,6 +395,7 @@ func _moves() -> Array:
 			out.append({"type": "repay", "shark": "bank"})
 	elif Money.bank_refuses(self) == "":
 		out.append({"type": "borrow", "shark": "bank"})
+	out.append_array(Money.saving_moves(self))
 	if Bar.here(self):
 		for post in Losses.empty_posts(self):
 			for c in Losses.looking(self, post):
@@ -517,6 +523,8 @@ func apply(action: Dictionary) -> String:
 		return "the story is over"
 	if action.get("type") != "hunt" and dive.is_empty() == (action.get("type") == "order"):
 		return "a hunter is overhead" if not dive.is_empty() else "there is no hunter overhead"
+	if not looking and Chances.open(self) != (action.get("type") == "snag"):
+		return "the ship has dropped out of warp, and that has to be settled first" if Chances.open(self) else "the ship is running well"
 	if Money.short(self) and deciding.is_empty() and not Money.busy(self) and not action.get("type") in ["borrow", "sell", "unfit"]:
 		return "the cost isn't covered: borrow from someone, or sell something, first"
 	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
@@ -531,11 +539,13 @@ func apply(action: Dictionary) -> String:
 		return "there is a fight going on"
 	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter", "bring"]:
 		return "a hunter is on the ship: see to the duel"
-	if not looking and not expedition.is_empty() and not action.get("type") in ["take", "finish"]:
+	if not looking and fight.is_empty() and expedition.has("rivals") != (action.get("type") == "rivals"):
+		return "another crew wants what you found: settle that first" if expedition.has("rivals") else "there's nobody else here"
+	if not looking and fight.is_empty() and not expedition.is_empty() and not action.get("type") in ["take", "finish", "rivals"]:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not (action.get("type") == "patch" and kept_in_port()) and not action.get("type") in ["wait", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -589,6 +599,12 @@ func apply(action: Dictionary) -> String:
 			why = Money.repay(self, action.get("shark"))
 		"rollover":
 			why = Money.rollover(self)
+		"rivals":
+			why = Chances.face(self, action.get("how"))
+		"snag":
+			why = Chances.choose(self, action.get("how"))
+		"bank_in", "bank_out":
+			why = Money.save(self, action.get("amount"), action.type == "bank_in")
 		"treat":
 			why = Ship.treat(self)
 			if why == "":
@@ -763,6 +779,8 @@ func apply(action: Dictionary) -> String:
 			Collectors.after(self, e)
 		elif e.kind == "fight_end" and e.why == "warrant":
 			Bounty.after(self, e)
+		elif e.kind == "fight_end" and e.why == "rivals":
+			Chances.after(self, e)
 		elif e.kind == "fight_end" and e.why == "host":
 			Passenger.after(self, e)
 		if e.kind == "fight_end":
@@ -798,7 +816,7 @@ func note_money() -> void:
 	var owed := 0
 	for debt in debts.values():
 		owed += debt.owed
-	var row: Array = [day(), cash, owed]
+	var row: Array = [day(), cash + Money.savings(self), owed]
 	if not ledger.is_empty() and ledger[-1][0] == row[0]:
 		ledger[-1] = row
 	else:
@@ -837,7 +855,7 @@ func change_morale(by: int) -> void:
 func _pass(watches: int) -> void:
 	var before: int = day()
 	var under_way: bool = not voyage.is_empty()
-	for stop in ["hunter", "deep", "board"]:      # the wait is cut short; refusing would warn of the hunter
+	for stop in ["hunter", "deep", "board", "snag", "luck"]:      # the wait is cut short; refusing would warn of the hunter
 		if voyage.has(stop):
 			watches = mini(watches, voyage[stop] - watch)
 	watch += watches
@@ -851,6 +869,12 @@ func _pass(watches: int) -> void:
 			voyage.erase("deep")
 			if Jobs.intercepting(self, voyage.to):
 				Dive.start(self, true)
+		elif voyage.has("snag") and watch == voyage.snag:
+			voyage.erase("snag")
+			Chances.meet(self)
+		elif voyage.has("luck") and watch == voyage.luck:
+			voyage.erase("luck")
+			Chances.lucky(self)
 		elif voyage.has("hunter") and watch == voyage.hunter:
 			voyage.erase("hunter")
 			Dive.start(self)

@@ -69,11 +69,11 @@ static func prize(game, prey: String) -> Dictionary:
 			game.cargo[good] = game.cargo.get(good, 0) + n
 			game.cargo_cost[good] = game.cargo_cost.get(good, 0)
 			out.goods[good] = n
-	var cash: int = (cfg.get("cash", 0) + cfg.get("ransom", 0)) * more / 100
+	var cash: int = (cfg.get("cash", 0) + cfg.get("ransom", 0)) * more / 100 * Career.kind_percent(game, "prize") / 100      # richer on the harder settings, where a boarding costs more
 	if cash > 0:
 		game.cash += cash - Career.repay(game, cash)
 		out.cash = cash
-		out.ransom = cfg.get("ransom", 0) * more / 100
+		out.ransom = cfg.get("ransom", 0) * more / 100 * Career.kind_percent(game, "prize") / 100
 	if cfg.has("morale"):
 		game.change_morale(cfg.morale)
 	if not cfg.has("bounty") and not lawful(game):      # a merchant robbed is a deed against whoever holds the lane, unless Command's letter covers it

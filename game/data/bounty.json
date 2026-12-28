@@ -127,7 +127,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 35,
    "brig": true,
    "again": 90
@@ -143,7 +143,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 35,
    "brig": true,
    "again": 90
@@ -159,7 +159,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 35,
    "brig": true,
    "again": 90
@@ -175,7 +175,7 @@
     "hollow"
    ],
    "with": 3,
-   "pay": 24000,
+   "pay": 14000,
    "days": 50,
    "brig": true,
    "again": 150
@@ -191,7 +191,7 @@
     "skerry"
    ],
    "with": 3,
-   "pay": 24000,
+   "pay": 14000,
    "days": 50,
    "brig": true,
    "again": 150
@@ -207,7 +207,7 @@
     "rigg"
    ],
    "with": 3,
-   "pay": 24000,
+   "pay": 14000,
    "days": 50,
    "brig": true,
    "again": 150
@@ -223,7 +223,7 @@
     "beacon"
    ],
    "with": 3,
-   "pay": 36000,
+   "pay": 20000,
    "days": 50,
    "brig": true,
    "command": true,
@@ -255,7 +255,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -286,7 +286,7 @@
     "tally"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -317,7 +317,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -348,7 +348,7 @@
     "rime"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -379,7 +379,7 @@
     "tinker"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -410,7 +410,7 @@
     "rafe"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -441,7 +441,7 @@
     "crossing"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -472,7 +472,7 @@
     "beacon"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -503,7 +503,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -534,7 +534,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 10000,
+   "pay": 6000,
    "days": 45,
    "brig": true,
    "again": 90
@@ -551,7 +551,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -568,7 +568,7 @@
     "saltmere"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -584,7 +584,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -601,7 +601,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -617,7 +617,7 @@
     "tally"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -634,7 +634,7 @@
     "tally"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -650,7 +650,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -667,7 +667,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -683,7 +683,7 @@
     "rime"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -700,7 +700,7 @@
     "rime"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -716,7 +716,7 @@
     "tinker"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -733,7 +733,7 @@
     "tinker"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -749,7 +749,7 @@
     "rafe"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -766,7 +766,7 @@
     "rafe"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -782,7 +782,7 @@
     "skerry"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -799,7 +799,7 @@
     "skerry"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -815,7 +815,7 @@
     "crossing"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -832,7 +832,7 @@
     "crossing"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -848,7 +848,7 @@
     "beacon"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -865,7 +865,7 @@
     "beacon"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -881,7 +881,7 @@
     "hollow"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -898,7 +898,7 @@
     "hollow"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -914,7 +914,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -931,7 +931,7 @@
     "kilnholm"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   },
@@ -947,7 +947,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 17000,
+   "pay": 8500,
    "again": 90,
    "days": 30,
    "brig": true
@@ -964,7 +964,7 @@
     "haven"
    ],
    "with": 2,
-   "pay": 15000,
+   "pay": 9000,
    "again": 120,
    "days": 40
   }

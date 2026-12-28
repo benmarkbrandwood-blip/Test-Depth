@@ -3,6 +3,7 @@
 # The rules and maps are data (data/fight.json); what a fight costs or wins is the business of whoever started it.
 extends RefCounted
 
+const Upgrades = preload("upgrades.gd")
 const Losses = preload("losses.gd")
 const Peril = preload("peril.gd")
 
@@ -20,11 +21,11 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 	for i in mini(ids.size(), field.party.size()):
 		var who: Dictionary = r.crew[ids[i]] if r.crew.has(ids[i]) else Losses.merc(game.data, ids[i])
 		var rank := rank_of(game, ids[i])
-		units.append(_unit(ids[i], "us", who.style, hp_at(game, ids[i], who.hp, rank), field.party[i]))
+		units.append(_unit(ids[i], "us", who.style, hp_at(game, ids[i], who.hp, rank) * (game.data.rules.upgrades.padded_vests.hp_percent if Upgrades.has(game, "padded_vests") else 100) / 100, field.party[i]))
 		units[-1]["rank"] = rank
 	for i in clampi(foes, 1, field.foes.size()):
 		var style: String = r.foe.styles[game.rng.between("dice", 0, r.foe.styles.size() - 1)]
-		units.append(_unit("foe%d" % (i + 1), "them", style, r.foe.hp, field.foes[i]))
+		units.append(_unit("foe%d" % (i + 1), "them", style, (r.foe.hp * (100 if why in ["prize", "boarding"] else Peril.by_setting(game).foe_hp) + 50) / 100, field.foes[i]))
 	game.fight = {"map": map, "why": why, "turn": 1, "units": units, "hopeless": 0}
 	if standing(game, "them") >= standing(game, "us") * 2:
 		game.fight.hopeless = 1
