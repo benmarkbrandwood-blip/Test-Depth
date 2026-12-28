@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -46,6 +46,9 @@ var waking: Dictionary = {}
 var passenger: Dictionary = {}
 var expeditions: Dictionary = {}    # sites that can be explored: what the finds are, and who pays for them
 var states: Dictionary = {}        # id -> trade or war state
+var diary_ids: Dictionary = {}     # the Captain's diary: id -> entry
+var diary_on: Dictionary = {}      # event kind -> the entries it can bring
+var diary_after: Dictionary = {}   # entry id -> the look-backs that may follow it
 var errors: PackedStringArray = []
 var _travel: Dictionary = {}  # "a>b" -> days
 
@@ -93,6 +96,16 @@ func load_from(dir: String) -> bool:
 	lore = raw.lore
 	places = raw.places
 	orders = raw.orders
+	diary_ids = {}
+	diary_on = {}
+	diary_after = {}
+	for entry in raw.diary.entries:
+		diary_ids[entry.id] = entry
+		for pair in [["on", diary_on], ["after", diary_after]]:
+			for key in entry.get(pair[0], []):
+				if not pair[1].has(key):
+					pair[1][key] = []
+				pair[1][key].append(entry)
 	for id in ports:
 		if not places.places.has(id) or not places.places[id].has_all(["world", "people", "work", "ruler"]):
 			errors.append("places: nothing written about %s" % id)

@@ -99,7 +99,7 @@
 @big_pay | on=paid | needs=pay_record | w=3
 - {amount} credits, for one job! I've never been paid that much for anything. I've bought proper coffee for the whole crew, and told them it was already in the stores.
 - The best money we've made yet. I ought to be delighted, and I am, and there's also a small voice asking what was in the crates.
-- {amount}! I made the client say it twice. Then I walked back to the ship slowly, so that I could get my face under control before I told the others.
+- {amount} credits! I made the client say it twice. Then I walked back to the ship slowly, so that I could get my face under control before I told the others.
 @snared | on=snared | w=2
 - Dropped the Snare on a ship today and watched its lights go out. It's a very quiet way of ruining someone's day.
 - We knocked out their drive. For a moment there was only the two of us sitting there in the dark, and I knew exactly how it must feel over there. Then we went across.
@@ -394,7 +394,7 @@
 - Took them all out. I'd meant to say a few words, and I got as far as "I just want to say," and they threw bread at me.
 @treat_missed | on=treat_missed | w=2
 - They were hoping for a night out, and I said no. It was the right decision, and it was very unpopular, and I had to eat with it afterwards.
-- No night out this time. I explained the reasons. They were good reasons. I've never seen five people nod so slowly.
+- No night out this time. I explained the reasons. They were good reasons. I've never seen six people nod so slowly.
 @morale_low | on=quiet | needs=morale_low | w=3
 - ~It's gone quiet at meals. People eat, and wash up, and go. I tried a joke. {navigator} laughed out of pity.
 - They're worn out. I can see it in small things. The mugs aren't getting washed, and no one's humming. I've been asking too much, and what I've got to offer them for it is more of the same.

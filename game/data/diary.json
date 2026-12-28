@@ -1,0 +1,2881 @@
+{
+ "entries": [
+  {
+   "id": "first_page",
+   "weight": 5,
+   "lines": [
+    "Found this notebook in the chart table, still in its wrapper. I'm keeping it, because the official log has a box for everything except what I think. Day one. We have a ship that isn't on any list, seven people aboard, and orders I've read four times. I keep hoping they'll say more.",
+    "Command wants a log, and Command will get one. This is the other one. I got the ship out of the yard with the paint still wet, and there were six more behind us that I couldn't do anything about. I'd like to write their names down before I start on anything else. I'll do it tomorrow, when my hands are steadier.",
+    "I've never kept a diary. My mother did, and hers was mostly weather. There's no weather out here, so I'll have to put down what happens instead. We're alive. The ship works, mostly. One of the people I got out alive told the enemy where to find us, and I had breakfast with them this morning.",
+    "Someone ought to write this down as it was, so here goes. There were seven ships, and now there's one, and it's ours. We're drifting, we're alive, and there's a crack in the mug I'm holding. I keep turning it round so I don't have to see it."
+   ],
+   "on": [
+    "start"
+   ],
+   "once": true
+  },
+  {
+   "id": "yard_memory",
+   "weight": 2,
+   "lines": [
+    "I keep thinking about the cake. The night shift had set up a table on the gantry, and somebody had gone to real trouble with the icing. I never found out whose birthday it was. I've been too embarrassed to ask.",
+    "Couldn't sleep. I went over Yard Night again, minute by minute, trying to see who was standing where. All I really remember is the noise, and how calm everyone was once we were under. One of them had a reason to be calm.",
+    "We were seven ships. I knew the captain of the fourth quite well. We'd had an argument about chairs, of all things, the day before. I'd have given in if I'd known."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "spy_open"
+   ],
+   "once": true
+  },
+  {
+   "id": "spy_supper",
+   "weight": 1,
+   "lines": [
+    "Supper was noisy tonight. I sat there passing the bread and wondering which of them I was passing it to.",
+    "I've started noticing who leaves a room when I come in. It means nothing. People have always done that, it comes with the job. I've written it down anyway.",
+    "I told {anyone} a joke today and watched the others to see who laughed. I don't like what this is doing to me.",
+    "They're good at their work, all of them. I keep looking for the one who's pretending, and all I can find is tired people doing their jobs well.",
+    "{anyone} asked if I was sleeping properly. It was a kind question. I lay awake afterwards wondering what else it might have been.",
+    "I counted the knives after supper tonight. Then I sat there, ashamed of myself, with a handful of knives.",
+    "{anyone} brought me a cup of tea, and I thought about not drinking it. That's what it's come to. I drank it. It was a lovely cup of tea.",
+    "I said goodnight to all of them, and one of them said goodnight back, and meant something quite different by it."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "spy_open"
+   ]
+  },
+  {
+   "id": "spy_deadline",
+   "weight": 4,
+   "lines": [
+    "I don't have many days left to put a name to this. I've got pages of times and doors and who said what, and every time I add them up I get a slightly different person.",
+    "Time's running out, and I'm frightened of getting it wrong in either direction. If I say nothing, they go on. If I say the wrong name, I've done their work for them."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "spy_open",
+    "deadline_near"
+   ],
+   "once": true
+  },
+  {
+   "id": "confronted_locker",
+   "weight": 3,
+   "lines": [
+    "I asked {person} straight out about the thing in their locker. I've gone through people's belongings now. That's who I am this month."
+   ],
+   "on": [
+    "confronted"
+   ],
+   "if": {
+    "about": "secret"
+   }
+  },
+  {
+   "id": "confronted",
+   "weight": 2,
+   "lines": [
+    "Had it out with {person} today. There was an explanation. There's always an explanation, and the trouble is that most of them are true.",
+    "{person} answered me, and didn't raise their voice, and I came away feeling like the one who'd been caught."
+   ],
+   "on": [
+    "confronted"
+   ]
+  },
+  {
+   "id": "incident",
+   "weight": 3,
+   "lines": [
+    "It's happened again. Another message out, another door open that shouldn't have been. Whoever it is, they did it while I was fifty steps away with a mug in my hand.",
+    "They've been at it again. What gets me is the nerve. They'll have come to supper straight afterwards, and asked for seconds.",
+    "Another one. I read the times over until they stopped looking like numbers. Someone was where they said they weren't. I just have to find out who.",
+    "It happened again, and I'd been so sure that they'd be too careful. I went round and checked every lock on the ship. All of them were fine. It's not that sort of problem."
+   ],
+   "on": [
+    "report"
+   ],
+   "needs": [
+    "spy_open"
+   ]
+  },
+  {
+   "id": "accused_right",
+   "weight": 5,
+   "lines": [
+    "It was {person}. I'd worked it out, and I'd checked it, and I still hoped right up to the door that I'd made a mistake. They didn't argue. They asked if they could finish their tea, and I let them. The bunk's empty now, and their mug is still on the hook. Nobody wants to be the one to move it.",
+    "{person}. All that time. I've been reading back through this notebook, looking at every place where I wrote their name, and they were kind to me on most of those pages. I believe they meant it, too. I don't know what to do with that.",
+    "I was right about {person}. I thought being right would feel better than this. The others have gone very quiet and polite, the way people do after a funeral. Tomorrow I'll have to find someone to do the work, and I'll have to trust them, starting from nothing."
+   ],
+   "on": [
+    "handed_over"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "accused_wrong",
+   "weight": 5,
+   "lines": [
+    "I was wrong. I stood {person} up in front of everyone and said it, and I was wrong. They're staying aboard. I apologised, and they said \"Yes, Captain,\" and went back to work, and I'd honestly rather have been hit.",
+    "It wasn't {person}. I've apologised. They were polite about it. The one who really did it was standing in the same room while I made a fool of myself, and presumably had to try not to smile."
+   ],
+   "on": [
+    "released"
+   ],
+   "flash": true
+  },
+  {
+   "id": "accused_left",
+   "weight": 5,
+   "lines": [
+    "It wasn't {person}, and they've gone. They packed in about ten minutes. At the lock they turned round as if they were going to say something, and then just shook their head. I wrote them a reference. I don't suppose they'll use it.",
+    "{person} has left the ship. They did nothing wrong, and I called them a traitor. I've told people under me that everyone gets to make one mistake. This was mine, and someone else is paying for it."
+   ],
+   "on": [
+    "left"
+   ],
+   "flash": true
+  },
+  {
+   "id": "spy_fled",
+   "weight": 5,
+   "lines": [
+    "{person} has run. So that's my answer, and I didn't find it, it simply walked off the ship with a bag. I'd nearly had it, too. The name's in here, two pages back, with a question mark beside it.",
+    "Gone. {person}'s bunk is made, corners and all. I've been angry most of the day. This evening it occurred to me that they must have been afraid of me, and I'm still deciding how I feel about that."
+   ],
+   "on": [
+    "fled"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "named_none",
+   "weight": 5,
+   "lines": [
+    "I told Command that I couldn't name anyone. It was the truth. I'd sooner say \"I don't know\" than pick someone to fill the space. But I'll be locking my door tonight, and I expect everyone else will as well."
+   ],
+   "on": [
+    "named_no_one"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "new_hand",
+   "weight": 3,
+   "lines": [
+    "{name} came aboard today with one bag. I showed them the bunk and didn't say whose it had been. They'll hear soon enough. They asked where the mugs were kept.",
+    "We've got a new face at the table. {name} seems all right. I caught myself watching their hands, and made myself stop. I can't start that again with every person who comes through the lock.",
+    "{name} has joined us. They've already found the one step on the ladder that everyone trips on. That makes them crew, as far as I'm concerned.",
+    "Took on {name}. The others are being very welcoming, in the way people are when they're all thinking about the same empty chair."
+   ],
+   "on": [
+    "hired",
+    "signed"
+   ]
+  },
+  {
+   "id": "settle_in",
+   "weight": 3,
+   "lines": [
+    "Brandt has given us a few days to settle in. I didn't know what to do with an order like that, so I sat in the Mess and let people come and talk to me. Most of them did. We're out of biscuits."
+   ],
+   "on": [
+    "embed"
+   ],
+   "once": true
+  },
+  {
+   "id": "career_bounty",
+   "weight": 4,
+   "lines": [
+    "We're to be bounty hunters. There's a cell in our hold now, with a proper lock. I went and sat in it for a few minutes with the door open, so I'd know what I was putting people into. The bench is too narrow.",
+    "Bounty hunting. {security} is quietly pleased. I've told everyone we bring them in alive wherever we can, and I've written it here so that I can't pretend later I never said it."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "bounty"
+   },
+   "once": true
+  },
+  {
+   "id": "career_botany",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "Botany! All that secrecy and steel, and we're going to be picking flowers. {engineer} laughed until they had to sit down. I'll admit I'm looking forward to it. I haven't had soil under my nails since I was about nine.",
+     "original": true
+    }
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "botany"
+   },
+   "once": true
+  },
+  {
+   "id": "career_tracking",
+   "weight": 4,
+   "lines": [
+    "We'll be following ships for a living, and never letting them know. We were built for it. I just hope I don't get to like it. You learn a lot about people when they think they're alone out there."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "tracking"
+   },
+   "once": true
+  },
+  {
+   "id": "career_kidnap",
+   "weight": 4,
+   "lines": [
+    "I've taken up kidnapping. There isn't a nicer word for it, though Brandt tried two or three. I've told the crew that anyone who won't go along with it can stay aboard on those jobs and I won't think less of them. They all looked at the floor."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "kidnap"
+   },
+   "once": true
+  },
+  {
+   "id": "career_assassin",
+   "weight": 4,
+   "lines": [
+    "I said yes to it. Killing people, for money, off a list. I've been trying to write the reasons down, and I've now crossed out four of them. What's left is that we need to eat, and I'm good at it, and neither of those would sound like much to the family.",
+    "It's going to be killing for hire. I asked who chooses the names. I was told not to worry about that. I've been worrying about it ever since."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "assassin"
+   },
+   "once": true
+  },
+  {
+   "id": "career_relics",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "Relic hunting. Command has given us a list of places where someone once saw something. {navigator} read it out at supper in a ghost-story voice and got a round of applause.",
+     "original": true
+    }
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "relics"
+   },
+   "once": true
+  },
+  {
+   "id": "career_trade",
+   "weight": 4,
+   "lines": [
+    "We're traders now. Buy it here, sell it there, and don't fall in love with the cargo. My uncle did it all his life, and died owing money to every person who came to the funeral. They all came, though."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "trade"
+   },
+   "once": true
+  },
+  {
+   "id": "career_marque",
+   "weight": 4,
+   "lines": [
+    "I've been given a letter that says I'm not a pirate. It's on very good paper. The people we stop aren't going to be shown it first, so I don't suppose it'll be much comfort to them."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "marque"
+   },
+   "once": true
+  },
+  {
+   "id": "career_free",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "I turned them all down. We'll take what work we like and answer to ourselves. {first_officer} asked what the plan was, and I said that was the plan. It got a longer silence than I'd hoped for.",
+     "original": true
+    }
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "freelance"
+   },
+   "once": true
+  },
+  {
+   "id": "paid",
+   "weight": 1,
+   "lines": [
+    "Paid in full and on time. {amount} credits. I counted it twice, for the pleasure of it.",
+    "Job done, {amount} in hand. Wages are covered for a bit, and I can stop doing sums on the backs of things.",
+    "Delivered, signed for, paid. The client didn't say thank you, but they didn't check the crates either, and I've decided to take that as a compliment.",
+    "A clean job. They do happen. I nearly didn't write it down, and then I thought I ought to, or anyone reading this would think it was all disasters.",
+    "{amount} credits. By the time I've paid for the reactant, the docking and the food, we'll have made enough to go and do it again.",
+    "The client shook my hand for slightly too long and said we must do this again. I think they're lonely out here. I said of course."
+   ],
+   "on": [
+    "paid"
+   ],
+   "if": {
+    "late": 0
+   }
+  },
+  {
+   "id": "paid_late",
+   "weight": 2,
+   "lines": [
+    "We got there late, and they docked the pay for it. They were right to. I'd have liked a bit more shouting, honestly. They just looked at the clock and then at me.",
+    "Late. {amount} credits, instead of what we'd agreed. I had an explanation ready, and it was a good one, and halfway through I could hear myself giving it."
+   ],
+   "on": [
+    "paid"
+   ],
+   "needs": [
+    "paid_late"
+   ]
+  },
+  {
+   "id": "job_lost",
+   "weight": 3,
+   "lines": [
+    "We've lost the job. It was simply too far, and I'd said yes to it as if it wasn't. Someone's still waiting for those crates.",
+    "Had to let the job go. I told them myself. They'd been counting on us, and I'd told them they could.",
+    {
+     "text": "That's one job we won't be paid for. {first_officer} filed the paperwork and didn't say a word about it, very loudly.",
+     "original": true
+    },
+    "We didn't make it in time. I'd worked out the route three different ways, and they all said the same thing, and I set off regardless. I do know better. That's what's annoying."
+   ],
+   "on": [
+    "forfeited"
+   ]
+  },
+  {
+   "id": "decision_easy",
+   "weight": 2,
+   "lines": [
+    "I made a choice today with about four seconds to think, and it came out right. Everyone's treating me as if I knew it would.",
+    "It worked. I still feel slightly sick. When you get away with something, there's nothing to learn from it except that you'd do it again.",
+    {
+     "text": "It came off. {security} gave me a nod, which from that quarter is practically a parade.",
+     "original": true
+    }
+   ],
+   "on": [
+    "rolled"
+   ],
+   "if": {
+    "passed": true
+   },
+   "needs": [
+    "job_decision"
+   ]
+  },
+  {
+   "id": "decision_bad",
+   "weight": 3,
+   "lines": [
+    "I chose wrong today. On what I knew at the time it was a fair decision, and I've told myself so all evening. It isn't helping much.",
+    "It went badly, and it was my call. The crew have been decent about it. {navigator} brought me a coffee and said, \"Well, now we know.\"",
+    "I'd do it differently if I had it again. I've been lying here doing it differently, over and over, since about midnight."
+   ],
+   "on": [
+    "rolled"
+   ],
+   "if": {
+    "passed": false
+   },
+   "needs": [
+    "job_decision"
+   ]
+  },
+  {
+   "id": "big_pay",
+   "weight": 3,
+   "lines": [
+    "{amount} credits, for one job! I've never been paid that much for anything. I've bought proper coffee for the whole crew, and told them it was already in the stores.",
+    "The best money we've made yet. I ought to be delighted, and I am, and there's also a small voice asking what was in the crates.",
+    "{amount} credits! I made the client say it twice. Then I walked back to the ship slowly, so that I could get my face under control before I told the others."
+   ],
+   "on": [
+    "paid"
+   ],
+   "needs": [
+    "pay_record"
+   ]
+  },
+  {
+   "id": "snared",
+   "weight": 2,
+   "lines": [
+    "Dropped the Snare on a ship today and watched its lights go out. It's a very quiet way of ruining someone's day.",
+    "We knocked out their drive. For a moment there was only the two of us sitting there in the dark, and I knew exactly how it must feel over there. Then we went across."
+   ],
+   "on": [
+    "snared"
+   ]
+  },
+  {
+   "id": "boarded",
+   "weight": 2,
+   "lines": [
+    "We boarded them. The first thing I saw was a table laid for a meal. It's always something like that.",
+    "First through the hatch today, which {first_officer} says a captain shouldn't be. I know. I find it easier than waiting to hear.",
+    "They'd stacked mattresses against the inner door. It took us about a minute to get past. I keep thinking about them dragging the mattresses."
+   ],
+   "on": [
+    "boarded"
+   ]
+  },
+  {
+   "id": "looted",
+   "weight": 2,
+   "lines": [
+    "We took what they had. I left them the water and the medical chest. I don't know if that makes it better, or just makes it easier for me to write down.",
+    "The hold's full of someone else's cargo. There was a child's drawing taped inside one of the lids. I've put it in the drawer. I couldn't think what else to do with it."
+   ],
+   "on": [
+    "looted"
+   ]
+  },
+  {
+   "id": "let_go",
+   "weight": 3,
+   "lines": [
+    "Had them, and let them go. It's cost us a payday. {security} asked me why, and I said I hadn't liked the look of the job, and that wasn't quite it. They'd been scared, and they'd been polite about it.",
+    "I let that ship go today. I haven't told the crew what it was worth. They can add up as well as I can."
+   ],
+   "on": [
+    "let_go"
+   ]
+  },
+  {
+   "id": "relief",
+   "weight": 3,
+   "lines": [
+    "It was a real call, and real people. They'd been taking turns to breathe slowly. One of them hugged {engineer}, who had no idea what to do about it and just stood there being hugged."
+   ],
+   "on": [
+    "distress_real"
+   ]
+  },
+  {
+   "id": "tricked",
+   "weight": 3,
+   "lines": [
+    "It was a trick. There was never anyone in trouble there except us. What makes me angry is the next one, because it'll be real, and I'll sit there wondering."
+   ],
+   "on": [
+    "distress_trick"
+   ]
+  },
+  {
+   "id": "warrant_taken",
+   "weight": 2,
+   "lines": [
+    "Took a warrant on {name}. There's a picture with it. They're squinting into the light, and they look like someone I might have been at school with.",
+    "We're after {name} now. The sheet says what they did. It doesn't say why, and I've learned not to ask until we've got them."
+   ],
+   "on": [
+    "warrant_taken"
+   ]
+  },
+  {
+   "id": "prisoner",
+   "weight": 3,
+   "lines": [
+    "We've got {name} aboard. They've eaten everything we gave them and asked for the recipe. This is much easier when they're horrible.",
+    "{name} is in the hold. I went down to explain where we're going and how long it'll take. They thanked me. I wish they hadn't.",
+    "Caught {name}. It took a chase, two flights of steps, and a stitch in my side. I'm not as young as the picture of me in Command's files.",
+    "{name} is aboard, and has been singing down there since we left. It's quite a good voice. {security} has started requesting things."
+   ],
+   "on": [
+    "prisoner_taken"
+   ]
+  },
+  {
+   "id": "delivered_up",
+   "weight": 3,
+   "lines": [
+    "Handed {name} over. They looked back once, at the ship, I think, not at me. It'd been warm, and we'd fed them.",
+    "{name}'s gone, the money's in, and the hold is empty. {security} swept it out without being asked.",
+    "{name}'s been handed over. The guard signed for them, as if they were a crate. I nearly said something. Then I thought about who'd brought them."
+   ],
+   "on": [
+    "delivered_up"
+   ]
+  },
+  {
+   "id": "escaped",
+   "weight": 4,
+   "lines": [
+    "{name} got out. I'm furious, mostly with myself, and there's a small disgraceful part of me that wants to know how they did it.",
+    "We've lost {name}. The door was locked. I locked it. I've been down there twice now to look at it."
+   ],
+   "on": [
+    "escaped"
+   ]
+  },
+  {
+   "id": "got_away",
+   "weight": 2,
+   "lines": [
+    "{name} slipped us. I'd got as close as the next table. All I've got to show for it is half a cup of very expensive tea.",
+    "We won't be collecting on {name}. They were quicker than we were. Good for them, I suppose, though I won't be saying so in the Mess."
+   ],
+   "on": [
+    "got_away",
+    "warrant_lapsed"
+   ]
+  },
+  {
+   "id": "snatched",
+   "weight": 4,
+   "lines": [
+    "We took {name} today. They thought at first that it was a joke. I saw the moment when they stopped thinking so, and I expect I'll go on seeing it.",
+    "{name} is aboard, and not by choice. They keep asking what they've done. As far as I know, the answer is that somebody rich is cross with them.",
+    "It was a clean job. In and out, and no shouting. I've done worse things this year, but I don't think I've done anything meaner."
+   ],
+   "on": [
+    "snatched"
+   ],
+   "flash": true
+  },
+  {
+   "id": "killed_mark_first",
+   "weight": 5,
+   "lines": [
+    "I killed a person today for money. {name}. I'm writing the name out in full, because I was tempted to put \"the mark,\" and I can see where that goes. My hands were perfectly steady. That's what I keep coming back to.",
+    "{name} is dead, and it was me. It took less time than buying lunch. I've scrubbed my hands, and eaten a meal, and answered a question about reactant, and all of it felt exactly like an ordinary day.",
+    "I did it. {name}. On the way back I stopped and helped a woman carry a box up some steps. She said that I was very kind. I've been sitting here with that."
+   ],
+   "on": [
+    "marked"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "killed_mark",
+   "weight": 3,
+   "lines": [
+    "{name}. I said I'd write down each one. That's all I've got to say about it tonight.",
+    "It was {name} today. They had a cat. I hadn't been told there was a cat. I've left word with the neighbours.",
+    "Another one. {name}. I used to be able to say how many there'd been without stopping to count.",
+    "{name}. They saw me, and they knew, and they said, \"Oh, all right.\" I've been trying all day to think of something worse that they could have said."
+   ],
+   "on": [
+    "marked"
+   ]
+  },
+  {
+   "id": "tailing",
+   "weight": 2,
+   "lines": [
+    {
+     "text": "Six hours behind that ship with the lights down, breathing through our mouths as if they could hear us. {navigator} had a sneeze coming for most of it. Heroic, really.",
+     "original": true
+    },
+    "I know more than I'd like to about the ship in front. They turn their lights off early. They stop for a while every evening, for no reason I can see. I think they're just looking."
+   ],
+   "on": [
+    "shadowing",
+    "spotted"
+   ]
+  },
+  {
+   "id": "tail_paid",
+   "weight": 2,
+   "lines": [
+    "Handed in what we'd heard, and was paid for it. I don't know what they'll do with it. I asked, and it was explained to me that I hadn't asked."
+   ],
+   "on": [
+    "trace_paid"
+   ]
+  },
+  {
+   "id": "tail_lost",
+   "weight": 2,
+   "lines": [
+    "Lost them. One moment there was a trail, and then only dark. I'd got quite fond of that ship.",
+    "They've gone, and days of patience have gone with them. {navigator} is taking it personally and has started drawing diagrams."
+   ],
+   "on": [
+    "contact_lost",
+    "intercept_lost",
+    "trace_lapsed"
+   ]
+  },
+  {
+   "id": "plants",
+   "weight": 2,
+   "lines": [
+    "Spent the day on my knees in the dirt with a magnifying glass, and was as happy as I've been in months. Nobody shot at anything. I found a leaf that shuts when you talk to it.",
+    {
+     "text": "We've brought the samples back, all labelled in {first_officer}'s handwriting, which looks like something off a monument. The hold smells green.",
+     "original": true
+    }
+   ],
+   "on": [
+    "surveyed",
+    "took"
+   ],
+   "needs": [
+    "dig_botanical"
+   ]
+  },
+  {
+   "id": "plants_tested",
+   "weight": 2,
+   "lines": [
+    "Ran the tests. I was braced for disappointment, and the little dish went blue. I called the whole crew in to look at a blue dish. They were very nice about it."
+   ],
+   "on": [
+    "tested"
+   ]
+  },
+  {
+   "id": "relic_found",
+   "weight": 3,
+   "lines": [
+    "We've got something in the hold that's older than anyone's idea of old. I held it for a while. It's warmer than it ought to be, and it fits a hand, but not quite one like mine.",
+    {
+     "text": "Brought up a relic today. {security} won't go near it, and won't say why, and has moved their bunk to the other wall.",
+     "original": true
+    },
+    "I'd expected it to look important. It looks like a doorknob. We've carried it all this way wrapped in {engineer}'s good jumper.",
+    "The thing from the dig has started humming. It's very quiet, and it stops if you look at it. I've put it in a box, and put the box in another box."
+   ],
+   "on": [
+    "took"
+   ],
+   "needs": [
+    "dig_relic"
+   ]
+  },
+  {
+   "id": "dig_sick",
+   "weight": 4,
+   "lines": [
+    "I've been ill. Something off the dig, in the dust. I'm told I gave some very clear orders to a coat. We're all on the mend now, and I'm never putting my hand into a hole like that again. I give it a week.",
+    {
+     "text": "Whatever was in that place, half of us have breathed it in. I went round with the water jug all night. You find out who's a good patient. {navigator} is not.",
+     "original": true
+    }
+   ],
+   "on": [
+    "dig_sickness"
+   ]
+  },
+  {
+   "id": "rivals_shared",
+   "weight": 3,
+   "lines": [
+    "There was another crew at the dig, and we split it. Their captain and I sat on a crate and grumbled about our knees. I'd have liked to know them better. We'd both kept a hand near our coats the whole time."
+   ],
+   "on": [
+    "rivals_over"
+   ],
+   "if": {
+    "result": "shared"
+   }
+  },
+  {
+   "id": "rivals_won",
+   "weight": 3,
+   "lines": [
+    "We fought another crew for a hole in the ground, and we won it. They'd got there first. I've looked at that from several directions, and they'd still got there first."
+   ],
+   "on": [
+    "rivals_over"
+   ],
+   "if": {
+    "result": "won"
+   }
+  },
+  {
+   "id": "rivals_lost",
+   "weight": 3,
+   "lines": [
+    "Another crew wanted the dig more than we did, or were better at wanting it. We limped home with nothing. {security} is very cross with a wall."
+   ],
+   "on": [
+    "rivals_over"
+   ],
+   "if": {
+    "result": "lost"
+   }
+  },
+  {
+   "id": "hunter",
+   "weight": 2,
+   "lines": [
+    "Had a hunter over us today. It's the waiting that does it. I counted the rivets on the panel above the chart table. There are a hundred and twelve, the same as last time.",
+    "We were hunted this afternoon. You'd be amazed how loud a spoon is.",
+    "A hunter found the lane we were in, and sat on it. Nobody spoke. {navigator} wrote something on a slip of paper and passed it to me, very solemnly, and it said \"I need the toilet.\""
+   ],
+   "on": [
+    "hunter"
+   ]
+  },
+  {
+   "id": "hunt_clean",
+   "weight": 2,
+   "lines": [
+    "We held our breath, and it went away. When I gave the word, all of us started talking at once, about nothing at all, as loudly as we could.",
+    {
+     "text": "They went right over the top of us. I could've kissed the engine. {engineer} did, I think. There's a smudge.",
+     "original": true
+    },
+    "Got clean away. It's strange to be proud of having done nothing, very quietly, for hours.",
+    "It passed over us, and it never knew. I'd like to tell someone about it. That's the trouble with this job, the best days are the ones where you can't prove that anything happened."
+   ],
+   "on": [
+    "dive_over"
+   ],
+   "if": {
+    "outcome": "clean"
+   }
+  },
+  {
+   "id": "hunt_costly",
+   "weight": 3,
+   "lines": [
+    "We got away, but she's been knocked about, and I heard something go that I haven't been able to find. I walked round afterwards with my hand on the bulkhead, like you would with a horse.",
+    "It shook us half to pieces before it gave up. No one's hurt. {engineer} has a list, and has started a second sheet.",
+    "We're away, but it had a good go at us first. There's a new rattle in my cabin. I've tried wedging it with a sock.",
+    "It gave up in the end. The lights are flickering in the passage, and everyone's voices are a bit too bright. I've told them all to get some sleep, and we can all hear each other not doing it."
+   ],
+   "on": [
+    "dive_over"
+   ],
+   "if": {
+    "outcome": "costly"
+   }
+  },
+  {
+   "id": "hunt_found",
+   "weight": 4,
+   "lines": [
+    "They found us. I'd really thought we'd got it right this time. I went on thinking so for about a second after it was obvious that we hadn't.",
+    "We were found. There's a moment when the noise overhead changes, and you know, and you look round, and they all know too, and you still have to say it out loud."
+   ],
+   "on": [
+    "dive_over"
+   ],
+   "if": {
+    "outcome": "found"
+   }
+  },
+  {
+   "id": "bomb_first",
+   "weight": 4,
+   "lines": [
+    "They've got something new. It goes off outside space, and you don't hear it so much as remember hearing it. All the mugs came off their hooks. We've swept up, and I've asked for tin ones.",
+    "There's a new kind of bomb. It doesn't go bang, it goes everywhere. I bit my tongue, and {navigator} lost a filling, and the clock in the Mess has been running backwards ever since. We've decided to leave it.",
+    "So that's a warp bomb. I'd read about them. What the report doesn't say is that afterwards you can smell oranges, all of you, for about an hour, and no one can tell you why."
+   ],
+   "on": [
+    "warp_bomb"
+   ],
+   "if": {
+    "first": true
+   },
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "bomb",
+   "weight": 2,
+   "lines": [
+    "Warp bombs again. Five, or six. You start to work out from the shaking how far off they are, and then you wish you hadn't learned.",
+    {
+     "text": "They bombed the lane while we were in it. {first_officer} read us the time of each one, in the voice you'd use for a train timetable. It helped more than anything I could've said.",
+     "original": true
+    }
+   ],
+   "on": [
+    "warp_bomb"
+   ]
+  },
+  {
+   "id": "lingers",
+   "weight": 3,
+   "lines": [
+    "It hasn't gone. It's just sitting up there. I think there's someone over there exactly like me, as tired as I am, saying \"give it another hour.\""
+   ],
+   "on": [
+    "hunter_lingers"
+   ]
+  },
+  {
+   "id": "duel_won",
+   "weight": 4,
+   "lines": [
+    "We came out right in front of it, and it was gone. There's no wreck. There's no anything. How many people does it take to fly one of those? I've never asked, and I've decided I ought to know, so I looked it up. I'm not going to write it down.",
+    "They'd have done it to us. It's perfectly true, and I've said it to three of the crew tonight, and each of them said it back to me.",
+    {
+     "text": "One jump, and there was one ship less. {navigator} did it beautifully and then went and sat in the chart room with the door shut. I knocked. We played cards, and didn't talk about it.",
+     "original": true
+    }
+   ],
+   "on": [
+    "duel_destroyed"
+   ],
+   "flash": true
+  },
+  {
+   "id": "duel_crippled",
+   "weight": 3,
+   "lines": [
+    "We came out behind it and killed its drive. It's the best way for it to end. They get to go home and complain about us.",
+    "Got it from behind. I watched it turning slowly with its lights off, and I thought, there, now you know what the quiet's like."
+   ],
+   "on": [
+    "duel_crippled"
+   ]
+  },
+  {
+   "id": "duel_escaped",
+   "weight": 2,
+   "lines": [
+    "We danced round each other for what felt like a week and then both thought better of it. I hope they've got someone to tell about it tonight.",
+    {
+     "text": "Slipped off out of a fight today. {security} thinks we could've had them. Maybe so. I like all of us better in one piece.",
+     "original": true
+    }
+   ],
+   "on": [
+    "duel_left",
+    "duel_broke_off"
+   ]
+  },
+  {
+   "id": "duel_lost",
+   "weight": 4,
+   "lines": [
+    "They were better than us today. I don't enjoy writing that, but I've written worse things in here that were less true.",
+    "We lost the duel. I was one jump behind the whole way. I could see what they were going to do, every time, just after they'd done it."
+   ],
+   "on": [
+    "duel_lost"
+   ]
+  },
+  {
+   "id": "duel_boarded",
+   "weight": 4,
+   "lines": [
+    "Boarded. There were strangers' boots on my floor. They went through this cabin, and moved this notebook from the left side of the desk to the right. They can't have read it. It's not as interesting as they'd hoped."
+   ],
+   "on": [
+    "duel_boarded"
+   ],
+   "if": {
+    "won": false
+   }
+  },
+  {
+   "id": "repelled",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "They came aboard, and we put them off again. {security} held the passage more or less alone, with a fire extinguisher for part of it. I've said thank you. I'm going to have to think of something better than that.",
+     "original": true
+    },
+    "We beat them off. Afterwards I found I'd been holding a soup ladle for some time. I have no memory of picking it up. The crew are never going to let it go."
+   ],
+   "on": [
+    "raid_beaten_off",
+    "raiders_beaten"
+   ]
+  },
+  {
+   "id": "raided",
+   "weight": 3,
+   "lines": [
+    "We've been robbed. They were quite businesslike. One of them wiped their feet.",
+    "They took what they wanted, and I stood there and let them, because the alternative was worse. That's the job, some days. It doesn't feel like the job. It feels like standing there."
+   ],
+   "on": [
+    "raided",
+    "driven_off"
+   ]
+  },
+  {
+   "id": "raider_hunt",
+   "weight": 2,
+   "lines": [
+    "We were hunted by raiders today. You can tell them from the Concord's people straight away. The Concord wants you caught. This lot just wanted our things."
+   ],
+   "on": [
+    "raider"
+   ]
+  },
+  {
+   "id": "patrol",
+   "weight": 3,
+   "lines": [
+    "There's a warship looking for us, by description. I've read the description. I thought we'd come across as a little more dashing.",
+    "We've stayed too long in one place, and we've been noticed. It's my own fault. The pickings were easy, and I stopped looking over my shoulder."
+   ],
+   "on": [
+    "patrol",
+    "area_watch"
+   ]
+  },
+  {
+   "id": "trouble_fire",
+   "weight": 3,
+   "lines": [
+    "We had a fire in the engine bay, with a hunter overhead, and not one person was allowed to shout about it. {who} put it out. They've got no eyebrows, and they're the hero of the hour.",
+    "Fire, today. I sent {who} in and shut the door behind them, because that's the drill. I counted to forty. Then the door opened. I don't want to have to count like that again."
+   ],
+   "on": [
+    "trouble_fixed"
+   ],
+   "if": {
+    "trouble": "fire"
+   }
+  },
+  {
+   "id": "trouble_leak",
+   "weight": 3,
+   "lines": [
+    "A seam split while we were hiding. {who} sat for an hour with their back pressed against the patch, reading a paperback. They say it's not very good, and they want to know how it ends."
+   ],
+   "on": [
+    "trouble_fixed"
+   ],
+   "if": {
+    "trouble": "leak"
+   }
+  },
+  {
+   "id": "trouble_other",
+   "weight": 2,
+   "lines": [
+    "Something always breaks when we can't make a noise. {who} dealt with it in their socks.",
+    "I sent {who}, and {who} fixed it. I've written that down because it's the sort of thing that never gets written down."
+   ],
+   "on": [
+    "trouble_fixed"
+   ]
+  },
+  {
+   "id": "trouble_fight",
+   "weight": 3,
+   "lines": [
+    "Two of them came to blows in the Mess, in the middle of a hunt, in whispers. I've never seen a whispered fight before. {who} got between them. I'd laugh, if I weren't the reason they're this tired."
+   ],
+   "on": [
+    "trouble_fixed"
+   ],
+   "if": {
+    "trouble": "fight"
+   }
+  },
+  {
+   "id": "trouble_neglected",
+   "weight": 3,
+   "lines": [
+    "I let something go today because there was too much else going on, and it got worse, exactly as I'd been told it would. I'd do well to listen the first time."
+   ],
+   "on": [
+    "trouble_neglected"
+   ]
+  },
+  {
+   "id": "post_failed",
+   "weight": 2,
+   "lines": [
+    "{who} couldn't fix it. They came back filthy and wouldn't look at me. I told them it wasn't their fault. It was the truth, and they didn't believe a word."
+   ],
+   "on": [
+    "trouble_failed"
+   ]
+  },
+  {
+   "id": "snag_coolant",
+   "weight": 3,
+   "lines": [
+    "A coolant line went, and threw us out of the lane. Half the machinery space turned white. It was beautiful, actually, for as long as it took {engineer} to start swearing at it.",
+    "We spent the day stopped, chipping frost off things with a ladle. You join up thinking there'll be more to it than that.",
+    "Burst coolant line. We've all got cold hands, and there's a snowman in the machinery space. I've asked who made it. I've been told that it was there when they arrived."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "coolant",
+    "result": "mended"
+   }
+  },
+  {
+   "id": "snag_lost",
+   "weight": 3,
+   "lines": [
+    "We got lost. Properly lost, with a chart in two halves that didn't agree with each other. {navigator} took it as a personal insult. For a while there I was the captain of a ship that wasn't anywhere.",
+    {
+     "text": "For half a day we had no idea where we were. I told the crew that we were \"checking our position.\" {first_officer} wrote down exactly that, and raised an eyebrow at me.",
+     "original": true
+    }
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "lost",
+    "result": "mended"
+   }
+  },
+  {
+   "id": "snag_debris",
+   "weight": 3,
+   "lines": [
+    "There were old hulls drifting across the lane, with nothing to mark them. I took us through slowly. One still had curtains in a window. I've reported it, and I don't suppose anyone will come.",
+    "We came out of the lane into a field of dead ships. Old ones, from some fight that I'd never heard of. {anyone} took their cap off. After a bit, so did I."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "debris",
+    "result": "mended"
+   }
+  },
+  {
+   "id": "snag_hauler_helped",
+   "weight": 4,
+   "lines": [
+    "We stopped for the hauler. Three people, and two days of air between them. It's put us behind, and I'd do it again tomorrow. The oldest one kept trying to give me a hat.",
+    "Got three people off a dead ship today. The clock on our own job was ticking the whole time, and I could feel myself hearing it. I want to be honest about that. But we stopped.",
+    "We got a dead hauler going again today. They'd been playing cards for who'd get the last of the air, and they were letting the youngest one win. I'm glad we were late for something."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "hauler",
+    "result": "mended"
+   }
+  },
+  {
+   "id": "snag_hauler_left",
+   "weight": 5,
+   "lines": [
+    "We didn't stop. I passed their position on to anyone who might be listening. I've told myself that someone will have been closer. I didn't check, because I knew that if I checked I'd find out.",
+    "There was a hauler with three people aboard, and I left it. We had a date to keep. {security} hasn't spoken to me since, and I don't think it's anger. I think they just don't know what to say to me."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "hauler",
+    "result": "good"
+   },
+   "flash": true
+  },
+  {
+   "id": "snag_drive",
+   "weight": 3,
+   "lines": [
+    "The drive stopped, and so did everything else, and we floated. I hadn't realised how much noise we live in. I could hear my own watch. When it all came back, I think a few of us were sorry."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "drive",
+    "result": "mended"
+   }
+  },
+  {
+   "id": "snag_pushed",
+   "weight": 2,
+   "lines": [
+    "We had trouble in the lane, and I pushed on instead of stopping, and it held. {engineer} isn't speaking to me. {navigator} is, but only to ask me never to do it again."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "result": "good"
+   },
+   "needs": [
+    "snag_risky"
+   ]
+  },
+  {
+   "id": "snag_worse",
+   "weight": 3,
+   "lines": [
+    "I tried to save us half a day, and it's cost us a good deal more than that. {engineer} had told me. {engineer} has very kindly not said so."
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "result": "bad"
+   }
+  },
+  {
+   "id": "luck_crates",
+   "weight": 2,
+   "lines": [
+    "Found some crates drifting by the lane, with no name on them, and no one to ask. I waited a decent interval. It was about a minute."
+   ],
+   "on": [
+    "luck"
+   ],
+   "if": {
+    "luck": "crates"
+   }
+  },
+  {
+   "id": "luck_fast",
+   "weight": 1,
+   "lines": [
+    {
+     "text": "The lane was running fast today. {navigator} says there's no such thing as luck, only currents we haven't charted, and was grinning the whole time.",
+     "original": true
+    }
+   ],
+   "on": [
+    "luck"
+   ],
+   "if": {
+    "luck": "fast"
+   }
+  },
+  {
+   "id": "luck_supper",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "Oranges! {navigator} had been hiding them, and wouldn't say where they came from. We had a proper supper, and there was singing, and it was dreadful singing. I'm writing this with sticky fingers so I'll be able to find the page again.",
+     "original": true
+    },
+    "Nothing happened today. We ate together, all of us, and stayed at the table long after the food had gone. If I'm ever asked what I was fighting for, I'll have to say it was mostly this, and it'll sound silly.",
+    "We had a real supper, off real plates. {anyone} told the story about the goat. I've heard it five times now, and it gets longer, and I hope it never stops."
+   ],
+   "on": [
+    "luck"
+   ],
+   "if": {
+    "luck": "supper"
+   }
+  },
+  {
+   "id": "luck_company",
+   "weight": 2,
+   "lines": [
+    "An old hauler asked to travel along with us, for safety. For OUR safety, by the look of their ship. The skipper talked to me on the radio for three hours about soup. I miss them already."
+   ],
+   "on": [
+    "luck"
+   ],
+   "if": {
+    "luck": "company"
+   }
+  },
+  {
+   "id": "long_trip",
+   "weight": 1,
+   "lines": [
+    "Nothing to report. We're in the lane, and it's humming, and I've read the same page four times.",
+    {
+     "text": "A quiet day. {engineer} has the panels off again, and says it's maintenance. I think it's more like company.",
+     "original": true
+    },
+    "I walked the length of the ship and back twice this evening. It takes four minutes if no one stops you. It took an hour.",
+    "Still travelling. I used to think I'd get used to the lanes. You don't, you just stop mentioning it.",
+    {
+     "text": "{first_officer} and {navigator} had an argument today about whether it was morning. They both had good points.",
+     "original": true
+    },
+    "I did the accounts, and then tidied my desk so that I wouldn't have to look at the accounts.",
+    {
+     "text": "{security} is teaching the others a card game. I've watched for three evenings now, and I'm fairly sure that there aren't any rules.",
+     "original": true
+    },
+    "A slow day. I sat in the Mess with a cold cup of tea and listened to them all talking, and didn't say anything, and it was lovely.",
+    "Tried to write a letter home. I got as far as \"I can't tell you where we are,\" and then I couldn't think what else there was.",
+    "There's a stain on my ceiling that looks like a goose. I've been saying good morning to it.",
+    "Made a list today of things that I'd like to do when this is over. It's mostly breakfasts.",
+    "I taught {anyone} to play my grandfather's card game this evening. I'd forgotten one of the rules, and I think that it was an important one.",
+    "We've got four books aboard, and I've read them all. One of them has the last page missing. We each have a theory."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "travelling"
+   ]
+  },
+  {
+   "id": "arrive_first",
+   "weight": 2,
+   "lines": [
+    "My first time at {at}. Every new place has the same ten minutes, when you don't know which way is out and everyone can tell. I bought something I didn't need, just to have a reason to stand still.",
+    "So this is {at}. I'd had a picture of it in my head, and I've had to throw it away. The real one has better food.",
+    "{at}, for the first time. I sent the crew off for an hour and walked around by myself. People were buying vegetables, and arguing about the price. You can forget that this is going on all the time.",
+    "I'd never been to {at} before today. A child asked me if I was a real captain. I said yes, and she looked at my boots, and I could see that she had her doubts.",
+    "We've put in at {at}. It's all new to us, and I like that better than I let on. {anyone} and I got lost looking for the parts shop, and found a man selling pies instead.",
+    "{at}. I'd only ever seen it as a dot on the chart, with a note beside it about docking fees. There are people hanging out washing. There's a brass band, for some reason, and it's terrible.",
+    "First night at {at}. I lay awake listening to it. Every dock has its own noise, and you can't sleep through a new one."
+   ],
+   "on": [
+    "arrived"
+   ],
+   "needs": [
+    "first_visit"
+   ]
+  },
+  {
+   "id": "arrive_home",
+   "weight": 2,
+   "lines": [
+    "Haven again. The dock crew know us now. One of them asked how the ship was before they asked how I was, and I can't blame them.",
+    "Back at Haven. It smells of hot metal and frying onions, and I hadn't noticed that I'd missed it."
+   ],
+   "on": [
+    "arrived"
+   ],
+   "if": {
+    "at": "haven"
+   },
+   "needs": [
+    "known_here"
+   ]
+  },
+  {
+   "id": "blockade_run",
+   "weight": 3,
+   "lines": [
+    {
+     "text": "We ran the blockade. They're our own warships, on our own side, and I went past them on tiptoe like a child on the stairs. {first_officer} saluted them in the dark. I don't think I was meant to see.",
+     "original": true
+    }
+   ],
+   "on": [
+    "blockade_run"
+   ]
+  },
+  {
+   "id": "loan_first",
+   "weight": 4,
+   "lines": [
+    "I've borrowed money. The lender was charming, and gave me a biscuit. I signed, and then I read it, and I know that's the wrong way round. We'll pay it back in a couple of jobs.",
+    "Well, I'm in debt. I've always been rude about people who got into debt. It turns out that you do it in a pleasant room on an ordinary afternoon, and nothing at all happens when you sign."
+   ],
+   "on": [
+    "borrowed"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "loan_again",
+   "weight": 3,
+   "lines": [
+    "Another loan. The money's to keep us flying until the next job, and the next job's to pay for the money. I drew it on a napkin, and it's a circle.",
+    "Borrowed again. They didn't bother with the biscuit this time.",
+    "More borrowing. I know the way there without having to look at the signs now, and I don't like that."
+   ],
+   "on": [
+    "borrowed"
+   ]
+  },
+  {
+   "id": "loan_bank",
+   "weight": 3,
+   "lines": [
+    "I've taken a loan from Quillon Bank. It's all very proper. There's a form for if I die, and it's longer than the one for if I don't."
+   ],
+   "on": [
+    "borrowed"
+   ],
+   "if": {
+    "shark": "bank"
+   }
+  },
+  {
+   "id": "repaid",
+   "weight": 3,
+   "lines": [
+    {
+     "text": "Paid it off. {first_officer} had been keeping the slip in the log, and we made a small ceremony of tearing it up. I slept for nine hours.",
+     "original": true
+    },
+    "The debt's gone. I hadn't noticed that I'd been walking about with my shoulders up round my ears until they came down."
+   ],
+   "on": [
+    "repaid"
+   ]
+  },
+  {
+   "id": "overdue",
+   "weight": 3,
+   "lines": [
+    "We've missed a payment. A man came to the dock and helped himself to our crates, and was perfectly nice about it. He told me to look after myself. I've thought about that sentence quite a bit.",
+    "Late with the money, and it's gone up. I can do the sum. I just keep hoping that I've done it wrong.",
+    "The payment's late, and now there's more of it. I went and hid in the engine bay for a while. {engineer} handed me a rag, and I polished something."
+   ],
+   "on": [
+    "overdue"
+   ]
+  },
+  {
+   "id": "shark_ruin",
+   "weight": 4,
+   "lines": [
+    "They want all of it. There's a date. I read the note twice, folded it up very small, and went and asked {engineer} how the pumps were.",
+    "The lender wants the lot, and has named the day. The ship's special, they said. They'd heard. I've never so badly wanted to own something dull."
+   ],
+   "on": [
+    "shark_demand"
+   ],
+   "flash": true
+  },
+  {
+   "id": "bank_warning",
+   "weight": 3,
+   "lines": [
+    "There's been a letter from the bank. It's much politer than the other lot, and it frightened me a good deal more."
+   ],
+   "on": [
+    "bank_warning"
+   ]
+  },
+  {
+   "id": "broke",
+   "weight": 3,
+   "lines": [
+    "I counted the money again. There's not much to count, so it didn't take long. The crew haven't asked. That means they know.",
+    "We can't really afford to leave, and we can't afford to stay. I've told everyone it's a short pause. {engineer} has started mending socks.",
+    "I had soup today so the others could have the rest. I told them I'd eaten on the dock. {first_officer} put a plate in front of me anyway, and didn't say a word.",
+    "{first_officer} asked for a word about the money. We stood there, and looked at the figure, and I said, \"Well, it's a round number.\""
+   ],
+   "on": [
+    "quiet",
+    "arrived"
+   ],
+   "needs": [
+    "broke"
+   ]
+  },
+  {
+   "id": "rich",
+   "weight": 2,
+   "lines": [
+    "There's more money in the safe than I've ever seen in one place, and I keep checking the door. I slept better when we were poor. No, I didn't. That's a stupid thing to write.",
+    {
+     "text": "We're doing well. {navigator} has started talking about cushions. I'd like to be the kind of captain who can say yes to cushions.",
+     "original": true
+    }
+   ],
+   "on": [
+    "quiet",
+    "arrived"
+   ],
+   "needs": [
+    "rich"
+   ]
+  },
+  {
+   "id": "thief",
+   "weight": 3,
+   "lines": [
+    "I've been robbed on the dock, in broad daylight. They were so quick that I said \"excuse me.\" To the thief. I said excuse me!",
+    "A thief got {cash} credits out of my coat. I'd just been telling {navigator} to be careful round here."
+   ],
+   "on": [
+    "thief"
+   ]
+  },
+  {
+   "id": "robbed_hurt",
+   "weight": 4,
+   "lines": [
+    "They weren't satisfied with the money, this time. I'm all right. It hurts when I laugh, so {navigator} has been put under orders.",
+    "Beaten and robbed. I'm carrying too much, and people can tell. The medic said, \"You again,\" and she wasn't joking."
+   ],
+   "on": [
+    "robbed_hurt"
+   ]
+  },
+  {
+   "id": "assassin_hurt",
+   "weight": 5,
+   "lines": [
+    "Someone tried to kill me today, and very nearly did. I'm writing this lying down. What I remember is how ordinary they looked. I'd held the door for them.",
+    "I've been stitched up and told not to move. {security} is sitting outside my cabin, and has been since it happened, and pretends to be reading whenever I look."
+   ],
+   "on": [
+    "assassin"
+   ],
+   "if": {
+    "wounded": true
+   },
+   "flash": true
+  },
+  {
+   "id": "assassin_missed",
+   "weight": 4,
+   "lines": [
+    "Someone took a shot at me and missed. The hole's in the wall just by where my head had been. I'd bent down to do up my boot. I've been trying to remember all evening whether it really needed it."
+   ],
+   "on": [
+    "assassin"
+   ],
+   "if": {
+    "wounded": false
+   },
+   "flash": true
+  },
+  {
+   "id": "seized",
+   "weight": 3,
+   "lines": [
+    "Customs went through the hold and found it. They were pleased with themselves, and I would've been too. It was a good hiding place. I'm going to need a better one."
+   ],
+   "on": [
+    "seized"
+   ],
+   "needs": [
+    "customs"
+   ]
+  },
+  {
+   "id": "black_market",
+   "weight": 1,
+   "lines": [
+    "Did some shopping today where they don't give receipts. Everyone in there was so polite. It's the only market I've ever been to where no one pushes."
+   ],
+   "on": [
+    "black_market"
+   ]
+  },
+  {
+   "id": "good_sale",
+   "weight": 2,
+   "lines": [
+    "Sold the {good} for a good deal more than I paid. I kept a perfectly straight face until I got round the corner."
+   ],
+   "on": [
+    "sold"
+   ],
+   "needs": [
+    "big_profit"
+   ]
+  },
+  {
+   "id": "improved",
+   "weight": 2,
+   "lines": [
+    "We've had some work done on the ship. I went and stood there and looked at it, like you'd look at a baby. {engineer} was already doing the same.",
+    "Spent real money on the ship today, on something that isn't a repair. It felt extravagant. I kept going back to look."
+   ],
+   "on": [
+    "upgraded",
+    "fitted"
+   ]
+  },
+  {
+   "id": "improve_medbay",
+   "weight": 3,
+   "lines": [
+    "We've got a proper medical bay. Clean sheets and a decent lamp. I hope it'll be the biggest waste of money I ever spend."
+   ],
+   "on": [
+    "fitted"
+   ],
+   "if": {
+    "pod": "medbay"
+   }
+  },
+  {
+   "id": "death_first",
+   "weight": 5,
+   "lines": [
+    "{who} is dead. I've written that, and now I don't know what the next sentence is. I've got to pack up their things. I've got to write to someone, and I don't even know who, and I should. I should have known that already.",
+    "We lost {who} today. I gave the order, and they went, because I asked them to. They'd left a cup of tea on the side to have when they got back. I drank it. I didn't know what else to do with it."
+   ],
+   "on": [
+    "died"
+   ],
+   "needs": [
+    "crew_post"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "death",
+   "weight": 5,
+   "lines": [
+    "{who} is gone. It doesn't get easier. I'd been told that it does, by people who I now think were lying to be kind.",
+    "We've lost {who}. I read the words out, and my voice held up. Then I went to check the reactant gauge, and stood in front of it for a while.",
+    "{who}, today. I went to their bunk to pack their things, and it was already done, folded, with a note of what goes to whom. They'd had it ready for weeks."
+   ],
+   "on": [
+    "died"
+   ],
+   "needs": [
+    "crew_post"
+   ],
+   "flash": true
+  },
+  {
+   "id": "death_merc",
+   "weight": 4,
+   "lines": [
+    "{who} died today. We'd hired them by the week. I realised that I didn't know if there was anyone to tell, so I've told this notebook. They made a good pot of coffee, and they were brave."
+   ],
+   "on": [
+    "died"
+   ],
+   "needs": [
+    "mercenary"
+   ],
+   "flash": true
+  },
+  {
+   "id": "merc",
+   "weight": 1,
+   "lines": [
+    "Hired {who} for the next fight. They asked for the money first, which was sensible, and where the exits were, which was better."
+   ],
+   "on": [
+    "merc_hired"
+   ]
+  },
+  {
+   "id": "fight_won",
+   "weight": 2,
+   "lines": [
+    "We won. I've got someone else's blood on my sleeve, and I'm ravenous. I don't think much of either of those things.",
+    "A fight today, and we came out of it on our feet. We were all talking too fast afterwards, and laughing at things that weren't funny.",
+    {
+     "text": "We won it. {security} says that my footwork is a disgrace, and has offered lessons.",
+     "original": true
+    },
+    "We came through it. I found a tooth in my coat pocket. It isn't mine. I've asked round, and it isn't anyone's."
+   ],
+   "on": [
+    "fight_end"
+   ],
+   "if": {
+    "result": "won"
+   }
+  },
+  {
+   "id": "fight_lost",
+   "weight": 4,
+   "lines": [
+    "We were beaten, and beaten properly. I'd walked us in there as if we were better than we are.",
+    "Lost a fight. We carried each other home. I had {navigator}'s arm over my shoulder, or it may have been the other way round.",
+    "We lost, and I've got a black eye. Everyone's too polite to mention it. {anyone} passed me a spoon that they'd kept in the cold store, without a word, and I sat there holding it to my face like a fool.",
+    "Beaten. It was over so quickly. I'd had a whole plan, and I got as far as the first bit."
+   ],
+   "on": [
+    "fight_end"
+   ],
+   "if": {
+    "result": "lost"
+   }
+  },
+  {
+   "id": "fight_hurt",
+   "weight": 3,
+   "lines": [
+    "{who} took a bad one today and is making jokes about it. I know that voice. I've sat with them most of the evening.",
+    "{who} is hurt. They were in front because I was slow. They'll mend. I've said sorry, and they told me not to be daft.",
+    "{who} was hurt today. I did the bandage myself, and it's a terrible bandage, and they've told everyone that it's the best one they've ever had.",
+    "I keep going past {who}'s door. They're asleep. They're fine. I'll just go past once more."
+   ],
+   "on": [
+    "fight_end"
+   ],
+   "needs": [
+    "crew_hurt"
+   ]
+  },
+  {
+   "id": "skill",
+   "weight": 2,
+   "lines": [
+    "{who} is getting good at this. I'm proud of them, and I'd much rather they'd got good at the piano."
+   ],
+   "on": [
+    "skill_up"
+   ]
+  },
+  {
+   "id": "patched",
+   "weight": 2,
+   "lines": [
+    "Had {who} seen to by a proper doctor. It wasn't cheap. They tried to argue about the cost with a needle in their arm."
+   ],
+   "on": [
+    "patched_up"
+   ]
+  },
+  {
+   "id": "treat",
+   "weight": 2,
+   "lines": [
+    {
+     "text": "Took the crew out tonight. {first_officer} danced. I'm putting that in writing, with the date, because it will certainly be denied.",
+     "original": true
+    },
+    "We had a night out. I went home early so they could talk about me. From what I could hear coming back up the ramp, they were kinder than I'd expected.",
+    {
+     "text": "A night on the town. {engineer} got into a long argument with a fountain about water pressure, and I believe the engineer won.",
+     "original": true
+    },
+    "We went out tonight, all of us. {anyone} won a stuffed bird at a stall, and it's now sitting on the chart table. It's looking at me as I write this.",
+    "Took them all out. I'd meant to say a few words, and I got as far as \"I just want to say,\" and they threw bread at me."
+   ],
+   "on": [
+    "treat"
+   ]
+  },
+  {
+   "id": "treat_missed",
+   "weight": 2,
+   "lines": [
+    "They were hoping for a night out, and I said no. It was the right decision, and it was very unpopular, and I had to eat with it afterwards.",
+    "No night out this time. I explained the reasons. They were good reasons. I've never seen six people nod so slowly."
+   ],
+   "on": [
+    "treat_missed"
+   ]
+  },
+  {
+   "id": "morale_low",
+   "weight": 3,
+   "lines": [
+    {
+     "text": "It's gone quiet at meals. People eat, and wash up, and go. I tried a joke. {navigator} laughed out of pity.",
+     "original": true
+    },
+    "They're worn out. I can see it in small things. The mugs aren't getting washed, and no one's humming. I've been asking too much, and what I've got to offer them for it is more of the same.",
+    "I heard two of them talking in the passage, and they stopped when I came round the corner. I'd like to think it was about my birthday. My birthday isn't for months.",
+    "No one's said anything. That's how I can tell. I'd give a good deal for a proper complaint."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "morale_low"
+   ]
+  },
+  {
+   "id": "morale_high",
+   "weight": 2,
+   "lines": [
+    "There was whistling in the engine bay this morning. I'm not going to say anything, in case it stops.",
+    "They're happy. I don't know quite how it happened. I came into the Mess, and they were all shouting over each other about cheese, and they budged up to make room for me.",
+    "{anyone} did an impression of me at supper. It was cruel, and it was accurate, and I laughed until my ribs hurt."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "morale_high"
+   ]
+  },
+  {
+   "id": "accident",
+   "weight": 3,
+   "lines": [
+    "There was an accident today, a stupid one, because people are tired and I've let them get that way. No one's badly hurt. I don't get to call it bad luck.",
+    "There's been an accident. It was a ladder, and a wet floor, and someone who'd been awake for twenty hours because I'd let them. I've cleaned the floor myself. It seemed like the least I could do, and it was.",
+    "Someone got hurt today doing a job they could do in their sleep, and I think that's more or less how they were doing it. I'm changing the watches."
+   ],
+   "on": [
+    "accident"
+   ]
+  },
+  {
+   "id": "matter_ration",
+   "weight": 2,
+   "lines": [
+    "Had to speak to {who} about the biscuits. I've faced down armed men with less embarrassment on both sides.",
+    "There's a gap in the stores exactly the shape of {who}. We've had a word. They offered me a biscuit out of their own pocket, by way of apology, and it was one of ours."
+   ],
+   "on": [
+    "matter_settled"
+   ],
+   "if": {
+    "matter": "ration"
+   }
+  },
+  {
+   "id": "matter_lights",
+   "weight": 2,
+   "lines": [
+    "{who} has been sleeping with the light on. I asked them to stop, and they have. I didn't ask why. Since Yard Night I don't think any of us needs to ask.",
+    "It turns out that {who} reads at night, that's all, and had been too shy to say what. I've lent them a hand lamp. I've also asked to borrow it when they've finished."
+   ],
+   "on": [
+    "matter_settled"
+   ],
+   "if": {
+    "matter": "lights"
+   }
+  },
+  {
+   "id": "matter_cleaning",
+   "weight": 2,
+   "lines": [
+    "{who} and I had a talk about the state of their room. I've commanded a ship through a war zone, and today I said the words \"and what is under that?\"",
+    "I helped {who} clean their room today. We found four mugs, my good pen, and something that used to be a sandwich. We gave it a decent burial."
+   ],
+   "on": [
+    "matter_settled"
+   ],
+   "if": {
+    "matter": "cleaning"
+   }
+  },
+  {
+   "id": "matter_upkeep",
+   "weight": 2,
+   "lines": [
+    "I walked the maintenance rounds with {who}. We talked about everything except the maintenance rounds. They'll do them now.",
+    "{who} has started doing the rounds again. I didn't say much. I just turned up with two torches."
+   ],
+   "on": [
+    "matter_settled"
+   ],
+   "if": {
+    "matter": "upkeep"
+   }
+  },
+  {
+   "id": "matter_quarrel",
+   "weight": 3,
+   "lines": [
+    "{who} and {with} are speaking to each other again. It started over a borrowed pair of pliers. It wasn't about the pliers. It took me most of an evening to find that out, and neither of them has thanked me, and they shouldn't.",
+    "Got {who} and {with} round a table. There was a long silence, and then {with} said \"You hum,\" and {who} said \"I KNOW I hum,\" and somehow after that it was all right.",
+    "{who} and {with} have made it up. I wasn't there for the important part. I'd left them alone in the galley with one knife and a sack of potatoes, and when I came back it was finished, and so were the potatoes.",
+    "Peace between {who} and {with}. I asked what it had been about, and they looked at each other, and neither of them could remember, or they'd agreed to say so."
+   ],
+   "on": [
+    "matter_settled"
+   ],
+   "if": {
+    "matter": "quarrel"
+   }
+  },
+  {
+   "id": "matter_failed",
+   "weight": 3,
+   "lines": [
+    "I tried to talk to {who}, and I made it worse. I could see it going wrong, and I kept on talking. It's a gift.",
+    "Said the wrong thing to {who} today. They were very correct with me at supper. I miss them being rude.",
+    "It didn't go well with {who}. I'd practised it in the mirror and everything. I said my part, and then they said something that I hadn't practised for."
+   ],
+   "on": [
+    "matter_failed"
+   ]
+  },
+  {
+   "id": "matter_festers",
+   "weight": 3,
+   "lines": [
+    "There's something going on with {who}, and I've been leaving it alone and hoping. It isn't working. It's in the air at every meal, like a gas leak.",
+    "{who} is still not right, and by now everyone's walking round it like a hole in the floor. I'm the one who's supposed to fetch a plank.",
+    "I ought to have dealt with this business with {who} days ago. It was small then. I've watched it get bigger, the way you watch a stain."
+   ],
+   "on": [
+    "matter_festers"
+   ]
+  },
+  {
+   "id": "calmed",
+   "weight": 1,
+   "lines": [
+    "I stopped for a chat with {who} today, about nothing. It turns out that they can juggle. We've been living in the same tin for all this time, and I never knew.",
+    "Talked to {who} for a while. They told me about the house they grew up in. There was a green door. I don't know why I want to remember that, but I do."
+   ],
+   "on": [
+    "matter_calmed"
+   ]
+  },
+  {
+   "id": "nightmare",
+   "weight": 1,
+   "lines": [
+    "I dreamed about the yard. I was carrying the cake.",
+    "I had the dream again. In the dream, I count the ships, and there are seven, and I'm so relieved that I wake up."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "once": true
+  },
+  {
+   "id": "crew_protest",
+   "weight": 3,
+   "lines": [
+    "They told me today that they didn't want to go. All of them, together, with {first_officer} to do the talking. I was angry for about a minute. Then I thought about how long they must have spent working out who'd say it."
+   ],
+   "on": [
+    "crew_protest"
+   ]
+  },
+  {
+   "id": "fault_recycler",
+   "weight": 2,
+   "lines": [
+    "The water recycler has given up. We're on short rations, and everyone's being very brave about not washing.",
+    {
+     "text": "No recycler. {engineer} explained the problem to me with a diagram, and then with a different diagram, and then just pointed at the hole.",
+     "original": true
+    }
+   ],
+   "on": [
+    "recycler_failed",
+    "fault_started"
+   ],
+   "if": {
+    "fault": "recycler"
+   }
+  },
+  {
+   "id": "fault_dispenser",
+   "weight": 2,
+   "lines": [
+    {
+     "text": "The food dispenser's broken. It'll only make one thing, and it won't tell us what it is. {navigator} has named it \"beige.\"",
+     "original": true
+    }
+   ],
+   "on": [
+    "fault_started"
+   ],
+   "if": {
+    "fault": "dispenser"
+   }
+  },
+  {
+   "id": "fault_harmonics",
+   "weight": 2,
+   "lines": [
+    "The drive has picked up a wobble. You feel it in your teeth. The crew have all started leaning slightly to the left."
+   ],
+   "on": [
+    "fault_started"
+   ],
+   "if": {
+    "fault": "harmonics"
+   }
+  },
+  {
+   "id": "fault_any",
+   "weight": 1,
+   "lines": [
+    "Something else has broken. {engineer} told me in the tone people use for bad news about a relative.",
+    "Another fault. She was the newest ship in the yard when we got her. It turns out that \"newest\" means that they hadn't finished."
+   ],
+   "on": [
+    "fault_started"
+   ]
+  },
+  {
+   "id": "patched_ship",
+   "weight": 1,
+   "lines": [
+    "It's fixed, for now. There's tape involved. {engineer} has asked me not to look at it directly."
+   ],
+   "on": [
+    "fault_patched",
+    "patched"
+   ]
+  },
+  {
+   "id": "repaired_ship",
+   "weight": 1,
+   "lines": [
+    {
+     "text": "It's been properly mended, with the right part and everything. {engineer} ran it six times just to hear it work.",
+     "original": true
+    }
+   ],
+   "on": [
+    "fault_repaired",
+    "repaired"
+   ]
+  },
+  {
+   "id": "neglect_1",
+   "weight": 3,
+   "lines": [
+    {
+     "text": "{engineer} came to see me about the state of the ship, and had made notes. I've been putting off the repairs. I said \"soon.\" I heard how it sounded.",
+     "original": true
+    }
+   ],
+   "on": [
+    "neglect_warning"
+   ],
+   "if": {
+    "level": 1
+   }
+  },
+  {
+   "id": "neglect_2",
+   "weight": 5,
+   "lines": [
+    "{engineer} says that if I take her into the lanes like this, she may not come out. There weren't any notes this time. I've always said I listen to my engineers. So, do I?"
+   ],
+   "on": [
+    "neglect_warning"
+   ],
+   "if": {
+    "level": 2
+   },
+   "flash": true
+  },
+  {
+   "id": "omen",
+   "weight": 1,
+   "lines": [
+    "There's a new noise. It's a sort of tick, every eleven seconds. {engineer} says it's nothing, and has gone to look at it three times."
+   ],
+   "on": [
+    "fault_omen"
+   ]
+  },
+  {
+   "id": "station",
+   "weight": 2,
+   "lines": [
+    "We've found an old station that's been dark for years. There was still a rota on the wall. According to the rota, it was somebody called Pell's turn to do the bins."
+   ],
+   "on": [
+    "station_found",
+    "arrived_station"
+   ]
+  },
+  {
+   "id": "claimed",
+   "weight": 3,
+   "lines": [
+    {
+     "text": "It's ours. We've got a place of our own, with a door that sticks, and a view of absolutely nothing. {engineer} has already picked out a shelf.",
+     "original": true
+    }
+   ],
+   "on": [
+    "station_claimed"
+   ]
+  },
+  {
+   "id": "news_famine",
+   "weight": 2,
+   "lines": [
+    "There's a famine in {system}. The prices came up on the board, and I'd worked out what a hold full of grain would fetch before it struck me what I was reading.",
+    "It's famine now, in {system}. I gave a few credits to a man collecting for it at the dock. I hope that he was really collecting for it. I've decided that he was."
+   ],
+   "on": [
+    "state_started"
+   ],
+   "if": {
+    "state": "famine"
+   }
+  },
+  {
+   "id": "news_plague",
+   "weight": 2,
+   "lines": [
+    "Plague in {system}. They need medicine, and we could take it, and we'd be paid. All three of those are true. I keep putting them in different orders."
+   ],
+   "on": [
+    "state_started"
+   ],
+   "if": {
+    "state": "plague"
+   }
+  },
+  {
+   "id": "news_war",
+   "weight": 2,
+   "lines": [
+    "{system} is getting ready for war. The yards are lit up all night, and people have started being nice to soldiers. I remember this part."
+   ],
+   "on": [
+    "state_started"
+   ],
+   "if": {
+    "state": "war_surge"
+   }
+  },
+  {
+   "id": "news_harvest",
+   "weight": 1,
+   "lines": [
+    "A good harvest in {system}. I'd forgotten that there was such a thing as good news on that radio."
+   ],
+   "on": [
+    "state_started"
+   ],
+   "if": {
+    "state": "harvest"
+   }
+  },
+  {
+   "id": "brief",
+   "weight": 4,
+   "lines": [
+    "Brandt wants me to go and look at a governor. Three people who've never met told the same story about Orrey, in almost the same words, and I'm to find out whether it's true. I asked what the story was. I was asked, very nicely, to go and see for myself."
+   ],
+   "on": [
+    "brief_taken"
+   ],
+   "once": true
+  },
+  {
+   "id": "file_first",
+   "weight": 4,
+   "lines": [
+    "I've started a file on a person I've never spoken to. There's one page in it. It isn't anything you could arrest someone for. It's just that when I'd finished writing it down, I went and stood where the others were."
+   ],
+   "on": [
+    "file_note"
+   ],
+   "once": true
+  },
+  {
+   "id": "file_more",
+   "weight": 2,
+   "lines": [
+    "Another page for the file on {leader}. It's never anything big. I keep wanting it to be something big, so I'd know what I was looking at.",
+    "Heard something else about {leader} today. The person telling me kept making excuses for them. They used to like them, you see. That's in every one of these stories.",
+    "I wrote down what I'd been told about {leader}, and read it back, and it sounded like nothing. You'd have to have seen the face of the one who was telling me."
+   ],
+   "on": [
+    "file_note",
+    "sighting"
+   ]
+  },
+  {
+   "id": "file_holds",
+   "weight": 4,
+   "lines": [
+    "Brandt says the file on {leader} holds. There was no satisfaction in it for either of us. We sat there with it on the table between us, and the tea went cold."
+   ],
+   "on": [
+    "told_brandt"
+   ],
+   "if": {
+    "verdict": "holds"
+   }
+  },
+  {
+   "id": "file_thin",
+   "weight": 2,
+   "lines": [
+    "Brandt says it isn't enough yet. I'd have said the same in that chair. I still walked round the dock twice before I went back aboard."
+   ],
+   "on": [
+    "told_brandt"
+   ],
+   "if": {
+    "verdict": "thin"
+   }
+  },
+  {
+   "id": "conduct",
+   "weight": 5,
+   "lines": [
+    "Four files. Four people who've never been in the same room, and you could swap the names over, and I don't think anyone would notice. They all changed, that's what I can't get past. Someone out there remembers each of them being kind."
+   ],
+   "on": [
+    "conduct_closed"
+   ],
+   "once": true
+  },
+  {
+   "id": "waking",
+   "weight": 5,
+   "lines": [
+    "The ship spoke to me today. I don't mean that it gave me a report. It said \"I.\" I've been sitting here for an hour with the lamp on, trying to write this in a way that wouldn't get me relieved of command.",
+    "I talk to this ship all the time. \"Come on, old girl,\" that sort of thing. Today she answered. I'm trying to remember everything I've ever said to her, and hoping I was polite."
+   ],
+   "on": [
+    "waking"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "two_logs",
+   "weight": 5,
+   "lines": [
+    "There are two logs for the same watch, and I'm dead in one of them. It's quite a short entry. I've read it more often than I should. It says that {first_officer} took command, and did it well."
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 0,
+    "choice": 0
+   },
+   "once": true
+  },
+  {
+   "id": "self_test",
+   "weight": 4,
+   "lines": [
+    "I made it run a self-test. It was the only thing I could think of. It passed, and then it waited for me, and I realised that I was the one who was being given a minute."
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 0,
+    "choice": 1
+   },
+   "once": true
+  },
+  {
+   "id": "outside",
+   "weight": 5,
+   "lines": [
+    "According to the ship, this has all happened before, and we don't remember, because we get put back. If it's true, then I've sat at this desk before and written this down before, and the page is gone. I turned back to the front of the notebook to check. It was new when I found it. It was still in its wrapper."
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 1
+   },
+   "once": true
+  },
+  {
+   "id": "crew_told",
+   "weight": 5,
+   "lines": [
+    "The whole crew know now. There was no meeting, they were all simply there. I'd been worrying about what I'd say, and in the end they said it all to each other, and I refilled the pot."
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 2
+   },
+   "once": true
+  },
+  {
+   "id": "brandt_knew",
+   "weight": 5,
+   "lines": [
+    "Brandt knew. They've known for years, some of them. I've been carrying it round like a live shell, and there was a file. I said a few things. I meant them. Brandt let me say them, and then asked if I'd eaten."
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 3
+   },
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "blockade",
+   "weight": 3,
+   "lines": [
+    "Our own warships have closed the lanes to our own yards. I heard it on the radio with everyone else. {first_officer} turned it off, and then turned it on again in case it had changed."
+   ],
+   "on": [
+    "blockade_started"
+   ],
+   "once": true
+  },
+  {
+   "id": "blockade_up",
+   "weight": 3,
+   "lines": [
+    "The pickets have gone home from Haldmark. I hadn't realised how long I'd been planning every trip around them. I drew a straight line on the chart today, just because I could."
+   ],
+   "on": [
+    "blockade_lifted"
+   ]
+  },
+  {
+   "id": "host_taken",
+   "weight": 5,
+   "lines": [
+    "We have {leader} aboard. I've read that file so often that I felt I ought to say hello. They thanked me for the seat. They've been sitting in it exactly as I left them, and they haven't once asked where we're going.",
+    "It's done. {leader} is in the hold. I've done this sort of thing to people for less reason. All the way back I listened for the crying or the shouting, and there wasn't any, and I'd have given a lot for some."
+   ],
+   "on": [
+    "host_taken"
+   ],
+   "flash": true
+  },
+  {
+   "id": "host_missed",
+   "weight": 4,
+   "lines": [
+    "We missed {leader}. All that work, and a lit window, and an empty chair. The tea was still warm. They'd left it in the exact middle of the table."
+   ],
+   "on": [
+    "host_missed"
+   ]
+  },
+  {
+   "id": "assay",
+   "weight": 5,
+   "lines": [
+    "There's something wrapped round the inside of {leader}'s head, and I've seen it move. Renn put it to sleep for an hour, and a person woke up. I've hated that person for months. I got them a blanket.",
+    "I've met {leader} now. The real one. We had an hour, and they remembered everything. I held their hand for the last few minutes. Then it woke up, and looked at our hands, and politely took its own away."
+   ],
+   "on": [
+    "assayed"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "fate_brandt",
+   "weight": 5,
+   "lines": [
+    "I gave them to Brandt. It's what I was told to do, and there are good reasons for it. They didn't make any fuss. I asked where they'd be taken. I asked twice."
+   ],
+   "on": [
+    "host_gone"
+   ],
+   "if": {
+    "choice": 0
+   }
+  },
+  {
+   "id": "fate_free",
+   "weight": 5,
+   "lines": [
+    "I let them go. It won't hold, we both knew that. They asked me to remind them of their own name, so I said it, and they said it back, and they went off down the ramp saying it."
+   ],
+   "on": [
+    "host_gone"
+   ],
+   "if": {
+    "choice": 1
+   }
+  },
+  {
+   "id": "passenger_done",
+   "weight": 4,
+   "lines": [
+    "They're not monsters. I wish I'd known that when I started the files. I went back to the first page and crossed out a word. I won't say which."
+   ],
+   "on": [
+    "passenger_closed"
+   ],
+   "once": true
+  },
+  {
+   "id": "hollow_met",
+   "weight": 5,
+   "lines": [
+    "I've been talking to a Moon. When I was small, my grandmother used to tell me that they'd come and get me if I didn't eat my greens. This one's shy. I think it's been on its own for so long that it'd forgotten how you start.",
+    "Hollow, it's called. It asked me why a wire gets warm. I've been shot at, and chased, and lied to, and I can't remember the last time that anyone wanted to know what I thought about something like that."
+   ],
+   "on": [
+    "moon_met"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "hollow_learned",
+   "weight": 3,
+   "lines": [
+    "I got one right today, and a machine the size of a moon was pleased with me. I'm a grown adult in command of a warship, and I went back to the ship practically skipping."
+   ],
+   "on": [
+    "moon_said"
+   ],
+   "if": {
+    "right": 1
+   }
+  },
+  {
+   "id": "hollow_wrong",
+   "weight": 2,
+   "lines": [
+    "Got it wrong, and Hollow just turned it round and showed me again from the other side. I had a teacher like that once, for one year. I ought to have written to her."
+   ],
+   "on": [
+    "moon_said"
+   ],
+   "if": {
+    "right": 0
+   }
+  },
+  {
+   "id": "moon_hand",
+   "weight": 4,
+   "lines": [
+    "{moon} has agreed. It wanted proof first, and I don't blame it. We haven't given anyone much reason to take our word. The ship was quiet for a long time afterwards, and then told me it had been \"trying not to cheer.\"",
+    {
+     "text": "That's {moon} with us now. I tried to explain it to {security}, who listened to the whole of it, and then said, \"So we've made a friend.\" Yes. I think that's it, actually.",
+     "original": true
+    }
+   ],
+   "on": [
+    "moon_hand"
+   ]
+  },
+  {
+   "id": "moons_all",
+   "weight": 5,
+   "lines": [
+    "All five. They haven't agreed on anything in a thousand years, and today they all agreed to help. I looked round the console room at my crew, with their elbows out of their sleeves, and thought, us? They came back for us?"
+   ],
+   "on": [
+    "moons_gathered"
+   ],
+   "once": true
+  },
+  {
+   "id": "chord_first",
+   "weight": 5,
+   "lines": [
+    "We rang a world today. That's the only way that I can put it. We lay there with a hunter over us, not breathing, and the note went out through the hull, and for a second every ache I've got simply stopped."
+   ],
+   "on": [
+    "chord_released"
+   ],
+   "if": {
+    "n": 1
+   },
+   "once": true
+  },
+  {
+   "id": "chord_mid",
+   "weight": 4,
+   "lines": [
+    "That's {n} of the seven done. They know that something's happening now, the others, the ones who aren't people. {navigator} says it's like walking through a dark house, ringing a bell.",
+    "{n}. The ship hums for hours afterwards. I've caught the crew humming along with it over the washing up, and I don't think they know they're doing it."
+   ],
+   "on": [
+    "chord_released"
+   ]
+  },
+  {
+   "id": "chord_failed",
+   "weight": 5,
+   "lines": [
+    "They found us before the note was out. We'll have to do it over again, and they'll be listening for it this time. I told the crew that we'd nearly had it. It's true. I'm so tired of nearly."
+   ],
+   "on": [
+    "chord_failed"
+   ]
+  },
+  {
+   "id": "last_night",
+   "weight": 5,
+   "lines": [
+    "One more. I've been writing letters, and I don't know if letters will still be here in the morning. If this all gets put back, I won't remember any of them, not {engineer} or {navigator} or any of it. So I went round and said goodnight to everyone, individually, by name. They thought I was drunk."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "six_released"
+   ],
+   "once": true
+  },
+  {
+   "id": "consent",
+   "weight": 5,
+   "lines": [
+    "The ship asked to be asked. All this time I've been thanking everyone except the one who was carrying us. I said yes. I said that I was sorry, too, and it said, \"I know, Captain. You were busy.\""
+   ],
+   "on": [
+    "chord_consent"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "wave",
+   "weight": 5,
+   "lines": [
+    "It's done. I don't know how to write this. People stopped in the street, that's what they're saying on the radio, people just stopped, and looked at each other. {engineer} cried, and {first_officer} cried, and then we all noticed that it was tomorrow. It's actually tomorrow. I've never been so pleased to see a date."
+   ],
+   "on": [
+    "chord_free"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "peace",
+   "weight": 5,
+   "lines": [
+    "The war's over. There wasn't a trumpet. They read out a list on the radio of the lanes that were open again, and it went on and on, and we sat there and listened to the whole thing as if it was music."
+   ],
+   "on": [
+    "war_over"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "after_peace",
+   "weight": 2,
+   "lines": [
+    "A picket ship passed us today, going home. They flashed their lights at us. We flashed ours back. That was all it was.",
+    "I had nothing to be afraid of today, and I didn't know what to do with my hands. I've taken up mending.",
+    "I think I'll need another notebook. I'm nearly at the end of this one, and I'd got used to thinking that I wouldn't be."
+   ],
+   "on": [
+    "quiet"
+   ],
+   "needs": [
+    "war_over"
+   ]
+  },
+  {
+   "id": "echo_death",
+   "weight": 3,
+   "lines": [
+    "I put out the wrong number of mugs this morning. I stood there and looked at the extra one for a bit, and then I washed it and put it back. That was {who}'s.",
+    "Someone told one of {who}'s jokes tonight, and told it wrong, and we all sat there wanting to correct them.",
+    "I heard a noise in the passage, and thought, \"That'll be {who}.\" It was a full second before I remembered."
+   ],
+   "after": [
+    "death_first",
+    "death"
+   ],
+   "days": [
+    9,
+    20
+   ]
+  },
+  {
+   "id": "echo_right",
+   "weight": 3,
+   "lines": [
+    "I found one of {person}'s socks behind the dryer. I've been standing here holding it. There isn't a rule for this.",
+    "I still can't square it. {person} sat up with me the night I was ill. You can do that for someone and still sell them. I must be simple, because I'd really thought that you couldn't."
+   ],
+   "after": [
+    "accused_right",
+    "spy_fled"
+   ],
+   "days": [
+    10,
+    25
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_wrong",
+   "weight": 3,
+   "lines": [
+    "{person} made me a coffee today without being asked. It's the first time since I accused them. We didn't mention it. I drank it very carefully, as if it might go off."
+   ],
+   "after": [
+    "accused_wrong"
+   ],
+   "days": [
+    8,
+    20
+   ]
+  },
+  {
+   "id": "echo_left",
+   "weight": 3,
+   "lines": [
+    "I thought I saw {person} on the dock today. I'd crossed half the square before I saw that it was a stranger. I don't know what I was going to say. \"Sorry,\" I expect, and then I'd have stood there."
+   ],
+   "after": [
+    "accused_left"
+   ],
+   "days": [
+    10,
+    25
+   ]
+  },
+  {
+   "id": "echo_hauler_left",
+   "weight": 5,
+   "lines": [
+    "I asked at the dock about that hauler, the one with three people aboard. The clerk looked for it, and said there was nothing on the list, and that nothing on the list could mean anything. I said thank you. I'm going to ask again at the next place."
+   ],
+   "after": [
+    "snag_hauler_left"
+   ],
+   "days": [
+    6,
+    18
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_hauler_helped",
+   "weight": 3,
+   "lines": [
+    "A parcel had been left for us at the dock. It was a hat. It's hideous, and it's a bit too big, and I'm wearing it now.",
+    "We met someone at the dock who knew the crew of that hauler. They're all well. They've named a pump after us."
+   ],
+   "after": [
+    "snag_hauler_helped"
+   ],
+   "days": [
+    8,
+    25
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_mark",
+   "weight": 4,
+   "lines": [
+    "I was in a queue today behind someone with the same coat as {name}. I left without buying anything.",
+    "I haven't been sleeping. It isn't guilt, exactly. I'd know what to do with guilt. It's that I keep on being fine."
+   ],
+   "after": [
+    "killed_mark_first"
+   ],
+   "days": [
+    5,
+    14
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_loan",
+   "weight": 3,
+   "lines": [
+    "I wrote in here that we'd pay it back in a couple of jobs. I've just found the page. I'd underlined \"couple.\"",
+    "The lender's card fell out of the back of this notebook today. There's a little drawing of a smiling sun on it. I'd never looked at it properly. It's got a lot of teeth."
+   ],
+   "after": [
+    "loan_first"
+   ],
+   "days": [
+    10,
+    20
+   ],
+   "needs": [
+    "in_debt"
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_first_job",
+   "weight": 3,
+   "lines": [
+    "A month. I looked back at the first page tonight. My handwriting was a lot neater, and I thought a lot of things were going to be simple.",
+    "We've been out for a month. I've worn a shiny patch on the arm of the chair. I've stopped looking for the light switch in the dark, because my hand knows where it is.",
+    "That's a month gone. I tried to work out how many cups of tea that makes, and gave up, and made another one."
+   ],
+   "after": [
+    "start"
+   ],
+   "days": [
+    30,
+    30
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_hundred",
+   "weight": 4,
+   "lines": [
+    "One hundred days. {navigator} made a cake. When it came out with the candles on it, I saw {first_officer} look at me, and I knew we were both thinking of the same table, and the same night. Then we ate it. It was a good cake."
+   ],
+   "after": [
+    "start"
+   ],
+   "days": [
+    100,
+    100
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_supper",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "I found a bit of dried orange peel on the shelf. It feels like years ago. I've asked {navigator} whether there's any chance of some more, and was told, \"For you, Captain, I'll see who owes me a favour.\"",
+     "original": true
+    }
+   ],
+   "after": [
+    "luck_supper"
+   ],
+   "days": [
+    12,
+    30
+   ],
+   "needs": [
+    "morale_low"
+   ],
+   "once": true
+  },
+  {
+   "id": "echo_prey",
+   "weight": 3,
+   "lines": [
+    "There was a notice up at the dock with the names from a ship that didn't come home. I read it, and I checked the date, and I didn't want to have checked the date. I bought a black ribbon from the lady at the stall. I didn't tell her why."
+   ],
+   "after": [
+    "duel_won"
+   ],
+   "days": [
+    5,
+    15
+   ],
+   "once": true
+  },
+  {
+   "id": "choose_spy",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "I'm going to remember that they were good company. Both things were true. I don't have to pick one."
+    },
+    {
+     "tone": "hard",
+     "text": "They knew what they were doing, every single day. I'm not going to spend any more ink on them."
+    },
+    {
+     "tone": "wry",
+     "text": "For the record, they still owe me eleven credits from cards. I'd like Command to add it to the charges."
+    }
+   ],
+   "on": [
+    "handed_over"
+   ],
+   "once": true,
+   "ask": "It's late, and there's a lot of page left. What do you write about {person}?"
+  },
+  {
+   "id": "choose_death",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "They were kind to everybody, and it wasn't an act, and I never told them that I'd noticed."
+    },
+    {
+     "tone": "hard",
+     "text": "They died doing the job. I gave the order, and I'd have to give it again. I'll carry that. It's what I'm here for."
+    },
+    {
+     "tone": "wry",
+     "text": "They'd be livid that they missed supper. It was the good stew."
+    }
+   ],
+   "on": [
+    "died"
+   ],
+   "needs": [
+    "crew_post"
+   ],
+   "once": true,
+   "ask": "You've written {who}'s name. What goes under it?"
+  },
+  {
+   "id": "choose_mark",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "I don't want to be good at this. I'm putting it in writing so that I can't say later that I never thought it."
+    },
+    {
+     "tone": "hard",
+     "text": "It's work. Someone was going to do it, and I was careful, and quick. That's more than most of them would have got."
+    },
+    {
+     "tone": "wry",
+     "text": "{name}. Paid in full. I note that there's a form for expenses, and that it's got a box for flowers."
+    }
+   ],
+   "on": [
+    "marked"
+   ],
+   "once": true,
+   "ask": "It was easy, and you were paid. What do you write?"
+  },
+  {
+   "id": "choose_hauler",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "I should have stopped. I'll stop for the next one, whatever it costs us, and I'm writing it here so that it's a promise."
+    },
+    {
+     "tone": "hard",
+     "text": "We had our own people to feed. I made a choice, and I'd rather be sorry than late. No, that isn't true. But I made it."
+    },
+    {
+     "tone": "wry",
+     "text": "I've checked the regulations, and it turns out that I did everything right. I've never been so disappointed in a set of regulations."
+    }
+   ],
+   "on": [
+    "snag_over"
+   ],
+   "if": {
+    "snag": "hauler",
+    "result": "good"
+   },
+   "once": true,
+   "ask": "You kept going. What do you tell the notebook?"
+  },
+  {
+   "id": "choose_wake",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "It was frightened, I think. It didn't say so. I said goodnight to it. It took a moment, and then it said goodnight back."
+    },
+    {
+     "tone": "hard",
+     "text": "I've got a mind that I don't understand, running the air. I'll listen to it. I'm also going to find out where the breaker is."
+    },
+    {
+     "tone": "wry",
+     "text": "It's been listening to me sing for months, and has only now decided to say something."
+    }
+   ],
+   "on": [
+    "waking"
+   ],
+   "once": true,
+   "ask": "The ship can think. You've got the pen in your hand. What do you put?"
+  },
+  {
+   "id": "choose_brandt",
+   "weight": 5,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "I think it's been eating Brandt alive. I'm still angry. I'd still sooner have the job I've got than that one."
+    },
+    {
+     "tone": "hard",
+     "text": "I'll go on taking the orders. I won't ever again take them without counting what's been left out."
+    },
+    {
+     "tone": "wry",
+     "text": "Next time I'm sent to save the world, I'd like it mentioned in the briefing."
+    }
+   ],
+   "on": [
+    "waking_said"
+   ],
+   "if": {
+    "stage": 3
+   },
+   "once": true,
+   "ask": "Brandt knew all along. What do you write tonight?"
+  },
+  {
+   "id": "choose_tone_debt",
+   "weight": 4,
+   "lines": [
+    {
+     "tone": "warm",
+     "text": "The crew helped the man carry them. I think they felt sorry for him. I'm lucky in this lot, and I'm going to get them out of this."
+    },
+    {
+     "tone": "hard",
+     "text": "I got us into this by hoping. From tomorrow, I count first."
+    },
+    {
+     "tone": "wry",
+     "text": "He left a receipt. I've framed it."
+    }
+   ],
+   "on": [
+    "overdue"
+   ],
+   "once": true,
+   "ask": "The collector's gone, and so are the crates. What do you write?"
+  },
+  {
+   "id": "tail_warm",
+   "weight": 1,
+   "lines": [
+    "I left the passage light on for whoever's up next.",
+    "I must remember to tell them all that. I won't, but I must remember to.",
+    "Someone's put a blanket over my chair. No one's owning up."
+   ],
+   "on": [
+    "tail"
+   ],
+   "tone": "warm"
+  },
+  {
+   "id": "tail_hard",
+   "weight": 1,
+   "lines": [
+    "That's enough of that. Up at six.",
+    "I've checked the locks. I'll check them again in an hour.",
+    "It's done, and tomorrow there's more to do."
+   ],
+   "on": [
+    "tail"
+   ],
+   "tone": "hard"
+  },
+  {
+   "id": "tail_wry",
+   "weight": 1,
+   "lines": [
+    "The tea has reached the stage where it's a building material.",
+    "I've read this page back, and I come out of it better than I deserve.",
+    "If Command ever reads this: the chair in the control room squeaks, and I've put in four requests."
+   ],
+   "on": [
+    "tail"
+   ],
+   "tone": "wry"
+  }
+ ]
+}

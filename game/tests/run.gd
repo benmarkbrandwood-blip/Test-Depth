@@ -145,6 +145,9 @@ func _init() -> void:
 		test_savings()
 		test_settings_differ()
 		test_snags()
+		test_diary()
+		test_diary_apart()
+		test_diary_words()
 		test_lucky()
 		test_job_board()
 		test_digs()
@@ -332,12 +335,14 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v37.json")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v38.json")
 	if OS.get_environment("WRITE_GOLDEN") != "":
 		FileAccess.open(OS.get_environment("WRITE_GOLDEN"), FileAccess.WRITE).store_string(Save.to_text(game))
-	check(Save.to_text(game) == golden, "saving matches the version 37 file on disk")
+	check(Save.to_text(game) == golden, "saving matches the version 38 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 37 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 38 file loads and saves unchanged")
+	var v37: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v37.json"), data)     # before the diary
+	check(v37.game != null and v37.game.diary.pages.is_empty() and _no_ledger(Save.to_text(v37.game)) == _no_ledger(golden), "a version 37 save still loads, with an empty diary")
 	var v36: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v36.json"), data)     # before the newer difficulty figures
 	check(v36.game != null and v36.game.difficulty.preset == "normal" and _no_ledger(Save.to_text(v36.game)) == _no_ledger(golden), "a version 36 save still loads, at the figures of its setting")
 	var v35: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v35.json"), data)     # before the Moons
@@ -1337,6 +1342,7 @@ func test_states() -> void:
 func _no_ledger(text: String) -> String:
 	var state: Dictionary = JSON.parse_string(text)
 	state.erase("ledger")
+	state.erase("diary")
 	state.erase("matters")        # an older save has none; the golden one has seen days pass
 	state.erase("heard")
 	state.erase("fight")
@@ -2266,8 +2272,8 @@ func test_guide() -> void:
 		check(made.search(all.to_lower()) == null, "%s: no sea or making-of words" % sec.id)
 	# The buttons the guide names are there to be pressed.
 	for name in ["Take it", "Show on map", "Set course for", "Zoom out: all lanes", "Where the ship is", "Back to the system map", "Carry on", "Run silent to", "Scan from the Signals Room",
-			"Go after the wake", "Answer the call", "Board the disabled ship", "Leave it drifting", "Carry out the orders", "slips out by the door", "Vent heat", "Run quiet", "Listen",
-			"Drift away", "Hold still", "Do not fight", "Look over", "down together", "Take up", "Open the player guide"]:
+			"Go after the ship", "Answer the call", "Board the disabled ship", "Leave it drifting", "Carry out the orders", "slips out through the door", "Vent heat", "Run quiet", "Listen",
+			"Drift away", "Hold still", "Don't fight", "Look over", "down together", "Take up", "Open the player guide"]:
 		check(source.contains(name), "the guide names a button that exists: " + name)
 	check(Save.to_text(fresh()) != "", "the guide changes nothing")
 
@@ -2293,7 +2299,7 @@ func test_console_without_model() -> void:
 	# The console answers how-to questions from its own advice, and still gives facts for fact questions.
 	for pair in [["how do I make money", "Money comes from jobs"], ["how should I find work", "Jobs are listed on the Dock page"], ["how do I accuse someone", "You have a few questions"],
 			["how do I get started", "Someone aboard is working for the enemy"], ["what should I do about hunters", "A hunter that finds you"], ["how do I repay the loan shark", "Loan sharks take payment"],
-			["how do I save", "The game saves by itself"], ["I am tired", "Cabin lights"], ["hello", "Captain. The instruments report in."], ["how can I keep the crew happy", "The crew must be paid"],
+			["how do I save", "The game saves by itself"], ["I am tired", "Cabin lights"], ["hello", "Good to hear from you, Captain."], ["how can I keep the crew happy", "The crew must be paid"],
 			["how much money do we have", "Funds:"], ["who is the spy", "No record identifies"]]:
 		var got: String = Voice.written(game, pair[0])
 		check(got.begins_with(pair[1]), "%s -> %s" % [pair[0], got])
@@ -5892,6 +5898,101 @@ func test_settings_differ() -> void:
 	game.set_difficulty(more)
 	var now: Array = [Peril.by_setting(game).foe_hp, Peril.by_setting(game).radar, Peril.by_setting(game).thief, Chances.by_setting(game).snag, Chances.by_setting(game).luck]
 	check(range(5).all(func(n): return now[n] == was[n] * 2) and game.difficulty.preset == "custom", "each can be changed in play: %s to %s" % [was, now])
+
+
+const Diary = preload("res://core/diary.gd")
+
+
+# A game played at random from its own list, with the diary's open pages finished now and then.
+func _diarist(s: int, days: int, writes := true):
+	var game = full_game(s)
+	var pick = Rng.new()
+	pick.setup(s + 70000)
+	while game.ending.is_empty() and game.day() < days:
+		var legal: Array = game.legal_actions()
+		game.apply(vary(game, legal[pick.between("events", 0, legal.size() - 1)], pick))
+		if writes and not Diary.asking(game).is_empty() and s % 2 == 0:
+			game.apply({"type": "diary", "choice": s / 2 % 3})
+	return game
+
+
+# The diary must change nothing: the same game with it and without it is the same game.
+func test_diary_apart() -> void:
+	for s in range(1, 41):
+		data.rules.diary.on = 1
+		var with = _diarist(s, 40)
+		data.rules.diary.on = 0
+		var without = _diarist(s, 40, false)
+		data.rules.diary.on = 1
+		var a: Dictionary = JSON.parse_string(Save.to_text(with))
+		var b: Dictionary = JSON.parse_string(Save.to_text(without))
+		a.history = a.history.filter(func(x): return x.type != "diary")
+		a.erase("diary")
+		b.erase("diary")
+		check(a == b, "game %d is the same with the diary and without" % s)
+
+
+func test_diary() -> void:
+	var pages := 0
+	var days := 0
+	for s in range(100, 160):
+		var game = _diarist(s, 60)
+		var seen := {}
+		var last := 0
+		for p in game.diary.pages:
+			check(p.day > last and not "{" in p.text and p.text != "", "game %d day %d: one whole page a day" % [s, p.day])
+			last = p.day
+			for part in p.text.split("\n\n"):
+				check(not seen.has(part), "game %d says nothing twice: %s" % [s, part.left(40)])
+				seen[part] = true
+		pages += game.diary.pages.size()
+		days += game.day()
+		var text: String = Save.to_text(game)
+		var back: Dictionary = Save.from_text(text, data)
+		check(back.game != null and Save.to_text(back.game) == text, "game %d: the diary travels with the save" % s)
+		var again = full_game(s)
+		for action in game.history:
+			again.apply(action)
+		check(again.diary == game.diary, "game %d: the same game writes the same diary" % s)
+	print("diary: %.1f pages a week at random" % (7.0 * pages / days))
+	var game = fresh()                                    # people come and go
+	check(Diary._filled(game, "{engineer}", {}) == "Teller", "a post is called by its holder's name")
+	check(Diary._original(game, "{engineer} hums"), "who began the game")
+	game.hired["teller"] = "bakker"
+	check(Diary._filled(game, "{engineer}", {}) == "Bakker" and not Diary._original(game, "{engineer} hums"), "a new holder, and the old one's ways are not theirs")
+	game.hired["teller"] = ""
+	check(Diary._filled(game, "{engineer}", {}) == "", "an empty post is not named")
+	game = fresh()                                        # a page left open
+	game.diary.pages = []
+	game.events = [{"kind": "handed_over", "person": "kovac"}]
+	Diary.tick(game, {"type": "accuse"})
+	check(game.thought != "" and "Kovac" in game.thought and Diary.asking(game).lines.size() == 3, "a great day is told at once, and the page is left open")
+	var text: String = Save.to_text(game)
+	check(Save.to_text(Save.from_text(text, data).game) == text, "saved while it is open")
+	check(game.apply({"type": "diary", "choice": 7}) != "" and game.apply({"type": "diary", "choice": 2}) == "" and game.diary.tones.wry == 1 and Diary.asking(game).is_empty(), "finished once")
+	game.events = []
+	game.watch += 4
+	Diary.tick(game, {"type": "wait"})
+	check(game.diary.pages.size() == 1 and "eleven credits" in game.diary.pages[0].text and game.diary.ask.is_empty(), "and it is on the page")
+	check(game.diary.due.any(func(x): return x.id == "echo_right" and x.slots.person == "Kovac"), "to be looked back on")
+	game.hired["kovac"] = "varga"
+	check("Kovac" in game.diary.pages[0].text, "an old page keeps the old name")
+	var bad: Dictionary = JSON.parse_string(text)
+	bad.diary.due = 3
+	check(Save.from_text(JSON.stringify(bad), data).game == null, "a spoiled diary is refused")
+
+
+# Every line can be said: each entry, with a stand-in for each name, leaves no gap; and nothing before the verdict points at anybody.
+func test_diary_words() -> void:
+	var game = fresh()
+	var all := {"who": "A", "with": "B", "name": "C", "person": "D", "at": "E", "leader": "F", "moon": "G", "n": 3, "system": "H", "good": "i", "cash": 1, "amount": 2}
+	for id in data.diary_ids:
+		var entry: Dictionary = data.diary_ids[id]
+		check(entry.lines.all(func(l): return Diary._filled(game, Diary._words(l), all) != ""), id + ": every gap can be filled")
+		for need in entry.get("needs", []):
+			check(need in FileAccess.get_file_as_string("res://core/diary.gd"), id + ": the code knows " + need)
+	var source := FileAccess.get_file_as_string("res://core/diary.gd")
+	check(not "game.case." in source.replace("never game.case.", "") and not "game.roll" in source and not "rng.between" in source, "the diary never looks at the case or the dice")
 
 
 func test_snags() -> void:

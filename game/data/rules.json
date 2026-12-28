@@ -581,17 +581,64 @@
   "percent": 85
  },
  "story_pay": {
-  "percent": {"easy": 100, "normal": 100, "hard": 100},
+  "percent": {
+   "easy": 100,
+   "normal": 100,
+   "hard": 100
+  },
   "steps": {
-   "brief_taken": {"amount": 1000, "text": "Brandt puts %d cr on the table. \"For your expenses. Command would like this done properly, and that means you've got to eat.\""},
-   "told_brandt": {"amount": 1500, "text": "That file holds, and Command pays you %d cr for it."},
-   "passenger_asked": {"amount": 5000, "text": "%d cr from Command came with the brief. It's meant for the yard."},
-   "assayed": {"amount": 4000, "text": "Your laboratory report goes to Command the same night. They send %d cr back, and no questions."},
-   "moon_met": {"amount": 3000, "text": "When you get back to the ship, there's %d cr in its account that wasn't there this morning. The sender is given as the lights on Hollow."},
-   "moon_stage": {"amount": 2500, "text": "%d cr arrives in the ship's account the same hour, toward the next part of it."},
-   "moon_hand": {"amount": 5000, "text": "%d cr has been paid into the ship's account. The Moons have been saving for a very long time, and had nothing to spend it on."},
-   "chord_released": {"amount": 2000, "text": "The ship's account is %d cr better off by morning. The other Moons are paying your way."}
+   "brief_taken": {
+    "amount": 1000,
+    "text": "Brandt puts %d cr on the table. \"For your expenses. Command would like this done properly, and that means you've got to eat.\""
+   },
+   "told_brandt": {
+    "amount": 1500,
+    "text": "That file holds, and Command pays you %d cr for it."
+   },
+   "passenger_asked": {
+    "amount": 5000,
+    "text": "%d cr from Command came with the brief. It's meant for the yard."
+   },
+   "assayed": {
+    "amount": 4000,
+    "text": "Your laboratory report goes to Command the same night. They send %d cr back, and no questions."
+   },
+   "moon_met": {
+    "amount": 3000,
+    "text": "When you get back to the ship, there's %d cr in its account that wasn't there this morning. The sender is given as the lights on Hollow."
+   },
+   "moon_stage": {
+    "amount": 2500,
+    "text": "%d cr arrives in the ship's account the same hour, toward the next part of it."
+   },
+   "moon_hand": {
+    "amount": 5000,
+    "text": "%d cr has been paid into the ship's account. The Moons have been saving for a very long time, and had nothing to spend it on."
+   },
+   "chord_released": {
+    "amount": 2000,
+    "text": "The ship's account is %d cr better off by morning. The other Moons are paying your way."
+   }
   }
  },
- "job_pay_percent": 86
+ "job_pay_percent": 86,
+ "diary": {
+  "on": 1,
+  "common_after": [
+   4,
+   2
+  ],
+  "known_here": 20,
+  "quiet_after": 2,
+  "quiet_percent": 60,
+  "due_days": 10,
+  "tail_days": 30,
+  "deadline_near": 5,
+  "broke": 300,
+  "rich": 8000,
+  "big_pay": 1000,
+  "big_profit": 500,
+  "morale_low": 1,
+  "morale_high": 5
+ }
 }

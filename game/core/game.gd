@@ -8,6 +8,7 @@ const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
 const Market = preload("market.gd")
 const Chances = preload("chances.gd")
+const Diary = preload("diary.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
@@ -90,6 +91,8 @@ var gone: Array = []              # crew who have left the ship
 var accused: Array = []           # everyone ever charged
 var wrong: Array = []             # those charged who were not the spy
 var held: Dictionary = {}         # the accused awaiting a port: {person, level}
+var diary: Dictionary = {}        # the Captain's diary: see diary.gd
+var thought := ""                 # what the diary would say aloud about the last action (not saved)
 var matters: Dictionary = {}      # crew matters: see matters.gd
 var vacancy: String = ""          # the post that must be filled before anything else
 var hired: Dictionary = {}        # post -> replacement; "" when the holder has died and nobody is signed yet
@@ -253,6 +256,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	else:
 		Market.look(self)
 	note_money()
+	Diary.begin(self)
 
 
 static func new_visit() -> Dictionary:
@@ -517,6 +521,12 @@ func _moves() -> Array:
 
 # Returns "" on success, otherwise why the action was refused (and nothing changes).
 func apply(action: Dictionary) -> String:
+	if action.get("type") == "diary":       # finishing an open page takes no time and touches nothing else
+		var no: String = Diary.choose(self, action.get("choice"))
+		if no == "":
+			events = []
+			history.append(action.duplicate(true))
+		return no
 	var looking: bool = action.get("type") in Investigate.KINDS     # possible at any time
 	if looking and not Investigate.open(self):
 		return "there's nothing left to look into"
@@ -809,6 +819,7 @@ func apply(action: Dictionary) -> String:
 	World.tick(self)
 	history.append(action.duplicate(true))
 	note_money()
+	Diary.tick(self, action)
 	return ""
 
 

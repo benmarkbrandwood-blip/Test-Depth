@@ -1,8 +1,8 @@
 # G63: the Captain's diary
 
 **Librarian type:** plan
-**Status:** Words written, code not started (2026-12-28). For the version after 0.1.3: nothing here is in 0.1.3.
-**The words:** `docs/diary/entries.txt` (202 entries, 355 lines). **The checker:** `tools/diary/build.py`.
+**Status:** Built (2026-12-28), for 0.1.4. See "As built" at the end. Nothing here is in 0.1.3.
+**The words:** `docs/diary/entries.txt` (203 entries, 415 lines). **The checker:** `tools/diary/build.py`.
 
 ## What was asked for (operator, 2026-12-28)
 
@@ -143,3 +143,19 @@ The Captain is tired, dry, fair, fond of people, and harder on themselves than o
 - The Captain can be wrong, petty and pleased about biscuits.
 - Never tell the player what they decided. Say what it was like after they'd decided it.
 - Contractions, British spelling, and none of the words of the sea.
+
+## As built (2026-12-28)
+
+All four stages are in `game/core/diary.gd`, `game/data/diary.json` and the Diary tab (`Pages._diary`). Checked by `test_diary`, `test_diary_apart` (a game with the diary and one without are the same apart from it), `test_diary_words`, `test_golden_save` and `diary()` in the screen tests.
+
+Reading turned up two small faults in the words, both put right: a count of the crew that was one short, and a sum of money without the word "credits".
+
+What differs from the plan above:
+
+- **Everyday entries keep their distance.** Entries of weight 1 or 2 are skipped if a page was written in the last few days (`common_after` in `rules.json`), or small jobs fill the book.
+- **What was shown on the screen always stays in the book.** If two big things happen on one day, the second is a second paragraph on the same page.
+- **A page is headed with where the ship was**, or "on the way to" a place.
+
+**Reading, instead of 20 games of 60 days:** six games of up to 92 days by six kinds of player, and the checkpoints of eight whole-story games, one of them read through to day 1,181 (200 pages). Pages a week in the first 90 days: 2.4 to 3.9, about three on average, which is a little under the aim of 3 to 4 at the low end. In the very long game it fell to about 1.2 a week over the whole game, because no line is ever used twice and lines run out after a year or so. More lines for everyday events are the way to help that, if players get that far.
+
+71 of the 203 entries never headed a page in those games. Most are second paragraphs, or belong to careers and choices these bots didn't take. The condition on each was compared with the event the code really sends, and all of them match.

@@ -23,7 +23,7 @@ const Model = preload("res://llm/model.gd")
 const Music = preload("music.gd")
 
 const Bar = preload("res://core/bar.gd")
-const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Notes", "Help"]
+const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
 const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "moon_visit", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
@@ -83,6 +83,8 @@ var draft := ""               # half-typed to the ship: kept across a redraw
 var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
+var diary_seen := -1             # how many pages of the diary have been read this sitting; -1: count from now
+var diary_pages := 20            # how many are shown: "Older pages" adds more
 var jobs_seen := ""               # "port:day" when the Jobs tab was last looked at: the star on it means new work
 var speaking := false         # keep the cursor in the console box
 
@@ -352,6 +354,8 @@ func act(action: Dictionary) -> void:
 			done = {"duel": "destroyed" if game.events.any(func(e): return e.kind == "duel_destroyed") else "lost"}
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
+		if game.thought != "":
+			message += "\n\nYOUR DIARY\n" + game.thought
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
 		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing"]):
@@ -518,6 +522,8 @@ func say(line: String) -> void:
 func _hush() -> void:
 	talk = []
 	comms = []
+	diary_seen = -1
+	diary_pages = 20
 	comms_read = 0
 	moon_line = {}
 	draft = ""
@@ -662,6 +668,13 @@ func show_place(port: String) -> void:
 	refresh()
 
 
+# What the Captain puts on the open page. It takes no time, so nothing else is told again.
+func write_diary(n: int) -> void:
+	if game.apply({"type": "diary", "choice": n}) == "":
+		_autosave()
+	refresh()
+
+
 func show_system(id: String) -> void:
 	map_system = id
 	route_system = "" if game != null and id == data.system_of(game.port) else id
@@ -746,6 +759,7 @@ func refresh() -> void:
 	rows.add_child(middle)
 	var tabs := VBoxContainer.new()
 	tabs.custom_minimum_size.x = 100
+	tabs.add_theme_constant_override("separation", 1 if tabs().size() > 14 else 4)      # a long column still leaves room for the row below
 	middle.add_child(tabs)
 	for name in tabs():
 		var button := Button.new()
@@ -753,6 +767,8 @@ func refresh() -> void:
 		button.name = "Tab" + name
 		button.disabled = name == tab
 		button.pressed.connect(look_at.bind("tab", name))
+		if tabs().size() > 14:
+			button.add_theme_font_size_override("font_size", 14)
 		tabs.add_child(button)
 	var scroll := ScrollContainer.new()
 	scroll.name = "Page"
@@ -767,6 +783,8 @@ func refresh() -> void:
 		jobs_seen = "%s:%d" % [game.port, game.day()]
 	if tab == "Console":
 		comms_read = comms.size()
+	if tab == "Diary" or diary_seen < 0:
+		diary_seen = game.diary.pages.size()
 	var told := RichTextLabel.new()
 	told.name = "Told"
 	told.text = message

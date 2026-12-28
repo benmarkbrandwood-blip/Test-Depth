@@ -6,7 +6,12 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### 0.1.3 (2026-12-28), tag `v0.1.3`
+### 0.1.4 (in progress, not released, no tag)
+Save format 38: saves from 0.1.3 load, with an empty diary that starts from that day; a 0.1.4 save does not open in 0.1.3.
+- The Captain's diary (G63): a Diary tab with the Captain's own thoughts about what happened, about three pages a week; a line of it on the screen after a big moment; now and then a page left open, with three ways to finish it. It changes nothing else in the game.
+- Two tests (`test_guide`, `test_console_without_model`) still expected the wording from before G59, and had been left out of the quick test list when 0.1.3 was cut. The game's text was right; the tests are corrected.
+
+### 0.1.3 (2026-12-28), tag `v0.1.3`, commit `a33d96b`
 Save format 37: saves from 0.1.2 load; a 0.1.3 save does not open in 0.1.2. Packs: Linux, Windows, macOS (unsigned).
 - Clearer English through the whole game, with a manner of speaking for each people and character (G59).
 - What every place is like, who runs it, and which jobs go your way, on the map (G60).

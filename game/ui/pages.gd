@@ -22,6 +22,7 @@ const Deck = preload("res://core/deck.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Chances = preload("res://core/chances.gd")
+const Diary = preload("res://core/diary.gd")
 const Peril = preload("res://core/peril.gd")
 const Duel = preload("res://core/duel.gd")
 const HeatView = preload("res://ui/heat_view.gd")
@@ -651,6 +652,7 @@ static func build(ui, page: Node) -> void:
 			else:
 				duel(ui, page)
 		"Notes": _notes(ui, page)
+		"Diary": _diary(ui, page)
 		"Ship map": _deck(ui, page)
 		"Console": _console(ui, page)
 		"Dock": _port(ui, page)
@@ -808,6 +810,8 @@ static func badge(ui, name: String) -> bool:
 			return not Matters.open_of(game).is_empty()
 		"Officers' Mess":
 			return case_ready(game)
+		"Diary":
+			return ui.diary_seen >= 0 and game.diary.pages.size() > ui.diary_seen or not Diary.asking(game).is_empty()
 		"Jobs":
 			if game.job.is_empty():      # jobs waiting at this dock, until the Jobs tab has been looked at today
 				return game.voyage.is_empty() and game.at == "" and ui.jobs_seen != "%s:%d" % [game.port, game.day()] and not Jobs.offers(game).is_empty()
@@ -1463,6 +1467,34 @@ static func _console_line(box: Node, crt: bool, words: String, heading := false,
 	if crt:
 		Crt.style(label, heading or bright)
 	return label
+
+
+const INK := Color(0.86, 0.88, 0.78)
+const TONES := {"warm": "Kindly", "hard": "Plainly", "wry": "Drily"}
+
+
+# The Captain's diary, newest page first, and the page left open when there's something to settle.
+static func _diary(ui, page: Node) -> void:
+	var game = ui.game
+	_text(page, "THE CAPTAIN'S DIARY", true)
+	var open: Dictionary = Diary.asking(game)
+	if not open.is_empty():
+		_text(page, open.ask).name = "DiaryAsk"
+		for n in open.lines.size():
+			var button := _button(page, "%s: \"%s\"" % [TONES[open.lines[n].tone], open.lines[n].text], ui.write_diary.bind(n))
+			button.name = "DiaryLine%d" % n
+			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_text(page, "Or leave it, and it'll stay unwritten.")
+	var pages: Array = game.diary.pages
+	if pages.is_empty() and open.is_empty():
+		_text(page, "Nothing's written here yet. The Captain writes at the end of the day, when there's something to say.")
+	for n in range(pages.size() - 1, maxi(-1, pages.size() - 1 - ui.diary_pages), -1):
+		var p: Dictionary = pages[n]
+		_text(page, "\nDay %d, %s" % [p.day, "on the way to %s" % Words.port(ui.data, p.to) if p.get("to", "") != "" else Words.port(ui.data, p.port)], true)
+		_text(page, p.text).add_theme_color_override("font_color", INK)
+	if pages.size() > ui.diary_pages:
+		_button(page, "Older pages", func(): ui.diary_pages += 20; ui.refresh()).name = "OlderPages"
 
 
 static func _notes(ui, page: Node) -> void:

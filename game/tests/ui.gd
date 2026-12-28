@@ -559,6 +559,35 @@ func brief() -> void:
 	ui.look_at("card", false)
 
 
+# The diary: a star on its tab when there's something new, an open page that is finished once, and older pages on asking.
+func diary() -> void:
+	ui.start(3)
+	ui.look_at("tab", "Diary")
+	check(_on_screen(ui, "THE CAPTAIN'S DIARY"), "the diary's page")
+	ui.look_at("tab", "Dock")
+	ui.game.events = [{"kind": "handed_over", "person": "kovac"}]
+	ui.game.Diary.tick(ui.game, {"type": "accuse"})
+	ui.refresh()
+	check(ui.find_child("TabDiary", true, false).text == "Diary *", "a page is open: %s" % ui.find_child("TabDiary", true, false).text)
+	ui.look_at("tab", "Diary")
+	check(ui.find_child("DiaryAsk", true, false) != null and ui.find_child("DiaryLine2", true, false) != null, "three ways to end it")
+	check(not _on_screen(ui, "Nothing's written here yet"), "an open page is not an empty diary")
+	scan(ui)
+	var watch: int = ui.game.watch
+	ui.find_child("DiaryLine0", true, false).pressed.emit()
+	check(ui.find_child("DiaryAsk", true, false) == null and ui.game.watch == watch and ui.game.diary.tones.warm == 1, "finished, and no time has passed")
+	ui.game.diary.pages = []
+	for n in 25:
+		ui.game.diary.pages.append({"day": n + 1, "port": "haven", "to": "rafe" if n % 2 == 1 else "", "id": "paid", "text": "Page %d." % (n + 1)})
+	ui.refresh()
+	check(_on_screen(ui, "Page 25.") and not _on_screen(ui, "Page 5.") and _on_screen(ui, "Day 24, on the way to Rafe"), "the newest twenty")
+	ui.find_child("OlderPages", true, false).pressed.emit()
+	check(_on_screen(ui, "Page 5.") and ui.find_child("OlderPages", true, false) == null, "and then the rest")
+	ui.look_at("tab", "Dock")
+	ui.find_child("TabDiary", true, false)
+	check(ui.find_child("TabDiary", true, false).text == "Diary", "read, so no star")
+
+
 # The two bars are in proportion, and every part is also said in words.
 func finances() -> void:
 	ui.start(6)
@@ -2143,6 +2172,7 @@ func _run() -> void:
 	await mess()
 	await brief()
 	await finances()
+	diary()
 	await adrift()
 	await life()
 	await pictures()

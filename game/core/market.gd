@@ -140,7 +140,7 @@ static func sell(game, good: Variant, crates: Variant) -> String:
 	game.cash += got - Career.repay(game, got - cost)      # out of the profit only, never the stake
 	game.visit.sold[good] = game.visit.sold.get(good, 0) + crates
 	remove(game, good, crates)
-	game.events.append({"kind": "sold", "good": good, "crates": crates, "got": got})
+	game.events.append({"kind": "sold", "good": good, "crates": crates, "got": got, "profit": got - cost})
 	return ""
 
 
