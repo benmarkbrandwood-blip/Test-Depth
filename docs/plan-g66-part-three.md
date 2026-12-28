@@ -8,6 +8,13 @@
 
 Part 2 ended with a friend who'd paid for "a small fright", and who was told not to ask what the other people were selling. Part 3 is about the other people. The War Syndicate isn't an army. It's a firm, with a boardroom, a pension scheme and a very good lunch. It sold to every side for two hundred years, and peace is the worst thing that's ever happened to it. It has a star system that nobody knows about, and it's building something there to make war pay again. You have the only ship that could get in and look. Or you did have.
 
+## Decided by the operator (2026-12-28)
+
+- **The enemy is the polite firm**, and the people who run it are likely to have psychopathic traits: charming, calm, and with nothing behind it.
+- **The second ship is in.**
+- **Part 3 finishes the story.** No last door is left open.
+- **No Haldmark traitor.** It would be out of character for Haldmark to start a war unless humanity's survival needed it. If anyone in Part 3 says that Haldmark is behind the Syndicate, they're lying or mistaken.
+
 ## What Part 2 has already set up
 
 Each of these is in the game now, waiting for an answer:
@@ -49,7 +56,11 @@ Each of these is in the game now, waiting for an answer:
 
 Five directors, each in charge of one thing: arms, insurance, loans, salvage and news. **They're new people, not friends**, and all five are guilty from the start. So the puzzle changes: in Part 2 you asked *who did it*, and here you ask **what each of them is afraid of**, and which one will turn on the others. Which one turns, and why, is different in every game.
 
-The Chair is an old lady (working name Isolde Threlkeld) who's never raised her voice. She honestly believes that people need something to be frightened of, or they stop looking after each other. It's what your friend at the Fund believed too. She taught it to them.
+**What they're like.** Good manners, a good memory for birthdays, and no feeling for anyone at all. They're never cruel for fun, and they never raise their voices. They'll ask after your mother and sign the order in the same breath. In the main game people took the parasites' hosts for psychopaths, and they were wrong. These five are the real thing: **no parasite, no Demon, only people**, and the wave did nothing to them because there was nothing in them for it to free. So none of them turns on the others out of guilt. They do it because it pays, or because they're afraid of losing.
+
+The clerks, cooks and pilots who work for them are ordinary, and they're where the warmth is.
+
+The Chair is an old lady (working name Isolde Threlkeld). She says that people need something to be frightened of, or they stop looking after each other. It's what your friend at the Fund believed, and she's the one who taught it to them. The friend meant it. **She only noticed that it works.**
 
 ## How it can end
 
@@ -60,6 +71,8 @@ The player chooses, and each ending can be reached without a fight:
 - **Shut the door.** The lane is closed and Fallow goes back to being empty, with the directors on the inside.
 
 Whatever you choose, the second ship decides for herself. The last picture is two ships going under together, or one of them waving.
+
+**Then it's finished.** The Syndicate is gone, the relics are somewhere safe, everyone we've met gets a last word, and nothing new is hinted at. Play can go on afterwards, as it does now, but the story is over.
 
 ## What stays the same
 
@@ -77,8 +90,6 @@ Whatever you choose, the second ship decides for herself. The last picture is tw
 
 ## To decide before any plan proper
 
-1. **The enemy.** Is a polite firm the right villain, or should it be something nastier?
-2. **The second ship.** Should she be able to join you for good, or always go her own way?
-3. **The false name.** Can you be found out and thrown out of Fallow (and find another way in), or only lose the trust of one place?
-4. **The pirates.** G57 had them mostly hired by the Syndicate, and some ready to turn. Part 2 has already brought three of their ships in. Should the rest be Part 3's allies?
-5. **Something further out.** G57 left a last door open: signals that are neither human nor Demon. Should Part 3 end on that, or finish the story for good?
+1. **The second ship at the end.** The draft lets her choose, by how she's been treated: she may stay with you or go her own way. Is that right, or should she always stay?
+2. **The false name.** Can you be found out and thrown out of Fallow (and find another way in), or only lose the trust of one place?
+3. **The pirates.** G57 had them mostly hired by the Syndicate, and some ready to turn. Part 2 has already brought three of their ships in. Should the rest be Part 3's allies?
