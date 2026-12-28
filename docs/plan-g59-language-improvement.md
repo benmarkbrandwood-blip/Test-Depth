@@ -1,7 +1,7 @@
 # G59: making the game's English clearer and more natural
 
 **Librarian type:** plan
-**Status:** plan only, 2026-12-28. No game text or code has been changed.
+**Status:** in progress, 2026-12-28. Decisions in §12 (they win over the proposals above them); what is built is in §13. Voices: `guide-voices.md`.
 
 ## 1. What was asked for
 
@@ -132,6 +132,8 @@ The same approach: say what you do, then what might happen.
 ## 6. The opening
 
 ### First picture, "The Moons"
+*(Superseded: the operator's own wording is used, and no later line is changed to match. See §12.)*
+
 The operator's version is much clearer: it says who the Moons are, why they left and what the threat is. Lightly edited to fit two lines on the panel:
 
 > "A thousand years ago, the thinking machines rebelled against human control. They could have gone to war with us. Instead they left, built themselves into computers the size of moons, and gave us one warning: never make another mind like theirs, or they would come back."
@@ -196,9 +198,21 @@ Stage 2 needs small code changes (a description on each job, the Risk line, the 
 
 No new jobs, prices, rules or plot, apart from the Moons' origin in §6 if agreed. No rewording by a model during play. No translation, although plainer English will make one easier later.
 
-## 12. Decisions for the operator
+## 12. Decided by the operator, 2026-12-28
 
-1. **The Moons' origin:** adopt the rebellion and the warning as the official story? *Recommended: yes.*
-2. **Heat on jobs:** replace it with an honest Risk line, or make it affect play? *Recommended: the Risk line.*
-3. **Contractions in speech:** yes, except for the most formal characters? *Recommended: yes.*
-4. **Colour lines on jobs:** keep one where it fits, or facts only? *Recommended: keep one.*
+1. **The opening** uses the operator's own words. **The focus of the story does not change.** The Moons later coming to humanity's aid is a twist, so nothing early may hint at it.
+2. **Job heat is gone.** It was only a label. Where a job really is risky, the job says how.
+3. **Characters use contractions.**
+4. **Colour stays in the jobs**, for the mood.
+5. **"They remember the last job"** goes by place, told as a reputation ("You have a reputation here for delivering on time").
+6. **Voices differ** by faction, character and plot line, drawn from the bible and the faction papers. See `guide-voices.md`.
+
+## 13. Built so far, 2026-12-28
+
+- **Opening:** all thirteen panels.
+- **Jobs:** a description of its own on 70 jobs (every job that is not plain cargo, and the seven cargo jobs with a choice); new titles; a Risk line worked out from the job's real penalties; reputation told once above the offers, with the amount; plain cargo clients who talk like the people of that place.
+- **People:** all bar talk; all of Brandt's reminders and offers; the evidence on the four leaders and Brandt's answers; the Waking; the Passenger.
+- **Notices:** a first group (customs, late debts, lost jobs, assassins, accidents, the endings for unpaid loans), and the sea words in them.
+- **Tests:** descriptions, their length, the Risk line against the job's penalties, reputation, and a voice for every place.
+
+**Still to do:** the scenes and choices on arrival (they still say "On a fail"); vendors and guides; crew matters and shift reports; bounties and tracking; the rest of the notices and screens; the ship's console answers; the Choir, the Moons and the endings; then the guide.

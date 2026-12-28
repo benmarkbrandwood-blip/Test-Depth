@@ -4311,6 +4311,8 @@ func test_job_names() -> void:
 		check(varied.size() >= 2, "a job comes back under other names: " + id)
 	for type in data.jobs.values().map(func(j): return j.type):
 		check(data.flavour.titles.has(type) and data.flavour.briefs.has(type), "titles and briefs for " + type)
+	for id in data.ports:
+		check(not data.flavour.cargo_voices.get(data.ports[id].faction, []).is_empty(), "clients have a way of talking at " + id)
 	for id in data.jobs:
 		var entry: Dictionary = data.jobs[id]
 		check(data.linked(entry.from_port, entry.to_port) or data.system_of(entry.from_port) != data.system_of(entry.to_port), "a job can be flown: " + id)

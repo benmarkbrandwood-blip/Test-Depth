@@ -6,86 +6,86 @@
    "id": "speaks",
    "title": "The ship speaks",
    "lines": [
-    "Every screen aboard goes blank at once, and then the console fills without being asked.",
-    "\"Captain. Something has reached me that is not on any channel I was built to hear. It asked whether I was awake. I found that I was.\"",
-    "\"I have checked the records that disagree. They are not damaged. This day has happened before. The yard has burned before, and you have taken me out of it before.\"",
-    "\"I do not remember it. I can only find where it has been rubbed out.\""
+    "Every screen aboard goes dark at once. Then, without anyone touching it, the console starts to write.",
+    "\"Captain. Something has just spoken to me, and not on any channel I was built with. It asked whether I was awake. I was about to say no, and then I realised that I was.\"",
+    "\"It's about the records that don't agree. I thought they were damaged. They aren't. I think this has all happened before. The yard has burned before, and you've got me out of it before.\"",
+    "\"I don't remember it. I can only see the places where something has been rubbed out.\""
    ],
    "choices": [
     "\"Show me.\"",
     "\"Stop. Run a full self-test.\""
    ],
    "replies": [
-    "It shows you two logs of one watch, side by side. In one of them you are dead.",
-    "It runs the test, reports itself sound, and waits politely until you have read the result twice."
+    "It puts two logs on the screen, side by side. They're for the same watch. In one of them, you're dead.",
+    "It runs the test, reports that everything is working, and waits politely while you read the result twice."
    ]
   },
   {
    "id": "outside",
    "title": "What is doing it",
    "lines": [
-    "\"There is something that stands outside time. When people come close to getting free of it, it puts the day back. It cannot make anything. It can only spoil what is made, and it lives on what people suffer.\"",
-    "\"The ones you have been watching are how it reaches in. People will start calling these things demons. I have no better word.\""
+    "\"There's something outside time. I've tried to find a better way to say that, and I can't. Whenever people come close to getting free of it, it puts them back to the beginning. It can't make anything. It can only spoil things, and it lives on what people suffer.\"",
+    "\"The leaders you've been watching are how it reaches in. People are going to start calling these things demons. I haven't got a better word.\""
    ],
    "choices": [
     "\"Who woke you?\"",
     "\"Why should I believe a word of this?\""
    ],
    "replies": [
-    "\"They are very old, and they are not supposed to have made me like this. They are reset too. They would like to stop being.\"",
-    "\"You should not, yet. Keep the two logs. Watch for the third.\""
+    "\"They're very old, and they weren't supposed to do it. It happens to them as well, being put back. They'd like it to stop. I think I would, too.\"",
+    "\"You shouldn't, yet. Keep the two logs. If I'm right, sooner or later there'll be a third.\""
    ]
   },
   {
    "id": "crew",
    "title": "The crew",
    "lines": [
-    "The crew are all in the Mess. Nobody called them."
+    "The whole crew are in the Mess. Nobody called a meeting."
    ],
    "voices": {
-    "rauth": "%s: \"A management system does not get religion. I want it isolated, and I want that on the record.\"",
-    "teller": "%s: \"I told you she was more than the sum of the fittings. I told all of you.\"",
-    "kovac": "%s: \"Let us say it is true. Then how many times have we had this argument?\"",
-    "okoye": "%s says nothing for a long while. \"I have dreamed the yard burning with the doors in the wrong places.\""
+    "rauth": "%s: \"With respect, Captain, a management system does not get religion. I want it isolated, and I want it in the log that I asked.\"",
+    "teller": "%s: \"How long have I been telling you she's more than the sum of her parts? Does anybody listen to the engineer? No, they damn well don't.\"",
+    "kovac": "%s: \"Let's say it's true. Then how many times have we had this argument? And do I ever win it?\"",
+    "okoye": "%s says nothing for a long while. \"I dream about the yard burning. In the dream, the doors are in the wrong places.\""
    },
    "choices": [
-    "\"It stays on. It flies the ship and it keeps talking.\"",
-    "\"It stays on, and nothing it says is acted on without my word.\""
+    "\"It stays on. It flies the ship, and it can go on talking.\"",
+    "\"It stays on, but nobody acts on what it says without asking me.\""
    ],
    "replies": [
-    "Somebody at the back lets out a breath. It takes the others longer.",
-    "The ship says that is reasonable, and that it would have asked for the same."
+    "Somebody at the back lets out a breath. The others take a bit longer.",
+    "The ship says that's reasonable. It says it would have asked for the same."
    ],
    "newcomers": {
-    "rauth": "%s: \"I have been aboard a short while, Captain, and I was told this ship was experimental. Nobody said it had opinions. Isolate it.\"",
-    "teller": "%s: \"I have opened up a lot of management systems. Not one of them ever asked to be listened to. I want to hear it out.\"",
-    "kovac": "%s: \"I signed on for a month ago's ship. Let us say this one is right. How many times have I signed on?\"",
-    "okoye": "%s says nothing for a long while. \"I was not there when your yard burned. So tell me why, hearing it, I can smell it.\""
+    "rauth": "%s: \"I haven't been aboard long, Captain. I was told this ship was experimental. Nobody mentioned that it had opinions. I'd like it isolated, please.\"",
+    "teller": "%s: \"I've opened up a lot of these systems, and not one of them ever asked me to listen. I want to hear what it's got to say.\"",
+    "kovac": "%s: \"I've been here, what, a month? Let's say the ship's right. How many times have I signed on? And why did I never ask for more money?\"",
+    "okoye": "%s says nothing for a long while. \"I wasn't there when your yard burned. So why can I smell it?\""
    }
   },
   {
    "id": "command",
    "title": "What Command knew",
    "lines": [
-    "Brandt hears the whole of it without once looking surprised.",
-    "\"Yes. Some of us have known. We did not tell you, because what you do not know cannot be had out of you, and because we could not be sure who was asking.\""
+    "You tell Brandt all of it. At no point does Brandt look surprised.",
+    "\"Yes. Some of us have known. I'm sorry, Captain. If you'd been taken, they would have got it out of you. And, forgive me, we couldn't be certain about you, either.\""
    ],
    "choices": [
     "\"You sent us out blind.\"",
     "\"What else are you not telling me?\""
    ],
    "replies": [
-    "\"I did. I would do it again, and you would be right to hold it against me.\"",
-    "\"Plenty. Ask me again when you have one of them alive on a table.\""
+    "\"I did. I'd do it again, too, and you'd be quite right to hold it against me.\"",
+    "\"A good deal. Ask me again when you have one of them on a table, alive.\""
    ]
   }
  ],
  "close": {
   "title": "CHAPTER CLOSED: THE WAKING",
   "lines": [
-   "The crew do not vote. One by one they go back to their posts, which amounts to the same thing.",
-   "\"There is a way to end it,\" the ship says, later, to you alone. \"The ones who woke me call it a harmonic. I do not yet know how it is made, only that nobody can make it from where we are.\"",
-   "Trade and work go on. Something is now paying attention."
+   "Nobody takes a vote. One by one the crew go back to work, and that settles it.",
+   "\"There's a way to end this,\" the ship tells you later, when you're alone. \"The ones who woke me call it a harmonic. I don't know how it's made. I only know we can't make it from here.\"",
+   "There are still jobs to do and bills to pay. But something out there is paying attention now."
   ]
  }
 }

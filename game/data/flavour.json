@@ -207,5 +207,49 @@
    "You let someone down here, and they've told all their friends. Jobs pay {n}% less for now.",
    "Your name still gets a sigh at this dock. Jobs pay {n}% less until it doesn't."
   ]
+ },
+ "cargo_voices": {
+  "brokers": [
+   "\"I'd do it myself, but then who'd be here to overcharge people?\" says the broker.",
+   "\"On time, you get paid. Late, you get paid less. We'll still be friends,\" says the broker. \"Just poorer ones.\"",
+   "The broker shakes on it, writes it down, and has you sign it anyway. \"I trust you. I trust ink more.\"",
+   "\"Everyone's neutral until the bill comes,\" says the broker, handing over yours."
+  ],
+  "guild": [
+   "\"It's been a fair season, all told,\" says the grower. Round here, that counts as boasting.",
+   "\"You'll not go without eating,\" says the grower. It doesn't sound like a question, and there's already a plate.",
+   "\"My mother packed those crates, and her mother before her. Well, not those ones,\" says the grower.",
+   "The grower looks at the sky, then at your ship, then at the sky again. \"You'll want to get off before supper.\""
+  ],
+  "consortium": [
+   "\"Eight millimetres of clearance on every side,\" says the shipping clerk. \"We measured. Please don't rearrange them.\"",
+   "\"The delivery time is not an estimate,\" says the shipping clerk, not unkindly.",
+   "The crates are numbered, weighed and sealed, and somebody has polished the corners. They take pride in it here.",
+   "\"If one arrives broken, send it back,\" says the foundry hand. \"We'll want to know what we did wrong.\""
+  ],
+  "union": [
+   "\"Load's right. I checked it, so you needn't,\" says the shift boss. \"You will anyway. Good. So would I.\"",
+   "\"Don't let them tell you it's short at the other end,\" says the shift boss. \"It's not short. They always say it's short.\"",
+   "Six miners stop to help you load. None of them would dream of mentioning it.",
+   "\"There's paperwork,\" says the shift boss, in the voice of someone reporting a gas leak."
+  ],
+  "syndicates": [
+   "\"It's a perfectly ordinary cargo, my friend,\" says the agent. \"I tell you so that you needn't wonder.\"",
+   "The agent asks after your health, your crew and your ship, by name. You hadn't told anybody their names.",
+   "\"You've done us a kindness,\" says the agent. \"We always remember a kindness.\" It's meant to sound nice.",
+   "Tea comes first, and then more tea. Business is the last thing anybody mentions."
+  ],
+  "choir": [
+   "The monk checks each crate by touch, thanks you, and doesn't say another word.",
+   "\"You're early,\" says the monk. \"Or we are. Sit down, if you like. It's quiet here.\"",
+   "\"Is it heavy?\" you ask. \"Yes,\" says the monk, and picks up the other end.",
+   "Somebody is singing further in, very low, on one note. The crates are loaded in time with it."
+  ],
+  "haldmark": [
+   "\"Sign here, here, and here,\" says the quartermaster. \"The third one's to say you signed the others.\"",
+   "\"We were expecting three ships this week,\" says the quartermaster. \"You're the three ships.\"",
+   "The dock crew are very young, and very correct, and they salute your cook.",
+   "\"It isn't much,\" says the quartermaster, \"but it's what we've got, and it's all there. See that it stays all there.\""
+  ]
  }
 }

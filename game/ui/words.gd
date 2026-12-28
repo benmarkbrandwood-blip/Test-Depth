@@ -119,6 +119,8 @@ static func _period(game, id: String) -> int:
 # What the job is, in plain words (written for the job, if it is more than a plain delivery), then a touch of colour chosen the same way.
 static func brief(game, id: String) -> String:
 	var lines: Array = game.data.flavour.briefs.get(game.data.jobs[id].type, [])
+	if game.data.jobs[id].type == "cargo":        # a plain delivery: some of the lines are the client's own, in the way people talk there
+		lines = lines + game.data.flavour.cargo_voices.get(game.data.ports[game.data.jobs[id].from_port].faction, [])
 	var line: String = "" if lines.is_empty() else lines[Rng._fnv1a("%s:brief:%d" % [id, _period(game, id)]) % lines.size()]
 	if game.job.is_empty() and Jobs.lure(game, game.data.jobs[id]):
 		line = game.data.flavour.lure + " " + line
