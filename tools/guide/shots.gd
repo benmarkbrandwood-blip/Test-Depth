@@ -65,6 +65,7 @@ func _run() -> void:
 	load("res://core/career.gd").quick = true
 	load("res://core/money.gd").ask = false
 	root.size = Vector2i(1280, 720)
+	load("res://ui/main.gd").show_title = false
 	ui = load("res://ui/main.tscn").instantiate()
 	ui.model.free()
 	ui.model = Stub.new()

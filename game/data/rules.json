@@ -62,6 +62,12 @@
    "pay",
    "costs",
    "faults",
+   "hunters",
+   "enemies",
+   "thieves",
+   "trouble",
+   "luck",
+   "offers",
    "cash",
    "deadline",
    "loan"
@@ -71,12 +77,18 @@
   "step": 10,
   "presets": {
    "easy": {
-    "pay": 105,
-    "costs": 90,
-    "faults": 60,
-    "cash": 150,
+    "pay": 100,
+    "costs": 95,
+    "faults": 80,
+    "cash": 130,
     "deadline": 150,
-    "loan": 70
+    "loan": 70,
+    "hunters": 90,
+    "enemies": 95,
+    "thieves": 80,
+    "trouble": 80,
+    "luck": 130,
+    "offers": 110
    },
    "normal": {
     "pay": 100,
@@ -84,15 +96,27 @@
     "faults": 100,
     "cash": 100,
     "deadline": 100,
-    "loan": 100
+    "loan": 100,
+    "hunters": 100,
+    "enemies": 100,
+    "thieves": 100,
+    "trouble": 100,
+    "luck": 100,
+    "offers": 100
    },
    "hard": {
-    "pay": 90,
+    "pay": 95,
     "costs": 120,
     "faults": 150,
     "cash": 70,
     "deadline": 80,
-    "loan": 130
+    "loan": 130,
+    "hunters": 110,
+    "enemies": 105,
+    "thieves": 150,
+    "trouble": 150,
+    "luck": 50,
+    "offers": 70
    }
   }
  },
@@ -227,7 +251,7 @@
    },
    "tracking": {
     "normal": 3000,
-    "hard": 3500
+    "hard": 2800
    },
    "kidnap": {
     "normal": 5000,
@@ -259,30 +283,32 @@
    "hard": 130
   },
   "trace_pay": {
-   "easy": 70,
-   "hard": 110
+   "easy": 60,
+   "hard": 95,
+   "normal": 85
   },
   "kind_pay": {
    "snatch": {
     "easy": 90,
-    "hard": 110
+    "hard": 120
    },
    "mark": {
     "easy": 95,
-    "hard": 110
+    "hard": 130
    },
    "relic": {
-    "easy": 80,
-    "hard": 110,
-    "normal": 90
+    "easy": 60,
+    "hard": 85,
+    "normal": 70
    },
    "botanical": {
-    "normal": 115,
+    "normal": 125,
     "hard": 150
    },
    "prize": {
-    "normal": 115,
-    "hard": 170
+    "normal": 150,
+    "hard": 220,
+    "easy": 80
    }
   },
   "names": {
@@ -296,7 +322,49 @@
    "marque": "a letter of marque",
    "freelance": "freelance work"
   },
-  "share": 40
+  "share": 40,
+  "edge": {
+   "bounty": {
+    "easy": 135,
+    "normal": 135,
+    "hard": 115
+   },
+   "botany": {
+    "easy": 105,
+    "normal": 115,
+    "hard": 50
+   },
+   "tracking": {
+    "easy": 160,
+    "normal": 180,
+    "hard": 180
+   },
+   "kidnap": {
+    "easy": 145,
+    "normal": 140,
+    "hard": 120
+   },
+   "assassin": {
+    "easy": 125,
+    "normal": 130,
+    "hard": 125
+   },
+   "relics": {
+    "easy": 115,
+    "normal": 80,
+    "hard": 40
+   },
+   "trade": {
+    "easy": 150,
+    "normal": 150,
+    "hard": 85
+   },
+   "marque": {
+    "easy": 80,
+    "normal": 95,
+    "hard": 70
+   }
+  }
  },
  "shark_hunt": {
   "warnings": 2,
@@ -510,10 +578,20 @@
  "job_board": {
   "on": 1,
   "days": 4,
-  "percent": {
-   "easy": 100,
-   "normal": 85,
-   "hard": 60
+  "percent": 85
+ },
+ "story_pay": {
+  "percent": {"easy": 100, "normal": 100, "hard": 100},
+  "steps": {
+   "brief_taken": {"amount": 1000, "text": "Brandt puts %d cr on the table. \"For your expenses. Command would like this done properly, and that means you've got to eat.\""},
+   "told_brandt": {"amount": 1500, "text": "That file holds, and Command pays you %d cr for it."},
+   "passenger_asked": {"amount": 5000, "text": "%d cr from Command came with the brief. It's meant for the yard."},
+   "assayed": {"amount": 4000, "text": "Your laboratory report goes to Command the same night. They send %d cr back, and no questions."},
+   "moon_met": {"amount": 3000, "text": "When you get back to the ship, there's %d cr in its account that wasn't there this morning. The sender is given as the lights on Hollow."},
+   "moon_stage": {"amount": 2500, "text": "%d cr arrives in the ship's account the same hour, toward the next part of it."},
+   "moon_hand": {"amount": 5000, "text": "%d cr has been paid into the ship's account. The Moons have been saving for a very long time, and had nothing to spend it on."},
+   "chord_released": {"amount": 2000, "text": "The ship's account is %d cr better off by morning. The other Moons are paying your way."}
   }
- }
+ },
+ "job_pay_percent": 86
 }

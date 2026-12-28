@@ -196,7 +196,7 @@ static func can_deliver(game) -> bool:
 
 # What a warrant is worth on this game's setting, if delivered in time.
 static func offer_pay(game, w: Dictionary) -> int:
-	return w.pay * game.difficulty.pay / 100 * (Career.warrant_percent(game) if kind(w) == "" else Career.kind_percent(game, kind(w))) / 100
+	return w.pay * Money.job_pay(game) / 100 * (Career.warrant_percent(game) if kind(w) == "" else Career.kind_percent(game, kind(w))) / 100
 
 
 static func pay_for(game) -> int:

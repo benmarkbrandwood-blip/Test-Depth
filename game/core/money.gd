@@ -69,6 +69,11 @@ static func percent(value: int, by: int) -> int:
 	return (value * by + 50) / 100
 
 
+# What any job pays, against the sums in the data: the general rate, and the setting.
+static func job_pay(game) -> int:
+	return percent(game.data.rules.job_pay_percent, game.difficulty.pay)
+
+
 static func wage(game) -> int:
 	return percent(game.data.rules.wage_per_day, game.difficulty.costs)
 

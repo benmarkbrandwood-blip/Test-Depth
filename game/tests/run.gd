@@ -63,6 +63,7 @@ func _init() -> void:
 	data.rules.job_turns.on = 0       # the listed terms of every job; test_turns turns it on
 	data.rules.job_board.on = 0
 	data.rules.wage_per_day = 70                      # the sums in the older tests were worked out at these prices; test_settings_differ reads the shipped ones
+	data.rules.job_pay_percent = 100
 	data.rules.career.kind_pay.erase("botanical")
 	data.chances.on = 0
 	data.rules.start_adrift = false      # the older tests begin docked; test_adrift turns it on
@@ -164,6 +165,7 @@ func _init() -> void:
 		test_contracts()
 		test_advance_from_all_income()
 		test_tracking()
+		test_story_pay()
 		test_resets()
 		test_careers_travel()
 		test_finances()
@@ -330,10 +332,14 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v36.json")
-	check(Save.to_text(game) == golden, "saving matches the version 36 file on disk")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v37.json")
+	if OS.get_environment("WRITE_GOLDEN") != "":
+		FileAccess.open(OS.get_environment("WRITE_GOLDEN"), FileAccess.WRITE).store_string(Save.to_text(game))
+	check(Save.to_text(game) == golden, "saving matches the version 37 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 36 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 37 file loads and saves unchanged")
+	var v36: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v36.json"), data)     # before the newer difficulty figures
+	check(v36.game != null and v36.game.difficulty.preset == "normal" and _no_ledger(Save.to_text(v36.game)) == _no_ledger(golden), "a version 36 save still loads, at the figures of its setting")
 	var v35: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v35.json"), data)     # before the Moons
 	check(v35.game != null and v35.game.moons.is_empty() and _no_ledger(Save.to_text(v35.game)) == _no_ledger(golden), "a version 35 save still loads")
 	var v34: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v34.json"), data)     # before the passenger
@@ -1377,7 +1383,7 @@ func test_difficulty() -> void:
 	check(Money.repayment(normal) == data.rules.loan_repay and Money.repayment(hard) > data.rules.loan_repay, "loan interest")
 	easy.faults.recycler["in"] = 0
 	var offer := func(g): return Jobs.offers(g).filter(func(o): return o.id == "j01")[0].pay
-	check(offer.call(easy) > offer.call(normal) and offer.call(hard) < offer.call(normal), "job pay")
+	check(offer.call(easy) >= offer.call(normal) and offer.call(hard) < offer.call(normal), "job pay")
 	for g in [easy, hard]:
 		g.faults.recycler["in"] = 0
 		var cash: int = g.cash
@@ -2886,6 +2892,31 @@ func test_resets() -> void:
 	check(Expedition.price(game, "stillbloom", "tested") == before * botany.glut_percent / 100, "a buyer just supplied pays less")
 
 
+# Command and the Moons pay toward the story, once for each step, and say so.
+func test_story_pay() -> void:
+	var steps: Dictionary = data.rules.story_pay.steps
+	for kind in steps:
+		var game = fresh()
+		var before: int = game.cash
+		game.events = [{"kind": kind, "verdict": "holds"}]
+		game.Funds.settle(game)
+		check(game.cash == before + steps[kind].amount and game.events[-1].kind == "story_paid", "%s is paid for" % kind)
+		check(("%d cr" % steps[kind].amount) in Words.event(data, game.events[-1], 0), "%s: the sum is said" % kind)
+	var thin = fresh()
+	var had: int = thin.cash
+	thin.events = [{"kind": "told_brandt", "verdict": "thin"}, {"kind": "told_brandt", "verdict": "again"}, {"kind": "paid", "amount": 5}]
+	thin.Funds.settle(thin)
+	check(thin.cash == had and thin.events.size() == 3, "a file is paid for only when it holds")
+	var real = fresh()
+	real.chapter = _closed()
+	real.career = {"id": "freelance", "owed": 0, "day": -100}
+	real.chapter.day = -100
+	had = real.cash
+	check(real.legal_actions().has({"type": "take_brief"}) and real.apply({"type": "take_brief"}) == "" and real.cash == had + steps.brief_taken.amount, "Brandt pays the expenses with the brief")
+	had = real.cash
+	check(real.apply({"type": "wait", "watches": 1}) == "" and real.cash <= had, "and only once")
+
+
 func test_tracking() -> void:
 	var Tracking = load("res://core/tracking.gd")
 	for t in data.tracking.traces:
@@ -2925,10 +2956,10 @@ func test_tracking() -> void:
 		var cash: int = game.cash
 		if n % 2 == 0:
 			game.port = "haven"
-			check(game.apply({"type": "report_trace"}) == "" and game.cash == cash + 1800 and game.trace.is_empty(), "the client pays")
+			check(game.apply({"type": "report_trace"}) == "" and game.cash == cash + Tracking.worth(game, 1800) and game.trace.is_empty(), "the client pays")
 			seen["client"] = true
 		else:
-			check(game.apply({"type": "send_command"}) == "" and game.cash == cash + 1000 and game.standing.haldmark == 1, "or Command does")
+			check(game.apply({"type": "send_command"}) == "" and game.cash == cash + Tracking.worth(game, 1000) and game.standing.haldmark == 1, "or Command does")
 			seen["command"] = true
 	check(seen.size() == 3 and seen.values().all(func(v): return v), "heard or spotted, told to either: %s" % [seen])
 	var rig = fresh()
@@ -2937,7 +2968,7 @@ func test_tracking() -> void:
 	rig.port = "haven"
 	rig.visit = rig.new_visit()
 	check(rig.apply({"type": "take_trace", "trace": "ledger"}) == "" and rig.apply({"type": "ask_ship"}) != "", "a rig needs no asking")
-	check(Tracking.worth(rig, 1000) == 1000 * data.tracking.rig_pay / 100, "and the work fetches more")
+	check(Tracking.worth(rig, 1000) > 1000 * data.rules.job_pay_percent / 100 * data.rules.career.trace_pay.normal / 100, "and the work fetches more")
 
 
 func test_advance_from_all_income() -> void:
@@ -3583,6 +3614,19 @@ func test_bombs() -> void:
 	g2.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
 	g2.morale = 4
 	check(Peril.hole_most(g2) == 3, "a sound one takes three")
+	g2.moons = {"met": ["hollow", "mirror", "hearth", "ledger", "warden"]}
+	check(Peril.hole_most(g2) == 3 + data.chord.hole_more, "and with Warden's leave, many more")
+	var spared := 0
+	for n in 200:
+		var g = fresh(300 + n)
+		g.chapter = _closed()
+		g.waking = {"done": 1}
+		g.moons = {"met": ["hollow", "mirror", "hearth", "ledger", "warden"], "chord": {"released": [1, 2, 3]}}
+		g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 8}
+		g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+		Peril.bomb(g)
+		spared += 1 if g.dive.has("hole") else 0
+	check(spared > 15 and spared < 60 and not Peril.lingers(g2), "Warden's leave: about a quarter of the bombs: %d" % spared)
 	var long := 0
 	for n in 100:
 		var g = fresh(500 + n)
@@ -3849,7 +3893,7 @@ func test_doom() -> void:
 	var w = fresh()
 	w.chapter = _closed()
 	w.cash = 40000
-	check(Peril.thief_percent(w) > data.peril.settings.normal.thief, "more money draws more thieves")
+	check(Peril.thief_percent(w) > data.peril.base.thief, "more money draws more thieves")
 	for n in data.peril.settings.normal.dies_at - 1:
 		Peril.robbed(w)
 	check(w.ending.is_empty() and w.events.any(func(e): return e.kind == "robbed_hurt"), "robbed again and again, hurt but alive")
@@ -4120,6 +4164,9 @@ func test_moons() -> void:
 	check(game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "hearth", "Mirror is satisfied, and Hearth is next")
 	game.voyage = {}
 	game.events = [{"kind": "trace_paid"}]
+	Moons.note(game)
+	game.moons.proof.hearth = 0
+	game.events = [{"kind": "trace_told"}]
 	Moons.note(game)
 	check(Moons.pressure(game, "ambush") and Bar.wanted(game), "Hearth: hunted in the bars once the carrier is found")
 	game.events = [{"kind": "prisoner_taken", "brig": false}]
@@ -5062,7 +5109,7 @@ func test_career() -> void:
 	easy.new_game(1, data.rules.difficulty.presets.easy)
 	easy.chapter = _closed()
 	cash = easy.cash
-	check(easy.apply({"type": "take_career", "career": "bounty"}) == "" and easy.cash == cash + data.rules.career.grant.bounty and easy.career.owed == 0 and "brig" in easy.pods, "Easy: money, and the brig given")
+	check(easy.apply({"type": "take_career", "career": "bounty"}) == "" and easy.cash == cash + Career.grant(easy, "bounty") and Career.grant(easy, "bounty") > 0 and easy.career.owed == 0 and "brig" in easy.pods, "Easy: money, and the brig given")
 
 
 func test_repay_places() -> void:
@@ -5825,14 +5872,26 @@ func test_savings() -> void:
 
 func test_settings_differ() -> void:
 	var s: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/peril.json")).settings       # as shipped, not as pinned above
-	for key in ["thief", "late", "foe_hp", "radar", "board_on", "alongside"]:
+	for key in ["late", "board_on", "alongside"]:
 		check(s.easy[key] <= s.normal[key] and s.normal[key] <= s.hard[key] and s.easy[key] < s.hard[key], key + " is worse on harder settings")
 	for key in ["dies_at", "sound"]:
 		check(s.easy[key] >= s.normal[key] and s.normal[key] >= s.hard[key] and s.easy[key] > s.hard[key], key + " is kinder on easier settings")
-	var c: Dictionary = data.chances.settings
-	for key in ["snag", "rivals", "sickness"]:
-		check(c.easy[key] < c.normal[key] and c.normal[key] < c.hard[key], key + " comes oftener on harder settings")
-	check(c.easy.luck > c.normal.luck and c.normal.luck > c.hard.luck and c.hard.luck > 0, "luck comes less often on Hard, and still comes")
+	var p: Dictionary = data.rules.difficulty.presets
+	for key in ["costs", "faults", "hunters", "enemies", "thieves", "trouble", "loan"]:
+		check(p.easy[key] < p.normal[key] and p.normal[key] < p.hard[key], key + " is worse on harder settings")
+	for key in ["luck", "offers", "cash", "deadline"]:
+		check(p.easy[key] > p.normal[key] and p.normal[key] > p.hard[key], key + " is better on easier settings")
+	check(p.easy.pay >= p.normal.pay and p.normal.pay > p.hard.pay, "and so is pay")
+	check(p.normal.keys().all(func(k): return p.normal[k] == 100) and p.normal.size() == data.rules.difficulty.order.size(), "Normal is 100 in everything")
+	var Peril = load("res://core/peril.gd")
+	var game = fresh()
+	var was: Array = [Peril.by_setting(game).foe_hp, Peril.by_setting(game).radar, Peril.by_setting(game).thief, Chances.by_setting(game).snag, Chances.by_setting(game).luck]
+	var more: Dictionary = p.normal.duplicate()
+	for key in ["hunters", "enemies", "thieves", "trouble", "luck"]:
+		more[key] = 200
+	game.set_difficulty(more)
+	var now: Array = [Peril.by_setting(game).foe_hp, Peril.by_setting(game).radar, Peril.by_setting(game).thief, Chances.by_setting(game).snag, Chances.by_setting(game).luck]
+	check(range(5).all(func(n): return now[n] == was[n] * 2) and game.difficulty.preset == "custom", "each can be changed in play: %s to %s" % [was, now])
 
 
 func test_snags() -> void:
@@ -5885,7 +5944,7 @@ func test_job_board() -> void:
 		seen[n] = true
 	check(all > 0 and least >= 1, "somebody always has work")
 	check(Jobs._on_board(game, [{"id": "a"}]).size() == 1, "a single offer is never dropped")
-	check(seen.size() > 1 or data.rules.job_board.percent[Setting.setting(game)] >= 100, "who has work changes from visit to visit")
+	check(seen.size() > 1 or data.rules.job_board.percent >= 100, "who has work changes from visit to visit")
 	data.rules.job_board.on = 0
 
 
@@ -5908,8 +5967,8 @@ func test_digs() -> void:
 	check(fought.expedition.left == 3 and not fought.expedition.has("rivals"), "won: the whole find is ours")
 
 	data.chances.on = 1
-	var kept: int = data.chances.settings[Setting.setting(game)].sickness
-	data.chances.settings[Setting.setting(game)].sickness = 100
+	var kept: int = data.chances.base.sickness
+	data.chances.base.sickness = 100
 	var Peril = load("res://core/peril.gd")
 	var sick = fresh()
 	sick.chapter = _closed()
@@ -5923,7 +5982,7 @@ func test_digs() -> void:
 	Chances.sicken(cared, "relic")
 	check(cared.voyage.is_empty() and not Peril.tired(cared), "a medical bay deals with it on board")
 	check(Peril.wound_cost(cared) * 2 == Peril.wound_cost(sick) and Peril.tired_days(cared) < Peril.tired_days(sick), "and the crew are mended sooner, for less")
-	data.chances.settings[Setting.setting(game)].sickness = kept
+	data.chances.base.sickness = kept
 	data.chances.on = 0
 
 

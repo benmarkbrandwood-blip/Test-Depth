@@ -4,6 +4,7 @@
 extends RefCounted
 
 const Verdict = preload("verdict.gd")
+const Gifts = preload("gifts.gd")
 const Faults = preload("faults.gd")
 
 
@@ -83,6 +84,7 @@ static func hole_most(game) -> int:
 	var sturdy: int = cfg(game).bombs.hole
 	sturdy -= 1 if not Faults.broken_ids(game).is_empty() else 0
 	sturdy -= 1 if game.morale <= 2 else 0
+	sturdy += game.data.chord.hole_more if Gifts.has(game, "warden") else 0      # Warden's leave to stay under
 	return maxi(1, sturdy)
 
 
@@ -92,6 +94,8 @@ static func bomb(game) -> bool:
 	if not bombs_on(game) or game.dive.has("drone") or game.dive.has("window"):
 		return false
 	var percent: int = cfg(game).bombs.percent[stage(game)] * by_setting(game).radar / 100
+	if Gifts.has(game, "warden"):
+		percent = percent * (100 - game.data.chord.bombs_less) / 100
 	if game.rng.between("events", 1, 100) > percent:
 		return false
 	var first: bool = not state(game).has("bombed")
@@ -120,7 +124,7 @@ static func radar(game) -> String:
 
 # Some hunters do not give up: the hunt runs twice as long, and a ship that cannot get rid of its heat is made to surface.
 static func lingers(game) -> bool:
-	if not bombs_on(game):
+	if not bombs_on(game) or Gifts.has(game, "warden"):      # Warden's leave: nobody waits it out
 		return false
 	return game.rng.between("events", 1, 100) <= cfg(game).linger.percent[stage(game)] * by_setting(game).radar / 100
 
@@ -260,7 +264,16 @@ static func ruin_check(game, owed: int) -> void:
 
 # How hard the perils of money bite on this setting (peril.json "settings"): thieves, how many robberies kill, late interest.
 static func by_setting(game) -> Dictionary:
-	return cfg(game).settings[load("res://core/career.gd").setting(game)]
+	var Career = load("res://core/career.gd")
+	var edge: int = Career.edge(game)
+	var out: Dictionary = cfg(game).settings[Career.setting(game)].duplicate()
+	var base: Dictionary = cfg(game).base          # these three have a figure of their own on the settings page
+	out["thief"] = base.thief * game.difficulty.thieves / 100
+	out["foe_hp"] = base.foe_hp * game.difficulty.enemies * edge / 10000
+	out["prize_hp"] = game.difficulty.enemies * edge / 100      # the crew of a ship the Captain boards by choice
+	out["radar"] = base.radar * game.difficulty.hunters * edge / 10000
+	out["alongside"] = out.alongside * edge / 100
+	return out
 
 
 # ---- Wealth ----

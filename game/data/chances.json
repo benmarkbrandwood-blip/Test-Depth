@@ -1,26 +1,6 @@
 {
  "on": 1,
  "from_day": 4,
- "settings": {
-  "easy": {
-   "snag": 6,
-   "luck": 14,
-   "rivals": 6,
-   "sickness": 8
-  },
-  "normal": {
-   "snag": 11,
-   "luck": 9,
-   "rivals": 14,
-   "sickness": 16
-  },
-  "hard": {
-   "snag": 17,
-   "luck": 4,
-   "rivals": 20,
-   "sickness": 24
-  }
- },
  "unkept": 8,
  "snags": [
   {
@@ -170,5 +150,11 @@
   "text": "The landing party come back with a fever, and a rash that glows a little in the dark. Everybody who's worked at digs knows about it, and nobody told you. The crew spend two days in their bunks, and they won't be fit for a fight for a while.",
   "treated": "The landing party come back with a fever, and a rash that glows a little in the dark. You put them in the medical bay, and by supper they're complaining about the food."
  },
- "per_part": 1
+ "per_part": 1,
+ "base": {
+  "snag": 11,
+  "luck": 9,
+  "rivals": 14,
+  "sickness": 16
+ }
 }

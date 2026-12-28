@@ -1,7 +1,7 @@
 # G62: luck, danger by setting, and money that can pay for the story
 
 **Librarian type:** plan
-**Status:** Stage 3 — built, being balanced and tested (2026-12-28). Nothing here is in the 0.1.2 packs.
+**Status:** Complete — built, measured and released in 0.1.3 (2026-12-28).
 
 ## What was asked for (operator, 2026-12-28)
 

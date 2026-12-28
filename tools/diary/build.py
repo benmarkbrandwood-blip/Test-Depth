@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 BANNED = re.compile(r"\b(shore|ashore|offshore|sail\w*|harbou?r\w*|port|ports|boat\w*|cutter\w*|bosun|drydock|moor\w*|anchor\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy|slice|placeholder)\b", re.I)
 SLOTS = {"first_officer", "engineer", "navigator", "security", "anyone", "who", "with", "name", "person", "at", "leader", "moon", "n", "system", "good", "cash", "amount"}
 NEEDS = {"spy_open", "deadline_near", "job_decision", "pay_record", "dig_botanical", "dig_relic", "snag_risky", "travelling", "first_visit", "broke", "rich", "customs",
-    "big_profit", "crew_post", "mercenary", "crew_hurt", "morale_low", "morale_high", "in_debt", "six_released", "war_over"}
+    "big_profit", "crew_post", "mercenary", "crew_hurt", "morale_low", "morale_high", "in_debt", "six_released", "war_over", "paid_late", "known_here"}
 SPECIAL = {"start", "quiet", "tail", "confronted"}          # not events: the first day, a day with nothing else to tell, a closing line, a question put to one of the crew
 code = "\n".join(open(f).read() for f in glob.glob(ROOT + "/game/core/*.gd"))
 kinds = set(re.findall(r'"([a-z_]+)"', code)) | {"fault_started", "fault_patched", "fault_repaired"}

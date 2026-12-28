@@ -4,6 +4,8 @@ Written 2026-12-27 from the live files (`game/data/peril.json`, `rules.json`, `f
 if a number here disagrees with the file, the file wins. After any change run `game/tests/run.sh` (some tests count on the numbers) and
 re-run the bots (`docs/audit-bots-peril-2026-12-27.md` says how; `stage=N` fakes the story stage).
 
+**Superseded 2026-12-28 (G62):** the dangers now follow the setting. Change `peril.json` `settings` (easy, normal, hard: thief, dies_at, late, foe_hp, radar, sound, board_on, alongside) and `chances.json` `settings` first; `neglect.gross` is now `settings.*.sound`. The rest of this page is as it was written.
+
 **Important:** the perils ignore the Easy/Normal/Hard setting. That setting (`rules.json` `difficulty.presets`: pay, costs, faults, cash, deadline, loan)
 only touches `faults` indirectly: Easy's 60 percent faults makes random breakages rarer, so neglect builds more slowly. Nothing in `peril.json` is scaled by it.
 If testers on Easy still die, change the numbers below; there is no switch yet. A cheap one to add later: scale `neglect.gross`, `bombs.percent`,
@@ -55,6 +57,16 @@ Fires on a departure when the ship is neglected: `neglect` (0 to `most`) is buil
 ## "Swallowed by space" (duel)
 - `peril.json` `swallow.from` 5, `step` 5, `cap` 40: when the foe jumps in front of a worn ship, chance to be swallowed rises 5 percent per neglect point from 5, up to 40. Gentler: from 8, step 3, cap 25.
 - `strain.step` 2, `strain.cap` 15: extra chance a worn ship fails its own jump in a duel or hunt. Gentler: step 1, cap 8.
+
+## The settings page and the careers (since 0.1.3)
+- Twelve figures for each setting are in `rules.json` "difficulty" (also on the settings page). `peril.json` "base" holds what they multiply: `thief`, `foe_hp`, `radar`.
+- `rules.json` `career.edge`: one percent for each career and setting. Up is harder: it multiplies hunters, bombs, attackers and boarded crews. This is what keeps the careers close to one another.
+- `rules.json` `job_pay_percent` 86: what every job pays of its listed sum.
+
+## "I can't get through the last chapter" (warp bombs, money)
+- `chord.json` `bombs_less` 75 and `hole_more` 4: what Warden's gift does against warp bombs. With it no hunter lingers either. Before this, a dive after the fifth Moon almost never succeeded (0 releases in 1,800 bot tries).
+- `rules.json` `story_pay`: what Command and the Moons pay for each step of the story, with a percent for each setting.
+- `game/tests/story_bot.gd` plays a whole game from the first day to the end of the war. Run it after any change to these.
 
 ## Quick levers, if only one change is wanted
 1. `radar.percent` all values halved (fewer dives and duels, the biggest effect on late deaths).

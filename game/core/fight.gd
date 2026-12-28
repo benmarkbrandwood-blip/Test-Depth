@@ -25,7 +25,7 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 		units[-1]["rank"] = rank
 	for i in clampi(foes, 1, field.foes.size()):
 		var style: String = r.foe.styles[game.rng.between("dice", 0, r.foe.styles.size() - 1)]
-		units.append(_unit("foe%d" % (i + 1), "them", style, (r.foe.hp * (100 if why in ["prize", "boarding"] else Peril.by_setting(game).foe_hp) + 50) / 100, field.foes[i]))
+		units.append(_unit("foe%d" % (i + 1), "them", style, (r.foe.hp * (Peril.by_setting(game).prize_hp if why in ["prize", "boarding"] else Peril.by_setting(game).foe_hp) + 50) / 100, field.foes[i]))
 	game.fight = {"map": map, "why": why, "turn": 1, "units": units, "hopeless": 0}
 	if standing(game, "them") >= standing(game, "us") * 2:
 		game.fight.hopeless = 1

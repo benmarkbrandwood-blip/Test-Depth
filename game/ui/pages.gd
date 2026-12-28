@@ -176,8 +176,7 @@ static func _holder(game, post: String) -> String:
 
 
 static func start(ui, box: Node) -> void:
-	_text(box, "TEST DEPTH", true)
-	_picture(box, "ship", 300)
+	_picture(box, "title", 460)
 	_text(box, ui.message)
 	var row := _row(box)
 	var seed_box := LineEdit.new()
@@ -204,6 +203,8 @@ static func start(ui, box: Node) -> void:
 
 
 const SETTING_NAMES := {"pay": "Job pay", "costs": "Running costs (wages, reactant, docking)", "faults": "How often things break",
+	"hunters": "Hunters and warp bombs", "enemies": "Strength of the people who attack you", "thieves": "Thieves",
+	"trouble": "Trouble on trips and at digs", "luck": "Lucky breaks", "offers": "How much work is on offer",
 	"cash": "Starting cash (new game only)", "deadline": "Days to name the spy (new game only)", "loan": "Loan interest"}
 
 
@@ -219,6 +220,15 @@ static func settings(ui, box: Node) -> void:
 			ui.chosen = values
 		ui.refresh()
 	_button(_row(box), "Back", ui.look_at.bind("setup", false)).name = "SettingsBack"
+	var scroll := ScrollContainer.new()
+	scroll.name = "SettingsPage"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	var page := VBoxContainer.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(page)
+	box = page      # everything but the way back scrolls
 	_text(box, "SETTINGS", true)
 	_text(box, "These change this game from now on, and your save keeps a note of it." if playing else "The next new game will use these.")
 	var presets := _row(box)
@@ -261,7 +271,7 @@ static func _survival(preset: String) -> String:
 	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/difficulty_table.json"))
 	if preset == "":
 		return "There's no figure for custom settings, only for Easy, Normal and Hard."
-	return "This is a guide, not a promise. A computer player played %d games of %d days each (last tried on %s), doing nothing but jobs, with no spy and hardly any hunters. It still had its ship at the end of %d%% of them on %s." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
+	return "This is a guide, not a promise. A computer player tried every career, in %d games of %d days each (last tried on %s). It was still alive at the end of %d%% of them on %s. You can always go back to an earlier save, and it couldn't." % [int(table.games), int(table.days), table.date, int(table.presets[preset]), preset.capitalize()]
 
 
 # The jump duel on the Helm: the scope (duel_scope.gd) with a button on every square the ship can jump to.
@@ -609,7 +619,8 @@ static func bottom_bar(ui, box: Node) -> void:
 			ship_line(ui, box)
 	var row := _row(box)
 	var under: bool = not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
-	if not under and game.deciding.is_empty() and game.vacancy == "" and not Verdict.asking(game):
+	var busy: bool = Chances.open(game) or not game.fight.is_empty() or not game.expedition.is_empty()      # something has to be answered before any time can pass
+	if not under and not busy and game.deciding.is_empty() and game.vacancy == "" and not Verdict.asking(game):
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
 		if not game.voyage.is_empty():
@@ -705,7 +716,7 @@ static func _signals(ui, page: Node) -> void:
 # A trip in progress with nothing else to do: say so, and offer the way on (the same as Wait until arrival).
 static func _journey(ui, page: Node) -> void:
 	var game = ui.game
-	if game.voyage.is_empty() or not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty() and game.deciding.is_empty()) or game.vacancy != "" or Verdict.asking(game) or game.at != "":
+	if game.voyage.is_empty() or not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty() and game.deciding.is_empty()) or game.vacancy != "" or Verdict.asking(game) or game.at != "" or Chances.open(game):
 		return
 	var left: int = game.voyage.arrive - game.watch
 	if left <= 0:

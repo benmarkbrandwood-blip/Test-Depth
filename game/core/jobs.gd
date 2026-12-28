@@ -61,7 +61,7 @@ static func turn_of(game, entry: Dictionary) -> Dictionary:
 	var chancy: bool = entry.has("deck") or entry.get("decision", {}).get("options", []).any(func(o): return o.roll_needed > 0)
 	var week: int = game.taken.get(entry.id, 0) + game.day() / cfg.days
 	var roll: int = Rng._fnv1a("%d:turn:%s:%d" % [game.game_seed, entry.id, week]) % 100
-	var kind: String = "easy" if game.difficulty.pay > 100 else ("hard" if game.difficulty.pay < 100 else "normal")
+	var kind: String = Career.setting(game)
 	for turn in cfg.kinds:
 		roll -= turn.percent[kind]
 		if roll < 0:
@@ -161,7 +161,7 @@ static func candidates(game) -> Array:
 		offer.turn = turn.get("id", "")
 		offer.edge = turn.get("edge", 0)
 		offer.days_allowed = entry.days_allowed + turn.get("days", 0)
-		offer.scale = percent * low * game.difficulty.pay / 100 * memory / 100 * turn.get("pay", 100) / 100      # exact at 100
+		offer.scale = percent * low * Money.job_pay(game) / 100 * memory / 100 * turn.get("pay", 100) / 100      # exact at 100
 		offer.client = "warm" if memory > 100 else ("cold" if memory < 100 else "")
 		offer.pay = scaled(entry.pay, offer.scale * (game.data.rules.lure_pay_percent if lured else 100) / 100)
 		offer.lure = lured
@@ -172,7 +172,7 @@ static func candidates(game) -> Array:
 # Not everybody with work to offer is about on every visit (rules.job_board): fewer on a hard setting, and never nobody at all.
 static func _on_board(game, found: Array) -> Array:
 	var cfg: Dictionary = game.data.rules.job_board
-	var percent: int = cfg.percent[Career.setting(game)]
+	var percent: int = cfg.percent * game.difficulty.offers / 100
 	if cfg.on != 1 or percent >= 100 or found.size() < 2:
 		return found
 	var roll := func(o) -> int: return Rng._fnv1a("%d:board:%s:%d" % [game.game_seed, o.id, game.day() / cfg.days]) % 100

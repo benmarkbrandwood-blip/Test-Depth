@@ -831,6 +831,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "Beyond the plants, the landing party finds a crashed ship. Its laboratory pod is still in one piece, and there's nobody left who needs it."
 		"salvaged_lab":
 			return "You winch the laboratory aboard and bolt it into the bay."
+		"story_paid":
+			return data.rules.story_pay.steps[e.step].text % e.amount
 		"brief_taken":
 			return "You take Brandt's brief. It's on your Jobs page."
 		"sighting":

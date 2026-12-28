@@ -4,8 +4,8 @@ extends RefCounted
 const Game = preload("game.gd")
 const Num = preload("num.gd")
 
-const VERSION := 36
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken; versions before 35 have one bay and no passenger; versions before 36 have heard of no Moon
+const VERSION := 37
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken; versions before 35 have one bay and no passenger; versions before 36 have heard of no Moon; versions before 37 take the newer difficulty figures from the setting they began at
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -154,6 +154,9 @@ static func from_text(text: String, data) -> Dictionary:
 	if state.version < 19:
 		state["difficulty"] = {"changed": 0, "preset": "normal"}
 		state.difficulty.merge(data.rules.difficulty.presets.normal)
+	if state.version < 37 and state.get("difficulty") is Dictionary and state.difficulty.get("cash") is int:
+		var began: String = "easy" if state.difficulty.cash > 100 else ("normal" if state.difficulty.cash == 100 else "hard")
+		state.difficulty.merge(data.rules.difficulty.presets[began])       # adds only what is missing
 	if not (state.get("difficulty") is Dictionary and state.difficulty.get("changed") is int and state.difficulty.get("preset") is String and data.rules.difficulty.order.all(func(k): return state.difficulty.get(k) is int and state.difficulty[k] >= data.rules.difficulty.min and state.difficulty[k] <= data.rules.difficulty.max)):
 		return _refuse("the save file is damaged: difficulty")
 	if state.version < 20:

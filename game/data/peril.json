@@ -249,34 +249,30 @@
  },
  "settings": {
   "easy": {
-   "thief": 5,
-   "dies_at": 5,
-   "late": 115,
-   "foe_hp": 110,
-   "radar": 115,
-   "sound": 13,
+   "dies_at": 4,
+   "late": 117,
+   "sound": 12,
    "board_on": 2,
-   "alongside": 25
+   "alongside": 35
   },
   "normal": {
-   "thief": 10,
    "dies_at": 4,
    "late": 119,
-   "foe_hp": 125,
-   "radar": 150,
    "sound": 11,
    "board_on": 3,
    "alongside": 45
   },
   "hard": {
-   "thief": 15,
    "dies_at": 3,
    "late": 122,
-   "foe_hp": 130,
-   "radar": 160,
    "sound": 10,
    "board_on": 3,
    "alongside": 45
   }
+ },
+ "base": {
+  "thief": 10,
+  "foe_hp": 130,
+  "radar": 150
  }
 }

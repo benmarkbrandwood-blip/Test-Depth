@@ -58,6 +58,11 @@ static func warrant_percent(game) -> int:
 	return game.data.rules.career.warrant_pay.get(setting(game), 100)
 
 
+# How hard the people met in this line of work are to live with, as a percent: hunters, attackers, boardings. It holds the careers to like odds.
+static func edge(game) -> int:
+	return game.data.rules.career.edge.get(game.career.get("id", ""), {}).get(setting(game), 100)
+
+
 static func trace_percent(game) -> int:
 	return game.data.rules.career.trace_pay.get(setting(game), 100)
 

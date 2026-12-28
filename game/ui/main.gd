@@ -115,6 +115,43 @@ func _ready() -> void:
 	if not data.load_from("res://data"):
 		message = "The game data is damaged:\n" + "\n".join(data.errors)
 	refresh()
+	if show_title and data.errors.is_empty():
+		_open_title()
+
+
+# The title picture over everything for a moment, until a key, a click or the time is up.
+static var show_title := true
+const TITLE_SECONDS := 3.0
+var title: CanvasLayer = null
+
+func _open_title() -> void:
+	title = CanvasLayer.new()
+	title.name = "Title"
+	title.layer = 10
+	var back := ColorRect.new()
+	back.color = Color.BLACK
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.add_child(back)
+	var view := TextureRect.new()
+	view.texture = Pages.art("title")
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.add_child(view)
+	add_child(title)
+	get_tree().create_timer(TITLE_SECONDS).timeout.connect(close_title)
+
+
+func close_title() -> void:
+	if title != null:
+		title.queue_free()
+		title = null
+
+
+func _input(event: InputEvent) -> void:
+	if title != null and event.is_pressed() and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		close_title()
 
 
 # A game with the spy and the career finished, at the moment the ship becomes aware: for testing the later story.
@@ -285,6 +322,9 @@ func act(action: Dictionary) -> void:
 				if e.kind in NEWS or e.kind == "moon_proof" and e.done == 1:
 					news.append(Words.event(data, e, game.game_seed + game.history.size()))
 			if not news.is_empty():
+				for e in game.events:
+					if e.kind == "story_paid":
+						news.append(Words.event(data, e, 0))
 				card = true
 				card_kind = "news"
 				news_picture = ""
@@ -646,12 +686,14 @@ func refresh() -> void:
 	var place: int = page_was.scroll_vertical if page_was != null and _shown == tab else 0
 	_shown = tab
 	sound.follow(self)
+	var set_was := find_child("SettingsPage", true, false) as ScrollContainer
+	var set_place: int = set_was.scroll_vertical if set_was != null else 0
 	var pad := find_child("Notes", true, false) as TextEdit     # an answer may redraw mid-sentence
 	var caret := Vector2i(-1, -1)
 	if pad != null and pad.has_focus():
 		caret = Vector2i(pad.get_caret_column(), pad.get_caret_line())
 	for child in get_children():
-		if child == model or child == sound:
+		if child == model or child == sound or child == title:
 			continue
 		remove_child(child)
 		child.queue_free()
@@ -672,6 +714,7 @@ func refresh() -> void:
 		return
 	if setup:
 		Pages.settings(self, rows)
+		_scroll_to(find_child("SettingsPage", true, false), set_place)
 		return
 	if guide:
 		Pages.guide(self, rows)
@@ -738,7 +781,12 @@ func refresh() -> void:
 			again.set_caret_line(caret.y)
 			again.set_caret_column(caret.x)
 			again.grab_focus.call_deferred()
+	_scroll_to(scroll, place)
+
+
+# Back to where the page was before it was drawn again, once the new one has its height.
+func _scroll_to(scroll: ScrollContainer, place: int) -> void:
 	if place > 0:
-		get_tree().process_frame.connect(func():      # once the new page has its height
+		get_tree().process_frame.connect(func():
 			if is_instance_valid(scroll):
 				scroll.scroll_vertical = place, CONNECT_ONE_SHOT)

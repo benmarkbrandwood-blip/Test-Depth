@@ -62,7 +62,8 @@ Edit `docs/diary/entries.txt`, never the JSON. `python3 tools/diary/build.py` ch
 | `dig_botanical`, `dig_relic` | The kind of the expedition, or of the item taken |
 | `snag_risky` | The snag's "push" choice had a roll to pass (`need` above 0) |
 | `travelling` | `game.voyage` isn't empty |
-| `first_visit` | The first arrival there in this game |
+| `first_visit` | The first arrival there in this game (never Haven, which is home) |
+| `known_here` | Day 20 or later |
 | `broke` / `rich` | Cash under 300 / over 8,000 |
 | `in_debt` | `game.debts` isn't empty |
 | `customs` | The event has `goods` (the other kind of `seized` is a lender's) |
@@ -72,6 +73,7 @@ Edit `docs/diary/entries.txt`, never the JSON. `python3 tools/diary/build.py` ch
 | `morale_low` / `morale_high` | Morale 1 or less / 5 (it runs from 0 to 5, and a game starts at 4) |
 | `six_released` | Six of the seven worlds are done |
 | `war_over` | The war has ended |
+| `paid_late` | The payment was at least a day late |
 
 Put the figures in `rules.json` under `"diary"`, not in the code.
 

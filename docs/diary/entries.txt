@@ -1,8 +1,9 @@
 # ---- The beginning and the spy ----
 @first_page | on=start | w=5 | once
-- Bought this notebook from a stall in Haven, because the official log has a box for everything except what I think. Day one. We have a ship that isn't on any list, seven people aboard, and orders I've read four times. I keep hoping they'll say more.
+- Found this notebook in the chart table, still in its wrapper. I'm keeping it, because the official log has a box for everything except what I think. Day one. We have a ship that isn't on any list, seven people aboard, and orders I've read four times. I keep hoping they'll say more.
 - Command wants a log, and Command will get one. This is the other one. I got the ship out of the yard with the paint still wet, and there were six more behind us that I couldn't do anything about. I'd like to write their names down before I start on anything else. I'll do it tomorrow, when my hands are steadier.
 - I've never kept a diary. My mother did, and hers was mostly weather. There's no weather out here, so I'll have to put down what happens instead. We're alive. The ship works, mostly. One of the people I got out alive told the enemy where to find us, and I had breakfast with them this morning.
+- Someone ought to write this down as it was, so here goes. There were seven ships, and now there's one, and it's ours. We're drifting, we're alive, and there's a crack in the mug I'm holding. I keep turning it round so I don't have to see it.
 @yard_memory | on=quiet | needs=spy_open | w=2 | once
 - I keep thinking about the cake. The night shift had set up a table on the gantry, and somebody had gone to real trouble with the icing. I never found out whose birthday it was. I've been too embarrassed to ask.
 - Couldn't sleep. I went over Yard Night again, minute by minute, trying to see who was standing where. All I really remember is the noise, and how calm everyone was once we were under. One of them had a reason to be calm.
@@ -13,17 +14,22 @@
 - I told {anyone} a joke today and watched the others to see who laughed. I don't like what this is doing to me.
 - They're good at their work, all of them. I keep looking for the one who's pretending, and all I can find is tired people doing their jobs well.
 - {anyone} asked if I was sleeping properly. It was a kind question. I lay awake afterwards wondering what else it might have been.
+- I counted the knives after supper tonight. Then I sat there, ashamed of myself, with a handful of knives.
+- {anyone} brought me a cup of tea, and I thought about not drinking it. That's what it's come to. I drank it. It was a lovely cup of tea.
+- I said goodnight to all of them, and one of them said goodnight back, and meant something quite different by it.
 @spy_deadline | on=quiet | needs=spy_open,deadline_near | w=4 | once
 - I don't have many days left to put a name to this. I've got pages of times and doors and who said what, and every time I add them up I get a slightly different person.
 - Time's running out, and I'm frightened of getting it wrong in either direction. If I say nothing, they go on. If I say the wrong name, I've done their work for them.
-@confronted | on=confronted | w=3
+@confronted_locker | on=confronted | if=about:secret | w=3
 - I asked {person} straight out about the thing in their locker. I've gone through people's belongings now. That's who I am this month.
+@confronted | on=confronted | w=2
 - Had it out with {person} today. There was an explanation. There's always an explanation, and the trouble is that most of them are true.
 - {person} answered me, and didn't raise their voice, and I came away feeling like the one who'd been caught.
 @incident | on=report | needs=spy_open | w=3
 - It's happened again. Another message out, another door open that shouldn't have been. Whoever it is, they did it while I was fifty steps away with a mug in my hand.
 - They've been at it again. What gets me is the nerve. They'll have come to supper straight afterwards, and asked for seconds.
 - Another one. I read the times over until they stopped looking like numbers. Someone was where they said they weren't. I just have to find out who.
+- It happened again, and I'd been so sure that they'd be too careful. I went round and checked every lock on the ship. All of them were fine. It's not that sort of problem.
 @accused_right | on=handed_over | w=5 | flash | once
 - It was {person}. I'd worked it out, and I'd checked it, and I still hoped right up to the door that I'd made a mistake. They didn't argue. They asked if they could finish their tea, and I let them. The bunk's empty now, and their mug is still on the hook. Nobody wants to be the one to move it.
 - {person}. All that time. I've been reading back through this notebook, looking at every place where I wrote their name, and they were kind to me on most of those pages. I believe they meant it, too. I don't know what to do with that.
@@ -74,13 +80,14 @@
 - A clean job. They do happen. I nearly didn't write it down, and then I thought I ought to, or anyone reading this would think it was all disasters.
 - {amount} credits. By the time I've paid for the reactant, the docking and the food, we'll have made enough to go and do it again.
 - The client shook my hand for slightly too long and said we must do this again. I think they're lonely out here. I said of course.
-@paid_late | on=paid | if=late:1 | w=2
+@paid_late | on=paid | needs=paid_late | w=2
 - We got there late, and they docked the pay for it. They were right to. I'd have liked a bit more shouting, honestly. They just looked at the clock and then at me.
 - Late. {amount} credits, instead of what we'd agreed. I had an explanation ready, and it was a good one, and halfway through I could hear myself giving it.
 @job_lost | on=forfeited | w=3
 - We've lost the job. It was simply too far, and I'd said yes to it as if it wasn't. Someone's still waiting for those crates.
 - Had to let the job go. I told them myself. They'd been counting on us, and I'd told them they could.
 - ~That's one job we won't be paid for. {first_officer} filed the paperwork and didn't say a word about it, very loudly.
+- We didn't make it in time. I'd worked out the route three different ways, and they all said the same thing, and I set off regardless. I do know better. That's what's annoying.
 @decision_easy | on=rolled | if=passed:true | needs=job_decision | w=2
 - I made a choice today with about four seconds to think, and it came out right. Everyone's treating me as if I knew it would.
 - It worked. I still feel slightly sick. When you get away with something, there's nothing to learn from it except that you'd do it again.
@@ -92,6 +99,7 @@
 @big_pay | on=paid | needs=pay_record | w=3
 - {amount} credits, for one job! I've never been paid that much for anything. I've bought proper coffee for the whole crew, and told them it was already in the stores.
 - The best money we've made yet. I ought to be delighted, and I am, and there's also a small voice asking what was in the crates.
+- {amount}! I made the client say it twice. Then I walked back to the ship slowly, so that I could get my face under control before I told the others.
 @snared | on=snared | w=2
 - Dropped the Snare on a ship today and watched its lights go out. It's a very quiet way of ruining someone's day.
 - We knocked out their drive. For a moment there was only the two of us sitting there in the dark, and I knew exactly how it must feel over there. Then we went across.
@@ -116,9 +124,11 @@
 - We've got {name} aboard. They've eaten everything we gave them and asked for the recipe. This is much easier when they're horrible.
 - {name} is in the hold. I went down to explain where we're going and how long it'll take. They thanked me. I wish they hadn't.
 - Caught {name}. It took a chase, two flights of steps, and a stitch in my side. I'm not as young as the picture of me in Command's files.
+- {name} is aboard, and has been singing down there since we left. It's quite a good voice. {security} has started requesting things.
 @delivered_up | on=delivered_up | w=3
 - Handed {name} over. They looked back once, at the ship, I think, not at me. It'd been warm, and we'd fed them.
 - {name}'s gone, the money's in, and the hold is empty. {security} swept it out without being asked.
+- {name}'s been handed over. The guard signed for them, as if they were a crate. I nearly said something. Then I thought about who'd brought them.
 @escaped | on=escaped | w=4
 - {name} got out. I'm furious, mostly with myself, and there's a small disgraceful part of me that wants to know how they did it.
 - We've lost {name}. The door was locked. I locked it. I've been down there twice now to look at it.
@@ -132,6 +142,7 @@
 @killed_mark_first | on=marked | w=5 | flash | once
 - I killed a person today for money. {name}. I'm writing the name out in full, because I was tempted to put "the mark," and I can see where that goes. My hands were perfectly steady. That's what I keep coming back to.
 - {name} is dead, and it was me. It took less time than buying lunch. I've scrubbed my hands, and eaten a meal, and answered a question about reactant, and all of it felt exactly like an ordinary day.
+- I did it. {name}. On the way back I stopped and helped a woman carry a box up some steps. She said that I was very kind. I've been sitting here with that.
 @killed_mark | on=marked | w=3
 - {name}. I said I'd write down each one. That's all I've got to say about it tonight.
 - It was {name} today. They had a cat. I hadn't been told there was a cat. I've left word with the neighbours.
@@ -154,6 +165,7 @@
 - We've got something in the hold that's older than anyone's idea of old. I held it for a while. It's warmer than it ought to be, and it fits a hand, but not quite one like mine.
 - ~Brought up a relic today. {security} won't go near it, and won't say why, and has moved their bunk to the other wall.
 - I'd expected it to look important. It looks like a doorknob. We've carried it all this way wrapped in {engineer}'s good jumper.
+- The thing from the dig has started humming. It's very quiet, and it stops if you look at it. I've put it in a box, and put the box in another box.
 @dig_sick | on=dig_sickness | w=4
 - I've been ill. Something off the dig, in the dust. I'm told I gave some very clear orders to a coat. We're all on the mend now, and I'm never putting my hand into a hole like that again. I give it a week.
 - ~Whatever was in that place, half of us have breathed it in. I went round with the water jug all night. You find out who's a good patient. {navigator} is not.
@@ -172,13 +184,19 @@
 - We held our breath, and it went away. When I gave the word, all of us started talking at once, about nothing at all, as loudly as we could.
 - ~They went right over the top of us. I could've kissed the engine. {engineer} did, I think. There's a smudge.
 - Got clean away. It's strange to be proud of having done nothing, very quietly, for hours.
+- It passed over us, and it never knew. I'd like to tell someone about it. That's the trouble with this job, the best days are the ones where you can't prove that anything happened.
 @hunt_costly | on=dive_over | if=outcome:costly | w=3
 - We got away, but she's been knocked about, and I heard something go that I haven't been able to find. I walked round afterwards with my hand on the bulkhead, like you would with a horse.
 - It shook us half to pieces before it gave up. No one's hurt. {engineer} has a list, and has started a second sheet.
+- We're away, but it had a good go at us first. There's a new rattle in my cabin. I've tried wedging it with a sock.
+- It gave up in the end. The lights are flickering in the passage, and everyone's voices are a bit too bright. I've told them all to get some sleep, and we can all hear each other not doing it.
 @hunt_found | on=dive_over | if=outcome:found | w=4
 - They found us. I'd really thought we'd got it right this time. I went on thinking so for about a second after it was obvious that we hadn't.
+- We were found. There's a moment when the noise overhead changes, and you know, and you look round, and they all know too, and you still have to say it out loud.
 @bomb_first | on=warp_bomb | if=first:true | w=4 | flash | once
 - They've got something new. It goes off outside space, and you don't hear it so much as remember hearing it. All the mugs came off their hooks. We've swept up, and I've asked for tin ones.
+- There's a new kind of bomb. It doesn't go bang, it goes everywhere. I bit my tongue, and {navigator} lost a filling, and the clock in the Mess has been running backwards ever since. We've decided to leave it.
+- So that's a warp bomb. I'd read about them. What the report doesn't say is that afterwards you can smell oranges, all of you, for about an hour, and no one can tell you why.
 @bomb | on=warp_bomb | w=2
 - Warp bombs again. Five, or six. You start to work out from the shaking how far off they are, and then you wish you hadn't learned.
 - ~They bombed the lane while we were in it. {first_officer} read us the time of each one, in the voice you'd use for a train timetable. It helped more than anything I could've said.
@@ -228,14 +246,17 @@
 @snag_coolant | on=snag_over | if=snag:coolant;result:mended | w=3
 - A coolant line went, and threw us out of the lane. Half the machinery space turned white. It was beautiful, actually, for as long as it took {engineer} to start swearing at it.
 - We spent the day stopped, chipping frost off things with a ladle. You join up thinking there'll be more to it than that.
+- Burst coolant line. We've all got cold hands, and there's a snowman in the machinery space. I've asked who made it. I've been told that it was there when they arrived.
 @snag_lost | on=snag_over | if=snag:lost;result:mended | w=3
 - We got lost. Properly lost, with a chart in two halves that didn't agree with each other. {navigator} took it as a personal insult. For a while there I was the captain of a ship that wasn't anywhere.
 - ~For half a day we had no idea where we were. I told the crew that we were "checking our position." {first_officer} wrote down exactly that, and raised an eyebrow at me.
 @snag_debris | on=snag_over | if=snag:debris;result:mended | w=3
 - There were old hulls drifting across the lane, with nothing to mark them. I took us through slowly. One still had curtains in a window. I've reported it, and I don't suppose anyone will come.
+- We came out of the lane into a field of dead ships. Old ones, from some fight that I'd never heard of. {anyone} took their cap off. After a bit, so did I.
 @snag_hauler_helped | on=snag_over | if=snag:hauler;result:mended | w=4
 - We stopped for the hauler. Three people, and two days of air between them. It's put us behind, and I'd do it again tomorrow. The oldest one kept trying to give me a hat.
 - Got three people off a dead ship today. The clock on our own job was ticking the whole time, and I could feel myself hearing it. I want to be honest about that. But we stopped.
+- We got a dead hauler going again today. They'd been playing cards for who'd get the last of the air, and they were letting the youngest one win. I'm glad we were late for something.
 @snag_hauler_left | on=snag_over | if=snag:hauler;result:good | w=5 | flash
 - We didn't stop. I passed their position on to anyone who might be listening. I've told myself that someone will have been closer. I didn't check, because I knew that if I checked I'd find out.
 - There was a hauler with three people aboard, and I left it. We had a date to keep. {security} hasn't spoken to me since, and I don't think it's anger. I think they just don't know what to say to me.
@@ -252,6 +273,7 @@
 @luck_supper | on=luck | if=luck:supper | w=4
 - ~Oranges! {navigator} had been hiding them, and wouldn't say where they came from. We had a proper supper, and there was singing, and it was dreadful singing. I'm writing this with sticky fingers so I'll be able to find the page again.
 - Nothing happened today. We ate together, all of us, and stayed at the table long after the food had gone. If I'm ever asked what I was fighting for, I'll have to say it was mostly this, and it'll sound silly.
+- We had a real supper, off real plates. {anyone} told the story about the goat. I've heard it five times now, and it gets longer, and I hope it never stops.
 @luck_company | on=luck | if=luck:company | w=2
 - An old hauler asked to travel along with us, for safety. For OUR safety, by the look of their ship. The skipper talked to me on the radio for three hours about soup. I miss them already.
 @long_trip | on=quiet | needs=travelling | w=1
@@ -263,11 +285,20 @@
 - I did the accounts, and then tidied my desk so that I wouldn't have to look at the accounts.
 - ~{security} is teaching the others a card game. I've watched for three evenings now, and I'm fairly sure that there aren't any rules.
 - A slow day. I sat in the Mess with a cold cup of tea and listened to them all talking, and didn't say anything, and it was lovely.
+- Tried to write a letter home. I got as far as "I can't tell you where we are," and then I couldn't think what else there was.
+- There's a stain on my ceiling that looks like a goose. I've been saying good morning to it.
+- Made a list today of things that I'd like to do when this is over. It's mostly breakfasts.
+- I taught {anyone} to play my grandfather's card game this evening. I'd forgotten one of the rules, and I think that it was an important one.
+- We've got four books aboard, and I've read them all. One of them has the last page missing. We each have a theory.
 @arrive_first | on=arrived | needs=first_visit | w=2
 - My first time at {at}. Every new place has the same ten minutes, when you don't know which way is out and everyone can tell. I bought something I didn't need, just to have a reason to stand still.
 - So this is {at}. I'd had a picture of it in my head, and I've had to throw it away. The real one has better food.
 - {at}, for the first time. I sent the crew off for an hour and walked around by myself. People were buying vegetables, and arguing about the price. You can forget that this is going on all the time.
-@arrive_home | on=arrived | if=at:haven | w=1
+- I'd never been to {at} before today. A child asked me if I was a real captain. I said yes, and she looked at my boots, and I could see that she had her doubts.
+- We've put in at {at}. It's all new to us, and I like that better than I let on. {anyone} and I got lost looking for the parts shop, and found a man selling pies instead.
+- {at}. I'd only ever seen it as a dot on the chart, with a note beside it about docking fees. There are people hanging out washing. There's a brass band, for some reason, and it's terrible.
+- First night at {at}. I lay awake listening to it. Every dock has its own noise, and you can't sleep through a new one.
+@arrive_home | on=arrived | if=at:haven | needs=known_here | w=2
 - Haven again. The dock crew know us now. One of them asked how the ship was before they asked how I was, and I can't blame them.
 - Back at Haven. It smells of hot metal and frying onions, and I hadn't noticed that I'd missed it.
 @blockade_run | on=blockade_run | w=3
@@ -279,6 +310,7 @@
 @loan_again | on=borrowed | w=3
 - Another loan. The money's to keep us flying until the next job, and the next job's to pay for the money. I drew it on a napkin, and it's a circle.
 - Borrowed again. They didn't bother with the biscuit this time.
+- More borrowing. I know the way there without having to look at the signs now, and I don't like that.
 @loan_bank | on=borrowed | if=shark:bank | w=3
 - I've taken a loan from Quillon Bank. It's all very proper. There's a form for if I die, and it's longer than the one for if I don't.
 @repaid | on=repaid | w=3
@@ -287,6 +319,7 @@
 @overdue | on=overdue | w=3
 - We've missed a payment. A man came to the dock and helped himself to our crates, and was perfectly nice about it. He told me to look after myself. I've thought about that sentence quite a bit.
 - Late with the money, and it's gone up. I can do the sum. I just keep hoping that I've done it wrong.
+- The payment's late, and now there's more of it. I went and hid in the engine bay for a while. {engineer} handed me a rag, and I polished something.
 @shark_ruin | on=shark_demand | w=4 | flash
 - They want all of it. There's a date. I read the note twice, folded it up very small, and went and asked {engineer} how the pumps were.
 - The lender wants the lot, and has named the day. The ship's special, they said. They'd heard. I've never so badly wanted to own something dull.
@@ -296,6 +329,7 @@
 - I counted the money again. There's not much to count, so it didn't take long. The crew haven't asked. That means they know.
 - We can't really afford to leave, and we can't afford to stay. I've told everyone it's a short pause. {engineer} has started mending socks.
 - I had soup today so the others could have the rest. I told them I'd eaten on the dock. {first_officer} put a plate in front of me anyway, and didn't say a word.
+- {first_officer} asked for a word about the money. We stood there, and looked at the figure, and I said, "Well, it's a round number."
 @rich | on=quiet,arrived | needs=rich | w=2
 - There's more money in the safe than I've ever seen in one place, and I keep checking the door. I slept better when we were poor. No, I didn't. That's a stupid thing to write.
 - ~We're doing well. {navigator} has started talking about cushions. I'd like to be the kind of captain who can say yes to cushions.
@@ -337,12 +371,17 @@
 - We won. I've got someone else's blood on my sleeve, and I'm ravenous. I don't think much of either of those things.
 - A fight today, and we came out of it on our feet. We were all talking too fast afterwards, and laughing at things that weren't funny.
 - ~We won it. {security} says that my footwork is a disgrace, and has offered lessons.
+- We came through it. I found a tooth in my coat pocket. It isn't mine. I've asked round, and it isn't anyone's.
 @fight_lost | on=fight_end | if=result:lost | w=4
 - We were beaten, and beaten properly. I'd walked us in there as if we were better than we are.
 - Lost a fight. We carried each other home. I had {navigator}'s arm over my shoulder, or it may have been the other way round.
+- We lost, and I've got a black eye. Everyone's too polite to mention it. {anyone} passed me a spoon that they'd kept in the cold store, without a word, and I sat there holding it to my face like a fool.
+- Beaten. It was over so quickly. I'd had a whole plan, and I got as far as the first bit.
 @fight_hurt | on=fight_end | needs=crew_hurt | w=3
 - {who} took a bad one today and is making jokes about it. I know that voice. I've sat with them most of the evening.
 - {who} is hurt. They were in front because I was slow. They'll mend. I've said sorry, and they told me not to be daft.
+- {who} was hurt today. I did the bandage myself, and it's a terrible bandage, and they've told everyone that it's the best one they've ever had.
+- I keep going past {who}'s door. They're asleep. They're fine. I'll just go past once more.
 @skill | on=skill_up | w=2
 - {who} is getting good at this. I'm proud of them, and I'd much rather they'd got good at the piano.
 @patched | on=patched_up | w=2
@@ -351,38 +390,55 @@
 - ~Took the crew out tonight. {first_officer} danced. I'm putting that in writing, with the date, because it will certainly be denied.
 - We had a night out. I went home early so they could talk about me. From what I could hear coming back up the ramp, they were kinder than I'd expected.
 - ~A night on the town. {engineer} got into a long argument with a fountain about water pressure, and I believe the engineer won.
+- We went out tonight, all of us. {anyone} won a stuffed bird at a stall, and it's now sitting on the chart table. It's looking at me as I write this.
+- Took them all out. I'd meant to say a few words, and I got as far as "I just want to say," and they threw bread at me.
 @treat_missed | on=treat_missed | w=2
 - They were hoping for a night out, and I said no. It was the right decision, and it was very unpopular, and I had to eat with it afterwards.
+- No night out this time. I explained the reasons. They were good reasons. I've never seen five people nod so slowly.
 @morale_low | on=quiet | needs=morale_low | w=3
 - ~It's gone quiet at meals. People eat, and wash up, and go. I tried a joke. {navigator} laughed out of pity.
 - They're worn out. I can see it in small things. The mugs aren't getting washed, and no one's humming. I've been asking too much, and what I've got to offer them for it is more of the same.
 - I heard two of them talking in the passage, and they stopped when I came round the corner. I'd like to think it was about my birthday. My birthday isn't for months.
+- No one's said anything. That's how I can tell. I'd give a good deal for a proper complaint.
 @morale_high | on=quiet | needs=morale_high | w=2
 - There was whistling in the engine bay this morning. I'm not going to say anything, in case it stops.
 - They're happy. I don't know quite how it happened. I came into the Mess, and they were all shouting over each other about cheese, and they budged up to make room for me.
+- {anyone} did an impression of me at supper. It was cruel, and it was accurate, and I laughed until my ribs hurt.
 @accident | on=accident | w=3
 - There was an accident today, a stupid one, because people are tired and I've let them get that way. No one's badly hurt. I don't get to call it bad luck.
+- There's been an accident. It was a ladder, and a wet floor, and someone who'd been awake for twenty hours because I'd let them. I've cleaned the floor myself. It seemed like the least I could do, and it was.
+- Someone got hurt today doing a job they could do in their sleep, and I think that's more or less how they were doing it. I'm changing the watches.
 @matter_ration | on=matter_settled | if=matter:ration | w=2
 - Had to speak to {who} about the biscuits. I've faced down armed men with less embarrassment on both sides.
+- There's a gap in the stores exactly the shape of {who}. We've had a word. They offered me a biscuit out of their own pocket, by way of apology, and it was one of ours.
 @matter_lights | on=matter_settled | if=matter:lights | w=2
 - {who} has been sleeping with the light on. I asked them to stop, and they have. I didn't ask why. Since Yard Night I don't think any of us needs to ask.
+- It turns out that {who} reads at night, that's all, and had been too shy to say what. I've lent them a hand lamp. I've also asked to borrow it when they've finished.
 @matter_cleaning | on=matter_settled | if=matter:cleaning | w=2
 - {who} and I had a talk about the state of their room. I've commanded a ship through a war zone, and today I said the words "and what is under that?"
+- I helped {who} clean their room today. We found four mugs, my good pen, and something that used to be a sandwich. We gave it a decent burial.
 @matter_upkeep | on=matter_settled | if=matter:upkeep | w=2
 - I walked the maintenance rounds with {who}. We talked about everything except the maintenance rounds. They'll do them now.
+- {who} has started doing the rounds again. I didn't say much. I just turned up with two torches.
 @matter_quarrel | on=matter_settled | if=matter:quarrel | w=3
 - {who} and {with} are speaking to each other again. It started over a borrowed pair of pliers. It wasn't about the pliers. It took me most of an evening to find that out, and neither of them has thanked me, and they shouldn't.
 - Got {who} and {with} round a table. There was a long silence, and then {with} said "You hum," and {who} said "I KNOW I hum," and somehow after that it was all right.
+- {who} and {with} have made it up. I wasn't there for the important part. I'd left them alone in the galley with one knife and a sack of potatoes, and when I came back it was finished, and so were the potatoes.
+- Peace between {who} and {with}. I asked what it had been about, and they looked at each other, and neither of them could remember, or they'd agreed to say so.
 @matter_failed | on=matter_failed | w=3
 - I tried to talk to {who}, and I made it worse. I could see it going wrong, and I kept on talking. It's a gift.
 - Said the wrong thing to {who} today. They were very correct with me at supper. I miss them being rude.
+- It didn't go well with {who}. I'd practised it in the mirror and everything. I said my part, and then they said something that I hadn't practised for.
 @matter_festers | on=matter_festers | w=3
 - There's something going on with {who}, and I've been leaving it alone and hoping. It isn't working. It's in the air at every meal, like a gas leak.
+- {who} is still not right, and by now everyone's walking round it like a hole in the floor. I'm the one who's supposed to fetch a plank.
+- I ought to have dealt with this business with {who} days ago. It was small then. I've watched it get bigger, the way you watch a stain.
 @calmed | on=matter_calmed | w=1
 - I stopped for a chat with {who} today, about nothing. It turns out that they can juggle. We've been living in the same tin for all this time, and I never knew.
 - Talked to {who} for a while. They told me about the house they grew up in. There was a green door. I don't know why I want to remember that, but I do.
 @nightmare | on=quiet | w=1 | once
 - I dreamed about the yard. I was carrying the cake.
+- I had the dream again. In the dream, I count the ships, and there are seven, and I'm so relieved that I wake up.
 @crew_protest | on=crew_protest | w=3
 - They told me today that they didn't want to go. All of them, together, with {first_officer} to do the talking. I was angry for about a minute. Then I thought about how long they must have spent working out who'd say it.
 # ---- The ship and its faults ----
@@ -395,7 +451,7 @@
 - The drive has picked up a wobble. You feel it in your teeth. The crew have all started leaning slightly to the left.
 @fault_any | on=fault_started | w=1
 - Something else has broken. {engineer} told me in the tone people use for bad news about a relative.
-- Another fault. The ship was a prototype when we got her, and prototype turns out to mean that they hadn't finished.
+- Another fault. She was the newest ship in the yard when we got her. It turns out that "newest" means that they hadn't finished.
 @patched_ship | on=fault_patched,patched | w=1
 - It's fixed, for now. There's tape involved. {engineer} has asked me not to look at it directly.
 @repaired_ship | on=fault_repaired,repaired | w=1
@@ -412,6 +468,7 @@
 - ~It's ours. We've got a place of our own, with a door that sticks, and a view of absolutely nothing. {engineer} has already picked out a shelf.
 @news_famine | on=state_started | if=state:famine | w=2
 - There's a famine in {system}. The prices came up on the board, and I'd worked out what a hold full of grain would fetch before it struck me what I was reading.
+- It's famine now, in {system}. I gave a few credits to a man collecting for it at the dock. I hope that he was really collecting for it. I've decided that he was.
 @news_plague | on=state_started | if=state:plague | w=2
 - Plague in {system}. They need medicine, and we could take it, and we'd be paid. All three of those are true. I keep putting them in different orders.
 @news_war | on=state_started | if=state:war_surge | w=2
@@ -442,7 +499,7 @@
 @self_test | on=waking_said | if=stage:0;choice:1 | w=4 | once
 - I made it run a self-test. It was the only thing I could think of. It passed, and then it waited for me, and I realised that I was the one who was being given a minute.
 @outside | on=waking_said | if=stage:1 | w=5 | once
-- According to the ship, this has all happened before, and we don't remember, because we get put back. If it's true, then I've sat at this desk before and written this down before, and the page is gone. I turned back to the front of the notebook to check. It's a new notebook. I bought it in Haven.
+- According to the ship, this has all happened before, and we don't remember, because we get put back. If it's true, then I've sat at this desk before and written this down before, and the page is gone. I turned back to the front of the notebook to check. It was new when I found it. It was still in its wrapper.
 @crew_told | on=waking_said | if=stage:2 | w=5 | once
 - The whole crew know now. There was no meeting, they were all simply there. I'd been worrying about what I'd say, and in the end they said it all to each other, and I refilled the pot.
 @brandt_knew | on=waking_said | if=stage:3 | w=5 | flash | once
@@ -515,13 +572,17 @@
 - I asked at the dock about that hauler, the one with three people aboard. The clerk looked for it, and said there was nothing on the list, and that nothing on the list could mean anything. I said thank you. I'm going to ask again at the next place.
 @echo_hauler_helped | after=snag_hauler_helped | days=8-25 | w=3 | once
 - A parcel had been left for us at the dock. It was a hat. It's hideous, and it's a bit too big, and I'm wearing it now.
+- We met someone at the dock who knew the crew of that hauler. They're all well. They've named a pump after us.
 @echo_mark | after=killed_mark_first | days=5-14 | w=4 | once
 - I was in a queue today behind someone with the same coat as {name}. I left without buying anything.
 - I haven't been sleeping. It isn't guilt, exactly. I'd know what to do with guilt. It's that I keep on being fine.
 @echo_loan | after=loan_first | days=10-20 | needs=in_debt | w=3 | once
 - I wrote in here that we'd pay it back in a couple of jobs. I've just found the page. I'd underlined "couple."
+- The lender's card fell out of the back of this notebook today. There's a little drawing of a smiling sun on it. I'd never looked at it properly. It's got a lot of teeth.
 @echo_first_job | after=start | days=30-30 | w=3 | once
 - A month. I looked back at the first page tonight. My handwriting was a lot neater, and I thought a lot of things were going to be simple.
+- We've been out for a month. I've worn a shiny patch on the arm of the chair. I've stopped looking for the light switch in the dark, because my hand knows where it is.
+- That's a month gone. I tried to work out how many cups of tea that makes, and gave up, and made another one.
 @echo_hundred | after=start | days=100-100 | w=4 | once
 - One hundred days. {navigator} made a cake. When it came out with the candles on it, I saw {first_officer} look at me, and I knew we were both thinking of the same table, and the same night. Then we ate it. It was a good cake.
 @echo_supper | after=luck_supper | days=12-30 | needs=morale_low | w=4 | once

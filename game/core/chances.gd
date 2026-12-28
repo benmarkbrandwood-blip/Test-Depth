@@ -14,13 +14,21 @@ static func cfg(game) -> Dictionary:
 	return game.data.chances
 
 
+# How often things go wrong or right, out of a hundred, by the two figures on the settings page.
+static func by_setting(game) -> Dictionary:
+	var out := {}
+	for key in cfg(game).base:
+		out[key] = cfg(game).base[key] * (game.difficulty.luck if key == "luck" else game.difficulty.trouble) / 100
+	return out
+
+
 # On leaving: is something waiting on the way? Never on a trip that already has a hunter, a prize or a station on it.
 static func plan(game) -> void:
 	var c: Dictionary = cfg(game)
 	var v: Dictionary = game.voyage
 	if c.on != 1 or game.day() < c.from_day or v.has("station") or v.has("dark") or ["hunter", "deep", "board"].any(func(k): return v.has(k)):
 		return
-	var by: Dictionary = c.settings[Career.setting(game)]
+	var by: Dictionary = by_setting(game)
 	var snag: int = by.snag + (c.unkept if not Faults.broken_ids(game).is_empty() else 0)
 	snag = maxi(2, snag - c.per_part * game.matters.get("upgrades", []).size())      # a ship with good parts in it stops less often
 	var roll: int = Rng._fnv1a("%d:lane:%d" % [game.game_seed, game.watch]) % 100
@@ -102,7 +110,7 @@ static func lucky(game) -> void:
 
 static func rivals(game) -> bool:
 	var c: Dictionary = cfg(game)
-	return c.on == 1 and Rng._fnv1a("%d:rivals:%s:%d" % [game.game_seed, game.port, game.day()]) % 100 < c.settings[Career.setting(game)].rivals
+	return c.on == 1 and Rng._fnv1a("%d:rivals:%s:%d" % [game.game_seed, game.port, game.day()]) % 100 < by_setting(game).rivals
 
 
 static func face(game, how: Variant) -> String:
@@ -133,7 +141,7 @@ static func after(game, e: Dictionary) -> void:
 
 static func sicken(game, kind: String) -> void:
 	var c: Dictionary = cfg(game)
-	if c.on != 1 or kind != "relic" or Rng._fnv1a("%d:dig:%s:%d" % [game.game_seed, game.port, game.day()]) % 100 >= c.settings[Career.setting(game)].sickness:
+	if c.on != 1 or kind != "relic" or Rng._fnv1a("%d:dig:%s:%d" % [game.game_seed, game.port, game.day()]) % 100 >= by_setting(game).sickness:
 		return
 	var treated: bool = game.pods.has("medibay")
 	game.events.append({"kind": "dig_sickness", "treated": treated})

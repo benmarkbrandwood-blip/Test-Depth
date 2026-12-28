@@ -105,7 +105,7 @@ static func rigged(game) -> bool:
 
 
 static func worth(game, amount: int) -> int:
-	return amount * game.difficulty.pay / 100 * (game.data.tracking.rig_pay if rigged(game) else 100) / 100 * Career.trace_percent(game) / 100
+	return amount * Money.job_pay(game) / 100 * (game.data.tracking.rig_pay if rigged(game) else 100) / 100 * Career.trace_percent(game) / 100
 
 
 static func can_report(game) -> bool:

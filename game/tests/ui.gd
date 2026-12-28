@@ -574,7 +574,7 @@ func finances() -> void:
 	var bars := ui.find_child("Finances", true, false) as Control
 	var drawn: Array = bars.segments()
 	check(drawn.map(func(d): return d.kind) == ["cash", "job", "usual", "debt", "late"], "parts: %s" % [drawn.map(func(d): return d.kind)])
-	check(absf((drawn[0].rect.size.x + 2) / (drawn[1].rect.size.x + 2) - ui.game.cash / 520.0) < 0.01, "in proportion")
+	check(absf((drawn[0].rect.size.x + 2) / (drawn[1].rect.size.x + 2) - float(ui.game.cash) / ui.game.job.pay) < 0.01, "in proportion")
 	check(_on_screen(ui, "if your goods sold at Greenreach") and _on_screen(ui, "Cash in hand: %d cr" % ui.game.cash) and _on_screen(ui, "not seen there") and _on_screen(ui, "Owed to Mother Vell, interest included: 1300 cr") and _on_screen(ui, "You paid 64 cr for the goods aboard"), "and in words")
 	check(_visible_text(ui, []).is_empty(), "readable")
 	ui.look_at("sale_pick", "haven")
@@ -715,6 +715,15 @@ func adrift() -> void:
 	ui.find_child("payMore", true, false).pressed.emit()
 	await process_frame
 	check(ui.game.difficulty.pay == ui.data.rules.difficulty.presets.hard.pay + 10 and ui.game.difficulty.preset == "custom" and _on_screen(ui, "no figure for custom"), "and pay can be changed")
+	var sheet: ScrollContainer = ui.find_child("SettingsPage", true, false)
+	check(sheet != null and ui.find_child("SettingsBack", true, false) != null and not sheet.is_ancestor_of(ui.find_child("SettingsBack", true, false)), "the settings scroll, with the way back always in view")
+	check(ui.data.rules.difficulty.order.all(func(k): return ui.find_child(k + "More", true, false) != null and Pages.SETTING_NAMES.has(k)), "every figure has its buttons and its name")
+	ui._open_title()
+	check(ui.title != null, "the title picture opens")
+	var key := InputEventKey.new()
+	key.pressed = true
+	ui._input(key)
+	check(ui.title == null, "and any key closes it")
 	ui.look_at("setup", false)
 	ui.chosen = {}
 
@@ -1405,6 +1414,7 @@ func luck_screens() -> void:
 		ui.refresh()
 		for n in 3:
 			await process_frame          # the page has to settle before it can be measured
+		check(not _on_screen(ui, "Wait one watch") and not _on_screen(ui, "Continue the journey"), s.id + ": no button to wait until it is answered")
 		check(_visible_text(ui, []).is_empty(), s.id + ": nothing is cut off: %s" % [_visible_text(ui, [])])
 	ui.start(6)
 	var game = ui.game
@@ -2091,7 +2101,7 @@ func _run() -> void:
 	ui.act({"type": "travel", "to": "kilnholm"})
 	ui.act({"type": "wait", "watches": 8})
 	var said: Array = ui.find_child("Page", true, false).get_child(0).get_children().filter(func(c): return c is Label).map(func(c): return c.text)
-	check(said.any(func(t): return "pays 800 cr" in t) and not said.any(func(t): return "pays 1000 cr" in t), "the scaled pay is shown: %s" % [said])
+	check(said.any(func(t): return "pays 690 cr" in t) and not said.any(func(t): return "pays 1000 cr" in t or "pays 860 cr" in t), "the scaled pay is shown: %s" % [said])
 
 	ui.start(9)                                   # a click low on a long page does not jump to the top
 	ui.look_at("tab", "Market")

@@ -19,7 +19,7 @@
    "paragraphs": [
     "On the first page, New game starts a new game. (You can type a game number to play the same game again, or leave it blank.) Load 1 to Load 3 are the games you've saved yourself. Continue, and Auto 2 to Auto 5, are the ones the ship saved for you. Music turns the music on and off. Credits says who and what made the game. Settings lets you choose how hard it is, and Guide opens this guide.",
     "While you're playing, there's a row of buttons along the bottom of the screen, with Save 1 to Save 3 and Main menu. The game also saves by itself whenever the ship stops somewhere, and keeps the last five.",
-    "Settings has Easy, Normal and Hard, and a custom row where you can change job pay, running costs, how often things break, your starting cash, and loan interest. These change the money, not the dangers."
+    "Settings has Easy, Normal and Hard, and below them a figure for everything they change: job pay, running costs, how often things break, hunters, the people who attack you, thieves, trouble on trips, lucky breaks, how much work is on offer, your starting cash, and loan interest. You can change most of them in the middle of a game."
    ],
    "picture": "menu",
    "caption": "The first page, with Settings and Guide side by side."
@@ -31,7 +31,7 @@
     "When you're docked, you'll find jobs on the Dock page, under Jobs on offer. Each one tells you what they want and where it's going, about how long it takes and what the fuel costs, how many days you're allowed, how many crates there are, and what it pays. If there's something to lose, a line marked Risk tells you what. Jobs pay more if they're further away, or if you have less time.",
     "Press Take it to accept a job. The Jobs tab keeps track of it, and Show on map shows you where it goes. Try to deliver by the due day. If you're more than a few days late, you lose the job, and whoever offered it will think less of you. Check the Map before you take one. It's better to have no job than one you can't do in time.",
     "You can carry up to three jobs at once, if they're plain deliveries, the crates fit in the hold, and there's an order in which you can deliver them all on time. Two jobs to the same place are the easiest. When you already have a job, the Dock page still shows the others, and tells you if there's a reason you can't take one. If you pick a place on the Map, you'll see the jobs from here that go there. Jobs with a decision, a boarding, a raider or a drone in them have to be done on their own.",
-    "At some docks, Command's liaison has work for you now and then. It's in the same list.",
+    "At some docks, Command's liaison has work for you now and then. It's in the same list. For the work Command cares about most, it pays you as you go.",
     "There's work in the bars and markets too: bounties, plant expeditions, and other things for other careers. If there isn't much on the Dock page, try there.",
     "People remember how you did last time. If you deliver on time, you get a good reputation in that place, and they'll pay a little more for a while. If you let them down, they'll pay a little less.",
     "A job that ends where you're already going, or at a stop on the way, is marked \"In your direction\". This is switched on to begin with, except on Hard, and you can change it in Settings."
@@ -46,7 +46,8 @@
     "The Map tab shows the places in this system, with the lanes between them. Click a place to see how many days away it is, what the trip costs (wages, fuel and docking fees), and any warnings about the route. Press Set course to go there.",
     "To get to a place in another system, you travel by lane. Press Zoom out: all lanes to see every system, and click one to open its map. Where the ship is brings you back. Back to the system map closes the lane chart.",
     "If it's a long way, you may have to do it in several trips. The route shows you each stop. The ship will wait at a stop if something needs you, such as a yard that can mend a fault. Press Carry on to continue.",
-    "While you're travelling, you can wait on the Dock page. If you have a reason to arrive unseen, such as a market that's closed to you, or goods that an inspector would take, there'll be another button on the Map: Run silent to that place."
+    "While you're travelling, you can wait on the Dock page. If you have a reason to arrive unseen, such as a market that's closed to you, or goods that an inspector would take, there'll be another button on the Map: Run silent to that place.",
+    "Things go wrong on long trips. The ship may drop out of warp with a burst line or a dead drive, or because somebody is calling for help. You'll be asked what to do. Doing the job properly always takes time, and it might make a contract late. Taking a risk can save that time, or cost you more of it. A ship with nothing broken aboard stops less often. Now and then something goes right instead."
    ],
    "picture": "map",
    "caption": "The Map with a place chosen: Set course, and the jobs from here that go there."
@@ -69,7 +70,8 @@
     "To borrow, press Borrow beside the lender (or Borrow from Quillon Bank). To repay, go to a place where that lender takes payment, open Money, and press Repay. The button tells you how much you'll have left. You'll only see it if you have the cash and you're in the right place. If you type \"repay Vell\", you get the same button.",
     "Once you have more money than you need, you can put some of it in Quillon Bank. Go to a place with a branch (the Money tab lists them), open Money, and press Put in the bank. Thieves go after captains who carry a lot of cash, and they can't touch what's in the bank. You can only take it out at a branch.",
     "If you're late paying a loan shark, their people come looking for you. The first two times, they'll beat you and take your money. After that, they may kill you. If you have several debts, Put it all into one loan joins them together, for some extra interest. If you pay one shark back and borrow from the other on the same visit, that costs extra too.",
-    "Plant buyers may lend you money as well, and they take it back out of your sales. If Command lends you money to start a career, it's paid back out of what you earn. Both are on the Money page."
+    "Plant buyers may lend you money as well, and they take it back out of your sales. If Command lends you money to start a career, it's paid back out of what you earn. Both are on the Money page.",
+    "If there's still money to spare, the yard at Kilnholm sells better parts, a medical bay, padded vests for your crew and stronger hatches. None of them are necessary, and they aren't worth borrowing for."
    ],
    "picture": "money",
    "caption": "The Money tab: the bank and the loan sharks, with Borrow and Repay."

@@ -280,6 +280,9 @@
         "won": true,
         "type": "shadow"
        }
+      },
+      {
+       "kind": "trace_told"
       }
      ]
     },
@@ -319,6 +322,9 @@
         "won": true,
         "type": "shadow"
        }
+      },
+      {
+       "kind": "trace_told"
       }
      ]
     },

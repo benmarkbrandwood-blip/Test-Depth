@@ -6,6 +6,21 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
+### 0.1.3 (2026-12-28), tag `v0.1.3`
+Save format 37: saves from 0.1.2 load; a 0.1.3 save does not open in 0.1.2. Packs: Linux, Windows, macOS (unsigned).
+- Clearer English through the whole game, with a manner of speaking for each people and character (G59).
+- What every place is like, who runs it, and which jobs go your way, on the map (G60).
+- Piracy: ordered prizes, better scanning and prizes with Haldmark's letter, 12 jobs between systems, three faults put right (G61).
+- Luck and danger by setting (G62): the ship can drop out of warp with a problem to solve, and now and then something goes right; fewer jobs on offer on the harder settings; savings at Quillon Bank; rival crews and sickness at relic digs; a medical bay, padded vests and reinforced hatches at the yard. Eight new pictures and twenty clips.
+- Six new figures on the settings page (hunters, strength of attackers, thieves, trouble, lucky breaks, work on offer); the page scrolls. A title picture at the start and on the start page.
+- Prices changed: wages 95 a day (were 70), jobs pay about 14% less, most warrants pay less, relics and plants pay by setting. Each career has its own danger figure (`rules.json` "career" "edge").
+- Haldmark Command, and later the Moons, pay toward the main story: the brief, each leader's file, the second bay, the laboratory report, each trial and each release (`rules.json` "story_pay", `game/core/funds.gd`).
+- Fixed: once all five Moons were satisfied, warp bombs ended nearly every silent run (none got through in 1,800 tries by a bot), so the last chapter could hardly be finished. Warden's gift now stops hunters waiting twice as long, and three bombs in four.
+- Fixed: in two of the Moons' trials, following somebody to the end did not count if you sold what you learned to Command.
+- The Wait buttons are hidden while a stop in the lanes, a fight or a dig is waiting for an answer.
+- Bots alive at day 120: Easy 79%, Normal 54%, Hard 32%, careers within about 6 points of that (`docs/audit-balance-2026-12-28.md`).
+- Known problems: the report from 0.1.2 of missing Wait buttons after running silent has not been explained. The Windows and macOS packs have not been run by us. The bots do not play the main plot, so its money has not been measured.
+
 ### 0.1.2 (2026-12-28), tag `v0.1.2`
 Save format 36. Packs: Linux, Windows, macOS (unsigned).
 - Trouble aboard while running silent (G56): fires, faults, leaks, drive harmonics, low-morale crew fights; sending someone takes the turn.
