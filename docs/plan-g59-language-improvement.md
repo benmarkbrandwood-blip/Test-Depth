@@ -54,7 +54,7 @@ I read the main story, job, bar, crew and notice texts, and sampled the screens 
 | Speaker | Sound | Sample |
 |---|---|---|
 | Notices | Plain and calm: what happened, what it cost, what to do | "Customs found the elixir. They've taken it and fined you 300 cr." |
-| Job clients | Busy people with a problem | "I need this read before Friday's meeting. Can your ship do it?" |
+| Job clients | Busy people with a problem | "I need this read before tomorrow. Can your ship do it?" |
 | Bar talk and vendors | Chatty, funny, opinionated | "Best noodles on the dock. Ask anyone. Well, ask my mother." |
 | Brandt | Dry, brisk, clear about orders | "Go to the Tollhouse and watch Orrey. Don't get close. Bring me one thing you'd swear to." |
 | The ship | Exact at first; curious, then personal, once awake | "I've checked those records again. They aren't damaged, Captain. They disagree." |
@@ -188,7 +188,7 @@ Stage 2 needs small code changes (a description on each job, the Risk line, the 
 - **Written and read by hand**, a group of lines at a time. The local model is not used: earlier tests found it changed facts (`skill-alternate-wording.md`).
 - **Kept safe:** every number, name and `%s` or `{name}` slot is compared before and after. The full test suite runs at each stage.
 - **Tests to add:** every job that is not plain cargo has its own description; no description says "he" or "she" where the job does not; the Risk line matches the job's real penalties; phrases on a short worn-out list ("told twice", "On a fail") do not return.
-- **Extend the banned-word test to the screens.** It reads only the data files today, so "taken from the quay", a sea word, is still in one bank notice.
+- **Extend the banned-word test to the screens.** It reads only the data files today, so the sea word "quay" is still in four notices about losing the ship.
 - **Length:** no job description over about 45 words. Check long lines on the narrowest screen.
 - **Saved games** should not be affected, since the wording is looked up when shown. To be confirmed in Stage 1.
 
