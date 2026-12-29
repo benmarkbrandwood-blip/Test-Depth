@@ -856,6 +856,198 @@
   "mood/moon-warden": [
    "story_moon-warden"
   ],
+  "night/anand-dance": [
+   "scene_night_anand-dance",
+   "still_night_anand-dance"
+  ],
+  "night/anand-garden": [
+   "still_night_anand-garden",
+   "scene_night_anand-garden"
+  ],
+  "night/anand-scarves": [
+   "scene_night_anand-scarves",
+   "still_night_anand-scarves"
+  ],
+  "night/bakker-garden": [
+   "still_night_bakker-garden",
+   "scene_night_bakker-garden"
+  ],
+  "night/bakker-lantern": [
+   "scene_night_bakker-lantern",
+   "still_night_bakker-lantern"
+  ],
+  "night/bakker-pinball": [
+   "still_night_bakker-pinball",
+   "scene_night_bakker-pinball"
+  ],
+  "night/brun-garden": [
+   "scene_night_brun-garden",
+   "still_night_brun-garden"
+  ],
+  "night/brun-skewers": [
+   "still_night_brun-skewers",
+   "scene_night_brun-skewers"
+  ],
+  "night/brun-wrestle": [
+   "scene_night_brun-wrestle",
+   "still_night_brun-wrestle"
+  ],
+  "night/castell-clocks": [
+   "still_night_castell-clocks",
+   "scene_night_castell-clocks"
+  ],
+  "night/castell-coffee": [
+   "scene_night_castell-coffee",
+   "still_night_castell-coffee"
+  ],
+  "night/castell-roulette": [
+   "still_night_castell-roulette",
+   "scene_night_castell-roulette"
+  ],
+  "night/ferro-coffee": [
+   "scene_night_ferro-coffee",
+   "still_night_ferro-coffee"
+  ],
+  "night/ferro-dominoes": [
+   "still_night_ferro-dominoes",
+   "scene_night_ferro-dominoes"
+  ],
+  "night/ferro-soup": [
+   "scene_night_ferro-soup",
+   "still_night_ferro-soup"
+  ],
+  "night/haro-dice": [
+   "still_night_haro-dice",
+   "scene_night_haro-dice"
+  ],
+  "night/haro-sweets": [
+   "scene_night_haro-sweets",
+   "still_night_haro-sweets"
+  ],
+  "night/haro-vr": [
+   "still_night_haro-vr",
+   "scene_night_haro-vr"
+  ],
+  "night/kovac-cards": [
+   "scene_night_kovac-cards",
+   "still_night_kovac-cards"
+  ],
+  "night/kovac-noodles": [
+   "still_night_kovac-noodles",
+   "scene_night_kovac-noodles"
+  ],
+  "night/kovac-view": [
+   "scene_night_kovac-view",
+   "still_night_kovac-view"
+  ],
+  "night/krol-dumplings": [
+   "still_night_krol-dumplings",
+   "scene_night_krol-dumplings"
+  ],
+  "night/krol-sing": [
+   "scene_night_krol-sing",
+   "still_night_krol-sing"
+  ],
+  "night/krol-vr": [
+   "still_night_krol-vr",
+   "scene_night_krol-vr"
+  ],
+  "night/okoye-dominoes": [
+   "scene_night_okoye-dominoes",
+   "still_night_okoye-dominoes"
+  ],
+  "night/okoye-drink": [
+   "still_night_okoye-drink",
+   "scene_night_okoye-drink"
+  ],
+  "night/okoye-view": [
+   "scene_night_okoye-view",
+   "still_night_okoye-view"
+  ],
+  "night/oyelaran-dance": [
+   "still_night_oyelaran-dance",
+   "scene_night_oyelaran-dance"
+  ],
+  "night/oyelaran-shirt": [
+   "scene_night_oyelaran-shirt",
+   "still_night_oyelaran-shirt"
+  ],
+  "night/oyelaran-vr": [
+   "still_night_oyelaran-vr",
+   "scene_night_oyelaran-vr"
+  ],
+  "night/quist-cheese": [
+   "scene_night_quist-cheese",
+   "still_night_quist-cheese"
+  ],
+  "night/quist-drink": [
+   "still_night_quist-drink",
+   "scene_night_quist-drink"
+  ],
+  "night/quist-garden": [
+   "scene_night_quist-garden",
+   "still_night_quist-garden"
+  ],
+  "night/rauth-hat": [
+   "still_night_rauth-hat",
+   "scene_night_rauth-hat"
+  ],
+  "night/rauth-roulette": [
+   "scene_night_rauth-roulette",
+   "still_night_rauth-roulette"
+  ],
+  "night/rauth-vr": [
+   "still_night_rauth-vr",
+   "scene_night_rauth-vr"
+  ],
+  "night/rennick-coffee": [
+   "scene_night_rennick-coffee",
+   "still_night_rennick-coffee"
+  ],
+  "night/rennick-kitten": [
+   "still_night_rennick-kitten",
+   "scene_night_rennick-kitten"
+  ],
+  "night/rennick-match": [
+   "scene_night_rennick-match",
+   "still_night_rennick-match"
+  ],
+  "night/sato-pinball": [
+   "still_night_sato-pinball",
+   "scene_night_sato-pinball"
+  ],
+  "night/sato-tea": [
+   "scene_night_sato-tea",
+   "still_night_sato-tea"
+  ],
+  "night/sato-view": [
+   "still_night_sato-view",
+   "scene_night_sato-view"
+  ],
+  "night/teller-coffee": [
+   "scene_night_teller-coffee",
+   "still_night_teller-coffee"
+  ],
+  "night/teller-match": [
+   "still_night_teller-match",
+   "scene_night_teller-match"
+  ],
+  "night/teller-parts": [
+   "scene_night_teller-parts",
+   "still_night_teller-parts"
+  ],
+  "night/varga-cards": [
+   "still_night_varga-cards",
+   "scene_night_varga-cards"
+  ],
+  "night/varga-plant": [
+   "scene_night_varga-plant",
+   "still_night_varga-plant"
+  ],
+  "night/varga-view": [
+   "still_night_varga-view",
+   "scene_night_varga-view"
+  ],
   "places/bar-cafe": [
    "loop_bar-cafe",
    "still_places_bar-cafe"

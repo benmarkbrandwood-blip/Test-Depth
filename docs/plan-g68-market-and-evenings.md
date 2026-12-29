@@ -1,7 +1,7 @@
 # G68: a market you can read, the places in each system, and more kinds of evening
 
 **Librarian type:** plan
-**Status:** the code is built 2026-12-30; the pictures and clips are being made
+**Status:** built 2026-12-30, with the pictures and clips of all 48 evenings; released in 0.1.7
 
 ## What was asked (operator, 2026-12-30)
 

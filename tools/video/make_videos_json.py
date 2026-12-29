@@ -72,6 +72,9 @@ add("places/dock", "passage_berth", True)
 after = sorted(n[12:] for n in names if n.startswith("scene_after_"))      # Part 2: the model's clip and the push-in take turns, half of the pictures starting with each
 for i, n in enumerate(after):
     add("after/" + n, "scene_after_" + n, i % 2 == 0)
+night = sorted(n[12:] for n in names if n.startswith("scene_night_"))      # the crew's evenings: the same
+for i, n in enumerate(night):
+    add("night/" + n, "scene_night_" + n, i % 2 == 0)
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:
     add("mood/moon-" + moon, "story_moon-" + moon, True)
 m = {k: v for k, v in m.items() if os.path.exists(os.path.join(ROOT, "game/art/pic", k.split("@")[0] + ".webp"))}   # only pictures the game has
