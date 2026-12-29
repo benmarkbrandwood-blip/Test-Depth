@@ -56,9 +56,16 @@ Look at every picture at full size, beside the person's own portrait in `images/
 | Kovac, Haro looking like themselves | hair and clothes alone ("tousled black hair"): the face came out as somebody else's | where the face is from, and its features: "handsome Croatian man, tanned, strong jaw", "young Spanish woman with olive skin" |
 | Teller's grease smudge | "a small grease smudge on one cheek": drawn as a bruise or a cut | leave it out: "a clean unmarked face" |
 | No writing on lanterns | "paper lanterns", "lantern-lit night market": Chinese lettering, whatever else is said | "an evening street market with strings of bare light bulbs" |
-| No numerals on a roulette wheel | "no numbers" | "pockets are plain blank red and black" |
+| No numerals on a roulette wheel | "no numbers" | nothing in the words does, not even "spinning so fast that it is a blur". Put the wheel at the bottom edge and crop it out: Castell's was cropped to the top right 72% |
 | Somebody watching a boxing match | "at a boxing match, both arms up", "two gloved boxers": the gloves go on the person watching | the person "in the stands, bare fists in the air", the ring small and far below |
-| The backs of playing cards | "a fan of playing cards seen from their backs": half fronts, half backs | cards "held close to the chest so that we see only the backs" |
+| The backs of playing cards | "a fan of playing cards seen from their backs": half fronts, half backs | "both hands folded over a few cards lying face down on the table, plain solid dark blue cards" |
+| Rennick's face | "a broken nose": a dark mark under the nose, like dirt | "a wide flat nose" |
+| Brun's face | "a pale scar through one eyebrow": a bleeding cut | "a clean unmarked face", and "very short boyish iron-red hair", or it grows to the chin |
+| Ferro's face | "a stocky grey-haired man": from another continent in one picture of three | "a stocky grey-haired European man". Say where every face is from |
+| Giving an order to charge | "one arm raised": **it came out as a raised-arm salute. Never ask for one straight arm raised** | give the hands something to hold: "both hands holding reins" |
+| A paper bag or cone of popcorn | printed with lettering | "a big plain white paper bag" |
+| A market stall | price tags with scribble on them, whatever is said | look for them, and crop (Varga's lemon tree lost its left quarter) |
+| Fruit on a little tree | "a small potted lemon tree": no lemons | the number and the colour: "with five bright yellow lemons" |
 | A game booth without a headset | | say what is there, not only what isn't: "face bare and clearly seen" |
 
 In general: this model pays little heed to "no ...". Describe the thing you do want in the place where the unwanted one would go. Anything named in the prompt may turn up on or in the hands of the main person.

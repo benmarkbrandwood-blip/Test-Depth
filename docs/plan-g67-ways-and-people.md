@@ -1,7 +1,7 @@
 # G67: jobs from here to there, the ship on the map, people on the console, and a night out
 
 **Librarian type:** plan
-**Status:** built 2026-12-29; 30 of the 32 night-out pictures are still to be drawn
+**Status:** built 2026-12-29; the night-out pictures were finished on 2026-12-30 (G68)
 
 ## What was asked (operator, 2026-12-29)
 
