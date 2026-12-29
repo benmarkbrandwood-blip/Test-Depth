@@ -1,5 +1,6 @@
 #!/bin/bash
 # Pulls full-size itch.io screenshots out of the captured films (tools/promo/capture.sh first). Output: dist/promo/screenshots/NN-name.png
+# (These were the 1280x720 pictures up to 0.1.6; the page now uses tools/promo/itch_shots.sh.)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 C="$ROOT/dist/promo/cap"; O="$ROOT/dist/promo/screenshots"; mkdir -p "$O"
 shot() { ffmpeg -y -loglevel error -ss "$3" -i "$C/$2.avi" -frames:v 1 "$O/$1-$2.png"; }
