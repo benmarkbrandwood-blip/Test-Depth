@@ -1,0 +1,47 @@
+{
+ "title": "A NIGHT ON THE TOWN",
+ "opens": [
+  "You pay, and for one night nobody has to be anywhere.",
+  "The ship can look after itself until morning. You all go out together, and nobody stays together for long.",
+  "You tell them to be back by breakfast. Most of them take that as a challenge.",
+  "It isn't much of a town, but it's got lights on, and nobody in it is trying to kill you."
+ ],
+ "quiet_opens": [
+  "There's not much of a town here, but there's a lane with stalls in it, and somebody's put the lanterns up.",
+  "It's a quiet sort of place, and it turns out that a quiet evening is what everybody wanted."
+ ],
+ "outings": [
+  {"who": "rauth", "what": "roulette", "quiet": 0, "text": "Rauth puts one small coin on red, purely to understand how the thing works. Red comes up. Rauth stays another two hours, to be certain."},
+  {"who": "rauth", "what": "hat", "quiet": 1, "text": "Rauth tries on eleven hats, and buys the first one. It suits its owner very well, and nobody's allowed to say so."},
+  {"who": "teller", "what": "match", "quiet": 0, "text": "There's a boxing match on. Teller doesn't know either of them, picks the small one, and has no voice left by the third round."},
+  {"who": "teller", "what": "parts", "quiet": 1, "text": "Everybody else buys sweets. Teller buys a cogwheel, and spends the rest of the evening telling people what it's from."},
+  {"who": "kovac", "what": "cards", "quiet": 0, "text": "Kovac sits down to play cards with three strangers, loses politely for an hour, and then stops losing. They all shake hands at the end."},
+  {"who": "kovac", "what": "noodles", "quiet": 1, "text": "Kovac has found the best noodles in the system, and says so to everyone who walks past, until the stall runs out of stools."},
+  {"who": "okoye", "what": "drink", "quiet": 0, "text": "You've never heard Okoye laugh like that. Nobody can remember afterwards what the joke was, but the whole bar was laughing by the end."},
+  {"who": "okoye", "what": "dominoes", "quiet": 1, "text": "An old man at a pavement table needs somebody to play dominoes with. Okoye loses four games in a row, and arranges to come back for a fifth."},
+  {"who": "haro", "what": "dice", "quiet": 0, "text": "Haro has never thrown dice before, and asks to see the rules in writing. Then Haro wins, and you hear the shout from across the street."},
+  {"who": "haro", "what": "sweets", "quiet": 1, "text": "Haro buys one of every sweet on the stall, in the interests of fairness, and has eaten half of them before you get back to the ship."},
+  {"who": "krol", "what": "sing", "quiet": 0, "text": "Krol knows all the verses, including the ones that people don't sing any more. By midnight the whole bar's joining in."},
+  {"who": "krol", "what": "dumplings", "quiet": 1, "text": "\"Don't talk to me,\" says Krol, with a dumpling. \"I'm busy.\" You leave them to it."},
+  {"who": "bakker", "what": "pinball", "quiet": 0, "text": "Bakker puts a coin in a pinball machine, and is still playing on the same coin an hour and a half later. There's a small crowd."},
+  {"who": "bakker", "what": "lantern", "quiet": 1, "text": "Bakker has won a paper lantern the size of a barrel, and carries it all the way home. It won't go through the lock. You hang it in the dock."},
+  {"who": "castell", "what": "roulette", "quiet": 0, "text": "Castell explains to the whole table why nobody can beat a roulette wheel, and beats it, twice, and looks a little annoyed."},
+  {"who": "castell", "what": "clocks", "quiet": 1, "text": "Castell picks up a clockwork bird to see what's wrong with it. Nothing is. It sings, and Castell winds it up again, and then once more."},
+  {"who": "anand", "what": "dance", "quiet": 0, "text": "Anand dances every dance, with everyone who asks and several people who hadn't thought of it. You're asked to hold the jacket."},
+  {"who": "anand", "what": "scarves", "quiet": 1, "text": "Anand spends an hour getting the price of a yellow scarf down by a third, and then pays the full price, because it was such a good argument."},
+  {"who": "varga", "what": "cards", "quiet": 0, "text": "Varga plays cards the way that Varga flies: slowly, and by the chart. It takes the others until midnight to notice who's got all the chips."},
+  {"who": "varga", "what": "plant", "quiet": 1, "text": "Varga comes back with a lemon tree. It's about as tall as a boot. It has been given a name, but you'll have to ask nicely."},
+  {"who": "brun", "what": "wrestle", "quiet": 0, "text": "Somebody at the bar says that nobody's beaten them at arm-wrestling in six years. Brun takes off the coat, folds it, and sits down."},
+  {"who": "brun", "what": "skewers", "quiet": 1, "text": "Brun has a skewer in each hand and is trying to decide which is better. It's going to need another two, to be fair to them both."},
+  {"who": "rennick", "what": "match", "quiet": 0, "text": "Rennick watches the boxing from the front row, wincing at every punch, and has to be bought more popcorn."},
+  {"who": "rennick", "what": "kitten", "quiet": 1, "text": "Rennick's found a kitten. Rennick isn't keeping the kitten. It takes most of the evening to find where it lives, and nobody's in any hurry."},
+  {"who": "ferro", "what": "dominoes", "quiet": 0, "text": "Ferro plays dominoes as though the table had done something wrong. You can hear every tile from the street, and the laughing after it."},
+  {"who": "ferro", "what": "soup", "quiet": 1, "text": "Ferro orders a bowl of soup, sits down with it, and says that this is exactly what a night out ought to be."},
+  {"who": "oyelaran", "what": "dance", "quiet": 0, "text": "Oyelaran can't dance, and doesn't mind at all. After an hour there's a whole row of people doing it the same way."},
+  {"who": "oyelaran", "what": "shirt", "quiet": 1, "text": "Oyelaran has bought a shirt. You'll be able to see it from orbit. Oyelaran would like to know if it comes in any other colours."},
+  {"who": "quist", "what": "drink", "quiet": 0, "text": "Quist is buying. Nobody's ever seen that before, so everyone comes over to look, and they all get one too."},
+  {"who": "quist", "what": "cheese", "quiet": 1, "text": "Quist tries nine cheeses and gives an opinion of each. The stallholder starts writing it down."},
+  {"who": "sato", "what": "pinball", "quiet": 0, "text": "Sato plays pinball without a word, and without once looking round. When the bell goes there's a very small smile, and that's all you'll get."},
+  {"who": "sato", "what": "tea", "quiet": 1, "text": "Sato finds a tea stall with two stools, and sits on one of them for an hour. When you take the other, Sato pours you a cup."}
+ ]
+}

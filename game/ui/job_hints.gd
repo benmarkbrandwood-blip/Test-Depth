@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Places = preload("res://core/places.gd")
+const Routes = preload("res://core/routes.gd")
 const SETTINGS := "user://settings.cfg"
 const MODES := ["auto", "on", "off"]
 const PAST := 2          # days on from the route's last stop that still count as "just past"
@@ -71,9 +72,33 @@ static func direction(game, to_port: String, targets: Array) -> String:
 			return "In your direction: at %s, %s." % [name, t.label]
 	var ahead: Array = targets.filter(func(t): return to_port in t.path.slice(0, -1))
 	if ahead.is_empty():
-		return ""
+		return _through(game, to_port, targets)
 	var names: Array = []
 	for t in ahead:
 		if not data.ports[t.port].name in names:
 			names.append(data.ports[t.port].name)
 	return "In your direction: %s is on the way to %s." % [name, Places.listed(names)]
+
+
+# The other way about: the job goes further, and the way there passes a place the Captain has business at.
+static func _through(game, to_port: String, targets: Array) -> String:
+	if targets.is_empty():
+		return ""
+	var path: Array = targets[0].ways.get(to_port, []) if targets[0].has("ways") else Routes.plan(game, to_port)
+	for stop in path.slice(0, -1):
+		for t in targets:
+			if t.port == stop:
+				return "In your direction: the way to %s goes through %s, where %s." % [game.data.ports[to_port].name, game.data.ports[stop].name, t.label]
+	return ""
+
+
+# Work that could lead to any of several places (somebody in hiding, a ship to follow): a line for each that lies the Captain's way.
+static func any_of(game, places: Array, route: Array, targets: Array) -> Array:
+	var out: Array = []
+	for p in places:
+		var line: String = hint(game, route, p)
+		if line == "":
+			line = direction(game, p, targets)
+		if line != "" and not line in out:
+			out.append(line)
+	return out

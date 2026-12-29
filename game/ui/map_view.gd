@@ -106,6 +106,25 @@ static func counted(n: int) -> String:
 	return "1 job" if n == 1 else "%d jobs" % n
 
 
+# On a map the jobs stand beside the place they go to, so they say where they start.
+static func counted_from(game, n: int) -> String:
+	return "%s from %s" % [counted(n), game.data.ports[game.port].name]
+
+
+# The leg in hand, if it crosses from one system to another: {from, to, share of the way gone}. {} otherwise.
+static func lane_leg(game) -> Dictionary:
+	var v: Dictionary = game.voyage
+	if v.is_empty() or not game.data.ports.has(v.get("from", "")) or v.to == game.port or game.data.system_of(v.from) == game.data.system_of(v.to):
+		return {}
+	return {"from": v.from, "to": v.to, "share": clampf(float(game.watch - v.left) / float(v.arrive - v.left), 0.0, 1.0)}
+
+
+# The ship: a white arrowhead, pointing the way it is going.
+static func arrowhead(on: CanvasItem, at: Vector2, way := Vector2.UP, colour := Color.WHITE, big := 1.0) -> void:
+	var side := way.orthogonal() * 8.0 * big
+	on.draw_colored_polygon(PackedVector2Array([at + way * 11.0 * big, at - way * 8.0 * big + side, at - way * 8.0 * big - side]), colour)
+
+
 func marks() -> Array:
 	var mine := system()
 	var out: Array = []
@@ -113,13 +132,13 @@ func marks() -> Array:
 	var beyond := {}
 	for p in on_offer:
 		if data.system_of(p) == mine:
-			out.append({"port": p, "text": counted(on_offer[p]), "colour": OFFER})
+			out.append({"port": p, "text": counted_from(game, on_offer[p]), "colour": OFFER})
 		elif mine == own_system() and game.lanes_open():
 			var way: String = next_system(data, mine, data.system_of(p))
 			for head in data.systems[mine].ports.filter(func(q): return data.lanes_from(q).any(func(l): return data.system_of(l.far) == way)).slice(0, 1):
 				beyond[head] = beyond.get(head, 0) + on_offer[p]
 	for head in beyond:
-		out.append({"port": head, "text": counted(beyond[head]) + " over the lane", "colour": OFFER})
+		out.append({"port": head, "text": counted_from(game, beyond[head]) + ", over the lane", "colour": OFFER})
 	for m in wanted(game):
 		if data.system_of(m.port) != mine:       # elsewhere: flag the lane head that leads that way
 			var step: String = next_system(data, mine, data.system_of(m.port))
@@ -130,7 +149,23 @@ func marks() -> Array:
 			m.port = heads[0]
 			m.text += " over the lane"
 		out.append(m)
-	return out
+	var merged: Array = []           # the same thing twice at one place is told once, with how many
+	for m in out:
+		var same: Array = merged.filter(func(x): return x.port == m.port and x.text == m.text)
+		if same.is_empty():
+			merged.append(m.merged({"times": 1}))
+		else:
+			same[0].times += 1
+	for m in merged:
+		if m.times > 1:
+			m.text += " (%d)" % m.times
+	return merged
+
+
+# Marks stand to the right of a place, unless a lane runs off that way and none to the left.
+func marks_left(port: String) -> bool:
+	var ways: Array = stubs().filter(func(s): return s.head == port).map(func(s): return (s.at - data.spots[port]).normalized().x)
+	return ways.any(func(x): return x > 0.9) and not ways.any(func(x): return x < -0.7) and data.spots[port].x > 170.0
 
 
 # The system the ship is in, or left from if it is on a lane.
@@ -180,6 +215,32 @@ func stubs() -> Array:
 	return out
 
 
+# On another system's map, the lane that leads to the ship: {at, way, text}. {} if there is none, or the lanes are not shown.
+func ship_beyond() -> Dictionary:
+	if system() == own_system():
+		return {}
+	var leg := lane_leg(game)
+	for stub in stubs():
+		if not leg.is_empty() and stub.head == leg.to and stub.far == leg.from:       # coming in along it now
+			var goal: Vector2 = data.spots[stub.head]
+			return {"at": stub.at.lerp(goal, leg.share * 0.75), "way": (goal - stub.at).normalized(), "text": "your ship"}
+	var step: String = next_system(data, system(), own_system())
+	for stub in stubs():
+		if data.system_of(stub.far) == step:
+			return {"at": stub.at, "way": (stub.at - data.spots[stub.head]).normalized(), "stub": stub.far}
+	return {}
+
+
+# Which way it is heading, for the arrowhead; up when it is docked.
+func ship_way() -> Vector2:
+	var voyage: Dictionary = game.voyage
+	if voyage.is_empty() or not voyage.has("from") or (voyage.to == game.port and voyage.from != "wreck"):
+		return Vector2.UP
+	var start: Vector2 = data.wreck if voyage.from == "wreck" else data.spots[voyage.from]
+	var goal: Vector2 = data.spots[voyage.to] if data.system_of(voyage.to) == system() else stub_at(voyage.from, voyage.to)
+	return (goal - start).normalized() if goal != start else Vector2.UP
+
+
 # Where the ship is drawn: along the way, by the share of the journey gone.
 func ship_at() -> Vector2:
 	var voyage: Dictionary = game.voyage
@@ -202,14 +263,17 @@ func _draw() -> void:
 			draw_line(data.spots[at], data.spots[p], Color(0.3, 0.35, 0.45), 1.5)
 			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
+	var beyond := ship_beyond()
 	for stub in stubs():      # a lane: a line off the edge of the map to the far end
-		var tint := Color(0.55, 0.45, 0.8)
+		var back_way: bool = beyond.get("stub", "") == stub.far
+		var tint := Color.WHITE if back_way else Color(0.62, 0.53, 0.88)
 		draw_dashed_line(data.spots[stub.head], stub.at, tint, 2.0, 6.0)
-		draw_circle(stub.at, 8.0, Color.DEEP_SKY_BLUE if stub.far == chosen else tint)
+		if not back_way:                  # the arrowhead goes there
+			draw_circle(stub.at, 8.0, Color.DEEP_SKY_BLUE if stub.far == chosen else tint)
 		var above: bool = stub.at.y < data.spots[stub.head].y      # the words go on the far side of the dot from the head
 		var at: Vector2 = Vector2(clampf(stub.at.x - 75.0, 4.0, 466.0), clampf(stub.at.y + (-28.0 if above else 24.0), 14.0, 396.0))
-		draw_string(font, at, "lane to %s" % data.systems[data.system_of(stub.far)].name, HORIZONTAL_ALIGNMENT_CENTER, 150, 13, tint)
-		draw_string(font, at + Vector2(0, 16), "%s, %d d" % [data.ports[stub.far].name, stub.days], HORIZONTAL_ALIGNMENT_CENTER, 150, 13, tint)
+		draw_string(font, at, ("to your ship: %s" if back_way else "lane to %s") % data.systems[data.system_of(stub.far)].name, HORIZONTAL_ALIGNMENT_CENTER, 150, 11, tint)
+		draw_string(font, at + Vector2(0, 14), "%s, %d d" % [data.ports[stub.far].name, stub.days], HORIZONTAL_ALIGNMENT_CENTER, 150, 11, tint)
 	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
 		if not (pair[0] in here and pair[1] in here):
 			continue
@@ -223,17 +287,25 @@ func _draw() -> void:
 	var stacked := {}
 	for p in here:
 		draw_circle(data.spots[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
-		draw_string(font, data.spots[p] + Vector2(-36, 34), data.ports[p].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15)
+		draw_string(font, data.spots[p] + Vector2(-60, 28), data.ports[p].name, HORIZONTAL_ALIGNMENT_CENTER, 120, 11)
 	for mark in marks():
 		var row: int = stacked.get(mark.port, 0)
 		stacked[mark.port] = row + 1
 		var spot: Vector2 = data.spots[mark.port] + Vector2(22, -12 + row * 16)
+		if marks_left(mark.port):
+			spot = data.spots[mark.port] + Vector2(-22, -12 + row * 16)
+			draw_circle(spot, 5.0, mark.colour)
+			draw_string(font, spot + Vector2(-209, 5), mark.text, HORIZONTAL_ALIGNMENT_RIGHT, 200, 12, mark.colour)
+			continue
 		draw_circle(spot, 5.0, mark.colour)
-		draw_string(font, spot + Vector2(9, 5), mark.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, mark.colour)
+		draw_string(font, spot + Vector2(9, 5), mark.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, mark.colour)
 	if system() != own_system():
+		if not beyond.is_empty():
+			arrowhead(self, beyond.at, beyond.way)
+			if beyond.has("text"):
+				draw_string(font, beyond.at + Vector2(12, 4), beyond.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12)
 		return
-	var ship := ship_at()
-	draw_colored_polygon(PackedVector2Array([ship + Vector2(0, -11), ship + Vector2(9, 8), ship + Vector2(-9, 8)]), Color.WHITE)
+	arrowhead(self, ship_at(), ship_way())
 
 
 func _gui_input(event: InputEvent) -> void:

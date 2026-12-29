@@ -43,7 +43,7 @@
    "id": "map",
    "title": "Reading the map",
    "paragraphs": [
-    "The Map tab shows the places in this system, with the lanes between them. Click a place to see how many days away it is, what the trip costs (wages, fuel and docking fees), and any warnings about the route. Press Set course to go there.",
+    "The Map tab shows the places in this system, with the lanes between them. Click a place to see how many days away it is, what the trip costs (wages, fuel and docking fees), and any warnings about the route. Press Set course to go there. Under that are the jobs from where you are to that place. If you came from a job, Back to the job takes you back to it.",
     "To get to a place in another system, you travel by lane. Press Zoom out: all lanes to see every system, and click one to open its map. Where the ship is brings you back. Back to the system map closes the lane chart.",
     "If it's a long way, you may have to do it in several trips. The route shows you each stop. The ship will wait at a stop if something needs you, such as a yard that can mend a fault. Press Carry on to continue.",
     "While you're travelling, you can wait on the Dock page. If you have a reason to arrive unseen, such as a market that's closed to you, or goods that an inspector would take, there'll be another button on the Map: Run silent to that place.",

@@ -104,6 +104,9 @@ func _init() -> void:
 		test_console_without_model()
 		test_job_rules()
 		test_two_jobs()
+		test_people()
+		test_ways()
+		test_night_out()
 		test_risk_and_choice_pay()
 		test_market()
 		test_sharks()
@@ -6554,3 +6557,156 @@ func test_random_chance() -> void:
 	test_random_games(150, 9000)
 	data.chances.on = 0
 	data.rules.job_board.on = 0
+
+
+# The ship on people met or heard of (docs/plan-g67-ways-and-people.md).
+func test_people() -> void:
+	var People = load("res://core/people.gd")
+	for p in data.places.places:
+		var told: Dictionary = data.places.places[p]
+		check(not told.has("who") or told.ruler.contains(told.who), "%s: the name is in the line about who runs it" % p)
+	var game = fresh(7)
+	var roll: String = ShipVoice.written(game, "Who do we know?")
+	check(["Mara Teller", "Ilya Kovac", "Mother Vell", "Ilse Marrant"].all(func(n): return roll.contains(n)), "the crew, the lenders and whoever runs this place: %s" % roll)
+	check(["Brandt", "Orrey", "Hollow", "Finch"].all(func(n): return not roll.contains(n)), "and nobody not yet heard of")
+	for said in ["who is Teller?", "tell me about Mara", "Mara Teller", "what do you know about teller"]:
+		check(ShipVoice.written(game, said).begins_with("Mara Teller, your Chief Engineer."), "%s: who that is" % said)
+	for said in ["where was Kovac on day two", "who was with Kovac", "who saw Kovac"]:
+		check(ShipVoice.written(game, said) == ShipVoice._text(game, "crew"), "%s: movements are still for the Ship page" % said)
+	check(ShipVoice.written(game, "is Kovac the spy?") == ShipVoice._text(game, "spy"), "suspicion comes before names")
+	check(ShipVoice.written(game, "who is Pry") == ShipVoice.written(game, "who is Zorblatt") and ShipVoice.written(game, "who is Osbert Lyle") == ShipVoice.NOBODY, "somebody not heard of is told as nobody at all")
+	check(ShipVoice.written(game, "who is Kaspar Brandt") == ShipVoice.NOBODY, "a wanted name isn't let slip")
+	# The spy makes no difference to anything the ship says of the crew.
+	var said := {}
+	for person in data.crew:
+		game.case.spy = person
+		said[JSON.stringify(People.known(game))] = 1
+	check(said.size() == 1, "nothing the ship says of anybody depends on who the spy is")
+	game.chapter = _closed()
+	check(ShipVoice.written(game, "who is Brandt").begins_with("Orla Brandt") and ShipVoice.written(game, "who is Kaspar Brandt") == ShipVoice.NOBODY, "one Brandt is not the other")
+	check(ShipVoice.written(game, "tell me about Tether").contains(data.places.places.tether.world), "a place is not a misspelt person")
+	game.dossier = {"brief": "", "seen": [{"leader": "orrey", "way": "talk", "day": 30}]}
+	var orrey: String = ShipVoice.written(game, "what do we know about Orrey?")
+	check(orrey.contains(data.dossier.facts.orrey.talk) and not orrey.contains(data.dossier.facts.orrey.seen), "a leader: what has been found out, and not what hasn't")
+	check(ShipVoice.written(game, "who is Envoy Pry").begins_with("Envoy Pry, at Envoy") and ShipVoice.written(game, "tell me about Envoy").contains(data.places.places.envoy.world), "Envoy Pry is a person and Envoy a city")
+	var w: Dictionary = data.bounty.warrants[0]
+	game.warrant = {"id": w.id, "day": game.day(), "start": 0, "seen_a": 1, "seen_b": 2}
+	var wanted: String = ShipVoice.written(game, "who is %s" % w.name)
+	check(wanted.contains(data.ports[w.hides[1]].name) and wanted.contains(data.ports[w.hides[2]].name) and not wanted.contains("at %s." % data.ports[w.hides[0]].name), "a wanted person: where they were heard of, not where they are: %s" % wanted)
+	# Part 2: nothing it says depends on who is behind it.
+	var after = load("res://core/part_two.gd").build(data, 7)
+	check(not ShipVoice.written(after, "who do we know").contains("Finch"), "the Fund's people aren't there before they've been met")
+	after.matters.after.list[0].know = {"yard": after.day()}
+	check(ShipVoice.written(after, "who is Finch").contains("Mending Fund") and not JSON.stringify(People.known(after)).contains("Osbert Lyle"), "then they are, but not the people of work still to come")
+	var before := JSON.stringify(People.known(after))
+	var truth: Dictionary = after.matters.after.case
+	truth.order.reverse()
+	truth.payer = "brock"
+	truth.squeezer = "finch"
+	for id in truth.roles:
+		truth.roles[id] = "willing" if truth.roles[id] == "squeezed" else "squeezed"
+	check(JSON.stringify(People.known(after)) == before, "and the ship gives nothing away about who did it")
+	var gone = fresh(7)
+	gone.chapter = _closed()
+	gone.dead = ["teller"]
+	gone.gone = ["teller"]
+	gone.hired = {"teller": "bakker"}
+	check(ShipVoice.written(gone, "who is Teller").contains("isn't aboard any more. Killed") and ShipVoice.written(gone, "who is Bakker").contains("your Chief Engineer now"), "those who have gone, and those who came after")
+
+
+# Which work lies the Captain's way, and where the ship is drawn.
+func test_ways() -> void:
+	var Hints = load("res://ui/job_hints.gd")
+	var MapView = load("res://ui/map_view.gd")
+	var LaneView = load("res://ui/lane_view.gd")
+	var Routes = load("res://core/routes.gd")
+	Hints._loaded = true
+	Hints.mode = "on"
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "haven"
+	var far := "citadel"
+	var path: Array = Routes.plan(game, far)
+	var target: Array = [{"port": far, "label": "you have a delivery to make", "path": path}]
+	check(Hints.direction(game, path[0], target).contains("on the way to Citadel"), "a stop on the way to work in hand")
+	for start in ["haven", "citadel", "hush"]:
+		game.port = start
+		var ways: Dictionary = Routes.ways(game)
+		check(data.ports.keys().all(func(p): return ways.get(p, []) == Routes.plan(game, p)), "from %s, every way at once is the same as each by itself" % start)
+	game.port = "haven"
+	var near: Array = [{"port": path[0], "label": "you have a delivery to make", "path": [path[0]]}]
+	check(Hints.direction(game, far, near).contains("goes through %s" % data.ports[path[0]].name), "and work that goes further, past it")
+	check(Hints.direction(game, "greenreach", target) == "", "but not a place the other way")
+	check(Hints.any_of(game, ["greenreach", path[0], far], [], target).size() == 2, "of several places, a line for each that's on the way")
+	check(Hints.any_of(game, [path[0]], [path[0], far], target) == [Hints.hint(game, [path[0], far], path[0])], "a route being followed comes first")
+	Hints.mode = "off"
+	check(Hints.any_of(game, [far], [far], target).is_empty(), "and nothing when the hints are off")
+	Hints.mode = "auto"
+	for id in ["j01"]:
+		check(Words.from_to(data, id) == "From %s to %s" % [data.ports[data.jobs[id].from_port].name, data.ports[data.jobs[id].to_port].name], "a job says where it starts and ends")
+	var chart = LaneView.new()
+	chart.data = data
+	chart.game = game
+	chart.picked_port = far
+	check(chart.way()[0] == "grenzstern" and chart.way()[-1] == data.system_of(far) and chart.way().size() == 3, "the way from the ship to the job: %s" % [chart.way()])
+	check(chart.ship_at()[0].distance_to(chart.spot("grenzstern")) < 30.0, "docked: the ship is beside its system")
+	var view = MapView.new()
+	view.data = data
+	view.game = game
+	for id in data.systems:
+		view.shown = id
+		check(view.ship_beyond().is_empty() == (id == "grenzstern"), "%s: an arrow to the ship on every map but its own" % id)
+	view.shown = "vossens_gap"
+	var head: String = path[0] if data.system_of(path[0]) != "vossens_gap" else "haven"
+	var first: Dictionary = data.lanes_from(head).filter(func(l): return data.system_of(l.far) == "vossens_gap")[0]
+	game.port = head
+	game.voyage = {"from": head, "to": first.far, "left": game.watch, "arrive": game.watch + 12}
+	game.watch += 6
+	check(MapView.lane_leg(game).share == 0.5, "half of the way along a lane")
+	var a: Vector2 = chart.spot("grenzstern")
+	var b: Vector2 = chart.spot("vossens_gap")
+	check(chart.ship_at()[0].distance_to(a.lerp(b, 0.5)) < 1.0 and chart.ship_at()[1].is_equal_approx((b - a).normalized()), "the ship is on the lane, pointing the way it's going")
+	check(view.ship_beyond().text == "your ship", "and on the map of where it's coming in")
+	game.voyage = {"from": "haven", "to": "rafe", "left": game.watch, "arrive": game.watch + 4}
+	check(MapView.lane_leg(game).is_empty(), "a trip within a system crosses no lane")
+	game.voyage = {"from": "wreck", "to": "haven", "left": 0, "arrive": 4}
+	game.port = "haven"
+	view.shown = ""
+	check(MapView.lane_leg(game).is_empty() and chart.way().size() == 3 and view.ship_way() != Vector2.ZERO, "nor does the escape from the wreck")
+	view.free()
+	chart.free()
+
+
+# The card for a night on the town: people who are aboard, one or two, and the game isn't touched.
+func test_night_out() -> void:
+	var Pages = load("res://ui/pages.gd")
+	var all: Array = data.crew.keys() + data.bar.mercs.map(func(m): return m.id)
+	for post in data.replacements:
+		all += data.replacements[post].candidates.map(func(c): return c.id)
+	for who in all:
+		for quiet in [0, 1]:
+			check(data.night.outings.any(func(o): return o.who == who and o.quiet == quiet), "%s has an evening out (%s)" % [who, "quiet" if quiet else "lively"])
+		check(ResourceLoader.exists("res://art/pic/face/%s.webp" % who), "and a face: %s" % who)
+	for what in Pages.EVENINGS.values() + ["night"]:
+		check(ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % what), "a bar to have it in: %s" % what)
+	var game = fresh(7)
+	game.hired = {"teller": "bakker"}
+	game.gone = ["teller"]
+	var seen := {}
+	var sizes := {}
+	for d in 60:
+		game.watch = d * 4
+		var state: Dictionary = game.rng.states.duplicate()
+		var out: Array = Pages.night_out(game)
+		sizes[out.size()] = 1
+		check(game.rng.states == state and out == Pages.night_out(game), "the same evening each time it's asked for, and no dice")
+		check(out.size() == 1 or out[0].who != out[1].who, "never the same person twice")
+		for o in out:
+			seen[o.who] = 1
+	check(sizes.keys().all(func(n): return n in [1, 2]) and sizes.size() == 2, "one or two of them")
+	check(seen.has("bakker") and seen.has("rauth") and not seen.has("teller") and not seen.has("haro"), "whoever's aboard now, and nobody who isn't: %s" % [seen.keys()])
+	game.port = data.ports.keys().filter(func(p): return data.ports[p].kind in data.bar.venue_of and data.bar.venue_of[data.ports[p].kind] != "cafe")[0]
+	for d in 20:
+		game.watch = d * 4
+		check(Pages.night_out(game).all(func(o): return o.quiet == 1), "no casino at %s" % game.port)
+

@@ -114,6 +114,13 @@ static func job(data, id: String, period := 0) -> String:
 	return pick.replace("{from}", port(data, entry.from_port)).replace("{to}", port(data, entry.to_port))
 
 
+# Where a job starts and ends: its name does not always say both.
+static func from_to(data, id: String) -> String:
+	var entry: Dictionary = data.jobs[id]
+	var there: String = data.system_of(entry.to_port)
+	return "From %s to %s%s" % [port(data, entry.from_port), port(data, entry.to_port), "" if there == data.system_of(entry.from_port) else " (in %s)" % data.systems[there].name]
+
+
 # The same, for a job the Captain is looking at today, or has in hand since the day it was taken.
 static func job_name(game, id: String) -> String:
 	return job(game.data, id, _period(game, id))

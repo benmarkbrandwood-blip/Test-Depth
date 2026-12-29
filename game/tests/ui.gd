@@ -1160,6 +1160,41 @@ func two_jobs_page() -> void:
 	check(ui.find_child("MapTake_tz1", true, false) != null and ui.find_child("MapJob_tz3", true, false) != null and ui.find_child("MapTake_tz3", true, false) == null, "the Map lists the jobs that go to the place picked, with Take it where it can be taken")
 	check(ui.find_child("PlaceAbout", true, false) != null and _on_screen(ui, ui.data.places.places[base.to_port].world), "the Map says what the place picked is like")
 	check(ui.find_child("JobsByPlace", true, false) != null and _on_screen(ui, "(your direction)"), "and where the jobs on offer go, with those in the Captain's direction marked")
+	check(_on_screen(ui, "Jobs from %s to %s" % [ui.data.ports[ui.game.port].name, ui.data.ports[base.to_port].name]), "and says from where to where")
+	var none: Array = ui.data.ports.keys().filter(func(p): return p != ui.game.port and not Jobs.candidates(ui.game).any(func(o): return o.to_port == p))
+	ui.port_pick = none[0]
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("NoJobsTo", true, false) != null, "with none to a place, it says so")
+	ui.tab = "Dock"
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("FromTo_tz1", true, false) != null and ui.find_child("MapBack", true, false) == null, "a job on the Dock says where it starts and ends")
+	ui.show_place("citadel")
+	await process_frame
+	check(ui.tab == "Map" and ui.find_child("MapBack", true, false) != null, "Show on map has a way back")
+	ui.look_at("map_lanes", true)
+	await process_frame
+	if ui.find_child("Lanes", true, false) != null:
+		check(ui.find_child("Lanes", true, false).picked_port == "citadel" and ui.find_child("Whereabouts", true, false) != null, "zoomed out, the job's place is marked, and the ship's")
+	ui.find_child("MapBack", true, false).pressed.emit()
+	await process_frame
+	check(ui.tab == "Dock" and ui.map_back.is_empty() and ui.port_pick == "" and not ui.map_lanes, "and it goes back to the job")
+	ui.show_place("citadel")
+	ui.look_at("tab", "Market")
+	ui.look_at("tab", "Map")
+	await process_frame
+	check(ui.find_child("MapBack", true, false) == null, "opened by its own tab, the Map has nowhere to go back to")
+	ui.done = {"night": Pages.night_out(ui.game)}
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Night", true, false) != null, "a night on the town has its card")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	await process_frame
+	ui.tab = "Map"
+	ui.port_pick = base.to_port
+	ui.refresh()
+	await process_frame
 	ui.find_child("MapTake_tz1", true, false).pressed.emit()
 	await process_frame
 	check(ui.game.matters.get("jobs", []).size() == 1, "and Take it there takes it")

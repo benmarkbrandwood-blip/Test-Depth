@@ -37,6 +37,28 @@ static func plan(game, to: String, start := "") -> Array:
 	return path
 
 
+# The same for every place at once, for a page that asks about many: {place: path}, the ones that can't be reached left out.
+static func ways(game) -> Dictionary:
+	var data = game.data
+	var best := {game.port: 0}
+	var out := {game.port: []}
+	var open: Array = [game.port]
+	while not open.is_empty():
+		open.sort_custom(func(a, b): return best[a] < best[b])
+		var here: String = open.pop_front()
+		for place in data.ports:
+			if not data.linked(here, place):      # most pairs: nothing more to ask
+				continue
+			var days: int = best[here] + data.days_between(here, place)
+			if days < best.get(place, 1 << 30) and game.can_sail(here, place, true):
+				best[place] = days
+				out[place] = out[here] + [place]
+				if not open.has(place):
+					open.append(place)
+	out.erase(game.port)
+	return out
+
+
 # Days and cost of the whole route, as the ship would pay them leg by leg (reactant and wages at the port it leaves, the docking fee at the one it reaches).
 static func summary(game, path: Array) -> Dictionary:
 	var data = game.data

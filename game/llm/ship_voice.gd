@@ -10,6 +10,8 @@ const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
 const Routes = preload("res://core/routes.gd")
 const Places = preload("res://core/places.gd")
+const People = preload("res://core/people.gd")
+const Investigate = preload("res://core/investigate.gd")
 
 const MOST := 160     # characters of a reply
 const PERSONA := """You are the ship Siebenschlaefer, speaking to your Captain. You are the ship's own instrument voice: not an assistant and not a person.
@@ -159,6 +161,63 @@ static func place_told(game, line: String) -> String:
 	return ""
 
 
+# People met or heard of (docs/plan-g67-ways-and-people.md). A full name is always enough; a surname alone needs to be the whole of what was
+# said, or to come with words that ask about somebody, since many surnames are ordinary words. "" for anyone not heard of: the ship lets on nothing.
+const PERSON_CUES := ["who is", "who s", "whos", "who was", "who are", "about", "know", "tell me", "remember", "met", "describe", "remind me"]
+const PERSON_NOT := ["where was", "where were", "was with", "saw", "seen", "door", "logs", "records", "bunks", "dispenser", "intercom"]      # movements: those are looked up on the Ship page
+const ROLL := ["who do we know", "who do i know", "who have we met", "who have i met", "who have we heard of", "people we know", "people we ve met", "people we have met", "people we ve heard of",
+	"everyone we know", "everyone we ve met", "characters", "list of people", "who s who", "whos who", "who else do we know", "the people we", "who we know", "who we ve met"]
+
+
+const NOBODY := "I have no record of anybody by that name."
+const COMMON := ["the", "a", "an", "at", "on", "in", "to", "by", "there", "here", "it", "that", "this", "my", "our", "your", "with", "aboard", "watching", "winning", "losing", "right", "wrong", "awake", "asleep",
+	"captain", "i", "we", "you", "he", "she", "they", "running", "cooking", "first", "next", "best", "speaking", "talking", "hurt", "responsible"]
+
+
+static func person_told(game, line: String) -> String:
+	if ROLL.any(func(w): return Reader._has(line, w)):
+		return People.roll(game)
+	if PERSON_NOT.any(func(w): return Reader._has(line, w)):
+		return ""
+	var all: Array = People.known(game)
+	for p in all:
+		if Reader._has(line, p.name):
+			return p.said + _notes_on(game, p.name)
+	if game.data.bounty.warrants.any(func(w): return Reader._has(line, w.name)):      # a full name we haven't heard: not somebody else of that surname
+		return NOBODY
+	var asked: bool = PERSON_CUES.any(func(w): return Reader._has(line, w))
+	var place: bool = game.data.ports.values().any(func(q): return Reader._has(line, q.name))      # "Tether" is not Teller spelt badly
+	for p in all:
+		var parts: Array = Array(Reader.plain(p.name).split(" "))
+		for part in ([parts[-1], parts[0]] if p.group == "aboard" else [parts[-1]]):       # the crew answer to their first names too
+			if line == part or asked and Reader._has(line, part) and not Reader._has(line, "the " + part) and not Reader._has(line, "a " + part) \
+					or asked and not place and p.group in ["aboard", "leaders", "command"] and Reader._near(line, part):
+				return p.said + _notes_on(game, p.name)
+	for start in ["who is ", "who s ", "whos ", "who was "]:      # a name and nothing more: the same answer whether they are real and not yet met, or not real at all
+		if line.begins_with(start):
+			var name: PackedStringArray = line.trim_prefix(start).split(" ", false)
+			if name.size() in [1, 2, 3] and not Array(name).any(func(w): return w in COMMON) and not game.data.ship_voice.topics.any(func(t): return t.words.any(func(w): return Reader._has(line.trim_prefix(start), w))) \
+					and lore_entry(game, line).is_empty() and place_told(game, line) == "" and system_told(game, line) == "":
+				return NOBODY
+	return ""
+
+
+# What the Captain has written down about one of the first crew: what they said of themselves in full, and how much else there is.
+static func _notes_on(game, name: String) -> String:
+	for post in game.data.crew:
+		if game.data.crew[post].name != name:
+			continue
+		var out := ""
+		var more := 0
+		for n in game.notes:
+			if n.get("person") == post and n.type in Investigate.FREE:
+				out += " " + Words.note(game.data, n)
+			elif n.get("person") == post or n.get("who") == post:
+				more += 1
+		return out + ("" if more == 0 else " There %s about them in the Officers' Mess." % ("is one other note" if more == 1 else "are %d other notes" % more))
+	return ""
+
+
 static func system_told(game, line: String) -> String:
 	var data = game.data
 	var asked: bool = PLACE_CUES.any(func(w): return Reader._has(line, w))
@@ -195,6 +254,9 @@ static func written(game, said: String) -> String:
 	var topics: Array = game.data.ship_voice.topics
 	if topics[0].words.any(func(w): return Reader._has(line, w)):      # suspicion comes before names
 		return _text(game, topics[0].name)
+	var told_of := person_told(game, line)      # before the places and the lore: Envoy Pry is not the city of Envoy
+	if told_of != "":
+		return told_of
 	var system := system_told(game, line)      # before the lore: "Choir's Vigil" is a system, and "Choir" a subject
 	if system != "":
 		return system

@@ -888,6 +888,7 @@ static func _orders(ui, page: Node) -> void:
 	_text(page, data.orders.texts.head, true).name = "PrizeOrders"
 	for o in open:
 		_text(page, data.orders.texts.offer % [o.ship, _ship_kind(data, o.kind), o.why, Words.port(data, o.between[0]), Words.port(data, o.between[1]), game.day() + data.orders.days, Orders.pay(game, o)])
+		_your_way(ui, page, o.between, direction_targets(game, data))
 		_chip(ui, _row(page), Words.action(game, {"type": "take_order", "order": o.id}), {"type": "take_order", "order": o.id})
 
 
@@ -1000,6 +1001,7 @@ static func _port(ui, page: Node) -> void:
 		if commands(data, offer):
 			_text(page, "Command's job", true)
 		_text(page, Words.job_name(game, offer.id), true)
+		_text(page, Words.from_to(data, offer.id) + ".").name = "FromTo_" + offer.id
 		_text(page, Words.brief(game, offer.id))
 		_text(page, "%s %d days allowed.%s Pays %s." % [Words.profile(game, offer.id), offer.days_allowed,
 			" %d crates." % offer.crates if offer.crates > 1 else (" 1 crate." if offer.crates == 1 else ""), _job_pay(offer, offer.pay)]).name = "Profile"
@@ -1184,6 +1186,7 @@ static func _jobs(ui, page: Node) -> void:
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
 	_text(page, "%s%s." % [Words.job_name(game, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
+	_text(page, Words.from_to(data, game.job.id) + ".").name = "FromTo"
 	_text(page, Words.brief(game, game.job.id))
 	_text(page, Words.profile(game, game.job.id))
 	var risk: String = Words.risk(game, game.job.id)
@@ -1196,6 +1199,7 @@ static func _jobs(ui, page: Node) -> void:
 		var more: Dictionary = data.jobs[job.id]
 		_text(page, "Also in hand", true)
 		_text(page, "%s, %d crates." % [Words.job_name(game, job.id), more.crates]).name = "AlsoInHand"
+		_text(page, Words.from_to(data, job.id) + ".")
 		_text(page, Words.brief(game, job.id))
 		_text(page, "Taken on day %d. %s" % [job.day, due_text(game, job)])
 		_text(page, "Pays %d cr on delivery. If you're late, you'll be paid less." % job.pay)
@@ -1441,7 +1445,7 @@ static func _console(ui, page: Node) -> void:
 		_console_line(box, crt, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_console_line(box, crt, "Logged: " + line)
-	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more.")
+	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more. Ask \"who do we know?\" for the people we've met or heard of, then ask about any of them by name.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -1708,7 +1712,68 @@ static func closed(ui, box: Node) -> void:
 
 
 # A job delivered: said on its own card, so it is not lost among the day's news.
+# Who is seen enjoying themselves on a night on the town, and at what: one or two of those aboard, chosen by the game's number and the day.
+# A monastery or a research station has no casino: only the quieter evenings.
+static func night_out(game) -> Array:
+	var quiet: bool = not Bar.venue(game) in ["bar", "cafe"]
+	var aboard: Array = Bar.companions(game).map(func(p): return game.hired.get(p, p))
+	var all: Array = game.data.night.outings.filter(func(o): return o.who in aboard and (o.quiet == 1 or not quiet))
+	all.sort_custom(func(a, b): return _night_key(game, a) < _night_key(game, b))
+	var out: Array = []
+	for o in all:
+		if out.size() < 2 and not out.any(func(x): return x.who == o.who or x.what == o.what):
+			out.append(o)
+	out.sort_custom(func(a, b): return _drawn(a) and not _drawn(b))      # if only one is to be seen, the one there is a picture of
+	return out if Rng._fnv1a("%d:night:two:%d" % [game.game_seed, game.day()]) % 4 != 0 else out.slice(0, 1)
+
+
+static func _drawn(o: Dictionary) -> bool:
+	return ResourceLoader.exists("res://art/pic/night/%s-%s.webp" % [o.who, o.what])
+
+
+static func _night_key(game, o: Dictionary) -> int:
+	return Rng._fnv1a("%d:night:%d:%s:%s" % [game.game_seed, game.day(), o.who, o.what])
+
+
+const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall"}      # the bar picture that suits it
+
+
+static func _night(ui, box: Node) -> void:
+	var words: Dictionary = ui.data.night
+	var opens: Array = words.opens if Bar.venue(ui.game) in ["bar", "cafe"] else words.quiet_opens
+	_text(box, words.title, true)
+	_text(box, opens[Rng._fnv1a("%d:night:open:%d" % [ui.game.game_seed, ui.game.day()]) % opens.size()])
+	var across := HBoxContainer.new()
+	across.name = "Night"
+	across.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	across.add_theme_constant_override("separation", 16)
+	box.add_child(across)
+	for o in ui.done.night:
+		var side := VBoxContainer.new()
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		across.add_child(side)
+		if _drawn(o):
+			_picture(side, "night/%s-%s" % [o.who, o.what], 340)
+			_text(side, o.text)
+			continue
+		# No picture of that evening yet: where it was, and their own face beside the words.
+		_picture(side, "places/market-night" if o.quiet == 1 else "places/bar-" + EVENINGS.get(o.what, "night"), 340)
+		var under := HBoxContainer.new()
+		under.add_theme_constant_override("separation", 12)
+		side.add_child(under)
+		var face := _picture(under, "face/" + o.who, 150, 100)
+		if face.has_node("Clip"):
+			face.get_node("Clip").free()
+		Clips.attach(face, "face/%s@smile" % o.who)
+		_text(under, o.text)
+	_text(box, ui.message)
+	_button(_row(box), "Carry on", func(): ui.look_at("done", {})).name = "CarryOn"
+
+
 static func job_done(ui, box: Node) -> void:
+	if ui.done.has("night"):
+		_night(ui, box)
+		return
 	if ui.done.has("duel"):
 		var won: bool = ui.done.duel == "destroyed"
 		_picture(box, "events/duel-" + ui.done.duel, 320)
@@ -1941,10 +2006,14 @@ static func _map(ui, page: Node) -> void:
 		chart.name = "Lanes"
 		chart.data = ui.data
 		chart.game = game
+		chart.picked_port = ui.port_pick
 		chart.picked.connect(ui.show_system)
 		_text(page, "The lanes. Click a system to see its map.", true)
 		page.add_child(chart)
-		_button(_row(page), "Back to the system map", ui.look_at.bind("map_lanes", false)).name = "SystemMap"
+		_text(page, _whereabouts(ui)).name = "Whereabouts"
+		var out := _row(page)
+		_map_back(ui, out)
+		_button(out, "Back to the system map", ui.look_at.bind("map_lanes", false)).name = "SystemMap"
 	else:
 		var view := MapView.new()
 		view.name = "Map"
@@ -1957,24 +2026,47 @@ static func _map(ui, page: Node) -> void:
 		var system: Dictionary = ui.data.systems[view.system()]
 		_text(page, "%s (%s), held by %s" % [system.name, system.meaning, system.sovereign], true)
 		page.add_child(view)
+		if view.system() != view.own_system():
+			_text(page, _whereabouts(ui)).name = "Whereabouts"
 		var turn := _row(page)
+		_map_back(ui, turn)
 		if game.lanes_open():
 			_button(turn, "Zoom out: all lanes", ui.look_at.bind("map_lanes", true)).name = "ZoomOut"
 		if view.system() != view.own_system():
 			_button(turn, "Where the ship is", ui.show_system.bind(view.own_system())).name = "Home"
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs on offer here go. Green: work from the bar. Red: where you can pay a debt. A yellow sun marks a route that passes close to one.")
+	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs you can take at %s go. Green: work from the bar. Red: where you can pay a debt. A yellow sun marks a route that passes close to one." % Words.port(ui.data, game.port))
 	if not game.job.is_empty():
-		_text(page, "%s. %s" % [Words.job_name(game, game.job.id), due_text(game)])
+		_text(page, "%s. %s. %s" % [Words.job_name(game, game.job.id), Words.from_to(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
 		var where: String = "anywhere" if who == "bank" else "at " + Words.places(ui.data, ui.data.rules.repay_at[who])
 		_text(page, "%s: %d cr by day %d, paid %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, where])
 
 
+# The way back to the job, for a map opened with "Show on map".
+static func _map_back(ui, row: Node) -> void:
+	if not ui.map_back.is_empty():
+		var tab: String = ui.map_back.tab
+		_button(row, "Back to the job" if tab in ["Dock", "Jobs", "Bar"] else "Back to the %s page" % tab, ui.leave_map).name = "MapBack"
+
+
+# Where the ship is and where the place picked is, in words, for when they are not on one map.
+static func _whereabouts(ui) -> String:
+	var game = ui.game
+	var data = ui.data
+	var at := "Your ship is at %s, in %s." % [Words.port(data, game.port), data.systems[data.system_of(game.port)].name]
+	if not game.voyage.is_empty() and game.voyage.to != game.port:
+		at = "Your ship is on its way to %s, in %s." % [Words.port(data, game.voyage.to), data.systems[data.system_of(game.voyage.to)].name]
+	if ui.port_pick != "" and ui.port_pick != game.port:
+		at += " The place you're looking at is %s, in %s." % [Words.port(data, ui.port_pick), data.systems[data.system_of(ui.port_pick)].name]
+	return at
+
+
 static func _course(ui, page: Node) -> void:
 	_selected(ui, page)
 	if ui.port_pick != "" and ui.port_pick != ui.game.port and ui.game.deciding.is_empty():
-		_jobs_to(ui, page, ui.port_pick)        # below the orders to set out, so the buttons keep their place
+		_jobs_to(ui, page, ui.port_pick)        # below the order to set out, so that button keeps its place
+	_run_silent(ui, page)
 	_place(ui, page, ui.port_pick if ui.port_pick != "" else ui.game.port)
 	_jobs_by_place(ui, page)
 	_destinations(ui, page)
@@ -2002,7 +2094,7 @@ static func _jobs_by_place(ui, page: Node) -> void:
 	for p in places:
 		toward[p] = JobHints.direction(game, p, targets)
 	places.sort_custom(func(a, b): return a < b if (toward[a] == "") == (toward[b] == "") else toward[a] != "")
-	_text(page, "Where the jobs on offer here go", true).name = "JobsByPlace"
+	_text(page, "Where the jobs you can take at %s go" % Words.port(ui.data, game.port), true).name = "JobsByPlace"
 	for p in places.filter(func(q): return toward[q] != ""):
 		_text(page, toward[p])
 	var row := _row(page)
@@ -2048,31 +2140,48 @@ static func direction_targets(game, data) -> Array:
 	for mark in MapView.wanted(game):          # everything else the Map flags: whatever it shows as business is a direction to go in
 		if mark.colour != MapView.DEBT and not out.any(func(t): return t.port == mark.port):
 			out.append({"port": mark.port, "label": "you have something to do"})
+	var ways: Dictionary = Routes.ways(game) if not out.is_empty() else {}
 	for t in out:
-		t["path"] = Routes.plan(game, t.port)
+		t["path"] = ways.get(t.port, [])
+		t["ways"] = ways          # for the jobs that go further than this
 	return out
 
 
-# The jobs on offer here that go to the place picked, to take from the Map; with a job in hand, the reason one cannot be.
+# The jobs that can be taken where the ship is and end at the place picked, to take from the Map; then those that go the same way.
 static func _jobs_to(ui, page: Node, to: String) -> void:
 	var game = ui.game
 	if game.at != "" or not game.voyage.is_empty():
 		return
-	var here: Array = Jobs.candidates(game).filter(func(o): return o.to_port == to)
-	if here.is_empty():
-		return
+	var from: String = Words.port(ui.data, game.port)
+	var there: String = Words.port(ui.data, to)
+	var all: Array = Jobs.candidates(game)
+	var straight: Array = all.filter(func(o): return o.to_port == to)
 	var targets: Array = direction_targets(game, ui.data)
-	_text(page, "Jobs on offer here that go to %s" % Words.port(ui.data, to), true)
-	for offer in here:
-		var why: String = Jobs.refusal(game, offer)
-		_text(page, "%s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
-		var toward: String = JobHints.direction(game, offer.to_port, targets)
-		if toward != "":
-			_text(page, toward, true)
-		if why == "":
-			_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id}).name = "MapTake_" + offer.id
-		else:
-			_text(page, "Not now: %s." % why)
+	_text(page, "Jobs from %s to %s" % [from, there], true).name = "JobsTo"
+	if straight.is_empty():
+		_text(page, "There are none at the moment. If anyone at %s has work, you'll hear about it when you dock there." % there).name = "NoJobsTo"
+	for offer in straight:
+		_map_job(ui, page, offer, targets)
+	var ways: Dictionary = Routes.ways(game)
+	var along: Array = all.filter(func(o): return o.to_port != to and (o.to_port in ways.get(to, []) or to in ways.get(o.to_port, [])))
+	if along.is_empty():
+		return
+	_text(page, "Other jobs from %s that go the same way" % from, true).name = "JobsAlong"
+	for offer in along:
+		_map_job(ui, page, offer, targets)
+
+
+static func _map_job(ui, page: Node, offer: Dictionary, targets: Array) -> void:
+	var game = ui.game
+	var why: String = Jobs.refusal(game, offer)
+	_text(page, "%s. %s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), Words.from_to(ui.data, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
+	var toward: String = JobHints.direction(game, offer.to_port, targets)
+	if toward != "":
+		_text(page, toward, true)
+	if why == "":
+		_chip(ui, _row(page), "Take it", {"type": "accept", "job": offer.id}).name = "MapTake_" + offer.id
+	else:
+		_text(page, "Not now: %s." % why)
 
 
 # What it takes to reach the place picked, and the orders to set out.
@@ -2111,6 +2220,14 @@ static func _selected(ui, page: Node) -> void:
 	if Jobs.intercepting(game, to):
 		_text(page, "Halfway there, you'll go under and wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
+
+
+# Going there unseen, where the place picked is one leg away.
+static func _run_silent(ui, page: Node) -> void:
+	var game = ui.game
+	var to: String = ui.port_pick
+	if to == "" or to == game.port or game.at != "" or not game.deciding.is_empty() or not game.voyage.is_empty() or not game.can_sail(game.port, to):
+		return
 	if Jobs.can_run_dark(game, to):
 		var reason: String = Jobs.dark_reason(game, to)
 		var told := {"closed": "%s's market is closed to you. If you run silent, you can get to its black market.", "smuggling": "You don't want to be seen arriving with this job. If you run silent to %s, you won't be inspected.",
@@ -2249,14 +2366,23 @@ static func _bar(ui, page: Node) -> void:
 	_warrants(ui, page)
 	_traces(ui, page)
 	var sites: Array = game.heard.filter(func(id): return id.begins_with("relic:")).map(func(id): return Words.port(ui.data, id.trim_prefix("relic:")))
+	var targets: Array = direction_targets(game, ui.data)
 	if not sites.is_empty():
 		if game.career.get("id", "") == "relics" or game.known.keys().any(func(id): return Expedition.kind_of_item(ui.data, id) == "relic"):
 			_text(page, "You've heard there are relics at: %s." % ", ".join(sites))
+			_your_way(ui, page, game.heard.filter(func(id): return id.begins_with("relic:")).map(func(id): return id.trim_prefix("relic:")), targets)
 		else:      # not this Captain's trade: one old story at a time
 			_text(page, "You've heard about relics at %s." % sites[game.day() / Notices.TURN_DAYS % sites.size()])
 	for id in game.heard:
 		if not id.begins_with("relic:") and ui.data.jobs[id].from_port == game.port:
-			_text(page, "You heard about a job to %s here. It's on your Jobs page." % Words.port(ui.data, ui.data.jobs[id].to_port))
+			_text(page, "You heard about a job here. %s. It's on the Dock page." % Words.from_to(ui.data, id))
+			_your_way(ui, page, [ui.data.jobs[id].to_port], targets)
+
+
+# Bar work that leads where the Captain is going anyway: for a job in hand, a task of the story, or the route being followed.
+static func _your_way(ui, page: Node, places: Array, targets: Array) -> void:
+	for line in JobHints.any_of(ui.game, places, ui.route, targets):
+		_text(page, line, true).name = "BarHint"
 
 
 # A ship to follow: the work on offer here, and the one in hand.
@@ -2265,6 +2391,8 @@ static func _traces(ui, page: Node) -> void:
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
 		_text(page, "Follow the %s, because %s. You'll be paid %d cr when you come back and tell your client, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
+		_text(page, "It calls at %s." % Places.listed(offer.stops.map(func(p): return Words.port(ui.data, p)))).name = "Haunts_" + offer.id
+		_your_way(ui, page, offer.stops, direction_targets(game, ui.data))
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
 		return
@@ -2297,6 +2425,7 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 	var game = ui.game
 	if offer.is_empty():
 		return
+	var targets: Array = direction_targets(game, ui.data)
 	var pay: int = Bounty.offer_pay(game, offer)
 	var days: int = offer.get("days", ui.data.bounty.days)
 	var which: String = Bounty.kind(offer)
@@ -2306,6 +2435,8 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 		_text(page, "Illegal, and it's murder: %s, who %s. You'll be paid %d cr when it's done and you come back here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	else:
 		_text(page, "Wanted alive: %s, who %s. You'll be paid %d cr for bringing them here, within %d days." % [offer.name, offer.crime, pay, days], true)
+	_text(page, "They've been known to go to %s." % Places.listed(offer.hides.map(func(p): return Words.port(ui.data, p)))).name = "Haunts_" + offer.id
+	_your_way(ui, page, offer.hides, targets)
 	var choices := _row(page)
 	if not Bounty.can_hold(game, offer):
 		_text(page, "You'd need a mercenary aboard." if which == "mark" else "Nobody will give you this one unless you have a brig. A shipyard can fit one.")

@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work", "night"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -37,6 +37,7 @@ var shifts: Dictionary = {}
 var flavour: Dictionary = {}
 var lore: Dictionary = {}
 var orders: Dictionary = {}         # Command's prize orders: see orders.gd
+var night: Dictionary = {}          # what the crew get up to on a night on the town (docs/plan-g67-ways-and-people.md)
 var places: Dictionary = {}         # what each place and system is like: see places.gd
 var reel: Dictionary = {}
 var after: Dictionary = {}          # Part 2: see after.gd
@@ -99,6 +100,10 @@ func load_from(dir: String) -> bool:
 	flavour = raw.flavour
 	lore = raw.lore
 	places = raw.places
+	night = raw.night
+	for o in night.outings:
+		if not o.has_all(["who", "what", "quiet", "text"]):
+			errors.append("a night out is not complete")
 	orders = raw.orders
 	diary_ids = {}
 	diary_on = {}

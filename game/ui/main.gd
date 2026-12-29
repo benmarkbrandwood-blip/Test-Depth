@@ -40,6 +40,7 @@ var message := "Choose a new game or load a saved one."
 var port_pick := ""
 var route_system := ""         # the far system whose places are shown on the course page
 var map_system := ""       # a system being looked at on the Map page; "" for the ship's own
+var map_back := {}         # the page that "Show on map" was pressed on, and how far down it: {tab, place}
 var map_lanes := false     # the Map page shows the chart of the lanes
 var route_quiet := false          # the last leg of the route is to be run silent
 var route: Array = []          # the stops still to sail, after the leg in hand (not saved: a lost route is only replanned)
@@ -394,6 +395,10 @@ func act(action: Dictionary) -> void:
 					done = {"job": had, "amount": e.amount, "late": e.late}
 		if pictures and game.events.any(func(e): return e.kind in ["duel_destroyed", "duel_lost"]):
 			done = {"duel": "destroyed" if game.events.any(func(e): return e.kind == "duel_destroyed") else "lost"}
+		if pictures and action.type == "treat" and game.fight.is_empty():
+			var out: Array = Pages.night_out(game)
+			if not out.is_empty():
+				done = {"night": out}
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.thought != "":
@@ -408,6 +413,7 @@ func act(action: Dictionary) -> void:
 			tab = "Dock"
 		if action.type == "travel":
 			port_pick = ""
+			map_back = {}
 			sale_pick = ""
 			leaving = from if pictures else ""
 		if action.type == "accept" and game.lanes_open() and not game.job.is_empty() and not game.can_sail(game.port, data.jobs[game.job.id].to_port):
@@ -562,6 +568,7 @@ func say(line: String) -> void:
 
 
 func _hush() -> void:
+	map_back = {}
 	talk = []
 	comms = []
 	diary_seen = -1
@@ -705,11 +712,28 @@ func report_fault() -> String:
 
 # Open the map on the place's system, with the place picked.
 func show_place(port: String) -> void:
+	if tab != "Map":
+		var page := find_child("Page", true, false) as ScrollContainer
+		map_back = {"tab": tab, "place": page.scroll_vertical if page != null else 0}
 	port_pick = port
 	map_system = data.system_of(port)
 	map_lanes = false
 	tab = "Map"
 	refresh()
+
+
+# Back to where "Show on map" was pressed.
+func leave_map() -> void:
+	var to: Dictionary = map_back
+	map_back = {}
+	port_pick = ""
+	map_system = ""
+	map_lanes = false
+	tab = to.get("tab", "Dock")
+	refresh()
+	var page := find_child("Page", true, false) as ScrollContainer
+	if page != null:
+		_scroll_to(page, to.get("place", 0))
 
 
 # What the Captain puts on the open page. It takes no time, so nothing else is told again.
@@ -730,6 +754,7 @@ func look_at(what: String, value: Variant) -> void:
 	if what == "tab":
 		map_system = ""
 		map_lanes = false
+		map_back = {}
 	set(what, value)
 	refresh()
 

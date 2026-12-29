@@ -6275,5 +6275,27 @@
   "shift": 3,
   "prompt": "Cinematic photograph, wide shot in deep black outer space. A long straight row of eight identical unmanned space beacons recedes from the upper left foreground into the distance on the right. Each beacon is a sturdy boxy grey metal frame with two flat square solar panels and one large bright amber warning lamp on top. The nearest beacon is large and sharp and clearly mechanical, the others get smaller with distance. Far away on the right, very small, a round white orbital city platform with a glass dome glows softly. The lower half of the picture is empty black space with a few faint stars. Realistic hard sunlight from the left, crisp detail, muted colours, no planet, no people, no lettering",
   "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/night/rauth-roulette.webp",
+  "seed": 9100,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A Germanic man about 55 years old with swept-back grey hair and a trimmed grey moustache, a dark navy-blue buttoned uniform jacket with one thin gold bar on the chest, leaning over a wooden roulette wheel whose pockets are plain blank red and black, watching the little ball, trying and failing to hide a delighted smile , warm crowded casino on a space station. Realistic cinematic photograph, seen from the waist up, one clear main person, face in focus, off duty and having fun, background softly blurred. No weapons, no text, no lettering, no numbers, no signs, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
+ },
+ {
+  "file": "images/night/rauth-hat.webp",
+  "seed": 9101,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "A Germanic man about 55 years old with swept-back grey hair and a trimmed grey moustache, a dark navy-blue buttoned uniform jacket with one thin gold bar on the chest, trying on a soft brown felt hat at a hat stall in a lantern-lit night market, looking into a small round mirror with a pleased smile. Realistic cinematic photograph, seen from the waist up, one clear main person, face in focus, off duty and having fun, background softly blurred. No weapons, no text, no lettering, no numbers, no signs, no logos.",
+  "tool": "Space mcp-tools/Z-Image-Turbo, gr1_z_image_turbo_generate"
  }
 ]
