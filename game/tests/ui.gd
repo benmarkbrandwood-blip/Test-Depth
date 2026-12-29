@@ -270,7 +270,7 @@ func map_marks() -> void:
 	await process_frame
 	var view := ui.find_child("Map", true, false) as Control
 	var flagged: Array = view.marks().map(func(m): return "%s:%s" % [m.port, m.text])
-	var on_offer: Array = flagged.filter(func(f): return f.ends_with(" job") or f.ends_with(" jobs"))
+	var on_offer: Array = flagged.filter(func(f): return f.contains(" job from Haven") or f.contains(" jobs from Haven"))
 	check(not on_offer.is_empty(), "the Map shows where the jobs on offer go")
 	flagged = flagged.filter(func(f): return not f in on_offer)
 	check(flagged == ["greenreach:job 8d", "haven:Vell 8d", "rafe:Vell 8d", "kilnholm:Vell 8d"] or flagged == ["greenreach:job 8d", "haven:Vell 8d", "kilnholm:Vell 8d", "rafe:Vell 8d"], "dots: %s" % [flagged])
