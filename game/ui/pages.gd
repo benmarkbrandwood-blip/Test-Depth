@@ -1730,21 +1730,17 @@ static func closed(ui, box: Node) -> void:
 
 
 # A job delivered: said on its own card, so it is not lost among the day's news.
-# Who is seen enjoying themselves on a night on the town, and at what: one or two of those aboard, chosen by the game's number and the day.
+# Who is seen enjoying themselves on a night on the town, and at what: one of those aboard, chosen by the game's number and the day.
+# About one night in three has a card; on the others there's only a line (night_notice).
 # A monastery or a research station has no casino: only the quieter evenings.
 static func night_out(game) -> Array:
-	if Rng._fnv1a("%d:night:none:%d:%d" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0)]) % 4 == 0:      # some nights nobody tells you what they did
+	if Rng._fnv1a("%d:night:none:%d:%d" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0)]) % 3 != 0:
 		return []
 	var quiet: bool = not Bar.venue(game) in ["bar", "cafe"]
 	var aboard: Array = Bar.companions(game).map(func(p): return game.hired.get(p, p))
 	var all: Array = game.data.night.outings.filter(func(o): return o.who in aboard and (o.quiet == 1 or not quiet))
 	all.sort_custom(func(a, b): return _night_key(game, a) < _night_key(game, b))
-	var out: Array = []
-	for o in all:
-		if out.size() < 2 and not out.any(func(x): return x.who == o.who or x.what == o.what):
-			out.append(o)
-	out.sort_custom(func(a, b): return _drawn(a) and not _drawn(b))      # if only one is to be seen, the one there is a picture of
-	return out if Rng._fnv1a("%d:night:two:%d" % [game.game_seed, game.day()]) % 4 != 0 else out.slice(0, 1)
+	return all.slice(0, 1)
 
 
 static func _drawn(o: Dictionary) -> bool:
@@ -1755,7 +1751,7 @@ static func _night_key(game, o: Dictionary) -> int:
 	return Rng._fnv1a("%d:night:%d:%d:%s:%s" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0), o.who, o.what])
 
 
-const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall", "coffee": "cafe", "garden": "garden", "view": "watch", "vr": "city"}      # the bar picture that suits it
+const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall", "coffee": "cafe", "garden": "garden", "view": "watch"}      # the bar picture that suits it
 
 
 # The line for a night with no card: somebody else's business.
@@ -1779,7 +1775,7 @@ static func _night(ui, box: Node) -> void:
 		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		across.add_child(side)
 		if _drawn(o):
-			_picture(side, "night/%s-%s" % [o.who, o.what], 340)
+			_picture(side, "night/%s-%s" % [o.who, o.what], 440)
 			_text(side, o.text)
 			continue
 		# No picture of that evening yet: where it was, and their own face beside the words.

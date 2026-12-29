@@ -39,7 +39,6 @@ A={
 ("okoye","drink"):"at the bar of a cosy tavern, head back in a big warm laugh, holding a mug of dark beer, friends blurred beside, amber lamps",
 ("okoye","dominoes"):"at a small pavement table in an evening street market playing dominoes with an old man, placing a plain ivory tile and smiling, strings of bare light bulbs behind",
 ("haro","dice"):"throwing two plain wooden dice across a green felt table in a lively gaming hall, mouth open in astonished laughter, people around cheering, blurred",
-("haro","sweets"):"at a sweet stall in an evening street market with a paper bag full of coloured sweets, smiling shyly with one cheek full, strings of bare light bulbs",
 ("krol","sing"):"singing at the top of the voice beside an old upright piano in a crowded tavern, a mug of beer raised, cheeks red, friends around blurred",
 ("krol","dumplings"):"at a street food stall eating a hot dumpling from a paper tray, eyes closed in bliss, steam and strings of bare light bulbs",
 ("bakker","pinball"):"playing an old pinball machine with plain coloured lights in a noisy arcade, leaning into it with the whole body, thrilled",
@@ -52,7 +51,6 @@ A={
 ("varga","plant"):"at a plant stall in an evening street market, holding up a small potted lemon tree with five bright yellow lemons in both hands with quiet delight, rows of green potted plants around, strings of bare light bulbs",
 ("brun","wrestle"):"arm-wrestling a big bearded stranger at a tavern table, both laughing, a crowd cheering around them",
 ("brun","skewers"):"at a smoky grill stall in an evening street market, a grilled skewer in each hand, laughing, strings of bare light bulbs",
-("rennick","match"):"sitting in the front row at a boxing match with a big plain white paper bag of popcorn, on the edge of the seat, wide-eyed like a child, the ring with two gloved boxers blurred behind",
 ("rennick","kitten"):"in a narrow market lane at night with strings of bare light bulbs, holding a tiny tabby kitten very carefully in two enormous hands, smiling",
 ("ferro","dominoes"):"playing dominoes at a tavern table, slapping down a plain ivory tile with a big laugh, a mug of beer beside",
 ("ferro","soup"):"at a street food stall blowing on a bowl of hot soup, contented smile, steam and strings of bare light bulbs",
@@ -64,7 +62,6 @@ A={
 ("sato","tea"):"at a tiny tea stall in an evening street market, holding a steaming cup in both hands, smiling softly, strings of bare light bulbs",
 }
 # Added 2026-12-30, at the end so that the seeds above stay the same.
-BOOTH="inside a round holographic game booth in a lively arcade, the face bare and clearly seen, no headset, {}, soft blue and gold light"
 VIEW="in a dim quiet observation room on a space station, turned three-quarters to us beside a huge window, {}"
 GARDEN="in a lush indoor garden under the high glass dome of a space station, {}"
 A.update({
@@ -72,10 +69,6 @@ A.update({
 ("castell","coffee"):"at a small cafe table, tasting a tiny cup of coffee with eyes half closed in approval, warm lamps",
 ("ferro","coffee"):"sitting alone and content at a cafe window table with a cup of black coffee, people passing outside blurred",
 ("rennick","coffee"):"at a small cafe table, carefully holding a tiny coffee cup topped with whipped cream between two enormous fingers, a shy happy smile",
-("rauth","vr"):BOOTH.format("both hands holding a pair of invisible reins in front of the chest, leaning forward in the saddle of a glowing horse of light, other translucent horses galloping beside, grinning with delight"),
-("haro","vr"):BOOTH.format("arms spread wide and mouth open with joy, a translucent glowing dragon of light curling overhead"),
-("krol","vr"):BOOTH.format("diving sideways with both arms out to stop a glowing football made of light, laughing"),
-("oyelaran","vr"):BOOTH.format("ducking and laughing with both empty hands up, translucent glowing cartoon robots of light all round"),
 ("kovac","view"):VIEW.format("pointing up at the stars with a dreamy smile, bright stars and a violet and gold nebula filling the window"),
 ("varga","view"):VIEW.format("hands behind the back, face lit by an enormous red and gold nebula filling the window, quietly amazed"),
 ("okoye","view"):VIEW.format("sitting on a bench with a cup of tea, smiling peacefully, two large pale grey moons in the black sky outside"),

@@ -12,7 +12,7 @@ This one's about the people aboard, and about finding your way around.
 - **It's a different book each time.** Small stories run through it, a few in each game. Somebody has taken your mug, for a start.
 
 **A night on the town**
-- When you take the crew out, you now see how it went: cards, coffee, a boxing match, a walk in a garden, or an hour looking out at a nebula. There are 48 evenings, each with its own picture and short films. Some nights you only hear about it at breakfast.
+- When you take the crew out, you now see how it went: cards, coffee, a boxing match, a walk in a garden, or an hour looking out at a nebula. There are 42 evenings, each with its own picture and short films. Other nights, you only hear about it at breakfast.
 
 **Easier to find your way**
 - **The market is a proper board now.** You can see at a glance what's cheap here, and where it sells for more.

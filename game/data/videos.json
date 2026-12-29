@@ -920,14 +920,6 @@
    "still_night_haro-dice",
    "scene_night_haro-dice"
   ],
-  "night/haro-sweets": [
-   "scene_night_haro-sweets",
-   "still_night_haro-sweets"
-  ],
-  "night/haro-vr": [
-   "still_night_haro-vr",
-   "scene_night_haro-vr"
-  ],
   "night/kovac-cards": [
    "scene_night_kovac-cards",
    "still_night_kovac-cards"
@@ -947,10 +939,6 @@
   "night/krol-sing": [
    "scene_night_krol-sing",
    "still_night_krol-sing"
-  ],
-  "night/krol-vr": [
-   "still_night_krol-vr",
-   "scene_night_krol-vr"
   ],
   "night/okoye-dominoes": [
    "scene_night_okoye-dominoes",
@@ -972,10 +960,6 @@
    "scene_night_oyelaran-shirt",
    "still_night_oyelaran-shirt"
   ],
-  "night/oyelaran-vr": [
-   "still_night_oyelaran-vr",
-   "scene_night_oyelaran-vr"
-  ],
   "night/quist-cheese": [
    "scene_night_quist-cheese",
    "still_night_quist-cheese"
@@ -996,10 +980,6 @@
    "scene_night_rauth-roulette",
    "still_night_rauth-roulette"
   ],
-  "night/rauth-vr": [
-   "still_night_rauth-vr",
-   "scene_night_rauth-vr"
-  ],
   "night/rennick-coffee": [
    "scene_night_rennick-coffee",
    "still_night_rennick-coffee"
@@ -1007,10 +987,6 @@
   "night/rennick-kitten": [
    "still_night_rennick-kitten",
    "scene_night_rennick-kitten"
-  ],
-  "night/rennick-match": [
-   "scene_night_rennick-match",
-   "still_night_rennick-match"
   ],
   "night/sato-pinball": [
    "still_night_sato-pinball",

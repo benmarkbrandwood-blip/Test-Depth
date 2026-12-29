@@ -131,7 +131,7 @@ func _run() -> void:
 	ui.look_at("map_lanes", true)
 	await snap("lanes")
 	# evenings: any of them can come up in a game; three are drawn to choose from
-	for pair in [["okoye", "drink", "teller", "coffee"], ["kovac", "view", "rauth", "vr"], ["teller", "match", "kovac", "noodles"]]:
+	for pair in [["okoye", "drink"], ["kovac", "view"], ["teller", "coffee"]]:
 		fresh(6)
 		later()
 		ui.look_at("tab", "Bar")
@@ -140,7 +140,7 @@ func _run() -> void:
 			ui.game.notoriety[f] = 0
 		ui.act({"type": "treat"})
 		var all: Array = ui.data.night.outings
-		ui.done = {"night": [all.filter(func(o): return o.who == pair[0] and o.what == pair[1])[0], all.filter(func(o): return o.who == pair[2] and o.what == pair[3])[0]]}
+		ui.done = {"night": all.filter(func(o): return o.who == pair[0] and o.what == pair[1])}
 		ui.refresh()
 		await snap("night-" + pair[0], 0, 60)
 	for n in [6, 11, 23]:             # a trading week: the diary has something to say, and the market board knows other prices

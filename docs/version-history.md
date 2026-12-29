@@ -9,7 +9,7 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 ### 0.1.7 (2026-12-30), tag `v0.1.7`
 Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages start from that day. A save played on in 0.1.7 should not be opened in an older version: its diary can name pages the older one doesn't have. Packs: Linux, Windows, macOS (unsigned).
 - The diary reads like a novel (G69, `docs/plan-g69-diary-as-a-novel.md`): 793 passages (415 before), second paragraphs about other things, nine small running stories of which each game tells four, and conditions on place, mood, money, job, target and chapter.
-- A card for a night on the town: 48 evenings, each with a picture, a slow zoom and a video-model clip, and some nights only a line (G67, G68).
+- A card for a night on the town, about one night in three (otherwise a line): one of the crew at one of 42 evenings, each with a picture, a slow zoom and a video-model clip (G67, G68).
 - The market as a lit board, the places in each system on the lane chart, and a message buoy at the dock and in the bar when the story is left lying (G68, `docs/plan-g68-market-and-evenings.md`).
 - Jobs from here to a place picked on the Map, the ship and the way to a job on the lane chart, bar work in your direction, and the console on people met or heard of (G67, `docs/plan-g67-ways-and-people.md`).
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.

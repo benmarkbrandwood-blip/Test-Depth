@@ -6848,12 +6848,11 @@ func test_night_out() -> void:
 	for post in data.replacements:
 		all += data.replacements[post].candidates.map(func(c): return c.id)
 	for who in all:
-		for quiet in [0, 1]:
-			check(data.night.outings.any(func(o): return o.who == who and o.quiet == quiet), "%s has an evening out (%s)" % [who, "quiet" if quiet else "lively"])
+		check(data.night.outings.any(func(o): return o.who == who), "%s has an evening out" % who)
 		check(ResourceLoader.exists("res://art/pic/face/%s.webp" % who), "and a face: %s" % who)
 	for what in Pages.EVENINGS:
 		check(data.night.outings.any(func(o): return o.what == what), "an evening that somebody has: %s" % what)
-	for what in ["coffee", "drink", "vr", "view", "garden"]:
+	for what in ["coffee", "drink", "view", "garden"]:
 		check(data.night.outings.any(func(o): return o.what == what), "somebody does this: %s" % what)
 	for what in Pages.EVENINGS.values() + ["night"]:
 		check(ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % what), "a bar to have it in: %s" % what)
@@ -6862,17 +6861,16 @@ func test_night_out() -> void:
 	game.gone = ["teller"]
 	var seen := {}
 	var sizes := {}
-	for d in 60:
+	for d in 300:
 		game.watch = d * 4
 		var state: Dictionary = game.rng.states.duplicate()
 		var out: Array = Pages.night_out(game)
-		sizes[out.size()] = 1
+		sizes[out.size()] = sizes.get(out.size(), 0) + 1
 		check(game.rng.states == state and out == Pages.night_out(game), "the same evening each time it's asked for, and no dice")
-		check(out.size() < 2 or out[0].who != out[1].who, "never the same person twice")
 		check(not out.is_empty() or Pages.night_notice(game) in data.night.notices, "a night with no card has a line instead")
 		for o in out:
 			seen[o.who] = 1
-	check(sizes.keys().all(func(n): return n in [0, 1, 2]) and sizes.size() == 3, "one or two of them, and some nights nobody")
+	check(sizes.size() == 2 and sizes[1] > 75 and sizes[1] < 125, "one of them, about one night in three, and otherwise nobody: %s" % sizes)
 	check(seen.has("bakker") and seen.has("rauth") and not seen.has("teller") and not seen.has("haro"), "whoever's aboard now, and nobody who isn't: %s" % [seen.keys()])
 	game.port = data.ports.keys().filter(func(p): return data.ports[p].kind in data.bar.venue_of and data.bar.venue_of[data.ports[p].kind] != "cafe")[0]
 	for d in 20:

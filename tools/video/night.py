@@ -12,7 +12,6 @@ LOCKED = "Static tripod shot, the camera is completely locked and does not move.
 BREATHE = "The person breathes and sways very slightly"
 KINDS = {                     # what moves, by the kind of evening
     "roulette": "The roulette wheel turns slowly and smoothly, " + BREATHE.lower(),
-    "vr": "The glowing figures of light shimmer and drift around the person, " + BREATHE.lower(),
     "view": "The person breathes slowly and gazes out, the stars outside the window twinkle",
     "garden": "The leaves and the grass stir gently in a light breeze, " + BREATHE.lower(),
     "coffee": "Steam rises and curls slowly from the hot coffee, " + BREATHE.lower(),
@@ -31,7 +30,6 @@ OWN = {                       # clips that need their own words: here the first 
     "okoye-dominoes": STILL + "everybody at the table sits still, only the lanterns glow and sway a little",
     "okoye-view": STILL + "both moons stay exactly where they are, solid and bright, only thin steam rises from the glass of tea",
     "rauth-hat": STILL + "the hand stays on the hat, only the bulbs glow and people far behind pass by",
-    "rauth-vr": STILL + "the horses of light stand still like carousel horses and keep their shape, only their glow brightens and dims",
     "rennick-kitten": STILL + "both hands stay round the kitten, the kitten blinks and holds its head still",
 }
 for name in sys.argv[1:] or sorted(f[:-5] for f in os.listdir(ROOT + "/images/night") if f.endswith(".webp")):

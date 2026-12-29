@@ -4,7 +4,7 @@
 # Needs xvfb-run. The scenes are in itch_shots.gd. (capture.sh is for films.)
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 GODOT="${GODOT:-$HOME/Applications/godot-4.8/Godot_v4.8-stable_linux.x86_64}"
-CHOSEN="title night-okoye market-6 map silent boarding diary-23 case hunt dock lanes duel night-kovac crew bar"
+CHOSEN="title night-okoye market-6 map silent boarding diary-23 case hunt dock lanes duel night-kovac night-teller crew bar"
 OUT="$ROOT/dist/promo/screenshots"; mkdir -p "$OUT"
 T="$(mktemp -d)"; ALL="${KEEP:-$T/png}"; mkdir -p "$ALL"
 XDG_DATA_HOME="$T/data" XDG_CONFIG_HOME="$T/cfg" xvfb-run -a -s "-screen 0 1920x1080x24" \

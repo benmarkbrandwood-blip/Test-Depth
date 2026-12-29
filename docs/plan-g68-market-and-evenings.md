@@ -1,7 +1,7 @@
 # G68: a market you can read, the places in each system, and more kinds of evening
 
 **Librarian type:** plan
-**Status:** built 2026-12-30, with the pictures and clips of all 48 evenings; released in 0.1.7
+**Status:** built 2026-12-30, with pictures and clips for the evenings (42, see below); released in 0.1.7
 
 ## What was asked (operator, 2026-12-30)
 
@@ -35,6 +35,11 @@ Half of this was there from G33, on the Dock only. In practice it stopped in cha
 - A host left in the brig is asked after, before and after the examination.
 - A step in a Moon's trial, a release (or a failed one) and a step of Part 2's work now count as something moving. They only set a date that nothing else reads.
 - Nobody asks for anything between the wave and Part 2. In Part 2, Brandt writes as a friend, with no hurry.
+
+### Changed the same day, after the operator looked at the screenshots
+
+- The card shows one person, not two, and comes up about one time in three. Otherwise there's a line, and there are 12 of those now.
+- Six evenings are gone, with their pictures and clips: the four in the game booth (Rauth, Haro, Krol, Oyelaran), Haro's sweets and Rennick's popcorn. They made grown officers look small. **Rule for new ones: a crew member off duty is still somebody you'd trust with the ship.** Warm and funny is fine; childish, goggling or playing with toys is not. 42 are left.
 
 ## Notes
 
