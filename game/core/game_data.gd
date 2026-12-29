@@ -104,6 +104,8 @@ func load_from(dir: String) -> bool:
 	for o in night.outings:
 		if not o.has_all(["who", "what", "quiet", "text"]):
 			errors.append("a night out is not complete")
+	if night.notices.is_empty():
+		errors.append("no notices for a quiet night out")
 	orders = raw.orders
 	diary_ids = {}
 	diary_on = {}

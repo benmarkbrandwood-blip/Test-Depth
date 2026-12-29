@@ -109,6 +109,7 @@ static func after(game, ok: bool) -> void:
 		game.events.append({"kind": "chord_failed", "world": world})
 	s["released"] = rel
 	game.moons["chord"] = s
+	game.moons["day"] = game.day()          # the last day anything moved: only comms.gd reads it
 	if ok and rel.size() >= game.data.chord.order.size():
 		s["freed"] = game.day()
 		game.moons["chord"] = s

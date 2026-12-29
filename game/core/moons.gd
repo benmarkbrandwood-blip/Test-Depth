@@ -97,6 +97,7 @@ static func note(game) -> void:
 		var proofs: Dictionary = game.moons.get("proof", {})
 		proofs[id] = proof(game, id) + 1
 		game.moons["proof"] = proofs
+		game.moons["day"] = game.day()          # the last day anything moved: only comms.gd reads it
 		var now := current(game, id)
 		game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
 		if stage_of(game, id) != before:

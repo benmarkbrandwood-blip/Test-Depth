@@ -399,6 +399,10 @@ func act(action: Dictionary) -> void:
 			var out: Array = Pages.night_out(game)
 			if not out.is_empty():
 				done = {"night": out}
+			else:
+				lines.append(Pages.night_notice(game))
+		if game.events.any(func(e): return e.kind == "arrived") and not Comms.buoy(game).is_empty():
+			lines.append("There's a message buoy waiting for you here. You can read it on the Dock page or in the bar.")
 		_note_play(action.type + how)
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.thought != "":

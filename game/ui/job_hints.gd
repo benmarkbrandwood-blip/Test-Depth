@@ -92,13 +92,16 @@ static func _through(game, to_port: String, targets: Array) -> String:
 	return ""
 
 
-# Work that could lead to any of several places (somebody in hiding, a ship to follow): a line for each that lies the Captain's way.
+# Bar work. One place to go: its own hint. Several (somebody in hiding, a ship to follow): only that it might be on the way, so that the
+# places aren't given away. [] if none of them is.
+const MIGHT := "Might be on the way to your location."
+
+
 static func any_of(game, places: Array, route: Array, targets: Array) -> Array:
-	var out: Array = []
 	for p in places:
 		var line: String = hint(game, route, p)
 		if line == "":
 			line = direction(game, p, targets)
-		if line != "" and not line in out:
-			out.append(line)
-	return out
+		if line != "":
+			return [line if places.size() == 1 else MIGHT]
+	return []

@@ -285,6 +285,7 @@ static func _done(game, n: int, c: Dictionary) -> void:
 	_spend(game, c.get("days", 0))
 	var w: Dictionary = state(game)
 	w.done.append(n)
+	game.matters.after["day"] = game.day()          # the last day anything moved: only comms.gd reads it
 	w.play.erase(str(n))
 	if w.done.size() < stage(game).size():
 		return

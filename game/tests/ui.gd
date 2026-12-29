@@ -210,7 +210,14 @@ func screens() -> void:
 		check(Market.average(ui.data, good, "sell") <= Market.average(ui.data, good, "buy"), "sells for no more: " + good)
 	ui.look_at("tab", "Market")
 	await process_frame
-	check(_on_screen(ui, "(usual: %d and %d)" % [Market.average(ui.data, "water", "buy"), Market.average(ui.data, "water", "sell")]) and _on_screen(ui, "cheap here"), "the Market says what is usual")
+	check(_on_screen(ui, "usually %d" % Market.average(ui.data, "water", "buy")) and _on_screen(ui, "usually %d" % Market.average(ui.data, "water", "sell")) and _on_screen(ui, "  cheap"), "the Market says what is usual")
+	for good in ui.data.goods:                       # a row for each good, with a button for all that can be done with it
+		var line: Node = ui.find_child("Good_" + good, true, false)
+		check(line.get_combined_minimum_size().x <= 790.0, "the board fits beside the messages: %s, %d" % [good, line.get_combined_minimum_size().x])
+		check(line != null, "a row on the board: " + good)
+		var chips: Array = line.find_children("*", "Button", true, false).map(func(b): return b.get_meta("action"))
+		var most: int = Market.can_buy(ui.game, good)
+		check(chips.has({"type": "buy", "good": good, "crates": 1}) == (most > 0) and chips.has({"type": "buy", "good": good, "crates": most}) == (most > 0), "its buttons: " + good)
 
 	var plans: Array = []                            # the deck plan: from the data, the same whoever the spy is
 	var spies := {}
@@ -1185,11 +1192,36 @@ func two_jobs_page() -> void:
 	ui.look_at("tab", "Map")
 	await process_frame
 	check(ui.find_child("MapBack", true, false) == null, "opened by its own tab, the Map has nowhere to go back to")
+	var kept: Array = [ui.game.dossier, ui.game.watch, ui.game.chapter, ui.game.career]          # a story left lying: a buoy on the Dock and in the bar
+	if ui.game.chapter.is_empty():
+		ui.game.chapter = {"outcome": "caught", "day": ui.game.day()}
+	if ui.game.career.is_empty():                # Command's offer comes first
+		ui.game.career = {"id": "trader", "day": 0}
+	ui.game.dossier = {"brief": "orrey", "seen": []}
+	ui.game.watch += 60 * 4
+	for tab in ["Dock", "Bar"]:
+		ui.look_at("tab", tab)
+		await process_frame
+		check(ui.find_child("Buoy", true, false) != null and _on_screen(ui, "Tollhouse"), "a message buoy is waiting: " + tab)
+	ui.find_child("Buoy", true, false).find_child("OnMap*", true, false).pressed.emit()
+	await process_frame
+	check(ui.tab == "Map" and ui.port_pick == "tollhouse", "and its button shows the place")
+	ui.game.dossier = kept[0]
+	ui.game.watch = kept[1]
+	ui.game.chapter = kept[2]
+	ui.game.career = kept[3]
+	ui.leave_map()
+	ui.look_at("tab", "Map")
+	ui.map_back = {}
+	await process_frame
 	var was: bool = ui.pictures
 	ui.pictures = true
 	ui.game.cash += 1000
-	ui.game.next_treat = ui.game.day()
 	ui.game.debts = {}
+	var clock: int = ui.game.watch
+	while Pages.night_out(ui.game).is_empty():       # an evening that somebody tells you about
+		ui.game.watch += 4
+	ui.game.next_treat = ui.game.day()
 	for f in ui.game.notoriety:
 		ui.game.notoriety[f] = 0
 	ui.act({"type": "treat"})
@@ -1198,6 +1230,14 @@ func two_jobs_page() -> void:
 	ui.find_child("CarryOn", true, false).pressed.emit()
 	await process_frame
 	check(ui.find_child("Night", true, false) == null, "and Carry on goes back")
+	while not Pages.night_out(ui.game).is_empty():   # and one that nobody does
+		ui.game.watch += 4
+	ui.game.next_treat = ui.game.day()
+	ui.act({"type": "treat"})
+	await process_frame
+	check(ui.done.is_empty() and ui.find_child("Night", true, false) == null and Pages.night_notice(ui.game) in ui.message, "some nights there's only a line about it")
+	while Pages.night_out(ui.game).is_empty():
+		ui.game.watch += 4
 	for f in ui.game.notoriety:                 # known everywhere: sooner or later there's trouble
 		ui.game.notoriety[f] = 4
 	for n in 60:
@@ -1212,6 +1252,7 @@ func two_jobs_page() -> void:
 	for f in ui.game.notoriety:
 		ui.game.notoriety[f] = 0
 	ui.done = {"night": Pages.night_out(ui.game)}
+	ui.game.watch = clock             # the offers below are of the day this began
 	ui.pictures = was
 	ui.refresh()
 	await process_frame

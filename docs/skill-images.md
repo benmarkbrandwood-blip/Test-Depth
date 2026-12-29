@@ -30,6 +30,39 @@
 
 The recipe reproduces: ship 1 redrawn from its prompt and seed was identical pixel for pixel (same service, 2026-12-15).
 
+## Drawing on this computer (since 2026-12-30)
+
+The same model as the hosted tool, Z-Image Turbo, with no allowance to run out and nothing sent anywhere. **Use it for any new picture made from words.** Turned views and cut-outs still need the hosted tools.
+
+```
+tools/pictures/draw_local.py OUTDIR JOBS.json       JOBS: {"name": [seed, "prompt"], ...}
+```
+
+- About 35 seconds a picture at 1536x864, after 2 to 4 minutes of starting up, so draw in batches. Pictures already in OUTDIR are skipped: to redraw one, move it away.
+- It takes the graphics card's lock, so it waits its turn with the video tools and the language model. It needs about 13 GB of free memory: don't run the full test suite beside it.
+- The model files (21 GB) are in `/mnt/windows/hf-video-cache`, with the video models: `Tongyi-MAI/Z-Image-Turbo` (all but the transformer) and `Comfy-Org/z_image_turbo` (the transformer, bf16). Both Apache 2.0.
+- File with `record.py local DEST PICTURE SEED PROMPT`, so that the recipe says where it was drawn.
+- The same prompt and seed give nearly the same picture as the hosted tool, not the identical one. Keep the file.
+- **Speed:** the weights must be copied out of the file into memory (`in_memory`). Left in the file they are read from the disk at every step: a minute a step, and it looks as though it has hung.
+
+**If `hf-mcp-server` is missing from `/mcp`:** it is set up for one project folder at a time. From this folder run `~/.local/bin/claude mcp add --transport http hf-mcp-server "https://huggingface.co/mcp?login"`, restart, and sign in with `/mcp`. The claude.ai Hugging Face connection is a different one, and has picture-making turned off.
+
+## What works in a prompt, and what doesn't (keep adding)
+
+Look at every picture at full size, beside the person's own portrait in `images/crew/<id>/face.webp`.
+
+| Wanted | Doesn't work | Works |
+|---|---|---|
+| Kovac, Haro looking like themselves | hair and clothes alone ("tousled black hair"): the face came out as somebody else's | where the face is from, and its features: "handsome Croatian man, tanned, strong jaw", "young Spanish woman with olive skin" |
+| Teller's grease smudge | "a small grease smudge on one cheek": drawn as a bruise or a cut | leave it out: "a clean unmarked face" |
+| No writing on lanterns | "paper lanterns", "lantern-lit night market": Chinese lettering, whatever else is said | "an evening street market with strings of bare light bulbs" |
+| No numerals on a roulette wheel | "no numbers" | "pockets are plain blank red and black" |
+| Somebody watching a boxing match | "at a boxing match, both arms up", "two gloved boxers": the gloves go on the person watching | the person "in the stands, bare fists in the air", the ring small and far below |
+| The backs of playing cards | "a fan of playing cards seen from their backs": half fronts, half backs | cards "held close to the chest so that we see only the backs" |
+| A game booth without a headset | | say what is there, not only what isn't: "face bare and clearly seen" |
+
+In general: this model pays little heed to "no ...". Describe the thing you do want in the place where the unwanted one would go. Anything named in the prompt may turn up on or in the hands of the main person.
+
 ## Reference views first
 
 Every person and every thing that will appear again gets six views, people also a face close-up, **before** any scene uses it.

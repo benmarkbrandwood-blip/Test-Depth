@@ -777,6 +777,24 @@ static func liaison_line(game, count: int) -> int:
 	return (pick + 1) % count if pick == before else pick
 
 
+# A message buoy that has caught up with a ship that let the story lie: who sent it, what they want, and the way there.
+static func _buoy(ui, page: Node) -> void:
+	var b: Dictionary = Comms.buoy(ui.game)
+	if b.is_empty():
+		return
+	var box := VBoxContainer.new()
+	box.name = "Buoy"
+	page.add_child(box)
+	_text(box, "A message buoy, addressed to you", true)
+	if b.from == "choir":
+		for line in b.lines:
+			_text(box, line)
+	else:
+		_liaison(ui, box, "face/brandt-cover", b.lines)
+	if b.place != "":
+		_on_map(ui, _row(box), b.place, "Show %s on map" % Words.port(ui.data, b.place))
+
+
 static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
 	var across := HBoxContainer.new()
 	page.add_child(across)
@@ -978,8 +996,8 @@ static func _port(ui, page: Node) -> void:
 			if Jobs.refusal(game, offer) != "":
 				refused[offer.id] = Jobs.refusal(game, offer)
 		offers = Jobs.candidates(game)
-	if Comms.speaker(game) == 0 and Comms.overdue(game) and not Career.offered(game) and Comms.say(game, 0) != "":
-		_liaison(ui, page, "face/brandt-cover", [Comms.say(game, 0)])      # the liaison finds an overdue ship
+	if not Career.offered(game) and not Comms.buoy(game).is_empty():
+		_buoy(ui, page)
 	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[liaison_line(game, lines.size())]])
@@ -1715,6 +1733,8 @@ static func closed(ui, box: Node) -> void:
 # Who is seen enjoying themselves on a night on the town, and at what: one or two of those aboard, chosen by the game's number and the day.
 # A monastery or a research station has no casino: only the quieter evenings.
 static func night_out(game) -> Array:
+	if Rng._fnv1a("%d:night:none:%d:%d" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0)]) % 4 == 0:      # some nights nobody tells you what they did
+		return []
 	var quiet: bool = not Bar.venue(game) in ["bar", "cafe"]
 	var aboard: Array = Bar.companions(game).map(func(p): return game.hired.get(p, p))
 	var all: Array = game.data.night.outings.filter(func(o): return o.who in aboard and (o.quiet == 1 or not quiet))
@@ -1735,7 +1755,13 @@ static func _night_key(game, o: Dictionary) -> int:
 	return Rng._fnv1a("%d:night:%d:%d:%s:%s" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0), o.who, o.what])
 
 
-const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall"}      # the bar picture that suits it
+const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall", "coffee": "cafe", "garden": "garden", "view": "watch", "vr": "city"}      # the bar picture that suits it
+
+
+# The line for a night with no card: somebody else's business.
+static func night_notice(game) -> String:
+	var all: Array = game.data.night.notices
+	return all[Rng._fnv1a("%d:night:notice:%d" % [game.game_seed, game.day()]) % all.size()]
 
 
 static func _night(ui, box: Node) -> void:
@@ -1757,7 +1783,7 @@ static func _night(ui, box: Node) -> void:
 			_text(side, o.text)
 			continue
 		# No picture of that evening yet: where it was, and their own face beside the words.
-		_picture(side, "places/market-night" if o.quiet == 1 else "places/bar-" + EVENINGS.get(o.what, "night"), 340)
+		_picture(side, "places/market-night" if o.quiet == 1 and not EVENINGS.has(o.what) else "places/bar-" + EVENINGS.get(o.what, "night"), 340)
 		var under := HBoxContainer.new()
 		under.add_theme_constant_override("separation", 12)
 		side.add_child(under)
@@ -2008,7 +2034,7 @@ static func _map(ui, page: Node) -> void:
 		chart.game = game
 		chart.picked_port = ui.port_pick
 		chart.picked.connect(ui.show_system)
-		_text(page, "The lanes. Click a system to see its map.", true)
+		_text(page, "The lanes. Point at a system to see the places in it, or click it for its map.", true)
 		page.add_child(chart)
 		_text(page, _whereabouts(ui)).name = "Whereabouts"
 		var out := _row(page)
@@ -2297,32 +2323,99 @@ static func _market(ui, page: Node) -> void:
 		return
 	_cry(ui, page, "vendors")
 	_traveller(ui, page)
-	_text(page, "Free hold: %d crates." % Market.space(game), true)
-	for good in ui.data.goods:
-		var held: int = game.cargo.get(good, 0)
-		var legal: String = "" if ui.data.goods[good].legal == "legal" else " (%s)" % ui.data.goods[good].legal
-		var paid: String = ", paid %d" % (game.cargo_cost[good] / held) if held > 0 else ""
-		var buying: int = Market.price(game, good, "buy")
-		var selling: int = Market.price(game, good, "sell")
-		var usual_buy: int = Market.average(ui.data, good, "buy", ui.data.system_of(ui.game.port))
-		var usual_sell: int = Market.average(ui.data, good, "sell", ui.data.system_of(ui.game.port))
-		var mark: String = "  —  cheap here" if buying * 100 <= usual_buy * 95 else ("  —  sells well here" if selling * 100 >= usual_sell * 105 else "")
-		var best: Dictionary = Market.best_seen(game, good)
-		var was: String = "" if best.is_empty() else "  —  was %d at %s" % [best.price, Words.port(ui.data, best.at)]
-		_text(page, "%s%s: buy %d, sell %d (usual: %d and %d), aboard %d%s%s%s" % [Words.good(ui.data, good), legal,
-			buying, selling, usual_buy, usual_sell, held, paid, mark, was])
-		var row := _row(page)
-		var buy: int = Market.can_buy(game, good)
-		var sell: int = Market.can_sell(game, good)
-		if buy > 0:
-			_chip(ui, row, "Buy 1", {"type": "buy", "good": good, "crates": 1})
-		if buy > 1:
-			_chip(ui, row, "Buy %d" % buy, {"type": "buy", "good": good, "crates": buy})
-		if sell > 0:
-			_chip(ui, row, "Sell 1", {"type": "sell", "good": good, "crates": 1})
-		if sell > 1:
-			_chip(ui, row, "Sell %d" % sell, {"type": "sell", "good": good, "crates": sell})
+	_stalls(ui, page)
 	_samples(ui, page)
+
+
+# The prices, as a lit board: a row for each good, what it costs and fetches here beside the usual price, what is aboard, and the buttons.
+const BOARD := [["Goods", 96], ["To buy here", 104], ["To sell here", 104], ["Aboard", 88], ["Best seen elsewhere", 104], ["", 208]]      # as wide as the page is at 1280
+const CHEAP := Color(0.45, 0.95, 0.6)
+const PAYS := Color(1.0, 0.8, 0.35)
+const GLOW := Color(0.45, 0.85, 1.0)
+
+
+static func _stalls(ui, page: Node) -> void:
+	var game = ui.game
+	var here: String = ui.data.system_of(game.port)
+	var cheap: Array = []
+	var pays: Array = []
+	var rows: Array = []
+	for good in ui.data.goods:
+		var r := {"good": good, "buy": Market.price(game, good, "buy"), "sell": Market.price(game, good, "sell"),
+			"usual_buy": Market.average(ui.data, good, "buy", here), "usual_sell": Market.average(ui.data, good, "sell", here)}
+		r["cheap"] = r.buy * 100 <= r.usual_buy * 95
+		r["pays"] = r.sell * 100 >= r.usual_sell * 105
+		if r.cheap:
+			cheap.append(Words.good(ui.data, good).to_lower())
+		if r.pays:
+			pays.append(Words.good(ui.data, good).to_lower())
+		rows.append(r)
+	_text(page, "Free hold: %d crates." % Market.space(game), true)
+	if not cheap.is_empty():
+		_text(page, "Cheap here: %s." % Places.listed(cheap)).add_theme_color_override("font_color", CHEAP)
+	if not pays.is_empty():
+		_text(page, "Sells well here: %s." % Places.listed(pays)).add_theme_color_override("font_color", PAYS)
+	var board := VBoxContainer.new()
+	board.name = "Board"
+	board.add_theme_constant_override("separation", 2)
+	page.add_child(board)
+	var top := _board_row(board, Color(0.10, 0.28, 0.40, 0.95))
+	for column in BOARD:
+		_board_cell(top, column[1], [[column[0], GLOW, 15]])
+	for r in rows:
+		var held: int = game.cargo.get(r.good, 0)
+		var row := _board_row(board, Color(0.05, 0.20, 0.15, 0.9) if r.cheap else (Color(0.20, 0.15, 0.05, 0.9) if r.pays else Color(0.04, 0.10, 0.16, 0.85)))
+		row.name = "Good_" + r.good
+		var legal: String = ui.data.goods[r.good].legal
+		_board_cell(row, BOARD[0][1], [[Words.good(ui.data, r.good), Color.WHITE, 16]] + ([] if legal == "legal" else [[legal, Color(1.0, 0.55, 0.45), 13]]))
+		_board_cell(row, BOARD[1][1], [["%d cr" % r.buy + ("  cheap" if r.cheap else ""), CHEAP if r.cheap else Color.WHITE, 16], ["usually %d" % r.usual_buy, DIM, 13]])
+		_board_cell(row, BOARD[2][1], [["%d cr" % r.sell + ("  high" if r.pays else ""), PAYS if r.pays else Color.WHITE, 16], ["usually %d" % r.usual_sell, DIM, 13]])
+		_board_cell(row, BOARD[3][1], [["%d" % held, Color.WHITE, 16], ["paid %d each" % (game.cargo_cost[r.good] / held), DIM, 13]] if held > 0 else [["none", DIM, 15]])
+		var best: Dictionary = Market.best_seen(game, r.good)
+		_board_cell(row, BOARD[4][1], [["none yet", DIM, 15]] if best.is_empty() else [["%d cr" % best.price, PAYS if best.price > r.buy else Color.WHITE, 16], ["at %s" % Words.port(ui.data, best.at), DIM, 13]])
+		var chips := HBoxContainer.new()
+		chips.custom_minimum_size.x = BOARD[5][1]
+		chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(chips)
+		for side in ["buy", "sell"]:
+			var most: int = Market.can_buy(game, r.good) if side == "buy" else Market.can_sell(game, r.good)
+			for n in ([1, most] if most > 1 else ([1] if most == 1 else [])):
+				_chip(ui, chips, "%s %d" % [side.capitalize(), n], {"type": side, "good": r.good, "crates": n}).add_theme_font_size_override("font_size", 14)
+	_text(page, "\"Usually\" is the average across %s. The best price elsewhere is the most you've seen anyone pay for it, on your own visits." % ui.data.systems[here].name)
+
+
+const DIM := Color(0.62, 0.72, 0.80)
+
+
+static func _board_row(board: Node, colour: Color) -> HBoxContainer:
+	var panel := PanelContainer.new()
+	var look := StyleBoxFlat.new()
+	look.bg_color = colour
+	look.border_color = Color(GLOW, 0.35)
+	look.border_width_bottom = 1
+	look.border_width_left = 3
+	look.set_content_margin_all(5)
+	look.content_margin_left = 10
+	panel.add_theme_stylebox_override("panel", look)
+	board.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	panel.add_child(row)
+	return row
+
+
+# A column's worth of lines, each [words, colour, size].
+static func _board_cell(row: Node, width: int, lines: Array) -> void:
+	var cell := VBoxContainer.new()
+	cell.custom_minimum_size.x = width
+	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cell.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cell.add_theme_constant_override("separation", -3)
+	row.add_child(cell)
+	for line in lines:
+		var label := _text(cell, line[0])
+		label.add_theme_color_override("font_color", line[1])
+		label.add_theme_font_size_override("font_size", line[2])
 
 
 # The bar: a round at a time, and the jobs heard of here.
@@ -2330,6 +2423,8 @@ static func _bar(ui, page: Node) -> void:
 	var game = ui.game
 	var venue: Dictionary = Bar.venue_info(game)
 	_text(page, venue.title % Words.port(ui.data, game.port), true)
+	if not Career.offered(game):
+		_buoy(ui, page)
 	var look: String = ui.data.bar.styles.get(ui.data.ports[game.port].kind, "") if Bar.venue(game) == "bar" else Bar.venue(game)
 	if look != "" and is_night(game) and Bar.venue(game) == "bar" and ResourceLoader.exists("res://art/pic/places/bar-night.webp"):
 		look = "night"
@@ -2391,7 +2486,6 @@ static func _traces(ui, page: Node) -> void:
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
 		_text(page, "Follow the %s, because %s. You'll be paid %d cr when you come back and tell your client, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
-		_text(page, "It calls at %s." % Places.listed(offer.stops.map(func(p): return Words.port(ui.data, p)))).name = "Haunts_" + offer.id
 		_your_way(ui, page, offer.stops, direction_targets(game, ui.data))
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
@@ -2435,7 +2529,6 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 		_text(page, "Illegal, and it's murder: %s, who %s. You'll be paid %d cr when it's done and you come back here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	else:
 		_text(page, "Wanted alive: %s, who %s. You'll be paid %d cr for bringing them here, within %d days." % [offer.name, offer.crime, pay, days], true)
-	_text(page, "They've been known to go to %s." % Places.listed(offer.hides.map(func(p): return Words.port(ui.data, p)))).name = "Haunts_" + offer.id
 	_your_way(ui, page, offer.hides, targets)
 	var choices := _row(page)
 	if not Bounty.can_hold(game, offer):

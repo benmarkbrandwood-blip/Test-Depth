@@ -10,6 +10,13 @@
   "There's not much of a town here, but there's a lane with stalls in it, and somebody's put the lanterns up.",
   "It's a quiet sort of place, and it turns out that a quiet evening is what everybody wanted."
  ],
+ "notices": [
+  "They go off in different directions, and come back in the morning one at a time. Nobody says where they've been, and you don't ask.",
+  "You stay aboard with a book. They come in late, trying to be quiet, and somebody drops a shoe.",
+  "You hear about it the next day, in bits, and none of the bits fit together. Everybody's in a good mood, though.",
+  "Whatever they did, they're all humming the same tune at breakfast.",
+  "Everybody's back by morning, and nobody needs bailing out. You put it down as a success."
+ ],
  "outings": [
   {"who": "rauth", "what": "roulette", "quiet": 0, "text": "Rauth puts one small coin on red, purely to understand how the thing works. Red comes up. Rauth stays another two hours, to be certain."},
   {"who": "rauth", "what": "hat", "quiet": 1, "text": "Rauth tries on eleven hats, and buys the first one. It suits its owner very well, and nobody's allowed to say so."},
@@ -42,6 +49,22 @@
   {"who": "quist", "what": "drink", "quiet": 0, "text": "Quist is buying. Nobody's ever seen that before, so everyone comes over to look, and they all get one too."},
   {"who": "quist", "what": "cheese", "quiet": 1, "text": "Quist tries nine cheeses and gives an opinion of each. The stallholder starts writing it down."},
   {"who": "sato", "what": "pinball", "quiet": 0, "text": "Sato plays pinball without a word, and without once looking round. When the bell goes there's a very small smile, and that's all you'll get."},
-  {"who": "sato", "what": "tea", "quiet": 1, "text": "Sato finds a tea stall with two stools, and sits on one of them for an hour. When you take the other, Sato pours you a cup."}
+  {"who": "sato", "what": "tea", "quiet": 1, "text": "Sato finds a tea stall with two stools, and sits on one of them for an hour. When you take the other, Sato pours you a cup."},
+  {"who": "teller", "what": "coffee", "quiet": 1, "text": "Teller asks how the coffee machine works, and the owner makes the mistake of answering. By closing time it's in pieces on the counter, and the coffee's better."},
+  {"who": "castell", "what": "coffee", "quiet": 1, "text": "Castell sends the first coffee back, and the second. The third is perfect. Castell tells the owner so, and the owner has to sit down."},
+  {"who": "ferro", "what": "coffee", "quiet": 1, "text": "Ferro has one coffee, no milk, by the window, and watches people who are late for things. It takes three hours. It's been a very good night."},
+  {"who": "rennick", "what": "coffee", "quiet": 1, "text": "The cup looks like a thimble in Rennick's hand. Rennick has ordered the one with the cream and the little biscuit, and won't be laughed at, and isn't."},
+  {"who": "rauth", "what": "vr", "quiet": 0, "text": "The game booth puts Rauth in charge of a cavalry charge. Rauth organises the horses into shifts, and wins without losing one."},
+  {"who": "haro", "what": "vr", "quiet": 0, "text": "Haro goes into the game booth to try a dragon. There's a safety notice, and Haro reads it all. Then there's a great deal of whooping."},
+  {"who": "krol", "what": "vr", "quiet": 0, "text": "Krol doesn't hold with game booths. Krol has been in this one since eight o'clock, and is the best goalkeeper it's ever seen."},
+  {"who": "oyelaran", "what": "vr", "quiet": 0, "text": "Oyelaran's fighting six robots at once in the game booth, and losing to all of them, and has already paid for another go."},
+  {"who": "kovac", "what": "view", "quiet": 1, "text": "Kovac takes you up to the observation room and names every light in the window. The last one's made up. It's a good name, though."},
+  {"who": "varga", "what": "view", "quiet": 1, "text": "There's a nebula in the big window, all red and gold. Varga has flown past it nine times, and says that this is the first time there's been a chance to look."},
+  {"who": "okoye", "what": "view", "quiet": 1, "text": "Okoye goes to look at the moons for five minutes. When you come by, an hour later, there's a second cup of tea on the bench, and it's for you."},
+  {"who": "sato", "what": "view", "quiet": 1, "text": "Sato stands at the window until the last moon's gone down. \"That one,\" says Sato, and points, and that's the whole conversation. You remember it for days."},
+  {"who": "anand", "what": "garden", "quiet": 1, "text": "Anand walks barefoot on the grass in the station gardens. There's a sign about that. Anand has hung a jacket over the sign."},
+  {"who": "brun", "what": "garden", "quiet": 1, "text": "Brun knows the names of all the roses, and tells you them, and then tells you not to tell anyone."},
+  {"who": "quist", "what": "garden", "quiet": 1, "text": "Quist falls asleep under an apple tree in the station gardens. The gardener puts a blanket there, and a bag of apples to take home."},
+  {"who": "bakker", "what": "garden", "quiet": 1, "text": "Bakker has never seen a pond before. There are fish in it. Bakker names them all, gets them mixed up, and starts again."}
  ]
 }

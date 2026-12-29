@@ -25,6 +25,12 @@ static func last_progress(game) -> int:
 	var days: Array = [game.chapter.get("day", 0), game.waking.get("day", 0), game.passenger.get("asked", 0), game.passenger.get("assayed", 0), game.passenger.get("done", 0), game.moons.get("day", 0)]
 	for f in game.dossier.get("seen", []):
 		days.append(f.day)
+	days += [game.moons.get("choir", 0), Choir.courier(game).get("day", 0)]
+	if After.on(game):
+		var s: Dictionary = After.state(game)
+		days += [s.day, s.over] + s.favours.values()
+		for i in s.list:
+			days += i.know.values() + [i.solved]
 	return days.max()
 
 
@@ -34,8 +40,35 @@ static func quiet_days(game) -> int:
 
 # Is there a live chapter, and has the Captain let it lie?
 static func overdue(game) -> bool:
+	if Chord.freed(game) and not After.on(game):        # the war is won, and nobody is waiting for anything
+		return false
 	return not game.chapter.is_empty() and game.ending.is_empty() and not game.dossier.is_empty() and not hint(game).is_empty() \
-		and not game.passenger.has("id") and quiet_days(game) >= game.data.comms.overdue_days
+		and quiet_days(game) >= game.data.comms.overdue_days
+
+
+# A message buoy waits for a ship that has let the story lie, wherever it docks (the Dock and the bar): {from, lines, place},
+# or {}. It says how long it has been, what is wanted and where to go. The Choir send their own about the cold place, once they have
+# told the Captain about it. Read from the game like the rest: nothing is saved.
+static func buoy(game) -> Dictionary:
+	if not overdue(game) or game.at != "" or not game.voyage.is_empty() or not game.dive.is_empty() or not game.fight.is_empty():
+		return {}
+	var h := hint(game)
+	if h.get("place", "") == game.port:        # already there: the page itself says what to do
+		return {}
+	var words: Dictionary = game.data.comms.buoy
+	var from := "choir" if h.call == "hollow" and Choir.courier(game).has("done") else ("friend" if After.on(game) else "command")
+	var quiet := quiet_days(game)
+	var n := 0                                 # the longer it has been, the plainer it gets
+	while n + 1 < words.after.size() and quiet >= words.after[n + 1]:
+		n += 1
+	var lines: Array = [words.found[from]]
+	lines.append(words[from][n] % quiet if words[from][n].contains("%d") else words[from][n])
+	if from == "choir":
+		lines.append(words.choir_where)
+	else:
+		var line: String = game.data.comms.calls[h.call][0]
+		lines.append(line % h.args if h.args.size() > 0 else line)
+	return {"from": from, "lines": lines, "place": h.get("place", "")}
 
 
 # The next thing that is wanted, as {call, args, place} or {} when there is nothing to say.
@@ -77,7 +110,7 @@ static func hint(game) -> Dictionary:
 	if not game.waking.has("done") or game.passenger.is_empty():
 		return {}
 	if game.passenger.has("id"):
-		return {"call": "assay", "args": []} if not game.passenger.has("assayed") else {}
+		return {"call": "assay" if not game.passenger.has("assayed") else "decide", "args": []}
 	if game.extra_bay == 0:
 		return {"call": "bay", "args": [data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
 	if not ("brig" in game.pods and "lab" in game.pods):

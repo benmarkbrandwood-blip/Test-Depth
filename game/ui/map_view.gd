@@ -287,7 +287,7 @@ func _draw() -> void:
 	var stacked := {}
 	for p in here:
 		draw_circle(data.spots[p], 15.0, Color.GOLD if p == at else (Color.DEEP_SKY_BLUE if p == chosen else Color.GRAY))
-		draw_string(font, data.spots[p] + Vector2(-60, 28), data.ports[p].name, HORIZONTAL_ALIGNMENT_CENTER, 120, 11)
+		draw_string(font, data.spots[p] + Vector2(-70, 33), data.ports[p].name, HORIZONTAL_ALIGNMENT_CENTER, 140, 15)
 	for mark in marks():
 		var row: int = stacked.get(mark.port, 0)
 		stacked[mark.port] = row + 1

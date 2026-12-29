@@ -7,7 +7,7 @@
    "lines": [
     "This game was designed, written, drawn and scored with the help of artificial intelligence. People chose, directed, checked and edited all of it.",
     "Design, story, code and tools: written with Claude, an AI assistant made by Anthropic (Claude Code).",
-    "Pictures and the sounds were made with open models, listed below, hosted by Hugging Face."
+    "Pictures and the sounds were made with open models, listed below, most of them hosted by Hugging Face."
    ]
   },
   {
@@ -29,7 +29,7 @@
   {
    "heading": "Pictures",
    "lines": [
-    "Every picture was made with the models below, run on Hugging Face Spaces, and chosen and corrected by the developers."
+    "Every picture was made with the models below, run on Hugging Face Spaces or on our own computer, and chosen and corrected by the developers."
    ],
    "models": [
     {

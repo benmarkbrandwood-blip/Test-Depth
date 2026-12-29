@@ -5457,6 +5457,20 @@ func test_comms() -> void:
 	game.dossier = {"brief": "orrey", "seen": []}
 	check(Comms.hint(game).call == "watch" and Comms.hint(game).place == "tollhouse" and not Comms.overdue(game), "the brief names where to go")
 	game.watch += 13 * game.WATCHES_PER_DAY
+	game.voyage = {}
+	game.port = "haven"
+	var b: Dictionary = Comms.buoy(game)
+	check(b.from == "command" and b.place == "tollhouse" and b.lines.any(func(l): return l.contains("Tollhouse")) and b.lines.any(func(l): return l.contains("%d days" % Comms.quiet_days(game))), "a message buoy finds an idle ship, with how long and where: %s" % [b])
+	game.port = "tollhouse"
+	check(Comms.buoy(game).is_empty(), "but not one that's already there")
+	game.port = "haven"
+	game.voyage = {"from": "haven", "to": "rafe", "left": game.watch, "arrive": game.watch + 4}
+	check(Comms.buoy(game).is_empty(), "nor one under way")
+	game.voyage = {}
+	var plain: String = b.lines[1]
+	game.watch += 30 * game.WATCHES_PER_DAY
+	check(Comms.buoy(game).lines[1] != plain, "and it gets plainer with time")
+	game.watch -= 30 * game.WATCHES_PER_DAY
 	check(Comms.overdue(game) and Comms.say(game, 0).contains("heard from you for") and Comms.say(game, 1).contains("Tollhouse"), "an idle ship is found, in both voices")
 	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
 	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": []}
@@ -5473,6 +5487,41 @@ func test_comms() -> void:
 	check(calls == ["bay", "pods", "more", "take"] and h.place == "citadel", "the next need, in order: %s" % [calls])
 	game.passenger = {"asked": 0, "id": "vant"}
 	check(Comms.hint(game).call == "assay", "then the assay")
+	game.watch += 13 * game.WATCHES_PER_DAY
+	check(not Comms.buoy(game).is_empty(), "a host left in the brig is asked after")
+	game.passenger["assayed"] = 0
+	check(Comms.hint(game).call == "decide" and not Comms.buoy(game).is_empty(), "and still, once examined")
+	game.passenger["done"] = 0                    # the Moons, and the Choir's errand
+	game.moons = {"day": game.day(), "heard": ["hollow"], "met": [], "talk": {}, "back": 0}
+	check(Comms.buoy(game).is_empty(), "nobody asks on the day something moved")
+	game.watch += 13 * game.WATCHES_PER_DAY
+	check(Comms.buoy(game).from == "command" and Comms.buoy(game).place == data.moons.moons.hollow.place, "Command asks after the cold place")
+	game.moons["courier"] = {"day": game.day()}
+	check(Comms.buoy(game).is_empty(), "taking the Choir's errand is something moving")
+	game.watch += 13 * game.WATCHES_PER_DAY
+	check(Comms.buoy(game).place == data.choir.place and Comms.buoy(game).lines[-1].contains("Cantor"), "an errand to the Choir left lying is asked after")
+	game.moons.courier["done"] = game.day()
+	game.moons["choir"] = game.day()
+	check(Comms.buoy(game).is_empty(), "not on the day it's done")
+	for days in [13, 15, 30]:
+		game.watch += days * game.WATCHES_PER_DAY
+		b = Comms.buoy(game)
+		check(b.from == "choir" and b.place == data.moons.moons.hollow.place and b.lines[1].contains("days"), "and then the Choir send their own, about the cold place")
+	game.moons.met = ["hollow"]
+	check(Comms.buoy(game).from == "command", "Brandt goes on asking after the first Moon is met: %s" % [Comms.hint(game)])
+	game.moons.met = ["hollow"] + data.moons.trials.keys()
+	check(Comms.buoy(game).place == data.chord.order[0], "and names the next of the seven worlds")
+	game.moons["chord"] = {"released": data.chord.order.duplicate(), "freed": game.day()}
+	game.watch += 40 * game.WATCHES_PER_DAY
+	check(Comms.buoy(game).is_empty() and not Comms.overdue(game), "and nobody asks for anything once the war's won")
+	load("res://core/after.gd").begin(game)
+	game.port = data.ports.keys().filter(func(p): return not load("res://core/after.gd").places(game).any(func(x): return x.port == p))[0]
+	check(Comms.buoy(game).is_empty(), "Part 2 starts with time to look round")
+	game.watch += 13 * game.WATCHES_PER_DAY
+	b = Comms.buoy(game)
+	check(b.from == "friend" and b.place != "" and data.ports[b.place].name in b.lines[-1], "and Brandt writes as a friend: %s" % [b])
+	for from in ["command", "friend", "choir"]:
+		check(data.comms.buoy[from].size() == data.comms.buoy.after.size() and data.comms.buoy.found.has(from), "words for every length of silence: " + from)
 	for key in data.comms.calls:
 		for who in 2:
 			check(data.comms.calls[key][who] is String, "a line for each voice: %s" % key)
@@ -6648,7 +6697,9 @@ func test_ways() -> void:
 	var near: Array = [{"port": path[0], "label": "you have a delivery to make", "path": [path[0]]}]
 	check(Hints.direction(game, far, near).contains("goes through %s" % data.ports[path[0]].name), "and work that goes further, past it")
 	check(Hints.direction(game, "greenreach", target) == "", "but not a place the other way")
-	check(Hints.any_of(game, ["greenreach", path[0], far], [], target).size() == 2, "of several places, a line for each that's on the way")
+	check(Hints.any_of(game, ["greenreach", path[0], far], [], target) == [Hints.MIGHT], "of several places, only that it might be on the way: no place is named")
+	check(Hints.any_of(game, ["greenreach", "greenreach"], [], target).is_empty(), "and nothing if none of them is")
+	check(Hints.any_of(game, [path[0]], [], target) == [Hints.direction(game, path[0], target)], "one place to go keeps its own hint")
 	check(Hints.any_of(game, [path[0]], [path[0], far], target) == [Hints.hint(game, [path[0], far], path[0])], "a route being followed comes first")
 	Hints.mode = "off"
 	check(Hints.any_of(game, [far], [far], target).is_empty(), "and nothing when the hints are off")
@@ -6684,6 +6735,14 @@ func test_ways() -> void:
 	game.port = "haven"
 	view.shown = ""
 	check(MapView.lane_leg(game).is_empty() and chart.way().size() == 3 and view.ship_way() != Vector2.ZERO, "nor does the escape from the wreck")
+	chart.size = Vector2(620, 420)
+	for id in data.systems:                      # the panel that lists a system's places
+		check(Rect2(Vector2.ZERO, chart.size).encloses(chart.panel_box(id)), "the panel for %s is whole on the chart: %s" % [id, chart.panel_box(id)])
+		check(chart.places_in(id).map(func(r): return r[0]) == data.systems[id].ports.map(func(p): return data.ports[p].name), "and lists every place in %s" % id)
+		check(chart.system_at(chart.spot(id)) == id, "found by the mouse: " + id)
+	check(chart.system_at(Vector2(2, 2)) == "", "and nothing where there's no system")
+	game.voyage = {}
+	check(chart.places_in("grenzstern").any(func(r): return r[1].begins_with("your ship") and r[0] == "Haven"), "the panel says where the ship is")
 	view.free()
 	chart.free()
 
@@ -6698,6 +6757,10 @@ func test_night_out() -> void:
 		for quiet in [0, 1]:
 			check(data.night.outings.any(func(o): return o.who == who and o.quiet == quiet), "%s has an evening out (%s)" % [who, "quiet" if quiet else "lively"])
 		check(ResourceLoader.exists("res://art/pic/face/%s.webp" % who), "and a face: %s" % who)
+	for what in Pages.EVENINGS:
+		check(data.night.outings.any(func(o): return o.what == what), "an evening that somebody has: %s" % what)
+	for what in ["coffee", "drink", "vr", "view", "garden"]:
+		check(data.night.outings.any(func(o): return o.what == what), "somebody does this: %s" % what)
 	for what in Pages.EVENINGS.values() + ["night"]:
 		check(ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % what), "a bar to have it in: %s" % what)
 	var game = fresh(7)
@@ -6711,10 +6774,11 @@ func test_night_out() -> void:
 		var out: Array = Pages.night_out(game)
 		sizes[out.size()] = 1
 		check(game.rng.states == state and out == Pages.night_out(game), "the same evening each time it's asked for, and no dice")
-		check(out.size() == 1 or out[0].who != out[1].who, "never the same person twice")
+		check(out.size() < 2 or out[0].who != out[1].who, "never the same person twice")
+		check(not out.is_empty() or Pages.night_notice(game) in data.night.notices, "a night with no card has a line instead")
 		for o in out:
 			seen[o.who] = 1
-	check(sizes.keys().all(func(n): return n in [1, 2]) and sizes.size() == 2, "one or two of them")
+	check(sizes.keys().all(func(n): return n in [0, 1, 2]) and sizes.size() == 3, "one or two of them, and some nights nobody")
 	check(seen.has("bakker") and seen.has("rauth") and not seen.has("teller") and not seen.has("haro"), "whoever's aboard now, and nobody who isn't: %s" % [seen.keys()])
 	game.port = data.ports.keys().filter(func(p): return data.ports[p].kind in data.bar.venue_of and data.bar.venue_of[data.ports[p].kind] != "cafe")[0]
 	for d in 20:
