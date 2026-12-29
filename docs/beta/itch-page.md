@@ -1,6 +1,6 @@
 # itch.io page text (paste-ready)
 
-The main description for the game's page, with the updates under it. Written for 0.1.6. The full 0.1.6 post is `itch-0.1.6.md`.
+The main description for the game's page, with the updates under it. Written for 0.1.7. The full 0.1.7 post is `itch-0.1.7.md`.
 
 ---
 
@@ -39,6 +39,15 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 ---
 
 ## Updates
+
+### 0.1.7: the Captain's diary, a night on the town, and a market you can read
+
+- **The diary is nearly twice as long**, reads more like a novel, and comes out different in each game.
+- **A night on the town:** 48 evenings out with the crew, each with a picture and short films.
+- **A market board** that shows what's cheap here and where it sells for more.
+- **Work that's going your way:** jobs from here to wherever you choose on the Map, and your ship and your job on the lane chart.
+- **A nudge from the story** if you've wandered off from it.
+- Your saves still work.
 
 ### 0.1.6: Part 2, the peace after the war
 
