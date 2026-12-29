@@ -51,6 +51,7 @@ var expeditions: Dictionary = {}    # sites that can be explored: what the finds
 var states: Dictionary = {}        # id -> trade or war state
 var diary_ids: Dictionary = {}     # the Captain's diary: id -> entry
 var diary_on: Dictionary = {}      # event kind -> the entries it can bring
+var diary_threads: Array = []       # the small stories a game can pick from
 var diary_after: Dictionary = {}   # entry id -> the look-backs that may follow it
 var errors: PackedStringArray = []
 var _travel: Dictionary = {}  # "a>b" -> days
@@ -110,8 +111,11 @@ func load_from(dir: String) -> bool:
 	diary_ids = {}
 	diary_on = {}
 	diary_after = {}
+	diary_threads = []
 	for entry in raw.diary.entries:
 		diary_ids[entry.id] = entry
+		if entry.has("thread") and not entry.thread in diary_threads:
+			diary_threads.append(entry.thread)
 		for pair in [["on", diary_on], ["after", diary_after]]:
 			for key in entry.get(pair[0], []):
 				if not pair[1].has(key):

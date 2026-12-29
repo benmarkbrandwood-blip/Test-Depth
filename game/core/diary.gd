@@ -10,6 +10,7 @@ const Losses = preload("losses.gd")
 const Expedition = preload("expedition.gd")
 const Chord = preload("chord.gd")
 const After = preload("after.gd")
+const Bounty = preload("bounty.gd")
 
 const POSTS := {"first_officer": "rauth", "engineer": "teller", "navigator": "kovac", "security": "okoye"}
 
@@ -56,6 +57,9 @@ static func tick(game, action: Dictionary) -> void:
 	var d: Dictionary = game.diary
 	if game.day() > d.day:
 		_close(game)
+		if game.day() - d.day >= 4:           # a long wait or journey is one action: a day in the middle of it may have a page too
+			d.day += (game.day() - d.day) / 2
+			_close(game)
 		d.day = game.day()
 	var type: String = action.get("type", "")
 	if type == "confront":
@@ -91,7 +95,7 @@ static func _consider(game, e: Dictionary, type: String) -> void:
 	var most := 0
 	var slots := {}
 	for entry in game.data.diary_on.get(e.kind, []):
-		if entry.weight <= 2 and game.day() - _last_day(d) < cfg(game).common_after[entry.weight - 1]:      # everyday things don't fill the book
+		if entry.weight <= 2 and not _sight(entry) and game.day() - _last_day(d) < cfg(game).common_after[entry.weight - 1]:      # everyday things don't fill the book
 			continue
 		if not _fits(game, entry, e, type):
 			continue
@@ -102,7 +106,7 @@ static func _consider(game, e: Dictionary, type: String) -> void:
 				d.ask = {"id": entry.id, "day": game.day(), "slots": slots}
 			continue
 		var worth: int = entry.weight * 10 + entry.get("if", {}).size() + entry.get("needs", []).size() + (1 if entry.has("once") else 0)
-		if worth > most:
+		if worth > most or worth == most and _pick(game, entry.id) % 2 == 0:       # of equals, a different one in each game
 			var n: int = _line(game, entry, slots)
 			if n >= 0:
 				got = entry
@@ -126,15 +130,25 @@ static func _offer(game, entry: Dictionary, n: int, slots: Dictionary) -> void:
 		_look_back(game, entry.id, slots, game.day())
 		game.thought += ("\n\n" if game.thought != "" else "") + text
 		return
+	var sight: Dictionary = d.best.get("sight", {"id": d.best.ids[0], "line": d.best.line, "text": d.best.text} if not d.best.is_empty() and _sight(game.data.diary_ids[d.best.ids[0]]) else {})
 	if not entry.has("flash") and entry.weight <= d.best.get("w", 0):
+		if _sight(entry) and sight.is_empty():        # what happened keeps the page, and the new place goes underneath
+			d.best["sight"] = {"id": entry.id, "line": n, "text": text}
 		return
 	if entry.has("flash"):
 		game.thought = text
 	d.best = {"ids": [entry.id], "line": n, "text": text, "w": entry.weight, "slots": slots, "flash": 1 if entry.has("flash") else 0}
+	if not sight.is_empty():
+		d.best["sight"] = sight
+
+
+# The first sight of a place.
+static func _sight(entry: Dictionary) -> bool:
+	return "first_visit" in entry.get("needs", [])
 
 
 static func _fits(game, entry: Dictionary, e: Dictionary, type: String) -> bool:
-	if entry.has("once") and game.diary.used.has(entry.id):
+	if entry.has("once") and game.diary.used.has(entry.id) or entry.has("thread") and not entry.thread in threads(game):
 		return false
 	var wants: Dictionary = entry.get("if", {})
 	for key in wants:
@@ -146,6 +160,8 @@ static func _fits(game, entry: Dictionary, e: Dictionary, type: String) -> bool:
 # The conditions an entry can ask for (the table in the plan).
 static func holds(game, need: String, e: Dictionary, type: String) -> bool:
 	var c: Dictionary = cfg(game)
+	if ":" in need:
+		return _holds_one_of(game, need.get_slice(":", 0), need.get_slice(":", 1).split("/"))
 	match need:
 		"spy_open": return game.chapter.is_empty() and game.verdict == ""
 		"deadline_near": return game.chapter.is_empty() and game.verdict == "" and game.deadline - game.day() <= c.deadline_near
@@ -167,11 +183,63 @@ static func holds(game, need: String, e: Dictionary, type: String) -> bool:
 		"crew_hurt": return game.data.crew.has(e.get("hurt", "")) and e.share < 50 and Losses.holder(game, e.hurt) != ""
 		"morale_low": return game.morale <= c.morale_low
 		"morale_high": return game.morale >= c.morale_high
+		"docked": return game.diary.way == 0
+		"returned": return game.diary.way == 0 and game.diary.pages.any(func(p): return p.port == game.diary.port and p.to == "" and p.day < game.diary.day - 5)
+		"morale_fair": return game.morale >= 3
+		"morale_poor": return game.morale <= 2
+		"debt_heavy": return game.debts.values().reduce(func(sum, x): return sum + x.owed, 0) >= c.debt_heavy
+		"broken": return game.faults.values().any(func(f): return f.get("broken", 0) != 0)
+		"wanted": return game.notoriety.values().any(func(n): return n >= 3)
+		"tailing": return not game.trace.is_empty()
+		"spy_closed": return not game.chapter.is_empty() and game.chapter.day < game.diary.day
+		"spy_just_gone": return not game.chapter.is_empty() and game.chapter.day < game.diary.day and game.chapter.day >= game.diary.day - c.spy_recent
+		"brandt_known": return not game.chapter.is_empty() and not game.career.is_empty() and not After.on(game)
+		"file_open": return not game.dossier.is_empty() and not game.dossier.has("closed")
+		"ship_odd": return game.dossier.has("closed") and game.waking.is_empty()
+		"ship_secret": return not game.waking.is_empty() and game.waking.stage <= 2 and not game.waking.has("done")
+		"ship_known": return not game.waking.is_empty() and (game.waking.stage > 2 or game.waking.has("done"))
+		"moon_met": return not game.moons.get("met", []).is_empty()
+		"moons_far": return game.waking.is_empty() and game.moons.is_empty()
+		"war_on": return not game.moons.has("peace")
+		"mourning": return _recent(game, ["death_first", "death", "death_merc"], c.mourning)
 		"six_released": return Chord.released(game).size() == 6
 		"part_two_open": return After.on(game) and not After.over(game)
 		"part_two_done": return After.over(game)
 		"war_over": return game.moons.has("peace") and game.moons.peace <= game.diary.day      # the day the page is about, not the morning after
 	return false
+
+
+# A condition with a choice of values after it: "at:haven/rafe" is true at either.
+static func _holds_one_of(game, need: String, any: Array) -> bool:
+	var d: Dictionary = game.diary
+	match need:
+		"at": return d.way == 0 and d.port in any
+		"to": return d.way == 1 and d.to in any
+		"faction": return d.way == 0 and game.data.ports[d.port].faction in any
+		"state": return d.way == 0 and game.states.get(game.data.system_of(d.port), {}).get("id", "") in any
+		"job": return d.way == 1 and not game.job.is_empty() and game.data.jobs[game.job.id].to_port == d.to and game.data.jobs[game.job.id].type in any
+		"career": return game.career.get("id", "") in any
+		"hunting": return not game.warrant.is_empty() and game.day() - game.warrant.day >= 4 and [Bounty.kind(Bounty.entry(game, game.warrant.id)), "warrant"].filter(func(k): return k != "")[0] in any
+		"aboard": return any.any(func(id): return id in game.hired.values())
+		"recent": return _recent(game, any, cfg(game).recent_days)
+		"since": return d.day >= int(any[0])
+		"until": return d.day <= int(any[0])
+	return false
+
+
+static func _recent(game, ids: Array, days: int) -> bool:
+	return game.diary.pages.any(func(p): return p.id in ids and p.day < game.diary.day and p.day >= game.diary.day - days)
+
+
+# The small stories that run through this game's book: a few of them, a different few in each game.
+static func threads(game) -> Array:
+	var all: Array = game.data.diary_threads.duplicate()
+	all.sort_custom(func(a, b): return _thread_rank(game, a) < _thread_rank(game, b))
+	return all.slice(0, cfg(game).threads)
+
+
+static func _thread_rank(game, id: String) -> int:
+	return Rng._fnv1a("%d:thread:%s" % [game.game_seed, id])
 
 
 static func _dig(game, e: Dictionary) -> String:
@@ -220,6 +288,26 @@ static func _filled(game, text: String, slots: Dictionary) -> String:
 		if str(slots[s]) != "":
 			text = text.replace("{%s}" % s, str(slots[s]))
 	return "" if "{" in text else text
+
+
+# What a page about no particular event can name: where the ship is, or is going, and who the Captain is after.
+static func _about(game) -> Dictionary:
+	var d: Dictionary = game.diary
+	var out := {}
+	if d.way == 0:
+		out["here"] = game.data.ports[d.port].name
+	elif game.data.ports.has(d.to):
+		out["ahead"] = game.data.ports[d.to].name
+	if not game.warrant.is_empty():
+		out["target"] = Bounty.entry(game, game.warrant.id).name
+		var tried := []
+		for p in d.pages:
+			if p.day > game.warrant.day and p.to == "" and not p.port in tried:
+				tried.append(p.port)
+		if tried.size() > 1:
+			out["tried"] = game.data.ports[tried[-2]].name
+			out["tried_last"] = game.data.ports[tried[-1]].name
+	return out
 
 
 static func _slots(game, e: Dictionary) -> Dictionary:
@@ -297,9 +385,9 @@ static func _close(game) -> void:
 			continue
 		var entry: Dictionary = game.data.diary_ids[due.id]
 		var n: int = _line(game, entry, due.slots) if entry.get("needs", []).all(func(x): return holds(game, x, {}, "")) else -1
-		if n >= 0 and chosen.is_empty() and entry.weight >= best.get("w", 0) and best.get("flash", 0) == 0:
+		if n >= 0 and chosen.is_empty() and (not entry.has("thread") or not holds(game, "mourning", {}, "")) and entry.weight >= best.get("w", 0) and best.get("flash", 0) == 0:
 			chosen = {"ids": [due.id], "line": n, "text": _filled(game, _words(entry.lines[n]), due.slots), "w": entry.weight, "slots": due.slots}
-		elif d.day - due.day < cfg(game).due_days:       # not tonight: it can wait a little
+		elif entry.has("thread") or d.day - due.day < cfg(game).due_days:       # not tonight: it can wait a little, and a story waits until it's told
 			late.append(due)
 	d.due = late
 	if not chosen.is_empty():
@@ -318,7 +406,8 @@ static func _close(game) -> void:
 		if added != "":
 			text += "\n\n" + added
 		else:
-			text += _tail(game)
+			var tail := _tail(game)
+			text += tail if tail != "" else _aside(game, best)
 	var page := {"day": d.day, "port": d.port, "to": d.to, "id": best.ids[0] if not best.is_empty() else d.ask.id, "text": text}
 	d.pages.append(page)
 	if not d.ask.is_empty() and (d.ask.day < d.day or added != ""):      # left alone until the next page: never written
@@ -334,32 +423,76 @@ static func _look_back(game, id: String, slots: Dictionary, from: int) -> void:
 		game.diary.due.append({"id": entry.id, "day": from + entry.days[0] + _pick(game, "due:" + entry.id) % span, "slots": slots.duplicate()})
 
 
-static func _quiet(game) -> Dictionary:
+# After the day's news, sometimes, whatever else was on the Captain's mind. Never after something grave.
+static func _aside(game, best: Dictionary) -> String:
 	var d: Dictionary = game.diary
+	var entry: Dictionary = game.data.diary_ids[best.ids[0]]
+	var grave: bool = best.get("flash", 0) == 1 or best.ids[0] in cfg(game).grave or holds(game, "mourning", {}, "")
+	if best.has("sight") and not grave and best.w <= 4:
+		_use(d, best.sight.id, best.sight.line)
+		return "\n\n" + best.sight.text
+	if best.w > 3 or grave or "quiet" in entry.get("on", []) or entry.has("after") or _pick(game, "aside") % 100 >= cfg(game).aside_percent:
+		return ""
+	for due in d.due:                         # the next piece of a small story, if one has come due
+		var next: Dictionary = game.data.diary_ids[due.id]
+		if next.has("thread") and due.day <= d.day and _fits(game, next, {}, ""):
+			var n: int = _line(game, next, {})
+			if n >= 0:
+				d.due.erase(due)
+				_use(d, next.id, n)
+				_look_back(game, next.id, {}, d.day)
+				return "\n\n" + _filled(game, _words(next.lines[n]), {})
+	var got := _draw(game, _open(game, "aside"))
+	if got.is_empty():
+		return ""
+	_use(game.diary, got[0].id, got[1])
+	_look_back(game, got[0].id, {}, game.diary.day)
+	return "\n\n" + _filled(game, _words(got[0].lines[got[1]]), _about(game))
+
+
+# The entries of a kind that could be written tonight, each with the line it would use.
+static func _open(game, kind: String) -> Array:
 	var open: Array = []
-	for entry in game.data.diary_on.get("quiet", []):
-		if _fits(game, entry, {"kind": "quiet"}, ""):
-			var n: int = _line(game, entry, {})
+	var about := _about(game)
+	for entry in game.data.diary_on.get(kind, []):
+		if _fits(game, entry, {"kind": kind}, ""):
+			var n: int = _line(game, entry, about)
 			if n >= 0:
 				open.append([entry, n])
-	var heavy: Array = open.filter(func(o): return o[0].weight >= 4)
-	if heavy.is_empty() and (d.day - _last_day(d) < cfg(game).quiet_after or _pick(game, "quiet") % 100 >= cfg(game).quiet_percent):
-		return {}
+	return open
+
+
+# One of them, the weightier the likelier.
+static func _draw(game, open: Array) -> Array:
 	var total := 0
 	for o in open:
 		total += o[0].weight
 	if total == 0:
-		return {}
+		return []
 	var at: int = _pick(game, "which") % total
-	var got: Array = open[0]
 	for o in open:
 		at -= o[0].weight
 		if at < 0:
-			got = o
-			break
-	if not heavy.is_empty():
-		got = heavy[0]
-	return {"ids": [got[0].id], "line": got[1], "text": _filled(game, _words(got[0].lines[got[1]]), {}), "w": got[0].weight, "slots": {}}
+			return o
+	return open[0]
+
+
+static func _quiet(game) -> Dictionary:
+	var d: Dictionary = game.diary
+	var open := _open(game, "quiet")
+	if holds(game, "mourning", {}, ""):         # nobody writes about cheese the day after a funeral
+		open = open.filter(func(o): return o[0].weight >= 4 or "mourning" in o[0].get("needs", []))
+	var heavy: Array = open.filter(func(o): return o[0].weight >= 4)
+	if heavy.is_empty() and (d.day - _last_day(d) < cfg(game).quiet_after or _pick(game, "quiet") % 100 >= cfg(game).quiet_percent):
+		return {}
+	var stories: Array = open.filter(func(o): return o[0].has("thread"))
+	if not stories.is_empty() and _pick(game, "story") % 100 < cfg(game).story_percent:
+		open = stories
+	var got: Array = heavy[0] if not heavy.is_empty() else _draw(game, open)
+	if got.is_empty():
+		return {}
+	var about := _about(game)
+	return {"ids": [got[0].id], "line": got[1], "text": _filled(game, _words(got[0].lines[got[1]]), about), "w": got[0].weight, "slots": about}
 
 
 # A closing line in the manner the player has mostly chosen.

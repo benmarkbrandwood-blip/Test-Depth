@@ -4,13 +4,22 @@ game/data/diary.json from it. Edit the text file, never the JSON. The form of an
 import collections, glob, json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 BANNED = re.compile(r"\b(shore|ashore|offshore|sail\w*|harbou?r\w*|port|ports|boat\w*|cutter\w*|bosun|drydock|moor\w*|anchor\w*|voyage|under way|laid up|overboard|wharf|pier|sea|seas|convoy|slice|placeholder)\b", re.I)
-SLOTS = {"first_officer", "engineer", "navigator", "security", "anyone", "who", "with", "name", "person", "at", "leader", "moon", "n", "system", "good", "cash", "amount"}
+SLOTS = {"first_officer", "engineer", "navigator", "security", "anyone", "who", "with", "name", "person", "at", "leader", "moon", "n", "system", "good", "cash", "amount",
+    "here", "ahead", "target", "tried", "tried_last"}
 NEEDS = {"spy_open", "deadline_near", "job_decision", "pay_record", "dig_botanical", "dig_relic", "snag_risky", "travelling", "first_visit", "broke", "rich", "customs",
-    "big_profit", "crew_post", "mercenary", "crew_hurt", "morale_low", "morale_high", "in_debt", "six_released", "war_over", "part_two_open", "part_two_done", "paid_late", "known_here"}
-SPECIAL = {"start", "quiet", "tail", "confronted"}          # not events: the first day, a day with nothing else to tell, a closing line, a question put to one of the crew
+    "big_profit", "crew_post", "mercenary", "crew_hurt", "morale_low", "morale_high", "in_debt", "six_released", "war_over", "part_two_open", "part_two_done", "paid_late", "known_here",
+    "docked", "returned", "morale_fair", "morale_poor", "debt_heavy", "broken", "wanted", "tailing", "spy_closed", "spy_just_gone", "brandt_known", "file_open", "ship_odd", "ship_secret",
+    "ship_known", "moon_met", "moons_far", "war_on", "mourning"}
+SPECIAL = {"start", "quiet", "aside", "tail", "confronted"}          # not events: the first day, a day with nothing else to tell, a closing line, a question put to one of the crew
 code = "\n".join(open(f).read() for f in glob.glob(ROOT + "/game/core/*.gd"))
 kinds = set(re.findall(r'"([a-z_]+)"', code)) | {"fault_started", "fault_patched", "fault_repaired"}
 kinds |= {n for f in json.load(open(ROOT + "/game/data/faults.json")) for n in f.get("events", {}).values()}
+load = lambda name: json.load(open(ROOT + "/game/data/%s.json" % name))
+ports = load("ports")
+CHOICE = {"at": {p["id"] for p in ports}, "to": {p["id"] for p in ports}, "faction": {p["faction"] for p in ports}, "state": {s["id"] for s in load("states")},      # need:a/b, and what may stand after the colon
+    "job": {j["type"] for j in load("jobs")}, "hunting": {"warrant", "snatch", "mark"}, "aboard": {c["id"] for r in load("replacements") for c in r["candidates"]}}
+LATER = re.compile(r"\b(Resets?|[Pp]arasites?|[Dd]emons?|Hollow|Hearth|Ledger|Warden|Mirror)\b")      # what the Captain doesn't know at first
+STORY = {"ship_secret", "ship_known", "moon_met", "six_released", "war_over", "part_two_open", "part_two_done"}
 out, faults, seen, now = [], [], {}, None
 
 
@@ -36,7 +45,7 @@ for number, line in enumerate(open(ROOT + "/docs/diary/entries.txt"), 1):
                 now["days"] = [int(x) for x in v.split("-")]
             elif key in ("flash", "once"):
                 now[key] = True
-            elif key in ("ask", "tone"):
+            elif key in ("ask", "tone", "thread"):
                 now[key] = v
             else:
                 say("unknown field " + key)
@@ -44,7 +53,14 @@ for number, line in enumerate(open(ROOT + "/docs/diary/entries.txt"), 1):
             if k not in kinds | SPECIAL:
                 say("no such event: " + k)
         for n in now.get("needs", []):
-            if n not in NEEDS:
+            need, _, choices = n.partition(":")
+            if need in CHOICE and choices:
+                for c in choices.split("/"):
+                    if c not in CHOICE[need]:
+                        say("no such %s: %s" % (need, c))
+            elif need in ("career", "recent", "since", "until") and choices:
+                pass                        # careers and entries are checked at the end
+            elif n not in NEEDS:
                 say("no such need: " + n)
         if any(e["id"] == now["id"] for e in out):
             say("used twice: " + now["id"])
@@ -76,6 +92,25 @@ for e in out:
     for a in e.get("after", []):
         if a not in ids | {"start"}:
             faults.append(e["id"] + ": after what? " + a)
+careers = set(re.findall(r'if=id:(\w+)', open(ROOT + "/docs/diary/entries.txt").read()))
+named = collections.Counter()
+for e in out:
+    needs = e.get("needs", [])
+    musing = {"quiet", "aside"} & set(e.get("on", []))
+    text = " ".join(l["text"] if isinstance(l, dict) else l for l in e["lines"])
+    for n in needs:
+        need, _, choices = n.partition(":")
+        for c in choices.split("/"):
+            if need == "recent" and c not in ids or need == "career" and c not in careers:
+                faults.append("%s: no such %s: %s" % (e["id"], need, c))
+    if musing and LATER.search(text) and not STORY & set(needs):
+        faults.append("%s: %s, before the Captain can know of it" % (e["id"], LATER.search(text)[0]))
+    if musing and not (STORY | {"spy_closed", "spy_just_gone", "brandt_known", "file_open", "ship_odd"}) & set(needs):       # while the spy may be aboard, all four are written of alike
+        for l in e["lines"]:
+            named.update(set(re.findall(r"\{(first_officer|engineer|navigator|security)\}", l["text"] if isinstance(l, dict) else l)))
+print("lines naming each post while the spy may be aboard:", dict(named))
+if max(named.values()) - min(named.values()) > 4:
+    faults.append("one of the crew is written of much more than another before the verdict: that would look like a clue")
 print("%d entries, %d lines, %d words, %d faults" % (len(out), len(seen), sum(len(t.split()) for t in seen), len(faults)))
 print("\n".join(faults))
 if "--write" in sys.argv and not faults:

@@ -1,6 +1,7 @@
 # G63: the Captain's diary
 
 **Librarian type:** plan
+**Added to by:** `plan-g69-diary-as-a-novel.md` (2026-12-30), which wins where they differ.
 **Status:** Built (2026-12-28), for 0.1.4. See "As built" at the end. Nothing here is in 0.1.3.
 **The words:** `docs/diary/entries.txt` (203 entries, 415 lines). **The checker:** `tools/diary/build.py`.
 

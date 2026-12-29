@@ -45,14 +45,14 @@
 				"day": 3,
 				"id": "incident",
 				"port": "haven",
-				"text": "They've been at it again. What gets me is the nerve. They'll have come to supper straight afterwards, and asked for seconds.",
+				"text": "They've been at it again. What gets me is the nerve. They'll have come to supper straight afterwards, and asked for seconds.\n\nThe talk at supper was about what we'd each save if there was a fire. Everyone said something noble. Then Rauth said, \"The cheese,\" and it all came out. I'd save this notebook. I didn't tell them that.",
 				"to": ""
 			},
 			{
 				"day": 4,
 				"id": "incident",
 				"port": "haven",
-				"text": "Another one. I read the times over until they stopped looking like numbers. Someone was where they said they weren't. I just have to find out who.",
+				"text": "Another one. I read the times over until they stopped looking like numbers. Someone was where they said they weren't. I just have to find out who.\n\nOkoye never says that they're tired. They say, \"I'm just going to look at the bunk.\" They've been looking at it for six hours.",
 				"to": ""
 			},
 			{
@@ -73,7 +73,7 @@
 				"day": 9,
 				"id": "treat_missed",
 				"port": "haven",
-				"text": "No night out this time. I explained the reasons. They were good reasons. I've never seen six people nod so slowly.",
+				"text": "No night out this time. I explained the reasons. They were good reasons. I've never seen six people nod so slowly.\n\nYou'd think that you'd remember the big things. I can't remember the speech when they gave me my command. I remember that there was a wasp.",
 				"to": ""
 			}
 		],
@@ -86,6 +86,10 @@
 			"wry": 0
 		},
 		"used": {
+			"crew_talk": [
+				2,
+				9
+			],
 			"first_page": [
 				1
 			],
@@ -95,6 +99,9 @@
 				3
 			],
 			"nightmare": [
+				1
+			],
+			"think": [
 				1
 			],
 			"treat_missed": [

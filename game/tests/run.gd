@@ -161,6 +161,8 @@ func _init() -> void:
 		test_diary()
 		test_diary_apart()
 		test_diary_words()
+		test_diary_needs()
+		test_diary_threads()
 		test_lucky()
 		test_job_board()
 		test_digs()
@@ -6478,12 +6480,12 @@ func test_diary() -> void:
 # Every line can be said: each entry, with a stand-in for each name, leaves no gap; and nothing before the verdict points at anybody.
 func test_diary_words() -> void:
 	var game = fresh()
-	var all := {"who": "A", "with": "B", "name": "C", "person": "D", "at": "E", "leader": "F", "moon": "G", "n": 3, "system": "H", "good": "i", "cash": 1, "amount": 2}
+	var all := {"who": "A", "with": "B", "name": "C", "person": "D", "at": "E", "leader": "F", "moon": "G", "n": 3, "system": "H", "good": "i", "cash": 1, "amount": 2, "here": "J", "ahead": "K", "target": "L", "tried": "M", "tried_last": "N"}
 	for id in data.diary_ids:
 		var entry: Dictionary = data.diary_ids[id]
 		check(entry.lines.all(func(l): return Diary._filled(game, Diary._words(l), all) != ""), id + ": every gap can be filled")
 		for need in entry.get("needs", []):
-			check(need in FileAccess.get_file_as_string("res://core/diary.gd"), id + ": the code knows " + need)
+			check("\"%s\"" % need.get_slice(":", 0) in FileAccess.get_file_as_string("res://core/diary.gd"), id + ": the code knows " + need)
 	game.diary.day = 9
 	game.moons["peace"] = 10
 	check(not Diary.holds(game, "war_over", {}, ""), "no page of peace for the day before it")
@@ -6491,6 +6493,98 @@ func test_diary_words() -> void:
 	check(Diary.holds(game, "war_over", {}, ""), "and then there may be")
 	var source := FileAccess.get_file_as_string("res://core/diary.gd")
 	check(not "game.case." in source.replace("never game.case.", "") and not "game.roll" in source and not "rng.between" in source, "the diary never looks at the case or the dice")
+
+
+# What a page can depend on, each once true and once not.
+func test_diary_needs() -> void:
+	var game = full_game(5)
+	var yes := func(need: String) -> bool: return Diary.holds(game, need, {}, "")
+	var both := func(need: String, setup: Callable) -> void:
+		var before: bool = yes.call(need)
+		setup.call()
+		check(not before and yes.call(need), "%s: false (%s) and then true" % [need, not before])
+	var d: Dictionary = game.diary
+	d.day = 30
+	d.way = 1
+	d.to = "rafe"
+	d.port = "haven"
+	check(yes.call("to:rafe/haven") and not yes.call("to:haven") and not yes.call("at:haven") and not yes.call("faction:brokers"), "on the way, it is nowhere else")
+	both.call("docked", func(): d.way = 0)
+	check(yes.call("at:rafe/haven") and not yes.call("at:rafe") and yes.call("faction:brokers") and not yes.call("faction:choir"), "at a dock, it's there and nowhere else")
+	d.pages = [{"day": 29, "port": "haven", "to": "", "id": "paid", "text": "x"}]
+	both.call("returned", func(): d.pages.push_front({"day": 10, "port": "haven", "to": "", "id": "paid", "text": "x"}))
+	check(yes.call("recent:paid/thief") and not yes.call("recent:thief"), "what the book has told of lately")
+	both.call("mourning", func(): d.pages.append({"day": 29, "port": "haven", "to": "", "id": "death", "text": "x"}))
+	d.day = 60
+	check(not yes.call("mourning") and not yes.call("recent:paid"), "and not for ever")
+	check(yes.call("since:60") and not yes.call("since:61") and yes.call("until:60") and not yes.call("until:59"), "early and late")
+	game.morale = 2
+	check(yes.call("morale_poor") and not yes.call("morale_fair"), "a poor mood")
+	game.morale = 3
+	check(yes.call("morale_fair") and not yes.call("morale_poor"), "a fair one")
+	game.debts = {"vell": {"owed": 1500, "due": 90}}
+	both.call("debt_heavy", func(): game.debts["dace"] = {"owed": 600, "due": 90})
+	game.faults = {"recycler": {"broken": 0, "patched": 1, "in": 2}}
+	both.call("broken", func(): game.faults.recycler.broken = 1)
+	game.notoriety = {"haldmark": 2}
+	both.call("wanted", func(): game.notoriety.haldmark = 3)
+	both.call("tailing", func(): game.trace = {"id": "x"})
+	both.call("spy_closed", func(): game.chapter = {"day": 20})
+	both.call("spy_just_gone", func(): game.chapter.day = 50)
+	both.call("brandt_known", func(): game.career = {"id": "bounty"})
+	check(yes.call("career:bounty") and not yes.call("career:trade"), "the trade taken up")
+	both.call("aboard:krol", func(): game.hired = {"rauth": "krol"})
+	both.call("file_open", func(): game.dossier = {"brief": 1})
+	both.call("ship_odd", func(): game.dossier["closed"] = 50)
+	check(yes.call("moons_far") and not yes.call("file_open"), "the file is closed, and the Moons are only a story")
+	both.call("ship_secret", func(): game.waking = {"day": 55, "stage": 2})
+	both.call("ship_known", func(): game.waking.stage = 3)
+	check(not yes.call("ship_secret") and not yes.call("ship_odd") and not yes.call("moons_far"), "and nothing is a secret twice")
+	both.call("moon_met", func(): game.moons = {"met": ["hollow"]})
+	check(yes.call("war_on"), "the war goes on")
+	game.moons["peace"] = 59
+	check(not yes.call("war_on"), "until it stops")
+	var system: String = data.system_of("haven")
+	both.call("state:famine", func(): game.states[system] = {"id": "famine", "until": 99})
+	var cargo: Dictionary = data.jobs.values().filter(func(j): return j.type == "cargo")[0]
+	game.job = {"id": cargo.id}
+	d.way = 1
+	d.to = cargo.from_port
+	both.call("job:cargo", func(): d.to = cargo.to_port)
+	for kind in ["", "snatch", "mark"]:
+		var w: Dictionary = data.bounty.warrants.filter(func(x): return x.get("kind", "") == kind)[0]
+		game.warrant = {"id": w.id, "day": game.day() - 4}
+		var name: String = kind if kind != "" else "warrant"
+		check(yes.call("hunting:" + name) and ["warrant", "snatch", "mark"].filter(func(k): return yes.call("hunting:" + k)).size() == 1, "after a " + name)
+	game.warrant.day = 20
+	d.pages = [{"day": 25, "port": "haven", "to": "", "id": "paid", "text": "x"}, {"day": 28, "port": "rafe", "to": "", "id": "paid", "text": "x"}]
+	check(Diary._about(game).tried == "Haven" and Diary._about(game).tried_last == "Rafe", "where they weren't")
+
+
+# A few of the small stories in each game, not the same few; and nothing light for some days after a death.
+func test_diary_threads() -> void:
+	var sets := {}
+	for s in 30:
+		var game = full_game(s)
+		check(Diary.threads(game).size() == data.rules.diary.threads and Diary.threads(game) == Diary.threads(game), "game %d has its stories" % s)
+		sets[Diary.threads(game)] = true
+	check(sets.size() > 20, "%d games in 30 have stories of their own" % sets.size())
+	var game = full_game(3)
+	game.diary.pages = [{"day": game.day() - 3, "port": "haven", "to": "", "id": "death", "text": "x"}]
+	check(Diary._quiet(game).is_empty() or data.diary_ids[Diary._quiet(game).ids[0]].weight >= 4, "nothing light after a death")
+	check(Diary._aside(game, {"ids": ["paid"], "w": 1}) == "", "nor in passing")
+	for order in [0, 1]:                              # a new place never takes the page from what happened there
+		game = full_game(3)
+		game.diary.best = {}
+		game.events = [{"kind": "arrived", "at": "rafe"}, {"kind": "report"}]
+		if order == 1:
+			game.events.reverse()
+		Diary.tick(game, {"type": "wait"})
+		game.events = []
+		game.watch += 4
+		Diary.tick(game, {"type": "wait"})
+		var page: Dictionary = game.diary.pages[-1]
+		check(page.id == "incident" and page.text.count("\n\n") == 1 and game.diary.used.has("see_rafe"), "the news first, and then the place (%d)" % order)
 
 
 func test_snags() -> void:
