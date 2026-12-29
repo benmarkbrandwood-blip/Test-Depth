@@ -231,6 +231,14 @@ static func visited(game) -> Array:
 	return out
 
 
+# What each post is called when somebody asks for "the engineer".
+const ROLES := {"rauth": ["first officer"], "teller": ["chief engineer", "engineer"], "kovac": ["navigator"], "okoye": ["security", "security officer"]}
+
+
+static func crew_all(game) -> String:
+	return "\n".join(known(game).filter(func(p): return p.group == "aboard").map(func(p): return p.said))
+
+
 # "Who do we know?": the names, by how they are known.
 static func roll(game) -> String:
 	var all := known(game)

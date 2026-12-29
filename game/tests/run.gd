@@ -6593,6 +6593,17 @@ func test_people() -> void:
 	game.warrant = {"id": w.id, "day": game.day(), "start": 0, "seen_a": 1, "seen_b": 2}
 	var wanted: String = ShipVoice.written(game, "who is %s" % w.name)
 	check(wanted.contains(data.ports[w.hides[1]].name) and wanted.contains(data.ports[w.hides[2]].name) and not wanted.contains("at %s." % data.ports[w.hides[0]].name), "a wanted person: where they were heard of, not where they are: %s" % wanted)
+	for asked in ["who is the engineer?", "who is my chief engineer", "tell me about our engineer"]:
+		check(ShipVoice.written(game, asked).begins_with("Mara Teller"), "%s: by what they do" % asked)
+	var crew: String = ShipVoice.written(game, "tell me about the crew")
+	check(data.crew.values().all(func(c): return crew.contains(c.name)), "all of the crew at once: %s" % crew)
+	check(ShipVoice.written(game, "where was the engineer") == ShipVoice._text(game, "crew"), "but not where they were")
+	game.moons = {"heard": ["hollow", "hearth", "warden"], "met": ["hollow"]}
+	game.waking = {"day": 40, "done": 41}
+	for id in ["hearth", "warden"]:
+		var entry: Dictionary = ShipVoice.lore_entry(game, id)
+		var told: String = ShipVoice.written(game, "tell me about %s" % data.moons.moons[id].name)
+		check(told.begins_with(ShipVoice.lore_text(game, entry)) and told.contains(data.ports[data.moons.moons[id].place].name) and told.contains("You haven't met it yet."), "a Moon: the encyclopedia, and where it is: %s" % told)
 	# Part 2: nothing it says depends on who is behind it.
 	var after = load("res://core/part_two.gd").build(data, 7)
 	check(not ShipVoice.written(after, "who do we know").contains("Finch"), "the Fund's people aren't there before they've been met")

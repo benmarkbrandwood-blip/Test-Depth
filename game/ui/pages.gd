@@ -1732,7 +1732,7 @@ static func _drawn(o: Dictionary) -> bool:
 
 
 static func _night_key(game, o: Dictionary) -> int:
-	return Rng._fnv1a("%d:night:%d:%s:%s" % [game.game_seed, game.day(), o.who, o.what])
+	return Rng._fnv1a("%d:night:%d:%d:%s:%s" % [game.game_seed, game.day(), game.visit.get("extra_treat", 0), o.who, o.what])
 
 
 const EVENINGS := {"roulette": "city", "cards": "den", "drink": "night", "sing": "farm", "dice": "city", "dominoes": "hall", "wrestle": "hall"}      # the bar picture that suits it

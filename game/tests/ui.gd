@@ -1185,10 +1185,36 @@ func two_jobs_page() -> void:
 	ui.look_at("tab", "Map")
 	await process_frame
 	check(ui.find_child("MapBack", true, false) == null, "opened by its own tab, the Map has nowhere to go back to")
-	ui.done = {"night": Pages.night_out(ui.game)}
-	ui.refresh()
+	var was: bool = ui.pictures
+	ui.pictures = true
+	ui.game.cash += 1000
+	ui.game.next_treat = ui.game.day()
+	ui.game.debts = {}
+	for f in ui.game.notoriety:
+		ui.game.notoriety[f] = 0
+	ui.act({"type": "treat"})
 	await process_frame
 	check(ui.find_child("Night", true, false) != null, "a night on the town has its card")
+	ui.find_child("CarryOn", true, false).pressed.emit()
+	await process_frame
+	check(ui.find_child("Night", true, false) == null, "and Carry on goes back")
+	for f in ui.game.notoriety:                 # known everywhere: sooner or later there's trouble
+		ui.game.notoriety[f] = 4
+	for n in 60:
+		ui.game.next_treat = ui.game.day()
+		ui.game.cash = 5000
+		ui.done = {}
+		ui.act({"type": "treat"})
+		if not ui.game.fight.is_empty():
+			break
+	check(not ui.game.fight.is_empty() and ui.done.is_empty() and ui.tab == "Fight", "a night that ends in a fight goes straight to it")
+	ui.game.fight = {}
+	for f in ui.game.notoriety:
+		ui.game.notoriety[f] = 0
+	ui.done = {"night": Pages.night_out(ui.game)}
+	ui.pictures = was
+	ui.refresh()
+	await process_frame
 	ui.find_child("CarryOn", true, false).pressed.emit()
 	await process_frame
 	ui.tab = "Map"

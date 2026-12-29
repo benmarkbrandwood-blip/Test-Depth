@@ -11,6 +11,7 @@ const Chord = preload("res://core/chord.gd")
 const Routes = preload("res://core/routes.gd")
 const Places = preload("res://core/places.gd")
 const People = preload("res://core/people.gd")
+const Losses = preload("res://core/losses.gd")
 const Investigate = preload("res://core/investigate.gd")
 
 const MOST := 160     # characters of a reply
@@ -181,8 +182,8 @@ static func person_told(game, line: String) -> String:
 		return ""
 	var all: Array = People.known(game)
 	for p in all:
-		if Reader._has(line, p.name):
-			return p.said + _notes_on(game, p.name)
+		if Reader._has(line, p.name) and (p.name.contains(" ") or line == Reader.plain(p.name) or PERSON_CUES.any(func(w): return Reader._has(line, w))):
+			return _person(game, line, p)
 	if game.data.bounty.warrants.any(func(w): return Reader._has(line, w.name)):      # a full name we haven't heard: not somebody else of that surname
 		return NOBODY
 	var asked: bool = PERSON_CUES.any(func(w): return Reader._has(line, w))
@@ -192,7 +193,17 @@ static func person_told(game, line: String) -> String:
 		for part in ([parts[-1], parts[0]] if p.group == "aboard" else [parts[-1]]):       # the crew answer to their first names too
 			if line == part or asked and Reader._has(line, part) and not Reader._has(line, "the " + part) and not Reader._has(line, "a " + part) \
 					or asked and not place and p.group in ["aboard", "leaders", "command"] and Reader._near(line, part):
-				return p.said + _notes_on(game, p.name)
+				return _person(game, line, p)
+	if asked and ["crew", "everyone aboard", "everybody aboard", "who is aboard", "who s aboard"].any(func(w): return Reader._has(line, w)):
+		return People.crew_all(game)
+	for post in (People.ROLES if asked and not place else {}):
+		if People.ROLES[post].any(func(w): return Reader._has(line, w)):
+			var id: String = Losses.holder(game, post)
+			if id == "":
+				return "Nobody. That post is empty."
+			for p in all:
+				if p.group == "aboard" and p.said.contains("your %s" % game.data.crew[post].role):
+					return _person(game, line, p)
 	for start in ["who is ", "who s ", "whos ", "who was "]:      # a name and nothing more: the same answer whether they are real and not yet met, or not real at all
 		if line.begins_with(start):
 			var name: PackedStringArray = line.trim_prefix(start).split(" ", false)
@@ -200,6 +211,14 @@ static func person_told(game, line: String) -> String:
 					and lore_entry(game, line).is_empty() and place_told(game, line) == "" and system_told(game, line) == "":
 				return NOBODY
 	return ""
+
+
+# A Moon has more to it than where it lives: the encyclopedia's account comes first.
+static func _person(game, line: String, p: Dictionary) -> String:
+	if p.group == "moons":
+		var lore: Dictionary = lore_entry(game, line)
+		return p.said if lore.is_empty() else lore_text(game, lore) + " " + p.said.get_slice(". ", 1) + ". " + p.said.get_slice(". ", 2)
+	return p.said + _notes_on(game, p.name)
 
 
 # What the Captain has written down about one of the first crew: what they said of themselves in full, and how much else there is.

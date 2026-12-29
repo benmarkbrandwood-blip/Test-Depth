@@ -41,6 +41,7 @@ Built 2026-12-29.
 
 - Steps 1 to 5 are in the game. Tests: `test_people`, `test_ways`, `test_night_out`, and more checks in `two_jobs_page` (`game/tests/ui.gd`).
 - On the console, "who is" somebody not yet heard of now gets "I have no record of anybody by that name", real or not. A test changes the spy, and who is behind Part 2, and checks that nothing the ship says of anybody changes.
+- The crew can also be asked for by post ("who is the engineer?") or all together ("tell me about the crew"). A Moon gets its encyclopedia entry and where it is.
 - Bar work now names all the places somebody is known to go, before it is taken. Before, you learned one or two of them only after taking it. It's a small help to the player.
 - **Pictures:** the usual picture service wasn't connected. The same public service without an account gave three pictures and then its allowance ran out. One was refused by us (numerals on the table, goggles over the eyes) and two are used: `images/night/rauth-roulette.webp`, `rauth-hat.webp`. Everybody else is shown by the bar or night market they're at, and their portrait. A new picture needs only to be filed as `images/night/<who>-<what>.webp` (the names are in `night.json`) and put through `to_game.py`: the card finds it by itself. The descriptions to draw from are in `tools/pictures/night_prompts.py`.
 - Rules for these pictures: no numerals (so a roulette wheel with plain coloured pockets, and cards seen from the back), no goggles off duty, and nothing that is evidence in the spy case.
