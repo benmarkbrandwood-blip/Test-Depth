@@ -6,15 +6,20 @@ The main description for the game's page, with the updates under it. Written for
 
 **You command the last experimental ship in a war that has swallowed the nations.** It hides in subspace, out of sight. But it runs hot, and sooner or later it has to come up to cool down. The hunters know that, and they're waiting.
 
-Somebody aboard is a spy. You have a crew you don't trust yet, and orders that frighten you: go undercover, take up a career, listen in the bars and markets, and find out what this war is really for.
+**Somebody aboard is a spy.** You have a crew you don't trust yet, and orders that frighten you: go undercover, take up a career, listen in the bars and markets, and find out what this war is really for.
+
+**It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 7 or 8 hours.
+
+**Then do it all again.** The game is made to be replayed. The spy is somebody else, the culprits change, and the clues point another way, so knowing the answer last time won't save you this time. Try another career, or see how long you last on Hard.
 
 ## What you do
 
-- **Travel a map of 13 star systems.** Take jobs, trade goods, mend the ship, keep the crew in good heart, and pay your lenders, or dodge them.
-- **Run silent** while a hunter sweeps overhead, or to slip through a blockade. Jump in front of ships in a turn-based duel. Board prizes. Fight in the bars.
-- **Find the spy.** Question the crew, search the ship, and decide who to accuse. It's a different case every time.
-- **Choose a career.** Trader, botanist, bounty hunter, tracker, relic hunter, pirate, or darker work if you've the stomach for it.
-- **Follow the story, or don't.** It goes a good deal deeper than a spy. When it ends, **Part 2** carries on from there.
+- **Find the spy.** Question your crew, search the ship, catch the lie, and decide who to accuse. If you're wrong, you'll have to live with it.
+- **Roam 13 star systems and more than 50 places.** Haul cargo, play the markets, chase over 200 different jobs, and pay your lenders, or dodge them.
+- **Hide, hunt and fight.** Run silent while a hunter sweeps overhead. Slip through a blockade. Jump in front of ships in a turn-based duel, board them, and settle the rest with blades in a bar.
+- **Choose how you live.** Trader, botanist, bounty hunter, tracker, relic hunter, pirate, or darker work if you've the stomach for it.
+- **Make the ship your own.** Fit a laboratory, a brig or a medical bay, buy better parts, and see it all on a picture of your ship cut open.
+- **Get to know the people.** Take the crew out for the evening, keep them in good heart, and read what your Captain really thinks in a diary that comes out different every time.
 
 **Look after the ship, or it will kill you.** Skip the repairs, take a tired crew into a fight or borrow more than you can pay back, and the story can end in a lost warp, a doomed brawl or a boarding. You can save at any time, and the game saves by itself as well.
 
