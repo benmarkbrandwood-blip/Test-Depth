@@ -364,7 +364,7 @@ static func action(game, a: Dictionary) -> String:
 		"host_fate":
 			return data.passenger.fates[a.choice].label
 		"tell_brandt":
-			return "Tell Brandt about %s" % data.dossier.leaders[a.leader].name
+			return "Send Brandt what you have on %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
 			return data.dossier.ways[a.way].label % data.dossier.leaders[Dossier.here(game)].name + (" (%d cr)" % data.dossier.ways[a.way].cash if data.dossier.ways[a.way].cash > 0 else " (a day)")
 		"embed":
@@ -984,7 +984,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"waking_closed":
 			return "The crew go back to work."
 		"passenger_asked":
-			return "Brandt has a new brief for you. It's on the Dock page."
+			return "A message drone's come from Brandt, with a new brief for you. It's on the Dock page."
 		"bay_added":
 			return "The yard opens up a second bay."
 		"host_missed":

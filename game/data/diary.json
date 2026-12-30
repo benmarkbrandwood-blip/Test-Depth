@@ -2095,7 +2095,7 @@
    "id": "file_holds",
    "weight": 4,
    "lines": [
-    "Brandt says the file on {leader} holds. There was no satisfaction in it for either of us. We sat there with it on the table between us, and the tea went cold."
+    "Brandt says the file on {leader} holds. There was no satisfaction in it for either of us. I played the message twice, and the tea went cold."
    ],
    "on": [
     "told_brandt"
@@ -2203,7 +2203,7 @@
    "id": "brandt_knew",
    "weight": 5,
    "lines": [
-    "Brandt knew. They've known for years, some of them. I've been carrying it round like a live shell, and there was a file. I said a few things. I meant them. Brandt let me say them, and then asked if I'd eaten."
+    "Brandt knew. They've known for years, some of them. I've been carrying it round like a live shell, and there was a file. I said a few things. I meant them. Brandt answered every one of them, and then asked if I'd eaten."
    ],
    "on": [
     "waking_said"
@@ -2274,7 +2274,7 @@
    "id": "fate_brandt",
    "weight": 5,
    "lines": [
-    "I gave them to Brandt. It's what I was told to do, and there are good reasons for it. They didn't make any fuss. I asked where they'd be taken. I asked twice."
+    "I handed them over to Command. It's what I was told to do, and there are good reasons for it. They didn't make any fuss. I asked where they'd be taken. I asked twice."
    ],
    "on": [
     "host_gone"
@@ -2639,7 +2639,7 @@
    "id": "after_kept",
    "weight": 5,
    "lines": [
-    "I didn't tell Brandt. I said that it was dealt with, and I kept my face still, and I expect that Brandt knew. I've been on the other end of a secret like that. I don't want to be somebody's handle."
+    "I didn't tell Brandt. I sent a drone to say that it was dealt with, and I recorded it three times to get my voice right, and I expect that Brandt knew. I've been on the other end of a secret like that. I don't want to be somebody's handle."
    ],
    "on": [
     "after_settled"
@@ -5189,10 +5189,10 @@
    "id": "brandt_first",
    "weight": 3,
    "lines": [
-    "I met Brandt again. I don't believe Orla Brandt has ever had a doubt that wasn't filed, dated and dealt with by Thursday. I'd not like to be on the wrong side of that desk. It's a good thing we're in this on the same one.",
-    "Brandt says \"please\" the way that other people cock a pistol. Then you catch sight of the hands. The nails are bitten right down. I've been wondering about that.",
+    "Another drone from Brandt. I don't believe Orla Brandt has ever had a doubt that wasn't filed, dated and dealt with by Thursday. I'd not like to be on the wrong side of that desk. It's a good thing we're in this on the same one.",
+    "Brandt says \"please\" the way that other people cock a pistol. Then you stop the recording and catch sight of the hands. The nails are bitten right down. I've been wondering about that.",
     "{anyone} doesn't trust Brandt. \"Nobody's that polite on purpose,\" they said. I said that somebody could say the same about me. I was told, not very quickly, that nobody would.",
-    "I asked Brandt today what happens to us after we've won. There was a pause. \"Do you know, I haven't been asked that before,\" Brandt said, and wrote it down. I'd have liked an answer. I think we both would.",
+    "I sent Brandt a drone to ask what happens to us after we've won. \"Do you know, I haven't been asked that before,\" said the answer. There was a sound of somebody writing it down. I'd have liked an answer. I think we both would.",
     "The crew do impressions of Brandt. {anyone}'s is the best: it's all in the gloves. I put a stop to it, officially. I had to go out of the room first.",
     "Orders from Command, with a covering note. It said that they knew they were asking a great deal. It's the first time that anyone there has got the size of it right."
    ],

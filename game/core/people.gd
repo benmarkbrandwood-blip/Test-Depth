@@ -82,12 +82,12 @@ static func _left(game, post: String) -> String:
 static func _command(game, out: Array) -> void:
 	if game.chapter.is_empty():
 		return
-	var said := "Orla Brandt, of Command's Deep Office. Brings you Command's orders, and wants to hear what you find out."
+	var said := "Orla Brandt, of Command's Deep Office. Sends you Command's orders by message drone, and wants to hear what you find out."
 	var who: Dictionary = Dossier.leader(game)
 	if not who.is_empty():
 		said += " You've been asked to watch %s." % who.name
 	elif not Dossier.untold(game).is_empty():
-		said += " You've something to report. Any dock will do."
+		said += " You've something to report. You can send it from any dock."
 	_add(out, "Orla Brandt", "command", said)
 
 

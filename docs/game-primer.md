@@ -118,7 +118,7 @@ Names are placeholders; all backgrounds and service records are **(suggested)** 
 Starts as an instrument that only prints terse status lines. **It begins to work out for itself that Resets have happened**, because its records disagree with the world while it is under. **The Moons then confirm and fully wake it** (see §5.5). It becomes curious, then candid, then a person who asks for something of its own. Hacker and spy-work asset; moral choices (tell the Moons? let it refuse an order? give it a name? let it vote?). Crew split: Rauth (against, chain of command), Teller (for, she has felt it adjust the drive), Okoye (torn, he prays to the Moons who ban it), Marsh (for), Lindqvist (afraid, since it hears everything), Kovac and Vass (practical).
 
 ### 4.5 The Command liaison (suggested)
-**Liaison Orla Brandt**, Deep Office, who appears at ports with real work: Mandate jobs. Courteous, tired, careful with words. She may be clean, or a secret parasite host, depending on the Loop. Around her are Command's other agents, and against them the Combine's counter-agents; recruits you hire can be plants.
+**Liaison Orla Brandt**, Deep Office, who sends real work by message drone (never in person): Mandate jobs. Courteous, tired, careful with words. She may be clean, or a secret parasite host, depending on the Loop. Around her are Command's other agents, and against them the Combine's counter-agents; recruits you hire can be plants.
 
 ### 4.6 The recurring nemesis (suggested)
 **Commodore Aurel Sorn**, a Combine pursuit captain touched by the Demons who seems to *remember* Loops. A destroyer-ace rival with a personal arc, not a boss fight.

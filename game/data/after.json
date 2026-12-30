@@ -28,7 +28,7 @@
    "Some of them have come home to houses where nobody's sure what to say to them. They were ridden for years, and now they aren't, and they remember all of it.",
    "Then a relief ship is found outside Haven, drifting, with a dead drive and forty tonnes of flour. The Small Mercies. Somebody came out of a jump right behind her and left her there. Her crew were four days in the cold before anyone heard them.",
    "The ship that did it was painted Haldmark grey.",
-   "\"It wasn't one of ours,\" says Brandt. \"I've counted them, Captain. Twice. But half the Free Ports think it was, and I can't blame them. I'd like very much to know whose it really was, please, before somebody decides that they needn't ask.\""
+   "A message drone comes from Brandt that night. \"It wasn't one of ours. I've counted them, Captain. Twice. But half the Free Ports think it was, and I can't blame them. I'd like very much to know whose it really was, please, before somebody decides that they needn't ask.\""
   ]
  },
  "facts": {
@@ -719,7 +719,7 @@
     "haldmark": 0,
     "side": 1,
     "morale": 1,
-    "said": "You tell Brandt that it's dealt with, and that you'd rather not say how. There's a long look. \"Very well, Captain,\" says Brandt. The person who did it goes to Haven, without being asked, and carries flour."
+    "said": "You send Brandt a drone to say that it's dealt with, and that you'd rather not say how. The answer takes longer than it should. \"Very well, Captain,\" it says. The person who did it goes to Haven, without being asked, and carries flour."
    },
    {
     "label": "Tell Command who it was",
@@ -727,7 +727,7 @@
     "haldmark": 1,
     "side": -1,
     "morale": -1,
-    "said": "Brandt writes the name down, and closes the notebook. \"Thank you. I know that wasn't pleasant.\" They're taken in quietly, and they don't argue. They look as if they've been expecting it for years."
+    "said": "You send Brandt the name by drone. \"Thank you,\" says the answer. \"I know that wasn't pleasant.\" They're taken in quietly, and they don't argue. They look as if they've been expecting it for years."
    }
   ],
   "willing": [
@@ -737,7 +737,7 @@
     "haldmark": 1,
     "side": -1,
     "morale": 0,
-    "said": "Two people in plain coats come for them that evening. Brandt doesn't look pleased, exactly. \"One,\" says Brandt."
+    "said": "Two people in plain coats come for them that evening. There's a drone from Brandt as well. It doesn't sound pleased, exactly. \"One,\" it says."
    },
    {
     "label": "Make them put it right at Haven",
@@ -750,29 +750,29 @@
   ]
  },
  "tell_intro": "\"I never met them,\" they say. \"I couldn't tell you a name. But there's one thing I did notice.\"",
- "over": "\"That's Haven quiet again,\" says Brandt. \"I don't suppose it was only the one, but I'd like us to have a week of thinking so. Go and get some rest, please. Go and sell somebody some onions.\"",
+ "over": "A message drone comes from Brandt. \"That's Haven quiet again. I don't suppose it was only the one, but I'd like us to have a week of thinking so. Go and get some rest, please. Go and sell somebody some onions.\"",
  "asides": [
-  "\"That's Haven quiet again,\" says Brandt. \"I don't suppose that it was only the one, but I'd like us to have an evening of thinking so. Go and get some rest, please. Go and sell somebody some onions.\"",
-  "\"They didn't think of it themselves, did they?\" says Brandt. \"Somebody's been going round. One gets a purse and another gets a letter. I'd like to meet whoever's been doing the going round. And I'm told that a shield went out, again, on its own. Shields don't.\"",
-  "\"That list they took,\" says Brandt. \"It was relics. Where they're buried, and what they do. There's one on it that puts out lamps. Do be careful, Captain. If I'd stolen that list, I wouldn't like you very much.\"",
-  "\"So now we've got four of them, and four little habits,\" says Brandt. \"It's somebody they all let in the door. Somebody who's always there when there's been trouble, before anybody else is. I don't like where that's going, and I don't think you do either.\""
+  "A message drone comes from Brandt. \"That's Haven quiet again. I don't suppose that it was only the one, but I'd like us to have an evening of thinking so. Go and get some rest, please. Go and sell somebody some onions.\"",
+  "A message drone comes from Brandt. \"They didn't think of it themselves, did they? Somebody's been going round. One gets a purse and another gets a letter. I'd like to meet whoever's been doing the going round. And I'm told that a shield went out, again, on its own. Shields don't.\"",
+  "A message drone comes from Brandt. \"That list they took was relics. Where they're buried, and what they do. There's one on it that puts out lamps. Do be careful, Captain. If I'd stolen that list, I wouldn't like you very much.\"",
+  "A message drone comes from Brandt. \"So now we've got four of them, and four little habits. It's somebody they all let in the door. Somebody who's always there when there's been trouble, before anybody else is. I don't like where that's going, and I don't think you do either.\""
  ],
  "terms": {
   "title": "Who are you working for?",
   "lines": [
-   "\"I can put you on the books,\" says Brandt. \"It's good money, and you'd send me a line now and then. Or you can do it as yourself. People do tell you things that they'd never tell me. I'd understand.\""
+   "\"I can put you on the books, Captain. It's good money, and you'd send me a line now and then. Or you can do it as yourself. People do tell you things that they'd never tell me. I'd understand.\""
   ],
   "choices": [
    {
     "label": "Work for Command",
-    "said": "You sign a very short piece of paper. \"Thank you,\" says Brandt. \"I'll try to deserve it.\"",
+    "said": "You sign a very short piece of paper and send it back in the drone. \"Thank you,\" says the next one. \"I'll try to deserve it.\"",
     "cash": -2000,
     "haldmark": 1,
     "label2": "2,000 cr now, and 1,500 cr more for each one you settle. Command won't like it if you keep somebody's secret."
    },
    {
     "label": "Work for yourself",
-    "said": "\"I thought you might,\" says Brandt, and puts the paper away. \"Do write, anyway.\"",
+    "said": "\"I thought you might,\" says Brandt's answer. \"Do write, anyway.\"",
     "morale": 1,
     "label2": "No pay from Command. The places you help think better of you for it."
    }
@@ -816,7 +816,7 @@
     },
     {
      "label": "Ask Brandt for an escort (8 days)",
-     "said": "It takes Brandt eight days, and a good many favours. Then four old patrol ships come round Hulk with every light they've got turned on, and somebody's playing a march. The other ship takes one look and goes. \"I've always wanted to do that,\" says Brandt.",
+     "said": "It takes Brandt eight days, and a good many favours. Then four old patrol ships come round Hulk with every light they've got turned on, and somebody's playing a march. The other ship takes one look and goes. There's a drone from Brandt afterwards. \"I've always wanted to do that,\" it says.",
      "days": 8,
      "cash": 500
     }
@@ -870,7 +870,7 @@
     },
     {
      "label": "Give it to Command",
-     "said": "You bring it to Brandt in a cooking pot, with the lid on. Brandt looks at it for some time. \"I'm going to put this in a very deep hole,\" says Brandt, \"and then I'm going to forget where. I would like you to know that I mean it.\" You think that Brandt does. It's everyone after Brandt that you'll lie awake over.",
+     "said": "You take it to Brandt's office in a cooking pot, with the lid on. Brandt looks at it for some time. \"I'm going to put this in a very deep hole,\" says Brandt, \"and then I'm going to forget where. I would like you to know that I mean it.\" You think that Brandt does. It's everyone after Brandt that you'll lie awake over.",
      "cash": -6000,
      "haldmark": 2,
      "key": "command"
@@ -895,7 +895,7 @@
    "choices": [
     {
      "label": "Hand them to Command",
-     "said": "\"Yes,\" says {payer}. \"That's fair.\" Brandt comes for them in person. They go off together, not talking, and after a while you can see that Brandt's carrying the bag.",
+     "said": "\"Yes,\" says {payer}. \"That's fair.\" Two people in plain coats come for them, and they've brought a message drone from Brandt, addressed to {payer}. You don't hear what's in it. {payer} plays it twice. Then they all go off together, not talking, and after a while you can see that one of the plain coats is carrying the bag.",
      "cash": -2000,
      "haldmark": 1,
      "key": "law"

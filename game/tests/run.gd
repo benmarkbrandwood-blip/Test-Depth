@@ -176,6 +176,7 @@ func _init() -> void:
 		test_moons()
 		test_repair_advice()
 		test_liaison()
+		test_brandt_by_drone()
 		test_maps()
 		test_prices_and_heat()
 		test_playtest_fixes()
@@ -3636,6 +3637,17 @@ func test_maps() -> void:
 	chart.free()
 
 
+# Brandt never comes to the ship: everything goes by message drone.
+func test_brandt_by_drone() -> void:
+	var meets := RegEx.create_from_string("Brandt (comes|came|leaves|left|hands|handed|takes|took|puts|looks|sits|doesn't sit|closes|writes the name|reads it|is waiting|arrives)|(You|you) (meet|tell|show) Brandt|to see Brandt")
+	for file in ["liaison", "dossier", "waking", "passenger", "choir", "comms", "rules", "after", "work", "lore", "guide", "diary"]:
+		var text := FileAccess.get_file_as_string("res://data/%s.json" % file)
+		text = text.replace("Brandt looks at it for some time", "")       # the Captain takes it to Brandt's own office
+		var found := meets.search(text)
+		check(found == null, "%s.json has Brandt there in person: %s" % [file, "" if found == null else text.substr(maxi(0, found.get_start() - 40), 140)])
+	check(data.dossier.close.lines[0].contains("message drone") and data.waking.stages[3].lines[0].contains("message drone"), "the scenes say how the word came")
+
+
 func test_liaison() -> void:
 	var Pages = load("res://ui/pages.gd")
 	var game = fresh()
@@ -3773,6 +3785,17 @@ func test_conduct_close() -> void:
 	later.events = []
 	Dossier.settle(later)
 	check(Dossier.closed(later) and later.events.any(func(e): return e.kind == "conduct_closed"), "a few days on, the records disagree")
+	later.port = "tarn"
+	later.dossier.seen.append({"leader": "sennet", "way": "relic", "day": later.day() - 1})
+	check(Dossier.untold(later).is_empty() and not later.legal_actions().any(func(x): return x.type == "tell_brandt"), "nothing more to tell Brandt, even in a game that had picked some up")
+	var had: int = later.dossier.seen.size()
+	later.events = [{"kind": "paid"}, {"kind": "bar_nothing"}, {"kind": "prisoner_taken"}]
+	Dossier.settle(later)
+	check(later.dossier.seen.size() == had, "and no more gossip is written down")
+	later.dossier.seen = later.dossier.seen.filter(func(f): return f.leader != "vant" or f.way != "dispatch") + [{"leader": "vant", "way": "tail", "day": 0, "told": true}]
+	later.events = [{"kind": "intercepted"}]
+	Dossier.settle(later)
+	check(later.dossier.seen[-1].way == "dispatch" and later.events.size() == 1 and Dossier.untold(later).is_empty(), "a message is kept to copy its style, with nothing said")
 	later.port = data.dossier.leaders.vant.port
 	check(Dossier.here(later) == "" and Dossier.open(later, "vant") and not Dossier.to_watch(later, "vant") and not Dossier.collecting(later), "nobody is left to watch once it's closed")
 	check(Voice.indications(later).has(data.dossier.wrong_lines[0]) and Voice.stirring(later), "and the console says so")

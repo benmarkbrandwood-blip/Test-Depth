@@ -9,7 +9,7 @@
   "\"In return, the monk will tell you a name: the name of whatever it is the parasites answer to. We've been guessing at it for years. I'd very much like to stop guessing.\"",
   "\"I should warn you that the Choir don't allow relics in, and they don't make exceptions. If you want to keep it, come in dark. If you'd rather meet them, come in openly. I'll leave that to you.\""
  ],
- "taken": "Brandt hands you something wrapped in grey cloth. It's warmer than the room. \"Cantor. Please don't open it.\"",
+ "taken": "The package is at the dock office, in your name. It's something wrapped in grey cloth, and it's warmer than the room. There's a card tucked into the string, in Brandt's handwriting: \"Cantor. Please don't open it.\"",
  "seized": [
   "Two people in grey open the lock at Cantor. They don't ask who you are. One of them goes straight to the right place in your hold and picks up the relic.",
   "\"This isn't yours to carry,\" says the elder, quietly. \"It wasn't Command's, either. We'll look after it.\"",
@@ -24,7 +24,7 @@
   "\"We've sung about it every night for a thousand years, and we thought it was worship. It's a warning. *What is given to the quiet is not lost.*\"",
   "\"Tell Brandt this. Whatever turns the days back is listening.\""
  ],
- "relay": "At the next dock Brandt takes the paper from you, reads it, and folds it up very small. \"So that's what it's called,\" says Brandt. \"Thank you, Captain.\"",
+ "relay": "You send Brandt the paper by message drone, and burn your own copy. The answer's very short. \"So that's what it's called. Thank you, Captain.\"",
  "seized_note": "In Choir's Vigil, relics are taken at the lock unless you come in unseen.",
  "talk": [
   {

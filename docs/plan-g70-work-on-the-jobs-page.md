@@ -25,3 +25,4 @@ Operator: "after finishing the job collecting data on the leaders for brandt, th
 - "What the Choir told you" stayed on the Jobs page for good. It is now with Command's file.
 - The maps marked "watch" at a leader whose file already held, or after the chapter was closed. Not any more (`Dossier.to_watch`). Nor does the Dock offer to watch one after the chapter is closed.
 - Checked and right already: Command's package, the one to be taken alive, the host aboard, the cold place, the Moons' trials, Part 2's places, prize orders and bar work all go when they are done.
+- Operator, the same day: "I had the opportunity to tell brandt about overseer sennet again after the chapter closed." Once a file holds, no more gossip is written down for it and there is nothing more to tell Brandt (`Dossier.untold`), in old saves too. An intercepted message is still kept, without a report, because one way to take a leader in chapter 4 needs one.

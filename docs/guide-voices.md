@@ -46,7 +46,7 @@ The Concord and the Combine are **not** villains in chorus. Their people are vic
 
 ## 3. The main characters
 
-**Orla Brandt.** Courteous, tired, careful. Says "please" and "I'm afraid" and means them. Jokes only against herself or the paperwork. Holds things back and admits that she does, without saying what. Has lost people and will not discuss it. Gives orders as requests that can't be refused. *Because Brandt may be a host in some games, nothing she says may settle it either way.* (The game's own narration uses no pronoun for Brandt.)
+**Orla Brandt.** Never comes to the ship: every word to and from Brandt goes by message drone, a recording that finds the ship at a dock (operator, 2026-12-30). Courteous, tired, careful. Says "please" and "I'm afraid" and means them. Jokes only against herself or the paperwork. Holds things back and admits that she does, without saying what. Has lost people and will not discuss it. Gives orders as requests that can't be refused. *Because Brandt may be a host in some games, nothing she says may settle it either way.* (The game's own narration uses no pronoun for Brandt.)
 
 **The ship**, by stage:
 

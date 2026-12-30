@@ -61,8 +61,8 @@
  },
  "fates": [
   {
-   "label": "Give them to Brandt",
-   "reply": "Brandt takes them away without saying a word to them. Nobody tells you where.",
+   "label": "Hand them over to Command",
+   "reply": "Two of Brandt's people come for them, and take them away without saying a word to them. Nobody tells you where.",
    "haldmark": 1,
    "morale": -1,
    "notoriety": 0

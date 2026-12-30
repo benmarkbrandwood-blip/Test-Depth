@@ -768,7 +768,7 @@ static func commands(data, offer: Dictionary) -> bool:
 	return data.ports[offer.from_port].faction == "haldmark"
 
 
-# Out from the first chapter the liaison finds the Captain now and then, and wherever Command has a job.
+# Out from the first chapter a drone from the liaison finds the Captain now and then, and wherever Command has a job.
 static func brandt_calls(game, offers: Array) -> bool:
 	if game.chapter.is_empty() or game.ending.size() > 0:
 		return false
@@ -797,7 +797,7 @@ static func _buoy(ui, page: Node) -> void:
 		for line in b.lines:
 			_text(box, line)
 	else:
-		_liaison(ui, box, "face/brandt-cover", b.lines)
+		_liaison(ui, box, "face/brandt-cover", b.lines, "")
 	if b.place != "":
 		_on_map(ui, _row(box), b.place, "Show %s on map" % Words.port(ui.data, b.place))
 	_clear_message(ui, box)
@@ -811,14 +811,15 @@ static func _clear_message(ui, box: Node) -> void:
 		ui.refresh()).name = "ClearMessage"
 
 
-static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
+# Brandt never comes to the ship: everything is said by message drone, or by the buoy that caught up with a silent ship.
+static func _liaison(ui, page: Node, face: String, lines: Array, by := ", by message drone") -> void:
 	var across := HBoxContainer.new()
 	page.add_child(across)
 	_picture(across, face, 190, 127).name = "Brandt"
 	var said := VBoxContainer.new()
 	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	across.add_child(said)
-	_text(said, "%s. %s" % [ui.data.liaison.name, ui.data.liaison.post], true)
+	_text(said, "%s%s. %s" % [ui.data.liaison.name, by, ui.data.liaison.post], true)
 	for line in lines:
 		_text(said, line)
 
@@ -1767,8 +1768,8 @@ static func closed(ui, box: Node) -> void:
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 		return
 	_case_told(ui, box, ui.game.chapter, "CHAPTER CLOSED: THE SPY")
-	_picture(box, "events/brandt-table", 220)
-	_text(box, "Command: \"Good work, Captain. The agent is off your ship. There's more you'll need to know, and more we'd like you to do. We'll be in touch.\"", true)
+	_picture(box, "things/drone", 220)
+	_text(box, "A message drone from Command: \"Good work, Captain. The agent is off your ship. There's more you'll need to know, and more we'd like you to do. We'll be in touch.\"", true)
 	_picture(box, "events/lanes-open", 220)
 	_text(box, "THE LANES ARE OPEN", true)
 	_text(box, "Now that the spy is gone, Command has cleared your papers. You'll find the lanes out of Grenzstern on the Map, with more systems beyond them, each with its own places, prices and work. A lane takes several days, and every stretch costs you wages, fuel and a docking fee. Pick a place in another system, and the ship will plan the route and follow it, stopping whenever it needs you.")
@@ -2836,13 +2837,13 @@ static func _brief(ui, page: Node) -> void:
 	_report(ui, page)
 
 
-# Brandt can be sent for wherever the ship is docked, once there is something to tell.
+# Word can be sent to Brandt wherever the ship is docked, once there is something to tell.
 static func _report(ui, page: Node) -> void:
 	var game = ui.game
 	if Dossier.untold(game).is_empty():
 		return
 	_text(page, "Word for Brandt", true)
-	_liaison(ui, page, "face/brandt-cover", ["\"What have you brought me?\""])
+	_liaison(ui, page, "face/brandt-cover", ["\"If you have something for me, Captain, put it in a drone and send it. Please don't put your name on the outside.\""])
 	var row := _row(page)
 	for a in game.legal_actions():
 		if a.type == "tell_brandt":

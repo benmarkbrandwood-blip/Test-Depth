@@ -2,7 +2,7 @@
  "name": "Orla Brandt",
  "post": "Liaison, the Deep Office",
  "offer": [
-  "Brandt comes aboard in uniform and doesn't sit down. You probably won't see the uniform again.",
+  "Brandt's in uniform in the recording, and doesn't sit down for any of it. You probably won't see the uniform again.",
   "\"This comes from Command, Captain, and so does the money. We're at war, and we'll lose it unless we get to the head of this thing quickly.\"",
   "\"From today you don't work for any navy. Pick a trade, so you've got a reason to be wherever you are. Then keep your eyes open and tell me what the enemy is up to.\"",
   "\"And when Command has a job for you, that job comes first.\""
@@ -16,7 +16,7 @@
   "\"I'm not asking how you make your money, Captain. I'm asking what you saw while you were making it.\"",
   "\"Prices know where the war's going before the news does. If something suddenly gets expensive, tell me.\"",
   "\"Make yourself useful to people. Nobody asks awkward questions about a ship they need.\"",
-  "\"Things go quiet before an attack. If you see a lane empty out, don't wait for our next talk. Tell me that day.\"",
+  "\"Things go quiet before an attack. If you see a lane empty out, don't wait to hear from me. Send me a drone that day.\"",
   "\"I don't need proof yet. I need a pattern. Bring me three odd things, and I'll sit up tonight and look for the fourth.\"",
   "\"Your crew will talk when they think you aren't listening. I should let them. It's worth more than anything they'll tell you to your face.\"",
   "\"The other side don't shout, Captain. If you meet someone very calm and very kind, remember where it was.\"",
@@ -29,8 +29,8 @@
  ],
  "every": 6,
  "embed": [
-  "Brandt comes aboard in uniform and doesn't sit down.",
+  "Brandt's in uniform in the recording, and doesn't sit down for any of it.",
   "\"The spy's off your ship, Captain. Well done. Before Command asks for anything else, take some time to settle in. Learn the ship, take a few jobs, let the docks get used to you. Nobody looks twice at a ship they know.\"",
-  "\"How long do you want? A week will do, if you're quick. Two would let you settle in properly. Then I'll be back with an offer from Command: a trade to fit your cover.\""
+  "\"How long do you want? A week will do, if you're quick. Two would let you settle in properly. Then I'll send you an offer from Command: a trade to fit your cover.\""
  ]
 }

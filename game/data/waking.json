@@ -67,7 +67,7 @@
    "id": "command",
    "title": "What Command knew",
    "lines": [
-    "You tell Brandt all of it. At no point does Brandt look surprised.",
+    "You put all of it into a message drone and send it to Brandt. The answer's back within the watch. At no point does Brandt sound surprised.",
     "\"Yes. Some of us have known. I'm sorry, Captain. If you'd been taken, they would have got it out of you. And, forgive me, we couldn't be certain about you, either.\""
    ],
    "choices": [
@@ -75,8 +75,8 @@
     "\"What else are you not telling me?\""
    ],
    "replies": [
-    "\"I did. I'd do it again, too, and you'd be quite right to hold it against me.\"",
-    "\"A good deal. Ask me again when you have one of them on a table, alive.\""
+    "The next drone is a short one. \"I did. I'd do it again, too, and you'd be quite right to hold it against me.\"",
+    "The next drone is a short one. \"A good deal. Ask me again when you have one of them on a table, alive.\""
    ]
   }
  ],

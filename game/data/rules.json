@@ -589,7 +589,7 @@
   "steps": {
    "brief_taken": {
     "amount": 1000,
-    "text": "Brandt puts %d cr on the table. \"For your expenses. Command would like this done properly, and that means you've got to eat.\""
+    "text": "There's %d cr with Brandt's message. \"For your expenses. Command would like this done properly, and that means you've got to eat.\""
    },
    "told_brandt": {
     "amount": 1500,

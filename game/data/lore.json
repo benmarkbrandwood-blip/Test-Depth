@@ -36,7 +36,7 @@
    ],
    "listed": "plain",
    "answers": {
-    "plain": "Command is Haldmark's fleet and intelligence service. It gave you this ship and your orders, and it speaks to you through its liaison at the docks.",
+    "plain": "Command is Haldmark's fleet and intelligence service. It gave you this ship and your orders, and it speaks to you through its liaison, by message drone.",
     "stirring": "Command gave you the ship and the orders. It tells you what you need to know, and no more. I've noticed where it stops.",
     "woken": "Command knows what I am, and what we're up against. It gave you the ordinary version, and kept the rest back. Someone close to it may be carrying a parasite. I can't tell you who. I wish I could."
    },

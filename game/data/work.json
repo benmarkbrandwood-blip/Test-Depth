@@ -575,7 +575,7 @@
        },
        {
         "label": "Tell Command what he did, both halves",
-        "said": "Brandt reads it, and reads it again. \"I'm obliged to have somebody arrest him,\" says Brandt. \"I'm also obliged to give him a medal. I believe that I can make the forms cancel out.\"",
+        "said": "You send it to Brandt, and the answer comes by drone. \"I'm obliged to have somebody arrest him. I'm also obliged to give him a medal. I believe that I can make the forms cancel out.\"",
         "standing": {
          "haldmark": 1
         }
@@ -1168,7 +1168,7 @@
        },
        {
         "label": "Ask Brandt to call the patrol off",
-        "said": "\"There'll be nothing in that part of the sky between two and four,\" says Brandt. \"A clerical error. I've several saved up.\"",
+        "said": "The answer comes by drone. \"There'll be nothing in that part of the sky between two and four. A clerical error. I've several saved up.\"",
         "cash": 300,
         "standing": {
          "haldmark": -1
@@ -1274,7 +1274,7 @@
   },
   "orders": {
    "title": "Eleven orders",
-   "opens": "There's a list pasted inside the lid of the hatbox, in very small lamps and very small writing. Somebody at that yard has been taking orders. \"Eleven,\" says Brandt. \"Then it's no use only shutting the yard, is it? If eleven people still want one, somebody'll build them one. I'd like there to be nobody waiting at the other end, Captain. Please.\"",
+   "opens": "There's a list pasted inside the lid of the hatbox, in very small lamps and very small writing. Somebody at that yard has been taking orders. Brandt's answer comes by drone. \"Eleven. Then it's no use only shutting the yard, is it? If eleven people still want one, somebody'll build them one. I'd like there to be nobody waiting at the other end, Captain. Please.\"",
    "turns": [
     "",
     "Eleven names. Three of them have already written to say that they've changed their minds, and could everyone please forget about it. That leaves eight. But there are the letters to see to first.",

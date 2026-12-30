@@ -7,7 +7,7 @@
    "\"Three of our people have had dealings with Orrey. They've never met one another, and they all came back and told me the same thing, in very nearly the same words.\"",
    "\"I won't tell you what they said. I'd rather you looked for yourself. Don't approach. Go there, watch, and bring me one thing you'd be willing to swear to.\""
   ],
-  "filed": "Brandt reads it through, and then again more slowly. \"Yes. That's the kind of thing. But it's one story, Captain, and people do tell stories about governors. Let's see if it holds up.\""
+  "filed": "You send it off to Brandt, and the answer's back by the end of the watch. \"I've read it twice, Captain. Yes. That's the kind of thing. But it's one story, Captain, and people do tell stories about governors. Let's see if it holds up.\""
  },
  "leaders": {
   "orrey": {
@@ -156,7 +156,7 @@
   }
  },
  "report": {
-  "say": "You tell Brandt what you have on %s.",
+  "say": "You put what you have on %s into a message drone and send it to Brandt. The answer's back by the end of the watch.",
   "kinds": {
    "talk": "\"It's gossip, and people do gossip about their betters. Still. Have you noticed how alike it all is?\"",
    "eyes": "\"You saw this yourself? Then I can use it. I'll have to put your name to it, I'm afraid. I'm sorry about that.\"",
@@ -168,7 +168,7 @@
    "tail": "\"And you were only passing. Those are the ones I believe. Nobody's had time to tidy them up for us.\""
   },
   "thin": "\"One kind of proof, Captain. If I wanted to fool us, I could manage one kind. Find me the same thing from somewhere else, and I'll take it upstairs.\"",
-  "holds": "Brandt is quiet for a while. \"Two sources, and they've never heard of each other. That holds.\" The file closes. \"I've seen someone behave like this before. It was a good deal closer to home than the Concord.\"",
+  "holds": "There's a long gap in the recording before Brandt goes on. \"Two sources, and they've never heard of each other. That holds. I'm closing the file.\" Then another gap. \"I've seen someone behave like this before. It was a good deal closer to home than the Concord.\"",
   "again": "\"That fits with what we already have. Thank you.\""
  },
  "wrong_after_days": 6,
@@ -180,10 +180,10 @@
   "news": "The ship checks its own log and finds that it has written up one day twice, and the two accounts don't match. It corrects one of them. Then it changes it back.",
   "title": "CHAPTER CLOSED: COLD CONDUCT",
   "lines": [
-   "Brandt comes aboard without being asked. \"Your file's gone upstairs. I'm told it matches some others, from people you've never met. I tried to get in touch with them. Some of them aren't answering any more.\"",
+   "A message drone finds you, and it's from Brandt. \"Your file's gone upstairs. I'm told it matches some others, from people you've never met. I tried to get in touch with them. Some of them aren't answering any more.\"",
    "\"I used to think they were just cruel. But cruel people enjoy it, Captain. I don't think these people enjoy anything.\"",
-   "After Brandt leaves, the console is still lit. The ship has written something that nobody asked for: \"I have two records of the same day. I tried to work out which one was wrong. Neither of them is.\"",
-   "There are still jobs to do and goods to trade, and the file stays open."
+   "The message ends, but the console stays lit. The ship has written something that nobody asked for: \"I have two records of the same day. I tried to work out which one was wrong. Neither of them is.\"",
+   "The file's finished. There are still jobs to do and goods to trade."
   ]
  }
 }

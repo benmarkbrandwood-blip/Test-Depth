@@ -373,6 +373,7 @@ func brief() -> void:
 	ui.game.voyage = {}
 	var tell := find_chip({"type": "tell_brandt", "leader": "orrey"})
 	check(tell != null, "a chip to tell Brandt")
+	check(_on_screen(ui, "Orla Brandt, by message drone"), "and it goes by message drone")
 	if tell != null:
 		tell.pressed.emit()
 		check(_on_screen(ui, "One kind of proof"), "and Brandt answers")

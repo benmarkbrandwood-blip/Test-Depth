@@ -134,15 +134,20 @@ static func settle(game) -> void:
 	for way in ways:
 		for id in order:
 			# talk and cargo speak of a leader near by; the rest may turn up anything on anyone
+			if holds(game, id) and kind_of(game, way) != "message":      # finished: only a message is still worth keeping, to write one like it (passenger.gd)
+				continue
 			if not _has(game, id, [way]) and (not way in ["bar", "cargo"] or game.port in game.data.dossier.leaders[id].near):
+				if holds(game, id):            # kept without a word: the file is finished
+					game.dossier.seen.append({"leader": id, "way": way, "day": game.day(), "told": true})
+					return
 				game.dossier.seen.append({"leader": id, "way": way, "day": game.day()})
 				game.events.append({"kind": "file_note", "leader": id, "way": way})
 				return
 
 
-# The leaders with something in the file the liaison has not heard.
+# The leaders with something in the file the liaison has not heard. Once a file holds, nothing more is asked.
 static func untold(game) -> Array:
-	return [] if game.dossier.is_empty() or game.matters.has("after") else game.data.dossier.leaders.keys().filter(func(id): return game.dossier.seen.any(func(f): return f.leader == id and not f.get("told", false)))
+	return [] if game.dossier.is_empty() or game.matters.has("after") else game.data.dossier.leaders.keys().filter(func(id): return not holds(game, id) and game.dossier.seen.any(func(f): return f.leader == id and not f.get("told", false)))
 
 
 static func kind_of(game, way: String) -> String:
