@@ -6,15 +6,8 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### 0.1.7 (2026-12-30), tag `v0.1.7`
-Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages start from that day. A save played on in 0.1.7 should not be opened in an older version: its diary can name pages the older one doesn't have. Packs: Linux, Windows, macOS (unsigned).
-- The diary reads like a novel (G69, `docs/plan-g69-diary-as-a-novel.md`): 793 passages (415 before), second paragraphs about other things, nine small running stories of which each game tells four, and conditions on place, mood, money, job, target and chapter.
-- A card for a night on the town, about one night in three (otherwise a line): one of the crew at one of 42 evenings, each with a picture, a slow zoom and a video-model clip (G67, G68).
-- The market as a lit board, the places in each system on the lane chart, and a message buoy at the dock and in the bar when the story is left lying (G68, `docs/plan-g68-market-and-evenings.md`).
-- Jobs from here to a place picked on the Map, the ship and the way to a job on the lane chart, bar work in your direction, and the console on people met or heard of (G67, `docs/plan-g67-ways-and-people.md`).
-- The Jobs page lists the work on offer where the ship is docked, with Take it or the reason it can't be taken; jobs too big for the hold are shown, not left out (G70, `docs/plan-g70-work-on-the-jobs-page.md`, from a fault report on an earlier build of 0.1.7).
-- A game whose chapter 2 was closed by the rule before 2026-12-27 (one file was enough) opens that chapter again until all four files hold, unless chapter 3 has begun. The Jobs page no longer asks for more on a leader whose file holds, or once the chapter is closed.
-- Blockades: the Map says in red why a lane is closed and until about when, both maps mark it, and a ship running silent can now get through. One button sets out for a far place and names the first stop; a route interrupted on the way is kept, and Carry on finishes it. While a blockade lasts there is special, well-paid work going in and coming out: 24 new jobs. A blockade run always meets a hunter, sometimes a warship, and warp bombs once the story has them. A warp bomb now has a picture and a clip: one from a hunter, several from a warship. Messages asking you to get on with the story can be cleared; you're asked again after twelve days if it's still waiting (G71).
+### 0.1.8 (2026-12-30), tag `v0.1.8`
+Save format 38, as in 0.1.4 to 0.1.7: older saves load. A ship held in a yard by an older save finds the place open. A save played on in 0.1.8 should not be opened in an older version, which knows nothing of the new parts or of a yard at work. Packs: Linux, Windows, macOS (unsigned).
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).
 - Finished story work leaves the Jobs page and the maps. Command's file is then kept in the Officers' Mess, and once a leader's file holds there is no more gossip about them and nothing more to tell Brandt (G70).
 - A diary page finished by the player can be read at once, and is never lost. Saving no longer clears the text on the right.
@@ -27,6 +20,18 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - The Ship map is a picture of the ship cut open, with the rooms, the pods in the bays, and the parts, as built or bought; it has the whole width of the page, with the messages under it (G77, `docs/plan-g77-the-ship-cut-open.md`).
 - Four new parts: a lean drive (a fifth less reactant), harmonic dampers, sprung radiator fins and proper bunks (G76).
 - The ship's console knows what to do next, the plan and the job in hand, with or without the language model; hints name only what is still missing.
+- On the Ship map the room's picture and clip are right under the ship, above the parts, with the way to the room's records under them.
+- Known problems: the four new parts make a rich captain a little better off, and only bots have tried them. The Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2.
+
+### 0.1.7 (2026-12-30), tag `v0.1.7`
+Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages start from that day. A save played on in 0.1.7 should not be opened in an older version: its diary can name pages the older one doesn't have. Packs: Linux, Windows, macOS (unsigned).
+- The diary reads like a novel (G69, `docs/plan-g69-diary-as-a-novel.md`): 793 passages (415 before), second paragraphs about other things, nine small running stories of which each game tells four, and conditions on place, mood, money, job, target and chapter.
+- A card for a night on the town, about one night in three (otherwise a line): one of the crew at one of 42 evenings, each with a picture, a slow zoom and a video-model clip (G67, G68).
+- The market as a lit board, the places in each system on the lane chart, and a message buoy at the dock and in the bar when the story is left lying (G68, `docs/plan-g68-market-and-evenings.md`).
+- Jobs from here to a place picked on the Map, the ship and the way to a job on the lane chart, bar work in your direction, and the console on people met or heard of (G67, `docs/plan-g67-ways-and-people.md`).
+- The Jobs page lists the work on offer where the ship is docked, with Take it or the reason it can't be taken; jobs too big for the hold are shown, not left out (G70, `docs/plan-g70-work-on-the-jobs-page.md`, from a fault report on an earlier build of 0.1.7).
+- A game whose chapter 2 was closed by the rule before 2026-12-27 (one file was enough) opens that chapter again until all four files hold, unless chapter 3 has begun. The Jobs page no longer asks for more on a leader whose file holds, or once the chapter is closed.
+- Blockades: the Map says in red why a lane is closed and until about when, both maps mark it, and a ship running silent can now get through. One button sets out for a far place and names the first stop; a route interrupted on the way is kept, and Carry on finishes it. While a blockade lasts there is special, well-paid work going in and coming out: 24 new jobs. A blockade run always meets a hunter, sometimes a warship, and warp bombs once the story has them. A warp bomb now has a picture and a clip: one from a hunter, several from a warship. Messages asking you to get on with the story can be cleared; you're asked again after twelve days if it's still waiting (G71).
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 

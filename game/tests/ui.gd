@@ -1035,6 +1035,16 @@ func boarding() -> void:
 	check(ui.game.deciding.is_empty() and ui.message.contains("back aboard"), "and back: " + ui.message)
 
 
+func deck_order(page: Node) -> Array:
+	var out: Array = []
+	for child in page.get_children():
+		if child.name in ["Deck", "Scene", "Parts"]:
+			out.append(str(child.name))
+		elif child.find_children("*", "Button", true, false).any(func(b): return b.text.begins_with("Go to this room's records")):
+			out.append("records")
+	return out
+
+
 # The Ship map shows what was bought: the parts, as built or better, and the bays.
 func ship_parts() -> void:
 	var View = load("res://ui/deck_view.gd")
@@ -1072,6 +1082,8 @@ func ship_parts() -> void:
 		check(Rect2(Vector2.ZERO, View.SIZE).encloses(box) and View.PLACES.values().all(func(r): return not r.intersects(box) or box.position.y >= r.position.y + 36), id + " covers no room's name")
 	ui.find_child("Room_mess", true, false).pressed.emit()
 	check(ui.part_pick == "" and _on_screen(ui, ui.data.rooms.mess.holds), "and back to a room")
+	var order: Array = deck_order(ui.find_child("Deck", true, false).get_parent())
+	check(order == ["Deck", "Scene", "records", "Parts"], "the ship, the room's picture, the way to its records, then the parts: %s" % [order])
 
 
 # Film clips over pictures (plan-g43): which clip comes next, the Videos setting, and that every clip belongs to a picture the game has.

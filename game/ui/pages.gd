@@ -1618,8 +1618,6 @@ static func _deck(ui, page: Node) -> void:
 	_text(page, "Latest", true).name = "UnderShip"        # the messages go under this (main.gd)
 	_parts(ui, page)
 	_pods(ui, page)
-	if ui.part_pick == "":
-		_scene(page, ui.deck_pick, [], 220)     # last: what the room records matters more than its look
 
 
 static func _room_told(ui, page: Node) -> void:
@@ -1636,6 +1634,7 @@ static func _room_told(ui, page: Node) -> void:
 	var records: Array = data.spy_case.ship_records.values().filter(func(r): return r.room == room).map(func(r): return r.name)
 	if not records.is_empty():
 		_text(page, "Ship records from here: %s." % ", ".join(records))
+	_scene(page, room, [], 300)
 	if room in ["mess", "captain"] and ui.game.dive.is_empty() and ui.game.deciding.is_empty() and ui.game.vacancy == "":
 		_routine(ui, page, room)
 	_button(_row(page), "Go to this room's records (Ship)", func():

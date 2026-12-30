@@ -1,6 +1,6 @@
 # itch.io page text (paste-ready)
 
-The main description for the game's page, with the updates under it. Written for 0.1.7. The full 0.1.7 post is `itch-0.1.7.md`.
+The main description for the game's page, with the updates under it. Written for 0.1.8. The full 0.1.8 post is `itch-0.1.8.md`.
 
 ---
 
@@ -39,6 +39,16 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 ---
 
 ## Updates
+
+### 0.1.8: new shipyards, and your ship cut open
+
+- **The place stays open while the yard works on your ship**, with a picture and a short film of the work.
+- **More shipyards:** a second full one, far to the south, and five small ones.
+- **Four new parts**, from engines that use less fuel to proper bunks for the crew.
+- **The Ship map is a real picture**, with every room, your pods, and the parts you've bought edged in gold.
+- **Ask the ship "what next?"** and it tells you, with or without Ollama.
+- **Put right:** the Log no longer stops early, and finished story work leaves the Jobs page.
+- Your saves still work.
 
 ### 0.1.7: the Captain's diary, a night on the town, and a way through the blockade
 
