@@ -16,7 +16,7 @@ The main description for the game's page, with the updates under it. Written for
 
 - **Find the spy.** Question your crew, search the ship, catch the lie, and decide who to accuse. If you're wrong, you'll have to live with it.
 - **Roam 13 star systems and more than 50 places.** Haul cargo, play the markets, chase over 200 different jobs, and pay your lenders, or dodge them.
-- **Hide, hunt and fight.** Run silent while a hunter sweeps overhead. Slip through a blockade. Jump in front of ships in a turn-based duel, board them, and settle the rest with blades in a bar.
+- **Hide, hunt and fight.** Run silent while a hunter sweeps overhead. Slip through a blockade. Jump in front of ships in a turn-based duel, then board them and fight it out with blades in their hold. Raiders may do the same to you, on your own deck. And some bars aren't safe either.
 - **Choose how you live.** Trader, botanist, bounty hunter, tracker, relic hunter, pirate, or darker work if you've the stomach for it.
 - **Make the ship your own.** Fit a laboratory, a brig or a medical bay, buy better parts, and see it all on a picture of your ship cut open.
 - **Get to know the people.** Take the crew out for the evening, keep them in good heart, and read what your Captain really thinks in a diary that comes out different every time.
