@@ -12,6 +12,8 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - A card for a night on the town, about one night in three (otherwise a line): one of the crew at one of 42 evenings, each with a picture, a slow zoom and a video-model clip (G67, G68).
 - The market as a lit board, the places in each system on the lane chart, and a message buoy at the dock and in the bar when the story is left lying (G68, `docs/plan-g68-market-and-evenings.md`).
 - Jobs from here to a place picked on the Map, the ship and the way to a job on the lane chart, bar work in your direction, and the console on people met or heard of (G67, `docs/plan-g67-ways-and-people.md`).
+- The Jobs page lists the work on offer where the ship is docked, with Take it or the reason it can't be taken; jobs too big for the hold are shown, not left out (G70, `docs/plan-g70-work-on-the-jobs-page.md`, from a fault report on an earlier build of 0.1.7).
+- Built three times on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 
 ### 0.1.6 (2026-12-28), tag `v0.1.6`
@@ -69,4 +71,5 @@ Reports are kept in `reports/` (git-ignored; they can hold a saved game). One ro
 
 | Date | Version | Symptom | Recreated? | Fixed in |
 |---|---|---|---|---|
+| 2026-12-30 | 0.1.7 (an earlier build) | With one delivery in hand at Envoy, the player could not take another job and could not see why | Yes, from the report's save: one job needed a crate more room than was free, the other is done alone. The rules were right; the Jobs page didn't say | 0.1.7 (third build): the Jobs page lists the work here with the reasons (G70) |
 | 2026-12-28 | 0.1.2 (first build) | After a hunter and a jump duel on a trip from Rafe to Haven, the player saw no Wait buttons and could not dock | No: the autosaves played on normally; the buttons were back after the duel. Cause not found | Continue the journey line and button added (0.1.2, second build); needs a report if it happens again |

@@ -35,16 +35,21 @@ static func offers(game) -> Array:
 # Why this offer cannot be taken now ("" if it can). With a job in hand a second may be taken only if both are plain deliveries,
 # the crates fit the hold, and every job can still be delivered on time (G55, docs/plan-g55-more-than-one-job.md).
 static func refusal(game, offer: Dictionary) -> String:
-	if offer.crates > Market.space(game) + Pods.lendable_room(game, offer):
-		return "there is no room in the hold"
-	if game.job.is_empty():
-		return ""
-	if not plain(game.data.jobs[offer.id]) or not held_plain(game):
-		return "that kind of job is done alone: finish the job in hand first"
-	if held(game).size() >= game.data.rules.jobs_held:
-		return "the ship has all the jobs it can carry"
-	if not fits(game, offer):
-		return "it could not be delivered in time with the jobs in hand"
+	if not game.job.is_empty():
+		if not plain(game.data.jobs[offer.id]) or not held_plain(game):
+			return "that kind of job is done alone: finish the job in hand first"
+		if held(game).size() >= game.data.rules.jobs_held:
+			return "the ship has all the jobs it can carry"
+		if not fits(game, offer):
+			return "it could not be delivered in time with the jobs in hand"
+	var free: int = maxi(0, Market.space(game) + Pods.lendable_room(game, offer))      # last, because room is what the Captain can do something about
+	if offer.crates > free:
+		var short: int = offer.crates - free
+		var goods := 0
+		for good in game.cargo:
+			goods += Market.can_sell(game, good)      # only what this market will still take
+		return "there isn't enough room in the hold. It needs %d crate%s, and you have %s free" % [offer.crates, "" if offer.crates == 1 else "s", "none" if free == 0 else str(free)] \
+			+ (". If you sell %d crate%s of your own goods, it'll fit" % [short, "" if short == 1 else "s"] if goods >= short else "")
 	return ""
 
 

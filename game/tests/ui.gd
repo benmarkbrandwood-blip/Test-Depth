@@ -1153,7 +1153,21 @@ func two_jobs_page() -> void:
 	ui.act({"type": "accept", "job": "j01"})
 	await process_frame
 	check(ui.find_child("Refused_tz2", true, false) != null and ui.find_child("Refused_tz3", true, false) != null and ui.find_child("Refused_tz1", true, false) == null, "with a job in hand the Dock shows why the others cannot be taken")
-	check(_on_screen(ui, "in time") and _on_screen(ui, "no room in the hold"), "in words")
+	check(_on_screen(ui, "in time") and _on_screen(ui, "enough room in the hold"), "in words")
+	ui.look_at("tab", "Jobs")
+	await process_frame
+	check(ui.find_child("WorkHere", true, false) != null and ui.find_child("MapTake_tz1", true, false) != null and ui.find_child("MapTake_tz3", true, false) == null, "the Jobs page lists the work here too, with Take it only where it can be taken")
+	check(_on_screen(ui, "in time") and _on_screen(ui, "enough room in the hold"), "and the reasons for the rest")
+	var held_job: Dictionary = ui.game.job
+	ui.game.job = {}
+	ui.game.cargo["water"] = 16
+	ui.look_at("tab", "Dock")
+	await process_frame
+	check(ui.find_child("Refused_tz1", true, false) != null and _on_screen(ui, "If you sell 4 crates of your own goods"), "with no job but a full hold, the jobs still show, and what would make room")
+	ui.game.cargo.erase("water")
+	ui.game.job = held_job
+	ui.refresh()
+	await process_frame
 	check(ui.find_child("DirectionHint", true, false) != null and _on_screen(ui, "In your direction"), "a job that goes where a job in hand goes says it is in your direction")
 	ui.game.difficulty["preset"] = "hard"
 	ui.refresh()

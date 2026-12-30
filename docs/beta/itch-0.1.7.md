@@ -17,6 +17,7 @@ This one's about the people aboard, and about finding your way around.
 **Easier to find your way**
 - **The market is a proper board now.** You can see at a glance what's cheap here, and where it sells for more.
 - **Jobs from here to there.** Pick a place on the Map and see the work that's going that way. The bar tells you when a job might be on your way, too.
+- **The Jobs page lists the work where you're docked,** and if you can't take a job, it tells you why.
 - **The lane chart** shows your ship and the way to your job, and lists the places in a system when you point at it.
 - **Ask the ship about people** you've met or heard of.
 - **If you wander off from the main story, it comes looking for you.** There may be a message waiting on the dock or in the bar. Nothing happens if you ignore it.

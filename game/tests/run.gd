@@ -2261,6 +2261,16 @@ func test_two_jobs() -> void:
 	game.apply({"type": "accept", "job": "j02"})
 	check(not Jobs.offers(game).any(func(o): return o.id == "tz1") and Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "tz1")[0]).contains("alone"), "a job with a choice in hand takes no company")
 	game = fresh()
+	game.cargo["water"] = Market.hold(game) - 5
+	game.cargo_cost["water"] = 80
+	var tight: String = Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "j01")[0])
+	check(tight.contains("needs 8 crates") and tight.contains("5 free") and tight.contains("If you sell 3 crates"), "a full hold says what would make room: " + tight)
+	check(game.apply({"type": "sell", "good": "water", "crates": 3}) == "" and game.apply({"type": "accept", "job": "j01"}) == "", "and selling that much does it")
+	game = fresh()
+	game.cargo["water"] = Market.hold(game) - 5
+	game.visit.sold["water"] = data.goods.water.crates_per_visit
+	check(not Jobs.refusal(game, Jobs.candidates(game).filter(func(o): return o.id == "j01")[0]).contains("sell"), "no advice to sell what nobody here will buy")
+	game = fresh()
 	game.apply({"type": "accept", "job": "j01"})
 	game.apply({"type": "accept", "job": "tz1"})
 	game.apply({"type": "accept", "job": "tz5"})

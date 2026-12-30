@@ -506,7 +506,7 @@ static func option_text(game, option: Dictionary) -> String:
 # What a job costs the ship: days, fuel and heat (core/storylets.gd).
 static func profile(game, job_id: String) -> String:
 	var p: Dictionary = Storylets.profile(game, job_id)
-	return "About %d day%s' travel and %d cr of fuel." % [p.days, "" if p.days == 1 else "s", p.fuel]
+	return "About %d day%s travel and %d cr of fuel." % [p.days, "'s" if p.days == 1 else "s'", p.fuel]
 
 
 # How a job on offer differs from its usual self this time; "" for the usual (core/jobs.gd, turn_of).

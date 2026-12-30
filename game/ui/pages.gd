@@ -990,15 +990,15 @@ static func _port(ui, page: Node) -> void:
 	_brief(ui, page)
 	var offers: Array = Jobs.offers(game)
 	var targets: Array = direction_targets(game, data)
-	var refused := {}                # with a job in hand, the others are still shown, with the reason each cannot be taken
-	if not game.job.is_empty():
-		for offer in Jobs.candidates(game):
-			if Jobs.refusal(game, offer) != "":
-				refused[offer.id] = Jobs.refusal(game, offer)
-		offers = Jobs.candidates(game)
+	var takeable: Array = offers
+	var refused := {}                # the ones that can't be taken now are still shown, each with the reason
+	for offer in Jobs.candidates(game):
+		if Jobs.refusal(game, offer) != "":
+			refused[offer.id] = Jobs.refusal(game, offer)
+	offers = Jobs.candidates(game)
 	if not Career.offered(game) and not Comms.buoy(game).is_empty():
 		_buoy(ui, page)
-	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, offers):
+	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, takeable):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[liaison_line(game, lines.size())]])
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
@@ -1009,7 +1009,7 @@ static func _port(ui, page: Node) -> void:
 			return commands(data, a)
 		return a.type < b.type if a.type != b.type else a.id < b.id)
 	if offers.is_empty():
-		_text(page, "Nothing for you here." if game.job.is_empty() else "Finish the job you have first.")
+		_text(page, "Nothing for you here." if game.job.is_empty() else "There's no other work here at the moment.")
 	elif not game.job.is_empty():
 		_text(page, "You already have a job. You can take another if it fits in the hold and you can still deliver everything on time.")
 	var known: String = Words.reputation(game, game.port)
@@ -1200,6 +1200,7 @@ static func _jobs(ui, page: Node) -> void:
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
 		_text(page, "You don't have a job. When you're docked, you'll find some on the Dock page.")
+		_work_here(ui, page)
 		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
@@ -1222,6 +1223,7 @@ static func _jobs(ui, page: Node) -> void:
 		_text(page, "Taken on day %d. %s" % [job.day, due_text(game, job)])
 		_text(page, "Pays %d cr on delivery. If you're late, you'll be paid less." % job.pay)
 		_on_map(ui, _row(page), more.to_port)
+	_work_here(ui, page)
 	_text(page, "Where things stand", true)
 	var lines: Array = []
 	var under: bool = not game.dive.is_empty()
@@ -1256,6 +1258,23 @@ static func _jobs(ui, page: Node) -> void:
 	for line in lines:
 		_text(page, line)
 	_ship_state(ui, page)
+
+
+# The work on offer where the ship is docked, on the Jobs page too: what can be taken now, and why the rest can't.
+static func _work_here(ui, page: Node) -> void:
+	var game = ui.game
+	if game.at != "" or not game.voyage.is_empty() or not game.deciding.is_empty() or game.vacancy != "":
+		return
+	var all: Array = Jobs.candidates(game)
+	var legal: Array = game.legal_actions().filter(func(a): return a.type == "accept").map(func(a): return a.job)
+	if all.any(func(o): return Jobs.refusal(game, o) == "" and not o.id in legal):
+		return          # something else has to be settled first: the Dock page says what
+	_text(page, "Work on offer at %s" % Words.port(ui.data, game.port), true).name = "WorkHere"
+	if all.is_empty():
+		_text(page, "There's no other work here at the moment." if not game.job.is_empty() else "There's nothing here at the moment.")
+	var targets: Array = direction_targets(game, ui.data)
+	for offer in all:
+		_map_job(ui, page, offer, targets)
 
 
 # Where the ship is, as seen from outside.
