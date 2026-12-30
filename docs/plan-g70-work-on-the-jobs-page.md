@@ -9,3 +9,10 @@ From a fault report (0.1.7, day 56, Envoy, one delivery in hand): "I don't seem 
 - **Room** (`Jobs.refusal`): the reason gives the crates needed and free, and says how many to sell if this market will take them. It comes after the other reasons, because it's the one the player can do something about.
 - **Dock:** with no job in hand, a job too big for the hold used to be left out. It's now shown with the reason.
 - No rule changed: the same jobs can be taken as before.
+
+## Added the same day: a chapter closed too soon
+
+The operator's save showed "Chapter closed on day 38: Cold Conduct" and, under it, a leader still to be watched. It had been closed by the old rule (one file was enough), changed on 2026-12-27 to all four. Operator: "we should either close it or require the whole stage be finished".
+
+- `Dossier._reopen`: such a chapter opens again, with a word from Brandt naming who is missing, and closes in the usual way when all four files hold. If the next chapter has begun, nothing is reopened.
+- The page asks for watching only while the chapter is open and that leader's file doesn't hold yet.

@@ -3724,6 +3724,23 @@ func test_conduct_close() -> void:
 	check(Dossier.closed(game), "or as soon as the ship has been under")
 	var back = Save.from_text(Save.to_text(later), data)
 	check(back.error == "" and Dossier.closed(back.game), "kept in a save: " + back.error)
+	# a game closed on one file by the old rule: open again, and it closes properly once all four hold
+	var old = fresh()
+	old.chapter = _closed()
+	old.dossier = {"brief": "", "closed": 38, "held": 31, "orders": 14, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
+	var gone_on = Save.from_text(Save.to_text(old), data).game
+	gone_on.waking = {"day": 40, "stage": 0, "picked": []}
+	Dossier.settle(gone_on)
+	check(Dossier.closed(gone_on), "not if the next chapter has begun")
+	old.events = []
+	Dossier.settle(old)
+	check(not Dossier.closed(old) and Dossier.remaining(old) == ["orrey", "sennet", "pry"] and old.events.any(func(e): return e.kind == "conduct_reopened"), "a chapter closed too early opens again, and says so")
+	for id in ["orrey", "sennet", "pry"]:
+		old.dossier.seen.append_array([{"leader": id, "way": "bar", "day": 0}, {"leader": id, "way": "dispatch", "day": 0}])
+		old.apply({"type": "tell_brandt", "leader": id})
+	old.watch += data.dossier.wrong_after_days * old.WATCHES_PER_DAY
+	Dossier.settle(old)
+	check(Dossier.closed(old), "and closes when all four hold")
 	var other = fresh()
 	other.dossier = {"brief": "orrey", "seen": [{"leader": "vant", "way": "relic", "day": 0}]}
 	other.events = [{"kind": "captured"}]

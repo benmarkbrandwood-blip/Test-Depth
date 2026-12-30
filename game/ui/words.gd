@@ -998,6 +998,9 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.passenger.fates[e.choice].reply
 		"passenger_closed":
 			return "The hour is over."
+		"conduct_reopened":
+			var left: PackedStringArray = PackedStringArray(e.leaders.map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, port(data, data.dossier.leaders[id].port)]))
+			return "Brandt has been back through your file, and it isn't finished: \"I closed this too soon. I still need something that holds on %s.\"" % " and ".join(left)
 		"conduct_closed":
 			return data.dossier.close.news
 		"told_brandt":

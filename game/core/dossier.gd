@@ -85,10 +85,20 @@ static func _close(game) -> void:
 	game.events.append({"kind": "conduct_closed"})
 
 
+# A game from before 2026-12-27 could close the chapter on one file. Unless the next chapter has begun, it opens again until all four hold.
+static func _reopen(game) -> void:
+	if not closed(game) or not game.waking.is_empty() or all_hold(game):
+		return
+	for key in ["closed", "held", "orders"]:
+		game.dossier.erase(key)
+	game.events.append({"kind": "conduct_reopened", "leaders": remaining(game)})
+
+
 # Run after every action: what the Captain's own work turns up about the leaders. At most one a day.
 static func settle(game) -> void:
 	if game.dossier.is_empty() or game.ending.size() > 0 or game.matters.has("after"):      # the leaders are themselves again, and the file is shut
 		return
+	_reopen(game)
 	_close(game)
 	if game.dossier.seen.any(func(f): return f.day == game.day() and game.data.dossier.passive.has(f.way)):
 		return

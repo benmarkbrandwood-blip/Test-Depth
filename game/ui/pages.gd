@@ -1199,7 +1199,7 @@ static func _jobs(ui, page: Node) -> void:
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
-		_text(page, "You don't have a job. When you're docked, you'll find some on the Dock page.")
+		_text(page, "You don't have a job." if game.voyage.is_empty() else "You don't have a job. When you're docked, you'll find some here and on the Dock page.")
 		_work_here(ui, page)
 		_ship_state(ui, page)
 		return
@@ -2812,14 +2812,14 @@ static func _file(ui, page: Node) -> void:
 	for id in ui.data.dossier.leaders:
 		var leader: Dictionary = ui.data.dossier.leaders[id]
 		var seen: Array = game.dossier.seen.filter(func(f): return f.leader == id)
-		var open: bool = who.is_empty() and Dossier.open(game, id)
+		var open: bool = who.is_empty() and Dossier.open(game, id) and not Dossier.closed(game) and not Dossier.holds(game, id)      # nothing more is asked once the file holds
 		if seen.is_empty() and not open:
 			continue
 		_text(page, "%s, %s%s" % [leader.name, Words.port(ui.data, leader.port), ": the file holds" if Dossier.holds(game, id) else ""], true)
 		for f in seen:
 			_text(page, "Day %d. %s: %s" % [f.day, ui.data.dossier.ways.get(f.way, ui.data.dossier.passive.get(f.way, {})).source, ui.data.dossier.facts[id][f.way]])
 		if open:
-			_text(page, "You haven't watched them yourself yet.")
+			_text(page, "You haven't watched them yourself yet. That would count as one kind of proof.")
 			_on_map(ui, _row(page), leader.port, "Show on map")
 
 
