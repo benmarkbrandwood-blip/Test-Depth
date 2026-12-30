@@ -121,6 +121,25 @@ func other_wordings() -> void:
 	await process_frame
 	var missing: Array = heard.filter(func(line): return line != "" and not line.begins_with("Day ") and not line.begins_with("Something") and not _on_screen(ui.find_child("Page", true, false), line))
 	check(missing.is_empty(), "the Log matches what was told: %s" % [missing])
+	var kept: Dictionary = Save.from_text(Save.to_text(ui.game), ui.data).game.told
+	check(kept == ui.game.told and not kept.lines.is_empty() and kept.from == 0, "the Log is in the save")
+	ui.game.history.insert(0, {"type": "take_career", "career": "no such thing"})      # what the old Log tripped over: a move that cannot be made again
+	ui.look_at("tab", "Log")
+	await process_frame
+	check(_on_screen(ui.find_child("Page", true, false), kept.lines[-1][1]), "it doesn't depend on playing the game over again")
+	var state: Dictionary = JSON.parse_string(Save.to_text(ui.game))
+	state.erase("told")
+	ui.game = Save.from_text(JSON.stringify(state), ui.data).game
+	ui.look_at("tab", "Log")
+	await process_frame
+	check(ui.game.told.from == ui.game.history.size() and _on_screen(ui, "Set out for Greenreach.") and _on_screen(ui, "Took a job:"), "an older save shows the trips and jobs it knows")
+	for n in 201:
+		ui.game.write_log(["Entry %d." % n])
+	ui.refresh()
+	check(_on_screen(ui, "Entry 200.") and not _on_screen(ui, "Entry 0.") and ui.find_child("BeforeLog", true, false) == null, "the newest first")
+	ui.find_child("OlderLog", true, false).pressed.emit()
+	await process_frame
+	check(_on_screen(ui, "Entry 0.") and ui.find_child("BeforeLog", true, false) != null, "and the rest on asking")
 	var arrivals := {}                             # the other wording is in fact used
 	for seed_number in [4, 5]:
 		ui.start(seed_number)
@@ -954,6 +973,7 @@ func departures() -> void:
 		button.pressed.emit()
 		await process_frame
 		check(ui.find_child("Picture", true, false) == null and ui.find_child("TabMap", true, false) != null, "then the bridge")
+		twin.told = ui.game.told                 # the Log is written by the screen, not by the rules
 		check(Save.to_text(ui.game) == Save.to_text(twin), "the picture changes nothing")
 		ui.act({"type": "wait", "watches": 1})
 		check(ui.find_child("Picture", true, false) == null, "shown once, on leaving")
@@ -1577,7 +1597,8 @@ func luck_screens() -> void:
 		ui.look_at("tab", "Ship")
 		for n in 3:
 			await process_frame
-		check(_on_screen(ui, s.title.to_upper()) and find_chip({"type": "snag", "how": "mend"}) != null and find_chip({"type": "snag", "how": "push"}) != null, s.id + ": and the Ship page has it as well")
+		var here: Array = chips(ui, []).map(func(c): return c.get_meta("action"))      # on this page: find_chip would look through the tabs
+		check(ui.tab == "Ship" and _on_screen(ui, s.title.to_upper()) and here.has({"type": "snag", "how": "mend"}) and here.has({"type": "snag", "how": "push"}), s.id + ": and the Ship page has it as well")
 		check(_visible_text(ui, []).is_empty(), s.id + ": nothing is cut off there: %s" % [_visible_text(ui, [])])
 	ui.start(6)
 	ui.game.port = "haven"
@@ -1589,12 +1610,18 @@ func luck_screens() -> void:
 	check(ui.find_child("ShipNote", true, false) != null and ui.find_child("TabShip", true, false).text == "Ship *", "on a journey the Dock page points to the Ship page, which has a star")
 	ui.find_child("ToShip", true, false).pressed.emit()
 	await process_frame
-	check(ui.tab == "Ship" and find_chip({"type": "patch", "fault": "recycler"}) != null and _on_screen(ui, "Continue the journey"), "where it can be patched on the way")
+	check(ui.tab == "Ship" and chips(ui, []).any(func(c): return c.get_meta("action") == {"type": "patch", "fault": "recycler"}) and _on_screen(ui, "Continue the journey"), "where it can be patched on the way")
 	ui.act({"type": "patch", "fault": "recycler"})
 	check(ui.game.faults.recycler.broken == 0 or ui.game.events.any(func(e): return e.kind == "fault_patch_failed"), "and the crew see to it")
+	check("Signals" in ui.tabs(), "the Signals tab while travelling")
 	ui.game.voyage["snag"] = ui.game.watch + 1
 	ui.act({"type": "wait", "watches": 1})
 	check(ui.tab == "Ship" and ui.game.matters.has("snag"), "when the ship stops, the Ship page opens")
+	ui.start(6)
+	ui.game.port = "kilnholm"
+	ui.game.lay_up(3)
+	ui.refresh()
+	check(ui.game.kept_in_port() and not "Signals" in ui.tabs() and not ui.game.legal_actions().any(func(a): return a.type == "scan"), "held in a yard, there's no Signals tab and nothing to scan")
 	ui.start(6)
 	var game = ui.game
 	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
@@ -2042,7 +2069,7 @@ func shipyard() -> void:
 	ui.game.stations.relay.cost = {"staples": 60}
 	ui.look_at("tab", "Ship")
 	await process_frame
-	check(_on_screen(ui, "Radiator fin: Radiator: a fin is stuck") and _on_screen(ui, "Old relay station store: 3 "), "faults and the store are shown too")
+	check(_on_screen(ui, "Radiator fin: BROKEN") and _on_screen(ui, "a fin is stuck") and _on_screen(ui, "Old relay station store: 3 "), "faults and the store are shown too")
 	ui.game.faults.fin = {"broken": 0, "patched": 0, "in": 0}
 	ui.game.stations.relay = {"known": 0, "claimed": 0, "stock": {}, "cost": {}, "traffic": 0, "last": 0}
 	ui.game.pods = ["brig"]
@@ -2373,6 +2400,7 @@ func _run() -> void:
 			if ui.card:                                    # a chapter has closed: read it and carry on
 				ui.look_at("card", false)
 				check(Save.to_text(ui.game) == after, "carrying on changes nothing")
+			twin.told = ui.game.told                       # the Log is written by the screen, not by the rules
 			check(Save.to_text(ui.game) == Save.to_text(twin), "the chip does what apply does: %s" % [action])
 			if step % 9 == 0 and ui.game.ending.is_empty() and ui.game.dive.is_empty():
 				for name in ui.TABS:

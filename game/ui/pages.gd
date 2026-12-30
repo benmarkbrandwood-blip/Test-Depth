@@ -689,7 +689,7 @@ static func build(ui, page: Node) -> void:
 # Says why nothing can be done here now, if so.
 # On a journey: the scanner and its scope. Returns true when a leg is under way and nothing else belongs here.
 static func signals_on(game) -> bool:
-	return not (game.voyage.is_empty() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty())
+	return not (game.voyage.is_empty() or game.kept_in_port() or game.at != "" or not game.deciding.is_empty() or game.voyage.has("station") or not game.dive.is_empty())
 
 
 # On the Dock page, a pointer only: the scanner itself is in the Signals room.
@@ -3505,12 +3505,29 @@ static func _help(ui, page: Node) -> void:
 
 
 static func _log(ui, page: Node) -> void:
-	var again = ui.game.get_script().new(ui.data)
-	again.new_game(ui.game.game_seed)
-	var lines: Array = []
-	for action in ui.game.history:
-		again.apply(action)
-		for i in again.events.size():
-			lines.append("Day %d. %s" % [again.day(), Words.event(ui.data, again.events[i], again.game_seed + again.history.size() + i)])
+	var game = ui.game
+	var all: Array = game.told.lines
+	var lines: Array = all.slice(maxi(0, all.size() - ui.log_lines)).map(func(l): return "Day %d. %s" % [l[0], l[1]])
 	lines.reverse()
 	_text(page, "\n".join(lines) if not lines.is_empty() else "Nothing yet.")
+	if all.size() > ui.log_lines:
+		_button(page, "Older entries", func(): ui.log_lines += 200; ui.refresh()).name = "OlderLog"
+		return
+	var before: Array = _before_log(ui)
+	if not before.is_empty():
+		_text(page, "Before this log was kept", true).name = "BeforeLog"
+		_text(page, "Your game began with an older version that didn't write its log down. These are the trips you made and the jobs you took, the latest first. The days aren't known.")
+		_text(page, "\n".join(before))
+
+
+# A game begun before the Log was written down: its trips and jobs, which the save does know.
+static func _before_log(ui) -> Array:
+	var game = ui.game
+	var out: Array = []
+	for a in game.history.slice(0, game.told.from):
+		if a.type == "travel" and ui.data.ports.has(a.get("to", "")):
+			out.append("Set out for %s." % Words.port(ui.data, a.to))
+		elif a.type == "accept" and ui.data.jobs.has(a.get("job", "")):
+			out.append("Took a job: %s." % Words.job_name(game, a.job).trim_suffix("."))
+	out.reverse()
+	return out

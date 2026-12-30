@@ -20,7 +20,7 @@ static func roll(game, salt: String) -> int:
 
 static func can_scan(game) -> bool:
 	var v: Dictionary = game.voyage
-	return not Faults.has_effect(game, "scanner_out") and game.cash >= game.data.scanner.cost_cr and not v.is_empty() and v.has("to") and v.has("left") and not v.has("station") and v.get("from", "") != "wreck" and game.dive.is_empty() and game.hunt.is_empty() \
+	return not Faults.has_effect(game, "scanner_out") and game.cash >= game.data.scanner.cost_cr and not v.is_empty() and not game.kept_in_port() and v.has("to") and v.has("left") and not v.has("station") and v.get("from", "") != "wreck" and game.dive.is_empty() and game.hunt.is_empty() \
 		and game.duel.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.at == "" and game.deciding.is_empty() and game.vacancy == "" \
 		and game.ending.is_empty() and v.get("scans", 0) < game.data.scanner.max_scans and v.arrive - game.watch > game.data.scanner.cost
 

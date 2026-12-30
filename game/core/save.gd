@@ -95,6 +95,8 @@ static func to_text(game) -> String:
 		"dive_in": game.dive_in,
 		"looks": game.looks,
 	}
+	if not game.told.lines.is_empty():      # an empty Log is not written, so a save from before there was one stays as it is
+		state["told"] = game.told
 	return JSON.stringify(state, "\t", true, true) + "\n"
 
 
@@ -129,6 +131,11 @@ static func from_text(text: String, data) -> Dictionary:
 		for id in data.faults:                                         # a fault added since the save was made starts out fine
 			if not state.faults.has(id):
 				state.faults[id] = {"broken": 0, "patched": 0, "in": 0}
+	if not state.has("told"):            # before the Log was kept (it was worked out afresh each time, and could go wrong): it starts here
+		state["told"] = {"from": state.history.size(), "lines": []}
+	if not (state.told is Dictionary and state.told.get("from") is int and state.told.from >= 0 and state.told.get("lines") is Array \
+			and state.told.lines.all(func(l): return l is Array and l.size() == 2 and l[0] is int and l[1] is String)):
+		return _refuse("the save file is damaged: log")
 	for key in TABLES:
 		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station", "contact_kind", "prey"], "director": ["omen"]}.get(key, [])
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
@@ -318,6 +325,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.cash = state.cash
 	game.port = state.port
 	game.history = state.history
+	game.told = state.told
 	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "moons", "matters", "extra_bay"] + PLAIN:
 		game.set(key, state[key])
 	if state.version < 38:

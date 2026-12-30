@@ -91,6 +91,7 @@ var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by st
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
 var diary_seen := -1             # how many pages of the diary have been read this sitting; -1: count from now
+var log_lines := 200               # how much of the Log is shown: "Older entries" adds more
 var saved_note := ""               # the note of the last save, at the top of the message panel
 var diary_pages := 20            # how many are shown: "Older pages" adds more
 var jobs_seen := ""               # "port:day" when the Jobs tab was last looked at: the star on it means new work
@@ -314,6 +315,20 @@ func carry_on() -> void:
 		refresh()
 
 
+# What has just happened goes in the Log, each thing once.
+func _write_log(notes: int) -> void:
+	var said: Array = []
+	for i in game.events.size():
+		said.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
+	for note in game.notes.slice(notes):
+		said.append(Words.note(data, note))
+	var once: Array = []
+	for line in said:
+		if line != "" and not line in once:
+			once.append(line)
+	game.write_log(once)
+
+
 func act(action: Dictionary) -> void:
 	if action.type == "travel" and not _routing:
 		route = []
@@ -345,6 +360,7 @@ func act(action: Dictionary) -> void:
 		for i in game.events.size():
 			if not game.events[i].kind in AfterPages.CARDS:       # those are told on a card of their own
 				lines.append(Words.event(data, game.events[i], game.game_seed + game.history.size() + i))
+		_write_log(notes)
 		for note in game.notes.slice(notes):
 			lines.append(Words.note(data, note))
 		for i in range(lines.size() - 1, 0, -1):       # two things on one morning are told once
@@ -594,6 +610,7 @@ func _hush() -> void:
 	comms = []
 	diary_seen = -1
 	diary_pages = 20
+	log_lines = 200
 	comms_read = 0
 	moon_line = {}
 	draft = ""

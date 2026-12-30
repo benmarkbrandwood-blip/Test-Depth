@@ -19,6 +19,8 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - Finished story work leaves the Jobs page and the maps. Command's file is then kept in the Officers' Mess, and once a leader's file holds there is no more gossip about them and nothing more to tell Brandt (G70).
 - A diary page finished by the player can be read at once, and is never lost. Saving no longer clears the text on the right.
 - What is wrong aboard is on the Ship page, which opens when the ship drops out of warp; the crew can patch faults on a journey (G73, `docs/plan-g73-trouble-on-the-ship-page.md`).
+- The Log is written down as things happen, and kept in the save (G74, `docs/plan-g74-the-log-is-kept.md`). It used to be worked out afresh, and could stop early.
+- The Signals tab is no longer there while the ship is held at a dock or in a yard.
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 
@@ -81,4 +83,6 @@ Reports are kept in `reports/` (git-ignored; they can hold a saved game). One ro
 | 2026-12-30 | 0.1.7 (an earlier build) | The Map wouldn't plan a way to Anvil, and didn't say why | Yes, from the player's save: a blockade of Cairn shut its lanes to every ship | 0.1.7: told in red, and passable by running silent |
 | 2026-12-30 | 0.1.7 (an earlier build) | "Chapter closed: Cold Conduct", but the page still said a leader had not been watched | Yes, from the player's save: closed on day 38 on one file, by the rule before 2026-12-27; new games were right | 0.1.7: such a chapter opens again |
 | 2026-12-30 | 0.1.7 (an earlier build) | After chapter 2 was closed, talk about the leaders was still added to the file, and Brandt still asked for it | Yes, from the player's saves | 0.1.7: stops when a file holds, in old saves too |
+| 2026-12-30 | 0.1.7 (an earlier build) | The Log stopped at day 8 in a game on day 135 | Yes, from the player's save: playing the moves again was refused the career, which had been taken under the Quick storyline setting | 0.1.7: the Log is kept from now on; older games list their earlier trips and jobs |
+| 2026-12-30 | 0.1.7 (an earlier build) | The Signals Room could be used while a bay was being fitted at Kilnholm | Yes: a ship held in a yard counted as on a journey | 0.1.7: only while travelling |
 | 2026-12-28 | 0.1.2 (first build) | After a hunter and a jump duel on a trip from Rafe to Haven, the player saw no Wait buttons and could not dock | No: the autosaves played on normally; the buttons were back after the duel. Cause not found | Continue the journey line and button added (0.1.2, second build); needs a report if it happens again |

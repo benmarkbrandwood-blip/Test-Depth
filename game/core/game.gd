@@ -130,6 +130,7 @@ var events: Array = []            # what the last action caused, for the screens
 var rng = Rng.new()
 var case              # the spy case, rebuilt from the seed; never saved
 var history: Array = []     # every action applied, in order
+var told: Dictionary = {"from": 0, "lines": []}     # the Log: what the player was told, as [day, words], written down at the time by the screen; from: the actions before it was kept
 
 
 func _init(game_data) -> void:
@@ -170,6 +171,7 @@ func new_game(new_seed: int, chosen: Dictionary = {}) -> void:
 	port = data.rules.start_port
 	cash = Money.percent(data.rules.start_cash, difficulty.cash)
 	history = []
+	told = {"from": 0, "lines": []}
 	morale = data.rules.start_morale
 	standing = {}
 	for place in data.ports.values():
@@ -842,6 +844,14 @@ func apply(action: Dictionary) -> String:
 	note_money()
 	Diary.tick(self, action)
 	return ""
+
+
+# Written down as it is told, so that no later change to the rules or the words can alter it.
+func write_log(lines: Array) -> void:
+	for line in lines:
+		told.lines.append([day(), line])
+	if told.lines.size() > 4000:
+		told.lines = told.lines.slice(told.lines.size() - 4000)
 
 
 # Today's cash and debt; a later action the same day overwrites it. The last 400 days are kept.
