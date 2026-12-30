@@ -197,6 +197,7 @@ static func _finish(game, outcome: String) -> void:
 		"found":
 			game.voyage.erase("dark")      # seen coming: no unseen arrival this time
 			if fight:
+				game.voyage["surfaced"] = 1    # once it's dealt with, the ship may go back under (Jobs.go_under)
 				Duel.start(game)           # a hunter: the jump duel decides what it costs (duel.gd)
 				return
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))

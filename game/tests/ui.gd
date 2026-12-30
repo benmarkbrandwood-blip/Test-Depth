@@ -1920,6 +1920,18 @@ func blockades() -> void:
 	if go != null:
 		go.pressed.emit()
 	check(ui.game.voyage.get("to", "") == "kettle" and ui.game.voyage.get("dark", 0) == 1 and ui.route == ["anvil"], "pressed, the ship runs silent, with the rest of the route kept")
+	var on_way: Dictionary = ui.game.voyage.duplicate()
+	for k in ["dark", "hunter"]:
+		ui.game.voyage.erase(k)
+	ui.game.voyage["surfaced"] = 1
+	for page_name in ["Dock", "Ship"]:
+		ui.look_at("tab", page_name)
+		await process_frame
+		check(ui.find_child("GoUnder", true, false) != null and ui.find_child("BackUnder", true, false) != null, "up after a hunter, the %s page offers to go back under" % page_name)
+	ui.find_child("GoUnder", true, false).pressed.emit()
+	await process_frame
+	check(ui.game.voyage.get("dark", 0) == 1 and ui.find_child("GoUnder", true, false) == null and ui.find_child("Under", true, false) != null, "pressed, the ship is under again, and says so")
+	ui.game.voyage = on_way
 	var Pages = load("res://ui/pages.gd")
 	ui.game.events = [{"kind": "warp_bomb", "first": true, "hole": 1, "most": 3}]
 	ui.game.voyage.erase("patrol")

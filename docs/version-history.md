@@ -6,6 +6,9 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
+### Next version (not cut yet)
+- A ship that comes up to deal with a hunter can go back under for the rest of the way (G78, `docs/plan-g78-back-under.md`).
+
 ### 0.1.8 (2026-12-30), tag `v0.1.8`
 Save format 38, as in 0.1.4 to 0.1.7: older saves load. A ship held in a yard by an older save finds the place open. A save played on in 0.1.8 should not be opened in an older version, which knows nothing of the new parts or of a yard at work. Packs: Linux, Windows, macOS (unsigned).
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).

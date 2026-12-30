@@ -1553,6 +1553,68 @@ func test_dark_arrival() -> void:
 	check(seen.has(true), "careful orders usually get through: %s" % [seen])
 
 
+# Up to deal with a hunter on a silent run, and back under for the rest of the way (docs/plan-g78-back-under.md).
+func _surfaced(seed_number: int):
+	var game = fresh(seed_number)
+	game.cash = 5000
+	game.standing[data.ports.greenreach.faction] = -2
+	game.apply({"type": "travel", "to": "greenreach", "dark": true})
+	while game.dive.is_empty():
+		game.apply({"type": "wait", "watches": 1})
+	game.apply({"type": "hunt"})
+	return game
+
+
+func test_back_under() -> void:
+	var under := {"type": "go_under"}
+	var game = _surfaced(1)
+	check(not game.voyage.has("dark") and not game.legal_actions().has(under) and game.apply(under) != "", "not while the hunt is on")
+	game.apply({"type": "break_off"})
+	check(game.hunt.is_empty() and game.legal_actions().has(under), "rid of the hunter, the ship can go back under")
+	var loaded: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(loaded.game != null and loaded.game.legal_actions().has(under), "and after loading a save")
+	var plain = loaded.game
+	var arrive: int = game.voyage.arrive
+	var cash: int = game.cash
+	var cost: int = Jobs.go_under_cost(game)
+	check(Words.action(game, under).contains("%d cr" % cost), "the price is on the button")
+	check(game.apply(under) == "" and game.voyage.dark == 1 and game.voyage.arrive == arrive + data.rules.go_under.watches and cost > 0 and game.cash == cash - cost, "it costs time and money")
+	check(not game.legal_actions().has(under) and game.apply(under) != "", "once is enough")
+	check(Save.from_text(Save.to_text(game), data).game != null, "it can be saved under way")
+	wait_out(plain)
+	check(plain.port == "greenreach" and not plain.visit.has("black"), "without it, the ship is seen coming in")
+	var again := 0
+	var unseen := 0
+	for n in 60:
+		var g = _surfaced(n + 1)
+		g.apply({"type": "break_off"})
+		if g.apply(under) != "":
+			continue
+		if g.voyage.has("hunter"):
+			again += 1
+			check(g.voyage.hunter > g.watch and g.voyage.hunter < g.voyage.arrive, "the next hunter comes before the end")
+			continue
+		wait_out(g)
+		unseen += 1 if g.port == "greenreach" and g.visit.get("black", 0) == 1 else 0
+	check(again > 8 and again < 35 and unseen == 60 - again, "one in three meets another hunter, the rest come in unseen: %d, %d" % [again, unseen])
+	var beaten = _surfaced(3)
+	beaten.hunt = {}
+	Duel.lose(beaten)
+	check(not beaten.legal_actions().has(under), "a ship beaten and thrown off course can't")
+	var open = fresh(2)
+	open.cash = 5000
+	open.apply({"type": "travel", "to": "greenreach"})
+	open.voyage.erase("hunter")
+	Dive.start(open)
+	open.apply({"type": "hunt"})
+	open.apply({"type": "break_off"})
+	check(open.voyage.has("surfaced") and not open.legal_actions().has(under), "with nothing to hide it isn't offered")
+	game = _surfaced(1)
+	game.apply({"type": "break_off"})
+	check(Reader.guess(game, "take us back under") == "go_under" and Reader.actions(game, "go_under", "take us back under") == [under], "and it can be typed")
+	check(not Reader.verbs(open).has("go_under"), "only when it can be done")
+
+
 func test_lab_deal() -> void:
 	var game = fresh()
 	game.chapter = {"outcome": "test", "spy": "", "day": 1, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}

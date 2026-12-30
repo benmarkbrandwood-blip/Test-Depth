@@ -745,6 +745,9 @@ static func _journey(ui, page: Node) -> void:
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": left}).name = "WaitItOut"
 		return
 	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
+	if Jobs.can_go_under(game):
+		_text(page, "You came up to deal with the hunter, so they'll see you arrive. You can go back under for the rest of the way. The ship has to cool down first, and there's a chance that another hunter will hear it.").name = "BackUnder"
+		_chip(ui, _row(page), Words.action(game, {"type": "go_under"}), {"type": "go_under"}).name = "GoUnder"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
 

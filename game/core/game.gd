@@ -361,6 +361,8 @@ func _moves() -> Array:
 		for id in data.faults:
 			if faults[id].broken:
 				out.append({"type": "patch", "fault": id})
+		if Jobs.can_go_under(self):
+			out.append({"type": "go_under"})
 		if Scanner.can_scan(self):
 			out.append({"type": "scan"})
 		if Scanner.can_stalk(self):
@@ -576,7 +578,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "go_under", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -612,6 +614,8 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.accept(self, action.get("job"))
 		"travel":
 			why = Jobs.travel(self, action.get("to"), action.get("dark", false) == true)
+		"go_under":
+			why = Jobs.go_under(self)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
 		"strike":

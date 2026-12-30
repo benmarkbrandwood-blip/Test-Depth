@@ -378,6 +378,38 @@ static func travel(game, to: Variant, dark := false) -> String:
 	return ""
 
 
+# Up because of a hunter, and rid of it: the ship may go back under for the rest of the way, if there is still a reason to
+# arrive unseen (docs/plan-g78-back-under.md).
+static func can_go_under(game) -> bool:
+	var v: Dictionary = game.voyage
+	return v.has("surfaced") and v.get("dark", 0) != 1 and v.arrive > game.watch and not Money.busy(game) \
+		and not ["hunter", "deep", "board"].any(func(k): return v.has(k)) and can_run_dark(game, v.to) and dark_reason(game, v.to) != ""
+
+
+static func go_under_cost(game) -> int:
+	return game.data.rules.go_under.watches * _day_cost(game, game.port) / game.WATCHES_PER_DAY
+
+
+# The ship cools down first, which takes time; the noise of it can bring another hunter.
+static func go_under(game) -> String:
+	if not can_go_under(game):
+		return "there's no need to go back under now"
+	var rules: Dictionary = game.data.rules.go_under
+	Money.pay(game, go_under_cost(game))
+	var v: Dictionary = game.voyage
+	v.erase("surfaced")
+	v.erase("snag")                       # as on any silent run (chances.gd)
+	if not After.on(game):                # the next to come is an ordinary hunter; in Part 2, the same sort as before
+		for k in ["raider", "hired"] + ([] if v.has("blockade") else ["patrol"]):
+			v.erase(k)
+	v["dark"] = 1
+	v.arrive += rules.watches
+	if game.rng.between("events", 1, 6) <= rules.another_in_6:
+		v["hunter"] = game.watch + (v.arrive - game.watch + 1) / 2
+	game.events.append({"kind": "back_under", "to": v.to})
+	return ""
+
+
 # The last day on which the job in hand can still be delivered.
 static func last_day(game, job := {}) -> int:
 	var of: Dictionary = job if not job.is_empty() else game.job

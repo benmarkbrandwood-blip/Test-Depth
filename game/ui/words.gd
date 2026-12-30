@@ -429,6 +429,8 @@ static func action(game, a: Dictionary) -> String:
 					return "Return the %s to Command (Haldmark will think well of you)" % name
 				return "Sell the %s (%d cr, but Haldmark will mind)" % [name, data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 			return "Take off the %s (%d cr back)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
+		"go_under":
+			return "Go back under (%s, %d cr)" % [shifts(data.rules.go_under.watches), Jobs.go_under_cost(game)]
 		"patch":
 			return "Patch the %s (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].patch.cost]
 		"repair":
@@ -1149,6 +1151,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return "The hunter jumps in front of you and knocks you off course. You're heading for %s now, not %s." % [port(data, e.to), port(data, e.meant)]
 		"black_market":
 			return "Nobody saw you come in to %s. There's no inspection, and the black market will deal with you, just this once." % port(data, e.at)
+		"back_under":
+			return "You let the ship cool down, and then take it back under. Nobody will see you come in to %s, if you can stay hidden." % port(data, e.to)
 		"crew_protest":
 			return "The crew don't like it. There's nothing to hide at %s, and running silent for no reason makes people curious. The hunters will notice." % port(data, e.to)
 		"hired_hunter":

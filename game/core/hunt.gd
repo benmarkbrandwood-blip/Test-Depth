@@ -84,6 +84,7 @@ static func start(game) -> String:
 	Troubles.settle(game)               # turning to hunt is no way out of what is wrong aboard
 	game.dive = {}
 	game.voyage.erase("dark")
+	game.voyage["surfaced"] = 1         # once it's dealt with, the ship may go back under (Jobs.go_under)
 	var x: int = game.rng.between("events", 2, 4) * (1 if game.rng.between("events", 0, 1) == 1 else -1)
 	var it: Array = [x, game.rng.between("events", -3, 3)]
 	var heading: Array = Duel.DIRS[game.rng.between("events", 0, 3)].duplicate()

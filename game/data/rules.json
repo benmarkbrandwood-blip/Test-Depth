@@ -390,6 +390,10 @@
  "case_deadline_day": 20,
  "last_call_text": "Your time has run out. Someone aboard means to leave the ship at this dock and report everything. Say who it is now, or let them go.",
  "wrong_leaves_percent": 50,
+ "go_under": {
+  "watches": 2,
+  "another_in_6": 2
+ },
  "dive": {
   "first_journey": 2,
   "last_journey": 4,

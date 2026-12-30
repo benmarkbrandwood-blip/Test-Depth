@@ -154,6 +154,8 @@ func _days(from: Dictionary, roll: int, n: int, odd: Dictionary) -> Dictionary:
 
 func choose(game, legal: Array, pick) -> Dictionary:
 	style = _work(game)
+	if legal.has({"type": "go_under"}):
+		return {"type": "go_under"}
 	if _free(game):
 		var step: Dictionary = _story(game, legal)
 		if not step.is_empty():

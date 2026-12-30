@@ -75,6 +75,8 @@ const RECORDS := {"power": ["power"], "heat": ["heat"], "intercom": ["intercom"]
 
 static func verbs(game) -> Dictionary:
 	if game.dive.is_empty():
+		if Jobs.can_go_under(game):       # offered to the model only when it can be ordered
+			return {"go_under": "go back under, hide in subspace again"}.merged(VERBS)
 		return VERBS
 	var out := {}                # only what can be ordered in this dive
 	for word in Dive.orders_now(game):
@@ -387,7 +389,7 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			if word == "repay":
 				lenders = lenders.filter(func(s): return Money.paid_here(game, s))
 			return lenders.map(func(s): return {"type": word, "shark": s})
-		"rollover", "treat":
+		"rollover", "treat", "go_under":
 			return [{"type": word}]
 		"patch", "repair":
 			var ids: Array = Faults.broken_ids(game) if word == "patch" else Faults.active_ids(game)
