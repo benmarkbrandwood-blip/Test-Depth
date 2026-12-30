@@ -3,6 +3,7 @@ extends RefCounted
 
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
+const Plot = preload("plot.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
 const JobHints = preload("job_hints.gd")
@@ -964,9 +965,9 @@ static func _port(ui, page: Node) -> void:
 			_cry(ui, page, "guides")
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
-		_text(page, "You're carrying: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, due_text(game)])
+		_text(page, "You're carrying: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, Plot.due_text(game)])
 		for job in game.matters.get("jobs", []):
-			_text(page, "You're also carrying: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, due_text(game, job)])
+			_text(page, "You're also carrying: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, Plot.due_text(game, job)])
 	_dock_picture(ui, page)
 	if game.voyage.is_empty() and game.deciding.is_empty():
 		AfterPages.dock(ui, page)
@@ -1237,7 +1238,7 @@ static func _jobs(ui, page: Node) -> void:
 	var risk: String = Words.risk(game, game.job.id)
 	if risk != "":
 		_text(page, risk)
-	_text(page, "Taken on day %d. %s" % [game.job.day, due_text(game)])
+	_text(page, "Taken on day %d. %s" % [game.job.day, Plot.due_text(game)])
 	_text(page, "Pays %s, once the job is done. If you're late, you'll be paid less." % _job_pay(entry, game.job.pay))
 	_on_map(ui, _row(page), entry.to_port)
 	for job in game.matters.get("jobs", []):
@@ -1246,7 +1247,7 @@ static func _jobs(ui, page: Node) -> void:
 		_text(page, "%s, %d crates." % [Words.job_name(game, job.id), more.crates]).name = "AlsoInHand"
 		_text(page, Words.from_to(data, job.id) + ".")
 		_text(page, Words.brief(game, job.id))
-		_text(page, "Taken on day %d. %s" % [job.day, due_text(game, job)])
+		_text(page, "Taken on day %d. %s" % [job.day, Plot.due_text(game, job)])
 		_text(page, "Pays %d cr on delivery. If you're late, you'll be paid less." % job.pay)
 		_on_map(ui, _row(page), more.to_port)
 	_work_here(ui, page)
@@ -1261,25 +1262,7 @@ static func _jobs(ui, page: Node) -> void:
 		lines.append("Docked at %s." % Words.port(data, game.port))
 	if entry.to_port != game.port or not game.voyage.is_empty():
 		lines.append("The job ends at %s." % Words.port(data, entry.to_port))
-	if entry.has("boarding"):
-		if game.job.has("got"):
-			lines.append("You've boarded the ship. All you have to do now is deliver.")
-		elif game.deciding.has("step"):
-			lines.append("You're alongside the ship you stopped.")
-		else:
-			lines.append("Halfway there, your Navigator will jump across the path of %s. After that, it's up to you." % entry.boarding.target)
-	elif entry.get("hunt", "") != "":
-		lines.append("You've boarded a raider. Now deliver the proof." if game.job.has("got") else "You haven't boarded a raider yet. Find one on the scanner, or let one find you.")
-		if not game.job.has("got") and Faults.has_effect(game, "scanner_out"):
-			lines.append("The scanner is burned out, so you'll have to wait for the raiders to find you. A shipyard can mend it, and so can a good mechanic in a bar.")
-	elif entry.get("intercept", false):
-		lines.append("Halfway there, you'll go under and wait for the messenger drone. If you miss it, you lose the job." if not game.job.has("got") else "You have the drone's report.")
-	elif entry.has("deck"):
-		lines.append("On arrival: %s" % entry.deck.situation)
-	elif entry.has("decision"):
-		lines.append("On arrival: %s" % entry.decision.situation)
-	else:
-		lines.append("Deliver it, and you'll be paid when you arrive.")
+	lines += Plot.job_state(game)
 	lines.append("The ship is %s." % ("under (Silent Running): go to the Helm tab" if under else "on the surface, not hiding"))
 	for line in lines:
 		_text(page, line)
@@ -1349,15 +1332,6 @@ static func _dock_picture(ui, page: Node) -> void:
 		page.add_child(row)
 		_picture(row, "ship-at/" + game.port, 220)
 		_picture(row, _place_picture(ui.data, "dock", game.port, game), 220)
-
-
-# When the job in hand falls due, and when it is lost.
-static func due_text(game, job := {}) -> String:
-	var of: Dictionary = job if not job.is_empty() else game.job
-	var due: int = of.day + Jobs.allowed(game, of)
-	var left: int = Jobs.last_day(game, of) - game.day()
-	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
-	return "Due by day %d. You'll be paid less for each day you're late; %s." % [due, lost]
 
 
 # A cost the purse cannot meet: who to borrow from, or what to sell.
@@ -1531,7 +1505,7 @@ static func _console(ui, page: Node) -> void:
 		_console_line(box, crt, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_console_line(box, crt, "Logged: " + line)
-	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more. Ask \"who do we know?\" for the people we've met or heard of, then ask about any of them by name.")
+	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more. Ask \"who do we know?\" for the people we've met or heard of, then ask about any of them by name. Ask \"what should we do next?\" for what Command wants, or \"explain the job\" for the work in hand.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -2134,7 +2108,7 @@ static func _map(ui, page: Node) -> void:
 	_course(ui, page)
 	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs you can take at %s go. Green: work from the bar. Red: where you can pay a debt. A red lane, or a red ring round a system: a blockade. A yellow sun marks a route that passes close to one." % Words.port(ui.data, game.port))
 	if not game.job.is_empty():
-		_text(page, "%s. %s. %s" % [Words.job_name(game, game.job.id), Words.from_to(ui.data, game.job.id), due_text(game)])
+		_text(page, "%s. %s. %s" % [Words.job_name(game, game.job.id), Words.from_to(ui.data, game.job.id), Plot.due_text(game)])
 	for who in game.debts:
 		var where: String = "anywhere" if who == "bank" else "at " + Words.places(ui.data, ui.data.rules.repay_at[who])
 		_text(page, "%s: %d cr by day %d, paid %s." % [Words.shark(who), game.debts[who].owed, game.debts[who].due, where])
@@ -2232,7 +2206,7 @@ static func direction_targets(game, data) -> Array:
 	var out: Array = []
 	for job in Jobs.held(game):
 		out.append({"port": data.jobs[job.id].to_port, "label": "you have a delivery to make"})
-	for item in plot_items(game, data):
+	for item in Plot.plot_items(game, data):
 		if item.port != "":
 			out.append({"port": item.port, "label": "you have a task (%s)" % item.title})
 	var leader: Dictionary = Dossier.leader(game)
@@ -2820,16 +2794,19 @@ static func _passenger(ui, page: Node) -> void:
 	if not game.passenger.has("id"):
 		_liaison(ui, page, "face/brandt-cover", ui.data.passenger.brief.lines)
 		_picture(page, "events/parasite-corridor", 200)
-		for line in host_steps(game, ui.data):
+		for line in Plot.host_steps(game, ui.data):
 			_text(page, line)
-		var next: String = host_next(game, ui.data)
+		var next: String = Plot.host_next(game, ui.data)
 		if next != "" and next != game.port:
 			_on_map(ui, _row(page), next, "Show %s on map" % Words.port(ui.data, next))
 		if not game.prisoner.is_empty():
 			_text(page, "You already have someone in the brig. Hand them over first.")
 	elif not game.passenger.has("assayed"):
 		_picture(page, "events/parasite-dish", 200)
-		_text(page, "%s is in the brig. The surgeon needs your laboratory, and a day at any dock." % ui.data.dossier.leaders[game.passenger.id].name)
+		for line in Plot.host_steps(game, ui.data):
+			_text(page, line)
+		if Plot.host_next(game, ui.data) not in ["", game.port]:
+			_on_map(ui, _row(page), Plot.host_next(game, ui.data), "Show %s on map" % Words.port(ui.data, Plot.host_next(game, ui.data)))
 	else:
 		_text(page, "You don't have long. Decide what happens to %s." % ui.data.dossier.leaders[game.passenger.id].name)
 	var row := _row(page)
@@ -2909,63 +2886,9 @@ static func _choir_told(ui, page: Node) -> void:
 		_text(page, "%s They sing it every night: \"%s\" The one at Scree has been waiting for longer than they've been singing." % [data.choir.told[0], data.choir.phrase]).name = "ChoirTold"
 
 
-# Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
-# The work of the story in hand, each with the place it is to be done (or "").
-static func plot_items(game, data) -> Array:
-	var items: Array = []
-	for p in After.places(game):
-		items.append({"title": p.title, "text": "There's something to look into at %s, in %s. The New World page has what you know so far." % [Words.port(data, p.port), data.systems[data.system_of(p.port)].name], "port": p.port})
-	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
-		items.append({"title": "Command's package for Cantor", "text": "Take it to Cantor, in Choir's Vigil. If you arrive openly, you'll meet the Choir, and they'll take it at the lock. If you run silent, you can deliver it quietly. You'll be paid %d cr, and get a name that Command wants." % data.choir.pay, "port": data.choir.place})
-	if game.passenger.has("asked") and not Passenger.done(game):
-		if game.passenger.has("id"):
-			items.append({"title": "A host aboard", "text": "%s is in the brig. Have the surgeon examine them at a dock (a day), then decide what happens to them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
-		else:
-			items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
-	if Moons.begun(game) and not Moons.met(game, "hollow"):
-		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
-	var on: String = Moons.active(game)
-	if on != "":
-		var m: Dictionary = data.moons.moons[on]
-		if Moons.complete(game, on):
-			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
-		else:
-			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask], "port": ""})
-	return items
-
-
-# Chapter 4 in order: what is done, what is still to do, and where.
-static func host_steps(game, data) -> Array:
-	var yard: String = Words.port(data, data.pods.brig.yards[0])
-	var out: Array = ["Brandt wants one of the leaders alive, one whose file holds."]
-	out.append("1. A second bay: done." if game.extra_bay > 0 else "1. Open a second bay at the yard at %s (%d cr)." % [yard, data.passenger.bay.cost])
-	out.append("2. The %s: fitted." % data.pods.brig.name.to_lower() if "brig" in game.pods else "2. Fit the %s at %s (%d cr). You need it before you can take anyone." % [data.pods.brig.name.to_lower(), yard, data.pods.brig.cost])
-	out.append("3. The %s: fitted." % data.pods.lab.name.to_lower() if "lab" in game.pods else "3. Fit the %s at %s (%d cr). It isn't done at the leader's place, and the %s won't do instead. You can fit it before you take someone or after, but the surgeon can't examine them without it." % [data.pods.lab.name.to_lower(), yard, data.pods.lab.cost, data.pods.medibay.name.to_lower()])
-	var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
-	if held.is_empty():
-		out.append("4. Take one of them. No file holds yet.")
-	else:
-		out.append("4. Take one of these: %s. Run silent to get there, and fight your way through the guard." % ", ".join(held.map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, Words.port(data, data.dossier.leaders[id].port)])))
-		if Passenger.here(game) != "" and game.voyage.is_empty() and "brig" in game.pods and game.visit.get("black", 0) != 1:
-			out.append("You docked here openly, so you can't take %s on this visit. Leave, and come back by running silent." % data.dossier.leaders[Passenger.here(game)].name)
-	out.append("5. Have the surgeon examine them, at any dock.")
-	return out
-
-
-# Where the next of those steps is: the yard while something has to be fitted, then the leader's place.
-static func host_next(game, data) -> String:
-	if game.extra_bay == 0 or not "brig" in game.pods or not "lab" in game.pods:
-		return data.pods.brig.yards[0]
-	for id in data.dossier.leaders:
-		if Dossier.holds(game, id):
-			return data.dossier.leaders[id].port
-	return ""
-
-
 static func _plot(ui, page: Node) -> void:
 	var data = ui.data
-	var items: Array = plot_items(ui.game, data)
+	var items: Array = Plot.plot_items(ui.game, data)
 	if items.is_empty():
 		return
 	_text(page, "Work in hand", true)

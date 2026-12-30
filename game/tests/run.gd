@@ -2285,6 +2285,88 @@ func test_ship_voice() -> void:
 	check(Voice.written(game, "are you alive").contains("I am the ship") and Voice.checked(game, "Cold. Correction: very cold.") == "Cold. Correction: very cold.", "and says so, a little")
 
 
+# G75: asked what to do next, or about the work in hand, the ship knows, by the words alone and with no model.
+func test_ship_plan() -> void:
+	var Plot = load("res://ui/plot.gd")
+	var Comms = load("res://core/comms.gd")
+	var words: Dictionary = data.ship_voice.plan
+	var next := ["What should we do next?", "what's next", "whats next", "what now", "Where should we go?", "I'm stuck"]
+	var game = fresh(7)
+	var start: String = data.ship_voice.advice.filter(func(a): return a.name == "start")[0].answer
+	for q in next:
+		check(ShipVoice.written(game, q) == start, "the first chapter: how to begin: " + q)
+	check(ShipVoice.written(game, "explain the job") == "No job in hand." and ShipVoice.written(game, "what is our mission").begins_with("Haldmark is at war"), "no job, and the mission as it was")
+	var spies := {}
+	for person in data.crew:
+		game.case.spy = person
+		spies[ShipVoice.written(game, "what next")] = 1
+	check(spies.size() == 1, "whoever the spy is")
+	# a plain delivery: what, from where to where, by when
+	var id: String = data.jobs.keys().filter(func(j): return data.jobs[j].type == "cargo")[0]
+	game.job = {"id": id, "day": game.day(), "pay": 100}
+	for q in ["explain the job", "tell me about the delivery", "what next"]:
+		var told: String = ShipVoice.written(game, q)
+		check(told.contains("Job in hand: ") and told.contains(data.ports[data.jobs[id].to_port].name) and told.contains("Due by day") and told.contains("Deliver it"), "%s: %s" % [q, told])
+	check(ShipVoice.written(game, "how do I get jobs").begins_with("Jobs are listed"), "how jobs work is still advice")
+	game.job = {}
+	# chapter 2, before the ship has woken: plain words, and nothing of what comes later
+	game.chapter = _closed()
+	game.dossier = {"brief": "orrey", "seen": [], "day": game.day(), "orders": 0}
+	var plain: String = ShipVoice.written(game, "what next")
+	check(Comms.hint(game).call == "watch" and plain.contains("Tollhouse") and not plain.contains("I think") and not plain.contains("brig"), "chapter 2: " + plain)
+	check(ShipVoice.written(game, "what does Brandt want us to do").contains("Tollhouse") and ShipVoice.written(game, "tell me about the lab").begins_with("Expeditions"), "asked by the task; a laboratory is only for plants yet")
+	game.dossier["closed"] = game.day()
+	check(ShipVoice.written(game, "what next").begins_with(words.quiet), "between chapters nothing is let slip")
+	# chapter 4
+	game.waking = {"day": 1, "stage": 0, "picked": [], "done": 1}
+	game.passenger = {"asked": 1}
+	game.dossier.seen = [{"leader": "orrey", "way": "bar", "day": 0, "told": true}, {"leader": "orrey", "way": "dispatch", "day": 0, "told": true}]
+	check(ShipVoice.written(game, "what next").contains("second bay") and Comms.hint(game).call == "bay", "the bay first")
+	game.extra_bay = 1
+	check(Comms.say(game, 1).contains("the brig and the laboratory"), "both wanting")
+	game.pods = ["brig"]
+	for who in 2:
+		var line: String = Comms.say(game, who)
+		check(line.contains("the laboratory") and line.contains("Kilnholm") and not line.contains("brig"), "only what is still wanting is asked for: " + line)
+	for q in next:
+		check(ShipVoice.written(game, q).contains("We still need the laboratory") and ShipVoice.written(game, q).contains("Kilnholm"), "the laboratory next: " + q)
+	for q in ["tell me about the lab", "what is the labratory for", "do I need the medical bay before tollhouse or does it get done there?", "where do we fit the medibay"]:
+		var lab: String = ShipVoice.written(game, q)
+		check(lab.begins_with("Fit the laboratory at Kilnholm") and lab.contains("medibay won't do"), "%s: %s" % [q, lab])
+	for q in ["what's the plan", "explain the plot task", "explain the job", "what does Command want"]:
+		var all: String = ShipVoice.written(game, q)
+		check(all.contains("2. The brig: fitted.") and all.contains("3. Fit the laboratory") and all.contains("5. Have the surgeon"), "%s: %s" % [q, all])
+	check(ShipVoice.written(game, "how do I test plant samples in the lab").begins_with("Expeditions"), "plant work is still plant work")
+	check(ShipVoice.written(game, "tell me about Tollhouse").contains(data.places.places.tollhouse.world) and ShipVoice.written(game, "who is Orrey").begins_with("Governor Orrey"), "places and people as before")
+	check(ShipVoice.written(game, "who is the spy") == ShipVoice._text(game, "spy"), "and suspicion")
+	game.port = "tollhouse"
+	game.visit = game.new_visit()
+	check(ShipVoice.written(game, "what next").contains("You docked here openly"), "why nobody can be taken on this visit")
+	game.passenger["id"] = "orrey"
+	check(Comms.hint(game).call == "pods" and "\n".join(Plot.host_steps(game, data)).contains("can't be done until the laboratory") and Plot.host_next(game, data) == "kilnholm", "somebody in the brig and no laboratory: that first")
+	game.pods = ["brig", "lab"]
+	check(Comms.hint(game).call == "assay" and ShipVoice.written(game, "what about the surgeon").contains("at any dock"), "then the surgeon")
+	game.passenger["assayed"] = 2
+	check(ShipVoice.written(game, "what next").contains("We should decide") and ShipVoice.written(game, "explain the task").contains("Decide what happens"), "then what to do with them")
+	# the Moons
+	game.passenger = {"asked": 1, "id": "orrey", "assayed": 2, "done": 3, "fate": 0}
+	game.moons = {"heard": ["hollow"], "met": [], "day": 3}
+	check(ShipVoice.written(game, "what next").contains("Scree"), "the cold place: " + ShipVoice.written(game, "what next"))
+	game.moons = {"heard": ["hollow"], "met": ["hollow"], "day": 3}
+	check(ShipVoice.written(game, "what next") != "" and not ShipVoice.written(game, "what next").contains("cold place is behind us"), "once Hollow is met it's the next thing, not the last: " + ShipVoice.written(game, "what next"))
+	var after = load("res://core/part_two.gd").build(data, 7)
+	for q in ["what next", "what's the plan"]:
+		check(ShipVoice.written(after, q) != "" and not ShipVoice.written(after, q).contains("%"), "Part 2, %s: %s" % [q, ShipVoice.written(after, q)])
+	after.matters.erase("after")
+	check(load("res://core/chord.gd").freed(after) and ShipVoice.written(after, "what next").begins_with(words.over), "the war won and nothing carried on: " + ShipVoice.written(after, "what next"))
+	# asking changes nothing, in a journey or a stop in the lane either
+	game.voyage = {"from": "haven", "to": "rafe", "arrive": game.watch + 4, "left": game.watch}
+	game.matters["snag"] = {"id": "drive"}
+	var before := JSON.stringify([game.moons, game.passenger, game.voyage, game.matters, game.dossier])
+	check(ShipVoice.written(game, "what now").begins_with(words.stopped), "a ship that has stopped sees to that first")
+	check(JSON.stringify([game.moons, game.passenger, game.voyage, game.matters, game.dossier]) == before, "asking changes nothing")
+
+
 # G55: more than one plain delivery at a time, if the hold has room and every job can still be delivered in time.
 func test_two_jobs() -> void:
 	var game = fresh()
@@ -2971,7 +3053,7 @@ func test_places() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var late := ["parasite", "demon", "reset", "host ", "Hearth", "Ledger", "Warden of", "Hollow", "sentient"]
 	var game = fresh()
-	game.chapter = {"closed": 1}
+	game.chapter = {"closed": 1, "day": 1}
 	check(data.places.places.size() == data.ports.size() and data.places.systems.size() == data.systems.size(), "a description for every place and system, and no others")
 	for port in data.ports:
 		var told: String = " ".join(PackedStringArray(Places.about(game, port)))

@@ -122,16 +122,23 @@ static func hint(game) -> Dictionary:
 	if not game.waking.has("done") or game.passenger.is_empty():
 		return {}
 	if game.passenger.has("id"):
-		return {"call": "assay" if not game.passenger.has("assayed") else "decide", "args": []}
+		return _pods(game) if not game.passenger.has("assayed") and not "lab" in game.pods else {"call": "assay" if not game.passenger.has("assayed") else "decide", "args": []}
 	if game.extra_bay == 0:
 		return {"call": "bay", "args": [data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
 	if not ("brig" in game.pods and "lab" in game.pods):
-		return {"call": "pods", "args": []}
+		return _pods(game)
 	for id in data.dossier.leaders:
 		if Dossier.holds(game, id):
 			var lead: Dictionary = data.dossier.leaders[id]
 			return {"call": "take", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
 	return {"call": "more", "args": []}
+
+
+# The pods still to be fitted for the one in the brig, and the yard that fits them.
+static func _pods(game) -> Dictionary:
+	var data = game.data
+	var want: Array = ["brig", "lab"].filter(func(id): return not id in game.pods).map(func(id): return "the " + data.pods[id].name.to_lower())
+	return {"call": "pods", "args": [" and ".join(want), data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
 
 
 # Who calls: Command's liaison (0) until the first Moon has been met, then the ship (1), which has taken over.

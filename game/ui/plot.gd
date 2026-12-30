@@ -1,0 +1,114 @@
+# What the Captain has been asked to do and how far it has got, in words: for the Dock, the Jobs page, the Officers' Mess and
+# the ship's console, so that they all say the same (docs/plan-g75-the-ship-knows-the-plan.md). Nothing here changes the game.
+extends RefCounted
+
+const Words = preload("words.gd")
+const Jobs = preload("res://core/jobs.gd")
+const Faults = preload("res://core/faults.gd")
+const Dossier = preload("res://core/dossier.gd")
+const Passenger = preload("res://core/passenger.gd")
+const Choir = preload("res://core/choir.gd")
+const Moons = preload("res://core/moons.gd")
+const After = preload("res://core/after.gd")
+
+
+# Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
+# The work of the story in hand, each with the place it is to be done (or "").
+static func plot_items(game, data) -> Array:
+	var items: Array = []
+	for p in After.places(game):
+		items.append({"title": p.title, "text": "There's something to look into at %s, in %s. The New World page has what you know so far." % [Words.port(data, p.port), data.systems[data.system_of(p.port)].name], "port": p.port})
+	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
+		items.append({"title": "Command's package for Cantor", "text": "Take it to Cantor, in Choir's Vigil. If you arrive openly, you'll meet the Choir, and they'll take it at the lock. If you run silent, you can deliver it quietly. You'll be paid %d cr, and get a name that Command wants." % data.choir.pay, "port": data.choir.place})
+	if game.passenger.has("asked") and not Passenger.done(game):
+		if game.passenger.has("assayed"):
+			items.append({"title": "A host aboard", "text": "%s is in the brig, and has been examined. Decide what happens to them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
+		else:
+			items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
+	if Moons.begun(game) and not Moons.met(game, "hollow"):
+		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
+	var on: String = Moons.active(game)
+	if on != "":
+		var m: Dictionary = data.moons.moons[on]
+		if Moons.complete(game, on):
+			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
+		else:
+			var now: Dictionary = Moons.current(game, on)
+			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask], "port": ""})
+	return items
+
+
+# Chapter 4 in order: what is done, what is still to do, and where.
+static func host_steps(game, data) -> Array:
+	var yard: String = Words.port(data, data.pods.brig.yards[0])
+	var out: Array = ["Brandt wants one of the leaders alive, one whose file holds."]
+	out.append("1. A second bay: done." if game.extra_bay > 0 else "1. Open a second bay at the yard at %s (%d cr)." % [yard, data.passenger.bay.cost])
+	out.append("2. The %s: fitted." % data.pods.brig.name.to_lower() if "brig" in game.pods else "2. Fit the %s at %s (%d cr). You need it before you can take anyone." % [data.pods.brig.name.to_lower(), yard, data.pods.brig.cost])
+	out.append("3. The %s: fitted." % data.pods.lab.name.to_lower() if "lab" in game.pods else "3. Fit the %s at %s (%d cr). It isn't done at the leader's place, and the %s won't do instead. You can fit it before you take someone or after, but the surgeon can't examine them without it." % [data.pods.lab.name.to_lower(), yard, data.pods.lab.cost, data.pods.medibay.name.to_lower()])
+	if game.passenger.has("id"):
+		out.append("4. Take one of them: done. %s is in the brig." % data.dossier.leaders[game.passenger.id].name)
+		out.append("5. Have the surgeon examine them, at any dock. It takes a day%s." % ("" if "lab" in game.pods else ", and it can't be done until the laboratory is fitted"))
+		return out
+	var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
+	if held.is_empty():
+		out.append("4. Take one of them. No file holds yet.")
+	else:
+		out.append("4. Take one of these: %s. Run silent to get there, and fight your way through the guard." % ", ".join(held.map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, Words.port(data, data.dossier.leaders[id].port)])))
+		if docked_openly(game) != "":
+			out.append(docked_openly(game))
+	out.append("5. Have the surgeon examine them, at any dock.")
+	return out
+
+
+# Why the leader at this place can't be taken now, or "".
+static func docked_openly(game) -> String:
+	if game.passenger.has("id") or Passenger.here(game) == "" or not game.voyage.is_empty() or not "brig" in game.pods or game.visit.get("black", 0) == 1:
+		return ""
+	return "You docked here openly, so you can't take %s on this visit. Leave, and come back by running silent." % game.data.dossier.leaders[Passenger.here(game)].name
+
+
+# Where the next of those steps is: the yard while something has to be fitted, then the leader's place.
+static func host_next(game, data) -> String:
+	if game.extra_bay == 0 or not "brig" in game.pods or not "lab" in game.pods:
+		return data.pods.brig.yards[0]
+	if game.passenger.has("id"):        # any dock will do
+		return ""
+	for id in data.dossier.leaders:
+		if Dossier.holds(game, id):
+			return data.dossier.leaders[id].port
+	return ""
+
+
+# When the job in hand falls due, and when it is lost.
+static func due_text(game, job := {}) -> String:
+	var of: Dictionary = job if not job.is_empty() else game.job
+	var due: int = of.day + Jobs.allowed(game, of)
+	var left: int = Jobs.last_day(game, of) - game.day()
+	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
+	return "Due by day %d. You'll be paid less for each day you're late; %s." % [due, lost]
+
+
+# What the job in hand still needs.
+static func job_state(game) -> Array:
+	var entry: Dictionary = game.data.jobs[game.job.id]
+	var lines: Array = []
+	if entry.has("boarding"):
+		if game.job.has("got"):
+			lines.append("You've boarded the ship. All you have to do now is deliver.")
+		elif game.deciding.has("step"):
+			lines.append("You're alongside the ship you stopped.")
+		else:
+			lines.append("Halfway there, your Navigator will jump across the path of %s. After that, it's up to you." % entry.boarding.target)
+	elif entry.get("hunt", "") != "":
+		lines.append("You've boarded a raider. Now deliver the proof." if game.job.has("got") else "You haven't boarded a raider yet. Find one on the scanner, or let one find you.")
+		if not game.job.has("got") and Faults.has_effect(game, "scanner_out"):
+			lines.append("The scanner is burned out, so you'll have to wait for the raiders to find you. A shipyard can mend it, and so can a good mechanic in a bar.")
+	elif entry.get("intercept", false):
+		lines.append("Halfway there, you'll go under and wait for the messenger drone. If you miss it, you lose the job." if not game.job.has("got") else "You have the drone's report.")
+	elif entry.has("deck"):
+		lines.append("On arrival: %s" % entry.deck.situation)
+	elif entry.has("decision"):
+		lines.append("On arrival: %s" % entry.decision.situation)
+	else:
+		lines.append("Deliver it, and you'll be paid when you arrive.")
+	return lines

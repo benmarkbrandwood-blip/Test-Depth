@@ -13,6 +13,10 @@ const Places = preload("res://core/places.gd")
 const People = preload("res://core/people.gd")
 const Losses = preload("res://core/losses.gd")
 const Investigate = preload("res://core/investigate.gd")
+const Plot = preload("res://ui/plot.gd")
+const Comms = preload("res://core/comms.gd")
+const After = preload("res://core/after.gd")
+const Waking = preload("res://core/waking.gd")
 
 const MOST := 160     # characters of a reply
 const PERSONA := """You are the ship Siebenschlaefer, speaking to your Captain. You are the ship's own instrument voice: not an assistant and not a person.
@@ -69,9 +73,9 @@ static func indications(game) -> Array:
 
 
 # The written answer, or "" if this is open talk.
-# Asked about the cold place (or what to do next) once a Moon has been heard of: the ship knows where it is, and, after
+# Asked about the cold place once a Moon has been heard of: the ship knows where it is, and, after
 # the Choir's lock, a little of why (the Choir gave its core their record).
-const COLD := ["cold place", "cold one", "the cold", "hollow", "scree", "the quiet", "quiet one", "where should we go", "where do we go", "what now", "what next", "where to next"]
+const COLD := ["cold place", "cold one", "the cold", "hollow", "scree", "the quiet", "quiet one"]
 
 
 static func cold(game, line: String) -> String:
@@ -91,6 +95,126 @@ static func cold(game, line: String) -> String:
 	if game.moons.has("choir"):
 		return "%s is where it is. The Choir loaded their record into my core at the lock: a cold place is a place that takes in every signal and gives back no heat, and that is why it is quiet. It has heard that I am awake. I would like to go.%s" % [where, here]
 	return "The host said %s. I hold no more than that.%s" % [where, here]
+
+
+# What to do next, and the work in hand, found by the words in data/ship_voice.json "plan": no model is asked. It tells what the
+# Jobs page and the Officers' Mess tell (ui/plot.gd), and nothing about work that has not been asked for yet.
+static func plan_told(game, line: String) -> String:
+	var words: Dictionary = game.data.ship_voice.plan
+	var has := func(list: Array) -> bool: return list.any(func(w): return Reader._has(line, w))
+	var story: bool = not game.chapter.is_empty() and game.ending.is_empty()
+	if story and not has.call(words.not):
+		var hit := func(list: Array) -> bool: return list.any(func(w): return Reader._has(line, w) or Reader._near(line, w))      # "labratory" too
+		for part in _live(game):
+			if part == "passenger":
+				var steps := _steps(game, words.steps.map(func(list): return hit.call(list)))
+				if steps != "":
+					return steps + (" " + words.lab if has.call(["lab", "laboratory"]) else "") + " " + words.more_plan
+			elif hit.call(words.subjects[part]):
+				return _in_full(game)
+	if story and has.call(words.task):
+		return "\n".join([_in_full(game), _job_told(game)].filter(func(s): return s != ""))
+	var tip: Dictionary = advice(game, line)
+	if has.call(words.next) and tip.get("name", "start") == "start" and not Reader._has(line, "about"):      # "what should we do about the heat" is advice
+		return _next(game)
+	if has.call(words.job) and tip.is_empty():
+		var job := _job_told(game)
+		if job != "":
+			return job
+		return words.no_job if not story else _in_full(game) if _hint(game).is_empty() else words.no_delivery + "\n" + _in_full(game)
+	return ""
+
+
+# The parts of the story that are open now: only these claim words such as "laboratory" or "file".
+static func _live(game) -> Array:
+	var out: Array = []
+	if game.passenger.has("asked") and not game.passenger.has("done"):
+		out.append("passenger")
+	if not game.dossier.is_empty() and not game.dossier.has("closed"):
+		out.append("dossier")
+	var call: String = _hint(game).get("call", "")
+	if call in ["gather", "hand"]:
+		out.append("moons")
+	if call in ["courier", "chord"]:
+		out.append(call)
+	return out
+
+
+static func _hint(game) -> Dictionary:
+	return {} if Chord.freed(game) and not After.on(game) else Comms.hint(game)
+
+
+# The steps of chapter 4 that were asked about: the bay, the brig, the laboratory, taking them, the surgeon.
+static func _steps(game, asked: Array) -> String:
+	var all: Array = Plot.host_steps(game, game.data).slice(1)
+	var out: Array = []
+	for n in asked.size():
+		if asked[n]:
+			out.append_array([all[n]] if n < 3 else all.slice(3, -1) if n == 3 else [all[-1]])
+	return " ".join(out.map(func(s): return s.substr(3) if s.substr(1, 2) == ". " else s))      # without its number
+
+
+# The next thing wanted. Until the ship has woken it speaks as an instrument, so those chapters have plain lines of their own.
+static func _wanted(game) -> String:
+	var words: Dictionary = game.data.ship_voice.plan
+	var hint := _hint(game)
+	if hint.is_empty():
+		var items: Array = Plot.plot_items(game, game.data)
+		return items[0].text if not items.is_empty() else words.over if Chord.freed(game) else words.quiet
+	var said: String = words[hint.call] if words.has(hint.call) and not Waking.done(game) else game.data.comms.calls[hint.call][1]
+	if not hint.args.is_empty():
+		said = said % hint.args
+	var place: String = hint.get("place", "")
+	if place != "" and game.voyage.is_empty() and game.at == "":
+		if place == game.port:
+			said += " " + words.there
+		else:
+			var path: Array = Routes.plan(game, place)
+			if not path.is_empty():
+				said += " " + words.far % Words.days(Routes.summary(game, path).days)
+	return said
+
+
+static func _next(game) -> String:
+	var words: Dictionary = game.data.ship_voice.plan
+	var out: Array = []
+	if not game.dive.is_empty():
+		out.append(words.under)
+	elif game.matters.has("snag"):
+		out.append(words.stopped)
+	elif not game.deciding.is_empty():
+		out.append(words.deciding)
+	elif not Waking.stage(game).is_empty():
+		return words.asked
+	if game.chapter.is_empty():       # the first chapter: the advice for somebody starting out
+		out.append(game.data.ship_voice.advice.filter(func(a): return a.name == "start")[0].answer)
+	else:
+		out.append(_wanted(game))
+		if _live(game).has("passenger"):
+			if Plot.docked_openly(game) != "":
+				out.append(Plot.docked_openly(game))
+			out.append(words.more_plan)
+	out.append(_job_told(game))
+	if not game.warrant.is_empty() or not game.prisoner.is_empty() or not game.trace.is_empty():
+		out.append(words.bars)
+	return " ".join(out.filter(func(s): return s != ""))
+
+
+# All that is known of the work the story has given: what the Jobs page lists, or the next thing wanted if it lists nothing.
+static func _in_full(game) -> String:
+	var items: Array = Plot.plot_items(game, game.data)
+	return _wanted(game) if items.is_empty() or Chord.freed(game) and not After.on(game) else "\n".join(items.map(func(i): return i.text))
+
+
+static func _job_told(game) -> String:
+	if game.job.is_empty():
+		return ""
+	var out: Array = ["Job in hand: %s." % Words.job_name(game, game.job.id), Words.from_to(game.data, game.job.id) + ".", Words.brief(game, game.job.id)]
+	out += Plot.job_state(game)
+	out.append(Plot.due_text(game))
+	for job in game.matters.get("jobs", []):
+		out.append("Also in hand: %s. %s. %s" % [Words.job_name(game, job.id), Words.from_to(game.data, job.id), Plot.due_text(game, job)])
+	return " ".join(out)
 
 
 # The encyclopedia (docs/plan-g40-encyclopedia.md): what the ship understands of the world, as far as it has got. The stage is
@@ -261,7 +385,10 @@ static func lore_subjects(game) -> Array:
 
 static func written(game, said: String) -> String:
 	var line: String = Reader.plain(said)
-	var told := cold(game, line)
+	var told := plan_told(game, line)      # what to do next, and the work in hand, before a word in it is taken for something else
+	if told != "":
+		return told
+	told = cold(game, line)
 	if told != "":
 		return told
 	var goods := goods_told(game, line)

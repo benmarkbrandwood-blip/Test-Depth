@@ -106,4 +106,4 @@ static func style(node: Control, bright := false) -> void:
 # The ship's newest reply arrives a few letters at a time.
 static func type_out(label: Label) -> void:
 	label.visible_ratio = 0.0
-	label.create_tween().tween_property(label, "visible_ratio", 1.0, maxf(0.4, label.text.length() * 0.02))
+	label.create_tween().tween_property(label, "visible_ratio", 1.0, clampf(label.text.length() * 0.02, 0.4, 6.0))

@@ -2594,7 +2594,7 @@ func _run() -> void:
 
 # Chapter 4 says what to do in order, where, and why nobody can be taken by a ship that docked openly.
 func host_job() -> void:
-	var Pages = load("res://ui/pages.gd")
+	var Pages = load("res://ui/plot.gd")
 	var game = Save.from_text(Save.to_text(ui.game), ui.data).game
 	game.passenger = {"asked": 0}
 	game.dossier.seen = [{"leader": "orrey", "way": "bar", "day": 0, "told": true}, {"leader": "orrey", "way": "dispatch", "day": 0, "told": true}]

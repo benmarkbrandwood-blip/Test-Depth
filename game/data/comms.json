@@ -48,8 +48,8 @@
    "We haven't got room for a passenger. I think the yard at %s could open a second bay. I'm told I won't feel it."
   ],
   "pods": [
-   "\"You'll need the brig and the laboratory, both fitted, and the second bay open. Any yard can do it.\"",
-   "We need a brig and a laboratory, both fitted, at a yard. Then we can carry someone."
+   "\"You'll still need %s, Captain. That's work for the yard at %s.\"",
+   "We still need %s. That's work for the yard at %s."
   ],
   "take": [
    "\"%s's file holds. Go to %s, in %s, and don't let them see you coming. There are guards.\"",

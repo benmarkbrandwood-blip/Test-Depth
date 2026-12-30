@@ -1448,5 +1448,167 @@
     "grab that"
    ]
   }
- ]
+ ],
+ "plan": {
+  "next": [
+   "what next",
+   "what s next",
+   "whats next",
+   "what is next",
+   "what now",
+   "what should we do",
+   "what should i do",
+   "what do we do",
+   "what do i do",
+   "what shall we do",
+   "what can we do now",
+   "what to do",
+   "what are we supposed to do",
+   "what am i supposed to do",
+   "what are we meant to do",
+   "what am i meant to do",
+   "next step",
+   "next steps",
+   "next move",
+   "next task",
+   "do next",
+   "go next",
+   "where next",
+   "where to next",
+   "where now",
+   "where should we go",
+   "where should i go",
+   "where do we go",
+   "where do i go",
+   "what else",
+   "i am stuck",
+   "i m stuck",
+   "i am lost",
+   "i m lost"
+  ],
+  "task": [
+   "task",
+   "tasks",
+   "the plan",
+   "our plan",
+   "plot",
+   "story",
+   "storyline",
+   "mission",
+   "objective",
+   "objectives",
+   "command want",
+   "command wants",
+   "command s work",
+   "brandt want",
+   "brandt wants",
+   "brandt s work",
+   "asked us to do",
+   "supposed to do",
+   "meant to do",
+   "need to do",
+   "have to do",
+   "left to do",
+   "still to do",
+   "remind me what"
+  ],
+  "job": [
+   "job",
+   "contract",
+   "delivery"
+  ],
+  "subjects": {
+   "dossier": [
+    "the brief",
+    "the file",
+    "the files",
+    "files",
+    "file",
+    "proof"
+   ],
+   "moons": [
+    "trial",
+    "trials",
+    "proof"
+   ],
+   "courier": [
+    "package",
+    "parcel"
+   ],
+   "chord": [
+    "next world",
+    "which world",
+    "worlds are left"
+   ]
+  },
+  "not": [
+   "plant",
+   "plants",
+   "sample",
+   "samples",
+   "expedition",
+   "expeditions",
+   "herb",
+   "herbs",
+   "botanist",
+   "certified",
+   "relic",
+   "relics",
+   "finds"
+  ],
+  "brief": "Command has a brief for us. It comes by message drone, when we're docked.",
+  "watch": "Command wants proof against the leaders. %s is at %s, in %s. We should go there and watch. A file holds when it has two different kinds of proof.",
+  "more": "Command wants proof against the leaders, and no file holds yet. We can go where they are and watch, read their messages, or listen in the bars. A file holds when it has two different kinds of proof.",
+  "quiet": "Command hasn't asked for anything at the moment. There's ordinary work on the Jobs page, and goods to trade at the Market.",
+  "over": "The war is over. Nobody has given us anything to do. We can go wherever you like.",
+  "under": "We're under. That comes first, on the Helm page.",
+  "stopped": "The ship has stopped in the lane. That comes first, and the choices are on the Ship page.",
+  "deciding": "There's a decision waiting for you on the Dock page. That comes first.",
+  "asked": "I asked you something, and I'm still waiting for the answer. It's on the Dock page.",
+  "far": "It's %s from here.",
+  "there": "We're there now.",
+  "lab": "The laboratory tests plant samples and relics as well.",
+  "bars": "We've also taken on work from the bars. It's on the Jobs page.",
+  "no_job": "No job in hand.",
+  "steps": [
+   [
+    "second bay",
+    "extra bay",
+    "another bay",
+    "new bay",
+    "the bay",
+    "open a bay",
+    "bays"
+   ],
+   [
+    "brig",
+    "cell"
+   ],
+   [
+    "laboratory",
+    "lab",
+    "medibay",
+    "medbay",
+    "med bay",
+    "medical bay",
+    "medical pod"
+   ],
+   [
+    "take them",
+    "take one",
+    "one of them",
+    "capture",
+    "guard",
+    "guards"
+   ],
+   [
+    "surgeon",
+    "examine",
+    "examined",
+    "examination"
+   ]
+  ],
+  "more_plan": "Ask me for the plan if you'd like all the steps.",
+  "no_delivery": "There's no delivery in hand. This is what we've been asked to do."
+ }
 }
