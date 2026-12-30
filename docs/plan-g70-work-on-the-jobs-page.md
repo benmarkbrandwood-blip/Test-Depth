@@ -16,3 +16,12 @@ The operator's save showed "Chapter closed on day 38: Cold Conduct" and, under i
 
 - `Dossier._reopen`: such a chapter opens again, with a word from Brandt naming who is missing, and closes in the usual way when all four files hold. If the next chapter has begun, nothing is reopened.
 - The page asks for watching only while the chapter is open and that leader's file doesn't hold yet.
+
+## Finished story work leaves the Jobs page (2026-12-30)
+
+Operator: "after finishing the job collecting data on the leaders for brandt, the command brief file job should leave the jobs screen and only show from officer's mess. please check other storyline jobs as well."
+
+- The file on the leaders is on the Jobs page only while there is something to collect (`Dossier.collecting`). Once all four files hold it is only in the Officers' Mess, under Command's file. In the few days before the chapter closes it now says there is nothing more to collect; it used to say "You still need: ." with no name.
+- "What the Choir told you" stayed on the Jobs page for good. It is now with Command's file.
+- The maps marked "watch" at a leader whose file already held, or after the chapter was closed. Not any more (`Dossier.to_watch`). Nor does the Dock offer to watch one after the chapter is closed.
+- Checked and right already: Command's package, the one to be taken alive, the host aboard, the cold place, the Moons' trials, Part 2's places, prize orders and bar work all go when they are done.

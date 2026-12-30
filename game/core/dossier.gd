@@ -41,7 +41,7 @@ static func open(game, id: String) -> bool:
 
 static func here(game) -> String:
 	for id in game.data.dossier.leaders:
-		if game.data.dossier.leaders[id].port == game.port and open(game, id):
+		if game.data.dossier.leaders[id].port == game.port and open(game, id) and not closed(game):
 			return id
 	return ""
 
@@ -83,6 +83,16 @@ static func _close(game) -> void:
 	game.dossier["closed"] = game.day()
 	game.dossier["orders"] = _orders(game)
 	game.events.append({"kind": "conduct_closed"})
+
+
+# Is there still something to collect? The Jobs page keeps the file until there isn't; after that it is in the Officers' Mess.
+static func collecting(game) -> bool:
+	return not game.dossier.is_empty() and not closed(game) and not all_hold(game)
+
+
+# Is this leader still to be watched, for the Map and the file: not once their file holds, or the chapter is closed.
+static func to_watch(game, id: String) -> bool:
+	return open(game, id) and not closed(game) and (game.dossier.get("brief", "") == id or not holds(game, id))
 
 
 # A game from before 2026-12-27 could close the chapter on one file. Unless the next chapter has begun, it opens again until all four hold.

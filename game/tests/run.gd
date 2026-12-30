@@ -3773,6 +3773,8 @@ func test_conduct_close() -> void:
 	later.events = []
 	Dossier.settle(later)
 	check(Dossier.closed(later) and later.events.any(func(e): return e.kind == "conduct_closed"), "a few days on, the records disagree")
+	later.port = data.dossier.leaders.vant.port
+	check(Dossier.here(later) == "" and Dossier.open(later, "vant") and not Dossier.to_watch(later, "vant") and not Dossier.collecting(later), "nobody is left to watch once it's closed")
 	check(Voice.indications(later).has(data.dossier.wrong_lines[0]) and Voice.stirring(later), "and the console says so")
 	later.events = []
 	Dossier.settle(later)

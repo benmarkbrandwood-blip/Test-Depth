@@ -60,7 +60,7 @@ static func wanted(game) -> Array:
 		for p in Orders.held(game).between:
 			out.append({"port": p, "text": "prize order", "colour": WORK})
 	for id in data.dossier.leaders:
-		if Dossier.open(game, id):
+		if Dossier.to_watch(game, id):
 			out.append({"port": data.dossier.leaders[id].port, "text": "watch", "colour": WORK})
 	if game.passenger.has("asked") and not game.passenger.has("id"):
 		for id in data.dossier.leaders:

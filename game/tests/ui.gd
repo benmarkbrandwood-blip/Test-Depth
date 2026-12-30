@@ -1807,6 +1807,42 @@ func blockades() -> void:
 	await process_frame
 
 
+# Story work that is done leaves the Jobs page and the maps, and is kept in the Officers' Mess.
+func story_jobs() -> void:
+	var MapView = load("res://ui/map_view.gd")
+	ui.start(6)
+	ui.pictures = false
+	var game = ui.game
+	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0, "embed": 7, "embed_day": 0}
+	game.voyage = {}
+	var proof := func(ids: Array) -> Array:
+		var out: Array = []
+		for id in ids:
+			for way in ["bar", "dispatch"]:
+				out.append({"leader": id, "way": way, "day": 0, "told": true})
+		return out
+	var heads := func(tab: String) -> bool:
+		ui.look_at("tab", tab)
+		return _on_screen(ui, "Command's brief and the file")
+	var watch := func() -> int: return MapView.wanted(game).filter(func(m): return m.text == "watch").size()
+	game.dossier = {"brief": "", "seen": proof.call(["orrey", "vant", "pry"])}
+	check(heads.call("Jobs") and _on_screen(ui, "You still need: Overseer Sennet") and watch.call() == 1, "while there's a file to finish it's on the Jobs page, and only that leader is marked on the map")
+	game.dossier.seen = proof.call(["orrey", "vant", "pry", "sennet"])
+	game.dossier.merge({"held": game.day(), "orders": 0})
+	check(not heads.call("Jobs") and watch.call() == 0, "all four in: it leaves the Jobs page and the map")
+	ui.plot_pick = "file"
+	check(heads.call("Officers' Mess") and _on_screen(ui, "nothing more to collect") and not _on_screen(ui, "You still need"), "and is kept in the Officers' Mess")
+	game.dossier["closed"] = game.day()
+	check(not heads.call("Jobs") and heads.call("Officers' Mess") and _on_screen(ui, "Chapter closed on day"), "the same once the chapter is closed")
+	game.moons = {"day": game.day(), "heard": ["hollow"], "met": [], "talk": {}, "back": 0, "courier": {"day": game.day(), "done": game.day(), "seen": 0}}
+	ui.look_at("tab", "Jobs")
+	check(not _on_screen(ui, "What the Choir told you") and _on_screen(ui, "The cold place"), "the errand to the Choir is over; what comes next is on the Jobs page")
+	ui.look_at("tab", "Officers' Mess")
+	check(_on_screen(ui, "What the Choir told you"), "what they said is kept with the file")
+	ui.plot_pick = "spy"
+	await process_frame
+
+
 # Job offers say when the job ends on the route being sailed or just past it; a setting, off by default on the hard setting.
 func job_hints() -> void:
 	var Hints = load("res://ui/job_hints.gd")
@@ -2471,6 +2507,7 @@ func _run() -> void:
 	await job_hints()
 	await yard_pause()
 	await blockades()
+	await story_jobs()
 	await pace_screens()
 	await reel_screens()
 	await wave_reel_screens()

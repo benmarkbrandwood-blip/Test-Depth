@@ -1210,7 +1210,8 @@ static func _job_pay(entry: Dictionary, pay: int) -> String:
 static func _jobs(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
-	_file(ui, page)
+	if Dossier.collecting(game):       # once it is all in, the file is kept in the Officers' Mess
+		_file(ui, page)
 	_plot(ui, page)
 	_order_held(ui, page)
 	_bar_work(ui, page)
@@ -1914,6 +1915,7 @@ static func _mess(ui, page: Node) -> void:
 		_pick(ui, plots, "Command's file", "plot_pick", "file")
 		if ui.plot_pick == "file":
 			_file(ui, page)
+			_choir_told(ui, page)
 			return
 	var confined: String = "" if ui.game.held.is_empty() else ui.game.held.person
 	var aboard: Array = ui.data.crew.keys().filter(func(post): return post != confined).map(func(post): return _holder(ui.game, post))
@@ -2861,13 +2863,15 @@ static func _file(ui, page: Node) -> void:
 		_text(page, "Watch %s at %s. Brandt wants one thing you'd be willing to swear to." % [who.name, Words.port(ui.data, who.port)])
 		_on_map(ui, _row(page), who.port, "Show on map")
 	else:
-		if not Dossier.closed(game):
+		if not Dossier.closed(game) and Dossier.all_hold(game):
+			_text(page, "The file holds on all four leaders. There's nothing more to collect. Brandt has it now.")
+		elif not Dossier.closed(game):
 			_text(page, "The chapter closes when you have a file that holds on all four leaders. You still need: %s." % ", ".join(Dossier.remaining(game).map(func(id): return ui.data.dossier.leaders[id].name)))
 			_text(page, "Brandt wants two different kinds of proof about each leader. It can come from anywhere: bar talk, messages, the people who take your cargo, prisoners, relics, plant sites, or someone you're following. Report to Brandt from the Dock page.")
 	for id in ui.data.dossier.leaders:
 		var leader: Dictionary = ui.data.dossier.leaders[id]
 		var seen: Array = game.dossier.seen.filter(func(f): return f.leader == id)
-		var open: bool = who.is_empty() and Dossier.open(game, id) and not Dossier.closed(game) and not Dossier.holds(game, id)      # nothing more is asked once the file holds
+		var open: bool = who.is_empty() and Dossier.to_watch(game, id)      # nothing more is asked once the file holds
 		if seen.is_empty() and not open:
 			continue
 		_text(page, "%s, %s%s" % [leader.name, Words.port(ui.data, leader.port), ": the file holds" if Dossier.holds(game, id) else ""], true)
@@ -2876,6 +2880,14 @@ static func _file(ui, page: Node) -> void:
 		if open:
 			_text(page, "You haven't watched them yourself yet. That would count as one kind of proof.")
 			_on_map(ui, _row(page), leader.port, "Show on map")
+
+
+# What came of the errand to Cantor: kept with Command's file, since the errand is done.
+static func _choir_told(ui, page: Node) -> void:
+	if Choir.courier(ui.game).has("done"):
+		var data = ui.data
+		_text(page, "What the Choir told you", true)
+		_text(page, "%s They sing it every night: \"%s\" The one at Scree has been waiting for longer than they've been singing." % [data.choir.told[0], data.choir.phrase]).name = "ChoirTold"
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
@@ -2905,8 +2917,6 @@ static func plot_items(game, data) -> Array:
 			else:
 				text += "Run silent into %s and fight through the guard." % Words.port(data, data.dossier.leaders[held[0]].port)
 			items.append({"title": "One of them, alive", "text": text, "port": data.dossier.leaders[held[0]].port if not held.is_empty() else ""})
-	if Choir.courier(game).has("done"):
-		items.append({"title": "What the Choir told you", "text": "%s They sing it every night: \"%s\" The one at Scree has been waiting for longer than they've been singing." % [data.choir.told[0], data.choir.phrase], "port": ""})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
 		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)
@@ -3452,7 +3462,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Each morning, the crew tell you what's happened aboard. That doesn't cost you anything.")
 	_text(page, "You have %d questions a day. Ask someone where they were, who they saw, or how they'd recognise a crewmate in the dark (Crew). Read the logs and records, or inspect a room (Ship). Search a locker (Crew)." % rules.looks_per_day)
 	_text(page, "You can only ask about watches that are over, so there isn't much to ask on day 1. Waiting passes the time.")
-	_text(page, "The Officers' Mess has a list of what you can do, everything you've seen and been told, and how strong the case is against each of the crew. Check the watch numbers before you decide that two things go together.")
+	_text(page, "The Officers' Mess has a list of what you can do, everything you've seen and been told, and how strong the case is against each of the crew. Later on, it keeps the file you make for Command too. Check the watch numbers before you decide that two things go together.")
 	_text(page, "It takes far less than a watch to walk between rooms. A record tells you that someone was there, not that they stayed. Ask who was seen in the passage.")
 	_text(page, "Records can be altered. Read the important ones early, and check for tampering (Ship).")
 	_text(page, "If you find something, or a record contradicts someone, you can confront them with it.")
