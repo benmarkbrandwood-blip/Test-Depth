@@ -6743,7 +6743,6 @@
   "width": 1536,
   "height": 864,
   "from": "images/things/hunter.webp",
-  "model": "none: composed",
   "tool": "tools/video/warp_bombs.py"
  },
  {
@@ -6751,7 +6750,6 @@
   "width": 1536,
   "height": 864,
   "from": "images/things/warship.webp",
-  "model": "none: composed",
   "tool": "tools/video/warp_bombs.py"
  }
 ]
