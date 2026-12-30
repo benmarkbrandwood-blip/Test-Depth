@@ -2,9 +2,9 @@
 
 For the post about this version. The page itself is in `itch-page.md`.
 
-**Title:** Test Depth 0.1.7: the Captain's diary, a night on the town, and a market you can read
+**Title:** Test Depth 0.1.7: the Captain's diary, a night on the town, and a way through the blockade
 
-This one's about the people aboard, and about finding your way around.
+This one's about the people aboard, finding your way around, and getting past the warships in your way.
 
 **The Captain's diary**
 - **It's nearly twice as long, and reads more like a novel.** What a place smells of when the hatch opens. Sand in the bread. What the crew really think of the people giving the orders. Whether you're any good at this.
@@ -14,13 +14,19 @@ This one's about the people aboard, and about finding your way around.
 **A night on the town**
 - When you take the crew out, you now see how it went: cards, coffee, a boxing match, a walk in a garden, or an hour looking out at a nebula. There are 42 evenings, each with its own picture and short films. Other nights, you only hear about it at breakfast.
 
+**Running the blockade**
+- **You can see it now.** When warships close off a system, its lanes are marked in red on both maps, and the Map tells you why you can't get through and roughly when it'll be over.
+- **And you can run it.** Wait, or go in silent. A hunter will come looking, and sometimes it's a warship, which is harder to shake off.
+- **There are people on the other side.** 24 new jobs, only while a blockade lasts: medicine and food going in, letters, students and a midwife coming out. They pay well.
+
 **Easier to find your way**
 - **The market is a proper board now.** You can see at a glance what's cheap here, and where it sells for more.
 - **Jobs from here to there.** Pick a place on the Map and see the work that's going that way. The bar tells you when a job might be on your way, too.
 - **The Jobs page lists the work where you're docked,** and if you can't take a job, it tells you why.
+- **Longer trips in one go.** Pick somewhere far away and one button takes you there, stop by stop. If something interrupts you, press **Carry on**.
 - **The lane chart** shows your ship and the way to your job, and lists the places in a system when you point at it.
 - **Ask the ship about people** you've met or heard of.
-- **If you wander off from the main story, it comes looking for you.** There may be a message waiting on the dock or in the bar. Nothing happens if you ignore it.
+- **If you wander off from the main story, it comes looking for you.** There may be a message waiting on the dock or in the bar. Nothing happens if you ignore it, and you can clear it if you're busy.
 
 ---
 

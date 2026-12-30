@@ -11,7 +11,7 @@ Somebody aboard is a spy. You have a crew you don't trust yet, and orders that f
 ## What you do
 
 - **Travel a map of 13 star systems.** Take jobs, trade goods, mend the ship, keep the crew in good heart, and pay your lenders, or dodge them.
-- **Run silent** while a hunter sweeps overhead. Jump in front of ships in a turn-based duel. Board prizes. Fight in the bars.
+- **Run silent** while a hunter sweeps overhead, or to slip through a blockade. Jump in front of ships in a turn-based duel. Board prizes. Fight in the bars.
 - **Find the spy.** Question the crew, search the ship, and decide who to accuse. It's a different case every time.
 - **Choose a career.** Trader, botanist, bounty hunter, tracker, relic hunter, pirate, or darker work if you've the stomach for it.
 - **Follow the story, or don't.** It goes a good deal deeper than a spy. When it ends, **Part 2** carries on from there.
@@ -40,13 +40,15 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 
 ## Updates
 
-### 0.1.7: the Captain's diary, a night on the town, and a market you can read
+### 0.1.7: the Captain's diary, a night on the town, and a way through the blockade
 
 - **The diary is nearly twice as long**, reads more like a novel, and comes out different in each game.
 - **A night on the town:** 42 evenings out with the crew, each with a picture and short films.
 - **A market board** that shows what's cheap here and where it sells for more.
 - **Work that's going your way:** jobs from here to wherever you choose on the Map, and your ship and your job on the lane chart.
-- **A nudge from the story** if you've wandered off from it.
+- **Blockades you can see, and run.** Closed lanes are marked in red. Wait for them to open, or run silent and slip through, if the warships don't find you. There are 24 new jobs for captains who'll try it.
+- **Longer trips in one go.** Pick somewhere far away and the ship makes the whole journey, stop by stop. If something interrupts you, press Carry on.
+- **A nudge from the story** if you've wandered off from it, and a button to clear it if you're busy.
 - Your saves still work.
 
 ### 0.1.6: Part 2, the peace after the war
