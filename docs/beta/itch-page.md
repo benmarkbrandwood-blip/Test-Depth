@@ -10,7 +10,7 @@ The main description for the game's page, with the updates under it. Written for
 
 **It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 7 or 8 hours.
 
-**Then do it all again.** The game is made to be replayed. The spy is somebody else, the culprits change, and the clues point another way, so knowing the answer last time won't save you this time. Try another career, or see how long you last on Hard.
+**Then do it all again.** The game is made to be replayed. The mysteries are dealt out afresh each time: a new spy to find, new culprits, new clues. Knowing the answer last time won't save you. Try another career, or see how long you last on Hard.
 
 ## What you do
 
