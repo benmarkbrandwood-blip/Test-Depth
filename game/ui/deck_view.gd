@@ -8,22 +8,21 @@ const Words = preload("words.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 
-const SIZE := Vector2(820, 450)
-const SHOWN := 0.96       # the page has room for a little less
+const SIZE := Vector2(1116, 406)
 # Where each room sits, bow to the left, with the passage between the two rows.
-const PLACES := {"control": Rect2(131, 139, 109, 90), "chart": Rect2(245, 139, 109, 90), "signals": Rect2(359, 139, 109, 90), "mess": Rect2(473, 139, 109, 90), "rec": Rect2(587, 139, 108, 90),
-	"captain": Rect2(131, 238, 125, 90), "bunks": Rect2(261, 238, 140, 90), "cargo": Rect2(406, 238, 140, 90), "keel": Rect2(551, 238, 144, 90)}
-const BAYS := [Rect2(232, 344, 170, 76), Rect2(418, 344, 170, 76)]
+const PLACES := {"control": Rect2(232, 125, 142, 83), "chart": Rect2(379, 125, 142, 83), "signals": Rect2(526, 125, 143, 83), "mess": Rect2(674, 125, 142, 83), "rec": Rect2(821, 125, 143, 83),
+	"captain": Rect2(232, 218, 165, 83), "bunks": Rect2(402, 218, 185, 83), "cargo": Rect2(592, 218, 185, 83), "keel": Rect2(782, 218, 182, 83)}
+const BAYS := [Rect2(400, 313, 180, 58), Rect2(600, 313, 180, 58)]
 # Each part: the upgrade that replaces it, its cut-out, what it is called before that, and where it sits.
 const PARTS := {
-	"hardened_array": ["array", "Sensor array", Rect2(470, 0, 120, 100)], "sprung_fins": ["fin", "Radiator fins", Rect2(600, 48, 92, 46)],
-	"lean_drive": ["engine", "Engines", Rect2(700, 252, 74, 36)], "steady_drive": ["harmonics", "Warp engine mounts", Rect2(616, 284, 76, 42)],
-	"deep_scanner": ["scanner", "Long-range scanner", Rect2(410, 184, 56, 42)], "steady_dispenser": ["dispenser", "Ration dispenser", Rect2(538, 176, 42, 52)],
-	"sealed_recycler": ["recycler", "Water recycler", Rect2(554, 282, 54, 44)], "proper_bunks": ["bunk", "Bunks", Rect2(340, 276, 60, 50)],
-	"strong_hatches": ["hatch", "Hatches", Rect2(84, 196, 40, 62)], "padded_vests": ["vest", "Crew's jackets", Rect2(136, 280, 38, 46)]}
+	"hardened_array": ["array", "Sensor array", Rect2(806, 0, 108, 76)], "sprung_fins": ["fin", "Radiator fins", Rect2(948, 44, 88, 44)],
+	"lean_drive": ["engine", "Engines", Rect2(980, 194, 84, 34)], "steady_drive": ["harmonics", "Warp engine mounts", Rect2(880, 260, 80, 38)],
+	"deep_scanner": ["scanner", "Long-range scanner", Rect2(604, 164, 62, 42)], "steady_dispenser": ["dispenser", "Ration dispenser", Rect2(768, 162, 46, 45)],
+	"sealed_recycler": ["recycler", "Water recycler", Rect2(786, 256, 56, 44)], "proper_bunks": ["bunk", "Bunks", Rect2(518, 256, 66, 44)],
+	"strong_hatches": ["hatch", "Hatches", Rect2(184, 180, 36, 56)], "padded_vests": ["vest", "Crew's jackets", Rect2(236, 256, 40, 44)]}
 const OWNED := Color(1.0, 0.78, 0.3)
 const PLAIN := Color(0.62, 0.72, 0.84)
-const HULL := [Vector2(4, 232), Vector2(120, 118), Vector2(700, 118), Vector2(770, 190), Vector2(770, 300), Vector2(700, 440), Vector2(120, 440)]
+const HULL := [Vector2(4, 214), Vector2(226, 84), Vector2(1036, 84), Vector2(1080, 150), Vector2(1080, 260), Vector2(1030, 396), Vector2(226, 372)]
 
 var ui
 var pictured := false
@@ -67,8 +66,11 @@ static func _glass(button: Button, rest: StyleBox) -> void:
 
 
 # Words over a picture, on a dark strip so that they can be read.
-func _label(text: String, box: Rect2, size := 12, color := Color(0.95, 0.96, 0.98)) -> Label:
+func _label(text: String, box: Rect2, size := 12, color := Color(0.95, 0.96, 0.98), wrap := false) -> Label:
 	var label := Label.new()
+	if wrap:                       # before the words: it is measured by them
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = box.size.x
 	label.text = text
 	label.position = box.position
 	label.size = box.size
@@ -87,9 +89,8 @@ func _label(text: String, box: Rect2, size := 12, color := Color(0.95, 0.96, 0.9
 
 func build(from) -> void:
 	ui = from
-	custom_minimum_size = SIZE * SHOWN
+	custom_minimum_size = SIZE
 	stage = Control.new()
-	stage.scale = Vector2(SHOWN, SHOWN)
 	stage.size = SIZE
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(stage)
@@ -169,18 +170,18 @@ func _bay(n: int) -> void:
 		var pod := TextureRect.new()
 		pod.texture = load("res://art/pic/pods/%s.webp" % id)
 		pod.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pod.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		pod.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		pod.position = Vector2(2, 2)
-		pod.size = box.size - Vector2(4, 4)
+		pod.size = Vector2(94, box.size.y - 4)
 		pod.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(pod)
 	var said: String = "Bay %d: not opened" % (n + 1) if n >= Pods.bays(game) else "Bay %d: empty" % (n + 1) if id == "" else game.data.pods[id].name if Pods.ready(game, id) else "%s: being fitted" % game.data.pods[id].name
-	_label(said, Rect2(box.position + Vector2(2, box.size.y - 20), Vector2(box.size.x - 4, 18)))
+	var left: float = 98.0 if id != "" else 2.0        # a pod is shown whole, with its name beside it
+	_label(said, Rect2(box.position + Vector2(left, 2), Vector2(box.size.x - left - 2, box.size.y - 4)), 12, Color(0.95, 0.96, 0.98), true)
 
 
 func _draw() -> void:
 	if pictured:
 		return
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(SHOWN, SHOWN))
 	draw_colored_polygon(PackedVector2Array(HULL), Color(0.11, 0.15, 0.22))
 	draw_polyline(PackedVector2Array(HULL + [HULL[0]]), Color(0.55, 0.68, 0.85), 2.0, true)

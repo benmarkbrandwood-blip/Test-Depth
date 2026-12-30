@@ -15,7 +15,7 @@ for path in sorted(glob.glob("images/night/*.webp", root_dir=ROOT)):           #
 for moon in ["hollow", "hearth", "ledger", "warden", "mirror"]:      # the five Moons, shown when each speaks
     wanted["mood/moon-" + moon] = ("images/mood/moon-%s.webp" % moon, WIDE)
 for path in sorted(glob.glob("images/deck/*.webp", root_dir=ROOT)):            # the Ship map: the hull cut open, and the parts
-    wanted["deck/" + os.path.basename(path)[:-5]] = (path, "1640x900>" if path.endswith("ship.webp") else "300x220>")
+    wanted["deck/" + os.path.basename(path)[:-5]] = (path, "2232x812>" if path.endswith("ship.webp") else "300x220>")
 wanted["backdrops/galaxy"] = ("images/backdrops/galaxy.webp", WIDE)
 FACTIONS = ["brokers", "guild", "consortium", "union", "syndicates", "choir", "haldmark"]
 BARS = ["hall", "city", "den", "cellar", "farm", "transit", "garden", "watch", "cafe"]

@@ -14,6 +14,10 @@
 - Parts are drawn on a plain green ground with the same seed for both versions (`images/parts/`), and keyed out by the same script. Shiny metal reflects the green: only green that reaches the edge of the picture is taken away.
 - A new part needs a line in `PARTS` in `deck_view.gd` and its two pictures; a test checks both.
 
+## Longer, the same day
+The first version was about twice as long as it was high, and the operator found it much shorter and fatter than the real ship. On this tab the messages now go under the ship ("Latest") instead of in the right-hand column, and the ship has the whole width: nearly four times as long as high (the real one is about five). The page says it is not to scale.
+
 ## Rejected
+- The true shape: the rooms would be too low for their names and the parts in them.
 - Using the model's own compartments: their number and shape can't be steered.
 - Only small cut-outs in the rooms: at that size the two versions can't be told apart, hence the cards.

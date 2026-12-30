@@ -11,15 +11,15 @@ from scipy import ndimage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "images/deck")
-SIZE = (1640, 900)
+SIZE = (2232, 812)
 # source place -> place in the picture
-AX = [(40, 8), (478, 240), (1216, 1410), (1484, 1636)]
-AY = [(300, 146), (340, 196), (386, 256), (520, 676), (598, 896)]
+AX = [(40, 8), (478, 452), (1216, 1940), (1484, 2226)]
+AY = [(300, 116), (340, 168), (386, 236), (520, 612), (598, 808)]
 OUTLINE = [(42, 455), (51, 439), (200, 402), (350, 370), (480, 348), (500, 332), (515, 322), (535, 311), (692, 308), (722, 344), (768, 344), (1053, 344), (1068, 319), (1078, 315), (1158, 315),
            (1170, 339), (1315, 339), (1328, 350), (1348, 374), (1383, 379), (1392, 400), (1452, 401), (1457, 412), (1456, 436), (1430, 443), (1470, 445), (1481, 460), (1480, 496), (1430, 500),
            (1455, 505), (1458, 530), (1452, 543), (1410, 545), (1365, 591), (1218, 597), (768, 584), (475, 575), (400, 556), (250, 507)]
 FLIP = ["engine-old.webp"]          # drawn facing the other way: the stern is on the right
-WALLS = (252, 268, 1400, 664)       # the opening in the picture
+WALLS = (456, 243, 1936, 609)       # the opening in the picture
 sys.path.insert(0, os.path.dirname(__file__))
 
 
@@ -49,13 +49,13 @@ def ship():
         v = 1 - (y - y0) / (y1 - y0)
         d.line((x0, y, x1, y), fill=(int(40 + 22 * v), int(46 + 24 * v), int(54 + 26 * v), 255))
     boxes = places()
-    low = max(b[1] + b[3] for b in boxes.values() if b[1] < 400)
-    high = min(b[1] for b in boxes.values() if b[1] > 400)
+    low = max(b[1] + b[3] for b in boxes.values() if b[1] < 420)
+    high = min(b[1] for b in boxes.values() if b[1] > 420)
     d.rectangle((x0, low + 6, x1, high - 6), fill=(30, 35, 43, 255))         # the passage, with its lamps
     lamps = Image.new("RGBA", im.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(lamps)
-    for x in range(x0 + 40, x1 - 60, 114):
-        ld.rectangle((x, low + 8, x + 54, low + 12), fill=(255, 214, 150, 255))
+    for x in range(x0 + 40, x1 - 60, 148):
+        ld.rectangle((x, low + 8, x + 54, low + 11), fill=(255, 214, 150, 255))
     im.alpha_composite(lamps.filter(ImageFilter.GaussianBlur(7)))
     im.alpha_composite(lamps)
     for name, (x, y, w, h) in boxes.items():

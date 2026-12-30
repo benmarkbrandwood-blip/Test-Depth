@@ -887,18 +887,24 @@ func refresh() -> void:
 	var page := VBoxContainer.new()
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(page)
+	var told := RichTextLabel.new()      # made before the page: the Ship map puts it under the ship, to have the whole width
+	told.name = "Told"
+	told.text = message
 	Pages.build(self, page)
+	if tab == "Ship map":
+		told.fit_content = true
+		var under: Node = page.find_child("UnderShip", true, false)
+		page.add_child(told)
+		page.move_child(told, under.get_index() + 1 if under != null else -1)
 	if tab == "Jobs" and game != null:
 		jobs_seen = "%s:%d" % [game.port, game.day()]
 	if tab == "Console":
 		comms_read = comms.size()
 	if tab == "Diary" or diary_seen < 0:
 		diary_seen = game.diary.pages.size()
-	var told := RichTextLabel.new()
-	told.name = "Told"
-	told.text = message
-	told.custom_minimum_size.x = 330
-	middle.add_child(told)
+	if tab != "Ship map":
+		told.custom_minimum_size.x = 330
+		middle.add_child(told)
 	Pages.bottom_bar(self, rows)
 	if not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty()):      # everything can be read; only orders act
 		_orders_only(self)

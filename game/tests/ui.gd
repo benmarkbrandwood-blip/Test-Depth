@@ -1056,12 +1056,17 @@ func ship_parts() -> void:
 	ui.look_at("tab", "Ship map")
 	check(ui.find_child("Part_lean_drive", true, false).texture_normal != plain and _on_screen(ui, "Parts (1 of 10 are better ones)") and _on_screen(ui, "It's yours, and it's fitted."), "a part that was bought looks different and says so")
 	check(_on_screen(ui, "being fitted") and not _on_screen(ui, "Bay 1: empty"), "a pod the yard is still fitting")
+	await process_frame
+	for node in ui.find_child("Deck", true, false).find_children("*", "Label", true, false):
+		if "being fitted" in node.text:
+			check(node.size.x <= 82 and node.size.y <= 58, "its name stays in its bay: %s" % node.size)
 	ui.find_child("Card_padded_vests", true, false).pressed.emit()
 	check(_on_screen(ui, "Crew's jackets") and _on_screen(ui, "You can have it done at"), "the cards can be picked too")
 	await process_frame
 	await process_frame
 	var deck: Control = ui.find_child("Deck", true, false)
-	check(_visible_text(ui, []).is_empty() and deck.size.x < 830, "all readable")
+	check(_visible_text(ui, []).is_empty() and View.SIZE.x <= 1120 and _on_screen(ui, "not to scale"), "all readable, and no wider than the page")
+	check(ui.find_child("Told", true, false).get_parent() == deck.get_parent() and ui.find_child("Told", true, false).text == ui.message, "the messages are under the ship, which has the whole width")
 	for id in View.PARTS:
 		var box: Rect2 = View.PARTS[id][2]
 		check(Rect2(Vector2.ZERO, View.SIZE).encloses(box) and View.PLACES.values().all(func(r): return not r.intersects(box) or box.position.y >= r.position.y + 36), id + " covers no room's name")

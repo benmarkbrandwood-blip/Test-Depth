@@ -1606,7 +1606,7 @@ static func _notes(ui, page: Node) -> void:
 
 static func _deck(ui, page: Node) -> void:
 	var data = ui.data
-	_text(page, "The Siebenschlaefer, cut open. Bow to the left. Choose a room or a part.", true)
+	_text(page, "The Siebenschlaefer, cut open (not to scale). Bow to the left. Choose a room or a part.", true)
 	var deck := DeckView.new()
 	deck.name = "Deck"
 	deck.build(ui)
@@ -1615,6 +1615,7 @@ static func _deck(ui, page: Node) -> void:
 		_part_told(ui, page)
 	else:
 		_room_told(ui, page)
+	_text(page, "Latest", true).name = "UnderShip"        # the messages go under this (main.gd)
 	_parts(ui, page)
 	_pods(ui, page)
 	if ui.part_pick == "":
@@ -1654,7 +1655,7 @@ static func _parts(ui, page: Node) -> void:
 		var has: bool = DeckView.owned(game, id)
 		var card := Button.new()
 		card.name = "Card_" + id
-		card.custom_minimum_size = Vector2(156, 118)
+		card.custom_minimum_size = Vector2(218, 118)
 		card.disabled = ui.part_pick == id
 		card.pressed.connect(ui.look_at.bind("part_pick", id))
 		DeckView._glass(card, DeckView._box(DeckView.OWNED if has else Color(0.3, 0.38, 0.46), 2 if has else 1, Color(0.09, 0.12, 0.16)))
@@ -1664,20 +1665,20 @@ static func _parts(ui, page: Node) -> void:
 		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		view.position = Vector2(8, 5)
-		view.size = Vector2(140, 72)
+		view.size = Vector2(202, 72)
 		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(view)
 		for line in [[DeckView.part_name(game, id), 78, Color(0.94, 0.95, 0.97)], ["bought" if has else "as built", 96, DeckView.OWNED if has else DeckView.PLAIN]]:
 			var label := Label.new()
 			label.text = line[0]
 			label.position = Vector2(2, line[1])
-			label.size = Vector2(152, 18)
+			label.size = Vector2(214, 18)
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			label.add_theme_font_size_override("font_size", 12)
+			label.add_theme_font_size_override("font_size", 13)
 			label.add_theme_color_override("font_color", line[2])
 			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card.add_child(label)
-			label.size = Vector2(152, 18)          # again: the first time it was measured in the larger letters
+			label.size = Vector2(214, 18)          # again: the first time it was measured in the larger letters
 
 
 # The part picked: what it does, or what could be bought in its place and where.
