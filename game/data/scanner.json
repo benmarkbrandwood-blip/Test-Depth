@@ -74,6 +74,7 @@
   "tired": "That's three long searches in one trip. The crew haven't slept, and they've been eating whatever came to hand. Morale falls.",
   "report": "%s, off the Signals Room watch: \"%s\"",
   "raider_dive": "A raider has picked up your trail and is looking for you. Silent running.",
+  "blockade_dive": "There's a warship overhead. It's one of the ships holding the blockade, and it's looking for anyone trying to slip past. Silent running.",
   "patrol_dive": "There's a patrol warship overhead. It's small and it's fast, and it was sent to find this ship by name. Silent running.",
   "raided": "The raiders empty the hold: %s. They take %d cr from the strongbox too.",
   "raiders_board": "The raiders have jammed your drive. They're coming through the airlock with blades out.",

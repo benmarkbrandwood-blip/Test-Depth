@@ -6737,5 +6737,21 @@
   "shift": 3,
   "prompt": "A tall thin man about 58 years old, bald with a short grey beard and round spectacles, a buttoned slate-blue cardigan, at a plant stall in an evening street market, holding up a small potted lemon tree with five bright yellow lemons in both hands with quiet delight, rows of green potted plants around, strings of bare light bulbs. Realistic cinematic photograph, seen from the waist up, one clear main person, face in focus, off duty and having fun, background softly blurred. No weapons, no text, no lettering, no numbers, no signs, no logos: every wall, lamp and awning is blank.",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/warp-bomb.webp",
+  "width": 1536,
+  "height": 864,
+  "from": "images/things/hunter.webp",
+  "model": "none: composed",
+  "tool": "tools/video/warp_bombs.py"
+ },
+ {
+  "file": "images/events/warp-bombs.webp",
+  "width": 1536,
+  "height": 864,
+  "from": "images/things/warship.webp",
+  "model": "none: composed",
+  "tool": "tools/video/warp_bombs.py"
  }
 ]

@@ -242,7 +242,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 206, "206 jobs")
+	check(data.jobs.size() == 230, "230 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 64, "64 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
@@ -1351,6 +1351,64 @@ func test_states() -> void:
 	var inside: String = data.systems.cairn.lanes[0][1]
 	var outside: String = data.systems.cairn.lanes[0][0]
 	check(not game.can_sail(outside, inside) and game.can_sail(data.systems.cairn.ports[0], data.systems.cairn.ports[1]), "a blockade shuts the lanes, not the ways inside")
+	check(game.can_sail(outside, inside, true) and game.can_sail(inside, outside, true) and World.picketed(game, inside, outside), "but a ship running silent gets through, in or out")
+	game.port = outside
+	game.voyage = {}
+	game.visit = game.new_visit()
+	check(Jobs.dark_reason(game, inside) in ["blockade", "closed"] and load("res://core/routes.gd").plan(game, "anvil") != [], "and the way there can be planned")
+	check(game.apply({"type": "travel", "to": inside}) != "" and game.apply({"type": "travel", "to": inside, "dark": true}) == "", "a plain course is refused, a silent one is not")
+	var Peril = load("res://core/peril.gd")
+	# the danger on the way: always a hunter, sometimes a warship; warp bombs only once the story has them
+	var tally := {"patrol": 0, "bombs": 0, "duels": 0, "plain": 0}
+	for s in 60:
+		for told in [0, 1]:
+			var g = fresh(s)
+			Peril.forced_stage = told
+			g.chapter = _closed()
+			g.port = outside
+			g.cash = 5000
+			g.states = {"cairn": {"id": "blockade", "until": 100000}}
+			g.states_day = g.day()
+			g.apply({"type": "travel", "to": inside, "dark": true})
+			check(g.voyage.has("hunter") and g.voyage.has("blockade"), "a hunter on every run")
+			g.voyage["hunter"] = g.watch + 1
+			g.apply({"type": "wait", "watches": 1})
+			check(not g.dive.is_empty(), "and it finds the lane")
+			if told == 1:
+				tally.patrol += 1 if g.events.any(func(e): return e.kind == "patrol" and Words.event(data, e, 1).contains("blockade")) else 0
+			var bombed := false
+			for n in 30:
+				if g.dive.is_empty():
+					break
+				g.apply({"type": "order", "order": "listen"})
+				bombed = bombed or g.events.any(func(e): return e.kind == "warp_bomb")
+			tally["bombs" if told == 1 else "plain"] += 1 if bombed else 0
+			tally.duels += 1 if told == 0 and not g.duel.is_empty() else 0
+	Peril.forced_stage = -1
+	check(tally.patrol > 8 and tally.patrol < 35 and tally.bombs > 25 and tally.duels > 5 and tally.plain == 0, "warships and duels on a blockade run from the start, and warp bombs only once the story has them: %s" % [tally])
+	print("blockade runs ", tally)
+	var work: Array = data.jobs.values().filter(func(j): return j.get("blockade", false))
+	check(data.systems.keys().all(func(s): return s == "grenzstern" or Jobs.blockade_work(game, s).size() >= 1) and work.size() == 24, "work for every system that can be blockaded, in and out")
+	var trader = fresh()
+	trader.chapter = _closed()
+	trader.port = outside
+	var offered := func(): return Jobs.candidates(trader).filter(func(o): return data.system_of(o.to_port) == "cairn")
+	check(not offered.call().any(func(o): return o.get("blockade", false)), "none of it while the lanes are open")
+	trader.states = {"cairn": {"id": "blockade", "until": 100000}}
+	check(offered.call().size() == 1 and offered.call()[0].get("blockade", false), "while they're shut, it's the only work that way")
+	var id: String = offered.call()[0].id
+	trader.cash = 5000
+	check(trader.apply({"type": "accept", "job": id}) == "" and trader.apply({"type": "travel", "to": inside, "dark": true}) == "", "it can be taken and run")
+	trader.states = {}
+	trader.voyage = {}
+	trader.port = inside
+	trader.visit = trader.new_visit()
+	check(Save.from_text(Save.to_text(trader), data).error == "", "and kept in a save once the blockade is over")
+	trader.port = outside
+	trader.states = {"cairn": {"id": "blockade", "until": 100000}}
+	trader.port = inside
+	check(Jobs.candidates(trader).any(func(o): return o.get("blockade", false) and o.to_port == outside), "inside, there's work going out")
+	check(game.voyage.get("dark", 0) == 1 and game.events.any(func(e): return e.kind == "blockade_slipped" and Words.event(data, e, 1).contains("blockading")), "and the navigator says why")
 
 
 # An older save has no money ledger: compare everything else.

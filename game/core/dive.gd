@@ -28,6 +28,8 @@ static func start(game, intercept := false) -> void:
 		game.events.append({"kind": "deep"})
 	else:
 		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else ("hired_hunter" if game.voyage.has("hired") else "hunter"))})
+		if game.voyage.has("patrol") and game.voyage.has("blockade"):
+			game.events[-1]["blockade"] = 1
 		if Peril.lingers(game):
 			game.dive["turns"] = rules.turns * 2
 			game.events.append({"kind": "hunter_lingers"})

@@ -14,6 +14,7 @@ const Comms = preload("res://core/comms.gd")
 const Moons = preload("res://core/moons.gd")
 const Jobs = preload("res://core/jobs.gd")
 const World = preload("res://core/world.gd")
+const Routes = preload("res://core/routes.gd")
 const MoonVoice = preload("res://llm/moon_voice.gd")
 const Pages = preload("pages.gd")
 const AfterPages = preload("res://ui/after_pages.gd")
@@ -166,6 +167,7 @@ func _input(event: InputEvent) -> void:
 func start_test_save() -> void:
 	start(int(seed_text) if seed_text.is_valid_int() else randi())
 	game = load("res://core/test_game.gd").build(data, game.game_seed)
+	route = []
 	_note_play("test save")
 	tab = "Dock"
 	message = "A game with the spy and the career settled. The ship has just woken."
@@ -186,6 +188,7 @@ func start_part_two() -> void:
 	wave_reel = false
 	_hush()
 	game = load("res://core/part_two.gd").build(data, int(seed_text) if seed_text.is_valid_int() else randi(), chosen)
+	route = []
 	model.warm(Reader.practice(game))
 	_note_play("part two")
 	_read_notes()
@@ -219,6 +222,7 @@ func start(seed_number: int) -> void:
 	leaving = ""
 	_hush()
 	game = Game.new(data)
+	route = []
 	game.new_game(seed_number, chosen)
 	model.warm(Reader.practice(game))
 	_read_notes()
@@ -246,7 +250,7 @@ func follow(path: Array, quiet_last := false) -> void:
 
 # A leg is run silent where the blockade is crossed, or on the last leg if the Captain asked for it and there is a reason.
 func _dark_leg(to: String, last: bool) -> bool:
-	if World.cordon(game, game.port, to):
+	if World.picketed(game, game.port, to):
 		return true
 	return last and route_quiet and Jobs.can_run_dark(game, to) and Jobs.dark_reason(game, to) != ""
 
@@ -255,13 +259,15 @@ func _dark_leg(to: String, last: bool) -> bool:
 func _continue_route() -> void:
 	if route.is_empty() or game == null or not game.voyage.is_empty() or not game.events.any(func(e): return e.kind == "arrived"):
 		return
-	if not game.ending.is_empty() or not game.deciding.is_empty() or game.vacancy != "" or game.at != "" \
-			or game.events.any(func(e): return e.kind in ["decision", "snared", "hunter", "deep", "chapter"]):
+	if not game.ending.is_empty():
 		route = []
-		message += "\n\nThe route is paused: this needs the Captain."
+		return
+	if not game.deciding.is_empty() or game.vacancy != "" or game.at != "" \
+			or game.events.any(func(e): return e.kind in ["decision", "snared", "hunter", "deep", "chapter"]):
+		message += "\n\nThe route is paused: this needs the Captain. Afterwards, press Carry on, on the Dock page, to finish it."
 		return
 	var next: String = route[0]
-	if not game.can_sail(game.port, next, World.cordon(game, game.port, next)):
+	if not game.can_sail(game.port, next, true):
 		route = []
 		return
 	var worn := yard_wanted()
@@ -283,23 +289,28 @@ func yard_wanted() -> String:
 func carry_on() -> void:
 	if route.is_empty() or game == null or not game.voyage.is_empty():
 		return
-	var next: String = route[0]
-	if not game.can_sail(game.port, next, World.cordon(game, game.port, next)):
-		route = []
+	if not game.can_sail(game.port, route[0], true):      # the ship has been taken somewhere else since: find the way again
+		route = Routes.plan(game, route[-1])
+	if route.is_empty():
 		message = "The way on is closed."
 		refresh()
 		return
+	var next: String = route[0]
 	var fare: int = Pages._fare(game, next)
 	if game.cash < fare:
 		route = []
 		message += "\n\nYou've had to stop at %s. The next stretch costs %d cr, and you have %d." % [data.ports[game.port].name, fare, game.cash]
 		return
+	var rest: Array = route.duplicate()
 	route.pop_front()
 	var before: String = message
 	_routing = true
 	act({"type": "travel", "to": next, "dark": _dark_leg(next, route.is_empty())})
 	_routing = false
 	message = before + "\n\n" + message
+	if game.voyage.is_empty():      # refused: the route is still to be sailed
+		route = rest
+		refresh()
 
 
 func act(action: Dictionary) -> void:
@@ -409,7 +420,7 @@ func act(action: Dictionary) -> void:
 			message += "\n\nYOUR DIARY\n" + game.thought
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
-		if game.events.any(func(e): return e.kind in ["hunter", "deep", "duel", "hunt", "shadowing", "after_under", "after_work_under", "after_work_shadow"]):
+		if game.events.any(func(e): return e.kind in ["hunter", "patrol", "raider", "hired_hunter", "deep", "duel", "hunt", "shadowing", "after_under", "after_work_under", "after_work_shadow"]):
 			tab = "Helm"
 		elif not game.fight.is_empty():
 			tab = "Fight"
@@ -423,7 +434,7 @@ func act(action: Dictionary) -> void:
 		if action.type == "accept" and game.lanes_open() and not game.job.is_empty() and not game.can_sail(game.port, data.jobs[game.job.id].to_port):
 			port_pick = data.jobs[game.job.id].to_port     # the job is over a lane: show the way on the Map
 			route_system = data.system_of(port_pick)
-			message += "\n\nThe job's too far for a single trip. The Map will plan the route."
+			message += "\n\nThere's a blockade on the way. The Map will show you how to get past it." if World.picketed(game, game.port, port_pick) else "\n\nThe job's too far for a single trip. The Map will plan the route."
 			tab = "Map"
 		if action.type == "wait":
 			_continue_route()
@@ -511,6 +522,7 @@ func _load_file(path: String, label: String) -> void:
 	else:
 		_forget()
 		game = loaded.game
+		route = []
 		intro = false
 		card = false
 		reel_at = 0

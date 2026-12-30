@@ -339,6 +339,12 @@
   "events/waking": [
    "story_waking"
   ],
+  "events/warp-bomb": [
+   "passage_warp-bomb"
+  ],
+  "events/warp-bombs": [
+   "passage_warp-bombs"
+  ],
   "events/wave": [
    "story_wave"
   ],

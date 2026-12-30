@@ -46,11 +46,23 @@ static func overdue(game) -> bool:
 		and quiet_days(game) >= game.data.comms.overdue_days
 
 
+# The Captain has put the message away: nobody asks again for as long as it takes to fall overdue (kept in game.matters, day put away).
+static func put_away(game) -> bool:
+	return game.matters.has("put_away") and game.day() - game.matters.put_away < game.data.comms.overdue_days
+
+
+static func clear(game) -> String:
+	if put_away(game):
+		return "there's no message to clear"
+	game.matters["put_away"] = game.day()
+	return ""
+
+
 # A message buoy waits for a ship that has let the story lie, wherever it docks (the Dock and the bar): {from, lines, place},
 # or {}. It says how long it has been, what is wanted and where to go. The Choir send their own about the cold place, once they have
 # told the Captain about it. Read from the game like the rest: nothing is saved.
 static func buoy(game) -> Dictionary:
-	if not overdue(game) or game.at != "" or not game.voyage.is_empty() or not game.dive.is_empty() or not game.fight.is_empty():
+	if put_away(game) or not overdue(game) or game.at != "" or not game.voyage.is_empty() or not game.dive.is_empty() or not game.fight.is_empty():
 		return {}
 	var h := hint(game)
 	if h.get("place", "") == game.port:        # already there: the page itself says what to do

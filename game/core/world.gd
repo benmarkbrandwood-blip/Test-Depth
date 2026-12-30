@@ -73,6 +73,23 @@ static func blockaded(game, system: String) -> bool:
 	return active(game, system).get("closes_lanes", false)
 
 
+# A blockade by war state shuts the lanes into and out of a system; only a ship running silent gets through (docs/plan-g71-blockades-and-routes.md).
+static func sealed(game, a: String, b: String) -> bool:
+	var from: String = game.data.system_of(a)
+	var to: String = game.data.system_of(b)
+	return from != to and (blockaded(game, from) or blockaded(game, to))
+
+
+# Is this leg one that only a silent ship can make, whoever is holding the lane?
+static func picketed(game, a: String, b: String) -> bool:
+	return cordon(game, a, b) or sealed(game, a, b)
+
+
+# For the maps: is anyone holding the lanes into this system?
+static func held(game, system: String) -> bool:
+	return blockaded(game, system) or game.data.systems[system].ports.any(func(p): return game.data.lanes_from(p).any(func(l): return cordon(game, l.far, p)))
+
+
 # The supply check: never the home system, never where the ship is or is bound, and never one whose closing would cut
 # another open system off from home.
 static func may_blockade(game, system: String) -> bool:

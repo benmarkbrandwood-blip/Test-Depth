@@ -13,6 +13,8 @@ A silent clip of 2 to 6 seconds, made on this computer from **keyframe pictures*
 - Model-loading fixes that matter: `torch_dtype=` (not `dtype=`); text encoder with `offload_type="leaf_level"` (block level ran out of memory); `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`; do **not** set `HF_HUB_OFFLINE=1` with a model in several pieces (load from the local snapshot folder to go offline).
 
 ## 3. Commands
+**A simple shape that must be exact (a disc, a ring, a light) is quicker and truer drawn by a script over the game's own picture than by the video model:** `tools/video/warp_bombs.py` (2026-12-30) makes two five-second clips in under a minute without the graphics card.
+
 ```
 # one picture to video (first frame fixed)
 tools/video/run.sh gen_clip.py --image key.png --width 576 --height 320 --frames 97 --steps 40 --seed 3 --out out.mp4 --prompt "..."

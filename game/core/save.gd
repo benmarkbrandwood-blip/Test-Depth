@@ -210,6 +210,8 @@ static func from_text(text: String, data) -> Dictionary:
 		state["matters"] = {}
 	if not state.get("matters") is Dictionary:
 		return _refuse("the save file is damaged: matters")
+	if state.matters.has("put_away") and not state.matters.put_away is int:
+		return _refuse("the save file is damaged: put_away")
 	if state.matters.has("after") and not After.good(state.matters.after, data):
 		return _refuse("the save file is damaged: the new world")
 	if state.version < 36:

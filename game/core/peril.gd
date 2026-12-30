@@ -76,6 +76,11 @@ static func stage(game) -> int:
 	return n
 
 
+# Is it one of the blockade's own warships that finds the lane-runner?
+static func blockader(game) -> bool:
+	return game.rng.between("events", 1, 100) <= cfg(game).blockade.warship_percent
+
+
 # Hunters and warships drop warp bombs once the ship has woken: now and then at first, every turn by the end.
 static func bombs_on(game) -> bool:
 	return live(game) and stage(game) >= 1 and not After.on(game)      # the bombs were the war's
@@ -125,8 +130,10 @@ static func radar(game) -> String:
 
 # Some hunters do not give up: the hunt runs twice as long, and a ship that cannot get rid of its heat is made to surface.
 static func lingers(game) -> bool:
-	if not bombs_on(game) or Gifts.has(game, "warden"):      # Warden's leave: nobody waits it out
+	if Gifts.has(game, "warden"):      # Warden's leave: nobody waits it out
 		return false
+	if not bombs_on(game):      # before the bombs, only a warship holding a blockade: it has nowhere else to be
+		return live(game) and not After.on(game) and game.voyage.has("blockade") and game.voyage.has("patrol")
 	return game.rng.between("events", 1, 100) <= cfg(game).linger.percent[stage(game)] * by_setting(game).radar / 100
 
 

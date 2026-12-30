@@ -80,6 +80,13 @@ static func _text(box: Node, words: String, heading := false) -> Label:
 	return label
 
 
+# A line the Captain shouldn't miss, in red.
+static func _alert(box: Node, words: String) -> Label:
+	var label := _text(box, words)
+	label.add_theme_color_override("font_color", MapView.SHUT)
+	return label
+
+
 static func _row(box: Node) -> HFlowContainer:
 	var row := HFlowContainer.new()
 	box.add_child(row)
@@ -793,6 +800,15 @@ static func _buoy(ui, page: Node) -> void:
 		_liaison(ui, box, "face/brandt-cover", b.lines)
 	if b.place != "":
 		_on_map(ui, _row(box), b.place, "Show %s on map" % Words.port(ui.data, b.place))
+	_clear_message(ui, box)
+
+
+# Put a message about the story away: nothing is lost by it, and somebody asks again in time.
+static func _clear_message(ui, box: Node) -> void:
+	_button(_row(box), "Clear this message", func():
+		ui.act({"type": "clear_message"})
+		ui.message = "You put the message away. If the story's still waiting, you'll be asked again in %d days or so." % ui.data.comms.overdue_days
+		ui.refresh()).name = "ClearMessage"
 
 
 static func _liaison(ui, page: Node, face: String, lines: Array) -> void:
@@ -998,9 +1014,10 @@ static func _port(ui, page: Node) -> void:
 	offers = Jobs.candidates(game)
 	if not Career.offered(game) and not Comms.buoy(game).is_empty():
 		_buoy(ui, page)
-	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and brandt_calls(game, takeable):
+	elif not Career.offered(game) and not Career.embed_pending(game) and not Dossier.offered(game) and Dossier.here(game) == "" and not Comms.put_away(game) and brandt_calls(game, takeable):
 		var lines: Array = ui.data.liaison.reminders
 		_liaison(ui, page, "face/brandt-cover", [lines[liaison_line(game, lines.size())]])
+		_clear_message(ui, page)
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
 		_samples(ui, page)        # planetside from the dock too; the market has it as well
 	_text(page, "Jobs on offer", true)
@@ -1295,7 +1312,7 @@ static func _dock_picture(ui, page: Node) -> void:
 		if Chances.now(game).picture != "events/lane-adrift":
 			_picture(stopped, Chances.now(game).picture, 220)
 	elif not game.dive.is_empty():
-		_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"))
+		_picture(page, _under(ui))
 	elif Fuel.at_depot(game):
 		var depot := HBoxContainer.new()
 		page.add_child(depot)
@@ -1383,6 +1400,16 @@ static func _vacancy(ui, page: Node) -> void:
 		_chip(ui, _row(page), "Take on %s" % c.name, {"type": "hire", "candidate": c.id})
 
 
+# The big picture while under: a warp bomb this turn (several, from a warship), the ship going under, venting heat, or lying still.
+static func _under(ui) -> String:
+	var game = ui.game
+	if game.events.any(func(e): return e.kind == "warp_bomb"):
+		return "events/warp-bombs" if game.voyage.has("patrol") else "events/warp-bomb"
+	if game.dive.get("turn", 0) == 0:
+		return "voyage/fold-in"
+	return "voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"
+
+
 # The orders for silent running. The figures are in the bar above, on every tab.
 static func _helm(ui, page: Node) -> void:
 	var game = ui.game
@@ -1392,12 +1419,12 @@ static func _helm(ui, page: Node) -> void:
 		_journey(ui, page)
 		return
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
-	_picture(page, "voyage/fold-in" if game.dive.get("turn", 0) == 0 else ("voyage/vent" if ui.dive_last == "vent" else "voyage/subspace"), 220)      # the ship going under, or venting heat while under
+	_picture(page, _under(ui), 220)      # the ship going under, or venting heat while under
 	var post: String = Dive.on_array(game)
 	var who: String = Words.holder(game, post)
 	var row := HBoxContainer.new()
 	page.add_child(row)
-	_picture(row, "after/hidden-ship" if game.dive.has("after") else "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
+	_picture(row, "after/hidden-ship" if game.dive.has("after") else "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 or game.voyage.has("blockade") else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)
 	_scene(row, "signals", [_holder(game, post)], 200)
 	row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_text(page, "On the EAR (the Emission Array Receiver, which is all you can hear with while you're under): %s. The crew take turns." % who)
@@ -2076,7 +2103,7 @@ static func _map(ui, page: Node) -> void:
 		if view.system() != view.own_system():
 			_button(turn, "Where the ship is", ui.show_system.bind(view.own_system())).name = "Home"
 	_course(ui, page)
-	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs you can take at %s go. Green: work from the bar. Red: where you can pay a debt. A yellow sun marks a route that passes close to one." % Words.port(ui.data, game.port))
+	_text(page, "White: your ship. Orange: where your job goes. Pale yellow: where the jobs you can take at %s go. Green: work from the bar. Red: where you can pay a debt. A red lane, or a red ring round a system: a blockade. A yellow sun marks a route that passes close to one." % Words.port(ui.data, game.port))
 	if not game.job.is_empty():
 		_text(page, "%s. %s. %s" % [Words.job_name(game, game.job.id), Words.from_to(ui.data, game.job.id), due_text(game)])
 	for who in game.debts:
@@ -2147,12 +2174,16 @@ static func _destinations(ui, page: Node) -> void:
 	var game = ui.game
 	var row := _row(page)
 	for place in ui.data.ports:
-		if game.can_sail(game.port, place):
-			_pick(ui, row, Words.port(ui.data, place), "port_pick", place)
+		if game.can_sail(game.port, place, true):
+			_pick(ui, row, Words.port(ui.data, place) + (" (blockade: run silent)" if World.picketed(game, game.port, place) else ""), "port_pick", place)
 	if game.lanes_open():
 		for id in game.states:
 			if game.states[id].id != "":
-				_text(page, "News: " + ui.data.states[game.states[id].id].headline % ui.data.systems[id].name)
+				var news: String = "News: " + ui.data.states[game.states[id].id].headline % ui.data.systems[id].name
+				if World.blockaded(game, id):
+					_alert(page, news + " You can still get in or out by running silent. It should be over by about day %d. There's well-paid work for a ship that can do it, at %s." % [game.states[id].until, " and ".join(Jobs.blockade_work(game, id).map(func(p): return Words.port(ui.data, p)))])
+				else:
+					_text(page, news)
 		_text(page, "Farther away, over the lanes:")
 		var systems := _row(page)
 		for id in ui.data.systems:
@@ -2238,16 +2269,22 @@ static func _selected(ui, page: Node) -> void:
 	if not game.can_sail(game.port, to):
 		var path: Array = Routes.plan(game, to)
 		if path.is_empty():
-			_text(page, "You can't get to %s from here." % Words.port(ui.data, to))
+			_text(page, "You can't get to %s from here.%s" % [Words.port(ui.data, to), "" if game.lanes_open() else " The lanes between systems are closed to you until the spy is off the ship."])
 			return
 		var sum: Dictionary = Routes.summary(game, path)
 		_text(page, "Route to %s: %s. It takes %d days, and costs about %d cr in wages, fuel and docking fees." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
 		var yards: Array = path.slice(0, path.size() - 1).filter(func(p): return ui.data.rules.repair_port == p)
 		if not yards.is_empty():
 			_text(page, "You'll pass %s, which has a shipyard. If anything's broken, the ship will wait there for you." % Words.port(ui.data, yards[0]))
-		_button(_row(page), "Follow the route to %s" % Words.port(ui.data, to), ui.follow.bind(path)).name = "FollowRoute"
-		if path.any(func(p): return World.cordon(game, game.port, p)):
-			_text(page, "Haldmark's warships are holding the lanes. The ship will run silent by itself to get past them.")
+		_blockade_lines(ui, page, path)
+		if World.picketed(game, game.port, path[0]) and not Jobs.can_run_dark(game, path[0]):
+			_text(page, "You can't run silent on this leg, because there's a ship or a drone to meet on the way. Do that another way first, or give up the job.")
+			return
+		var label: String = "Run silent to %s, through the blockade" % Words.port(ui.data, to)
+		if path.size() > 1:
+			label = "%s to %s, on the way to %s" % ["Run silent" if World.picketed(game, game.port, path[0]) else "Go", Words.port(ui.data, path[0]), Words.port(ui.data, to)]
+			_text(page, "The ship will go on from each stop by itself. If anything needs you on the way, press Carry on afterwards, on the Dock page.")
+		_button(_row(page), label, ui.follow.bind(path)).name = "FollowRoute"
 		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window", "watching"]:
 			_text(page, "You have a reason to arrive unseen.")
 			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
@@ -2261,6 +2298,24 @@ static func _selected(ui, page: Node) -> void:
 	if Jobs.intercepting(game, to):
 		_text(page, "Halfway there, you'll go under and wait for the drone.")
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
+
+
+# Why part of the route has to be run silent: who is holding the lane, and for how long, so that waiting is a choice too.
+static func _blockade_lines(ui, page: Node, path: Array) -> void:
+	var game = ui.game
+	var from: String = game.port
+	var told := {}
+	for p in path:
+		if World.cordon(game, from, p):
+			told["Haldmark's warships are holding the lane from %s to %s. No ship may pass, but yours can run silent and slip through." % [Words.port(ui.data, from), Words.port(ui.data, p)]] = true
+		elif World.sealed(game, from, p):
+			var shut: String = ui.data.system_of(p) if World.blockaded(game, ui.data.system_of(p)) else ui.data.system_of(from)
+			told["%s is under blockade, so the lane from %s to %s is closed until about day %d. You can wait for it to open, or run silent and slip through." % [ui.data.systems[shut].name, Words.port(ui.data, from), Words.port(ui.data, p), game.states[shut].until]] = true
+		from = p
+	for line in told:
+		_alert(page, line).name = "BlockadeWhy"
+	if not told.is_empty():
+		_text(page, "The ship will go under by itself when it reaches that lane. A hunter will come looking, and it may be a warship. %sIf it finds you, you'll have to out-jump it." % ("It'll drop warp bombs to shake you out. " if Peril.bombs_on(game) else ""))
 
 
 # Going there unseen, where the place picked is one leg away.
@@ -3349,7 +3404,7 @@ static func _crew(ui, page: Node) -> void:
 static func _board(ui, page: Node) -> void:
 	var game = ui.game
 	_text(page, "Running silent (coming in unseen)", true)
-	_text(page, "Pick a place on the Map tab. If you have a reason to arrive unseen, there's a second button under 'Set course': 'Run silent to ...', or for somewhere further off, 'Follow the route, and run silent on the last leg'. A reason might be a market that's closed to you, a smuggling job, contraband, relics for Choir's Vigil, a person you've come to capture, or the blockade. You'll be hiding all the way in, and if you're found, you lose your chance.")
+	_text(page, "Pick a place on the Map tab. If you have a reason to arrive unseen, there's a second button under 'Set course': 'Run silent to ...', or for somewhere further off, 'Follow the route, and run silent on the last leg'. If there's a blockade on the way, the ship runs silent past it by itself. A reason might be a market that's closed to you, a smuggling job, contraband, relics for Choir's Vigil, a person you've come to capture, or the blockade. You'll be hiding all the way in, and if you're found, you lose your chance.")
 	_text(page, "The case", true)
 	var accusable: Array = Verdict.accusable(game)
 	if game.day() < Verdict.first_day(game):

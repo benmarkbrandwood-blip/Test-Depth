@@ -60,6 +60,8 @@ add("voyage/depot", "loop_depot", True)
 add("voyage/depot-docked", "depot_docked", True)
 add("voyage/fold-in", "passage_fold-in", True)
 add("voyage/fold-out", "passage_fold-out", True)
+add("events/warp-bomb", "passage_warp-bomb", True)        # tools/video/warp_bombs.py
+add("events/warp-bombs", "passage_warp-bombs", True)
 add("events/scanner-room", "passage_scan", True)
 add("events/lanes-open", "passage_lanes", True)
 add("events/duel-destroyed", "passage_collapse_hunter", True)       # the foe in a duel is the hunter

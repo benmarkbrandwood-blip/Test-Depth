@@ -11,9 +11,11 @@ const Moons = preload("res://core/moons.gd")
 const After = preload("res://core/after.gd")
 const Orders = preload("res://core/orders.gd")
 const Chord = preload("res://core/chord.gd")
+const World = preload("res://core/world.gd")
 
 const JOB := Color(1.0, 0.6, 0.15)
 const DEBT := Color(0.95, 0.3, 0.3)
+const SHUT := Color(1.0, 0.4, 0.35)     # a blockaded lane or system
 const WORK := Color(0.45, 0.9, 0.55)
 const MOON := Color(0.6, 0.75, 1.0)
 const OFFER := Color(1.0, 0.95, 0.6)  # where the jobs on offer here go
@@ -267,13 +269,16 @@ func _draw() -> void:
 	for stub in stubs():      # a lane: a line off the edge of the map to the far end
 		var back_way: bool = beyond.get("stub", "") == stub.far
 		var tint := Color.WHITE if back_way else Color(0.62, 0.53, 0.88)
+		var shut: bool = World.picketed(game, stub.head, stub.far) or World.picketed(game, stub.far, stub.head)
+		if shut:
+			tint = SHUT
 		draw_dashed_line(data.spots[stub.head], stub.at, tint, 2.0, 6.0)
 		if not back_way:                  # the arrowhead goes there
 			draw_circle(stub.at, 8.0, Color.DEEP_SKY_BLUE if stub.far == chosen else tint)
 		var above: bool = stub.at.y < data.spots[stub.head].y      # the words go on the far side of the dot from the head
 		var at: Vector2 = Vector2(clampf(stub.at.x - 75.0, 4.0, 466.0), clampf(stub.at.y + (-28.0 if above else 24.0), 14.0, 396.0))
 		draw_string(font, at, ("to your ship: %s" if back_way else "lane to %s") % data.systems[data.system_of(stub.far)].name, HORIZONTAL_ALIGNMENT_CENTER, 150, 11, tint)
-		draw_string(font, at + Vector2(0, 14), "%s, %d d" % [data.ports[stub.far].name, stub.days], HORIZONTAL_ALIGNMENT_CENTER, 150, 11, tint)
+		draw_string(font, at + Vector2(0, 14), ("%s, %d d" % [data.ports[stub.far].name, stub.days]) + (": blockade" if shut else ""), HORIZONTAL_ALIGNMENT_CENTER, 150, 11, tint)
 	for pair in data.rules.sun_routes:     # between the two places, a sun the way passes
 		if not (pair[0] in here and pair[1] in here):
 			continue

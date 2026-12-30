@@ -969,6 +969,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"blockade_run":
 			var navigator: String = person(data, e.who) if e.get("who", "") != "" else "The Navigator"
 			return "%s, on the intercom: \"Captain, Haldmark's pickets are across the way to %s. I've taken us under, and we're going in silent. If a hunter finds us here, it won't want to chat.\"" % [navigator, port(data, e.to)]
+		"blockade_slipped":
+			return "%s, on the intercom: \"Captain, there are warships blockading the lane to %s. I've taken us under, and we're going through silent. If a hunter finds us here, it won't want to chat.\"" % [person(data, e.who) if e.get("who", "") != "" else "The Navigator", port(data, e.to)]
 		"blockade_started":
 			return "Signals Room, on the radio: Haldmark's warships have closed the lanes into Halden Gate and Cairn. The only way in is to run silent. The smugglers are already making plans."
 		"blockade_lifted":
@@ -1153,7 +1155,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"raider":
 			return data.scanner.texts.raider_dive
 		"patrol":
-			return data.scanner.texts.patrol_dive
+			return data.scanner.texts.blockade_dive if e.has("blockade") else data.scanner.texts.patrol_dive
 		"area_watch":
 			return (data.scanner.area.warn if e.level == 1 else data.scanner.area.warship) % data.systems[e.system].name
 		"raided":

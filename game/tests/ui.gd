@@ -1220,6 +1220,17 @@ func two_jobs_page() -> void:
 	ui.find_child("Buoy", true, false).find_child("OnMap*", true, false).pressed.emit()
 	await process_frame
 	check(ui.tab == "Map" and ui.port_pick == "tollhouse", "and its button shows the place")
+	ui.look_at("tab", "Dock")
+	await process_frame
+	var watch: int = ui.game.watch
+	ui.find_child("ClearMessage", true, false).pressed.emit()
+	await process_frame
+	check(ui.find_child("Buoy", true, false) == null and ui.find_child("ClearMessage", true, false) == null and ui.game.watch == watch and ui.message.contains("put the message away"), "a message can be cleared, and it takes no time")
+	ui.game.watch += 12 * 4
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Buoy", true, false) != null, "and twelve days on, somebody asks again")
+	ui.game.matters.erase("put_away")
 	ui.game.dossier = kept[0]
 	ui.game.watch = kept[1]
 	ui.game.chapter = kept[2]
@@ -1745,6 +1756,55 @@ func yard_pause() -> void:
 			ui.act({"type": "wait", "watches": 4})
 	game = ui.game
 	check(game.voyage.get("to", "") == "rafe" or game.port == "rafe", "with nothing to mend the route goes straight on")
+
+
+# A blockade is told in red, with a silent way past it, and a route outlives what interrupts it.
+func blockades() -> void:
+	ui.start(6)
+	ui.pictures = false
+	var game = ui.game
+	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0, "embed": 7, "embed_day": 0}
+	game.port = "bulwark"
+	game.voyage = {}
+	game.visit = game.new_visit()
+	game.cash = 5000
+	game.states = {"cairn": {"id": "blockade", "until": game.day() + 30}}
+	game.states_day = game.day()
+	ui.look_at("tab", "Map")
+	ui.look_at("port_pick", "anvil")
+	await process_frame
+	var why: Label = ui.find_child("BlockadeWhy", true, false)
+	check(why != null and why.text.contains("under blockade") and why.get_theme_color("font_color").r > 0.9, "the Map says why the lane is closed, in red")
+	var go: Button = ui.find_child("FollowRoute", true, false)
+	check(go != null and go.text == "Run silent to Kettle, on the way to Anvil", "and offers the silent run: %s" % (go.text if go != null else "no button"))
+	ui.look_at("map_lanes", true)
+	await process_frame
+	var chart = ui.find_child("Lanes", true, false)
+	check(chart != null and chart.lanes().any(func(l): return l.shut) and chart.lanes().any(func(l): return not l.shut), "the lane chart marks the lanes that are closed")
+	ui.look_at("map_lanes", false)
+	await process_frame
+	go = ui.find_child("FollowRoute", true, false)
+	if go != null:
+		go.pressed.emit()
+	check(ui.game.voyage.get("to", "") == "kettle" and ui.game.voyage.get("dark", 0) == 1 and ui.route == ["anvil"], "pressed, the ship runs silent, with the rest of the route kept")
+	var Pages = load("res://ui/pages.gd")
+	ui.game.events = [{"kind": "warp_bomb", "first": true, "hole": 1, "most": 3}]
+	ui.game.voyage.erase("patrol")
+	check(Pages._under(ui) == "events/warp-bomb", "a hunter's warp bomb is shown")
+	ui.game.voyage["patrol"] = 1
+	check(Pages._under(ui) == "events/warp-bombs", "and a warship's, several at once")
+	for n in ["warp-bomb", "warp-bombs"]:
+		check(ResourceLoader.exists("res://art/pic/events/%s.webp" % n) and not load("res://ui/clips.gd").clips_for("events/" + n).is_empty(), "%s has its picture and its clip" % n)
+	ui.game.voyage = {}
+	ui.game.dive = {}
+	ui.game.port = "kettle"
+	ui.game.events = [{"kind": "arrived", "at": "kettle"}, {"kind": "decision"}]
+	ui._continue_route()
+	check(ui.route == ["anvil"] and ui.game.voyage.is_empty(), "a decision pauses the route and doesn't lose it")
+	ui.game.events = []
+	ui.carry_on()
+	check(ui.game.voyage.get("to", "") == "anvil" and ui.game.voyage.get("dark", 0) == 0 and ui.route.is_empty(), "Carry on finishes it")
+	await process_frame
 
 
 # Job offers say when the job ends on the route being sailed or just past it; a setting, off by default on the hard setting.
@@ -2410,6 +2470,7 @@ func _run() -> void:
 	await dock_hand_over()
 	await job_hints()
 	await yard_pause()
+	await blockades()
 	await pace_screens()
 	await reel_screens()
 	await wave_reel_screens()

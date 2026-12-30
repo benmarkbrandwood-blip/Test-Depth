@@ -4,6 +4,7 @@ extends Control
 signal picked(system: String)
 
 const MapView = preload("res://ui/map_view.gd")
+const World = preload("res://core/world.gd")
 
 var data
 var game
@@ -26,7 +27,7 @@ func own_system() -> String:
 	return data.system_of(game.voyage.from if game.voyage.has("from") and data.ports.has(game.voyage.from) else game.port)
 
 
-# Each lane once: {a, b, days}.
+# Each lane once: {a, b, days, shut}; shut if a blockade is across it, one way or both.
 func lanes() -> Array:
 	var out: Array = []
 	var seen := {}
@@ -36,7 +37,7 @@ func lanes() -> Array:
 			pair.sort()
 			if not seen.has(str(pair)):
 				seen[str(pair)] = true
-				out.append({"a": pair[0], "b": pair[1], "days": lane.days})
+				out.append({"a": pair[0], "b": pair[1], "days": lane.days, "shut": World.picketed(game, p, lane.far) or World.picketed(game, lane.far, p)})
 	return out
 
 
@@ -90,7 +91,7 @@ func _draw() -> void:
 	var crop := size / fit
 	draw_texture_rect_region(back, Rect2(Vector2.ZERO, size), Rect2((back.get_size() - crop) / 2.0, crop), Color(0.6, 0.6, 0.65))
 	for lane in lanes():
-		draw_dashed_line(spot(lane.a), spot(lane.b), Color(0.55, 0.45, 0.8), 2.0, 6.0)
+		draw_dashed_line(spot(lane.a), spot(lane.b), MapView.SHUT if lane.shut else Color(0.55, 0.45, 0.8), 3.0 if lane.shut else 2.0, 6.0)
 		draw_string(font, spot(lane.a).lerp(spot(lane.b), 0.5) + Vector2(4, -3), "%d d" % lane.days, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.65, 0.7, 0.8))
 	var path := way()
 	for i in range(1, path.size()):
@@ -106,6 +107,9 @@ func _draw() -> void:
 		if picked_port != "" and data.system_of(picked_port) == id:
 			draw_arc(at, 16.0, 0.0, TAU, 32, Color.DEEP_SKY_BLUE, 2.5)
 			draw_string(font, at + Vector2(-60, 41), data.ports[picked_port].name, HORIZONTAL_ALIGNMENT_CENTER, 120, 12, Color.DEEP_SKY_BLUE)
+		if World.held(game, id):
+			draw_arc(at, 20.0, 0.0, TAU, 32, MapView.SHUT, 2.5)
+			draw_string(font, at + Vector2(-60, 55 if picked_port != "" and data.system_of(picked_port) == id else 41), "blockade", HORIZONTAL_ALIGNMENT_CENTER, 120, 13, MapView.SHUT)
 		var row := 0
 		for m in wanted.get(id, []).slice(0, 4):
 			var mark: Vector2 = at + Vector2(15, -10 + row * 14)

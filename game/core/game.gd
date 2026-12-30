@@ -9,6 +9,7 @@ const Deck = preload("deck.gd")
 const Market = preload("market.gd")
 const Chances = preload("chances.gd")
 const Diary = preload("diary.gd")
+const Comms = preload("comms.gd")
 const Money = preload("money.gd")
 const Ship = preload("ship.gd")
 const Investigate = preload("investigate.gd")
@@ -332,9 +333,9 @@ func lanes_open() -> bool:
 func can_sail(a: String, b: String, dark := false) -> bool:
 	var from: String = data.system_of(a)
 	var to: String = data.system_of(b)
-	if World.cordon(self, a, b) and not dark:
+	if World.picketed(self, a, b) and not dark:
 		return false
-	return data.linked(a, b) and (from == to or (lanes_open() and not World.blockaded(self, from) and not World.blockaded(self, to)))
+	return data.linked(a, b) and (from == to or lanes_open())
 
 
 func _moves() -> Array:
@@ -530,6 +531,12 @@ func apply(action: Dictionary) -> String:
 			events = []
 			history.append(action.duplicate(true))
 		return no
+	if action.get("type") == "clear_message":    # putting a message away takes no time either
+		var none: String = Comms.clear(self)
+		if none == "":
+			events = []
+			history.append(action.duplicate(true))
+		return none
 	if action.get("type") == "carry_on":    # the answer to the question after the wave: it takes no time, and waits for no dock
 		if not After.can_ask(self):
 			return "there's nothing to carry on from"

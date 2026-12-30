@@ -149,8 +149,9 @@ static func candidates(game) -> Array:
 			continue
 		if not game.lanes_open() and data.system_of(entry.from_port) != data.system_of(entry.to_port):
 			continue
-		if entry.type != "smuggling" and World.cordon(game, entry.from_port, entry.to_port):
-			continue          # nobody will take plain cargo through the blockade
+		var shut: bool = World.picketed(game, entry.from_port, entry.to_port)
+		if entry.get("blockade", false) != shut and (entry.type != "smuggling" or not shut):
+			continue          # nobody will send plain cargo through a blockade; the work of running one is only there while it lasts
 		if entry.get("bar", false) and not entry.id in game.heard:
 			continue
 		if entry.get("intercept", false) and not knows_drones(game):
@@ -182,7 +183,7 @@ static func _on_board(game, found: Array) -> Array:
 	if cfg.on != 1 or percent >= 100 or found.size() < 2:
 		return found
 	var roll := func(o) -> int: return Rng._fnv1a("%d:board:%s:%d" % [game.game_seed, o.id, game.day() / cfg.days]) % 100
-	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or roll.call(o) < percent)
+	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or o.get("blockade", false) or roll.call(o) < percent)
 	if kept.is_empty():
 		found.sort_custom(func(a, b): return roll.call(a) < roll.call(b))
 		return [found[0]]
@@ -244,6 +245,17 @@ static func scaled(pay: int, scale: int) -> int:
 	return (pay * scale + 50000) / 100000 * 10
 
 
+# Where work that runs this system's blockade is to be had: at the far ends of its lanes, or inside, if that is where the ship is.
+static func blockade_work(game, system: String) -> Array:
+	var data = game.data
+	var inside: bool = data.system_of(game.port) == system
+	var out := {}
+	for entry in data.jobs.values():
+		if entry.get("blockade", false) and data.system_of(entry.from_port if inside else entry.to_port) == system:
+			out[entry.from_port] = true
+	return out.keys()
+
+
 static func _closed(game, place: String) -> bool:
 	return game.standing[game.data.ports[place].faction] <= -2
 
@@ -282,7 +294,7 @@ static func dark_reason(game, to: String) -> String:
 		return "closed"
 	if not game.job.is_empty() and game.data.jobs[game.job.id].type == "smuggling" and game.data.jobs[game.job.id].to_port == to:
 		return "smuggling"
-	if World.cordon(game, game.port, to):
+	if World.picketed(game, game.port, to):
 		return "blockade"
 	if Choir.law(game, to) and Choir.carrying(game):
 		return "choir"
@@ -317,13 +329,16 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage["hunter"] = halfway
 	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
 		var reason := dark_reason(game, to)
-		if World.cordon(game, game.port, to):
+		if World.picketed(game, game.port, to):
 			var speaker := ""        # the navigator's post if filled (whoever holds it now), else the first officer aboard
 			for post in ["kovac", "rauth", "okoye", "teller", "lindqvist", "vass", "marsh"]:
 				if Losses.holder(game, post) != "":
 					speaker = Losses.holder(game, post)
 					break
-			game.events.append({"kind": "blockade_run", "to": to, "who": speaker})
+			game.events.append({"kind": "blockade_run" if World.cordon(game, game.port, to) else "blockade_slipped", "to": to, "who": speaker})
+			game.voyage["blockade"] = 1          # its warships wait a ship out (Peril.lingers)
+			if not peace and Peril.blockader(game):
+				game.voyage["patrol"] = 1
 		game.voyage["dark"] = 1 if reason != "" else 0
 		game.voyage["hunter"] = halfway
 		if reason == "":           # nothing to hide: the crew object, and a ship that hides for no reason is noticed

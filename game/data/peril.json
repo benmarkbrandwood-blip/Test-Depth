@@ -76,6 +76,9 @@
   "hole": 3,
   "first_text": true
  },
+ "blockade": {
+  "warship_percent": 35
+ },
  "linger": {
   "percent": [
    0,
