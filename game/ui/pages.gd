@@ -1606,11 +1606,23 @@ static func _notes(ui, page: Node) -> void:
 
 static func _deck(ui, page: Node) -> void:
 	var data = ui.data
-	_text(page, "Deck plan of the Siebenschlaefer. Bow to the left. Choose a room.", true)
+	_text(page, "The Siebenschlaefer, cut open. Bow to the left. Choose a room or a part.", true)
 	var deck := DeckView.new()
 	deck.name = "Deck"
 	deck.build(ui)
 	page.add_child(deck)
+	if ui.part_pick != "":
+		_part_told(ui, page)
+	else:
+		_room_told(ui, page)
+	_parts(ui, page)
+	_pods(ui, page)
+	if ui.part_pick == "":
+		_scene(page, ui.deck_pick, [], 220)     # last: what the room records matters more than its look
+
+
+static func _room_told(ui, page: Node) -> void:
+	var data = ui.data
 	var room: String = ui.deck_pick
 	_text(page, Words.room(data, room), true)
 	_text(page, data.rooms[room].holds)
@@ -1628,8 +1640,57 @@ static func _deck(ui, page: Node) -> void:
 	_button(_row(page), "Go to this room's records (Ship)", func():
 		ui.room_pick = room
 		ui.look_at("tab", "Ship"))
-	_scene(page, room, [], 220)     # last: what the room records matters more than its look
-	_pods(ui, page)
+
+
+# The parts of the ship: as built, or the better ones that were bought.
+static func _parts(ui, page: Node) -> void:
+	var game = ui.game
+	var ids: Array = DeckView.PARTS.keys()
+	_text(page, "Parts (%d of %d are better ones)" % [ids.filter(func(id): return DeckView.owned(game, id)).size(), ids.size()], true).name = "PartsHead"
+	var grid := HFlowContainer.new()
+	grid.name = "Parts"
+	page.add_child(grid)
+	for id in ids:
+		var has: bool = DeckView.owned(game, id)
+		var card := Button.new()
+		card.name = "Card_" + id
+		card.custom_minimum_size = Vector2(156, 118)
+		card.disabled = ui.part_pick == id
+		card.pressed.connect(ui.look_at.bind("part_pick", id))
+		DeckView._glass(card, DeckView._box(DeckView.OWNED if has else Color(0.3, 0.38, 0.46), 2 if has else 1, Color(0.09, 0.12, 0.16)))
+		grid.add_child(card)
+		var view := TextureRect.new()
+		view.texture = DeckView.part_art(game, id)
+		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		view.position = Vector2(8, 5)
+		view.size = Vector2(140, 72)
+		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(view)
+		for line in [[DeckView.part_name(game, id), 78, Color(0.94, 0.95, 0.97)], ["bought" if has else "as built", 96, DeckView.OWNED if has else DeckView.PLAIN]]:
+			var label := Label.new()
+			label.text = line[0]
+			label.position = Vector2(2, line[1])
+			label.size = Vector2(152, 18)
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.add_theme_font_size_override("font_size", 12)
+			label.add_theme_color_override("font_color", line[2])
+			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(label)
+			label.size = Vector2(152, 18)          # again: the first time it was measured in the larger letters
+
+
+# The part picked: what it does, or what could be bought in its place and where.
+static func _part_told(ui, page: Node) -> void:
+	var game = ui.game
+	var pick: String = ui.part_pick
+	var part: Dictionary = ui.data.rules.upgrades[pick]
+	_text(page, DeckView.part_name(game, pick), true)
+	if DeckView.owned(game, pick):
+		_text(page, "%s It's yours, and it's fitted." % part.text).name = "PartText"
+	else:
+		var yards: Array = ui.data.ports.keys().filter(func(p): return pick in Yards.parts(ui.data, p)).map(func(p): return Words.port(ui.data, p))
+		_text(page, "This is as the ship was built. A yard can fit something better: %s, for %d cr. %s You can have it done at %s." % [part.name.to_lower(), part.cost, part.text, Places.listed(yards).replace(" and ", " or ")]).name = "PartText"
 
 
 # The bays, and what is fitted in them.
@@ -3461,7 +3522,7 @@ static func _help(ui, page: Node) -> void:
 	_text(page, "Meanwhile, the ship has to earn its keep. Take jobs (Dock), trade goods (Market), and borrow if you have to (Money). If a job is more than three days late, you lose it, and people think less of you. Loan sharks only take payment in certain places (Money, Map), and they come looking for you if you're late. You can pay the bank from anywhere, but if you're late it takes the ship. The crew need paying too, and a night on the town will cheer them up.")
 	_text(page, "Sometimes a hunter will come looking for you. Go to the Helm and give orders until it's gone. If you listen first, you'll know when to hold still. You can still read all the other pages.")
 	_text(page, "While you're under, all you have is the EAR (Emission Array Receiver) in the Signals Room. Near a sun, it can't hear anything. An active search still works, but the hunters can hear it. Active searches%s make the hunters more interested in you, and sooner or later one will come." % (" and intercept jobs" if Jobs.knows_drones(ui.game) else ""))
-	_text(page, "The Ship map shows each room and what it records. You can eat in the Mess there, or sleep in your cabin. Notes is for your own notes. On the Console you can talk to the ship. It'll answer, and nothing you say there changes anything.")
+	_text(page, "The Ship map shows each room and what it records, the pods in the bays, and which parts are better ones you have bought. You can eat in the Mess there, or sleep in your cabin. Notes is for your own notes. On the Console you can talk to the ship. It'll answer, and nothing you say there changes anything.")
 	_text(page, "You can do everything with the buttons. If you'd rather, type an order in the box at the bottom of the screen, then press Enter or the button it offers.")
 
 

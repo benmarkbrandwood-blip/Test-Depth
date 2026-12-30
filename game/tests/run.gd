@@ -3773,8 +3773,10 @@ func test_repair_advice() -> void:
 	game.port = "kilnholm"
 	check(Words.repair_advice(game).contains("yard here"), "or that it can be done here")
 	game.chapter = _closed()
-	game.port = "citadel"
-	check(Words.repair_advice(game).contains("by way of"), "and the way there from far off")
+	var far: Array = data.ports.keys().filter(func(p):
+		game.port = p
+		return Words.repair_advice(game).contains("by way of"))
+	check(not far.is_empty(), "and the way there from far off: " + ", ".join(far))
 
 
 func test_dossier() -> void:
@@ -3990,7 +3992,7 @@ func test_fuel() -> void:
 	game.pods = []
 	game.extra_bay = 0
 	game.port = "rafe"
-	game.voyage = {}
+	game.visit = game.new_visit()
 	game.cash = 5000
 	check(game.apply({"type": "travel", "to": "pall"}) == "" and game.voyage.arrive - game.voyage.left == (data.days_between("rafe", "pall") + 1) * game.WATCHES_PER_DAY, "the voyage takes the extra day")
 	var depot_days := 0

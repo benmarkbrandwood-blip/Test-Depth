@@ -474,7 +474,7 @@
    "name": "Sealed water recycler",
    "fault": "recycler",
    "cost": 900,
-   "text": "A recycler with a sealed core and hardened pumps. It does not fail, and the yard fits it in a day."
+   "text": "A recycler with a sealed core and hardened pumps. It doesn't fail."
   },
   "hardened_array": {
    "name": "Hardened sensor array",

@@ -250,14 +250,17 @@ func screens() -> void:
 			await process_frame
 			await process_frame
 			var button := ui.find_child("Room_" + room, true, false) as Button
-			check(button != null and button.size.x > 100 and ("door sensor" in button.text) == (room in ui.data.spy_case.door_sensor_rooms)
-				and ("logs who" in button.text) == (room in ui.data.spy_case.logged_rooms), "on the plan: " + room)
+			var marks := ui.find_child("Marks_" + room, true, false) as Label
+			var said_marks: String = marks.text if marks != null else ""
+			check(button != null and button.size.x > 100 and (said_marks == "door sensor") == (room in ui.data.spy_case.door_sensor_rooms)
+				and (said_marks == "logs who") == (room in ui.data.spy_case.logged_rooms), "on the plan: " + room)
 			check(_on_screen(ui, ui.data.rooms[room].holds) and _visible_text(ui, []).is_empty(), "what is in it: " + room)
 			check(_on_screen(ui, "Ship records from here") == ui.data.spy_case.ship_records.values().any(func(r): return r.room == room), "its records: " + room)
 			_labels(ui.find_child("Page", true, false), said)
 			scan(ui)
 		plans.append(said)
 	check(spies.size() > 2 and plans.all(func(p): return p == plans[0]), "the plan gives nothing away")
+	await ship_parts()
 
 	ui.start(6)                                      # notes: kept by game number, outside the game
 	DirAccess.remove_absolute(ui.notes_path())
@@ -1030,6 +1033,40 @@ func boarding() -> void:
 			return
 		choices[1].pressed.emit()
 	check(ui.game.deciding.is_empty() and ui.message.contains("back aboard"), "and back: " + ui.message)
+
+
+# The Ship map shows what was bought: the parts, as built or better, and the bays.
+func ship_parts() -> void:
+	var View = load("res://ui/deck_view.gd")
+	check(View.PARTS.keys().all(func(id): return ui.data.rules.upgrades.has(id)) and ui.data.rules.upgrades.keys().all(func(id): return View.PARTS.has(id)), "every part that can be bought is on the ship")
+	for id in View.PARTS:
+		check(View.art(View.PARTS[id][0] + "-old") != null and View.art(View.PARTS[id][0] + "-new") != null, "drawn as built and as bought: " + id)
+	ui.start(6)
+	ui.game.chapter = {"closed": 1, "day": 1}
+	ui.look_at("tab", "Ship map")
+	check(_on_screen(ui, "Parts (0 of 10 are better ones)") and _on_screen(ui, "Bay 1: empty") and _on_screen(ui, "Bay 2: not opened"), "a ship as it was built")
+	ui.find_child("Part_lean_drive", true, false).pressed.emit()
+	check(_on_screen(ui, "for 1200 cr") and _on_screen(ui, "Tinker") and not _on_screen(ui, "Ship records from here"), "a part says what could replace it, and where")
+	ui.game.port = "kilnholm"
+	ui.game.visit = ui.game.new_visit()
+	ui.game.cash = 9000
+	var plain: Texture2D = ui.find_child("Part_lean_drive", true, false).texture_normal
+	ui.act({"type": "upgrade", "part": "lean_drive"})
+	ui.act({"type": "fit", "pod": "cargo"})
+	ui.look_at("tab", "Ship map")
+	check(ui.find_child("Part_lean_drive", true, false).texture_normal != plain and _on_screen(ui, "Parts (1 of 10 are better ones)") and _on_screen(ui, "It's yours, and it's fitted."), "a part that was bought looks different and says so")
+	check(_on_screen(ui, "being fitted") and not _on_screen(ui, "Bay 1: empty"), "a pod the yard is still fitting")
+	ui.find_child("Card_padded_vests", true, false).pressed.emit()
+	check(_on_screen(ui, "Crew's jackets") and _on_screen(ui, "You can have it done at"), "the cards can be picked too")
+	await process_frame
+	await process_frame
+	var deck: Control = ui.find_child("Deck", true, false)
+	check(_visible_text(ui, []).is_empty() and deck.size.x < 830, "all readable")
+	for id in View.PARTS:
+		var box: Rect2 = View.PARTS[id][2]
+		check(Rect2(Vector2.ZERO, View.SIZE).encloses(box) and View.PLACES.values().all(func(r): return not r.intersects(box) or box.position.y >= r.position.y + 36), id + " covers no room's name")
+	ui.find_child("Room_mess", true, false).pressed.emit()
+	check(ui.part_pick == "" and _on_screen(ui, ui.data.rooms.mess.holds), "and back to a room")
 
 
 # Film clips over pictures (plan-g43): which clip comes next, the Videos setting, and that every clip belongs to a picture the game has.

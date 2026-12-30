@@ -19,6 +19,8 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
+**Built 2026-12-30 (G77, `docs/plan-g77-the-ship-cut-open.md`):** the Ship map is the ship cut open, with rooms, bays and parts as built or bought (`game/ui/deck_view.gd`, `tools/pictures/deck_plan.py`).
+
 **Built 2026-12-30 (G76, `docs/plan-g76-yards.md`):** a place stays open while its yard works on the ship (`visit.yard`); two full yards (Kilnholm, Hulk) and five small ones (`game/core/yards.gd`); four new parts; yard pictures and clips.
 
 **Built 2026-12-30 (G75, `docs/plan-g75-the-ship-knows-the-plan.md`):** the ship's console answers "what next", "the plan" and "explain the job" in code; the words for work in hand are shared in `game/ui/plot.gd`.

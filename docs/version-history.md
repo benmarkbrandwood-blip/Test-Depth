@@ -24,6 +24,7 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - Chapter 4 lists what to do in five steps, with what is done and where the next one is.
 - While a yard works on the ship the place stays open: the market, the bar, the jobs, the Map and Money all work, and only leaving waits. The Shipyard shows a picture and a clip of the work, a different one for each pod (G76, `docs/plan-g76-yards.md`). A ship held at a dock for another reason is told so on every page; none says it is still travelling. An older save held in a yard opens the place too; a save made while a yard is at work should not be opened in an older version.
 - A second full shipyard, at Hulk in the Scatter, does everything Kilnholm does. Bulwark, Slipway, Kettle, Tinker and Crossing have small yards: repairs, and a few pods and parts each. The Map says what each yard can do (G76).
+- The Ship map is a picture of the ship cut open, with the rooms, the pods in the bays, and the parts, as built or bought (G77, `docs/plan-g77-the-ship-cut-open.md`).
 - Four new parts: a lean drive (a fifth less reactant), harmonic dampers, sprung radiator fins and proper bunks (G76).
 - The ship's console knows what to do next, the plan and the job in hand, with or without the language model; hints name only what is still missing.
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.

@@ -49,6 +49,7 @@ var route: Array = []          # the stops still to sail, after the leg in hand 
 var _routing := false
 var room_pick := "control"
 var deck_pick := "control"    # the room shown on the deck plan
+var part_pick := ""            # and the part
 var jottings := ""            # the player's own notes: kept by game number, never part of the game
 var person_pick := "rauth"
 var watch_pick := -1          # -1: the latest
