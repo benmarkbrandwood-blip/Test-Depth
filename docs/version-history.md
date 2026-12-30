@@ -18,6 +18,7 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).
 - Finished story work leaves the Jobs page and the maps. Command's file is then kept in the Officers' Mess, and once a leader's file holds there is no more gossip about them and nothing more to tell Brandt (G70).
 - A diary page finished by the player can be read at once, and is never lost. Saving no longer clears the text on the right.
+- What is wrong aboard is on the Ship page, which opens when the ship drops out of warp; the crew can patch faults on a journey (G73, `docs/plan-g73-trouble-on-the-ship-page.md`).
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 

@@ -850,6 +850,8 @@ static func badge(ui, name: String) -> bool:
 			return ui.comms.size() > ui.comms_read
 		"Crew":
 			return not Matters.open_of(game).is_empty()
+		"Ship":
+			return Chances.open(game) or not Faults.broken_ids(game).is_empty()
 		"Officers' Mess":
 			return case_ready(game)
 		"Diary":
@@ -992,6 +994,7 @@ static func _port(ui, page: Node) -> void:
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": game.voyage.arrive - game.watch})
 		_faults(ui, page)
 		return
+	_ship_note(ui, page)
 	if _sensors(ui, page):
 		return
 	if _busy(ui, page):
@@ -1095,7 +1098,11 @@ static func _faults(ui, page: Node) -> void:
 		_text(page, "%s: %s" % [record.name, "BROKEN" if state.broken else "patched, and it won't last"], true)
 		if state.broken:
 			_text(page, record.text.sign)
-			_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
+			if game.legal_actions().has({"type": "patch", "fault": id}):
+				_chip(ui, _row(page), Words.action(game, {"type": "patch", "fault": id}), {"type": "patch", "fault": id})
+			else:
+				_text(page, "Your crew can patch it once you've dealt with what's in front of you.").name = "PatchLater"
+
 
 # At an abandoned station: claim it, then use it as a store. It is not a port: no market and no jobs.
 static func _station(ui, page: Node) -> void:
@@ -1176,13 +1183,13 @@ static func _shipyard(ui, page: Node) -> void:
 
 
 # What the ship carries and what ails it: pods, faults, any sign of one coming, and the goods in a store.
-static func _ship_state(ui, page: Node) -> void:
+static func _ship_state(ui, page: Node, faults := true) -> void:
 	var game = ui.game
 	var data = ui.data
 	var lines: Array = []
 	if not game.pods.is_empty():
 		lines.append("Fitted: %s. Bays %d of %d. Hold %d crates." % [", ".join(game.pods.map(func(id): return data.pods[id].name + (" (Command's)" if id in game.loaned else ""))), Pods.bays_used(game), Pods.bays(game), Market.hold(game)])
-	for id in Faults.active_ids(game):
+	for id in Faults.active_ids(game) if faults else []:
 		lines.append("%s: %s" % [data.faults[id].name, data.faults[id].text.sign if game.faults[id].broken else "patched, and it won't last."])
 	if game.director.omen != "":
 		lines.append("Engineer's note: %s" % data.faults[game.director.omen].text.omen)
@@ -1296,6 +1303,23 @@ static func _work_here(ui, page: Node) -> void:
 		_map_job(ui, page, offer, targets)
 
 
+static func _stopped_picture(ui, page: Node) -> void:
+	var stopped := HBoxContainer.new()
+	page.add_child(stopped)
+	_picture(stopped, "events/lane-adrift", 220)
+	if Chances.now(ui.game).picture != "events/lane-adrift":
+		_picture(stopped, Chances.now(ui.game).picture, 220)
+
+
+# On a journey the Dock page only points to what is wrong aboard: it is dealt with on the Ship page.
+static func _ship_note(ui, page: Node) -> void:
+	var broken: Array = Faults.broken_ids(ui.game)
+	if broken.is_empty() or ui.game.voyage.is_empty() or ui.game.kept_in_port():
+		return
+	_alert(page, "Something's broken aboard: %s. You can see to it on the Ship page while you're travelling." % ", ".join(broken.map(func(id): return ui.data.faults[id].name))).name = "ShipNote"
+	_button(_row(page), "Go to the Ship page", ui.look_at.bind("tab", "Ship")).name = "ToShip"
+
+
 # Where the ship is, as seen from outside.
 static func _dock_picture(ui, page: Node) -> void:
 	var game = ui.game
@@ -1308,11 +1332,7 @@ static func _dock_picture(ui, page: Node) -> void:
 	elif adrift(game):
 		_picture(page, "ship-at/wreck")
 	elif Chances.open(game):
-		var stopped := HBoxContainer.new()
-		page.add_child(stopped)
-		_picture(stopped, "events/lane-adrift", 220)
-		if Chances.now(game).picture != "events/lane-adrift":
-			_picture(stopped, Chances.now(game).picture, 220)
+		_stopped_picture(ui, page)
 	elif not game.dive.is_empty():
 		_picture(page, _under(ui))
 	elif Fuel.at_depot(game):
@@ -3206,11 +3226,12 @@ static func _ship(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
 	_text(page, "The Siebenschlaefer", true)
-	_ship_state(ui, page)
-	if not Faults.active_ids(game).is_empty():
-		_text(page, "Repairs: your crew can patch things from the Dock page (scroll down, under the jobs).")
-		_text(page, Words.repair_advice(game))
-		_button(_row(page), "Go to the Dock page", ui.look_at.bind("tab", "Dock")).name = "ToRepairs"
+	if Chances.open(game):       # what has stopped the ship on its way, here as well as on the Dock page
+		_stopped_picture(ui, page)
+		_snag(ui, page)
+	_faults(ui, page)
+	_journey(ui, page)
+	_ship_state(ui, page, false)
 	var row := _row(page)
 	for room in data.rooms:
 		_pick(ui, row, Words.room(data, room), "room_pick", room)

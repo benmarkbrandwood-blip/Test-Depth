@@ -1574,6 +1574,27 @@ func luck_screens() -> void:
 			await process_frame          # the page has to settle before it can be measured
 		check(not _on_screen(ui, "Wait one watch") and not _on_screen(ui, "Continue the journey"), s.id + ": no button to wait until it is answered")
 		check(_visible_text(ui, []).is_empty(), s.id + ": nothing is cut off: %s" % [_visible_text(ui, [])])
+		ui.look_at("tab", "Ship")
+		for n in 3:
+			await process_frame
+		check(_on_screen(ui, s.title.to_upper()) and find_chip({"type": "snag", "how": "mend"}) != null and find_chip({"type": "snag", "how": "push"}) != null, s.id + ": and the Ship page has it as well")
+		check(_visible_text(ui, []).is_empty(), s.id + ": nothing is cut off there: %s" % [_visible_text(ui, [])])
+	ui.start(6)
+	ui.game.port = "haven"
+	ui.game.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	ui.game.apply({"type": "travel", "to": "kilnholm"})
+	ui.game.voyage.erase("hunter")
+	ui.look_at("tab", "Dock")
+	await process_frame
+	check(ui.find_child("ShipNote", true, false) != null and ui.find_child("TabShip", true, false).text == "Ship *", "on a journey the Dock page points to the Ship page, which has a star")
+	ui.find_child("ToShip", true, false).pressed.emit()
+	await process_frame
+	check(ui.tab == "Ship" and find_chip({"type": "patch", "fault": "recycler"}) != null and _on_screen(ui, "Continue the journey"), "where it can be patched on the way")
+	ui.act({"type": "patch", "fault": "recycler"})
+	check(ui.game.faults.recycler.broken == 0 or ui.game.events.any(func(e): return e.kind == "fault_patch_failed"), "and the crew see to it")
+	ui.game.voyage["snag"] = ui.game.watch + 1
+	ui.act({"type": "wait", "watches": 1})
+	check(ui.tab == "Ship" and ui.game.matters.has("snag"), "when the ship stops, the Ship page opens")
 	ui.start(6)
 	var game = ui.game
 	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}

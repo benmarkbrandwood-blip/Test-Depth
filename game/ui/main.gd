@@ -419,6 +419,8 @@ func act(action: Dictionary) -> void:
 		message = "\n\n".join(lines) if not lines.is_empty() else "Done."
 		if game.thought != "":
 			message += "\n\nYOUR DIARY\n" + game.thought
+		if game.events.any(func(e): return e.kind == "snag"):      # the ship has stopped on its way: the page that says why
+			tab = "Ship"
 		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
 			tab = "Dock"
 		if game.events.any(func(e): return e.kind in ["hunter", "patrol", "raider", "hired_hunter", "deep", "duel", "hunt", "shadowing", "after_under", "after_work_under", "after_work_shadow"]):

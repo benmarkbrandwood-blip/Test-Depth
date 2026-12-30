@@ -47,7 +47,7 @@
     "To get to a place in another system, you travel by lane. Press Zoom out: all lanes to see every system, and click one to open its map. Where the ship is brings you back. Back to the system map closes the lane chart.",
     "If it's a long way, you may have to do it in several trips. The route shows you each stop. The ship will wait at a stop if something needs you, such as a yard that can mend a fault. Press Carry on to continue.",
     "While you're travelling, you can wait on the Dock page. If you have a reason to arrive unseen, such as a market that's closed to you, or goods that an inspector would take, there'll be another button on the Map: Run silent to that place.",
-    "Things go wrong on long trips. The ship may drop out of warp with a burst line or a dead drive, or because somebody is calling for help. You'll be asked what to do. Doing the job properly always takes time, and it might make a contract late. Taking a risk can save that time, or cost you more of it. A ship with nothing broken aboard stops less often. Now and then something goes right instead."
+    "Things go wrong on long trips. The ship may drop out of warp with a burst line or a dead drive, or because somebody is calling for help. You'll be asked what to do, on the Ship tab. Anything broken aboard is listed there too, and your crew can patch it while you're travelling. Doing the job properly always takes time, and it might make a contract late. Taking a risk can save that time, or cost you more of it. A ship with nothing broken aboard stops less often. Now and then something goes right instead."
    ],
    "picture": "map",
    "caption": "The Map with a place chosen: Set course, and the jobs from here that go there."

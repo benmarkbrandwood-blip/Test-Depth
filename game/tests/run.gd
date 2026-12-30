@@ -725,6 +725,9 @@ func test_voyage() -> void:
 	check(game.apply({"type": "travel", "to": "sanctum"}) == "" and game.port == "haven", "departed, not arrived")
 	check(moves(game).filter(func(m): return not m.type in ["scan", "check_room", "calm_word"]) == [{"type": "wait", "watches": 1}], "only waiting (and scanning) while under way, apart from looking into things")
 	check(game.apply({"type": "travel", "to": "rafe"}) != "" and game.apply({"type": "accept", "job": "j02"}) != "", "nothing else under way")
+	var mending = Save.from_text(Save.to_text(game), data).game
+	mending.faults.recycler = {"broken": 1, "patched": 0, "in": 0}
+	check(mending.legal_actions().has({"type": "patch", "fault": "recycler"}) and mending.apply({"type": "patch", "fault": "recycler"}) == "" and not mending.voyage.is_empty(), "but the crew can patch what's broken on the way")
 	var total: int = data.days_between("haven", "sanctum") * 4
 	check(game.apply({"type": "wait", "watches": total + 1}) != "", "cannot wait past the arrival")
 	var arrivals := 0
