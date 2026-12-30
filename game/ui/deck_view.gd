@@ -19,6 +19,7 @@ const PARTS := {
 	"lean_drive": ["engine", "Engines", Rect2(980, 194, 84, 34)], "steady_drive": ["harmonics", "Warp engine mounts", Rect2(880, 260, 80, 38)],
 	"deep_scanner": ["scanner", "Long-range scanner", Rect2(604, 164, 62, 42)], "steady_dispenser": ["dispenser", "Ration dispenser", Rect2(768, 162, 46, 45)],
 	"sealed_recycler": ["recycler", "Water recycler", Rect2(786, 256, 56, 44)], "proper_bunks": ["bunk", "Bunks", Rect2(518, 256, 66, 44)],
+	"signals_jammer": ["jammer", "Radio set", Rect2(530, 164, 62, 42)],
 	"strong_hatches": ["hatch", "Hatches", Rect2(184, 180, 36, 56)], "padded_vests": ["vest", "Crew's jackets", Rect2(236, 256, 40, 44)]}
 const OWNED := Color(1.0, 0.78, 0.3)
 const PLAIN := Color(0.62, 0.72, 0.84)

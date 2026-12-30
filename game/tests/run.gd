@@ -203,6 +203,8 @@ func _init() -> void:
 		test_botany()
 		test_notoriety()
 		test_dark_arrival()
+		test_back_under()
+		test_again()
 		test_thrown()
 		test_duel()
 		test_hunt()
@@ -1565,8 +1567,61 @@ func _surfaced(seed_number: int):
 	return game
 
 
+# Going back to a save is a new try: the bombs fall on other turns. A game that was never loaded is as it was.
+func test_again() -> void:
+	var Peril = load("res://core/peril.gd")
+	var text := ""
+	var game = fresh(1)
+	game.chapter = _closed()
+	game.cash = 5000
+	game.standing[data.ports.greenreach.faction] = -2
+	game.apply({"type": "travel", "to": "greenreach", "dark": true})
+	text = Save.to_text(game)
+	Peril.forced_stage = 4
+	var seen := {}
+	for n in 13:
+		var g = Save.from_text(text, data).game
+		if n > 0:
+			check(g.apply({"type": "again", "n": n}) == "" and g.watch == game.watch and g.history[-1].type == "again", "it takes no time, and is kept for a replay")
+		var fell := []
+		for again in 2:                         # the same number gives the same bombs, so a fault report replays
+			var h = Save.from_text(Save.to_text(g), data).game
+			while h.dive.is_empty():
+				h.apply({"type": "wait", "watches": 1})
+			var turns := []
+			while not h.dive.is_empty():
+				var turn: int = h.dive.turn
+				h.apply({"type": "order", "order": "quiet"})
+				if h.events.any(func(e): return e.kind == "warp_bomb"):
+					turns.append(turn)
+			fell.append(turns)
+		check(fell[0] == fell[1], "one number, one set of bombs")
+		seen[str(fell[0])] = true
+	Peril.forced_stage = -1
+	check(seen.size() > 5, "each try is a different one: %d of 13" % seen.size())
+	check(game.apply({"type": "again"}) != "" and game.apply({"type": "again", "n": 0}) != "", "it needs a number")
+
+
 func test_back_under() -> void:
 	var under := {"type": "go_under"}
+	var warned = fresh(1)
+	warned.cash = 5000
+	warned.standing[data.ports.greenreach.faction] = -2
+	check(Words.stay_under(warned) == "", "no warning in port")
+	warned.apply({"type": "travel", "to": "greenreach", "dark": true})
+	while warned.dive.is_empty():
+		warned.apply({"type": "wait", "watches": 1})
+	var said: String = Words.stay_under(warned)
+	check(said.begins_with(Words.person(data, "kovac")) and said.contains("Stay under") and said.contains("Greenreach"), "a hunter overhead: the navigator says to stay under: %s" % said)
+	check(said.contains("jammer would stop that"), "and says what would help")
+	warned.matters["upgrades"] = ["signals_jammer"]
+	check(Words.stay_under(warned).contains("jammer will keep"), "or that it's aboard")
+	warned.matters.erase("upgrades")
+	warned.held = {"person": "kovac"}
+	check(not Words.stay_under(warned).begins_with(Words.person(data, "kovac")), "somebody else, if the navigator is under guard")
+	warned.held = {}
+	warned.voyage.erase("dark")
+	check(Words.stay_under(warned) == "", "nothing to lose on an open run, so no warning")
 	var game = _surfaced(1)
 	check(not game.voyage.has("dark") and not game.legal_actions().has(under) and game.apply(under) != "", "not while the hunt is on")
 	game.apply({"type": "break_off"})
@@ -1597,6 +1652,18 @@ func test_back_under() -> void:
 		wait_out(g)
 		unseen += 1 if g.port == "greenreach" and g.visit.get("black", 0) == 1 else 0
 	check(again > 8 and again < 35 and unseen == 60 - again, "one in three meets another hunter, the rest come in unseen: %d, %d" % [again, unseen])
+	for n in 30:
+		var g = _surfaced(n + 1)
+		g.matters["upgrades"] = ["signals_jammer"]
+		g.apply({"type": "break_off"})
+		if g.apply(under) == "":
+			check(not g.voyage.has("hunter"), "with a jammer, no other hunter comes")
+	var kitted = _surfaced(1)
+	kitted.apply({"type": "break_off"})
+	kitted.voyage = {}
+	kitted.port = "kilnholm"
+	kitted.visit = kitted.new_visit()
+	check(kitted.apply({"type": "upgrade", "part": "signals_jammer"}) == "" and Jobs.jammed(kitted), "a full yard fits one")
 	var beaten = _surfaced(3)
 	beaten.hunt = {}
 	Duel.lose(beaten)
@@ -4342,6 +4409,76 @@ func test_bombs() -> void:
 	g2.faults.recycler = {"broken": 0, "patched": 0, "in": 0}
 	g2.morale = 4
 	check(Peril.hole_most(g2) == 3, "a sound one takes three")
+	g2.voyage = {"to": "greenreach", "from": "haven", "arrive": g2.watch + 8, "dark": 1}
+	check(not Jobs.must_hide(g2) and Peril.hole_most(g2) == 3, "and no more on a silent run that nobody asked for")
+	g2.voyage["blockade"] = 1
+	check(Jobs.must_hide(g2) and Peril.hole_most(g2) == 4, "but four where hiding is the only way in, if the crew are in good heart")
+	g2.morale = 3
+	check(Peril.hole_most(g2) == 3, "and three when they're only getting by")
+	g2.voyage = {}
+	var far = fresh(7)
+	far.chapter = _closed()
+	far.waking = {"done": 1}
+	far.voyage = {"to": "rafe", "from": "haven", "arrive": far.watch + 8, "left": far.watch}
+	far.dive = {"turn": 1, "search": 0, "heat": 0, "offset": 0, "known": 1}
+	for step in [["drift", 1], ["drift", 2]]:
+		far.dive.heat = 0
+		far.apply({"type": "order", "order": step[0]})
+		check(far.dive.get("away", 0) == step[1], "a drift between sweeps takes the ship further off: %s" % step[1])
+	check(Dive.sweeping(far), "then the sweep")
+	far.chapter = {}              # the made-up chapter isn't one a save would take
+	far.waking = {}
+	var near = Save.from_text(Save.to_text(far), data).game
+	check(near != null and near.dive.away == 2, "the distance is saved")
+	for g in [far, near]:
+		g.chapter = _closed()
+		g.waking = {"done": 1}
+	far.apply({"type": "order", "order": "quiet"})
+	check(far.dive.get("away", 0) == 2, "a quiet ship keeps its distance through a sweep")
+	near.apply({"type": "order", "order": "vent"})
+	check(near.dive.get("away", 0) == -1 and Peril.bomb_percent(near) > Peril.bomb_percent(far), "a loud one is found again, and the hunter is closer than ever")
+	for mended in [false, true]:
+		var loud = fresh(9)
+		loud.chapter = _closed()
+		loud.waking = {"done": 1}
+		loud.voyage = {"to": "rafe", "from": "haven", "arrive": loud.watch + 8, "left": loud.watch}
+		loud.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 1, "away": 2}
+		load("res://core/troubles.gd").start(loud, "leak")
+		loud.apply({"type": "order", "order": "send", "post": "okoye"} if mended else {"type": "order", "order": "quiet"})
+		check(loud.dive.get("away", 0) == (2 if mended else 1), "noise aboard during a sweep brings the hunter closer, unless it's mended: %s" % mended)
+	var found := [0, 0]
+	for away in [0, 3]:
+		for n in 400:
+			var g = fresh(300 + n)
+			g.chapter = _closed()
+			g.waking = {"done": 1}
+			g.moons = {"met": ["a"]}
+			g.passenger = {"done": 1}
+			g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 8}
+			g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0, "away": away}
+			Peril.bomb(g)
+			found[1 if away > 0 else 0] += 1 if g.dive.has("hole") else 0
+	check(found[1] * 100 < found[0] * 60 and found[1] > 0, "far off, fewer bombs find it: %s" % [found])
+	var falls := func(career, long):
+		var hit := 0
+		for n in 400:
+			var g = fresh(300 + n)
+			g.chapter = _closed()
+			g.waking = {"done": 1}
+			g.passenger = {"done": 1}
+			g.moons = {"met": ["a"]}
+			if career != "":
+				g.career = {"id": career}
+			g.voyage = {"to": "haven", "from": "rafe", "arrive": g.watch + 8}
+			g.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+			if long:
+				g.dive["turns"] = 18
+			Peril.bomb(g)
+			hit += 1 if g.dive.has("hole") else 0
+		return hit / 4
+	var plain: int = falls.call("", false)
+	check(absi(plain - data.peril.bombs.percent[3] * data.peril.bombs.other_percent.normal / 100) <= 6 and absi(falls.call("pirate", false) - plain) <= 1, "bombs fall as often as the table says, whatever the career: %d" % plain)
+	check(falls.call("", true) < plain, "and less often each turn when the hunter waits")
 	g2.moons = {"met": ["hollow", "mirror", "hearth", "ledger", "warden"]}
 	check(Peril.hole_most(g2) == 3 + data.chord.hole_more, "and with Warden's leave, many more")
 	var spared := 0

@@ -67,13 +67,22 @@
  "bombs": {
   "percent": [
    0,
-   8,
-   16,
+   14,
+   20,
    28,
    45,
    70
   ],
   "hole": 3,
+  "sound_morale": 4,
+  "sound_more": 1,
+  "long_percent": 60,
+  "away_most": 3,
+  "away_less": 25,
+  "close_most": 2,
+  "close_more": 30,
+  "must_percent": {"easy": 105, "normal": 155, "hard": 180},
+  "other_percent": {"easy": 145, "normal": 190, "hard": 205},
   "first_text": true
  },
  "blockade": {
@@ -126,6 +135,7 @@
  },
  "troubles": {
   "start_percent": 60,
+  "noisy": ["electrical", "leak", "harmonics", "fight"],
   "fight_percent": 30,
   "fight_morale": 1,
   "other_percent": 50,

@@ -309,6 +309,23 @@ static func dark_reason(game, to: String) -> String:
 	return ""
 
 
+# A silent run there is no other way to do: through a blockade, to take somebody, to watch from hiding, or past the Choir with a relic.
+static func must_hide(game) -> bool:
+	var v: Dictionary = game.voyage
+	if v.get("dark", 0) != 1 or not v.has("to"):
+		return false
+	return v.has("blockade") or World.picketed(game, game.port, v.to) or Passenger.waiting_at(game, v.to) != "" or After.watching(game, v.to) or Choir.law(game, v.to) and Choir.carrying(game)
+
+
+# Who speaks for the helm: whoever holds the navigator's post now, else the first officer aboard. Nobody under guard.
+static func navigator(game) -> String:
+	for post in ["kovac", "rauth", "okoye", "teller", "lindqvist", "vass", "marsh"]:
+		var who: String = Losses.holder(game, post)
+		if who != "" and who != game.held.get("person", ""):
+			return who
+	return ""
+
+
 static func travel(game, to: Variant, dark := false) -> String:
 	var data = game.data
 	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to, dark):
@@ -332,11 +349,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 	if dark:                       # the dark approach is a dive; a hunter due on this run is the same one
 		var reason := dark_reason(game, to)
 		if World.picketed(game, game.port, to):
-			var speaker := ""        # the navigator's post if filled (whoever holds it now), else the first officer aboard
-			for post in ["kovac", "rauth", "okoye", "teller", "lindqvist", "vass", "marsh"]:
-				if Losses.holder(game, post) != "":
-					speaker = Losses.holder(game, post)
-					break
+			var speaker: String = navigator(game)
 			game.events.append({"kind": "blockade_run" if World.cordon(game, game.port, to) else "blockade_slipped", "to": to, "who": speaker})
 			game.voyage["blockade"] = 1          # its warships wait a ship out (Peril.lingers)
 			if not peace and Peril.blockader(game):
@@ -386,6 +399,11 @@ static func can_go_under(game) -> bool:
 		and not ["hunter", "deep", "board"].any(func(k): return v.has(k)) and can_run_dark(game, v.to) and dark_reason(game, v.to) != ""
 
 
+# With a signals jammer, a hunter can't call another.
+static func jammed(game) -> bool:
+	return "signals_jammer" in game.matters.get("upgrades", [])
+
+
 static func go_under_cost(game) -> int:
 	return game.data.rules.go_under.watches * _day_cost(game, game.port) / game.WATCHES_PER_DAY
 
@@ -404,7 +422,7 @@ static func go_under(game) -> String:
 			v.erase(k)
 	v["dark"] = 1
 	v.arrive += rules.watches
-	if game.rng.between("events", 1, 6) <= rules.another_in_6:
+	if not jammed(game) and game.rng.between("events", 1, 6) <= rules.another_in_6:
 		v["hunter"] = game.watch + (v.arrive - game.watch + 1) / 2
 	game.events.append({"kind": "back_under", "to": v.to})
 	return ""

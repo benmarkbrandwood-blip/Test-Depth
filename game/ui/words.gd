@@ -19,6 +19,7 @@ const Faults = preload("res://core/faults.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
 const Jobs = preload("res://core/jobs.gd")
+const Hunt = preload("res://core/hunt.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Scanner = preload("res://core/scanner.gd")
 const Expedition = preload("res://core/expedition.gd")
@@ -63,6 +64,29 @@ static func crew(data, id: String) -> String:
 
 static func fighter(data, id: String) -> String:
 	return "one of theirs (%s)" % id.trim_prefix("foe") if id.begins_with("foe") else person(data, id)
+
+
+# A hunter overhead on a silent run: one of the crew says what coming up would cost, before the Captain chooses.
+static func stay_under(game) -> String:
+	if game.voyage.get("dark", 0) != 1 or not Hunt.offered(game):
+		return ""
+	var who: String = Jobs.navigator(game)
+	var place: String = port(game.data, game.voyage.to)
+	var why: String = "If we come up now, they'll see us arrive at %s." % place
+	match Jobs.dark_reason(game, game.voyage.to):
+		"taking":
+			why = "If we come up now, they'll see us coming at %s, and we'll have lost our chance to get in quietly." % place
+		"blockade":
+			why = "If we come up now, every warship on this blockade will know we're here."
+		"closed":
+			why = "If we come up now, they'll see us arrive, and nobody at %s will trade with us." % place
+		"smuggling", "contraband", "choir":
+			why = "If we come up now, they'll see us arrive at %s, and we've got things aboard they shouldn't find." % place
+	var after: String = "If we do have to come up, we can go back under once we're rid of the hunter, but it'll take half a day, and it may have called another one by then. A signals jammer would stop that. A shipyard could fit us one."
+	if Jobs.jammed(game):
+		after = "If we do have to come up, the jammer will keep the hunter quiet. Get rid of it, and we can go back under, and nobody will be any the wiser. It'll take us half a day."
+		why = ""
+	return "%s: \"Stay under if you can, Captain. %s\"" % [person(game.data, who) if who != "" else "The Navigator", (why + " " + after).strip_edges()]
 
 
 static func room(data, id: String) -> String:

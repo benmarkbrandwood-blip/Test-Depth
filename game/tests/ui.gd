@@ -1045,6 +1045,13 @@ func deck_order(page: Node) -> Array:
 	return out
 
 
+# The game now open is the one saved, but for the number each loading gives it (game.gd, "again").
+func _as_saved(ui, text: String) -> bool:
+	var last: Dictionary = ui.game.history[-1]
+	var same = Save.from_text(text, ui.data).game
+	return last.type == "again" and same.apply(last.duplicate()) == "" and Save.to_text(same) == Save.to_text(ui.game)
+
+
 # The Ship map shows what was bought: the parts, as built or better, and the bays.
 func ship_parts() -> void:
 	var View = load("res://ui/deck_view.gd")
@@ -1054,7 +1061,7 @@ func ship_parts() -> void:
 	ui.start(6)
 	ui.game.chapter = {"closed": 1, "day": 1}
 	ui.look_at("tab", "Ship map")
-	check(_on_screen(ui, "Parts (0 of 10 are better ones)") and _on_screen(ui, "Bay 1: empty") and _on_screen(ui, "Bay 2: not opened"), "a ship as it was built")
+	check(_on_screen(ui, "Parts (0 of 11 are better ones)") and _on_screen(ui, "Bay 1: empty") and _on_screen(ui, "Bay 2: not opened"), "a ship as it was built")
 	ui.find_child("Part_lean_drive", true, false).pressed.emit()
 	check(_on_screen(ui, "for 1200 cr") and _on_screen(ui, "Tinker") and not _on_screen(ui, "Ship records from here"), "a part says what could replace it, and where")
 	ui.game.port = "kilnholm"
@@ -1064,7 +1071,7 @@ func ship_parts() -> void:
 	ui.act({"type": "upgrade", "part": "lean_drive"})
 	ui.act({"type": "fit", "pod": "cargo"})
 	ui.look_at("tab", "Ship map")
-	check(ui.find_child("Part_lean_drive", true, false).texture_normal != plain and _on_screen(ui, "Parts (1 of 10 are better ones)") and _on_screen(ui, "It's yours, and it's fitted."), "a part that was bought looks different and says so")
+	check(ui.find_child("Part_lean_drive", true, false).texture_normal != plain and _on_screen(ui, "Parts (1 of 11 are better ones)") and _on_screen(ui, "It's yours, and it's fitted."), "a part that was bought looks different and says so")
 	check(_on_screen(ui, "being fitted") and not _on_screen(ui, "Bay 1: empty"), "a pod the yard is still fitting")
 	await process_frame
 	for node in ui.find_child("Deck", true, false).find_children("*", "Label", true, false):
@@ -1135,7 +1142,7 @@ func autosave() -> void:
 	if FileAccess.file_exists(ui.auto_path(2)):
 		var older: String = FileAccess.get_file_as_string(ui.auto_path(2))
 		ui.load_auto(2)
-		check(Save.to_text(ui.game) == older, "an autosave loads back as it was")
+		check(_as_saved(ui, older), "an autosave loads back as it was")
 	ui.look_at("tab", "Dock")
 	ui.game = null
 	ui.refresh()
@@ -1921,6 +1928,29 @@ func blockades() -> void:
 		go.pressed.emit()
 	check(ui.game.voyage.get("to", "") == "kettle" and ui.game.voyage.get("dark", 0) == 1 and ui.route == ["anvil"], "pressed, the ship runs silent, with the rest of the route kept")
 	var on_way: Dictionary = ui.game.voyage.duplicate()
+	ui.game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": 0, "known": 0}
+	ui.look_at("tab", "Helm")
+	await process_frame
+	check(ui.find_child("StayUnder", true, false) != null, "with a hunter overhead, one of the crew says to stay under")
+	var story: Array = [ui.game.chapter, ui.game.waking]
+	ui.game.chapter = {}
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Proximity", true, false) != null and not ui.find_child("ProximityText", true, false).text.contains("bomb"), "before there are any bombs it shows only the hunter")
+	ui.game.chapter = {"closed": 1, "day": 1, "wrong": [], "hired": []}
+	ui.game.waking = {"done": 1}
+	ui.refresh()
+	await process_frame
+	var bar = ui.find_child("Proximity", true, false)
+	check(bar != null and bar.value > 0 and ui.find_child("ProximityText", true, false).text.contains("warp bomb this turn"), "the Helm shows how close the hunter is, and once bombs may fall, how likely one is")
+	var risk: float = bar.value if bar != null else 0.0
+	ui.game.dive.away = 2
+	ui.refresh()
+	await process_frame
+	check(ui.find_child("Proximity", true, false).value < risk, "and it goes down as the ship drifts away")
+	ui.game.chapter = story[0]
+	ui.game.waking = story[1]
+	ui.game.dive = {}
 	for k in ["dark", "hunter"]:
 		ui.game.voyage.erase(k)
 	ui.game.voyage["surfaced"] = 1
@@ -2625,7 +2655,7 @@ func _run() -> void:
 	ui.save_slot(1)
 	ui.act({"type": "wait", "watches": 1})
 	ui.load_slot(1)
-	check(Save.to_text(ui.game) == before, "a saved game comes back")
+	check(_as_saved(ui, before), "a saved game comes back")
 	DirAccess.remove_absolute(ui.save_path(1))
 
 	autosave()

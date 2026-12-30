@@ -328,7 +328,7 @@ static func from_text(text: String, data) -> Dictionary:
 	game.told = state.told
 	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "moons", "matters", "extra_bay"] + PLAIN:
 		game.set(key, state[key])
-	var work: Array = game.history.filter(func(a): return not a.type in ["wait", "patch"])
+	var work: Array = game.history.filter(func(a): return not a.type in ["wait", "patch", "again"])
 	if game.kept_in_port() and not work.is_empty() and work[-1].type in ["fit", "unfit", "add_bay"]:      # an older save in a yard: it used to be stored as a journey
 		game.visit["yard"] = game.voyage.arrive
 		game.voyage = {}

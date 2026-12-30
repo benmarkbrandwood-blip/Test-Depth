@@ -545,6 +545,7 @@ func _load_file(path: String, label: String) -> void:
 	else:
 		_forget()
 		game = loaded.game
+		game.apply({"type": "again", "n": randi_range(1, 999999)})      # so that going back to a save is a new try
 		route = []
 		intro = false
 		card = false

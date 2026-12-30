@@ -42,7 +42,8 @@ static func kind(game) -> Dictionary:
 
 
 static func _roll(game, salt: String) -> int:
-	return Matters.roll(game, "trouble:%s:%d" % [salt, game.dive.get("turn", 0)], game.day())
+	var again: int = game.matters.get("again", 0)          # a loaded save doesn't bring the same troubles (Peril.fresh_roll)
+	return Matters.roll(game, "trouble:%s:%d%s" % [salt, game.dive.get("turn", 0), "" if again == 0 else ":%d" % again], game.day())
 
 
 # The crew aboard, as posts.
@@ -60,6 +61,11 @@ static func sendable(game) -> Array:
 
 static func best(game) -> Array:
 	return kind(game).best if is_open(game) else []
+
+
+# A trouble that can be heard: left alone during a sweep, it brings the hunter closer (Dive._distance).
+static func noisy(game) -> bool:
+	return is_open(game) and open(game).id in cfg(game).noisy
 
 
 # What an open trouble adds to a turn: Vector2i(search, heat) for a turn that is, or is not, a sweep. It grows from the third turn open.

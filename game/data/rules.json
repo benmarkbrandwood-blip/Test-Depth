@@ -523,13 +523,19 @@
    "cost": 700,
    "treat_days": 3,
    "text": "Real mattresses, a curtain each, and a door that shuts quietly. The crew can go three days longer between nights on the town."
+  },
+  "signals_jammer": {
+   "name": "Signals jammer",
+   "fault": "",
+   "cost": 600,
+   "text": "A box of aerials for the Signals Room, which drowns out every other radio nearby. If you have to come up and deal with a hunter, it can't tell anyone. Once you're rid of it, you can go back under, and no other hunter will come."
   }
  },
  "full_yards": ["kilnholm", "hulk"],
  "small_yards": {
   "bulwark": ["padded_vests", "strong_hatches"],
   "slipway": ["strong_hatches", "sprung_fins", "steady_drive"],
-  "kettle": ["hardened_array", "deep_scanner"],
+  "kettle": ["hardened_array", "deep_scanner", "signals_jammer"],
   "tinker": ["lean_drive", "steady_dispenser", "sealed_recycler"],
   "crossing": ["proper_bunks", "padded_vests"]
  },

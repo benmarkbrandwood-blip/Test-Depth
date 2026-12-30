@@ -19,6 +19,7 @@ OUTLINE = [(42, 455), (51, 439), (200, 402), (350, 370), (480, 348), (500, 332),
            (1170, 339), (1315, 339), (1328, 350), (1348, 374), (1383, 379), (1392, 400), (1452, 401), (1457, 412), (1456, 436), (1430, 443), (1470, 445), (1481, 460), (1480, 496), (1430, 500),
            (1455, 505), (1458, 530), (1452, 543), (1410, 545), (1365, 591), (1218, 597), (768, 584), (475, 575), (400, 556), (250, 507)]
 FLIP = ["engine-old.webp"]          # drawn facing the other way: the stern is on the right
+SOLID = {"jammer-old.webp": [(415, 268), (425, 258), (540, 216), (1085, 284), (1106, 300), (1104, 695), (1088, 706), (975, 760), (960, 762), (424, 652), (415, 640)]}    # dark metal that takes the ground's colour: never cut
 WALLS = (456, 243, 1936, 609)       # the opening in the picture
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -80,12 +81,16 @@ def key(path, to, wide=420):
     name = os.path.basename(path)
     lit = np.clip(g / ground[1], 0.35, 1.2)            # the shadow on the ground is darker green, and goes with it
     green = (g - np.maximum(r, b)) / ((ground[1] - max(ground[0], ground[2])) * lit)       # 1 is the ground, 0 has no green in it
-    marks, n = ndimage.label(green > {"recycler-old.webp": 0.72}.get(name, 0.5))
+    marks, n = ndimage.label(green > {"recycler-old.webp": 0.72, "jammer-new.webp": 0.7, "jammer-old.webp": 0.7}.get(name, 0.5))
     sizes = ndimage.sum(np.ones_like(g), marks, range(1, n + 1))
     means = ndimage.mean(green, marks, range(1, n + 1))
     edge = set(np.unique(np.concatenate([marks[0], marks[-1], marks[:, 0], marks[:, -1]])))
     # the ground is what reaches the edge of the picture, and holes that are as green as it; the rest is green light on shiny metal
     out = np.isin(marks, [k + 1 for k in range(n) if k + 1 in edge or (means[k] > 0.86 and sizes[k] > 12)])
+    if name in SOLID:
+        kept = Image.new("L", (a.shape[1], a.shape[0]), 0)
+        ImageDraw.Draw(kept).polygon(SOLID[name], fill=255)
+        out &= np.asarray(kept) == 0
     near = ndimage.binary_dilation(out, iterations=2)
     if name.startswith("array"):     # a dish of wires: the ground shows all through it
         alpha = np.clip((1.12 - green / 0.62 - 0.12) / 0.8, 0, 1)

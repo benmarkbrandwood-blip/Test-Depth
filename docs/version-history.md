@@ -6,9 +6,6 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### Next version (not cut yet)
-- A ship that comes up to deal with a hunter can go back under for the rest of the way (G78, `docs/plan-g78-back-under.md`).
-
 ### 0.1.8 (2026-12-30), tag `v0.1.8`
 Save format 38, as in 0.1.4 to 0.1.7: older saves load. A ship held in a yard by an older save finds the place open. A save played on in 0.1.8 should not be opened in an older version, which knows nothing of the new parts or of a yard at work. Packs: Linux, Windows, macOS (unsigned).
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).
@@ -24,7 +21,10 @@ Save format 38, as in 0.1.4 to 0.1.7: older saves load. A ship held in a yard by
 - Four new parts: a lean drive (a fifth less reactant), harmonic dampers, sprung radiator fins and proper bunks (G76).
 - The ship's console knows what to do next, the plan and the job in hand, with or without the language model; hints name only what is still missing.
 - On the Ship map the room's picture and clip are right under the ship, above the parts, with the way to the room's records under them.
-- Known problems: the four new parts make a rich captain a little better off, and only bots have tried them. The Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2.
+- A ship that comes up to deal with a hunter can go back under for the rest of the way, and one of the crew says what coming up would cost (G78, `docs/plan-g78-back-under.md`).
+- A signals jammer (600 cr): a hunter can't call another. Loading a save no longer brings the same warp bombs on the same turns; fewer bombs fall, fewest on Easy and on runs that have to be silent, and on those a ship in good order with a cheerful crew stands one more. Drifting away between sweeps makes bombs less likely to find the ship, noise during a sweep makes them more likely, and a Proximity bar on the Helm shows how close the hunter is (G78).
+- Built twice on 2026-12-30: tag `v0.1.8` is the first build (without G78), tag `v0.1.8-build2` is the one in the packs.
+- Known problems: the five new parts make a rich captain a little better off, and only bots have tried them. The Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2.
 
 ### 0.1.7 (2026-12-30), tag `v0.1.7`
 Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages start from that day. A save played on in 0.1.7 should not be opened in an older version: its diary can name pages the older one doesn't have. Packs: Linux, Windows, macOS (unsigned).

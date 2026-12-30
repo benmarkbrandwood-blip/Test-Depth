@@ -746,7 +746,7 @@ static func _journey(ui, page: Node) -> void:
 		return
 	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
 	if Jobs.can_go_under(game):
-		_text(page, "You came up to deal with the hunter, so they'll see you arrive. You can go back under for the rest of the way. The ship has to cool down first, and there's a chance that another hunter will hear it.").name = "BackUnder"
+		_text(page, "You came up to deal with the hunter, so they'll see you arrive. You can go back under for the rest of the way, but the ship has to cool down first. " + ("Your jammer kept the hunter quiet, so no others are coming." if Jobs.jammed(game) else "The hunter may have called another one. A signals jammer would have stopped it.")).name = "BackUnder"
 		_chip(ui, _row(page), Words.action(game, {"type": "go_under"}), {"type": "go_under"}).name = "GoUnder"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
@@ -1454,7 +1454,13 @@ static func _helm(ui, page: Node) -> void:
 		_text(page, "There's a sweep every %d turns. %s to find out which." % [rules.cycle, "Search" if game.dive.has("sun") else "Listen"])
 	if game.dive.has("drone") and game.dive.got:
 		_text(page, "You've got the report. Now stay hidden until the end.")
-	_text(page, "If you're found, or you get too hot, you'll be forced up. You can stay quiet the whole way through. That's safe, but it isn't free.")
+	if Troubles.possible(game):
+		_text(page, "Be quiet when there's a sweep. Between sweeps, drift away, and vent if you're getting hot. If you're found, or you get too hot, you'll be forced up.")
+		_proximity(ui, page)
+	else:
+		_text(page, "If you're found, or you get too hot, you'll be forced up. You can stay quiet the whole way through. That's safe, but it isn't free.")
+	if Words.stay_under(game) != "":
+		_text(page, Words.stay_under(game), true).name = "StayUnder"
 	_heat(ui, page, game.dive)
 	for name in Dive.orders_now(game):
 		var order: Dictionary = rules.orders[name]
@@ -1465,6 +1471,32 @@ static func _helm(ui, page: Node) -> void:
 	_trouble(ui, page)
 	if Hunt.offered(game):
 		_chip(ui, _row(page), "Turn round and hunt it. Find it, then surface in front of it or behind it", {"type": "hunt"})
+
+
+# How close the hunter is: further off as the ship drifts away between sweeps, closer when it is loud during one. Once there are
+# warp bombs about, the chance of one goes with it.
+static func _proximity(ui, page: Node) -> void:
+	var away: int = ui.game.dive.get("away", 0)
+	var color: Color = Color(1.0, 0.3, 0.25) if away < 0 else (Color(1.0, 0.72, 0.25) if away < 2 else Color(0.35, 0.8, 0.45))
+	var where: String = "It heard you, and it's close. Drift away between sweeps." if away < 0 else ["It knows roughly where you are. Drift away between sweeps.", "You're a little way from where it's looking.", "You're well away from where it's looking.", "It's looking in the wrong place."][mini(away, 3)]
+	if Troubles.noisy(ui.game):
+		where = "It'll hear the noise aboard on its next sweep, and come closer. Send someone to stop it."
+	var bombs: String = " Chance of a warp bomb this turn: %d%%." % Peril.bomb_percent(ui.game) if Peril.bombs_on(ui.game) else ""
+	var said := _text(page, "PROXIMITY of the hunter. %s%s" % [where, bombs])
+	said.name = "ProximityText"
+	said.add_theme_color_override("font_color", color)
+	var bar := ProgressBar.new()
+	bar.name = "Proximity"
+	bar.max_value = 100
+	bar.value = Dive.proximity(ui.game)
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 14)
+	for part in [["fill", color], ["background", Color(1, 1, 1, 0.12)]]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = part[1]
+		box.set_corner_radius_all(4)
+		bar.add_theme_stylebox_override(part[0], box)
+	page.add_child(bar)
 
 
 # Something wrong aboard while under: what it is, who would know, and the orders that send someone (each takes the turn).
@@ -2433,7 +2465,10 @@ static func _run_silent(ui, page: Node) -> void:
 			"blockade": "Haldmark's warships are across the way to %s. You'll only get through if you run silent.",
 			"choir": "The Choir take relics at every lock in Choir's Vigil. If you run silent to %s, you can keep yours.",
 			"": "You have nothing to hide at %s. Running silent there would upset the crew and attract hunters."}
-		_text(page, (told[reason] % Words.port(ui.data, to)) + " You'll be hiding all the way in. If you're found, you lose your chance.")
+		_text(page, (told[reason] % Words.port(ui.data, to)) + " You'll be hiding all the way in. If a hunter finds you, you'll have to come up and deal with it before you can go back under.")
+		if reason != "" and not Jobs.jammed(game):
+			var who: String = Jobs.navigator(game)
+			_text(page, "%s: \"We haven't got a signals jammer, Captain. If we have to come up, a hunter could call its friends. %s\"" % [Words.person(ui.data, who) if who != "" else "The Navigator", "The yard here can fit one." if Upgrades.offered(game, "signals_jammer") else "It's worth getting one from a shipyard."]).name = "WantJammer"
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
 
 

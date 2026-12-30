@@ -541,6 +541,12 @@ func apply(action: Dictionary) -> String:
 			events = []
 			history.append(action.duplicate(true))
 		return none
+	if action.get("type") == "again":        # a save was loaded: the bombs and troubles of a dive fall differently this time
+		if not action.get("n") is int or action.n < 1 or not ending.is_empty():
+			return "nothing to do again"
+		matters["again"] = action.n
+		history.append(action.duplicate(true))
+		return ""
 	if action.get("type") == "carry_on":    # the answer to the question after the wave: it takes no time, and waits for no dock
 		if not After.can_ask(self):
 			return "there's nothing to carry on from"

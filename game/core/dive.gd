@@ -86,6 +86,33 @@ static func _gain(order: Dictionary, sweep: bool, extra: int) -> int:
 	return (order.sweep if sweep else order.gap) + extra
 
 
+# How far the ship has crept from where the hunter thinks it is, up to away_most: a drift between sweeps takes it further.
+# Anything loud during a sweep brings the hunter closer than it began (below 0, to -close_most). Bombs fall less often on a ship that is further off (Peril.bomb).
+static func _distance(game, name: String, swept: bool) -> void:
+	if not Troubles.possible(game):         # a hunter only, not a drone or a chord world
+		return
+	var away: int = game.dive.get("away", 0)
+	if swept and name in ["drift", "vent", "active"]:
+		away = maxi(mini(away, 0) - 1, -game.data.peril.bombs.close_most)
+	elif swept and Troubles.noisy(game):        # nobody has mended it, and they can hear it
+		away = maxi(away - 1, -game.data.peril.bombs.close_most)
+	elif not swept and name == "drift":
+		away = mini(away + 1, game.data.peril.bombs.away_most)
+	game.dive["away"] = away
+
+
+# What the hunter's place adds to a sweep: 1 when it is close, 1 less when the ship is as far off as it can get.
+static func _near(game, sweep: bool) -> int:
+	var away: int = game.dive.get("away", 0)
+	return 0 if not sweep else (1 if away < 0 else (-1 if away >= game.data.peril.bombs.away_most else 0))
+
+
+# How close the hunter is, in a hundred, for the bar on the Helm.
+static func proximity(game) -> int:
+	var b: Dictionary = game.data.peril.bombs
+	return 100 * (b.away_most - game.dive.get("away", 0) + 1) / (b.away_most + b.close_most + 1)
+
+
 # Least and most an order could do now, given what the player knows.
 static func range_of(game, name: String, post := "") -> Vector2i:
 	var order: Dictionary = game.data.rules.dive.orders[name]
@@ -93,7 +120,7 @@ static func range_of(game, name: String, post := "") -> Vector2i:
 	var gains: Array = []
 	var mended: bool = name == "send" and Troubles.fixes(game, post)      # a trouble mended this turn does not bite
 	for sweep in phases:
-		var bite: int = 0 if mended else Troubles.bite(game, sweep).x
+		var bite: int = (0 if mended else Troubles.bite(game, sweep).x) + _near(game, sweep)
 		gains.append(_gain(order, sweep, bite))
 		gains.append(_gain(order, sweep, order.spread + bite))
 	return Vector2i(gains.min(), gains.max())
@@ -133,9 +160,10 @@ static func give(game, name: Variant, post: Variant = "") -> String:
 	var first: bool = not game.dive.has("drone") and not Jobs.knows_drones(game)     # this order is not in history yet
 	var swept := sweeping(game)
 	var extra: int = game.rng.between("dice", 0, order.spread) if order.spread > 0 else 0
-	var gain := _gain(order, swept, extra) + Troubles.bite(game, swept).x
+	var gain := _gain(order, swept, extra) + Troubles.bite(game, swept).x + _near(game, swept)
 	game.dive.search = maxi(0, game.dive.search + gain)
 	game.dive.heat = maxi(0, game.dive.heat + Faults.order_heat(game, name, order.heat, swept) + Troubles.bite(game, swept).y)
+	_distance(game, name, swept)
 	var fell: int = game.events.size()
 	var shut: bool = Peril.bomb(game)
 	if game.events.size() > fell and game.events[-1].kind == "warp_bomb":      # a bomb fell

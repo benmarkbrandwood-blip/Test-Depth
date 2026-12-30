@@ -49,7 +49,8 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 
 - **The place stays open while the yard works on your ship**, with a picture and a short film of the work.
 - **More shipyards:** a second full one, far to the south, and five small ones.
-- **Four new parts**, from engines that use less fuel to proper bunks for the crew.
+- **Five new parts**, from a signals jammer to proper bunks for the crew.
+- **Go back under** after dealing with a hunter, and a fairer chance of staying hidden.
 - **The Ship map is a real picture**, with every room, your pods, and the parts you've bought edged in gold.
 - **Ask the ship "what next?"** and it tells you, with or without Ollama.
 - **Put right:** the Log no longer stops early, and finished story work leaves the Jobs page.

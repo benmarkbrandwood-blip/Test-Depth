@@ -3,6 +3,7 @@
 # Nothing here happens before the spy case is closed. The numbers are in data/peril.json.
 extends RefCounted
 
+const Matters = preload("matters.gd")
 const Verdict = preload("verdict.gd")
 const Gifts = preload("gifts.gd")
 const After = preload("after.gd")
@@ -20,12 +21,18 @@ static func state(game) -> Dictionary:
 	return game.matters["peril"]
 
 
+# The same, only to look: a screen that reads must not write.
+static func _seen(game) -> Dictionary:
+	var kept: Variant = game.matters.get("peril")
+	return kept if kept is Dictionary else {}
+
+
 static func live(game) -> bool:
 	return not game.chapter.is_empty() and game.ending.is_empty()
 
 
 static func neglect(game) -> int:
-	return state(game).get("neglect", 0)
+	return _seen(game).get("neglect", 0)
 
 
 # The ship is near the point where a warp trip may not end well: time to see to it.
@@ -86,12 +93,41 @@ static func bombs_on(game) -> bool:
 	return live(game) and stage(game) >= 1 and not After.on(game)      # the bombs were the war's
 
 
+# Nothing broken aboard, and the crew in good heart: such a ship stands more bombs.
+static func sound(game) -> bool:
+	return Faults.broken_ids(game).is_empty() and game.morale >= cfg(game).bombs.sound_morale
+
+
 static func hole_most(game) -> int:
 	var sturdy: int = cfg(game).bombs.hole
+	sturdy += cfg(game).bombs.sound_more if sound(game) and load("res://core/jobs.gd").must_hide(game) else 0
 	sturdy -= 1 if not Faults.broken_ids(game).is_empty() else 0
 	sturdy -= 1 if game.morale <= 2 else 0
 	sturdy += game.data.chord.hole_more if Gifts.has(game, "warden") else 0      # Warden's leave to stay under
 	return maxi(1, sturdy)
+
+
+# 1 to 100 from the game's own dice, moved along by the number a loaded save was given (game.gd, "again"): going back to a
+# save doesn't bring the same bombs on the same turns. A game that was never loaded rolls as it always did.
+static func fresh_roll(game, salt: String) -> int:
+	var rolled: int = game.rng.between("events", 1, 100)
+	var again: int = game.matters.get("again", 0)
+	return rolled if again == 0 else (rolled + Matters.roll(game, "again:%d:%s:%d" % [again, salt, game.dive.get("turn", 0)], game.day())) % 100 + 1
+
+
+# The chance in a hundred that a bomb falls this turn, with the ship where it now is. The Helm shows it.
+static func bomb_percent(game) -> int:
+	if not bombs_on(game) or game.dive.is_empty() or game.dive.has("drone") or game.dive.has("window") or game.dive.has("after"):
+		return 0
+	var percent: int = cfg(game).bombs.percent[stage(game)] * game.difficulty.hunters / 100
+	percent = percent * cfg(game).bombs["must_percent" if load("res://core/jobs.gd").must_hide(game) else "other_percent"][load("res://core/career.gd").setting(game)] / 100
+	if game.dive.has("turns"):               # a hunter that waits twice as long spreads the same bombs over it
+		percent = percent * cfg(game).bombs.long_percent / 100
+	if Gifts.has(game, "warden"):
+		percent = percent * (100 - game.data.chord.bombs_less) / 100
+	var away: int = game.dive.get("away", 0)
+	percent = percent * (100 - (cfg(game).bombs.away_less if away > 0 else cfg(game).bombs.close_more) * away) / 100
+	return clampi(percent, 0, 100)
 
 
 # One turn under: a bomb may fall. It warms the hull, tells the hunter where to look, and shakes the open hole.
@@ -99,12 +135,10 @@ static func hole_most(game) -> int:
 static func bomb(game) -> bool:
 	if not bombs_on(game) or game.dive.has("drone") or game.dive.has("window") or game.dive.has("after"):
 		return false
-	var percent: int = cfg(game).bombs.percent[stage(game)] * by_setting(game).radar / 100
-	if Gifts.has(game, "warden"):
-		percent = percent * (100 - game.data.chord.bombs_less) / 100
-	if game.rng.between("events", 1, 100) > percent:
+	var percent: int = bomb_percent(game)
+	if fresh_roll(game, "bomb") > percent:
 		return false
-	var first: bool = not state(game).has("bombed")
+	var first: bool = not _seen(game).has("bombed")
 	state(game)["bombed"] = 1
 	var heat := 1 + (1 if not Faults.broken_ids(game).is_empty() else 0)
 	var search := 1 + (1 if game.morale <= 2 else 0)
@@ -134,14 +168,14 @@ static func lingers(game) -> bool:
 		return false
 	if not bombs_on(game):      # before the bombs, only a warship holding a blockade: it has nowhere else to be
 		return live(game) and not After.on(game) and game.voyage.has("blockade") and game.voyage.has("patrol")
-	return game.rng.between("events", 1, 100) <= cfg(game).linger.percent[stage(game)] * by_setting(game).radar / 100
+	return fresh_roll(game, "linger") <= cfg(game).linger.percent[stage(game)] * game.difficulty.hunters / 100
 
 
 # ---- Fights: tired crews, doomed fights, and the time a fight takes ----
 
 # Crew hurt badly, or beaten, in a brawl are not mended a few days on: the next brawl finds them tired.
 static func tired(game) -> bool:
-	var day: int = state(game).get("hurt_day", -1000)
+	var day: int = _seen(game).get("hurt_day", -1000)
 	return live(game) and game.day() - day <= tired_days(game)
 
 
@@ -157,7 +191,7 @@ static func wound_cost(game) -> int:
 
 # The first day the crew are fit to fight again.
 static func rested_on(game) -> int:
-	return state(game).get("hurt_day", -1000) + tired_days(game) + 1
+	return _seen(game).get("hurt_day", -1000) + tired_days(game) + 1
 
 
 # A fight is about to begin. Doomed ones (the bank's, the lenders') cannot be won or left.
