@@ -22,6 +22,11 @@ static func has(game, id: String) -> bool:
 	return id in game.pods
 
 
+# Fitted, and the yard has finished with it.
+static func ready(game, id: String) -> bool:
+	return id in game.pods and not (game.yard_busy() and game.visit.get("yard_pod", "") == id)
+
+
 # What the Snare needs on top of the die: a bulkier ship is harder to catch.
 static func snare_penalty(game) -> int:
 	var n := 0
@@ -55,6 +60,8 @@ static func can_fit(game, id: String) -> String:
 	var pod: Dictionary = game.data.pods[id]
 	if not pod.offered or not game.port in pod.yards:
 		return "this yard does not fit that"
+	if game.yard_busy():
+		return "the yard is still working on the ship"
 	if id in game.pods:
 		return "that pod is already fitted"
 	if bays_used(game) + pod.bays > bays(game):
@@ -73,8 +80,8 @@ static func fit(game, id: Variant) -> String:
 	var pod: Dictionary = game.data.pods[id]
 	Money.pay(game, price(game, id) + pod.days * Money.wage(game))
 	game.pods.append(id)
-	game.lay_up(pod.days)
-	game.events.append({"kind": "fitted", "pod": id})
+	game.yard_work(pod.days, id)
+	game.events.append({"kind": "fitted", "pod": id, "by": game.visit.yard})
 	return ""
 
 
@@ -106,6 +113,8 @@ static func can_unfit(game, id: String) -> String:
 		return "this yard does not take that off"
 	if not game.voyage.is_empty():
 		return "the ship is under way"
+	if game.yard_busy():
+		return "the yard is still working on the ship"
 	if Market.used(game) > hold(game) - game.data.pods[id].hold:
 		return "the hold is too full to lose that pod"
 	return ""
@@ -132,7 +141,10 @@ static func unfit(game, id: Variant) -> String:
 	elif price(game, id) > 0:      # nothing comes back for a rig still owed on
 		game.cash += refund(game, id)
 	Money.pay(game, _unfit_days(pod) * Money.wage(game))
-	game.lay_up(_unfit_days(pod))
+	if game.at == "":
+		game.yard_work(_unfit_days(pod), "", "off")
+	else:                          # at a station the crew do it themselves
+		game.lay_up(_unfit_days(pod))
 	if not given:
 		game.events.append({"kind": "unfitted", "pod": id})
 	return ""

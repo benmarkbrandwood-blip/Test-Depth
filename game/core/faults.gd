@@ -6,6 +6,7 @@
 # "wear": journeys until it first fails by itself (0: it only starts when something starts it, such as the director).
 extends RefCounted
 const Upgrades = preload("upgrades.gd")
+const Yards = preload("yards.gd")
 
 const Money = preload("money.gd")
 
@@ -102,7 +103,7 @@ static func patch(game, id: Variant) -> String:
 # Where a fault can be mended and for what: the yard mends all; some are also mended by a mechanic drinking in a bar.
 static func repair_cost(game, id: String) -> int:
 	var record: Dictionary = game.data.faults[id]
-	if game.port == game.data.rules.repair_port and game.voyage.is_empty():
+	if Yards.mends(game.data, game.port) and game.voyage.is_empty() and not game.yard_busy():
 		return record.repair.cost
 	if record.has("bar_repair") and in_bar(game):
 		return record.bar_repair.cost

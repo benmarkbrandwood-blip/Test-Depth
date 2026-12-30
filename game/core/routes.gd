@@ -71,3 +71,23 @@ static func summary(game, path: Array) -> Dictionary:
 		cost += leg * (Money.wage(game) + Money.fuel(game, from)) + Money.mooring(game, place)
 		from = place
 	return {"days": days, "cost": cost}
+
+
+# The nearest of some places by days on the way, in one sweep outward from the ship. "" if there is no way to any.
+static func nearest(game, places: Array) -> String:
+	var best := {game.port: 0}
+	var open: Array = [game.port]
+	while not open.is_empty():
+		open.sort_custom(func(a, b): return best[a] < best[b])
+		var here: String = open.pop_front()
+		if here in places:
+			return here
+		for place in game.data.ports:
+			if place == here or best.has(place) and best[place] <= best[here] or not game.can_sail(here, place, true):
+				continue
+			var days: int = best[here] + game.data.days_between(here, place)
+			if days < best.get(place, 1 << 30):
+				best[place] = days
+				if not open.has(place):
+					open.append(place)
+	return ""

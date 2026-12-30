@@ -45,7 +45,7 @@
   "slipway": {
    "world": "A naval yard built inside a hollowed moon, all cranes and floodlights.",
    "people": "Young, serious and short of sleep. Half of them are apprentices doing a master's job.",
-   "work": "They build warships, and sell what's left over to pay for the next one.",
+   "work": "They build warships, and sell what's left over to pay for the next one. The small dock is open to anybody.",
    "who": "Etta Vorn", "ruler": "Yardmaster Etta Vorn knows the name of every ship that hasn't come home."
   },
   "respite": {
@@ -111,7 +111,7 @@
   "tinker": {
    "world": "A tangle of workshops strung through an asteroid belt.",
    "people": "Restless, clever and always halfway through something. Don't lend them your tools.",
-   "work": "They dig metal, and make odd machines out of the leftovers.",
+   "work": "They dig metal, and make odd machines out of the leftovers. Engines are what they like best.",
    "who": "Pell Orrin", "ruler": "Nobody's in charge. If you need somebody to shout at, they send you to Pell Orrin, who doesn't mind."
   },
   "farside": {
@@ -261,7 +261,7 @@
   "hulk": {
    "world": "A graveyard of dead ships, lashed together, with people living in the ones that still hold air.",
    "people": "Handy, superstitious, and kind to strays. They say sorry to a ship before they cut it up.",
-   "work": "Second-hand parts, some of them nearly new.",
+   "work": "Second-hand parts, some of them nearly new, and the biggest shipyard in the south. They can fit anything to anything.",
    "who": "Jonah Teague", "ruler": "Breaker Jonah Teague picks which wreck goes next, and holds a short service."
   },
   "tether": {

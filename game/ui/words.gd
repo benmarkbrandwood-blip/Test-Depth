@@ -1,6 +1,7 @@
 # Turns ids, events and notes into sentences. Reads the data, never the spy case.
 extends RefCounted
 
+const Yards = preload("res://core/yards.gd")
 const Chances = preload("res://core/chances.gd")
 const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
@@ -35,7 +36,7 @@ static func repair_advice(game) -> String:
 
 
 static func _yard_advice(game) -> String:
-	var yard: String = game.data.rules.repair_port
+	var yard: String = Yards.nearest(game, game.data.rules.full_yards + game.data.rules.small_yards.keys())
 	if game.port == yard and game.voyage.is_empty():
 		return "The crew: \"The yard here can put it right for good. It is on the Shipyard tab.\""
 	var name: String = port(game.data, yard)
@@ -431,7 +432,7 @@ static func action(game, a: Dictionary) -> String:
 		"patch":
 			return "Patch the %s (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].patch.cost]
 		"repair":
-			return "Repair the %s properly (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].repair.cost if game.port == data.rules.repair_port else data.faults[a.get("fault", "recycler")].bar_repair.cost]
+			return "Repair the %s properly (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].repair.cost if Yards.mends(data, game.port) else data.faults[a.get("fault", "recycler")].bar_repair.cost]
 		"accuse":
 			return "Accuse %s (no going back)" % crew(data, a.person)
 		"hire":
@@ -986,7 +987,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"passenger_asked":
 			return "A message drone's come from Brandt, with a new brief for you. It's on the Dock page."
 		"bay_added":
-			return "The yard opens up a second bay."
+			return "The yard opens up a second bay. They'll be done by %s, and the bar, the market and the rest are open to you until then." % watch(e.get("by", 0))
+		"yard_done":
+			return "The yard has finished with the ship. You can leave when you like."
 		"host_missed":
 			return data.passenger.missed % data.dossier.leaders[e.leader].name
 		"host_taken":
@@ -1077,7 +1080,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"discarded_finds":
 			return "You throw out %d crates of %s. The hold's clear." % [e.crates, load("res://core/expedition.gd").item(data, e.item).name.to_lower()]
 		"fitted":
-			return "The yard fits the %s. You wait while they work." % data.pods[e.pod].name.to_lower()
+			return "The yard fits the %s. They'll be done by %s, and the bar, the market and the rest are open to you until then." % [data.pods[e.pod].name.to_lower(), watch(e.get("by", 0))]
 		"lent":
 			return "Haldmark Command fits a %s for the job, free of charge. You can keep it, but it's still theirs. Hand it back at %s and they'll be grateful. Sell it somewhere else and they won't be." % [data.pods[e.pod].name.to_lower(), " or ".join(data.rules.command_return_at.map(func(p): return port(data, p)))]
 		"returned":

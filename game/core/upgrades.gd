@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Money = preload("money.gd")
+const Yards = preload("yards.gd")
 
 
 static func has(game, id: String) -> bool:
@@ -18,7 +19,7 @@ static func proofed(game, fault: String) -> bool:
 
 
 static func offered(game, id: String) -> bool:
-	return game.voyage.is_empty() and game.at == "" and game.port == game.data.rules.repair_port and not has(game, id)
+	return game.voyage.is_empty() and game.at == "" and not game.yard_busy() and id in Yards.parts(game.data, game.port) and not has(game, id)
 
 
 static func buy(game, id: Variant) -> String:

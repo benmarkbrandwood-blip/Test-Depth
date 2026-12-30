@@ -93,7 +93,8 @@ static func hold(game) -> int:
 
 # Free crates, after trade cargo and the job's cargo.
 static func space(game) -> int:
-	return hold(game) - used(game)
+	var building: String = game.visit.get("yard_pod", "") if game.yard_busy() else ""      # an extension isn't there to be filled until the yard has finished it
+	return hold(game) - used(game) - (game.data.pods[building].hold if building != "" else 0)
 
 
 # Crates of this good already bought here and not yet restocked.

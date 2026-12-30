@@ -44,6 +44,8 @@ static func can_go(game, id: String) -> String:
 		return "no such place is known"
 	if game.at != "" or not game.voyage.is_empty():
 		return "the ship isn't docked at a port"
+	if game.yard_busy():
+		return "the yard is still working on the ship"
 	if game.port != game.data.stations[id].from:
 		return "the way to it starts at %s" % game.data.ports[game.data.stations[id].from].name
 	return ""

@@ -5,9 +5,7 @@
   "text": "An extra hold, bolted on. It takes eight more crates, but the ship's bigger and slower with it, so it's harder to snare another one.",
   "bays": 1,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk", "slipway", "crossing"],
   "cost": 900,
   "days": 2,
   "hold": 8,
@@ -19,9 +17,7 @@
   "text": "A cell, away from the crew's decks, for a prisoner or anyone else who has to be kept apart.",
   "bays": 1,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk", "bulwark"],
   "cost": 700,
   "days": 2,
   "hold": 0,
@@ -33,9 +29,7 @@
   "text": "A proper medical bay, with two beds and a surgeon's cabinet. Your crew get over a fight in a day instead of three, patching somebody up costs half as much, and dig sickness is dealt with on board.",
   "bays": 1,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk", "crossing"],
   "cost": 900,
   "days": 2,
   "hold": 0,
@@ -47,9 +41,7 @@
   "text": "A sealed bench for testing samples and relics. The buyers who pay the most won't touch anything that hasn't been tested.",
   "bays": 1,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk"],
   "cost": 1100,
   "days": 2,
   "hold": 0,
@@ -61,9 +53,7 @@
   "text": "An extra set of receivers. It can tell you where a ship has got to from the trail it leaves, and what it's saying once you're close.",
   "bays": 1,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk", "kettle"],
   "cost": 900,
   "days": 2,
   "hold": 0,
@@ -135,9 +125,7 @@
   "text": "Strapped to the outside of the hull, so it doesn't take up a bay. With more reactant aboard, you can go straight down the long lanes without stopping at a depot.",
   "bays": 0,
   "offered": true,
-  "yards": [
-   "kilnholm"
-  ],
+  "yards": ["kilnholm", "hulk", "slipway", "tinker"],
   "cost": 800,
   "days": 2,
   "hold": 0,

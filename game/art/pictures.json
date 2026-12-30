@@ -6751,5 +6751,115 @@
   "height": 864,
   "from": "images/things/warship.webp",
   "tool": "tools/video/warp_bombs.py"
+ },
+ {
+  "file": "images/events/yard-work.webp",
+  "seed": 2602,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. Steel gantries and scaffolding stand close along both sides of the hull. Several small welders in plain orange pressure suits and dark visors are at work on the hull amidships, each with a bright blue-white welding arc and a shower of golden sparks. Warm work lamps on the gantries light the hull, the dark steel hall behind fades into haze. No wings, no guns. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-cargo.webp",
+  "seed": 2623,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, close view along the upper hull of a matte dark grey starship of flat angular armoured panels, held in a repair cradle inside a vast orbital shipyard. In the foreground two welders in plain orange pressure suits and dark visors kneel on the hull, fixing a boxy cargo-sized module with a pale orange stripe into an open bay, bright blue-white welding arcs and showers of golden sparks. Further back on the hull a wide lattice dish on a low command spar with one row of amber lit windows, and more small welders with sparks. Steel gantries and warm work lamps on both sides, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-lab.webp",
+  "seed": 2701,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A crane lowers a clean white boxy laboratory module with one long lit window and rounded corners into an open square bay on the upper hull. Four small welders in plain orange pressure suits and dark welding visors stand around the bay guiding it in, bright blue-white welding arcs and golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-brig.webp",
+  "seed": 2702,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A crane lowers a windowless module of thick dark riveted steel with one heavy sealed door into an open square bay on the upper hull. Four small welders in plain orange pressure suits and dark welding visors stand around the bay, bright blue-white welding arcs and golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-medibay.webp",
+  "seed": 2713,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A crane lowers a smooth pale green boxy module with one wide lit window along its side into an open square bay on the upper hull. Four small welders in plain orange pressure suits and dark welding visors stand around the bay guiding it in, bright blue-white welding arcs and golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-antenna.webp",
+  "seed": 2704,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. On top of the hull beside the wide lattice dish, a crane holds up a new tall receiver mast with a row of small dishes and thin rods. Three small welders in plain orange pressure suits and dark welding visors are fixing its foot to the hull, bright blue-white welding arcs and golden sparks falling down the hull. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-tank.webp",
+  "seed": 2705,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A long smooth silver cylindrical fuel tank, half as long as the ship, is being strapped along the lower side of the hull with thick steel bands. Four small welders in plain orange pressure suits and dark welding visors on the floor and on a platform beside the tank, bright blue-white welding arcs and golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-off.webp",
+  "seed": 2706,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A crane lifts a pale boxy cargo module with an orange stripe away from the ship, high in the air on four chains, leaving an empty square bay open on the upper hull. Three small workers in plain orange pressure suits and dark welding visors stand around the empty bay looking up, one cutting torch with golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-bay.webp",
+  "seed": 2707,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, three-quarter side view of a single matte dark grey modular starship held in a repair cradle inside a vast orbital shipyard, nose pointing to the right. The hull is a long angular faceted spine made of flat armoured panels with sharp edges and a recessed channel along the keel, not a round tube. Amidships a low blocky command spar with one row of amber lit windows, topped by a wide lattice dish and a few thin antenna masts. At the rear of the upper hull, near the stern on the left, sits a compact low radiator block made of folded thin fins with a faint dull red glow, clearly much lower and smaller than the command spar and the dish. At the very stern, two small ion engines with pale blue glow. On the side of the hull amidships, a pair of boxy cargo modules with a pale orange stripe are clamped on with visible docking clamps, showing the ship is built from attachable modules. A large square opening has been cut in the side of the hull amidships, showing bare steel ribs and warm light inside. Welders in plain orange pressure suits and dark welding visors stand inside the opening and on a platform beside it, bright blue-white welding arcs, a long shower of golden sparks falling to the floor. A cut-out square armour plate hangs from a crane next to it. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/yard-drive.webp",
+  "seed": 2708,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic photograph, ultra detailed, rear three-quarter view of the stern of a matte dark grey starship of flat angular armoured panels, held in a repair cradle inside a vast orbital shipyard. Two ion engines at the stern, one with its cover off showing copper coils and pipes. A low block of folded thin radiator fins above them with a faint dull red glow. Four small welders in plain orange pressure suits and dark welding visors work around the open engine on a platform, bright blue-white welding arcs and golden sparks. Steel gantries and warm work lamps, dark steel hall fading into haze. Plain unmarked metal surfaces.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

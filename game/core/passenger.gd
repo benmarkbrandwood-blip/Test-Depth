@@ -3,6 +3,7 @@ extends RefCounted
 
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
+const Yards = preload("yards.gd")
 const Dossier = preload("dossier.gd")
 const Bar = preload("bar.gd")
 const Fight = preload("fight.gd")
@@ -29,7 +30,7 @@ static func settle(game) -> void:
 
 
 static func can_add_bay(game) -> bool:
-	return game.waking.has("done") and game.extra_bay == 0 and _docked(game) and game.port in game.data.pods.brig.yards and game.cash >= game.data.passenger.bay.cost
+	return game.waking.has("done") and game.extra_bay == 0 and _docked(game) and not game.yard_busy() and Yards.full(game.data, game.port) and game.cash >= game.data.passenger.bay.cost
 
 
 static func add_bay(game) -> String:
@@ -38,8 +39,8 @@ static func add_bay(game) -> String:
 	var bay: Dictionary = game.data.passenger.bay
 	Money.pay(game, bay.cost + bay.days * Money.wage(game))
 	game.extra_bay = 1
-	game.lay_up(bay.days)
-	game.events.append({"kind": "bay_added"})
+	game.yard_work(bay.days, "", "bay")
+	game.events.append({"kind": "bay_added", "by": game.visit.yard})
 	return ""
 
 
@@ -105,7 +106,7 @@ static func after(game, e: Dictionary) -> void:
 
 
 static func can_assay(game) -> bool:
-	return aboard(game) and not game.passenger.has("assayed") and _docked(game) and "brig" in game.pods and "lab" in game.pods
+	return aboard(game) and not game.passenger.has("assayed") and _docked(game) and "brig" in game.pods and Pods.ready(game, "lab")
 
 
 static func assay(game) -> String:

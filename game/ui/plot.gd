@@ -10,6 +10,8 @@ const Passenger = preload("res://core/passenger.gd")
 const Choir = preload("res://core/choir.gd")
 const Moons = preload("res://core/moons.gd")
 const After = preload("res://core/after.gd")
+const Pods = preload("res://core/pods.gd")
+const Yards = preload("res://core/yards.gd")
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
@@ -40,14 +42,15 @@ static func plot_items(game, data) -> Array:
 
 # Chapter 4 in order: what is done, what is still to do, and where.
 static func host_steps(game, data) -> Array:
-	var yard: String = Words.port(data, data.pods.brig.yards[0])
+	var yard: String = Words.port(data, Yards.nearest(game, data.rules.full_yards))
 	var out: Array = ["Brandt wants one of the leaders alive, one whose file holds."]
-	out.append("1. A second bay: done." if game.extra_bay > 0 else "1. Open a second bay at the yard at %s (%d cr)." % [yard, data.passenger.bay.cost])
-	out.append("2. The %s: fitted." % data.pods.brig.name.to_lower() if "brig" in game.pods else "2. Fit the %s at %s (%d cr). You need it before you can take anyone." % [data.pods.brig.name.to_lower(), yard, data.pods.brig.cost])
-	out.append("3. The %s: fitted." % data.pods.lab.name.to_lower() if "lab" in game.pods else "3. Fit the %s at %s (%d cr). It isn't done at the leader's place, and the %s won't do instead. You can fit it before you take someone or after, but the surgeon can't examine them without it." % [data.pods.lab.name.to_lower(), yard, data.pods.lab.cost, data.pods.medibay.name.to_lower()])
+	var doing := func(is_done: bool) -> String: return "fitted" if is_done else "the yard is on it now, until %s" % Words.watch(game.visit.get("yard", game.watch))
+	out.append("1. A second bay: %s." % ("done" if not (game.yard_busy() and game.visit.get("yard_job", "") == "bay") else doing.call(false)) if game.extra_bay > 0 else "1. Open a second bay at the yard at %s (%d cr)." % [yard, data.passenger.bay.cost])
+	out.append("2. The %s: %s." % [data.pods.brig.name.to_lower(), doing.call(Pods.ready(game, "brig"))] if "brig" in game.pods else "2. Fit the %s at %s (%d cr). You need it before you can take anyone." % [data.pods.brig.name.to_lower(), yard, data.pods.brig.cost])
+	out.append("3. The %s: %s." % [data.pods.lab.name.to_lower(), doing.call(Pods.ready(game, "lab"))] if "lab" in game.pods else "3. Fit the %s at %s (%d cr). It isn't done at the leader's place, and the %s won't do instead. You can fit it before you take someone or after, but the surgeon can't examine them without it." % [data.pods.lab.name.to_lower(), yard, data.pods.lab.cost, data.pods.medibay.name.to_lower()])
 	if game.passenger.has("id"):
 		out.append("4. Take one of them: done. %s is in the brig." % data.dossier.leaders[game.passenger.id].name)
-		out.append("5. Have the surgeon examine them, at any dock. It takes a day%s." % ("" if "lab" in game.pods else ", and it can't be done until the laboratory is fitted"))
+		out.append("5. Have the surgeon examine them, at any dock. It takes a day%s." % ("" if Pods.ready(game, "lab") else ", and it can't be done until the laboratory is fitted"))
 		return out
 	var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
 	if held.is_empty():
@@ -70,7 +73,7 @@ static func docked_openly(game) -> String:
 # Where the next of those steps is: the yard while something has to be fitted, then the leader's place.
 static func host_next(game, data) -> String:
 	if game.extra_bay == 0 or not "brig" in game.pods or not "lab" in game.pods:
-		return data.pods.brig.yards[0]
+		return Yards.nearest(game, data.rules.full_yards)
 	if game.passenger.has("id"):        # any dock will do
 		return ""
 	for id in data.dossier.leaders:
@@ -86,6 +89,19 @@ static func due_text(game, job := {}) -> String:
 	var left: int = Jobs.last_day(game, of) - game.day()
 	var lost: String = "lost after today" if left == 0 else "lost after day %d (%s left)" % [Jobs.last_day(game, of), Words.days(left)]
 	return "Due by day %d. You'll be paid less for each day you're late; %s." % [due, lost]
+
+
+# Why a docked ship is being kept where it is, and until when, or "". Kept in port isn't travelling: no page may say it is.
+static func held(game) -> String:
+	return "The ship is being held at %s until %s." % [Words.port(game.data, game.port), Words.watch(game.voyage.arrive)] if game.kept_in_port() else ""
+
+
+# What the yard is doing with the ship, and until when, or "".
+static func yard(game) -> String:
+	if not game.yard_busy():
+		return ""
+	var pod: String = game.visit.get("yard_pod", "")
+	return "The yard is %s, and will be done by %s." % ["fitting the %s" % game.data.pods[pod].name.to_lower() if pod != "" else "still working on the ship", Words.watch(game.visit.yard)]
 
 
 # What the job in hand still needs.

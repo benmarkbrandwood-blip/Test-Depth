@@ -281,7 +281,7 @@ func _buy(game, legal: Array, want: Dictionary, cost: int) -> Dictionary:
 		return {}
 	if legal.has(want):
 		return want
-	var yards: Array = data.pods[want.pod].yards.duplicate() if want.has("pod") else data.pods.brig.yards.duplicate()
+	var yards: Array = data.pods[want.pod].yards.duplicate() if want.has("pod") else data.rules.full_yards.duplicate()
 	yards.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
 	return _to(game, legal, yards[0]) if not game.port in yards else {}
 

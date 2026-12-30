@@ -148,7 +148,7 @@ func load_from(dir: String) -> bool:
 
 # Is there a shipyard here: where the recycler is repaired or a pod is fitted?
 func has_yard(place: String) -> bool:
-	return place == rules.repair_port or place in rules.command_return_at or pods.values().any(func(p): return p.offered and place in p.yards)
+	return place in rules.full_yards or rules.small_yards.has(place) or place in rules.command_return_at or pods.values().any(func(p): return p.offered and place in p.yards)
 
 
 # The first system is where the game starts (Grenzstern); its map is the one drawn.
@@ -276,6 +276,9 @@ func _check() -> void:
 				errors.append("pod %s: unknown yard %s" % [pod.id, yard])
 		if pod.offered and (pod.yards.is_empty() or pod.cost < 1 or pod.days < 1 or pod.bays < 0 or pod.bays > rules.bays):
 			errors.append("pod %s is offered but cannot be fitted" % pod.id)
+	for yard in rules.get("full_yards", []) + rules.get("small_yards", {}).keys():
+		if not ports.has(yard) or rules.small_yards.get(yard, []).any(func(id): return not rules.upgrades.has(id)):
+			errors.append("yard %s: unknown place or part" % yard)
 	for a in ports:
 		for b in ports:
 			if a != b and system_of(a) == system_of(b) and days_between(a, b) <= 0:
@@ -374,7 +377,7 @@ func _check() -> void:
 			"inspection_one_in", "inspection_hide_roll", "inspection_fine", "elixir_port", "elixir_hide_roll", "elixir_fine",
 			"sharks", "boarding", "start_adrift", "adrift_watches", "sun_routes", "pursuit_limit", "repay_at", "bank", "shark_hunt", "career", "board_fight", "raid_fight", "job_grace_days", "jobs_held", "forfeit_standing", "faction_forfeit_standing", "loan_amount", "loan_repay", "loan_days", "collector_crates", "rollover_percent",
 			"big_debt", "wound_cost", "wound_days", "treat_cost", "treat_every", "treat_early", "accident_cost",
-			"repair_port", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
+			"repair_port", "full_yards", "small_yards", "looks_per_day", "trust_start", "trust_search_cost", "trust_confront_cost", "case_deadline_day", "wrong_leaves_percent", "dive"]:
 		if not rules.has(key):
 			errors.append("rules: missing " + key)
 	for who in rules.get("sharks", []):

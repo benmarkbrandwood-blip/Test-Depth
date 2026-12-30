@@ -165,7 +165,7 @@ static func _wanted(game) -> String:
 	if not hint.args.is_empty():
 		said = said % hint.args
 	var place: String = hint.get("place", "")
-	if place != "" and game.voyage.is_empty() and game.at == "":
+	if place != "" and (game.voyage.is_empty() or game.kept_in_port()) and game.at == "":
 		if place == game.port:
 			said += " " + words.there
 		else:
@@ -186,6 +186,9 @@ static func _next(game) -> String:
 		out.append(words.deciding)
 	elif not Waking.stage(game).is_empty():
 		return words.asked
+	for line in [Plot.held(game), Plot.yard(game)]:
+		if line != "":
+			out.append(line)
 	if game.chapter.is_empty():       # the first chapter: the advice for somebody starting out
 		out.append(game.data.ship_voice.advice.filter(func(a): return a.name == "start")[0].answer)
 	else:
@@ -281,7 +284,7 @@ static func place_told(game, line: String) -> String:
 		if not port in Places.known(game):
 			return "%s is in %s. We haven't been cleared to use the lanes yet, Captain. Ask me again when we have." % [name, data.systems[data.system_of(port)].name]
 		return _said(Places.about(game, port))
-	if game.voyage.is_empty() and HERE.any(func(w): return Reader._has(line, w)):
+	if (game.voyage.is_empty() or game.kept_in_port()) and HERE.any(func(w): return Reader._has(line, w)):
 		return Places.system_line(data, data.system_of(game.port)) if Reader._has(line, "this system") else _said(Places.about(game, game.port))
 	return ""
 
@@ -519,7 +522,7 @@ static func _fact(game, name: String) -> String:
 
 static func prompt(game, said: String) -> String:
 	var text: String = PERSONA + (STIRRING if stirring(game) else "")
-	text += "\nSTATUS: %s.\n" % ("in transit between ports" if not game.voyage.is_empty() else "docked")
+	text += "\nSTATUS: %s.\n" % ("in transit between ports" if not game.voyage.is_empty() and not game.kept_in_port() else "docked")
 	for shot in SHOTS:
 		text += "\nCaptain: %s\nShip: %s" % shot
 	return text + "\nCaptain: %s\nShip:" % said.left(200).replace("\n", " ")

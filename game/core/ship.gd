@@ -27,9 +27,14 @@ static func _seize(game, goods: Array, fine: int) -> void:
 	Money.pay(game, fine)
 
 
+# Days the crew will go between nights on the town: more if they sleep well.
+static func treat_every(game) -> int:
+	return game.data.rules.treat_every + (game.data.rules.upgrades.proper_bunks.treat_days if "proper_bunks" in game.matters.get("upgrades", []) else 0)
+
+
 static func missed_treats(game) -> void:
 	while game.day() > game.next_treat:
-		game.next_treat += game.data.rules.treat_every
+		game.next_treat += treat_every(game)
 		game.change_morale(-1)
 		game.events.append({"kind": "treat_missed"})
 
@@ -49,7 +54,7 @@ static func treat(game) -> String:
 	if game.cash < rules.treat_cost:
 		return "not enough cash"
 	if treat_is_due(game):
-		game.next_treat += rules.treat_every
+		game.next_treat += treat_every(game)
 	elif game.visit.extra_treat > 0 or game.morale >= 5:
 		return "a night on the town would do no good now"
 	else:

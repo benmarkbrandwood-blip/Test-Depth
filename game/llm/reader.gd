@@ -2,6 +2,7 @@
 # Never changes the game and never reads the spy case.
 extends RefCounted
 
+const Yards = preload("res://core/yards.gd")
 const Dive = preload("res://core/dive.gd")
 const Investigate = preload("res://core/investigate.gd")
 const Jobs = preload("res://core/jobs.gd")
@@ -390,7 +391,7 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			return [{"type": word}]
 		"patch", "repair":
 			var ids: Array = Faults.broken_ids(game) if word == "patch" else Faults.active_ids(game)
-			if game.port != data.rules.repair_port and word == "repair":
+			if word == "repair" and not Yards.mends(data, game.port):
 				ids = []
 			return Faults.named(game, said, ids, func(l, w): return _has(l, w)).map(func(id): return {"type": word, "fault": id})
 		"fit", "unfit":

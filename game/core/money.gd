@@ -79,7 +79,8 @@ static func wage(game) -> int:
 
 
 static func fuel(game, place: String) -> int:
-	return percent(game.data.ports[place].fuel_per_day, game.difficulty.costs)
+	var lean: int = game.data.rules.upgrades.lean_drive.fuel_percent if "lean_drive" in game.matters.get("upgrades", []) else 100
+	return percent(percent(game.data.ports[place].fuel_per_day, game.difficulty.costs), lean)
 
 
 static func mooring(game, place: String) -> int:

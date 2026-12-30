@@ -30,7 +30,7 @@ static func plan(game) -> void:
 		return
 	var by: Dictionary = by_setting(game)
 	var snag: int = by.snag + (c.unkept if not Faults.broken_ids(game).is_empty() else 0)
-	snag = maxi(2, snag - c.per_part * game.matters.get("upgrades", []).size())      # a ship with good parts in it stops less often
+	snag = maxi(2, snag - c.per_part * mini(6, game.matters.get("upgrades", []).size()))      # a ship with good parts in it stops less often
 	var roll: int = Rng._fnv1a("%d:lane:%d" % [game.game_seed, game.watch]) % 100
 	var when: int = game.watch + maxi(1, (v.arrive - game.watch) / 2)
 	if when >= v.arrive:

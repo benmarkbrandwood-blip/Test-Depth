@@ -493,7 +493,41 @@
    "fault": "dispenser",
    "cost": 600,
    "text": "A dispenser with a proper feed, which does not jam."
+  },
+  "steady_drive": {
+   "name": "Harmonic dampers",
+   "fault": "harmonics",
+   "cost": 900,
+   "text": "Heavy collars round the warp engine, which soak up the hum before it starts. The heat readings stay honest, and bombs can't set the drive shaking."
+  },
+  "sprung_fins": {
+   "name": "Sprung radiator fins",
+   "fault": "fin",
+   "cost": 850,
+   "text": "Radiator fins on proper springs. They don't stick, however hot the ship gets."
+  },
+  "lean_drive": {
+   "name": "Lean drive",
+   "fault": "",
+   "cost": 1200,
+   "fuel_percent": 80,
+   "text": "New nozzles and a better mix for the engines. The ship goes no faster, but it uses a fifth less reactant on every journey."
+  },
+  "proper_bunks": {
+   "name": "Proper bunks",
+   "fault": "",
+   "cost": 700,
+   "treat_days": 3,
+   "text": "Real mattresses, a curtain each, and a door that shuts quietly. The crew can go three days longer between nights on the town."
   }
+ },
+ "full_yards": ["kilnholm", "hulk"],
+ "small_yards": {
+  "bulwark": ["padded_vests", "strong_hatches"],
+  "slipway": ["strong_hatches", "sprung_fins", "steady_drive"],
+  "kettle": ["hardened_array", "deep_scanner"],
+  "tinker": ["lean_drive", "steady_dispenser", "sealed_recycler"],
+  "crossing": ["proper_bunks", "padded_vests"]
  },
  "deep_scanner_lost": 15,
  "pace": {

@@ -348,6 +348,36 @@
   "events/wave": [
    "story_wave"
   ],
+  "events/yard-antenna": [
+   "still_events_yard-antenna"
+  ],
+  "events/yard-bay": [
+   "still_events_yard-bay"
+  ],
+  "events/yard-brig": [
+   "still_events_yard-brig"
+  ],
+  "events/yard-cargo": [
+   "still_events_yard-cargo"
+  ],
+  "events/yard-drive": [
+   "still_events_yard-drive"
+  ],
+  "events/yard-lab": [
+   "still_events_yard-lab"
+  ],
+  "events/yard-medibay": [
+   "still_events_yard-medibay"
+  ],
+  "events/yard-off": [
+   "still_events_yard-off"
+  ],
+  "events/yard-tank": [
+   "still_events_yard-tank"
+  ],
+  "events/yard-work": [
+   "still_events_yard-work"
+  ],
   "evidence/item-graphite": [
    "still_evidence_item-graphite"
   ],

@@ -66,7 +66,7 @@ static func ask(game) -> String:
 
 
 static func can_shadow(game) -> bool:
-	return Bar.here(game) and not game.trace.is_empty() and game.trace.heard == 0 and (game.visit.has("ship_here") and not rigged(game) or rigged(game) and place(game) == game.port and not game.visit.has("shadowed"))
+	return Bar.here(game) and not game.yard_busy() and not game.trace.is_empty() and game.trace.heard == 0 and (game.visit.has("ship_here") and not rigged(game) or rigged(game) and place(game) == game.port and not game.visit.has("shadowed"))
 
 
 # A day lying in its shadow, played on the subspace scope.
@@ -75,9 +75,8 @@ static func shadow(game) -> String:
 		return "that ship isn't here to be shadowed"
 	game.visit.erase("ship_here")
 	game.visit["shadowed"] = 1
-	var before: int = game.day()
 	game.watch += game.WATCHES_PER_DAY
-	Money.pay(game, (game.day() - before) * Money.wage(game))
+	game.port_days(game.watch - game.WATCHES_PER_DAY)
 	Hunt.shadow(game)
 	game.events.append({"kind": "shadowing", "trace": game.trace.id})
 	return ""

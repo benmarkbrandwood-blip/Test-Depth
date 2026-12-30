@@ -313,6 +313,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 	var data = game.data
 	if not to is String or not data.ports.has(to) or not game.can_sail(game.port, to, dark):
 		return "no such journey"
+	if game.yard_busy():
+		return "the yard is still working on the ship"
 	if dark and not can_run_dark(game, to):
 		return "the ship can't run silent on this run"
 	var days: int = Fuel.days(game, game.port, to)

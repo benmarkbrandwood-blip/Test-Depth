@@ -3,6 +3,7 @@ extends RefCounted
 
 const Losses = preload("res://core/losses.gd")
 const Words = preload("words.gd")
+const Yards = preload("res://core/yards.gd")
 const Plot = preload("plot.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
@@ -536,6 +537,8 @@ static func top_bar(ui, box: Node) -> void:
 		where = "At the %s" % ui.data.stations[game.at].name.to_lower()
 	elif game.voyage.has("station"):
 		where = "To the %s, arriving %s" % [ui.data.stations[game.voyage.station].name.to_lower(), Words.watch(game.voyage.arrive)]
+	elif game.voyage.is_empty() and game.yard_busy():
+		where = "%s, in the yard until %s" % [where, Words.watch(game.visit.yard)]
 	elif not game.voyage.is_empty() and game.voyage.has("back"):
 		where = "Back to %s, arriving %s" % [where, Words.watch(game.voyage.arrive)]
 	elif not game.voyage.is_empty():
@@ -640,8 +643,8 @@ static func bottom_bar(ui, box: Node) -> void:
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
 		if not game.voyage.is_empty():
 			rest = mini(rest, game.voyage.arrive - game.watch)
-			_chip(ui, row, "Wait until arrival", {"type": "wait", "watches": game.voyage.arrive - game.watch})
-		var cost: String = " (%d cr wages)" % Money.wage(game) if game.voyage.is_empty() else ""
+			_chip(ui, row, "Wait it out" if game.kept_in_port() else "Wait until arrival", {"type": "wait", "watches": game.voyage.arrive - game.watch})
+		var cost: String = " (%d cr wages)" % Money.wage(game) if game.voyage.is_empty() and (game.watch + rest) / game.WATCHES_PER_DAY > game.visit.get("yard", 0) / game.WATCHES_PER_DAY else ""      # the yard's days are paid for
 		_chip(ui, row, "Wait until morning" + cost, {"type": "wait", "watches": rest})
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), under or not game.deciding.is_empty())     # not mid-scene
@@ -738,6 +741,9 @@ static func _journey(ui, page: Node) -> void:
 	var left: int = game.voyage.arrive - game.watch
 	if left <= 0:
 		return
+	if game.kept_in_port():
+		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": left}).name = "WaitItOut"
+		return
 	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
@@ -749,8 +755,10 @@ static func _busy(ui, page: Node) -> bool:
 		_text(page, "You have a decision to make first, on the Dock page.")
 	elif not ui.game.voyage.is_empty() and ui.game.voyage.get("dark", 0) == 1:
 		_text(page, "You're running silent, hidden in subspace until you arrive. Choose \"Continue the journey\" or \"Wait until arrival\". The pages will open once you've docked.")
+	elif ui.game.kept_in_port():
+		_text(page, Plot.held(ui.game) + " You can't trade, take jobs or use the yard until then.").name = "Held"
 	elif not ui.game.voyage.is_empty():
-		_text(page, "You can't do that until you've docked and you're back on your feet.")
+		_text(page, "You can't do that until you've docked.")
 	else:
 		return false
 	_journey(ui, page)
@@ -957,7 +965,8 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "%s, %s" % [Words.port(data, game.port), data.ports[game.port].kind], true)
 	if not game.voyage.is_empty() and game.voyage.get("from", "") != "wreck" and game.voyage.to != game.port and game.voyage.has("from") and Fuel.stop_days(game, game.voyage.from, game.voyage.to) > 0:
 		_text(page, "You've stopped at a depot on the way, to take on reactant." if Fuel.at_depot(game) else "It's a long lane. You'll spend one of the days at a depot, taking on reactant.")
-	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty():
+	_yard_wait(ui, page, " You can't leave until then, but the bar, the market and the rest are open to you.")
+	if not ui.route.is_empty() and game.voyage.is_empty() and game.deciding.is_empty() and not game.yard_busy():
 		var stops: Array = ui.route.map(func(p): return data.ports[p].name)
 		_text(page, "You still have a route to finish: %s." % ", ".join(stops))
 		_button(_row(page), "Carry on to %s" % data.ports[ui.route[0]].name, ui.carry_on).name = "CarryRoute"
@@ -991,7 +1000,7 @@ static func _port(ui, page: Node) -> void:
 		_last_call(ui, page)
 		return
 	if game.kept_in_port():
-		_text(page, "The ship is being held at %s until %s. You can't trade, take jobs or use the yard until then, but your own crew can still patch things up." % [Words.port(data, game.port), Words.watch(game.voyage.arrive)], true)
+		_text(page, Plot.held(game) + " You can't trade, take jobs or use the yard until then, but your own crew can still patch things up.", true)
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": game.voyage.arrive - game.watch})
 		_faults(ui, page)
 		return
@@ -1137,7 +1146,11 @@ static func _shipyard(ui, page: Node) -> void:
 	_text(page, "Shipyard at %s" % Words.port(data, game.port), true)
 	if _busy(ui, page):
 		return
-	if game.port == data.rules.repair_port:
+	if game.yard_busy():
+		_picture(page, yard_picture(game), 420)
+		_yard_wait(ui, page, " Their welders are all over the hull, so nothing else can be done here until then.")
+		return
+	if Yards.mends(data, game.port):
 		_text(page, "Repairs", true)
 		var any := false
 		for id in data.faults:
@@ -1150,9 +1163,10 @@ static func _shipyard(ui, page: Node) -> void:
 				_chip(ui, _row(page), Words.action(game, {"type": "repair", "fault": id}), {"type": "repair", "fault": id})
 		if not any:
 			_text(page, "Nothing aboard needs the yard at the moment.")
-	if game.port == data.rules.repair_port:
+	if Yards.mends(data, game.port):
 		_text(page, "Better parts", true)
-		for id in data.rules.upgrades:
+		_picture(page, "events/yard-drive", 200)
+		for id in Yards.parts(data, game.port):
 			var part: Dictionary = data.rules.upgrades[id]
 			if Upgrades.has(game, id):
 				_text(page, "%s: fitted." % part.name)
@@ -1163,6 +1177,8 @@ static func _shipyard(ui, page: Node) -> void:
 			else:
 				_text(page, "It costs %d cr." % part.cost)
 	var here: Array = data.pods.keys().filter(func(id): return data.pods[id].offered and game.port in data.pods[id].yards or Pods.is_return_place(game, id))
+	if not Yards.full(data, game.port) and Yards.mends(data, game.port):
+		_text(page, "This is a small yard. For everything else, go to %s." % " or ".join(data.rules.full_yards.map(func(p): return Words.port(data, p))))
 	if game.port in data.rules.command_return_at:
 		_text(page, "This is one of Command's yards. If Command has given you a pod, you can hand it back here.")
 	if here.is_empty():
@@ -1226,7 +1242,7 @@ static func _jobs(ui, page: Node) -> void:
 	_bar_work(ui, page)
 	_text(page, "Delivery job in hand", true)
 	if game.job.is_empty():
-		_text(page, "You don't have a job." if game.voyage.is_empty() else "You don't have a job. When you're docked, you'll find some here and on the Dock page.")
+		_text(page, "You don't have a job." if game.voyage.is_empty() else "You don't have a job. %s There'll be work to look at then." % Plot.held(game) if game.kept_in_port() else "You don't have a job. When you're docked, you'll find some here and on the Dock page.")
 		_work_here(ui, page)
 		_ship_state(ui, page)
 		return
@@ -1625,7 +1641,7 @@ static func _pods(ui, page: Node) -> void:
 		var row := _row(page)
 		if ResourceLoader.exists("res://art/pic/pods/%s.webp" % id):
 			_picture(row, "pods/" + id, 110, 200)
-		_text(row, "%s%s. %s" % [ui.data.pods[id].name, " (lent by Command)" if id in game.loaned else "", ui.data.pods[id].text])
+		_text(row, "%s%s%s. %s" % [ui.data.pods[id].name, " (lent by Command)" if id in game.loaned else "", "" if Pods.ready(game, id) else " (still being fitted)", ui.data.pods[id].text])
 	if game.pods.is_empty():
 		_text(page, "You haven't fitted any pods. A shipyard can do it.")
 
@@ -2259,10 +2275,26 @@ static func _map_job(ui, page: Node, offer: Dictionary, targets: Array) -> void:
 		_text(page, "Not now: %s." % why)
 
 
+# The picture for what the yard is doing: each pod has its own.
+static func yard_picture(game) -> String:
+	var own: String = "events/yard-%s" % game.visit.get("yard_pod", game.visit.get("yard_job", "work"))
+	return own if ResourceLoader.exists("res://art/pic/%s.webp" % own) else "events/yard-work"
+
+
+# The yard at work on a docked ship: what on, until when, and the way to pass the time. True if it is.
+static func _yard_wait(ui, page: Node, more := "") -> bool:
+	var game = ui.game
+	if not game.yard_busy() or not game.deciding.is_empty() or not game.fight.is_empty():
+		return false
+	_text(page, Plot.yard(game) + more, true).name = "YardBusy"
+	_chip(ui, _row(page), "Wait until the yard has finished", {"type": "wait", "watches": game.visit.yard - game.watch}).name = "YardWait"
+	return true
+
+
 # What it takes to reach the place picked, and the orders to set out.
 static func _selected(ui, page: Node) -> void:
 	var game = ui.game
-	if _busy(ui, page):
+	if _busy(ui, page) or _yard_wait(ui, page, " You can set out after that."):
 		return
 	var to: String = ui.port_pick
 	if to == "" or to == game.port:
@@ -2276,7 +2308,7 @@ static func _selected(ui, page: Node) -> void:
 			return
 		var sum: Dictionary = Routes.summary(game, path)
 		_text(page, "Route to %s: %s. It takes %d days, and costs about %d cr in wages, fuel and docking fees." % [Words.port(ui.data, to), " then ".join(path.map(func(p): return Words.port(ui.data, p))), sum.days, sum.cost])
-		var yards: Array = path.slice(0, path.size() - 1).filter(func(p): return ui.data.rules.repair_port == p)
+		var yards: Array = path.slice(0, path.size() - 1).filter(func(p): return Yards.mends(ui.data, p))
 		if not yards.is_empty():
 			_text(page, "You'll pass %s, which has a shipyard. If anything's broken, the ship will wait there for you." % Words.port(ui.data, yards[0]))
 		_blockade_lines(ui, page, path)
@@ -2325,7 +2357,7 @@ static func _blockade_lines(ui, page: Node, path: Array) -> void:
 static func _run_silent(ui, page: Node) -> void:
 	var game = ui.game
 	var to: String = ui.port_pick
-	if to == "" or to == game.port or game.at != "" or not game.deciding.is_empty() or not game.voyage.is_empty() or not game.can_sail(game.port, to):
+	if to == "" or to == game.port or game.at != "" or not game.deciding.is_empty() or not game.voyage.is_empty() or game.yard_busy() or not game.can_sail(game.port, to):
 		return
 	if Jobs.can_run_dark(game, to):
 		var reason: String = Jobs.dark_reason(game, to)

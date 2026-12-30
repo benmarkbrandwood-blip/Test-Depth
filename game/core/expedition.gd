@@ -159,7 +159,7 @@ static func finish(game) -> String:
 
 # Raw finds whose lab is fitted.
 static func testable(game) -> Array:
-	return game.finds.keys().filter(func(id): return game.finds[id].raw > 0 and Pods.has(game, game.data.expeditions.kinds[kind_of_item(game.data, id)].pod))
+	return game.finds.keys().filter(func(id): return game.finds[id].raw > 0 and Pods.ready(game, game.data.expeditions.kinds[kind_of_item(game.data, id)].pod))
 
 
 static func why_not_test(game) -> String:
@@ -329,7 +329,7 @@ static func take_backing(game) -> String:
 # A buyer the Captain keeps coming back to offers the laboratory now, to be paid from later sales: no interest, no date.
 static func deal_offered(game) -> bool:
 	var pod: Dictionary = game.data.pods.lab
-	return game.voyage.is_empty() and game.at == "" and game.expedition.is_empty() and not Pods.has(game, "lab") \
+	return game.voyage.is_empty() and game.at == "" and game.expedition.is_empty() and not game.yard_busy() and not Pods.has(game, "lab") \
 		and game.lab_deal.visits.get(game.port, 0) >= game.data.expeditions.deal.visits and Pods.bays_used(game) + pod.bays <= game.data.rules.bays
 
 
@@ -340,14 +340,14 @@ static func take_deal(game) -> String:
 	game.lab_deal.owed = pod.cost
 	Money.pay(game, pod.days * Money.wage(game))
 	game.pods.append("lab")
-	game.lay_up(pod.days)
+	game.yard_work(pod.days, "lab")
 	game.events.append({"kind": "lab_deal", "cost": pod.cost, "share": game.data.expeditions.deal.share})
 	return ""
 
 
 # Time passes in port: the watches, and the crew's wages for the days that turn over.
 static func _days(game, days: int) -> void:
-	var before: int = game.day()
+	var since: int = game.watch
 	game.watch += days * game.WATCHES_PER_DAY
 	Jobs.expire(game)
-	Money.pay(game, (game.day() - before) * Money.wage(game))
+	game.port_days(since)

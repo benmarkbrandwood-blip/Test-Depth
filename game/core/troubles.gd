@@ -93,7 +93,7 @@ static func after_bomb(game) -> void:
 		return
 	if _roll(game, "start") > cfg(game).start_percent:
 		return
-	var ids: Array = cfg(game).kinds.keys().filter(func(k): return cfg(game).kinds[k].bomb)
+	var ids: Array = cfg(game).kinds.keys().filter(func(k): return cfg(game).kinds[k].bomb and not (k == "harmonics" and "steady_drive" in game.matters.get("upgrades", [])))      # dampers keep the drive quiet
 	start(game, ids[_roll(game, "which") % ids.size()])
 
 

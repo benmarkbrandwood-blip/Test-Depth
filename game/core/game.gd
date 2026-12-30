@@ -21,6 +21,7 @@ const Boarding = preload("boarding.gd")
 const Dive = preload("dive.gd")
 const Pods = preload("pods.gd")
 const Upgrades = preload("upgrades.gd")
+const Yards = preload("yards.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
 const Bounty = preload("bounty.gd")
@@ -381,7 +382,7 @@ func _moves() -> Array:
 	for id in data.stations:
 		if Stations.can_go(self, id) == "":
 			out.append({"type": "go_station", "station": id})
-	for place in data.ports:
+	for place in data.ports if not yard_busy() else {}:
 		if can_sail(port, place):
 			out.append({"type": "travel", "to": place})
 		if can_sail(port, place, true) and Jobs.can_run_dark(self, place) and Jobs.dark_reason(self, place) != "":
@@ -755,7 +756,7 @@ func apply(action: Dictionary) -> String:
 		"patch":
 			why = Faults.patch(self, action.get("fault", "recycler"))
 		"repair":
-			var at_yard: bool = port == data.rules.repair_port
+			var at_yard: bool = Yards.mends(data, port) and not yard_busy()
 			why = Faults.repair(self, action.get("fault", "recycler"))
 			if why == "" and not at_yard:
 				Bar.after_repair(self, action.get("fault", "recycler"))
@@ -875,6 +876,32 @@ func kept_in_port() -> bool:
 	return at == "" and not voyage.is_empty() and voyage.to == port and not voyage.has("from") and not voyage.has("back") and not voyage.has("station")
 
 
+# The yard has the ship for some days. The Captain and crew are free of the port meanwhile (the market, the bar, jobs, money):
+# only setting out, and more work in the yard, must wait. Kept with the visit, since the ship can't leave before it is done.
+func yard_busy() -> bool:
+	return visit.get("yard", 0) > watch
+
+
+func yard_work(days: int, pod := "", job := "") -> void:
+	visit["yard"] = watch + days * WATCHES_PER_DAY
+	visit.erase("yard_pod")
+	visit.erase("yard_job")
+	if job != "":
+		visit["yard_job"] = job
+	if pod != "":
+		visit["yard_pod"] = pod
+
+
+# Days that have turned over in port since a watch: the crew's wages (those for the yard's days were paid with the work), and
+# word from the yard when it has finished.
+func port_days(since: int) -> void:
+	var paid: int = 1 + mini(watch, maxi(since, visit.get("yard", 0))) / WATCHES_PER_DAY
+	if day() > paid:
+		Money.pay(self, (day() - paid) * Money.wage(self))
+	if visit.get("yard", 0) > since and not yard_busy():
+		events.append({"kind": "yard_done"})
+
+
 func lay_up(days: int) -> void:
 	var from: int = watch if voyage.is_empty() else voyage.arrive
 	voyage = {"to": port, "arrive": from + days * WATCHES_PER_DAY}
@@ -897,7 +924,7 @@ func change_morale(by: int) -> void:
 
 # Time passes: a wait, or the watches a scan takes. A hunter, a drone, a boarding or the arrival cuts it short.
 func _pass(watches: int) -> void:
-	var before: int = day()
+	var since: int = watch
 	var under_way: bool = not voyage.is_empty()
 	for stop in ["hunter", "deep", "board", "snag", "luck"]:      # the wait is cut short; refusing would warn of the hunter
 		if voyage.has(stop):
@@ -924,5 +951,5 @@ func _pass(watches: int) -> void:
 			Dive.start(self)
 		elif watch == voyage.arrive:
 			Jobs.arrive(self)
-	elif day() > before:      # crew wages run in port too; at sea they were paid on leaving
-		Money.pay(self, (day() - before) * Money.wage(self))
+	else:      # crew wages run in port too; at sea they were paid on leaving
+		port_days(since)

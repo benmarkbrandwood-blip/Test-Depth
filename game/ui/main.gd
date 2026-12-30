@@ -2,6 +2,7 @@
 # The only state kept is what is being looked at. The page is rebuilt after every click.
 extends Control
 
+const Yards = preload("res://core/yards.gd")
 const Rng = preload("res://core/rng.gd")
 const GameData = preload("res://core/game_data.gd")
 const Game = preload("res://core/game.gd")
@@ -281,7 +282,7 @@ func _continue_route() -> void:
 
 # The names of what needs mending, if this stop is the yard and anything does; "" otherwise.
 func yard_wanted() -> String:
-	if game == null or game.port != data.rules.repair_port:
+	if game == null or not Yards.mends(data, game.port):
 		return ""
 	var names: Array = data.faults.keys().filter(func(id): return game.faults[id].broken or game.faults[id].patched).map(func(id): return data.faults[id].name.to_lower())
 	return "" if names.is_empty() else ("the %s needs mending" % names[0] if names.size() == 1 else "%s need mending" % " and ".join(names))

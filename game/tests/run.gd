@@ -105,6 +105,7 @@ func _init() -> void:
 		test_job_rules()
 		test_two_jobs()
 		test_people()
+		test_ship_plan()
 		test_ways()
 		test_night_out()
 		test_risk_and_choice_pay()
@@ -155,6 +156,7 @@ func _init() -> void:
 		test_clients()
 		test_loose_tongues()
 		test_upgrades()
+		test_yards()
 		test_savings()
 		test_settings_differ()
 		test_snags()
@@ -533,7 +535,7 @@ func end_duel(game) -> void:
 
 
 func wait_out(game) -> void:
-	while not game.voyage.is_empty():
+	while not game.voyage.is_empty() or game.yard_busy():
 		end_duel(game)
 		var why: String = game.apply({"type": "wait", "watches": 1})
 		if why != "":              # a stuck game must fail a check, not hang the run
@@ -1880,8 +1882,23 @@ func test_pods() -> void:
 	var day: int = game.day()
 	check(game.apply({"type": "fit", "pod": "cargo"}) == "", "the cargo pod is fitted")
 	check(game.cash == cash - 900 - 2 * data.rules.wage_per_day and Market.hold(game) == 24, "900 and two days' wages; the hold is 24")
-	check(game.apply({"type": "buy", "good": "staples", "crates": 1}) != "", "the ship is laid up while they work")
+	check(game.yard_busy() and game.voyage.is_empty() and not game.legal_actions().any(func(a): return a.type in ["travel", "fit", "unfit", "add_bay", "upgrade", "go_station"]), "the yard has the ship: nobody sets out, and nothing else is fitted")
+	check(game.apply({"type": "travel", "to": "haven"}) == "the yard is still working on the ship", "and says why")
+	check(Market.space(game) == 16 and game.legal_actions().any(func(a): return a.type == "buy") and game.legal_actions().any(func(a): return a.type == "accept") and load("res://core/bar.gd").here(game), "the market, the jobs and the bar are open, but the new room isn't there yet")
+	check(Save.to_text(Save.from_text(Save.to_text(game), data).game) == Save.to_text(game), "a ship in the yard saves and loads")
+	var old: Dictionary = JSON.parse_string(Save.to_text(game))
+	old.voyage = {"to": "kilnholm", "arrive": old.visit.yard}      # as it used to be stored
+	old.visit.erase("yard")
+	old.visit.erase("yard_pod")
+	var kept = Save.from_text(JSON.stringify(old, "\t", true, true), data).game
+	check(kept != null and kept.voyage.is_empty() and kept.visit.yard == game.visit.yard and kept.visit.yard_pod == "cargo", "an older save in a yard opens the port too")
+	cash = game.cash
 	wait_out(game)
+	check(game.cash == cash and game.events.any(func(e): return e.kind == "yard_done"), "the wages for those days were paid with the work, and the yard says when it's done")
+	var later: int = game.cash
+	game.apply({"type": "wait", "watches": 4})
+	check(game.cash == later - data.rules.wage_per_day, "the next day costs its wages")
+	game.watch -= 4
 	check(game.day() == day + 2 and Market.space(game) == 24, "two days later the new room is free")
 	check(Reader.actions(game, "unfit", "take off the cargo pod") == [{"type": "unfit", "pod": "cargo"}], "typed orders take a pod off")
 	check(Reader.actions(game, "fit", "fit the brig") == [], "and a pod cannot be fitted with the bay taken")
@@ -4702,11 +4719,11 @@ func test_passenger() -> void:
 	load("res://core/passenger.gd").settle(game)
 	check(game.passenger.has("asked") and game.events.any(func(e): return e.kind == "passenger_asked"), "Brandt asks")
 	check(game.apply({"type": "add_bay"}) == "" and Pods.bays(game) == 2, "a second bay")
-	game.voyage = {}
+	game.visit = game.new_visit()
 	check(game.apply({"type": "fit", "pod": "brig"}) == "", "the brig")
-	game.voyage = {}
+	game.visit = game.new_visit()
 	check(game.apply({"type": "fit", "pod": "lab"}) == "", "and the laboratory beside it")
-	game.voyage = {}
+	game.visit = game.new_visit()
 	check(not game.legal_actions().any(func(a): return a.type == "take_host"), "nobody to take here")
 	game.port = "citadel"
 	game.visit = game.new_visit()
@@ -5089,7 +5106,7 @@ func test_bar_repairs() -> void:
 	var Faults = load("res://core/faults.gd")
 	var port := ""
 	for p in data.ports:
-		if data.ports[p].kind in data.bar.kinds and p != data.rules.repair_port:
+		if data.ports[p].kind in data.bar.kinds and not load("res://core/yards.gd").mends(data, p):
 			port = p
 			break
 	check(port != "", "a port with a bar and no yard exists")
@@ -5238,7 +5255,7 @@ func test_upgrades() -> void:
 	var game = fresh()
 	game.port = data.rules.repair_port
 	game.voyage = {}
-	game.cash = 5000
+	game.cash = 12000
 	check(game.legal_actions().any(func(a): return a.type == "upgrade" and a.part == "sealed_recycler"), "the yard offers a sealed recycler")
 	Faults.start(game, "recycler")
 	check(Faults.is_broken(game, "recycler"), "a recycler can fail")
@@ -5248,9 +5265,54 @@ func test_upgrades() -> void:
 	Faults.start(game, "recycler")
 	check(not Faults.is_broken(game, "recycler"), "the new recycler never fails")
 	check(not game.legal_actions().any(func(a): return a.type == "upgrade" and a.part == "sealed_recycler"), "it is not offered twice")
+	var fuel: int = Money.fuel(game, "haven")
+	check(game.apply({"type": "upgrade", "part": "lean_drive"}) == "" and Money.fuel(game, "haven") == fuel * 80 / 100, "a lean drive burns a fifth less")
+	for part in ["sprung_fins", "steady_drive"]:
+		check(game.apply({"type": "upgrade", "part": part}) == "", part)
+	for fault in ["fin", "harmonics"]:
+		Faults.start(game, fault)
+		check(not Faults.is_broken(game, fault), fault + ": never again")
+	check(game.apply({"type": "upgrade", "part": "proper_bunks"}) == "", "proper bunks")
+	game.next_treat = game.day()
+	check(game.apply({"type": "treat"}) == "" and game.next_treat == game.day() + data.rules.treat_every + 3, "and the crew wait longer for the next night out")
 	game.port = "haven"
 	check(game.apply({"type": "upgrade", "part": "hardened_array"}) != "", "only the yard fits parts")
-	check(Save.from_text(Save.to_text(game), data).game.matters.upgrades == ["sealed_recycler"], "and the part is saved")
+	check(Save.from_text(Save.to_text(game), data).game.matters.upgrades.size() == 5, "and the part is saved")
+
+
+# Two yards do everything, and the small ones a few things each.
+func test_yards() -> void:
+	var Yards = load("res://core/yards.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.cash = 20000
+	for place in data.rules.full_yards:
+		check(Yards.parts(data, place).size() == data.rules.upgrades.size() and Yards.pods(data, place).size() == data.pods.values().filter(func(p): return p.offered).size(), place + " does everything")
+	for place in data.rules.small_yards:
+		game.port = place
+		game.visit = game.new_visit()
+		var legal: Array = game.legal_actions()
+		check(data.has_yard(place) and not Yards.pods(data, place).is_empty() and not Yards.pods(data, place).has("lab"), place + ": something, but not everything")
+		check(legal.filter(func(a): return a.type == "upgrade").map(func(a): return a.part) == data.rules.upgrades.keys().filter(func(id): return id in Yards.parts(data, place)) and legal.filter(func(a): return a.type == "fit").size() == Yards.pods(data, place).size(), place + ": what it says is what it sells")
+		Faults.start(game, "recycler")
+		check(game.legal_actions().has({"type": "repair", "fault": "recycler"}) and game.apply({"type": "repair", "fault": "recycler"}) == "", place + ": repairs")
+		check(" ".join(load("res://core/places.gd").about(game, place)).contains("small shipyard"), place + ": the Map says so")
+	game.port = "gutter"
+	check(Yards.nearest(game, data.rules.full_yards) == "hulk", "the nearer of the two is named")
+	var Routes = load("res://core/routes.gd")
+	for from in ["haven", "gutter", "ember", "slipway"]:
+		game.port = from
+		var days := func(p): return Routes.summary(game, Routes.plan(game, p)).days if p != from else 0
+		var all: Array = data.rules.full_yards + data.rules.small_yards.keys()
+		check(days.call(Yards.nearest(game, all)) == all.map(days).min(), "the nearest yard is the fewest days off, from " + from)
+	game.port = "gutter"
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "seen": []}
+	game.waking = {"day": 1, "stage": 0, "picked": [], "done": 1}
+	game.passenger = {"asked": 1}
+	check(load("res://core/comms.gd").hint(game).place == "hulk", "in the story as well")
+	game.port = "hulk"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "add_bay"}) == "" and game.visit.yard_job == "bay", "and a second bay can be opened there")
 
 
 func test_loose_tongues() -> void:
@@ -5771,15 +5833,15 @@ func test_passenger_tracker() -> void:
 	game.passenger = {"asked": 0}
 	var owed: int = game.career.owed
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "unfit", "pod": "antenna"}, {"type": "fit", "pod": "lab"}]:
-		game.voyage = {}
+		game.visit = game.new_visit()
 		var cash: int = game.cash
 		check(game.apply(step) == "", "a tracker can make room: %s" % [step])
 		if step.type == "unfit":
 			check(game.cash <= cash and game.career.owed == owed, "no money back for an unpaid rig, and the debt stands")
 	game.passenger["done"] = 0
-	game.voyage = {}
+	game.visit = game.new_visit()
 	check(game.apply({"type": "unfit", "pod": "brig"}) == "", "the brig can come off again")
-	game.voyage = {}
+	game.visit = game.new_visit()
 	var before: int = game.cash
 	check(game.apply({"type": "fit", "pod": "antenna"}) == "" and before - game.cash < data.pods.antenna.cost, "and the rig goes back for the yard's time only")
 

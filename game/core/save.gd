@@ -137,7 +137,7 @@ static func from_text(text: String, data) -> Dictionary:
 			and state.told.lines.all(func(l): return l is Array and l.size() == 2 and l[0] is int and l[1] is String)):
 		return _refuse("the save file is damaged: log")
 	for key in TABLES:
-		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station", "contact_kind", "prey"], "director": ["omen"]}.get(key, [])
+		var text_fields: Array = {"job": ["id"], "voyage": ["to", "from", "station", "contact_kind", "prey"], "director": ["omen"], "visit": ["yard_pod", "yard_job"]}.get(key, [])
 		if not state.get(key) is Dictionary or not _all_numbers(state[key], text_fields):
 			return _refuse("the save file is damaged: " + key)
 	if not state.get("notes") is Array or not state.notes.all(func(n): return _good_note(n, data)):
@@ -328,6 +328,12 @@ static func from_text(text: String, data) -> Dictionary:
 	game.told = state.told
 	for key in TABLES + ["morale", "nerve_until", "next_treat", "notes", "deadline", "dive_in", "pursuit", "pods", "loaned", "finds", "surveyed", "expedition", "known", "states", "states_day", "difficulty", "duel", "hunt", "ledger", "lab_deal", "heard", "fight", "notoriety", "dead", "mercs", "skill", "warrant", "prisoner", "served", "career", "times", "picked", "glut", "trace", "quotes", "dossier", "waking", "passenger", "moons", "matters", "extra_bay"] + PLAIN:
 		game.set(key, state[key])
+	var work: Array = game.history.filter(func(a): return not a.type in ["wait", "patch"])
+	if game.kept_in_port() and not work.is_empty() and work[-1].type in ["fit", "unfit", "add_bay"]:      # an older save in a yard: it used to be stored as a journey
+		game.visit["yard"] = game.voyage.arrive
+		game.voyage = {}
+		if work[-1].type == "fit":
+			game.visit["yard_pod"] = work[-1].pod
 	if state.version < 38:
 		Diary.join(game)
 	elif Diary.good(state.get("diary"), data):
@@ -429,7 +435,7 @@ static func _bad_trade(state: Dictionary, data) -> String:
 	for who in state.debts:
 		if not (who in data.rules.sharks or who == "bank") or not state.debts[who] is Dictionary or not state.debts[who].has_all(["owed", "due"]):
 			return "debts"
-	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]):
+	if not state.visit.has_all(["sold", "borrowed", "repaid", "extra_treat", "rolled"]) or state.visit.has("yard_pod") and not state.visit.yard_pod in state.pods:
 		return "visit"
 	if not state.at is String or not (state.at == "" or state.stations.has(state.at)) or state.stations.keys().any(func(id): return not data.stations.has(id)) \
 			or state.stations.values().any(func(s): return not s.has_all(["known", "claimed", "stock", "cost", "traffic", "last"]) or s.stock.keys().any(func(g): return not data.goods.has(g) or not s.cost.has(g))):

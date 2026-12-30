@@ -5,6 +5,7 @@ extends RefCounted
 const Dossier = preload("dossier.gd")
 const Passenger = preload("passenger.gd")
 const Pods = preload("pods.gd")
+const Yards = preload("yards.gd")
 const Chord = preload("chord.gd")
 const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
@@ -123,8 +124,9 @@ static func hint(game) -> Dictionary:
 		return {}
 	if game.passenger.has("id"):
 		return _pods(game) if not game.passenger.has("assayed") and not "lab" in game.pods else {"call": "assay" if not game.passenger.has("assayed") else "decide", "args": []}
+	var yard: String = Yards.nearest(game, data.rules.full_yards)
 	if game.extra_bay == 0:
-		return {"call": "bay", "args": [data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
+		return {"call": "bay", "args": [data.ports[yard].name], "place": yard}
 	if not ("brig" in game.pods and "lab" in game.pods):
 		return _pods(game)
 	for id in data.dossier.leaders:
@@ -137,8 +139,9 @@ static func hint(game) -> Dictionary:
 # The pods still to be fitted for the one in the brig, and the yard that fits them.
 static func _pods(game) -> Dictionary:
 	var data = game.data
+	var yard: String = Yards.nearest(game, data.rules.full_yards)
 	var want: Array = ["brig", "lab"].filter(func(id): return not id in game.pods).map(func(id): return "the " + data.pods[id].name.to_lower())
-	return {"call": "pods", "args": [" and ".join(want), data.ports[data.pods.brig.yards[0]].name], "place": data.pods.brig.yards[0]}
+	return {"call": "pods", "args": [" and ".join(want), data.ports[yard].name], "place": yard}
 
 
 # Who calls: Command's liaison (0) until the first Moon has been met, then the ship (1), which has taken over.

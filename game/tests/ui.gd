@@ -566,6 +566,7 @@ func brief() -> void:
 			ui.game.port = "citadel"
 			ui.game.visit["black"] = 1
 		ui.game.voyage = {}
+		ui.game.visit.erase("yard")
 		var chip_for := find_chip(step)
 		check(chip_for != null, "chapter 4, a chip for %s" % step.type)
 		if chip_for == null:
@@ -1623,6 +1624,33 @@ func luck_screens() -> void:
 	ui.game.lay_up(3)
 	ui.refresh()
 	check(ui.game.kept_in_port() and not "Signals" in ui.tabs() and not ui.game.legal_actions().any(func(a): return a.type == "scan"), "held in a yard, there's no Signals tab and nothing to scan")
+	for name in ui.tabs():
+		ui.look_at("tab", name)
+		check(not ["still travelling", "Continue the journey", "until you've docked", "When you're docked", "Wait until arrival", "on your feet"].any(func(w): return _on_screen(ui, w)), name + ": a ship held in port isn't told it's travelling")
+	# in the yard's hands: the port is open, and only leaving and the yard itself wait
+	ui.start(6)
+	ui.game.port = "kilnholm"
+	ui.game.chapter = {"closed": 1, "day": 1}
+	ui.game.cash = 9000
+	ui.act({"type": "fit", "pod": "lab"})
+	check("Shipyard" in ui.tabs() and "Bar" in ui.tabs() and not "Signals" in ui.tabs(), "in the yard: the tabs of a docked ship")
+	for name in ui.tabs():
+		ui.look_at("tab", name)
+		scan(ui)
+		check(not ["still travelling", "Continue the journey", "until you've docked", "Wait until arrival", "on your feet"].any(func(w): return _on_screen(ui, w)), name + ": a ship in the yard isn't told it's travelling")
+	ui.look_at("tab", "Market")
+	check(chips(ui, []).any(func(c): return c.get_meta("action").type == "buy"), "the market is open")
+	ui.look_at("tab", "Jobs")
+	check(not ui.game.legal_actions().any(func(a): return a.type == "travel"), "but nobody sets out")
+	ui.port_pick = "haven"
+	for name in ["Dock", "Map", "Shipyard"]:
+		ui.look_at("tab", name)
+		check(_on_screen(ui, "The yard is fitting the laboratory") and ui.find_child("YardWait", true, false) != null and not _on_screen(ui, "Set course for"), name + ": what the yard is doing, until when, and a way to pass the time")
+	check(_art(ui, []).has("events/yard-lab") or _art(ui, []).has("events/yard-work"), "with its picture")
+	ui.find_child("YardWait", true, false).pressed.emit()
+	check(not ui.game.yard_busy() and ui.message.contains("The yard has finished"), "and it says when it's done: " + ui.message)
+	ui.look_at("tab", "Map")
+	check(_on_screen(ui, "Set course for"), "then the ship can go")
 	ui.start(6)
 	var game = ui.game
 	game.chapter = {"outcome": "sandbox", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}

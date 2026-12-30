@@ -3,6 +3,7 @@
 # (docs/plan-g60-places.md)
 extends RefCounted
 
+const Yards = preload("yards.gd")
 const CHEAP := 85        # percent of the usual price at or under which a thing is plentiful
 const DEAR := 115        # and at or over which it is scarce
 const RUN_BY := {"brokers": "The Brokers run it.", "guild": "The Guild runs it.", "consortium": "The Consortium runs it.", "union": "The Union runs it.",
@@ -65,6 +66,8 @@ static func about(game, port: String) -> Array:
 	var told: Dictionary = data.places.places[port]
 	var home: Dictionary = data.systems[data.system_of(port)]
 	var out: Array = ["%s: %s, in %s" % [place.name, place.kind, home.name], told.world, "The people: " + told.people, "The work: " + told.work, "%s %s" % [RUN_BY[place.faction], told.ruler], trade(data, port)]
+	if Yards.about(data, port) != "":
+		out.append(Yards.about(data, port))
 	var now: Dictionary = game.states.get(home.id, {})
 	if now.get("id", "") != "":
 		out.append("At the moment: " + data.states[now.id].headline % home.name)

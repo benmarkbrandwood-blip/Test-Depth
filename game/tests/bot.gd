@@ -491,7 +491,7 @@ func bounty_move(game, legal: Array) -> Dictionary:
 		var w: Dictionary = Bounty.entry(game, game.warrant.id)
 		goal = [w.hides[game.warrant.seen_a], w.hides[game.warrant.seen_b]]
 	elif not Pods.has(game, "brig") and game.cash >= 1700:
-		goal = data.pods.brig.yards
+		goal = data.rules.full_yards
 	else:
 		var free: Array = game.data.bounty.warrants.filter(func(w): return Bounty.kind(w) == "" and Bounty.can_hold(game, w) and game.day() - game.served.get(w.id, -1000) >= w.again)
 		var top := 0
