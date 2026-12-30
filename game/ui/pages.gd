@@ -2820,19 +2820,11 @@ static func _passenger(ui, page: Node) -> void:
 	if not game.passenger.has("id"):
 		_liaison(ui, page, "face/brandt-cover", ui.data.passenger.brief.lines)
 		_picture(page, "events/parasite-corridor", 200)
-		var wants := PackedStringArray()
-		if game.extra_bay == 0:
-			wants.append("a second bay (Kilnholm yard, %d cr)" % ui.data.passenger.bay.cost)
-		for pod in ["brig", "lab"]:
-			if not pod in game.pods:
-				wants.append("the %s" % ui.data.pods[pod].name.to_lower())
-		if not wants.is_empty():
-			_text(page, "Still wanted: %s." % ", ".join(wants))
-		var held: PackedStringArray = []
-		for id in ui.data.dossier.leaders:
-			if Dossier.holds(game, id):
-				held.append("%s at %s" % [ui.data.dossier.leaders[id].name, Words.port(ui.data, ui.data.dossier.leaders[id].port)])
-		_text(page, "Files that hold: %s." % ", ".join(held))
+		for line in host_steps(game, ui.data):
+			_text(page, line)
+		var next: String = host_next(game, ui.data)
+		if next != "" and next != game.port:
+			_on_map(ui, _row(page), next, "Show %s on map" % Words.port(ui.data, next))
 		if not game.prisoner.is_empty():
 			_text(page, "You already have someone in the brig. Hand them over first.")
 	elif not game.passenger.has("assayed"):
@@ -2929,21 +2921,7 @@ static func plot_items(game, data) -> Array:
 		if game.passenger.has("id"):
 			items.append({"title": "A host aboard", "text": "%s is in the brig. Have the surgeon examine them at a dock (a day), then decide what happens to them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
 		else:
-			var wants := PackedStringArray()
-			if game.extra_bay == 0:
-				wants.append("a second bay (Kilnholm yard, %d cr)" % data.passenger.bay.cost)
-			for pod in ["brig", "lab"]:
-				if not pod in game.pods:
-					wants.append("the %s fitted at a yard" % data.pods[pod].name.to_lower())
-			var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
-			var text := "Brandt wants one of the leaders alive, one whose file holds. "
-			if not wants.is_empty():
-				text += "Still wanted: " + ", ".join(wants) + ". "
-			if held.is_empty():
-				text += "No file holds yet."
-			else:
-				text += "Run silent into %s and fight through the guard." % Words.port(data, data.dossier.leaders[held[0]].port)
-			items.append({"title": "One of them, alive", "text": text, "port": data.dossier.leaders[held[0]].port if not held.is_empty() else ""})
+			items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
 		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)
@@ -2955,6 +2933,34 @@ static func plot_items(game, data) -> Array:
 			var now: Dictionary = Moons.current(game, on)
 			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask], "port": ""})
 	return items
+
+
+# Chapter 4 in order: what is done, what is still to do, and where.
+static func host_steps(game, data) -> Array:
+	var yard: String = Words.port(data, data.pods.brig.yards[0])
+	var out: Array = ["Brandt wants one of the leaders alive, one whose file holds."]
+	out.append("1. A second bay: done." if game.extra_bay > 0 else "1. Open a second bay at the yard at %s (%d cr)." % [yard, data.passenger.bay.cost])
+	out.append("2. The %s: fitted." % data.pods.brig.name.to_lower() if "brig" in game.pods else "2. Fit the %s at %s (%d cr). You need it before you can take anyone." % [data.pods.brig.name.to_lower(), yard, data.pods.brig.cost])
+	out.append("3. The %s: fitted." % data.pods.lab.name.to_lower() if "lab" in game.pods else "3. Fit the %s at %s (%d cr). It isn't done at the leader's place, and the %s won't do instead. You can fit it before you take someone or after, but the surgeon can't examine them without it." % [data.pods.lab.name.to_lower(), yard, data.pods.lab.cost, data.pods.medibay.name.to_lower()])
+	var held: Array = data.dossier.leaders.keys().filter(func(id): return Dossier.holds(game, id))
+	if held.is_empty():
+		out.append("4. Take one of them. No file holds yet.")
+	else:
+		out.append("4. Take one of these: %s. Run silent to get there, and fight your way through the guard." % ", ".join(held.map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, Words.port(data, data.dossier.leaders[id].port)])))
+		if Passenger.here(game) != "" and game.voyage.is_empty() and "brig" in game.pods and game.visit.get("black", 0) != 1:
+			out.append("You docked here openly, so you can't take %s on this visit. Leave, and come back by running silent." % data.dossier.leaders[Passenger.here(game)].name)
+	out.append("5. Have the surgeon examine them, at any dock.")
+	return out
+
+
+# Where the next of those steps is: the yard while something has to be fitted, then the leader's place.
+static func host_next(game, data) -> String:
+	if game.extra_bay == 0 or not "brig" in game.pods or not "lab" in game.pods:
+		return data.pods.brig.yards[0]
+	for id in data.dossier.leaders:
+		if Dossier.holds(game, id):
+			return data.dossier.leaders[id].port
+	return ""
 
 
 static func _plot(ui, page: Node) -> void:

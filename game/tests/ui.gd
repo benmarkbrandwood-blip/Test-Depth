@@ -558,6 +558,7 @@ func brief() -> void:
 	ui.refresh()
 	ui.look_at("tab", "Jobs")
 	check(_on_screen(ui, "One of them, alive") and _on_screen(ui, "second bay"), "the host job is listed on the Jobs tab")
+	host_job()
 	scan(ui)
 	ui.look_at("tab", "Dock")
 	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
@@ -2589,3 +2590,22 @@ func _run() -> void:
 		DirAccess.remove_absolute(ui.save_dir.path_join(file))
 	DirAccess.remove_absolute(ui.save_dir)
 	quit(1 if failures > 0 else 0)
+
+
+# Chapter 4 says what to do in order, where, and why nobody can be taken by a ship that docked openly.
+func host_job() -> void:
+	var Pages = load("res://ui/pages.gd")
+	var game = Save.from_text(Save.to_text(ui.game), ui.data).game
+	game.passenger = {"asked": 0}
+	game.dossier.seen = [{"leader": "orrey", "way": "bar", "day": 0, "told": true}, {"leader": "orrey", "way": "dispatch", "day": 0, "told": true}]
+	game.extra_bay = 1
+	game.pods = ["brig"]
+	game.voyage = {}
+	game.port = "tollhouse"
+	game.visit = game.new_visit()
+	var said: String = "\n".join(Pages.host_steps(game, ui.data))
+	check(said.contains("1. A second bay: done.") and said.contains("2. The brig: fitted.") and said.contains("3. Fit the laboratory at Kilnholm") and said.contains("the medibay won't do"), "the steps, done and to do: " + said)
+	check(said.contains("You docked here openly") and Pages.host_next(game, ui.data) == "kilnholm", "why nobody can be taken now, and where to go next")
+	game.pods = ["brig", "lab"]
+	game.visit["black"] = 1
+	check(not "\n".join(Pages.host_steps(game, ui.data)).contains("openly") and Pages.host_next(game, ui.data) == "tollhouse", "all fitted, and come in unseen: the leader is next")

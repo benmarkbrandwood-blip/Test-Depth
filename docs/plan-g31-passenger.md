@@ -21,3 +21,7 @@
 - Taking someone has a cost and no risk. A fight like the bar fights could replace it.
 - Attention is words only; nothing rises or ends yet (chapter 5 and 6).
 - **The text is a draft the operator has not read.**
+
+## The steps are listed in order (2026-12-30)
+
+Operator: "it is unclear; it says go to tollgate, I have the extra pod fitted, do I need the medical bay before tollhouse or does it get done there?" The Dock and Jobs pages now give five numbered steps with what is done, where the rest is done and what it costs; say that the laboratory is not the medibay and can be fitted before or after; and say so when the ship has docked openly at a leader's place (`host_steps`, `host_next` in `game/ui/pages.gd`). The rules are unchanged.

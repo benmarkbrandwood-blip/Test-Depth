@@ -21,6 +21,7 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - What is wrong aboard is on the Ship page, which opens when the ship drops out of warp; the crew can patch faults on a journey (G73, `docs/plan-g73-trouble-on-the-ship-page.md`).
 - The Log is written down as things happen, and kept in the save (G74, `docs/plan-g74-the-log-is-kept.md`). It used to be worked out afresh, and could stop early.
 - The Signals tab is no longer there while the ship is held at a dock or in a yard.
+- Chapter 4 lists what to do in five steps, with what is done and where the next one is.
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 
