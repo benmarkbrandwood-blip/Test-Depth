@@ -6582,6 +6582,13 @@ func test_diary() -> void:
 	check(game.diary.due.any(func(x): return x.id == "echo_right" and x.slots.person == "Kovac"), "to be looked back on")
 	game.hired["kovac"] = "varga"
 	check("Kovac" in game.diary.pages[0].text, "an old page keeps the old name")
+	var late = Save.from_text(text, data).game            # finished a day late, when that day had no page of its own
+	late.diary.best = {}
+	late.diary.day += 1
+	late.watch += 4
+	var line: String = Diary.asking(late).lines[1].text
+	check(late.apply({"type": "diary", "choice": 1}) == "" and late.diary.pages.any(func(p): return line in p.text and p.day == late.day() - 1) and late.diary.ask.is_empty(), "words written late are never lost")
+	check(Save.from_text(Save.to_text(late), data).error == "", "and they save")
 	var bad: Dictionary = JSON.parse_string(text)
 	bad.diary.due = 3
 	check(Save.from_text(JSON.stringify(bad), data).game == null, "a spoiled diary is refused")

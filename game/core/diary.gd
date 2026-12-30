@@ -103,7 +103,7 @@ static func _consider(game, e: Dictionary, type: String) -> void:
 			slots = _slots(game, e)
 		if entry.has("ask"):
 			if (d.ask.is_empty() or d.ask.day < game.day()) and not d.used.has(entry.id) and _filled(game, entry.ask, slots) != "" and entry.lines.all(func(l): return _filled(game, l.text, slots) != ""):
-				d.ask = {"id": entry.id, "day": game.day(), "slots": slots}
+				d.ask = {"id": entry.id, "day": game.day(), "slots": slots, "port": game.port, "to": game.voyage.get("to", "") if _way(game) else ""}
 			continue
 		var worth: int = entry.weight * 10 + entry.get("if", {}).size() + entry.get("needs", []).size() + (1 if entry.has("once") else 0)
 		if worth > most or worth == most and _pick(game, entry.id) % 2 == 0:       # of equals, a different one in each game
@@ -533,11 +533,22 @@ static func choose(game, n: Variant) -> String:
 	if d.ask.day == d.day:           # today's page isn't written yet: it goes in with it
 		d.ask["text"] = open.lines[n].text
 		return ""
-	for page in d.pages:
-		if page.day == d.ask.day:
-			page.text += "\n\n" + open.lines[n].text
+	var on: Array = d.pages.filter(func(page): return page.day == d.ask.day)
+	if on.is_empty():                # that day had nothing else to say: the words are its page
+		d.pages.append({"day": d.ask.day, "port": d.ask.get("port", d.port), "to": d.ask.get("to", ""), "id": d.ask.id, "text": open.lines[n].text})
+	else:
+		on[0].text += "\n\n" + open.lines[n].text
 	d.ask = {}
 	return ""
+
+
+# Today's page as far as it has got, once the Captain has finished it: shown at once, and put in the book when the day ends.
+static func today(game) -> Dictionary:
+	var d: Dictionary = game.diary
+	if not d.ask.has("text"):
+		return {}
+	var text: String = d.best.text + "\n\n" if d.best.get("flash", 0) == 1 else ""      # only what is sure to stay
+	return {"day": d.day, "port": d.port, "to": d.to, "text": text + d.ask.text}
 
 
 # Is the diary in a save whole? Anything odd is refused, like the rest of the save.

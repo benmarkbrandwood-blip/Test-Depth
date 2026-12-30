@@ -584,6 +584,7 @@ func diary() -> void:
 	var watch: int = ui.game.watch
 	ui.find_child("DiaryLine0", true, false).pressed.emit()
 	check(ui.find_child("DiaryAsk", true, false) == null and ui.game.watch == watch and ui.game.diary.tones.warm == 1, "finished, and no time has passed")
+	check(_on_screen(ui, ui.game.diary.ask.text) and _on_screen(ui, ui.game.diary.best.text), "and it can be read on the page at once")
 	ui.game.diary.pages = []
 	for n in 25:
 		ui.game.diary.pages.append({"day": n + 1, "port": "haven", "to": "rafe" if n % 2 == 1 else "", "id": "paid", "text": "Page %d." % (n + 1)})
@@ -2473,6 +2474,10 @@ func _run() -> void:
 	check(ui.game.voyage.get("to") == "rafe", "clicking the chip sets course")
 
 	var before: String = Save.to_text(ui.game)     # save and load through the buttons' functions
+	var shown: String = ui.message
+	ui.save_slot(1)
+	ui.save_slot(2)
+	check(ui.message == "Saved in slot 2.\n\n" + shown, "saving leaves what was there to read, with one note above it")
 	ui.save_slot(1)
 	ui.act({"type": "wait", "watches": 1})
 	ui.load_slot(1)

@@ -17,6 +17,7 @@ Save format 38, as in 0.1.4 to 0.1.6: older saves load, and the new diary pages 
 - Blockades: the Map says in red why a lane is closed and until about when, both maps mark it, and a ship running silent can now get through. One button sets out for a far place and names the first stop; a route interrupted on the way is kept, and Carry on finishes it. While a blockade lasts there is special, well-paid work going in and coming out: 24 new jobs. A blockade run always meets a hunter, sometimes a warship, and warp bombs once the story has them. A warp bomb now has a picture and a clip: one from a hunter, several from a warship. Messages asking you to get on with the story can be cleared; you're asked again after twelve days if it's still waiting (G71).
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).
 - Finished story work leaves the Jobs page and the maps. Command's file is then kept in the Officers' Mess, and once a leader's file holds there is no more gossip about them and nothing more to tell Brandt (G70).
+- A diary page finished by the player can be read at once, and is never lost. Saving no longer clears the text on the right.
 - Built more than once on 2026-12-30 before anyone had it; the tag is on the last.
 - Known problems: the Windows and macOS packs have not been run by us. A finished game that is deep in debt can lose the ship to its lenders in Part 2. Nobody has reported playing the longer Part 2 through by hand yet.
 

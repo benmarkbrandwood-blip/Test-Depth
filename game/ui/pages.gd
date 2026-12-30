@@ -1566,14 +1566,20 @@ static func _diary(ui, page: Node) -> void:
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_text(page, "Or leave it, and it'll stay unwritten.")
 	var pages: Array = game.diary.pages
-	if pages.is_empty() and open.is_empty():
+	var today: Dictionary = Diary.today(game)
+	if not today.is_empty():
+		_diary_page(ui, page, today)
+	if pages.is_empty() and open.is_empty() and today.is_empty():
 		_text(page, "Nothing's written here yet. The Captain writes at the end of the day, when there's something to say.")
 	for n in range(pages.size() - 1, maxi(-1, pages.size() - 1 - ui.diary_pages), -1):
-		var p: Dictionary = pages[n]
-		_text(page, "\nDay %d, %s" % [p.day, "on the way to %s" % Words.port(ui.data, p.to) if p.get("to", "") != "" else Words.port(ui.data, p.port)], true)
-		_text(page, p.text).add_theme_color_override("font_color", INK)
+		_diary_page(ui, page, pages[n])
 	if pages.size() > ui.diary_pages:
 		_button(page, "Older pages", func(): ui.diary_pages += 20; ui.refresh()).name = "OlderPages"
+
+
+static func _diary_page(ui, page: Node, p: Dictionary) -> void:
+	_text(page, "\nDay %d, %s" % [p.day, "on the way to %s" % Words.port(ui.data, p.to) if p.get("to", "") != "" else Words.port(ui.data, p.port)], true)
+	_text(page, p.text).add_theme_color_override("font_color", INK)
 
 
 static func _notes(ui, page: Node) -> void:

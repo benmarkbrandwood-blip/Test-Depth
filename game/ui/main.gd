@@ -91,6 +91,7 @@ var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by st
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
 var diary_seen := -1             # how many pages of the diary have been read this sitting; -1: count from now
+var saved_note := ""               # the note of the last save, at the top of the message panel
 var diary_pages := 20            # how many are shown: "Older pages" adds more
 var jobs_seen := ""               # "port:day" when the Jobs tab was last looked at: the star on it means new work
 var speaking := false         # keep the cursor in the console box
@@ -480,7 +481,9 @@ func save_path(slot: int) -> String:
 
 func save_slot(slot: int) -> void:
 	var why: String = Save.write(game, save_path(slot))
-	message = "Saved in slot %d." % slot if why == "" else why
+	var said := "Saved in slot %d." % slot if why == "" else why
+	message = said + "\n\n" + message.trim_prefix(saved_note)      # what was there to read stays, with one note of the save above it
+	saved_note = said + "\n\n"
 	refresh()
 
 

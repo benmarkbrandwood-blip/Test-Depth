@@ -160,3 +160,7 @@ What differs from the plan above:
 **Reading, instead of 20 games of 60 days:** six games of up to 92 days by six kinds of player, and the checkpoints of eight whole-story games, one of them read through to day 1,181 (200 pages). Pages a week in the first 90 days: 2.4 to 3.9, about three on average, which is a little under the aim of 3 to 4 at the low end. In the very long game it fell to about 1.2 a week over the whole game, because no line is ever used twice and lines run out after a year or so. More lines for everyday events are the way to help that, if players get that far.
 
 71 of the 203 entries never headed a page in those games. Most are second paragraphs, or belong to careers and choices these bots didn't take. The condition on each was compared with the event the code really sends, and all of them match.
+
+## A finished page can be read at once (2026-12-30)
+
+Operator: "when the player has the choice to make a diary entry, it doesn't get written in the diary." The words were kept, but only shown once the day was over; now today's page is shown as soon as it is finished (`Diary.today`). Words written on a later day were lost when that day had no page of its own; now they become its page.
