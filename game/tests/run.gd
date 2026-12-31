@@ -1571,6 +1571,13 @@ func _surfaced(seed_number: int):
 # Set out openly with a reason to hide (operator, 2026-12-31: hid from the hunter, and was seen at the dock all the same): the ship
 # can still go under for the rest of the way.
 func _test_open_trip(under: Dictionary) -> void:
+	var held = fresh(1)
+	held.cash = 5000
+	held.standing[data.ports.haven.faction] = -2
+	held.voyage = {"to": "haven", "arrive": held.watch + 4}
+	for place in ["", "relay"]:
+		held.at = place
+		check(not held.legal_actions().has(under) and held.apply(under) != "", "nothing to go under for when the ship is held where it lies")
 	var certain := 0
 	var second := 0
 	var unseen := 0

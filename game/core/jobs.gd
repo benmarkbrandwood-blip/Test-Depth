@@ -392,10 +392,10 @@ static func travel(game, to: Variant, dark := false) -> String:
 
 
 # Up because of a hunter, and rid of it: the ship may go back under for the rest of the way, if there is still a reason to
-# arrive unseen (docs/plan-g78-back-under.md).
+# arrive unseen (docs/plan-g78-back-under.md). A ship held where it lies has a voyage too, but not from anywhere.
 static func can_go_under(game) -> bool:
 	var v: Dictionary = game.voyage
-	return v.has("to") and not v.has("station") and not v.has("beaten") and v.get("dark", 0) != 1 and v.arrive > game.watch and not Money.busy(game) \
+	return v.has("from") and game.at == "" and not v.has("station") and not v.has("beaten") and v.get("dark", 0) != 1 and v.arrive > game.watch and not Money.busy(game) \
 		and not ["deep", "board"].any(func(k): return v.has(k)) and can_run_dark(game, v.to) and dark_reason(game, v.to) != ""
 
 

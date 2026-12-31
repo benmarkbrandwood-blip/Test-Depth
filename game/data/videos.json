@@ -237,6 +237,9 @@
    "passage_lanes",
    "still_events_lanes-open"
   ],
+  "events/parasite-close": [
+   "still_events_parasite-close"
+  ],
   "events/parasite-corridor": [
    "still_events_parasite-corridor"
   ],

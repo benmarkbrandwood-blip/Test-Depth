@@ -46,7 +46,7 @@
  },
  "assay": {
   "told": "Brandt's surgeon, Renn, works through the night in your laboratory, and finds a parasite in %s's head. It's alive.",
-  "safe": "%s goes with Renn to a guarded hospital room. Brandt finds the room, and leaves the address out of the report.",
+  "safe": "%s goes with Renn to a guarded hospital room. The address isn't in the report.",
   "hour": {
    "orrey": "Orrey wakes up crying, and asks after the widow at the gate, by name. \"I remember all of it. I was there the whole time. I kept trying to make my hand stop signing.\"",
    "vant": "Vant wakes up and asks what year it is. Then Vant starts to ask about a son, and sees your face, and stops.",
@@ -62,7 +62,7 @@
    "\"I can't cut it out,\" says Renn. \"That would kill them both. This is a piece that came away, and it's already grown threads of its own.\" In the dish, it's still moving. \"But I've got a drug that puts the parasite to sleep. It wears off in about an hour. Until it does, you can talk to the real {name}. Nobody has, for a very long time.\"",
    "{hour}",
    "You sit and talk until the drug wears off. Then {name} stops in the middle of a word, looks at you politely, and asks to be taken back to the brig. The parasite's awake.",
-   "\"There's a standing order about people like this,\" says Renn. \"A quiet death. I've seen it carried out twice. One of them was ours.\" Renn won't do it, and you won't ask. {name} goes with Renn to a guarded hospital room, to be looked after until somebody finds a way to get the thing out. Brandt leaves the address out of the report.",
+   "\"There's a standing order about people like this,\" says Renn. \"A quiet death. I've seen it carried out twice. One of them was ours.\" Renn won't do it, and you won't ask. {name} goes with Renn to a guarded hospital room, to be looked after until somebody finds a way to get the thing out. The address isn't in the report.",
    "\"We gave {name} an hour,\" says the ship. \"It should have been the rest of their life. The ones who woke me say that there's a sound, a harmonic, that would make every parasite let go, everywhere at once, and for good. I asked them what it would cost. They haven't answered.\"",
    "So the leaders on the other side aren't monsters. They're people with something riding them, and it can be made to let go. And somewhere, something has noticed that one of its own went quiet for an hour."
   ]

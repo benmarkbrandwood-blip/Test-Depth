@@ -161,6 +161,8 @@ Video model **LTX-Video 0.9.5, Open RAIL-M licence** (use restrictions; outputs 
 - **A clip pinned at both ends can come out frozen: compare two middle frames, not only the sheet.**
 - **Rotation:** a picture's clips play in turn, and the game now remembers the last one between sittings (`game/ui/clips.gd`).
 
+- **A small creature on a still background** (`tools/video/dish_stir.py`, 2026-12-31): the video model kept the dish clean but the creature hardly moved. Bending the still itself is sharper and loops: threads turn about the middle in a wave, the body swells along its length, and a mask holds everything at the glass still. It needs numpy, Pillow and scipy (the system's Python has them, the video one lacks scipy).
+
 ### 8f. Part 2's pictures, 2026-12-28 (`tools/video/part_two.py`)
 
 - **A detailed round hull seen through a window can't take a camera move** (`liner`, "glide"): the ship melted into its own inside for the first half of the reversed clip. A locked camera with only the lanterns and the band moving is clean.
