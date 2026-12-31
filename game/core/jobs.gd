@@ -183,7 +183,8 @@ static func _on_board(game, found: Array) -> Array:
 	if cfg.on != 1 or percent >= 100 or found.size() < 2:
 		return found
 	var roll := func(o) -> int: return Rng._fnv1a("%d:board:%s:%d" % [game.game_seed, o.id, game.day() / cfg.days]) % 100
-	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or o.get("blockade", false) or roll.call(o) < percent)
+	var wanted: Array = Moons.wants(game)      # what a Moon's trial asks for is always on show
+	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or o.get("blockade", false) or Moons.helps(o, wanted) or roll.call(o) < percent)
 	if kept.is_empty():
 		found.sort_custom(func(a, b): return roll.call(a) < roll.call(b))
 		return [found[0]]
@@ -388,6 +389,9 @@ static func travel(game, to: Variant, dark := false) -> String:
 	load("res://core/chances.gd").plan(game)
 	game.events.append({"kind": "departed", "to": to, "days": days, "cost": cost})
 	Peril.departure(game)
+	if Scanner.can_scan_hunters(game) and not game.matters.has("scan_tip") and navigator(game) != "":      # said once
+		game.matters["scan_tip"] = 1
+		game.events.append({"kind": "scan_tip", "who": navigator(game)})
 	return ""
 
 
@@ -417,6 +421,7 @@ static func go_under(game) -> String:
 	var v: Dictionary = game.voyage
 	var met: bool = v.has("surfaced")     # a hunter has come and gone; if not, one comes, as on any silent run
 	v.erase("surfaced")
+	v.erase("past")                       # there may be another, and it can be listened for
 	v.erase("snag")                       # as on any silent run (chances.gd)
 	if not After.on(game):                # the next to come is an ordinary hunter; in Part 2, the same sort as before
 		for k in ["raider", "hired"] + ([] if v.has("blockade") else ["patrol"]):

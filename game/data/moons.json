@@ -330,7 +330,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a courier followed to the end of the run",
-     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one ship that carries other people's messages, and don't let it see you. People in bars pay to have ships followed, and the Choir's own courier, the Evensong, is asked after at Antiphon. It counts when you report back, to your client or to Command. A shadowing job will do as well, if you follow the trail to the end.",
+     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one ship that carries other people's messages, and don't let it see you. People in bars pay to have ships followed, and the Choir's own courier, the Evensong, is asked after in the bar at Antiphon. It counts when you report back, to your client or to Command. A shadowing job will do as well, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",

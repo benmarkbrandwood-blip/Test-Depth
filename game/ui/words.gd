@@ -376,6 +376,8 @@ static func action(game, a: Dictionary) -> String:
 			var pair: Dictionary = game.matters.get("open", {}).get(a.post, {})
 			return data.matters.texts.together_label % [holder(game, a.post), holder(game, pair.get("with", a.post))]
 		"scan":
+			if a.get("for", "") == "hunters":
+				return "Scan for hunters (%d watch, %d cr)" % [data.scanner.hunters.cost, data.scanner.cost_cr]
 			return "Scan from the Signals Room (%d watches)" % data.scanner.cost
 		"stalk":
 			return "Answer the call" if Scanner.contact(game).get("kind", "") == "distress" else "Go after the ship"
@@ -937,6 +939,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return "\n\n".join(PackedStringArray(data.moons.close)) + "\n\n" + data.moons.learned
 		"scan_empty":
 			return data.scanner.texts.empty
+		"scan_no_hunter":
+			return data.scanner.hunters.texts.nothing
+		"scan_hunter":
+			return data.scanner.hunters.texts.heard % data.scanner.hunters.ships[e.ship]
+		"scan_overheard":
+			return data.scanner.hunters.texts.overheard
+		"scan_tip":
+			return data.scanner.hunters.texts.tip % person(data, e.who)
+		"forewarned":
+			return data.scanner.hunters.texts.further if e.away > 0 else data.scanner.hunters.texts.closer
 		"scan_picket":
 			return data.scanner.texts.picket
 		"scan_contact":

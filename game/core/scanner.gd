@@ -18,11 +18,35 @@ static func roll(game, salt: String) -> int:
 	return Rng._fnv1a("%d:scan:%s:%d:%d:%d" % [game.game_seed, salt, game.voyage.get("left", 0), game.watch, game.voyage.get("scans", 0)]) % 100 + 1
 
 
-static func can_scan(game) -> bool:
+static func can_scan(game, takes: int = game.data.scanner.cost) -> bool:
 	var v: Dictionary = game.voyage
 	return not Faults.has_effect(game, "scanner_out") and game.cash >= game.data.scanner.cost_cr and not v.is_empty() and not game.kept_in_port() and v.has("to") and v.has("left") and not v.has("station") and v.get("from", "") != "wreck" and game.dive.is_empty() and game.hunt.is_empty() \
 		and game.duel.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.at == "" and game.deciding.is_empty() and game.vacancy == "" \
-		and game.ending.is_empty() and v.get("scans", 0) < game.data.scanner.max_scans and v.arrive - game.watch > game.data.scanner.cost
+		and game.ending.is_empty() and v.get("scans", 0) < game.data.scanner.max_scans and v.arrive - game.watch > takes
+
+
+# On a silent run, before the hunter comes: a short scan for hunters alone (docs/plan-g87-hear-it-coming.md). It isn't offered
+# once it has told something, or once the hunter has been met. Whether one is due at all is never given away.
+static func can_scan_hunters(game) -> bool:
+	var v: Dictionary = game.voyage
+	return v.has("dark") and not v.has("past") and not v.has("warned") and not v.has("deep") and can_scan(game, game.data.scanner.hunters.cost)
+
+
+# What the short scan found: the hunter heard in time, the ship heard instead, or nothing.
+static func hunters_result(game) -> void:
+	var cfg: Dictionary = game.data.scanner.hunters
+	game.voyage["scans"] = game.voyage.get("scans", 0) + 1
+	Money.pay(game, game.data.scanner.cost_cr)      # no wear: a part broken now would cost the run more than the scan gains (measured)
+	var rolled: int = roll(game, "hunters:%d" % game.matters.get("again", 0))      # a loaded save is a new try
+	var hear: int = cfg.hear_percent + (cfg.deep_scanner_more if Upgrades.has(game, "deep_scanner") else 0)
+	if not game.voyage.has("hunter") or rolled > hear + cfg.heard_percent:
+		game.events.append({"kind": "scan_no_hunter"})
+	elif rolled <= hear:
+		game.voyage["warned"] = 1
+		game.events.append({"kind": "scan_hunter", "ship": "warship" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else "hunter")})
+	else:
+		game.voyage["warned"] = -1
+		game.events.append({"kind": "scan_overheard"})
 
 
 static func contact(game) -> Dictionary:

@@ -1,0 +1,14 @@
+# G88: the right work for a Moon
+
+**Librarian type:** plan
+**Status:** built 2026-12-31, after 0.1.9. For the next version. Spoilers.
+
+Operator, 2026-12-31: "we maybe need to write a notice on or have a crew member suggest the follow-a-courier jobs for mirror. I think I have the right job at antiphon but it's unclear."
+
+**What was wrong.** The job in hand was food for Verger, which does nothing for Mirror. The right one, following the Evensong, is in the bar at Antiphon, but a bar shows one line of other work at a time, by turns (`notices.gd`), and that day it was somebody else's turn. The trial's text sent the Captain to a place where the work wasn't on show.
+
+**Now**
+- **Always on show:** while a trial asks for a ship to be followed, or for a warrant (Hearth's last piece), the bar never holds that work back. Jobs that count are never left off the board either (`Moons.wants`, `wants_job`).
+- **Marked:** "This is the kind of work that Mirror wants to see", on the offer in the bar, on the Dock and on the Map.
+- **Said by the crew:** the navigator names the work on offer here, or says that the work in hand will do, under the Moons on the Dock page and beside the trial on the Jobs page (`Plot.work_here`).
+- `test_five_meetings` (G86) had been left out of the full list in `tests/run.gd`; it is in now.

@@ -174,6 +174,9 @@ func _init() -> void:
 		test_wording()
 		test_prizes()
 		test_scanner_life()
+		test_hunter_scan()
+		test_five_meetings()
+		test_right_work()
 		test_last_call()
 		test_lenders()
 		test_moons()
@@ -5281,6 +5284,52 @@ func test_scanner() -> void:
 	check(Words.event(data, {"kind": "scan_contact", "ship": "courier"}, 1).contains("courier") and Words.event(data, {"kind": "prey_destroyed", "ship": "liner"}, 1).contains("liner"), "the scanner's events are told")
 
 
+# G87: on a silent run, a short scan may hear the hunter coming, and the ship starts further from it.
+func _silent(seed_number: int):
+	var game = fresh(seed_number)
+	game.cash = 5000
+	game.standing[data.ports.greenreach.faction] = -2
+	game.apply({"type": "travel", "to": "greenreach", "dark": true})
+	return game
+
+
+func test_hunter_scan() -> void:
+	var listen := {"type": "scan", "for": "hunters"}
+	var open = _long_leg(1)
+	check(not open.legal_actions().has(listen) and open.apply(listen) != "", "an open trip has no scan for hunters, and nothing that hints at one")
+	var first = _silent(1)
+	check(first.events.any(func(e): return e.kind == "scan_tip") and first.legal_actions().has(listen), "setting out to run silent, the navigator speaks of it")
+	check(Words.action(first, listen).contains("hunters"), "and it has a button")
+	var seen := {"scan_hunter": 0, "scan_overheard": 0, "scan_no_hunter": 0}
+	for n in range(1, 301):
+		var g = _silent(n)
+		var states: Dictionary = g.rng.states.duplicate()
+		var at: int = g.watch
+		var arrive: int = g.voyage.arrive
+		check(g.apply(listen) == "" and g.watch == at + data.scanner.hunters.cost and g.voyage.arrive == arrive and g.rng.states == states and g.faults.scanner.broken == 0 and g.faults.dispenser.broken == 0, "it breaks nothing, takes its watch, no longer to arrive, and moves no random stream")
+		var kind: String = g.events.filter(func(e): return seen.has(e.kind))[0].kind
+		seen[kind] += 1
+		check(Words.event(data, g.events.filter(func(e): return e.kind == kind)[0], 1) != "", "it is told")
+		check(g.legal_actions().has(listen) == (kind == "scan_no_hunter" and g.voyage.arrive - g.watch > 1 and g.voyage.scans < data.scanner.max_scans), "only a scan that heard nothing can be tried again")
+		if seen[kind] > 3:
+			continue
+		var kept = Save.from_text(Save.to_text(g), data).game
+		check(kept != null, "it saves")
+		while kept.dive.is_empty():
+			kept.apply({"type": "wait", "watches": 1})
+		var away: int = {"scan_hunter": 1, "scan_overheard": -1, "scan_no_hunter": 0}[kind]
+		check(kept.dive.get("away", 0) == away and kept.events.any(func(e): return e.kind == "forewarned") == (away != 0), "%s: the hunter starts %d off" % [kind, away])
+		check(not kept.legal_actions().has(listen) and kept.apply(listen) != "", "too late once it's here")
+		check(Save.from_text(Save.to_text(kept), data).game != null, "and the dive saves")
+	check(seen.scan_hunter > 165 and seen.scan_hunter < 225 and seen.scan_overheard > 12 and seen.scan_overheard < 50, "about two in three hear it, about one in ten are heard: %s" % str(seen))
+	var none = _silent(3)
+	none.voyage.erase("hunter")
+	check(none.legal_actions().has(listen) and none.apply(listen) == "" and none.events.any(func(e): return e.kind == "scan_no_hunter"), "with no hunter due it hears nothing, and says no more than that")
+	var broken = _silent(4)
+	Faults_start(broken)
+	check(not broken.legal_actions().has(listen), "not with a burned-out scanner")
+
+
 func test_scanner_life() -> void:
 	var Scanner = load("res://core/scanner.gd")
 	var game = _long_leg(2)
@@ -7571,6 +7620,50 @@ func test_story_told() -> void:
 	check(Choir.can_ask(game), "the errand is there to the end")
 	game.moons["chord"] = {"released": data.chord.order.duplicate(), "attention": 7, "freed": game.day()}
 	check(not Choir.can_ask(game), "but not once the wave has gone")
+
+
+# G88 (docs/plan-g88-the-right-work.md): what a Moon asks for is always on show where it is offered, is marked, and one of the crew names it.
+func test_right_work() -> void:
+	var Moons = load("res://core/moons.gd")
+	var Tracking = load("res://core/tracking.gd")
+	var Bounty = load("res://core/bounty.gd")
+	var Plot = load("res://ui/plot.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "antiphon"
+	game.visit = game.new_visit()
+	var shown := func() -> int:
+		var n := 0
+		for d in 12:
+			game.watch += game.WATCHES_PER_DAY
+			n += 0 if Tracking.offered(game).is_empty() else 1
+		return n
+	check(shown.call() < 12 and Plot.work_here(game, data) == "", "before the Moons, a ship to follow takes its turn, and nobody speaks of it")
+	game.moons = {"day": 2, "heard": ["hollow"], "met": ["hollow"], "talk": {}, "back": 0}
+	check(shown.call() == 12, "once Mirror asks for it, it's there every day")
+	check(Plot.work_here(game, data).contains("Evensong") and Plot.work_here(game, data).contains("Mirror") and Plot.work_here(game, data).contains("bar"), "the crew name the ship, and say it's in the bar: %s" % Plot.work_here(game, data))
+	check(not Moons.wants_job(game, "j186") and not Moons.wants_job(game, "j258") and Moons.wants_job(game, "j216"), "food for Verger won't do, nor a cipher yet; a shadowing job will")
+	check(game.apply({"type": "take_trace", "trace": "choir"}) == "" and Plot.work_here(game, data).contains("Following the Evensong"), "taken: they say it's the right one")
+	game.trace = {}
+	game.moons["proof"] = {"mirror": 1}
+	check(Moons.wants_job(game, "j258") and not Moons.wants_job(game, "j216"), "then the ciphers count")
+	data.rules.job_board.on = 1
+	var there := 0
+	for d in 40:
+		game.watch += game.WATCHES_PER_DAY
+		there += int(Jobs.candidates(game).any(func(o): return o.id == "j258"))
+	data.rules.job_board.on = 0
+	check(there == 40, "and are always on the board: %d of 40 days" % there)
+	check(Plot.work_here(game, data).contains("There's a job here"), "and are named: %s" % Plot.work_here(game, data))
+	game.moons.met = ["hollow", "mirror"]
+	game.moons["proof"] = {"hearth": 1}
+	for place in data.bounty.warrants.map(func(w): return w.from):
+		game.port = place
+		game.visit = game.new_visit()
+		if not Bounty.listing(game).is_empty():
+			check(not Bounty.offered(game).is_empty() and Plot.work_here(game, data).contains("warrant"), "Hearth's last piece: the warrant at %s shows" % place)
+	game.voyage = {"to": "haven", "from": "rafe", "arrive": game.watch + 8, "left": game.watch}
+	check(Plot.work_here(game, data) == "", "nothing is said between places")
 
 
 # G86 (docs/plan-g86-five-meetings.md): each Moon is met in a scene, Brandt hears of Hollow, and what was missing is said.

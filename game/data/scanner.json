@@ -187,5 +187,25 @@
     "cash": 500
    }
   }
+ },
+ "hunters": {
+  "cost": 1,
+  "hear_percent": 65,
+  "heard_percent": 10,
+  "deep_scanner_more": 15,
+  "ships": {
+   "hunter": "a hunter",
+   "warship": "a warship",
+   "raider": "a raider"
+  },
+  "texts": {
+   "offer": "You can scan for hunters before one gets here. If you hear it coming, you'll start further away from it. There's a small chance that it hears you instead.",
+   "tip": "%s: \"Something's bound to come looking for us, Captain. If we scan for it first, we could be out of its way before it gets here. It might hear us doing it, but I'd say it's worth the risk.\"",
+   "heard": "There it is, a long way off: %s, coming this way. It hasn't heard you. The ship moves quietly aside, so you'll be a little further off when it gets here.",
+   "overheard": "The scan goes out, and a long way off something stops to listen. It heard you. It'll be closer than you'd like when it gets here.",
+   "nothing": "You listen for a whole watch, and there's nothing out there that you can hear. That doesn't mean there's nothing there.",
+   "further": "You heard this one coming, so you're already a little way from where it's looking.",
+   "closer": "It heard your scan, so it's starting close."
+  }
  }
 }

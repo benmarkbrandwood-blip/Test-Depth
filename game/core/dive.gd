@@ -30,6 +30,12 @@ static func start(game, intercept := false) -> void:
 		game.events.append({"kind": "patrol" if game.voyage.has("patrol") else ("raider" if game.voyage.has("raider") else ("hired_hunter" if game.voyage.has("hired") else "hunter"))})
 		if game.voyage.has("patrol") and game.voyage.has("blockade"):
 			game.events[-1]["blockade"] = 1
+		if game.voyage.has("to"):          # not a hold at a chord world, nor one of Part 2's: they have no journey
+			game.voyage["past"] = 1        # it has come: no more scanning for it (Scanner.can_scan_hunters)
+		if game.voyage.has("warned"):      # a scan heard it coming, or it heard the scan: the ship starts a step further off, or a step closer
+			game.dive["away"] = game.voyage.warned
+			game.events.append({"kind": "forewarned", "away": game.voyage.warned})
+			game.voyage.erase("warned")
 		if Peril.lingers(game):
 			game.dive["turns"] = rules.turns * 2
 			game.events.append({"kind": "hunter_lingers"})

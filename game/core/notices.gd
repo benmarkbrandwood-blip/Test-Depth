@@ -20,7 +20,7 @@ static func follows(game, which: String) -> bool:
 
 
 static func shows(game, which: String) -> bool:
-	if follows(game, which):
+	if follows(game, which) or {"trace": "trace_paid", "": "prisoner_taken"}.get(which, "-") in load("res://core/moons.gd").wants(game):      # what a Moon asks for is never held back
 		return true
 	var waiting: Array = CAREER.keys().filter(func(k): return not follows(game, k) and not (Tracking.listing(game) if k == "trace" else Bounty.listing(game, k)).is_empty())
 	var turn: int = game.day() / TURN_DAYS + game.data.ports.keys().find(game.port)

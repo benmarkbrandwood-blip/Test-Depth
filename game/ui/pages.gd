@@ -731,6 +731,8 @@ static func _signals(ui, page: Node) -> void:
 	var row := _row(page)
 	if Scanner.can_scan(game):
 		_chip(ui, row, Words.action(game, {"type": "scan"}), {"type": "scan"})
+	if Scanner.can_scan_hunters(game):
+		_chip(ui, row, Words.action(game, {"type": "scan", "for": "hunters"}), {"type": "scan", "for": "hunters"})
 	if Scanner.can_stalk(game):
 		_chip(ui, row, Words.action(game, {"type": "stalk"}), {"type": "stalk"})
 
@@ -753,6 +755,9 @@ static func _journey(ui, page: Node) -> void:
 			more = "Your jammer kept the hunter quiet, so no others are coming." if Jobs.jammed(game) else "The hunter may have called another one. A signals jammer would have stopped it."
 		_text(page, "As things are, they'll see you arrive at %s. You can go under for the rest of the way and come in unseen, but the ship has to cool down first. %s" % [Words.port(ui.data, game.voyage.to), more]).name = "BackUnder"
 		_chip(ui, _row(page), Words.action(game, {"type": "go_under"}), {"type": "go_under"}).name = "GoUnder"
+	if Scanner.can_scan_hunters(game):
+		_text(page, game.data.scanner.hunters.texts.offer).name = "HunterScanLine"
+		_chip(ui, _row(page), Words.action(game, {"type": "scan", "for": "hunters"}), {"type": "scan", "for": "hunters"}).name = "HunterScan"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
 
@@ -1068,6 +1073,8 @@ static func _port(ui, page: Node) -> void:
 		var risk: String = Words.risk(game, offer.id)
 		if risk != "":
 			_text(page, risk).name = "Risk"
+		if Moons.wants_job(game, offer.id):
+			_moon_wants(ui, page)
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
 			_text(page, along, true).name = "RouteHint"
@@ -2397,6 +2404,8 @@ static func _map_job(ui, page: Node, offer: Dictionary, targets: Array) -> void:
 	var game = ui.game
 	var why: String = Jobs.refusal(game, offer)
 	_text(page, "%s. %s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), Words.from_to(ui.data, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
+	if Moons.wants_job(game, offer.id):
+		_moon_wants(ui, page)
 	var toward: String = JobHints.direction(game, offer.to_port, targets)
 	if toward != "":
 		_text(page, toward, true)
@@ -2733,12 +2742,19 @@ static func _your_way(ui, page: Node, places: Array, targets: Array) -> void:
 		_text(page, line, true).name = "BarHint"
 
 
+# Beside any work that would do for the Moon's trial in hand.
+static func _moon_wants(ui, page: Node) -> void:
+	_text(page, "This is the kind of work that %s wants to see." % ui.data.moons.moons[Moons.active(ui.game)].name, true).name = "MoonWants"
+
+
 # A ship to follow: the work on offer here, and the one in hand.
 static func _traces(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
 		_text(page, "Follow the %s, because %s. You'll be paid %d cr when you come back and tell your client, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
+		if "trace_paid" in Moons.wants(game):
+			_moon_wants(ui, page)
 		_your_way(ui, page, offer.stops, direction_targets(game, ui.data))
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
@@ -2782,6 +2798,8 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 		_text(page, "Illegal, and it's murder: %s, who %s. You'll be paid %d cr when it's done and you come back here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	else:
 		_text(page, "Wanted alive: %s, who %s. You'll be paid %d cr for bringing them here, within %d days." % [offer.name, offer.crime, pay, days], true)
+	if which == "" and "prisoner_taken" in Moons.wants(game):
+		_moon_wants(ui, page)
 	_your_way(ui, page, offer.hides, targets)
 	var choices := _row(page)
 	if not Bounty.can_hold(game, offer):
@@ -2910,6 +2928,8 @@ static func _moons(ui, page: Node) -> void:
 		if on != "" and not Moons.complete(game, on):
 			_picture(page, "events/trial-" + on, 200)
 			_text(page, Moons.current(game, on).ask)
+			if Plot.work_here(game, game.data) != "":
+				_text(page, Plot.work_here(game, game.data), true).name = "MoonWorkHere"
 			if Plot.work_places(game, game.data) != "":
 				_text(page, Plot.work_places(game, game.data)).name = "MoonWork"
 			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
@@ -3064,6 +3084,8 @@ static func _plot(ui, page: Node) -> void:
 	for item in items:
 		_text(page, item.title, true)
 		_text(page, item.text)
+		if item.get("moon", 0) == 1 and Plot.work_here(ui.game, data) != "":
+			_text(page, Plot.work_here(ui.game, data), true).name = "MoonWorkSaid"
 		if item.port != "":
 			_on_map(ui, _row(page), item.port, "Show %s on map" % Words.port(data, item.port))
 

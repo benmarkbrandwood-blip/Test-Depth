@@ -124,19 +124,33 @@ static func _give_relics(game, n: int) -> void:
 			game.finds.erase(id)
 
 
-# Where the work that counts for this stage is offered, so that the Captain can be told: places with such a job, or somebody who
-# wants a ship followed. The bars' warrants and the relic sites come and go, and are heard of in the bars.
-static func work_at(game) -> Array:
+# The kinds of work that count now, for the trial in hand: [] when there is none, or it is complete.
+static func wants(game) -> Array:
 	var id := active(game)
 	if id == "" or complete(game, id):
 		return []
 	var now := current(game, id)
-	var kinds: Array = [now.kind] + now.get("also", []).filter(func(w): return w.kind == "deck_end").map(func(w): return w.where.type)
+	return [now.kind] + now.get("also", []).filter(func(w): return w.kind == "deck_end").map(func(w): return w.where.type)
+
+
+static func helps(job: Dictionary, kinds: Array) -> bool:
+	return job.get("type", "") in kinds or job.get("intercept", false) and "captured" in kinds or job.has("boarding") and "boarded" in kinds
+
+
+# Is this job the kind of work the trial asks for? Such work is always on show, and marked (docs/plan-g88-the-right-work.md).
+static func wants_job(game, id: String) -> bool:
+	return helps(game.data.jobs[id], wants(game))
+
+
+# Where the work that counts for this stage is offered, so that the Captain can be told: places with such a job, or somebody who
+# wants a ship followed. The bars' warrants and the relic sites come and go, and are heard of in the bars.
+static func work_at(game) -> Array:
+	var kinds := wants(game)
 	var out: Array = []
 	if "trace_paid" in kinds:
 		out.append_array(game.data.tracking.traces.map(func(t): return t.from))
 	for j in game.data.jobs.values():
-		if j.type in kinds or j.get("intercept", false) and "captured" in kinds or j.has("boarding") and "boarded" in kinds:
+		if helps(j, kinds):
 			out.append(j.from_port)
 	var once: Array = []
 	for p in out:

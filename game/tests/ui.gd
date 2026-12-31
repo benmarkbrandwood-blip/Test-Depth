@@ -192,6 +192,17 @@ func screens() -> void:
 	if scan_chip != null:
 		scan_chip.pressed.emit()
 		check(ui.game.voyage.get("scans", 0) == 1, "and it scans")
+		var hidden: Dictionary = ui.game.voyage.duplicate(true)
+		var rig: Dictionary = ui.game.faults.scanner.duplicate()
+		ui.game.faults.scanner.broken = 0             # the scan above may have burned it out
+		ui.game.voyage["dark"] = 1
+		for t in ["Signals", "Map"]:
+			ui.look_at("tab", t)
+			ui.refresh()
+			check(chips(ui, []).any(func(c): return c.get_meta("action") == {"type": "scan", "for": "hunters"}), "running silent, the scan for hunters is on the %s page" % t)
+		ui.game.voyage = hidden
+		ui.game.faults.scanner = rig
+		ui.look_at("tab", "Signals")
 		scan(ui)
 	ui.look_at("tab", kept_tab)
 

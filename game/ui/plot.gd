@@ -9,6 +9,8 @@ const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Choir = preload("res://core/choir.gd")
 const Moons = preload("res://core/moons.gd")
+const Tracking = preload("res://core/tracking.gd")
+const Bounty = preload("res://core/bounty.gd")
 const Chord = preload("res://core/chord.gd")
 const After = preload("res://core/after.gd")
 const Pods = preload("res://core/pods.gd")
@@ -36,13 +38,36 @@ static func plot_items(game, data) -> Array:
 			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
 		else:
 			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": ""})
+			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": "", "moon": 1})
 	if Moons.met(game, "hollow") and not game.moons.has("told") and not Chord.freed(game):
 		items.append({"title": "A report for Brandt", "text": "Brandt doesn't know yet what you found at Scree. You can send a few lines by message drone, from the Dock page, wherever you're docked.", "port": ""})
 	var world: String = Chord.next(game)
 	if world != "":
 		items.append({"title": "The seven worlds", "text": "Released %d of 7. The next is %s, in %s, but you can do them in any order: the Dock page lists them. Come in by running silent, with %d cr to charge the core, and hold still under the hunter until the note is out.%s" % [Chord.released(game).size(), Words.port(data, world), data.systems[data.system_of(world)].name, data.chord.cost, " " + data.chord.last.ahead if Chord.final(game) else ""], "port": world})
 	return items
+
+
+# One of the crew says which work here, or in hand, would do for the Moon's trial, by name. "" when there is none.
+static func work_here(game, data) -> String:
+	var kinds: Array = Moons.wants(game)
+	if kinds.is_empty():
+		return ""
+	var moon: String = data.moons.moons[Moons.active(game)].name
+	var who: String = Jobs.navigator(game)
+	var said := ""
+	var hand: Array = Jobs.held(game).filter(func(j): return Moons.wants_job(game, j.id))
+	var offers: Array = Jobs.candidates(game).filter(func(o): return Moons.wants_job(game, o.id)) if game.voyage.is_empty() and game.at == "" else []
+	if "trace_paid" in kinds and not game.trace.is_empty():
+		said = "Following the %s will do for %s, Captain. It'll count once we've reported what we heard." % [Tracking.entry(game, game.trace.id).ship, moon]
+	elif not hand.is_empty():
+		said = "The job we've got in hand will do for %s, Captain: %s." % [moon, Words.job_name(game, hand[0].id)]
+	elif "trace_paid" in kinds and not Tracking.offered(game).is_empty():
+		said = "Somebody in the bar here wants a ship followed, Captain: the %s. That's just what %s asked for. It's in the bar, not with the other jobs." % [Tracking.offered(game).ship, moon]
+	elif "prisoner_taken" in kinds and not Bounty.offered(game).is_empty():
+		said = "There's a warrant in the bar here, Captain, for %s. Bring them back alive, and that's what %s asked for." % [Bounty.offered(game).name, moon]
+	elif not offers.is_empty():
+		said = "There's a job here that would do for %s, Captain: %s, to %s." % [moon, Words.job_name(game, offers[0].id), Words.port(data, offers[0].to_port)]
+	return "" if said == "" else "%s: \"%s\"" % [Words.person(data, who) if who != "" else "The Navigator", said]
 
 
 # The nearest places that offer the kind of work a Moon is asking for, or "".

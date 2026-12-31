@@ -367,6 +367,8 @@ func _moves() -> Array:
 			out.append({"type": "go_under"})
 		if Scanner.can_scan(self):
 			out.append({"type": "scan"})
+		if Scanner.can_scan_hunters(self):
+			out.append({"type": "scan", "for": "hunters"})
 		if Scanner.can_stalk(self):
 			out.append({"type": "stalk"})
 		return out
@@ -617,7 +619,9 @@ func apply(action: Dictionary) -> String:
 		"check_room":
 			why = Matters.check_room(self, action.get("post"))
 		"scan":
-			if not Scanner.can_scan(self):
+			if action.get("for", "") == "hunters":
+				why = _scan_for_hunters()
+			elif not Scanner.can_scan(self):
 				why = "the scanner has nothing to look at now"
 			else:
 				var at_watch: int = watch
@@ -945,6 +949,16 @@ func change_trust(person: String, by: int) -> void:
 
 func change_morale(by: int) -> void:
 	morale = clampi(morale + by, 0, 5)
+
+func _scan_for_hunters() -> String:
+	if not Scanner.can_scan_hunters(self):
+		return "there's no use scanning for hunters now"
+	var since: int = watch
+	_pass(data.scanner.hunters.cost)
+	if not voyage.is_empty() and dive.is_empty() and watch == since + data.scanner.hunters.cost:
+		Scanner.hunters_result(self)
+	return ""
+
 
 # Time passes: a wait, or the watches a scan takes. A hunter, a drone, a boarding or the arrival cuts it short.
 func _pass(watches: int) -> void:
