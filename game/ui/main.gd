@@ -29,8 +29,9 @@ const Bar = preload("res://core/bar.gd")
 const Saves = preload("res://ui/saves.gd")
 const Ready = preload("res://core/ready.gd")
 const ReadyPage = preload("res://ui/ready_page.gd")
+const HollowPage = preload("res://ui/hollow_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
-const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "moon_visit", "luck"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -99,6 +100,9 @@ var talk: Array = []          # what has passed on the ship's console: not saved
 var order_draft := ""         # half-typed order: kept while other buttons are pressed, until it is sent
 var console_typed := ""        # the last ship reply typed out on the console screen
 var draft := ""               # half-typed to the ship: kept across a redraw
+var hollow := false              # out at the relay with Hollow: its scene fills the screen
+var hollow_step := 0             # how far along the walk there; past the end, its questions
+var hollow_said: Array = []      # what was just said there, above the next question
 var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
@@ -434,6 +438,12 @@ func act(action: Dictionary) -> void:
 						news_picture = "mood/moon-" + String(e.moon)
 		if game.events.any(func(e): return e.kind == "waking"):
 			tab = "Dock"
+		if action.type == "visit_moon":
+			hollow = true
+			hollow_step = 0
+		elif not Moons.talking(game):
+			hollow = false
+		hollow_said = game.events.filter(func(e): return e.kind in ["moon_said", "moon_chimed"]).map(func(e): return Words.event(data, e, 0))
 		if pictures and had != "":
 			for e in game.events:
 				if e.kind == "paid":
@@ -679,6 +689,7 @@ func _hush() -> void:
 	log_lines = 200
 	comms_read = 0
 	moon_line = {}
+	hollow = false
 	draft = ""
 	order_draft = ""
 	speaking = false
@@ -701,6 +712,19 @@ func reword_moon() -> void:
 	if fit != "":
 		moon_line[now.id] = fit
 		refresh()
+
+
+func hollow_on() -> void:
+	hollow_step += 1
+	refresh()
+
+
+# Back to the relay: the walk again if nothing has been answered yet, else straight to the question.
+func open_hollow() -> void:
+	hollow = true
+	hollow_step = 0 if game.moons.talk.stage == 0 and game.moons.talk.misses == 0 else data.moons.walk.size()
+	hollow_said = []
+	refresh()
 
 
 func moon_type(text: String) -> void:
@@ -886,7 +910,7 @@ func refresh() -> void:
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()
-	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.05, 0.08, 0.11)
+	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.02, 0.03, 0.05) if hollow else Color(0.05, 0.08, 0.11)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
@@ -934,6 +958,9 @@ func refresh() -> void:
 		return
 	if not ready_for.is_empty():
 		ReadyPage.page(self, rows)
+		return
+	if hollow and Moons.talking(game) and Moons.docked_at(game):
+		HollowPage.page(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

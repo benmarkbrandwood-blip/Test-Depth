@@ -19,7 +19,7 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
-**Built 2026-12-31 (G79 to G83, for the next version; no build until the operator asks):** clues before crew trouble (`docs/plan-g79-trouble-in-the-crew.md`), back under on any trip (G80, in `docs/plan-g78-back-under.md`), save points (`game/ui/saves.gd`), the Get ready page before a fight (`game/core/ready.gd`, `game/ui/ready_page.gd`: a move may carry `with`, who goes), and the end of chapter 4 explained, with no choice (`docs/plan-g83-the-parasite-explained.md`).
+**Built 2026-12-31 (G79 to G84, for the next version; no build until the operator asks):** clues before crew trouble (`docs/plan-g79-trouble-in-the-crew.md`), back under on any trip (G80, in `docs/plan-g78-back-under.md`), save points (`game/ui/saves.gd`), the Get ready page before a fight (`game/core/ready.gd`, `game/ui/ready_page.gd`: a move may carry `with`, who goes), and the end of chapter 4 explained, with no choice (`docs/plan-g83-the-parasite-explained.md`), and Hollow's talk as a full-screen scene (`docs/plan-g84-hollow-on-the-ice.md`, `game/ui/hollow_page.gd`).
 
 **Built 2026-12-30 (G77, `docs/plan-g77-the-ship-cut-open.md`):** the Ship map is the ship cut open, with rooms, bays and parts as built or bought (`game/ui/deck_view.gd`, `tools/pictures/deck_plan.py`).
 

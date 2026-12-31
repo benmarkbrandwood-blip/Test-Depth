@@ -233,6 +233,12 @@
    "scene_events-lane-supper",
    "still_events_lane-supper"
   ],
+  "events/hollow-relay": [
+   "still_events_hollow-relay"
+  ],
+  "events/hollow-walk": [
+   "still_events_hollow-walk"
+  ],
   "events/lanes-open": [
    "passage_lanes",
    "still_events_lanes-open"

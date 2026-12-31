@@ -473,18 +473,27 @@ func brief() -> void:
 	moons.visit = moons.new_visit()
 	load("res://core/moons.gd").settle(moons)
 	ui.refresh()
-	check(_on_screen(ui, "Listen at the cold place"), "the cold place has a chip")
+	check(_on_screen(ui, "Walk out to the cold place, alone"), "the cold place has a chip")
 	scan(ui)
 	var listen: Button = find_chip({"type": "visit_moon"})
 	check(listen != null, "a chip to listen")
 	if listen != null:
 		listen.pressed.emit()
-		check(ui.card and ui.card_kind == "news" and _on_screen(ui, "ON THE DOCK"), "the cold place is told on a card")
+		check(not ui.card and ui.find_child("HollowPage", true, false) != null and _on_screen(ui, "I'd come with you if I had legs"), "the walk out fills the screen")
 		scan(ui)
-		ui.look_at("card", false)
+		ui.find_child("HollowOn", true, false).pressed.emit()
+		check(_on_screen(ui, "Vant came back for an hour"), "Hollow begins with the one who was examined")
+		scan(ui)
+		ui.find_child("HollowLeave", true, false).pressed.emit()
+		check(ui.find_child("HollowPage", true, false) == null and ui.find_child("HollowBack", true, false) != null, "the Captain can walk back, and out again")
+		scan(ui)
+		ui.find_child("HollowBack", true, false).pressed.emit()
+		for n in ui.data.moons.walk.size():
+			ui.find_child("HollowOn", true, false).pressed.emit()
 		for i in ui.data.moons.stages.size():
 			check(ui.find_child("Drawing", true, false) != null or ui.data.moons.stages[i].diagram == "none", "a drawing with the lesson: %d" % i)
 			check(ui.find_child("AnswerHollow", true, false) != null, "a box to answer in: %d" % i)
+			check((ui.find_child("HollowSo", true, false) != null) == (i > 0) and not _on_screen(ui, "{name}"), "each answer is tied to the parasites: %d" % i)
 			scan(ui)
 			var pick: Button = find_chip({"type": "moon_pick", "choice": 1})
 			check(pick != null, "answers to pick: %d" % i)
@@ -496,6 +505,7 @@ func brief() -> void:
 			check(chime != null, "the others may speak: %d" % i)
 			chime.pressed.emit()
 			scan(ui)
+	check(not ui.hollow, "back from the ice")
 	check(ui.game.moons.met == ["hollow"] and ui.card and ui.card_kind == "news", "all six lessons seen on screen, and the ending told on a card")
 	scan(ui)
 	ui.look_at("card", false)
@@ -2801,6 +2811,7 @@ func _run() -> void:
 	var now: int = ui.find_child("Page", true, false).scroll_vertical
 	check(place > 0 and now == place, "the market keeps its place: %d then %d" % [place, now])
 
+	ui.close_title()                              # it takes the first click, and may still be up when this part runs quickly
 	ui.start(9)                                   # real clicks: the map, then a chip
 	ui.look_at("tab", "Map")
 	await process_frame

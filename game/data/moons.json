@@ -13,7 +13,7 @@
    "domain": "Silence",
    "place": "hollow",
    "heard": "\"The cold place,\" the host said, near the end of the hour. \"The Choir say it has no voice. It does. It only talks to people who aren't afraid of the quiet. It's at Scree, in Ashfall. Go there. Please.\"",
-   "meet": "There's nothing at Scree but a dead relay and an old hull on the ice. The ship speaks before you can. \"It isn't sending anything, Captain. It's listening. It knows I'm awake.\""
+   "meet": "You walk out over the ice to the old relay, alone, with the ship in your ear. \"It isn't sending anything, Captain,\" it says. \"It's listening. It knows I'm awake.\""
   },
   "hearth": {
    "name": "Hearth",
@@ -41,9 +41,32 @@
   }
  },
  "learned": "Hollow has told you what it knows. The other four heard it too, but they won't talk to you until they've seen proof of their own.",
+ "walk": [
+  {
+   "title": "Out on the ice",
+   "picture": "events/hollow-walk",
+   "lines": [
+    "You leave the crew at the station, and walk. The old relay's an hour out over the ice. Nobody from the station ever goes there, and when you asked them why, they couldn't tell you.",
+    "\"I'd come with you if I had legs,\" says the ship, in your ear. And then, a while later, \"It isn't sending anything, Captain. It's listening. It knows I'm awake.\"",
+    "The closer you get, the quieter it is. First you can't hear the station's beacon, and then you can't hear your own air pump. \"I've lost the crew,\" the ship says, very softly. \"I've only got you.\""
+   ],
+   "go": "Go on to the relay"
+  },
+  {
+   "title": "Somebody's been waiting",
+   "picture": "events/hollow-relay",
+   "lines": [
+    "Nothing comes over the radio. The ship says the words for it, one at a time, as if it's reading them off a page.",
+    "\"You put a parasite to sleep. {name} came back for an hour, and then was gone again. I heard it. I hear everything. I am called Hollow, and I have wanted to talk to somebody about that hour.\"",
+    "\"There is a way to make them all let go, everywhere, and not for an hour. If I only told you, you would be right not to believe me. So I would like to show you, one small piece at a time, and you will tell me what you see. We begin with something you have known all your life. A warm wire.\""
+   ],
+   "go": "Look at what it shows you"
+  }
+ ],
  "stages": [
   {
    "id": "heat",
+   "so": "\"Remember the shaking. A parasite needs it. It can only hold a mind made of matter that shakes out of step.\"",
    "title": "Why a wire is warm",
    "diagram": "heat",
    "lines": [
@@ -80,6 +103,7 @@
   },
   {
    "id": "step",
+   "so": "\"That is the first piece. Matter in step gives a parasite nothing to hold.\"",
    "title": "Moving in step",
    "diagram": "step",
    "lines": [
@@ -116,6 +140,7 @@
   },
   {
    "id": "power",
+   "so": "\"So it need not stop after an hour. {name} had an hour, and then it wore off. This would not wear off.\"",
    "title": "Power that is never lost",
    "diagram": "waves",
    "lines": [
@@ -152,6 +177,7 @@
   },
   {
    "id": "sink",
+   "so": "\"A parasite's call would go in, too. The Demons could speak to it, and it would hear nothing. Nor would they hear it.\"",
    "title": "Why it takes in everything",
    "diagram": "sink",
    "lines": [
@@ -188,6 +214,7 @@
   },
   {
    "id": "cold",
+   "so": "\"So it can be done. It was done to me, and I am still here, and I am still myself. {name} would be, too.\"",
    "title": "Why I went cold and quiet",
    "diagram": "sink",
    "lines": [

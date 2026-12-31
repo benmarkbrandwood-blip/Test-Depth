@@ -7103,5 +7103,27 @@
   "shift": 3,
   "prompt": "Hyper realistic macro photograph, sharp focus, no motion blur, everything in focus. Close-up from slightly above of one shallow round clear glass laboratory dish, filling most of the frame, on a flat brushed steel laboratory table. In the middle of the dish lies one small living alien creature: a smooth pale ivory ridged body as long as a finger, with eight long thin translucent threads spreading out across the bottom of the glass, faint rose-coloured veins inside it. A little clear liquid in the dish. Cold white light from a laboratory lamp above, soft shadows, dark grey out-of-focus laboratory behind. Clean, clinical, unsettling.",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/hollow-walk.webp",
+  "seed": 7201,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur. Wide shot from behind: one small lone figure in a plain dark grey spacesuit with a round helmet, empty hands, walking away from the camera across a flat plain of cracked grey ice under a black starry sky. Far ahead stands an old dead radio relay: a dark leaning lattice mast with no lights, and beside it the broken hull of an old spacecraft half buried in the ice. A tiny cold distant white sun low on the right, long blue shadow, a line of footprints behind the figure. Vast, silent, lonely.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/hollow-relay.webp",
+  "seed": 7202,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. A lone person seen from behind in a plain dark grey spacesuit and round helmet with a small shoulder lamp, arms at their sides, standing on a plain of grey ice before an old dead relay station: a tall dark unlit lattice mast and a low black doorway in a half buried broken spacecraft hull, frost on the metal. Black sky full of stars, a tiny cold white sun low in the distance. Vast, silent, lonely, blue grey.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

@@ -25,7 +25,7 @@ static func plot_items(game, data) -> Array:
 	if game.passenger.has("asked") and not Passenger.done(game):
 		items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
-		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
+		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there, and walk out over the ice to the old relay. The ship thinks it knows how to make the parasites let go.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)
 	if on != "":
 		var m: Dictionary = data.moons.moons[on]

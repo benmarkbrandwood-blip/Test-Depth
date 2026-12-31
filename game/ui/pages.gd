@@ -651,7 +651,6 @@ static func bottom_bar(ui, box: Node) -> void:
 	for slot in range(1, ui.SLOTS + 1):
 		_button(row, "Quick save %d" % slot, ui.save_slot.bind(slot), not ui.can_save())     # not mid-scene
 	_button(row, "Save and load", ui.open_saves).name = "Saves"
-	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
 	_button(row, "Report a fault", ui.report_fault).name = "Report"
@@ -2852,8 +2851,13 @@ static func _moons(ui, page: Node) -> void:
 	var game = ui.game
 	if Moons.can_visit(game):
 		_text(page, "The cold place", true)
-		_text(page, "There's only a dead relay here, and an old hull on the ice. If you call, nobody answers. But something is listening.")
-		_chip(ui, _row(page), "Listen at the cold place", {"type": "visit_moon"})
+		_text(page, "There's an old relay out on the ice, an hour's walk from the station, with a wrecked hull beside it. Nobody goes there, and it doesn't answer if you call. But something there is listening.")
+		_chip(ui, _row(page), Words.action(game, {"type": "visit_moon"}), {"type": "visit_moon"})
+		return
+	if Moons.talking(game) and Moons.docked_at(game):
+		_text(page, "The cold place", true)
+		_text(page, "Hollow is waiting for you at the old relay, out on the ice.")
+		_button(_row(page), "Go back to Hollow", ui.open_hollow).name = "HollowBack"
 		return
 	if Moons.met(game, "hollow"):
 		_text(page, "The Moons", true)
@@ -2900,38 +2904,6 @@ static func _moons(ui, page: Node) -> void:
 					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})
 			else:
 				_text(page, "They saw you come in. You can only do this if you arrive unseen. Leave, and come back running silent.")
-	if not (Moons.talking(game) and Moons.docked_at(game)):
-		return
-	var now: Dictionary = Moons.stage(game)
-	_text(page, "Hollow: %s" % now.title, true)
-	_picture(page, "mood/moon-hollow", 200)
-	if now.diagram != "none":
-		var view := PhysicsView.new()
-		view.name = "Drawing"
-		view.mode = now.diagram
-		page.add_child(view)
-	var lines: Array = now.lines.duplicate()
-	if ui.moon_line.get(now.id, "") != "":
-		lines[0] = ui.moon_line[now.id]
-	for line in lines:
-		_text(page, line)
-	if game.moons.talk.misses > 0:
-		_text(page, now.back)
-	_text(page, now.ask, true)
-	var row := _row(page)
-	for a in game.legal_actions():
-		if a.type == "moon_pick":
-			_chip(ui, row, now.choices[a.choice], a)
-	var line := LineEdit.new()
-	line.name = "AnswerHollow"
-	line.placeholder_text = "Or answer in your own words"
-	line.max_length = 200
-	line.custom_minimum_size.x = 420
-	line.text_submitted.connect(func(t: String): ui.moon_type(t))
-	page.add_child(line)
-	if Moons.can_chime(game):
-		_text(page, "Hollow is waiting. The others are listening, and one of them may say something.")
-		_chip(ui, _row(page), "Let the others speak", {"type": "moon_chime"})
 
 
 # Chapter 4: what Brandt has asked, what is still wanting, and the things that can be done about it now.

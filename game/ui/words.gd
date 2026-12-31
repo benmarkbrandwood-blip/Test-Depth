@@ -382,7 +382,7 @@ static func action(game, a: Dictionary) -> String:
 		"choir_say":
 			return Choir.stage(game).choices[a.choice]
 		"visit_moon":
-			return "Listen at the cold place"
+			return "Walk out to the cold place, alone"
 		"moon_chime":
 			return "Let the others speak"
 		"moon_pick":
