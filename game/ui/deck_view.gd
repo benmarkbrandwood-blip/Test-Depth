@@ -127,6 +127,9 @@ func build(from) -> void:
 		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ring.add_theme_stylebox_override("panel", _box(Color(0.5, 0.9, 1.0), 2))
 		stage.add_child(ring)
+		if ui.coil_new():
+			for node in [coil, ring]:
+				load("res://ui/pages.gd")._flash(node)
 	for n in BAYS.size():
 		_bay(n)
 

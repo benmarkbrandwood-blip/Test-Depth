@@ -28,6 +28,9 @@ Operator, 2026-12-31. For the next version; no build yet.
 **No Moon speaks during Hollow's lessons now except Hollow.** Hearth used to join in, which can't be if Hollow is cut off. The ship
 says what it thinks instead. The rules, trials, prices and endings are unchanged. An older save past Scree has the transducer at once.
 
+**The coil is pointed out** (operator, after playing it): the news card says where it is, and the coil and the Ship map's tab pulse until
+it is clicked once (`coil_new` in `game/ui/main.gd`; kept in settings.cfg by the game's number, not in the save).
+
 ## The physics, checked
 
 **Ordinary physics:**

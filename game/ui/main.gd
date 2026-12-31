@@ -448,6 +448,7 @@ func act(action: Dictionary) -> void:
 		hollow_said = game.events.filter(func(e): return e.kind in ["moon_said", "moon_chimed"]).map(func(e): return Words.event(data, e, 0))
 		if game.events.any(func(e): return e.kind == "moon_met"):
 			open_tale("after", false)
+			_mark_coil(false)
 		elif game.events.any(func(e): return e.kind == "moons_gathered"):
 			open_tale("together", false)
 		if pictures and had != "":
@@ -899,7 +900,29 @@ func show_system(id: String) -> void:
 	refresh()
 
 
+# The transducer is new, and pulses with the Ship map's tab, until it is clicked once. Kept with the settings, by the game's number,
+# and not in the save: a save has to come out the same when its orders are played again.
+func coil_new() -> bool:
+	if game == null or not Moons.has_transducer(game):
+		return false
+	var cfg := ConfigFile.new()
+	cfg.load("user://settings.cfg")
+	return not cfg.get_value("seen", "coil", []).has(str(game.game_seed))
+
+
+func _mark_coil(clicked: bool) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load("user://settings.cfg")
+	var games: Array = cfg.get_value("seen", "coil", []).filter(func(id): return id != str(game.game_seed))
+	if clicked:
+		games.append(str(game.game_seed))
+	cfg.set_value("seen", "coil", games)
+	cfg.save("user://settings.cfg")
+
+
 func look_at(what: String, value: Variant) -> void:
+	if what == "part_pick" and value is String and value == "transducer" and coil_new():
+		_mark_coil(true)
 	if what == "tab":
 		map_system = ""
 		map_lanes = false
@@ -1006,6 +1029,8 @@ func refresh() -> void:
 		if tabs().size() > 14:
 			button.add_theme_font_size_override("font_size", 14)
 		tabs.add_child(button)
+		if name == "Ship map" and name != tab and coil_new():
+			Pages._flash(button)
 	var scroll := ScrollContainer.new()
 	scroll.name = "Page"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
