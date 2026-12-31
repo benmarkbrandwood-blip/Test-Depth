@@ -620,7 +620,7 @@ static func ship_line(ui, box: Node) -> void:
 	if said == "" and not ui.talk.is_empty():
 		said = "Ship: " + ui.talk[-1].ship
 	elif said != "":
-		said = "Ship: " + said
+		said = "Ship: " + said + (Plot.next_short(game, ui.data) if Comms.hint(game).get("call", "") == "gather" else "")
 	var row := _row(box)
 	if said != "":
 		_text(row, said)
@@ -1447,9 +1447,12 @@ static func _helm(ui, page: Node) -> void:
 		_journey(ui, page)
 		return
 	_text(page, "WAITING FOR THE DRONE" if game.dive.has("drone") else "SILENT RUNNING", true)
-	_picture(page, _under(ui), 220)      # the ship going under, or venting heat while under
 	var post: String = Dive.on_array(game)
 	var who: String = Words.holder(game, post)
+	var word: String = Words.drone_word(game, ui.dive_last)
+	if word != "":
+		_text(page, "%s: \"%s\"" % [who, word], true).name = "DroneWord"
+	_picture(page, _under(ui), 220)      # the ship going under, or venting heat while under
 	var row := HBoxContainer.new()
 	page.add_child(row)
 	_picture(row, "after/hidden-ship" if game.dive.has("after") else "things/drone" if game.dive.has("drone") else (("things/warship" if game.voyage.get("area", 0) == 1 or game.voyage.has("blockade") else "things/prey-patrol") if game.voyage.has("patrol") else ("things/prey-raider" if game.voyage.has("raider") else "things/hunter")), 200)

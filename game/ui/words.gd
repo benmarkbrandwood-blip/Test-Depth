@@ -606,6 +606,27 @@ static func now(data, post: String) -> String:
 
 
 # Who is at a post now, by surname.
+# On a drone job, whoever is on the EAR says what to do next, and says it plainly to a Captain who is slipping away as if from a
+# hunter. `last` is the order just given. "" when there's nothing to say.
+static func drone_word(game, last := "") -> String:
+	if not game.dive.has("drone") or game.dive.got:
+		return ""
+	var turns: int = game.dive.drone - game.dive.turn
+	var away: bool = last == "drift"
+	if turns < 0:
+		return "That was the drone, Captain, and we've missed it. All we can do now is stay hidden until it's safe to go."
+	if game.dive.known:
+		if turns == 0:
+			return "Here it comes, Captain! Capture it now!"
+		return "No need to slip away from this one, Captain. We want it to come to us. Be ready to capture it." if away else ""
+	if not game.dive.has("sun") and load("res://core/faults.gd").has_effect(game, "array_weak"):
+		return "The array's too weak to tell me when the drone will pass, Captain. We'll have to guess when to capture it."
+	var how: String = "Make an active search" if game.dive.has("sun") else "Listen"
+	if away:
+		return "Captain, we're supposed to be catching this one, not getting away from it! %s, and I'll tell you when the drone's going to pass." % how
+	return "We're here to catch a drone, Captain. %s first, and I'll tell you when it's going to pass. Then capture it." % how
+
+
 static func holder(game, post: String) -> String:
 	var id: String = game.hired.get(post, post)
 	return person(game.data, id if id != "" else post)

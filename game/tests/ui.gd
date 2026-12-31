@@ -928,6 +928,10 @@ func adrift() -> void:
 	await process_frame
 	check(ui.tab == "Helm" and _on_screen(ui, "WAITING FOR THE DRONE") and _on_screen(ui, "Emission Array Receiver") and _on_screen(ui, "Capture the drone"), "at the helm, waiting")
 	check(_visible_text(ui, []).is_empty(), "readable")
+	check(ui.find_child("DroneWord", true, false) != null and _on_screen(ui, "We're here to catch a drone"), "the crew say what this is for")
+	ui.act({"type": "order", "order": "drift"})
+	await process_frame
+	check(_on_screen(ui, "supposed to be catching this one"), "and say so again to a Captain who drifts away")
 	ui.act({"type": "order", "order": "listen"})
 	await process_frame
 	check(_on_screen(ui, "has worked out the hunter's rhythm") and (_on_screen(ui, "The drone passes")), "and listening tells when")

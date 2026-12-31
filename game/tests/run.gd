@@ -1126,11 +1126,23 @@ func test_intercept() -> void:
 	check(game.dive.has_all(["drone", "got"]) and game.dive.drone >= 3 and game.dive.drone <= 7, "waiting: %s" % [game.dive])
 	check(Dive.orders_now(game).has("capture") and not Dive.orders_now(game).has("active"), "capture, and no sun here")
 	var turns: int = game.dive.drone
+	check(Words.drone_word(game).contains("Listen first") and Words.drone_word(game, "drift").contains("supposed to be catching"), "the crew say what to do, and speak up when the Captain drifts away")
+	game.dive.known = 1
+	check(Words.drone_word(game) == "" and Words.drone_word(game, "drift").contains("No need to slip away"), "once it's known when, only drifting is spoken of")
+	for at in [turns, turns + 1]:
+		game.dive.turn = at
+		check(Words.drone_word(game).contains("Capture it now" if at == turns else "missed it"), "on its turn, and after: %s" % Words.drone_word(game))
+	game.dive.turn = 0
+	game.dive.known = 0
+	game.dive["sun"] = 1
+	check(Words.drone_word(game).contains("active search"), "listening is no use near a sun")
+	game.dive.erase("sun")
 	for i in turns - 1:
 		game.apply({"type": "order", "order": "quiet"})
 	game.apply({"type": "order", "order": "capture"})
 	check(game.dive.got == 0 and not game.events.any(func(e): return e.kind == "captured"), "too soon catches nothing")
 	check(game.apply({"type": "order", "order": "capture"}) == "" and game.events.any(func(e): return e.kind == "captured"), "caught on its turn")
+	check(Words.drone_word(game, "drift") == "", "caught: nothing more to say")
 	while not game.dive.is_empty():
 		game.apply({"type": "order", "order": "quiet"})
 	check(game.job.get("got") == 1 and game.pursuit == 1 and game.standing.brokers == 0, "report in hand, and noticed")
@@ -7691,6 +7703,42 @@ func test_right_work() -> void:
 			check(not Bounty.offered(game).is_empty() and Plot.work_here(game, data).contains("warrant"), "Hearth's last piece: the warrant at %s shows" % place)
 	game.voyage = {"to": "haven", "from": "rafe", "arrive": game.watch + 8, "left": game.watch}
 	check(Plot.work_here(game, data) == "", "nothing is said between places")
+	# With nothing here, the crew and the ship say where to go, and what they say is so when the ship gets there.
+	game.voyage = {}
+	game.heard = ["relic:hulk", "relic:tinker"]
+	var sent := 0
+	var waited := 0
+	for id in data.moons.order:
+		game.moons.met = ["hollow"] + data.moons.order.slice(0, data.moons.order.find(id))
+		var done := 0
+		for part in data.moons.trials[id].stages:
+			game.moons["proof"] = {id: done}
+			done += part.need
+			for place in ["saltmere", "haven", "kilnholm", "antiphon", "ember", "beacon", "rafe"]:
+				game.port = place
+				game.visit = game.new_visit()
+				game.taken = {"j20": game.day() - 7, "j213": game.day() - 7}      # Haven's come round again tomorrow
+				var next: Dictionary = Plot.next_work(game)
+				var words: String = Plot.work_here(game, data)
+				check(not next.is_empty() and words != "", "%s at %s: something is said" % [id, place])
+				if next.is_empty() or next.days == 0:
+					check(not words.contains("nothing here"), "%s at %s: there's work here: %s" % [id, place, words])
+					continue
+				var away: String = W.port(data, next.port)
+				check(words.contains("nothing here") and words.contains("if we wait" if next.port == place else away) and Plot.next_short(game, data).contains(W.days(next.days)), "%s at %s: %s" % [id, place, words])
+				sent += int(next.port != place)
+				waited += int(next.port == place)
+				var was: int = game.watch
+				game.port = next.port
+				game.watch += next.days * game.WATCHES_PER_DAY
+				game.visit = game.new_visit()
+				check(not Plot.work_here(game, data).contains("nothing here"), "%s: sent to %s, and it's there: %s" % [id, next.port, Plot.work_here(game, data)])
+				game.watch = was
+	check(sent > 10 and waited > 0, "sent on %d times, told to wait %d" % [sent, waited])
+	game.heard = []
+	game.moons.met = data.moons.order.filter(func(m): return m != "warden") + ["hollow"]
+	game.moons["proof"] = {}
+	check(Plot.next_work(game).is_empty() and Plot.work_here(game, data).contains("Somebody in a bar may know"), "no relic site heard of: ask in the bars")
 
 
 # G86 (docs/plan-g86-five-meetings.md): each Moon is met in a scene, Brandt hears of Hollow, and what was missing is said.

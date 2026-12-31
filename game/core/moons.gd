@@ -142,6 +142,17 @@ static func wants_job(game, id: String) -> bool:
 	return helps(game.data.jobs[id], wants(game))
 
 
+# What is in hand already that counts for the trial: a job, a ship to follow or a warrant, by id.
+static func work_in_hand(game) -> Array:
+	var kinds := wants(game)
+	var out: Array = load("res://core/jobs.gd").held(game).filter(func(j): return wants_job(game, j.id)).map(func(j): return j.id)
+	if "trace_paid" in kinds and not game.trace.is_empty():
+		out.append(game.trace.id)
+	if "prisoner_taken" in kinds and not game.warrant.is_empty():
+		out.append(game.warrant.id)
+	return out
+
+
 # Where the work that counts for this stage is offered, so that the Captain can be told: places with such a job, or somebody who
 # wants a ship followed. The bars' warrants and the relic sites come and go, and are heard of in the bars.
 static func work_at(game) -> Array:

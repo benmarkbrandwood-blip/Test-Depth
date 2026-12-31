@@ -17,6 +17,9 @@ const Pods = preload("res://core/pods.gd")
 const Yards = preload("res://core/yards.gd")
 const Routes = preload("res://core/routes.gd")
 const Places = preload("res://core/places.gd")
+const World = preload("res://core/world.gd")
+const Bar = preload("res://core/bar.gd")
+const Expedition = preload("res://core/expedition.gd")
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
@@ -47,7 +50,7 @@ static func plot_items(game, data) -> Array:
 	return items
 
 
-# One of the crew says which work here, or in hand, would do for the Moon's trial, by name. "" when there is none.
+# One of the crew says which work here, or in hand, would do for the Moon's trial, by name, or else where to go for some.
 static func work_here(game, data) -> String:
 	var kinds: Array = Moons.wants(game)
 	if kinds.is_empty():
@@ -66,10 +69,18 @@ static func work_here(game, data) -> String:
 		said = "The job we've got in hand will do for %s, Captain: %s." % [moon, Words.job_name(game, hand[0].id)]
 	elif "trace_paid" in kinds and not Tracking.offered(game).is_empty():
 		said = "Somebody in the bar here wants a ship followed, Captain: the %s. That's just what %s asked for. It's in the bar, not with the other jobs." % [Tracking.offered(game).ship, moon]
+	elif "prisoner_taken" in kinds and not game.warrant.is_empty() and Bounty.kind(Bounty.entry(game, game.warrant.id)) == "":
+		said = "We're after %s already, Captain. Take them alive and keep them aboard, and that's what %s asked for." % [Bounty.entry(game, game.warrant.id).name, moon]
 	elif "prisoner_taken" in kinds and not Bounty.offered(game).is_empty():
 		said = "There's a warrant in the bar here, Captain, for %s. Bring them back alive, and that's what %s asked for." % [Bounty.offered(game).name, moon]
 	elif not offers.is_empty():
-		said = "There's a job here that would do for %s, Captain: %s, to %s." % [moon, Words.job_name(game, offers[0].id), Words.port(data, offers[0].to_port)]
+		var job: String = Words.job_name(game, offers[0].id)
+		var to: String = Words.port(data, offers[0].to_port)
+		said = "There's a job here that would do for %s, Captain: %s%s." % [moon, job, "" if job.contains(to) else ", to " + to]
+	elif "took" in kinds and _docked(game) and Expedition.kind_of(game) == "relic" and Expedition.why_not_survey(game) == "":
+		said = "There may be a relic here, Captain, and %s wants one. We could send a landing party." % moon
+	else:
+		said = _go_on(game, data, moon)
 	return "" if said == "" else "%s: \"%s\"" % [Words.person(data, who) if who != "" else "The Navigator", said]
 
 
@@ -80,6 +91,76 @@ static func put_by(game, data) -> String:
 	if n == 0 or Moons.stage_of(game, id) > 0:
 		return ""
 	return Words.event(data, {"kind": "moon_early", "moon": id, "n": n}, 0)
+
+
+static func _docked(game) -> bool:
+	return game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
+
+
+# Nothing here will do for the Moon: wait, if such work comes round here sooner than the ship could be anywhere else that has it, or
+# go to the nearest place that will have some when the ship gets there.
+static func _go_on(game, data, moon: String) -> String:
+	var next := next_work(game)
+	if next.is_empty():
+		return "Nobody's told us yet where relics have been found, Captain, and %s wants them. Somebody in a bar may know." % moon if "took" in Moons.wants(game) and _docked(game) else ""
+	if next.days == 0:
+		return ""
+	if next.port == game.port:
+		return "There's nothing here for %s today, Captain, but there will be if we wait %s." % [moon, Words.days(next.days)]
+	return "There's nothing here that will do for %s, Captain. The nearest place that has something is %s, in %s, %s away." % [moon, Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)] \
+		+ (" Somebody in a bar may know of a nearer one." if "took" in Moons.wants(game) and not Bar.unfound(game).is_empty() else "")
+
+
+# The same, in a few words, for the ship to say on any page.
+static func next_short(game, data) -> String:
+	if Moons.wants(game).is_empty() or not Moons.work_in_hand(game).is_empty():
+		return ""
+	var next := next_work(game)
+	if next.is_empty() or next.days == 0:
+		return ""
+	return " There'll be work for it here in %s." % Words.days(next.days) if next.port == game.port else " The nearest work for it is at %s, %s away." % [Words.port(data, next.port), Words.days(next.days)]
+
+
+# Where the ship could soonest have work that counts for the trial: {port, days}, with `days` 0 when it is here now. {} if nowhere is known.
+static func next_work(game) -> Dictionary:
+	if not _docked(game):
+		return {}
+	var from := work_from(game)
+	var best := {}
+	var ways: Dictionary = Routes.ways(game)
+	ways[game.port] = []
+	for place in from:
+		if not ways.has(place):
+			continue
+		var days: int = maxi(Routes.summary(game, ways[place]).days, from[place] - game.day())
+		if best.is_empty() or days < best.days or days == best.days and place == game.port:
+			best = {"port": place, "days": days}
+	return best
+
+
+# {place: the first day on which it has work that counts}: jobs, ships to follow, warrants, and relic sites that have been heard of.
+static func work_from(game) -> Dictionary:
+	var data = game.data
+	var kinds: Array = Moons.wants(game)
+	var out := {}
+	var add := func(place: String, day: int) -> void:
+		out[place] = mini(out.get(place, 1 << 30), maxi(day, game.day()))
+	for j in data.jobs.values():
+		if Moons.helps(j, kinds) and not Jobs._closed(game, j.from_port) and not Jobs._closed(game, j.to_port) and not Faults.blocks_job(game, j) \
+				and (not j.get("bar", false) or j.id in game.heard) and (not j.get("intercept", false) or Jobs.knows_drones(game)) and World.picketed(game, j.from_port, j.to_port) == j.get("blockade", false):
+			add.call(j.from_port, game.taken.get(j.id, -1000) + data.rules.job_renew_days)
+	if "trace_paid" in kinds:
+		for t in data.tracking.traces:
+			add.call(t.from, game.served.get(t.id, -1000) + data.tracking.again)
+	if "prisoner_taken" in kinds:
+		for w in data.bounty.warrants:
+			if Bounty.kind(w) == "" and Bounty.can_hold(game, w):
+				add.call(w.from, game.served.get(w.id, -1000) + w.again)
+	if "took" in kinds:
+		for place in data.expeditions.kinds.relic.places:
+			if Expedition.heard_of(game, place):
+				add.call(place, game.surveyed.get(place, -1000) + data.expeditions.regrow_days)
+	return out
 
 
 # The nearest places that offer the kind of work a Moon is asking for, or "".

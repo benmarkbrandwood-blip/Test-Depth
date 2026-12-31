@@ -13,6 +13,8 @@ Save format 38. In the source only.
 - What was heard from a ship you followed can be reported from the Jobs page as well as the bar, and from the Dock page when a trial is waiting for it; the crew say who to tell and where.
 - Drone reports caught, and ciphers read, before the courier has been reported are put by, and count toward the three when it is.
 - On the ship's console, the list of what can be asked is behind a slowly pulsing red light, "Ship Console": hold the cursor over it.
+- On a drone job, whoever is listening says what to do: listen first, then capture. If the Captain drifts away as if from a hunter, they say so.
+- When there's nothing where the ship is docked for a Moon's trial, the navigator and the ship say where the nearest work for it is and how far, or how long to wait if it's coming round again here.
 
 ### 0.1.9 (2026-12-31), tag `v0.1.9`
 Save format 38, as in 0.1.4 to 0.1.8: older saves load. A save played on in 0.1.9 should not be opened in an older version, which knows nothing of the new jobs. Packs: Linux, Windows, macOS (unsigned).
