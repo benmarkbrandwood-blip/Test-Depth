@@ -25,10 +25,11 @@
   "moon_proof": "We have something for the Moon we're working for. I've made a note of it.",
   "moon_hand": "One of the Moons has what it asked for, and it's gone cold. I can feel it through the deck.",
   "moon_stage": "That's another step in a Moon's trial.",
-  "courier_done": "The Choir have told us a name.",
+  "courier_done": "The Choir have told us what the parasites listen to. They think well of us, too.",
   "relics_seized": "They took our relics at the lock.",
   "chord_released": "The note's out. The ones who aren't human felt it. So did I.",
-  "chord_failed": "They found us. Now they know where we were."
+  "chord_failed": "They found us. Now they know where we were.",
+  "hollow_told": "Brandt knows about Hollow now. I was mentioned. I read it twice."
  },
  "calls": {
   "after": [
@@ -120,6 +121,16 @@
    "\"It has been %d days. We're patient. It's most of what we do. But the one in the cold has waited longer than any of us, and it knows now that somebody might come.\"",
    "\"%d days. We won't ask again after this. That isn't true. We'll ask every time you dock.\""
   ],
-  "choir_where": "\"Go to Scree, in Ashfall, and let your ship listen. We can't hear what's there. We think that you can.\""
+  "choir_where": "\"Go to Scree, in Ashfall, and let your ship listen. We can't hear what's there. We think that you can.\"",
+  "untold": "\"You went out to Scree, and I haven't had a word about it. Send me a few lines when you dock, Captain. They needn't be good ones.\""
+ },
+ "report": {
+  "ask": "Brandt doesn't know yet what you found at Scree.",
+  "said": "You keep it short. One of the five Moons is at Scree, and it's awake. It says that every parasite can be made to let go, everywhere, for good. It can't do it alone, and the other four will want proof before they'll help. You leave out how it felt when it knocked.",
+  "lines": [
+   "The drone's back by the end of the watch. \"I've read that three times, Captain. I was brought up to be frightened of the Moons. I find I'm a good deal more frightened of what happens if you're wrong, and rather more than that of what happens if we don't try. Please go on. I'll tell Command that you're looking into something for me.\"",
+   "\"Now, the pickets. An order sent them back across the lanes on the day you came off the ice. I can't find anybody who asked for it, and there's no name at the bottom. I have a copy here. It ends, 'That is noted.'\"",
+   "\"I've read those words before, and so have you, in the files on those four. I think that one of them is here, Captain, inside Command. I think it felt something happen at Scree, and shut the lanes before it knew what. I can't tell you who it is. I'd be careful what you send us from now on, if I were you. I'm afraid that I'd include me.\""
+  ]
  }
 }

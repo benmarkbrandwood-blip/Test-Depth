@@ -7158,5 +7158,93 @@
   "shift": 3,
   "prompt": "Hyper realistic cinematic science fiction matte painting, sharp focus. Deep black space seen from far away: five grey frosted moons with veins of cyan circuitry, widely spaced in a ring, and between and around them a dozen small distant planets in blue, ochre and green. Thin perfectly straight threads of pale blue-white light join every moon and planet to its neighbours in one great even web, like a crystal lattice, with a small bright point where each thread meets a world. Stars behind. Calm, vast, hopeful. No text, no lettering, no spacecraft. [Drawn with six moons; the lowest was then replaced by a copy of a small planet, by hand.]",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/hearth-walk.webp",
+  "seed": 8120,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Wide shot from behind: two small people in plain dark hooded coats walking side by side along a flat path of black cinders on a dim world at dusk, towards a long row of big square brick kilns. The only light is the warm orange glow through the open kiln doors, and it lies in long stripes across the flat ground. Dark brown sky, thin smoke going straight up.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/hearth-door.webp",
+  "seed": 8131,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Inside a vast dark brick furnace hall with flat walls and straight iron beams: one enormous square furnace doorway glowing warm orange and gold, with thin veins of cyan light running through the brickwork around it. Two small people in plain dark hooded coats stand before it, seen from behind, warm light on their shoulders. Friendly, huge, warm.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/mirror-walk.webp",
+  "seed": 8203,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Very wide shot. A long straight row of colossal flat square mirrors in thin steel frames stands in black space, going away into the distance, each one reflecting only stars and pale violet light. A single thick steel cable runs level across the picture to the nearest mirror. One tiny astronaut in a plain dark grey spacesuit and round helmet floats beside the cable, both gloved hands holding it, body stretched out level like a swimmer. A bare grey moon's curved edge at the bottom. Vast, silent, lonely. (the game's own moon-mirror laid in below by hand.)",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/mirror-face.webp",
+  "seed": 8323,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Extreme wide shot in black space. One gigantic flat square mirror as big as a cathedral, in a thin steel frame, fills most of the picture and stands facing the camera, reflecting black space and stars. In front of its centre floats one tiny lone astronaut in a plain dark grey spacesuit, seen from behind, very small, and in the mirror beside them is the astronaut's own tiny reflection facing back. The edges of other gigantic flat mirrors at both sides glow faint cyan and pale violet. Vast, silent. (the reflection laid in by hand.)",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/ledger-walk.webp",
+  "seed": 8401,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Wide shot from behind and slightly to the side: one lone astronaut in a plain dark grey spacesuit with a white round helmet walks across a flat dry white plain, beside one single straight row of small slender square white stone posts, evenly spaced, going away to the horizon. Every post is short, only as high as the astronaut's waist. Black starry sky, a small cold white sun low on the left, long sharp shadows. Vast, silent, lonely.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/ledger-gap.webp",
+  "seed": 8151,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. A lone astronaut in a plain dark grey spacesuit and round helmet kneels on a flat dry white plain beside a straight row of identical knee-high square white stone posts. In front of the astronaut there is a gap in the row: several square empty holes in the ground where posts have been pulled out, and some posts lying on their sides. One gloved hand rests on the edge of a hole. Black starry sky, low cold sunlight, long shadows, tiny pale gold lights on the standing posts. (sleeve patch painted out, blue light added by hand.)",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/warden-gate.webp",
+  "seed": 8302,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. View from space, very wide shot, straight ahead at an endless wall of flat grey armour plates that fills the whole picture from edge to edge, the surface of a machine as big as a moon, covered in thousands of tiny plates, trenches and pinprick lights like a city seen from high above. In the exact middle is one small dark square opening with pale light deep inside it, with fine straight lines of tiny lights leading to it. Everything is tiny and finely detailed because it is hundreds of kilometres across. Hard cold sunlight from the left, black shadows. (blue lights and our own ship added by hand, tools/video/moon_walks.py.)",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/warden-hall.webp",
+  "seed": 8311,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. Extreme wide shot inside a colossal dark hall as tall as a mountain, flat armoured walls rising out of sight on both sides, with hundreds of straight ledges and hundreds of thousands of tiny pinprick white lights like a city at night, faint haze in the distance. A long thin straight bridge without rails crosses the emptiness towards a gigantic flat black wall far ahead. On the bridge stands one extremely tiny human figure in a dark spacesuit, no bigger than an ant, seen from behind. Silent, immense.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

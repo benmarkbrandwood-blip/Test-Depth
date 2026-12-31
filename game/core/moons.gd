@@ -76,7 +76,9 @@ static func proof(game, id: String) -> int:
 	if game.data.moons.trials[id].stages[-1].get("holds", false):
 		return mini(relics_held(game), all)
 	var n: int = mini(game.moons.get("proof", {}).get(id, 0), all)
-	return all - 1 if n == all and game.data.moons.trials[id].get("needs_prisoner", false) and not _someone(game) else n
+	if game.data.moons.trials[id].get("needs_prisoner", false) and n >= all - 1:      # whoever is in the brig will do, whenever they were taken
+		return all if _someone(game) else all - 1
+	return n
 
 
 static func relics_held(game) -> int:
@@ -90,6 +92,25 @@ static func relics_held(game) -> int:
 static func _someone(game) -> bool:
 	var Bounty = load("res://core/bounty.gd")
 	return not game.prisoner.is_empty() and Bounty.kind(Bounty.entry(game, game.prisoner.id)) != "mark"
+
+
+# The one in the brig whom Hearth can help, by name, or "" (the ship hears the parasite in them: moons.json "sign").
+static func carrier(game) -> String:
+	return load("res://core/bounty.gd").entry(game, game.prisoner.id).name if active(game) == "hearth" and _someone(game) else ""
+
+
+# Brandt is told about Hollow by message drone, once, when the Captain likes; it is then that the pickets are explained (comms.json "report").
+static func can_report(game) -> bool:
+	return met(game, "hollow") and not game.moons.has("told") and _docked(game) and game.ending.is_empty() and not game.moons.get("chord", {}).has("freed")
+
+
+static func report(game) -> String:
+	if not can_report(game):
+		return "there's nothing to report"
+	game.moons["told"] = game.day()
+	game.moons["day"] = game.day()
+	game.events.append({"kind": "hollow_told"})
+	return ""
 
 
 # Two relics for Warden, out of the hold.
@@ -164,7 +185,7 @@ static func note(game) -> void:
 	if id == "":
 		return
 	for e in game.events.duplicate():
-		if current(game, id).get("holds", false):          # what is in the hold is the proof: only say so
+		if current(game, id).get("holds", false) or complete(game, id) and carrier(game) != "":          # what is in the hold, or who is in the brig, is the proof: only say so
 			if _way(game, current(game, id), e) and not e.get("lost", false):
 				game.moons["day"] = game.day()
 				game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": current(game, id).need, "what": current(game, id).what, "done": 1 if complete(game, id) else 0})
@@ -180,7 +201,7 @@ static func note(game) -> void:
 		game.moons["proof"] = proofs
 		game.moons["day"] = game.day()          # the last day anything moved: only comms.gd reads it
 		game.events.append({"kind": "moon_proof", "moon": id, "n": n, "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
-		if stage_of(game, id) != before:
+		if stage_of(game, id) != before and not complete(game, id):
 			game.events.append({"kind": "moon_stage", "moon": id, "stage": stage_of(game, id)})
 
 

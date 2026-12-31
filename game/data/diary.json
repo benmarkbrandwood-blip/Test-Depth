@@ -2374,6 +2374,84 @@
    ]
   },
   {
+   "id": "mirror_visit",
+   "weight": 8,
+   "lines": [
+    "Went out along a cable today to talk to a mirror. It used my own voice. I've never liked how I sound, and it turns out that I sound worse in Old Tidal. Coming back in, I said \"hello\" to {engineer} and thought hard about whether I meant it. I did."
+   ],
+   "on": [
+    "moon_hand"
+   ],
+   "if": {
+    "moon": "mirror"
+   },
+   "once": true
+  },
+  {
+   "id": "hearth_visit",
+   "weight": 8,
+   "lines": [
+    "We walked past those kilns for the better part of an hour, and at the end of it one person walked back where there'd been two. They had soup. They asked me what year it was, and then who I was, and then if there was any more bread. I gave them mine."
+   ],
+   "on": [
+    "moon_hand"
+   ],
+   "if": {
+    "moon": "hearth"
+   },
+   "once": true
+  },
+  {
+   "id": "ledger_visit",
+   "weight": 8,
+   "lines": [
+    "There's a post out there for every day, and I found Yard Night. It's a plain white post, the same as the ones either side. I don't know what I'd wanted. I put my hand on it, and it was cold, and I walked on. Then I came to the holes, and I'd have given a lot for another post."
+   ],
+   "on": [
+    "moon_hand"
+   ],
+   "if": {
+    "moon": "ledger"
+   },
+   "once": true
+  },
+  {
+   "id": "warden_visit",
+   "weight": 8,
+   "lines": [
+    "I've flown a ship inside a moon. Nobody'll ever believe me, and I'm not allowed to tell them. It asked me for one good reason, very politely, like a clerk at a counter. I've been asked for reasons all my life by people with a lot less to lose."
+   ],
+   "on": [
+    "moon_hand"
+   ],
+   "if": {
+    "moon": "warden"
+   },
+   "once": true
+  },
+  {
+   "id": "choir_errand",
+   "weight": 5,
+   "lines": [
+    "Somebody who must be a hundred years old bowed to me today, and I didn't know what to do with my hands. They've promised us a lamp in every house they've got. I've had medals that meant less. I've had one medal. It meant less."
+   ],
+   "on": [
+    "choir_closed"
+   ],
+   "once": true
+  },
+  {
+   "id": "hollow_reported",
+   "weight": 6,
+   "lines": [
+    "I wrote to Brandt about Hollow, and got more back than I'd sent. There's one of them inside Command. It signs orders, and it says \"That is noted,\" and it's sat in rooms with people I know. I've been going through all the faces I can remember. Every one of them looks tired, and every one of them looks fine."
+   ],
+   "on": [
+    "hollow_told"
+   ],
+   "once": true
+  },
+  {
    "id": "moons_all",
    "weight": 5,
    "lines": [

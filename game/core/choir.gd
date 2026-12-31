@@ -53,6 +53,7 @@ static func arrive(game) -> void:
 		game.cash += game.data.choir.pay
 		game.moons["choir"] = game.day()
 		game.moons["choir_talk"] = 0
+		game.change_standing(game.data.choir.standing)          # they think well of whoever carried it
 		game.events.append({"kind": "courier_done", "seen": 1 if seen else 0})
 
 

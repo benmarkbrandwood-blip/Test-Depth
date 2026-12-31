@@ -78,7 +78,9 @@
     "outcome": "haldmark"
    }
   ],
-  "agreed": "\"Thank you, Captain,\" says the ship. \"That's the first thing I ever asked for. Hold still. I'm ready.\""
+  "agreed": "\"Thank you, Captain,\" says the ship. \"That's the first thing I ever asked for. Hold still. I'm ready.\"",
+  "warning": "Think before you answer. Only one of these six answers goes on to the seventh release. Any of the other five ends the story here. If you'd like to be able to come back to this moment, make a save point first.",
+  "ahead": "At the last world the ship will have a question for you, and what you answer can end the story there. Make a save point before you go."
  },
  "endings": {
   "surrendered": {
@@ -107,6 +109,6 @@
   }
  },
  "peace_days": 10,
- "peace": "The last of the war's orders is withdrawn. The ones who rode the leaders are gone, and nobody else can explain what the fighting was for. The pickets go home. For the first time since you joined up, a lane is just a way to get somewhere.",
+ "peace": "The last of the war's orders is withdrawn. The ones who rode the leaders are gone, and nobody else can explain what the fighting was for. The pickets go home. For the first time since you joined up, a lane is just a way to get somewhere. At Haldmark Command, somebody sits down on the stairs and asks what day it is. Somebody else brings them a glass of water. The name's been left out of every report.",
  "peace_title": "THE WAR IS OVER"
 }

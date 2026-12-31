@@ -247,6 +247,8 @@ static func lore_entry(game, line: String) -> Dictionary:
 
 
 static func lore_text(game, topic: Dictionary) -> String:
+	if topic.answers.has("told") and game.moons.has("told"):       # Brandt has said what is behind it
+		return topic.answers.told
 	var order: Array = game.data.lore.stages
 	var at: int = order.find(lore_stage(game))
 	while at >= 0:

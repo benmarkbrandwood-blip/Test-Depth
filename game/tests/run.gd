@@ -249,7 +249,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 230, "230 jobs")
+	check(data.jobs.size() == 237, "237 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 64, "64 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
@@ -6148,6 +6148,7 @@ func test_comms() -> void:
 	game.moons.met = ["hollow"]
 	check(Comms.buoy(game).from == "command", "Brandt goes on asking after the first Moon is met: %s" % [Comms.hint(game)])
 	game.moons.met = ["hollow"] + data.moons.trials.keys()
+	game.moons["told"] = game.day()
 	check(Comms.buoy(game).place == data.chord.order[0], "and names the next of the seven worlds")
 	game.moons["chord"] = {"released": data.chord.order.duplicate(), "freed": game.day()}
 	game.watch += 40 * game.WATCHES_PER_DAY
@@ -7570,3 +7571,65 @@ func test_story_told() -> void:
 	check(Choir.can_ask(game), "the errand is there to the end")
 	game.moons["chord"] = {"released": data.chord.order.duplicate(), "attention": 7, "freed": game.day()}
 	check(not Choir.can_ask(game), "but not once the wave has gone")
+
+
+# G86 (docs/plan-g86-five-meetings.md): each Moon is met in a scene, Brandt hears of Hollow, and what was missing is said.
+func test_five_meetings() -> void:
+	var Comms = load("res://core/comms.gd")
+	var Moons = load("res://core/moons.gd")
+	var Chord = load("res://core/chord.gd")
+	var Choir = load("res://core/choir.gd")
+	var Voice = load("res://llm/ship_voice.gd")
+	var W = load("res://ui/words.gd")
+	for id in data.moons.order:
+		var t: Dictionary = data.moons.trials[id]
+		check(t.walk.size() == 2 and t.walk.all(func(p): return ResourceLoader.exists("res://art/pic/%s.webp" % p.picture)), id + " has its walk, with pictures")
+		check(t.walk[-1].choices.size() == t.walk[-1].replies.size() and t.hand.contains("knock") and t.hand.contains("cold"), id + " asks, is answered, goes cold and knocks")
+	var game = fresh(3)
+	game.passenger = {"asked": 2, "done": 3}
+	game.moons = {"day": 1, "heard": ["hollow", "hearth", "ledger", "warden", "mirror"], "met": ["hollow"], "talk": {}, "back": 1}
+	game.chapter = _closed()
+	game.dossier = {"brief": "", "closed": 2, "orders": 0, "held": 0, "seen": []}
+	check(game.legal_actions().has({"type": "tell_hollow"}), "Brandt can be told, by a save from after Scree too")
+	game.watch += 20 * game.WATCHES_PER_DAY
+	check("\n".join(PackedStringArray(Comms.buoy(game).get("lines", []))).contains("out to Scree"), "until then Brandt only asks what was found there")
+	var before: String = Voice.lore_text(game, data.lore.topics.filter(func(x): return x.id == "blockade")[0])
+	game.events = []
+	check(game.apply({"type": "tell_hollow"}) == "" and game.moons.has("told") and not game.legal_actions().has({"type": "tell_hollow"}), "told once")
+	check(game.apply({"type": "tell_hollow"}) != "", "and not twice")
+	check(Voice.lore_text(game, data.lore.topics.filter(func(x): return x.id == "blockade")[0]) != before, "and the ship knows why the pickets came back")
+	var kept: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(kept.game != null and kept.game.moons == game.moons, "it is saved" + str(kept.get("error", "")))
+	# somebody already in the brig will do for Hearth
+	game.moons["met"] = ["hollow", "mirror"]
+	game.moons["proof"] = {}
+	game.prisoner = {"id": "pettifer", "day": game.day()}
+	game.events = [{"kind": "trace_paid"}]
+	Moons.note(game)
+	check(Moons.complete(game, "hearth") and Moons.carrier(game) == "Lazlo Pettifer" and not game.events.any(func(e): return e.kind == "moon_stage"), "the one in the brig is the one, and nobody is sent for another")
+	check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1 and W.event(data, e, 0).contains("only one body")), "and the ship says what it hears")
+	game.prisoner = {}
+	check(not Moons.complete(game, "hearth") and Moons.carrier(game) == "", "handed over, there's another to find")
+	game.prisoner = {"id": "pettifer", "day": game.day()}
+	game.events = [{"kind": "prisoner_taken", "brig": true}]
+	Moons.note(game)
+	check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1), "taking them is told")
+	# the Choir
+	check(not JSON.stringify(data.choir).to_lower().contains("a name:") and not data.comms.events.courier_done.contains("a name"), "the Choir give no name")
+	game.prisoner = {}
+	game.moons["courier"] = {"day": game.day()}
+	game.port = data.choir.place
+	game.visit = game.new_visit()
+	game.events = []
+	var stood: int = game.standing.choir
+	Choir.arrive(game)
+	check(game.standing.choir == mini(2, stood + 1), "but they think better of the ship")
+	for dark in [0, 1]:
+		check(W.event(data, {"kind": "courier_done", "seen": 1 - dark}, 0).contains("lamp lit for your ship"), "and say so")
+	# the last world
+	check(data.chord.last.warning.contains("Only one of these six") and data.chord.last.choices.size() == 6 and data.chord.last.choices.filter(func(c): return c.outcome == "").size() == 1, "the warning is true")
+	# messages to catch or read: enough of them, and out of the pickets' way
+	var some: Array = data.jobs.values().filter(func(j): return j.type in ["intercept", "decrypt"])
+	check(some.size() >= 11 and some.filter(func(j): return data.system_of(j.from_port) == data.choir.system).size() >= 2, "messages to be had, some of them near Mirror")
+	for j in some:
+		check(not data.system_of(j.from_port) in ["halden_gate", "cairn"] and not data.system_of(j.to_port) in ["halden_gate", "cairn"], j.id + " needs no blockaded lane")

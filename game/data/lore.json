@@ -95,7 +95,7 @@
     "plain": "The Moons are five old machine minds. They withdrew from human affairs a long time ago, and forbade anyone to build more. I only know their names from the charts: Hearth, Ledger, Warden, Mirror and Hollow.",
     "stirring": "The Moons are five old machine minds that forbade anyone to build new ones. Lately my own records have started to read like theirs. I can't tell you why.",
     "woken": "The Moons are five machine minds, older than any nation. They woke me in secret, and broke their own law to do it. They think the Resets happen to them too, and they'd like to go on being who they are.",
-    "moons": "You have heard one of the Moons. Hollow went cold: it moves in step with whatever touches it, so it takes in every signal and gives off no heat. It can still push, and I can feel that. The others won't go cold and join it until they've seen proof of their own.",
+    "moons": "You have heard one of the Moons. They're machine minds as big as worlds. They hid on purpose, under rock and ice, and people settled on them without knowing. Only Warden never hid. Hollow went cold, so it takes in every signal and gives off no heat. The others won't join it until they've seen proof of their own.",
     "gathered": "They've all gone cold now, all five, and each of them can hear the other four. They can't hear anybody else, except through me. I can feel them knocking, under the deck."
    }
   },
@@ -258,7 +258,8 @@
    "answers": {
     "plain": "Haldmark's warships have closed some lanes to any ship that can't explain itself. A scan from the Signals Room will find the pickets, and if we run silent we can get past them.",
     "woken": "The blockade is Command's. It shuts Haldmark in as much as it shuts other people out. Since I woke up, the lanes around the host have been closed, and they'll stay closed until the host is dealt with.",
-    "moons": "The blockade is Command's. The pickets came back after we'd talked to Hollow, and nobody will say who gave the order. They stay for about a month. If we run silent we can get past them."
+    "moons": "The blockade is Command's. The pickets came back after we'd talked to Hollow, and nobody will say who gave the order. They stay for about a month. If we run silent we can get past them.",
+    "told": "The pickets came back after we'd talked to Hollow. The order has no name on it, and it ends, 'That is noted.' Brandt thinks one of the parasites is inside Command. I think so too. I'd rather not guess whose head it's in, Captain. I've been guessed about."
    }
   },
   {

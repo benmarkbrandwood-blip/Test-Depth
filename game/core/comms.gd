@@ -79,6 +79,8 @@ static func buoy(game) -> Dictionary:
 	lines.append(words[from][n] % quiet if words[from][n].contains("%d") else words[from][n])
 	if from == "choir":
 		lines.append(words.choir_where)
+	elif from == "command" and Moons.can_report(game):       # Brandt can't ask after the Moons before hearing of them
+		return {"from": from, "lines": [words.found[from], words.untold], "place": ""}
 	else:
 		var line: String = game.data.comms.calls[h.call][0]
 		lines.append(line % h.args if h.args.size() > 0 else line)

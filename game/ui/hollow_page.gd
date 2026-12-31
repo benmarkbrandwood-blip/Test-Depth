@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Moons = preload("res://core/moons.gd")
+const Jobs = preload("res://core/jobs.gd")
 const PhysicsView = preload("res://ui/physics_view.gd")
 
 
@@ -31,6 +32,34 @@ static func page(ui, box: Node) -> void:
 	P._button(box.get_child(box.get_child_count() - 1) if ui.hollow_step < walk.size() else P._row(box), "Walk back to the ship", ui.look_at.bind("hollow", false)).name = "HollowLeave"
 
 
+# The way out to one of the other four, with its proof (docs/plan-g86-five-meetings.md): a page or two, an answer to give, and then the
+# last button hands it over. What the Captain answers changes only what is said back.
+static func visit(ui, box: Node) -> void:
+	var P = load("res://ui/pages.gd")
+	var game = ui.game
+	var now: Dictionary = game.data.moons.trials[ui.moon_walk].walk[ui.moon_step]
+	var page := VBoxContainer.new()
+	page.name = "MoonPage"
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 8)
+	box.add_child(page)
+	P._text(page, now.title, true)
+	P._picture(page, now.picture, 360)
+	if ui.moon_said < 0:
+		for line in now.lines:
+			P._text(page, told(game, line))
+	else:
+		P._text(page, now.choices[ui.moon_said])
+		P._text(page, told(game, now.replies[ui.moon_said])).name = "MoonReply"
+	var row = P._row(box)
+	if now.has("choices") and ui.moon_said < 0:
+		for i in now.choices.size():
+			P._button(row, now.choices[i], ui.walk_say.bind(i)).name = "MoonSay%d" % i
+	else:
+		P._button(row, told(game, now.go), ui.walk_on).name = "MoonOn"
+	P._button(row, "Go back to the ship", ui.look_at.bind("moon_walk", "")).name = "MoonLeave"
+
+
 # What is told once the questions are over ("after"), or once all five Moons are together: one page at a time.
 static func tale(ui, box: Node) -> void:
 	var P = load("res://ui/pages.gd")
@@ -54,10 +83,11 @@ static func tale(ui, box: Node) -> void:
 	P._button(P._row(box), now.go, ui.tale_on).name = "TaleOn"
 
 
-# A line of the scene, with the name of the one who was examined.
+# A line of the scene, with the names of the one who was examined, the one in the brig and the Navigator.
 static func told(game, line: String) -> String:
 	var id: String = game.passenger.get("id", "")
-	return line.format({"name": game.data.dossier.leaders[id].name.split(" ")[-1] if game.data.dossier.leaders.has(id) else "The one you took"})
+	var pilot: String = Jobs.navigator(game)
+	return line.format({"prisoner": Moons.carrier(game), "navigator": load("res://ui/words.gd").person(game.data, pilot) if pilot != "" else "Whoever's flying", "name": game.data.dossier.leaders[id].name.split(" ")[-1] if game.data.dossier.leaders.has(id) else "The one you took"})
 
 
 static func _question(ui, P, page: Node) -> void:

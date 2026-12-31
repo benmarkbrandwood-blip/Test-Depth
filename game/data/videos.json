@@ -188,6 +188,18 @@
    "repair_harmonics",
    "still_events_harmonics-patched"
   ],
+  "events/hearth-door": [
+   "still_events_hearth-door"
+  ],
+  "events/hearth-walk": [
+   "still_events_hearth-walk"
+  ],
+  "events/hollow-relay": [
+   "still_events_hollow-relay"
+  ],
+  "events/hollow-walk": [
+   "still_events_hollow-walk"
+  ],
   "events/keel-cartridge-gone": [
    "still_events_keel-cartridge-gone"
   ],
@@ -233,15 +245,21 @@
    "scene_events-lane-supper",
    "still_events_lane-supper"
   ],
-  "events/hollow-relay": [
-   "still_events_hollow-relay"
-  ],
-  "events/hollow-walk": [
-   "still_events_hollow-walk"
-  ],
   "events/lanes-open": [
    "passage_lanes",
    "still_events_lanes-open"
+  ],
+  "events/ledger-gap": [
+   "still_events_ledger-gap"
+  ],
+  "events/ledger-walk": [
+   "still_events_ledger-walk"
+  ],
+  "events/mirror-face": [
+   "still_events_mirror-face"
+  ],
+  "events/mirror-walk": [
+   "still_events_mirror-walk"
   ],
   "events/parasite-close": [
    "still_events_parasite-close"
@@ -347,6 +365,12 @@
   ],
   "events/waking": [
    "story_waking"
+  ],
+  "events/warden-gate": [
+   "still_events_warden-gate"
+  ],
+  "events/warden-hall": [
+   "still_events_warden-hall"
   ],
   "events/warp-bomb": [
    "passage_warp-bomb"

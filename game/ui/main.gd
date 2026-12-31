@@ -31,7 +31,7 @@ const Ready = preload("res://core/ready.gd")
 const ReadyPage = preload("res://ui/ready_page.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
-const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -102,6 +102,9 @@ var console_typed := ""        # the last ship reply typed out on the console sc
 var draft := ""               # half-typed to the ship: kept across a redraw
 var hollow := false              # out at the relay with Hollow: its scene fills the screen
 var hollow_step := 0             # how far along the walk there; past the end, its questions
+var moon_walk := ""              # out to another of the Moons with what it asked for: its scene fills the screen (moons.json "walk")
+var moon_step := 0
+var moon_said := -1              # what the Captain answered there
 var hollow_said: Array = []      # what was just said there, above the next question
 var tale := ""                   # "after" or "together": what Hollow tells at the end of its talk, or when all five are linked
 var tale_at := 0
@@ -436,8 +439,10 @@ func act(action: Dictionary) -> void:
 						news_picture = data.chances.luck.filter(func(x): return x.id == e.luck)[0].picture
 					elif e.kind == "moon_met":
 						news_picture = "mood/moon-hollow"
+					elif e.kind == "hollow_told":
+						news_picture = "face/brandt-cover"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":
-						news_picture = "mood/moon-" + String(e.moon)
+						news_picture = ("mood/moon-" if e.kind == "moon_hand" else "events/trial-") + String(e.moon)
 		if game.events.any(func(e): return e.kind == "waking"):
 			tab = "Dock"
 		if action.type == "visit_moon":
@@ -445,6 +450,7 @@ func act(action: Dictionary) -> void:
 			hollow_step = 0
 		elif not Moons.talking(game):
 			hollow = false
+		moon_walk = ""
 		hollow_said = game.events.filter(func(e): return e.kind in ["moon_said", "moon_chimed"]).map(func(e): return Words.event(data, e, 0))
 		if game.events.any(func(e): return e.kind == "moon_met"):
 			open_tale("after", false)
@@ -697,6 +703,7 @@ func _hush() -> void:
 	comms_read = 0
 	moon_line = {}
 	hollow = false
+	moon_walk = ""
 	tale = ""
 	draft = ""
 	order_draft = ""
@@ -739,6 +746,28 @@ func tale_on() -> void:
 func hollow_on() -> void:
 	hollow_step += 1
 	refresh()
+
+
+# Out to a Moon with what it asked for. Nothing is handed over until the last page.
+func walk_out(id: String) -> void:
+	moon_walk = id
+	moon_step = 0
+	moon_said = -1
+	refresh()
+
+
+func walk_say(choice: int) -> void:
+	moon_said = choice
+	refresh()
+
+
+func walk_on() -> void:
+	moon_step += 1
+	moon_said = -1
+	if moon_step >= data.moons.trials[moon_walk].walk.size():
+		act({"type": "moon_hand", "moon": moon_walk})
+	else:
+		refresh()
 
 
 # Back to the relay: the walk again if nothing has been answered yet, else straight to the question.
@@ -954,7 +983,7 @@ func refresh() -> void:
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()
-	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.02, 0.03, 0.05) if hollow or tale != "" else Color(0.05, 0.08, 0.11)
+	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.02, 0.03, 0.05) if hollow or moon_walk != "" or tale != "" else Color(0.05, 0.08, 0.11)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
@@ -1011,6 +1040,9 @@ func refresh() -> void:
 		return
 	if hollow and Moons.talking(game) and Moons.docked_at(game):
 		HollowPage.page(self, rows)
+		return
+	if moon_walk != "" and Moons.ready_here(game) == moon_walk:
+		HollowPage.visit(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

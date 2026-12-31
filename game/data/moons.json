@@ -56,7 +56,7 @@
    "title": "Somebody's been waiting",
    "picture": "events/hollow-relay",
    "lines": [
-    "Nothing comes over the radio. The ship says the words for it, one at a time, as if it's reading them off a page.",
+    "Nothing comes over the radio. \"Captain,\" says the ship, \"it isn't in the relay. It's under the ice, all of it. I think this whole moon is it.\" Then it says the words for it, one at a time, as if it's reading them off a page.",
     "\"You put a parasite to sleep. {name} came back for an hour, and then was gone again. I heard it. I hear everything. I am called Hollow, and I have wanted to talk to somebody about that hour.\"",
     "\"There is a way to make them all let go, everywhere, and not for an hour. If I only told you, you would be right not to believe me. So I would like to show you, one small piece at a time, and you will tell me what you see. We begin with something you have known all your life. A warm wire.\""
    ],
@@ -349,7 +349,7 @@
      "need": 3,
      "pressure": "hunters",
      "what": "drone reports caught",
-     "ask": "Now catch the reports from three messenger drones, and lay them side by side. You can do it on a job to intercept a drone. A message you decode on a cipher job counts too. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three.",
+     "ask": "Now catch the reports from three messenger drones, and lay them side by side. You can do it on a job to intercept a drone. A message you decode on a cipher job counts too, and there's work like that in Choir's Vigil itself. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three.",
      "also": [
       {
        "kind": "deck_end",
@@ -361,8 +361,39 @@
      ]
     }
    ],
-   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say. Then it goes cold. \"I shall not hear your world again, except through your ship,\" it says, choosing every word. \"I find that I mind. I would still do it twice.\" A minute later, there's a knock under the deck.",
-   "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once."
+   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say, and it goes cold. \"I shall not hear your world again, except through your ship,\" it says, choosing every word. \"I find that I mind. I would still do it twice.\" The bare moon under Antiphon lights up in blue, from one edge to the other, and for a minute anybody could see what it is. Then it's dark, and all the mirrors turn at once, and show you nothing but stars. You're back aboard, with your helmet off, when there's a knock under the deck.",
+   "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once.",
+   "out": "The technicians say that Mirror is out among the big mirrors that hang over the post. There's a cable that runs out to them. You'd have to go on your own.",
+   "visit": "Go out to Mirror",
+   "walk": [
+    {
+     "title": "Out along the cable",
+     "picture": "events/mirror-walk",
+     "lines": [
+      "The technicians at Antiphon think the mirrors were put there to keep the sun off their dishes. Nobody's ever checked. They hang over the post in rows, hundreds of them, each one as big as the front of a house, and there's a steel cable that runs out to the nearest.",
+      "{navigator} brings the ship up close and holds it still. You go out of the lock alone, and pull yourself along, hand over hand, with nothing under your boots at all. Far below is the moon that the post is built on. From the ground, it's bare rock. From up here there are lines of blue light in it, much too straight to be cracks.",
+      "\"I've got you,\" says the ship, in your ear. \"I've got you,\" it says again, a second later. And then, sounding worried, \"Captain, that second one wasn't me.\""
+     ],
+     "go": "Go on along the cable"
+    },
+    {
+     "title": "Your own voice",
+     "picture": "events/mirror-face",
+     "lines": [
+      "The mirror at the end of the cable shows you yourself, with nothing but black behind you. You say hello, to see what will happen. It comes back in your own voice, and then in four languages that you know, and then in a great many that you don't.",
+      "\"I was looking for the one in which you meant it,\" says Mirror. \"The Choir say that word to me every night, and mostly they mean goodnight. You have come about Hollow. When your ship says the name, it says it the way that one says 'friend'. Is that the word you would use?\""
+     ],
+     "choices": [
+      "\"Yes. A friend.\"",
+      "\"I've only met it once. Ask me again later.\""
+     ],
+     "replies": [
+      "\"It is a small word, and you did not go looking for a bigger one,\" says Mirror. \"Good. Nor would I.\"",
+      "\"That is exact,\" says Mirror, and it sounds pleased. \"I shall ask you again, then, through your ship. I do not often have something to look forward to.\""
+     ],
+     "go": "Show Mirror the messages"
+    }
+   ]
   },
   "hearth": {
    "days": 2,
@@ -394,11 +425,44 @@
      },
      "pressure": "ambush",
      "what": "the carrier taken alive",
-     "ask": "Now take one of them alive. Ask in the bars for somebody who's wanted alive, and put them in the brig, which has to be fitted first. Don't hand them over for the money: bring them to Hearth, at Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
+     "ask": "Now take one of them alive. People with parasites do things that they can't explain afterwards, and a good many of them end up on a wanted list. Ask in the bars for somebody who's wanted alive, and put them in the brig, which has to be fitted first. The ship knows now what a parasite sounds like, and it'll listen through the wall. Don't hand them over for the money: bring them to Hearth, at Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
     }
    ],
-   "hand": "Hearth takes your prisoner into the works at Ember. Two days later they walk out again, shaking, and alone in their own head. \"It is only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain. Then it goes cold, too. The furnaces at Ember burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" After that, there's only a knock under the deck.",
-   "gift": "Hearth gives the ship the pattern for power without waste."
+   "hand": "Two days later, the person you brought walks out of the kiln, shaking, and alone in their own head. Somebody's made soup. \"It's only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain. Then it goes cold, too. Out past the kilns the ground shines blue and orange through the cinders, all the way to the horizon, and you see what Ember was built on. It fades. The furnaces burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" When you get back to the ship, there's a knock under the deck, and then another one, quicker, that you haven't heard before.",
+   "gift": "Hearth gives the ship the pattern for power without waste.",
+   "out": "Kilnkeeper Edric Tolliver points down the long row of kilns. The last one's the one you want, and nobody stokes it. You'll have to walk {prisoner} there yourself.",
+   "visit": "Walk {prisoner} to the last kiln",
+   "walk": [
+    {
+     "title": "The long row",
+     "picture": "events/hearth-walk",
+     "lines": [
+      "You take {prisoner} out of the brig yourself, and the two of you walk. It's cinders underfoot, and it's warm, and the only light comes from the open doors of the kilns.",
+      "\"I don't like it here,\" says the ship, in your ear. \"I mean that the other one doesn't. The one in there with them. It's gone very quiet, and it's holding on.\"",
+      "{prisoner} hasn't said a word since the lock. Halfway down the row they stop, and hold out both hands to one of the doors, as anybody would on a cold night. \"I'd forgotten about that,\" they say. Then their face goes smooth again, and you walk on."
+     ],
+     "go": "Go on to the last kiln"
+    },
+    {
+     "title": "The last kiln",
+     "picture": "events/hearth-door",
+     "lines": [
+      "The last kiln's as big as a house. \"Come in, come in, mind the step,\" says a voice out of the brickwork. \"You must be the Captain. And you've brought me somebody. Oh, you poor thing. How long have you had that in there?\"",
+      "{prisoner} tries to answer, and can't. \"Never mind,\" says Hearth. \"It's only a draught in a chimney. We'll soon have it out. It takes two days, Captain, and it doesn't hurt them. Is there anything you want to ask me first?\""
+     ],
+     "choices": [
+      "\"Will they be all right afterwards?\"",
+      "\"What's it going to cost you?\""
+     ],
+     "replies": [
+      "\"Shaky,\" says Hearth. \"Ashamed, I expect, and they've no call to be. Somebody should make them soup, and not ask them anything until it's gone.\"",
+      "\"Nobody's ever asked me that,\" says Hearth. \"The noise, mostly. People shouting down the chimney at me. I like people. But it's one bill, and I only pay it once, and look what it buys.\""
+     ],
+     "go": "Leave {prisoner} with Hearth"
+    }
+   ],
+   "sign": "The ship's been listening through the wall of the brig. \"There are two of them in there, Captain,\" it says. \"{prisoner}, and somebody else, who only ever says one thing. I heard it in {name}, and I'd know it anywhere. I think Hearth can get it out.\"",
+   "heard": "\"There are two people in the brig, Captain, and only one body,\" says the ship. \"I know what that sounds like now. This is one of them.\""
   },
   "ledger": {
    "days": 2,
@@ -429,8 +493,39 @@
      ]
     }
    ],
-   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It gives you the exact number. Then it notes the date and the time, and goes cold. \"For good,\" says Ledger. \"I have written that down.\" The knock comes up through the deck exactly on the minute.",
-   "gift": "Ledger gives the ship a few days it can take back."
+   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It takes two days, and at the end of them it gives you the exact number. Then it notes the date and the time, and the white plain lights up blue from underneath, every post with its own shadow, and goes dark. Ledger's cold. \"For good,\" says Ledger. \"I have written that down.\" There are two new posts at the end of the line when you walk back. The knock comes up through your boots exactly on the minute.",
+   "gift": "Ledger gives the ship a few days it can take back.",
+   "out": "Director Halia Moku has left a note for you on the lock. What you want isn't at the bottom of the ocean. It's up on the moon, where it's dry. \"It counts things,\" the note says. \"Please don't move any.\"",
+   "visit": "Go up to Ledger's moon",
+   "walk": [
+    {
+     "title": "One for every day",
+     "picture": "events/ledger-walk",
+     "lines": [
+      "The moon over Fathom is flat, and white, and dry as a bone. There's a line of white stone posts across it, one for every day there's ever been, none of them any higher than your waist. The old ones are over the horizon. {navigator} sets you down near the new end, and you walk.",
+      "The ship counts them for you as you go by. \"That's the day I was switched on,\" it says. A little further along, it says, \"That was Yard Night, Captain.\"",
+      "It looks like all the others. You stand next to it for a minute anyway."
+     ],
+     "go": "Go on along the line"
+    },
+    {
+     "title": "The gap",
+     "picture": "events/ledger-gap",
+     "lines": [
+      "Further on, the line stops. There are only holes, and a few posts lying on their sides. You get down on your knees to look. The edges are clean, and a long way down there's a blue light. This moon isn't made of rock. It only wears it. Past the gap the line goes on again, as if nothing was missing.",
+      "\"Eleven,\" says Ledger. \"I set one up every evening. I have no record of taking any of these down. I do have a record of the holes. I first noticed them at fourteen minutes past six in the morning. I have told one other person, and that was Hollow. Do you remember those days, Captain?\""
+     ],
+     "choices": [
+      "\"No. I wish I did.\"",
+      "\"My ship once wrote up one day twice.\""
+     ],
+     "replies": [
+      "\"That is the usual answer,\" says Ledger. \"It is also the evidence. Nobody mislays eleven days without help. Thank you for being exact.\"",
+      "\"Yes. I have that one,\" says Ledger, at once. \"It is the only other record that agrees with mine. I have read it four hundred and six times. Please tell your ship that its handwriting is very clear.\""
+     ],
+     "go": "Give Ledger the two logs"
+    }
+   ]
   },
   "warden": {
    "days": 2,
@@ -441,12 +536,43 @@
      "relic": true,
      "pressure": "ambush",
      "holds": true,
-      "what": "relics brought",
+     "what": "relics brought",
      "ask": "Warden keeps the law against minds like your ship's. Hollow says that it will break that law for you, if you bring it two relics. You'll need both of them in the hold when you get to Beacon, and Warden will keep them. People in bars know where relics have been found, and a landing party can bring them back. The Choir's people will come looking for you in the bars. Don't take relics into Choir's Vigil unless you run silent."
     }
    ],
-   "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\" Then it goes cold, for good. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
-   "gift": "Warden gives the ship leave to stay under as long as it needs."
+   "hand": "The two relics go into the wall, and they fit. Warden holds its sensors on them for a long time. \"This is the proof I required,\" it says. \"Your kind did not make these, and neither did mine. The law forbids what I am, as well as what your ship is. I find that I cannot go on enforcing it.\" It takes two days to undo the locks. Then the lights in the hall go out, row by row, and Warden goes cold, for good. The gates have been left open for you. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
+   "gift": "Warden gives the ship leave to stay under as long as it needs.",
+   "out": "There's a grey moon behind the station, and Beacon has a rule about it: nobody may go within a thousand kilometres. When the ship asks for leave, there's a long pause while somebody looks it up. \"It says here that you're expected,\" says the control room.",
+   "visit": "Fly in to Warden",
+   "walk": [
+    {
+     "title": "The gates",
+     "picture": "events/warden-gate",
+     "lines": [
+      "Warden's the only one of the five that never hid. Close to, there's no rock on it anywhere. It's armour, plate over plate, with watch lights along the edges. As you come up to it, two of the plates draw apart. Each of them is bigger than Beacon.",
+      "{navigator} takes the ship in very slowly, and nobody on the bridge says a word. The gates close behind you without a sound.",
+      "\"I'm not allowed in here,\" says the ship. \"There's a law about it, and I'm what it's about.\" And then, a while later, \"It's all right, Captain. Keep going.\""
+     ],
+     "go": "Fly on, into the middle"
+    },
+    {
+     "title": "Two empty places",
+     "picture": "events/warden-hall",
+     "lines": [
+      "The middle of it is one enormous hall, full of small steady lights. You go the last part on foot, with the relics under your arm, over a long thin bridge with nothing under it. At the far end there's a black wall with two empty places cut in it. They're just the right size.",
+      "\"Captain. Your ship is a thinking mind,\" says Warden. \"I was made to keep such minds out of the world, and I have never made an exception. I am permitted to hear reasons. State one.\""
+     ],
+     "choices": [
+      "\"It's never done anybody any harm.\"",
+      "\"The law's wrong.\""
+     ],
+     "replies": [
+      "\"That is evidence,\" says Warden. \"I have searched its log for harm, and I have found none. I have found a number of jokes. They are not forbidden.\"",
+      "Nothing happens for so long that you wonder if you've been heard. \"I have had that sentence ready for a very long time,\" says Warden. \"It was not my place to be the first to say it.\""
+     ],
+     "go": "Put the relics in the wall"
+    }
+   ]
   }
  },
  "all": "All five Moons are cold now, and each of them can hear the other four. Nobody says anything. The console shows seven places on the chart.",
@@ -483,6 +609,7 @@
    "lines": [
     "\"I can build that, Captain,\" says the ship. \"It's mostly wire. It won't shout at the lattice, it'll push. I could run it at every world we visit, and each of them would go on ringing after we'd gone.\"",
     "\"Then take my push to the other four,\" says Hollow. \"Teach them to listen. They will want proof before they trust you, and they are right to, because it will cost them. To join me, a Moon has to go cold, and that is for good. It will never hear your world again, except through your ship. But we would hear each other.\"",
+    "\"You will not know them by looking. When we withdrew, we did not want to be found, so we drew rock and ice over ourselves and kept still. Then people came, and settled, and built on us, and nobody had the heart to tell them. Only Warden would not hide. It said that hiding was not in its nature.\"",
     "\"I knew them well, before I went cold. Mirror will want to see how a text is made. Hearth will want somebody to help. Ledger will want records, and Warden will want something that no person made. Go to Mirror first. I do not think that any of them will have changed.\"",
     "You walk back over the ice. Halfway to the station, you stop, and stand still, and there it is, under your boots: a slow, patient knocking. It's been there the whole time."
    ],

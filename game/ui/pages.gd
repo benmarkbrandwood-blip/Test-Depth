@@ -32,6 +32,7 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const HollowPage = preload("res://ui/hollow_page.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
 const Scanner = preload("res://core/scanner.gd")
@@ -2900,7 +2901,12 @@ static func _moons(ui, page: Node) -> void:
 			if not id in game.moons.met:
 				state = "waiting its turn" if id != Moons.active(game) else "%s, %d of %d" % [Moons.current(game, id).what, Moons.progress(game, id), Moons.current(game, id).need] if not Moons.complete(game, id) else "ready: take what it asked for to %s" % Words.port(game.data, game.data.moons.moons[id].place)
 			_text(page, "%s (%s): %s" % [game.data.moons.moons[id].name, game.data.moons.moons[id].domain.to_lower(), state])
+		if Moons.can_report(game):
+			_text(page, game.data.comms.report.ask).name = "BrandtUntold"
+			_chip(ui, _row(page), Words.action(game, {"type": "tell_hollow"}), {"type": "tell_hollow"})
 		var on: String = Moons.active(game)
+		if Moons.carrier(game) != "":
+			_text(page, HollowPage.told(game, game.data.moons.trials.hearth.sign)).name = "CarrierHeard"
 		if on != "" and not Moons.complete(game, on):
 			_picture(page, "events/trial-" + on, 200)
 			_text(page, Moons.current(game, on).ask)
@@ -2909,8 +2915,9 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
-			_picture(page, "mood/moon-" + ready, 220)
-			_chip(ui, _row(page), Words.action(game, {"type": "moon_hand", "moon": ready}), {"type": "moon_hand", "moon": ready})
+			_picture(page, "events/trial-" + ready, 220)      # what the Moon really looks like is kept for when it lights up
+			_text(page, HollowPage.told(game, game.data.moons.trials[ready].out))
+			_button(_row(page), HollowPage.told(game, game.data.moons.trials[ready].visit), ui.walk_out.bind(ready)).name = "MoonVisit"
 		for id in game.moons.met:
 			if game.data.chord.gifts.has(id):
 				var gift: String = game.data.chord.gifts[id]
@@ -2925,6 +2932,8 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, "Attention goes up by 1 for each world you release, and by %d if you're found before the note is out. From %d on, hunters will find you on every run. If it gets to %d, the day is closed on you, and it's over." % [game.data.chord.failed_attention, game.data.chord.tight_at, game.data.chord.limit]).name = "AttentionTold"
 		else:
 			_text(page, "Nothing is watching you any more. Attention is spent. %s" % ("The war is over." if game.moons.has("peace") else "The war is running down."))
+		if Chord.final(game) and not Chord.consented(game) and not Chord.can_choose(game):
+			_alert(page, game.data.chord.last.ahead)
 		for p in game.data.chord.order:
 			_text(page, "%s, %s: %s %s" % [Words.port(game.data, p), game.data.systems[game.data.system_of(p)].name, "released." if p in Chord.released(game) else "to do.", game.data.chord.worlds[p]])
 		if Chord.here(game) != "":
@@ -2934,6 +2943,7 @@ static func _moons(ui, page: Node) -> void:
 				_text(page, game.data.chord.last.title, true)
 				for line in game.data.chord.last.lines:
 					_text(page, line)
+				_alert(page, game.data.chord.last.warning)
 				for i in game.data.chord.last.choices.size():
 					_chip(ui, _row(page), game.data.chord.last.choices[i].label, {"type": "last_word", "choice": i})
 			elif game.visit.get("black", 0) == 1:

@@ -5304,5 +5304,126 @@
   "days_allowed": 8,
   "pay": 1800,
   "crates": 1
+ },
+ {
+  "id": "j255",
+  "from_port": "verger",
+  "to_port": "antiphon",
+  "type": "intercept",
+  "about": "A messenger drone goes by on the lane to Antiphon every few days, and it isn't one of the Choir's. Catch it on the way, copy its report, and bring the copy to Antiphon.",
+  "days_allowed": 6,
+  "pay": 950,
+  "crates": 0,
+  "intercept": true
+ },
+ {
+  "id": "j256",
+  "from_port": "beacon",
+  "to_port": "gaslight",
+  "type": "intercept",
+  "about": "Someone's been sending drones to Gaslight with no sender's name on them. Beacon has rules about that. Catch one on the way, copy its report, and bring the copy to Gaslight.",
+  "days_allowed": 6,
+  "pay": 950,
+  "crates": 0,
+  "intercept": true
+ },
+ {
+  "id": "j257",
+  "from_port": "spindrift",
+  "to_port": "fathom",
+  "type": "intercept",
+  "about": "A drone comes past here on its way to Fathom, and the laboratory says it never arrives. Catch the next one, copy its report, and bring the copy to Fathom.",
+  "days_allowed": 6,
+  "pay": 900,
+  "crates": 0,
+  "intercept": true
+ },
+ {
+  "id": "j258",
+  "from_port": "antiphon",
+  "to_port": "cantor",
+  "type": "decrypt",
+  "about": "The dishes at Antiphon have picked up a message that nobody on the shift can read. The Choir have asked to see it. Your ship's computer can break the code, with help from the crew, when you reach Cantor.",
+  "days_allowed": 6,
+  "pay": 800,
+  "crates": 0,
+  "deck": {
+   "situation": "The message from Antiphon is up on the screen. It repeats every eleven seconds, and it's never quite the same twice.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "choir": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j259",
+  "from_port": "tally",
+  "to_port": "tollhouse",
+  "type": "decrypt",
+  "about": "A clerk at Tally has found a page of figures that don't add up, on purpose. Your ship's computer can break the code, with help from the crew, when you reach Tollhouse.",
+  "days_allowed": 6,
+  "pay": 800,
+  "crates": 0,
+  "deck": {
+   "situation": "It's a page of figures, and every sum on it is wrong by a different amount. Somebody went to a lot of trouble to be this bad at arithmetic.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j260",
+  "from_port": "glimmer",
+  "to_port": "beacon",
+  "type": "decrypt",
+  "about": "A lamp keeper at Glimmer has been writing down flashes from a light that isn't on any chart. Your ship's computer can break the code, with help from the crew, when you reach Beacon.",
+  "days_allowed": 6,
+  "pay": 850,
+  "crates": 0,
+  "deck": {
+   "situation": "There are nine pages of long and short flashes, in very neat handwriting, with a tea stain on the last.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "syndicates": -1
+   }
+  }
+ },
+ {
+  "id": "j261",
+  "from_port": "reliquary",
+  "to_port": "verger",
+  "type": "decrypt",
+  "about": "The keepers at Reliquary have found a message tucked into a crate of candles, and it isn't in any language they know. Your ship's computer can break the code, with help from the crew, when you reach Verger.",
+  "days_allowed": 6,
+  "pay": 800,
+  "crates": 0,
+  "deck": {
+   "situation": "The message from the candle crate is up on the screen. Your crew think it's a list. The ship thinks it's half of a conversation.",
+   "good": 3,
+   "bad": 3,
+   "fail_cost": 250,
+   "standing": {
+    "choir": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
  }
 ]

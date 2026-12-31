@@ -6,7 +6,7 @@
  "law": "The Choir run Choir's Vigil, and they have a law: nothing that people didn't make may be brought in. Relics from elsewhere are taken at the lock.",
  "ask": [
   "\"I have a package that needs carrying, Captain. It's a relic. It's for a monk at Cantor, in Choir's Vigil.\"",
-  "\"In return, the monk will tell you a name: the name of whatever it is the parasites answer to. We've been guessing at it for years. I'd very much like to stop guessing.\"",
+  "\"In return, the monk will tell you what it is that the parasites answer to. The Choir know, and they don't tell just anybody. We've been guessing at it for years. I'd very much like to stop guessing.\"",
   "\"I should warn you that the Choir don't allow relics in, and they don't make exceptions. If you want to put it in the monk's own hands, come in dark. If you come in openly, the Choir will take it at the lock, and you'll have to talk to them. I'll leave that to you.\""
  ],
  "taken": "The package is at the dock office, in your name. It's something wrapped in grey cloth, and it's warmer than the room. There's a card tucked into the string, in Brandt's handwriting: \"Cantor. Please don't open it.\"",
@@ -20,11 +20,11 @@
   "A voice comes over the console. The ship can't tell where from. \"You came in unseen. Command's friends are always careful. Here's what you were promised.\""
  ],
  "told": [
-  "\"The things you call parasites don't take orders from the leaders they ride. They take them from something that stands outside the days. We have a name for it. I'd rather write it down than say it.\"",
+  "\"The things you call parasites don't take orders from the leaders they ride. They take them from something that stands outside the days. We don't give it a name. It'd only be flattered.\"",
   "\"We've sung about it every night for a thousand years, and we thought it was worship. It's a warning. *What is given to the quiet is not lost.*\"",
   "\"Tell Brandt this. Whatever turns the days back is listening.\""
  ],
- "relay": "You send Brandt the paper by message drone, and burn your own copy. The answer's very short. \"So that's what it's called. Thank you, Captain.\"",
+ "relay": "You put it all into a message drone for Brandt, word for word. The answer's very short. \"Listening. Yes. I was afraid of that. Thank you, Captain. I notice that they bowed to you. They've never so much as nodded to us.\"",
  "seized_note": "In Choir's Vigil, relics are taken at the lock unless you come in unseen.",
  "talk": [
   {
@@ -72,5 +72,11 @@
  ],
  "close": "The elder turns away, and the lock closes. For a moment, the console shows nothing. Then the ship says, \"I'd like to go to the cold place, Captain.\"",
  "close_mirror": "The elder walks you back to the lock. \"Mirror's gone quiet. We sang to it last night, as we always do, and for the first time nobody was turning the words over.\" You say that it's with Hollow now, and that it can be felt through the deck. \"Then we'll sing with our shoes off,\" says the elder. The lock closes. \"I like them,\" says the ship.",
- "close_met": "The elder walks you back to the lock. \"The next one's Mirror, at Antiphon. It's the one we sing to. It won't believe you just because you say so. Follow one of our couriers to the end of the run, and you'll see how its words are made.\" The lock closes. \"That's three of us who can feel it now, Captain,\" says the ship."
+ "close_met": "The elder walks you back to the lock. \"The next one's Mirror, at Antiphon. It's the one we sing to. It won't believe you just because you say so. Follow one of our couriers to the end of the run, and you'll see how its words are made.\" The lock closes. \"That's three of us who can feel it now, Captain,\" says the ship.",
+ "respect": "Then the elder bows to you, lower than you'd expect from somebody that old. \"You carried it all this way, and you never looked inside, and you came and listened. Hardly anybody does all three. There'll be a lamp lit for your ship in every house we have, Captain. Our people will know who you are.\"",
+ "respect_dark": "There's a pause. \"You carried it all this way, and you never looked inside. The monk noticed that. There'll be a lamp lit for your ship in every house we have, Captain. Our people will know who you are.\"",
+ "relay_dark": "You put it all into a message drone for Brandt, word for word. The answer's very short. \"Listening. Yes. I was afraid of that. Thank you, Captain. A lamp in every house, too. We've never been given so much as a candle.\"",
+ "standing": {
+  "choir": 1
+ }
 }

@@ -458,6 +458,8 @@ func _moves() -> Array:
 		out.append({"type": "recall"})
 	if Moons.can_visit(self):
 		out.append({"type": "visit_moon"})
+	if Moons.can_report(self):
+		out.append({"type": "tell_hollow"})
 	if Moons.ready_here(self) != "":
 		out.append({"type": "moon_hand", "moon": Moons.ready_here(self)})
 	if Moons.talking(self) and Moons.docked_at(self):
@@ -733,6 +735,8 @@ func apply(action: Dictionary) -> String:
 			why = Gifts.recall(self)
 		"moon_pick":
 			why = Moons.answer(self, action.get("choice")) if Moons.docked_at(self) else "there is nobody to answer"
+		"tell_hollow":
+			why = Moons.report(self)
 		"moon_hand":
 			why = Moons.hand_in(self, action.get("moon"))
 		"moon_chime":

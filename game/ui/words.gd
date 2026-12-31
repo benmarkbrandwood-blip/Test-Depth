@@ -356,6 +356,8 @@ static func action(game, a: Dictionary) -> String:
 		"take_host":
 			var how: Dictionary = data.passenger.ways[a.way]
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
+		"tell_hollow":
+			return "Send Brandt a few lines about Hollow"
 		"moon_hand":
 			return "Give %s what it asked for" % data.moons.moons[a.moon].name
 		"last_word":
@@ -890,12 +892,17 @@ static func _plain(data, e: Dictionary) -> String:
 		"relics_seized":
 			return "\n\n".join(PackedStringArray(data.choir.seized)) if e.errand == 1 else "At the lock, the Choir's people take %d relic%s out of your hold. They're very polite about it. Relics aren't allowed in Choir's Vigil." % [e.n, "" if e.n == 1 else "s"]
 		"courier_done":
+			var dark: String = "_dark" if e.seen == 0 else ""
 			var told := PackedStringArray(data.choir.delivered if e.seen == 0 else [])
 			told.append_array(data.choir.told)
-			told.append("%s\n\nYou are paid %d cr." % [data.choir.relay, data.choir.pay])
+			told.append(data.choir["respect" + dark])
+			told.append("%s\n\nYou are paid %d cr." % [data.choir["relay" + dark], data.choir.pay])
 			return "\n\n".join(told)
 		"moon_proof":
-			return "For %s: %s, %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
+			return "For %s: %s, %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need] \
+				+ ("\n\n" + data.moons.trials[e.moon].heard if e.get("done", 0) == 1 and data.moons.trials[e.moon].has("heard") else "")
+		"hollow_told":
+			return data.comms.report.said + "\n\n" + "\n\n".join(PackedStringArray(data.comms.report.lines))
 		"moon_stage":
 			return data.moons.trials[e.moon].stages[e.stage].ask
 		"moon_hand":

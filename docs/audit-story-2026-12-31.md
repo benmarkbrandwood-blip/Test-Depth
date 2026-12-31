@@ -38,6 +38,8 @@ Hollow, and the four Moons through to the last world. Not covered: chapter 1 (th
 
 ## To talk about
 
+**All seven settled with the operator and built on 2026-12-31: `plan-g86-five-meetings.md`.**
+
 A. **The Moons are never met.** Mirror, Hearth, Ledger and Warden each have one paragraph, when the proof is handed over. Hollow has a
    whole scene. A short scene for each would suit what they give up.
 B. **The last world's six answers.** Five of them end the game, and nothing says so.

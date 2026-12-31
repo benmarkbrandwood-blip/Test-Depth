@@ -547,10 +547,52 @@ func brief() -> void:
 	ui.game.visit = ui.game.new_visit()
 	ui.refresh()
 	scan(ui)
-	var hand: Button = find_chip({"type": "moon_hand", "moon": "mirror"})
-	check(hand != null, "a chip to give Mirror what it asked for")
+	for id in ui.data.moons.order:                 # the way out to each of the four, read through without handing anything over
+		var held := {"met": ui.game.moons.met.duplicate(), "proof": ui.game.moons.proof.duplicate(), "prisoner": ui.game.prisoner.duplicate(), "finds": ui.game.finds.duplicate(true), "port": ui.game.port}
+		ui.game.moons["met"] = ["hollow"] + ui.data.moons.order.slice(0, ui.data.moons.order.find(id))
+		ui.game.moons["proof"] = {id: 9}
+		ui.game.prisoner = {"id": "pettifer", "day": ui.game.day()}
+		ui.game.finds = {ui.data.expeditions.kinds.relic.items[0].id: {"raw": 2, "tested": 0}}
+		ui.game.port = ui.data.moons.moons[id].place
+		ui.refresh()
+		scan(ui)
+		check(_on_screen(ui, "Lazlo Pettifer, and somebody else") == (id == "hearth"), "the ship hears the one in the brig when Hearth is next: " + id)
+		var out_to: Button = ui.find_child("MoonVisit", true, false)
+		check(out_to != null, "a way out to " + id)
+		if out_to != null:
+			out_to.pressed.emit()
+			check(ui.find_child("MoonPage", true, false) != null, id + " has a scene that fills the screen")
+			scan(ui)
+			ui.find_child("MoonOn", true, false).pressed.emit()
+			scan(ui)
+			check(ui.find_child("MoonOn", true, false) == null, id + " asks something first")
+			ui.find_child("MoonSay1", true, false).pressed.emit()
+			scan(ui)
+			check(ui.find_child("MoonReply", true, false) != null and not id in ui.game.moons.met, id + " answers, and nothing has been handed over yet")
+			ui.find_child("MoonLeave", true, false).pressed.emit()
+			check(ui.find_child("MoonPage", true, false) == null and ui.find_child("MoonVisit", true, false) != null, "and the Captain can go back to the ship, and out again")
+		ui.game.moons["met"] = held.met
+		ui.game.moons["proof"] = held.proof
+		ui.game.prisoner = held.prisoner
+		ui.game.finds = held.finds
+		ui.game.port = held.port
+	ui.refresh()
+	var word: Button = find_chip({"type": "tell_hollow"})
+	check(word != null, "a chip to tell Brandt about Hollow")
+	if word != null:
+		word.pressed.emit()
+		check(ui.card and _on_screen(ui, "inside Command") and _on_screen(ui, "You keep it short"), "the report and the answer are on a card")
+		scan(ui)
+		ui.look_at("card", false)
+		check(find_chip({"type": "tell_hollow"}) == null, "and it is sent once")
+	ui.look_at("tab", "Dock")
+	var hand: Button = ui.find_child("MoonVisit", true, false)
+	check(hand != null, "a way out to Mirror with what it asked for")
 	if hand != null:
 		hand.pressed.emit()
+		ui.find_child("MoonOn", true, false).pressed.emit()
+		ui.find_child("MoonSay0", true, false).pressed.emit()
+		ui.find_child("MoonOn", true, false).pressed.emit()
 		check(ui.card and ui.card_kind == "news", "what a Moon gives is told on a card")
 		scan(ui)
 		ui.look_at("card", false)
