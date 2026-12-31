@@ -861,7 +861,7 @@ static func badge(ui, name: String) -> bool:
 		"Console":
 			return ui.comms.size() > ui.comms_read
 		"Crew":
-			return not Matters.open_of(game).is_empty()
+			return Matters.waiting(game)
 		"Ship":
 			return Chances.open(game) or not Faults.broken_ids(game).is_empty()
 		"Officers' Mess":
@@ -3384,10 +3384,22 @@ static func _matter(ui, page: Node, person: String) -> void:
 		var together := {"type": "bring_together", "post": key}
 		if together in legal:
 			_chip(ui, row, Words.action(game, together), together)
-	var row2 := _row(page)
-	for action in [{"type": "calm_word", "post": person}, {"type": "check_room", "post": person}]:
-		if action in legal:
-			_chip(ui, row2, Words.action(game, action), action)
+	var look := {"type": "check_room", "post": person}
+	if look in legal:                          # only while there is a clue that points to them
+		_chip(ui, _row(page), Words.action(game, look), look)
+
+
+# What the Captain has noticed and not got to the bottom of: at the top of the Crew page, whoever is picked.
+static func _crew_clues(ui, page: Node) -> void:
+	var game = ui.game
+	var clues: Array = Matters.clues(game)
+	if clues.is_empty():
+		return
+	var texts: Dictionary = ui.data.matters.texts
+	_text(page, texts.clue_head, true).name = "CrewClue"
+	for clue in clues:
+		_text(page, Words.matter_clue(ui.data, clue.matter, clue.posts.map(func(p): return Words.holder(game, p))))
+	_text(page, texts.clue_wait if game.matters.get("checked", 0) == game.day() else texts.clue_how)
 
 
 # Which film clip a crew member's face shows, if a particular one: angry when they will not speak (wrongly accused), a nod when a
@@ -3412,9 +3424,10 @@ static func _crew(ui, page: Node) -> void:
 		_text(page, data.shifts.title, true)
 		for line in Shifts.lines(game):
 			_text(page, data.shifts.head % [Words.holder(game, keeper), line])
+	_crew_clues(ui, page)
 	var row := _row(page)
-	for person in data.crew:
-		_pick(ui, row, Words.holder(game, person), "person_pick", person)
+	for person in data.crew:                   # a star on whoever there is something to see to with
+		_pick(ui, row, Words.holder(game, person) + (" *" if Matters.suspected(game, person) or Matters.find(game, person) != "" else ""), "person_pick", person)
 	if not game.mercs.is_empty():
 		_text(page, "Mercenaries aboard: %s." % ", ".join(game.mercs.map(func(m): return Losses.merc(data, m).name)))
 	var person: String = ui.person_pick

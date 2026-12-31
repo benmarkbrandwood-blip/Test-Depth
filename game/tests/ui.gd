@@ -260,6 +260,7 @@ func screens() -> void:
 			scan(ui)
 		plans.append(said)
 	check(spies.size() > 2 and plans.all(func(p): return p == plans[0]), "the plan gives nothing away")
+	crew_clues()
 	await ship_parts()
 
 	ui.start(6)                                      # notes: kept by game number, outside the game
@@ -1050,6 +1051,29 @@ func _as_saved(ui, text: String) -> bool:
 	var last: Dictionary = ui.game.history[-1]
 	var same = Save.from_text(text, ui.data).game
 	return last.type == "again" and same.apply(last.duplicate()) == "" and Save.to_text(same) == Save.to_text(ui.game)
+
+
+# The Crew page has a button only when there's something to do with it: a clue to look into, then a word to be had.
+func crew_clues() -> void:
+	ui.start(6)
+	ui.game.chapter = {"closed": 1, "day": 1}
+	ui.game.matters = {"open": {"kovac": {"kind": "ration", "day": ui.game.day(), "tried": 0, "known": false}}, "calm": {}, "seen": ui.game.day()}
+	ui.look_at("tab", "Dock")
+	check(not ui.find_children("*", "Button", true, false).any(func(b): return b.text == "Crew *"), "no star for a trouble nobody has noticed")
+	ui.look_at("tab", "Crew")
+	ui.look_at("person_pick", "kovac")
+	check(not _on_screen(ui, "Look over") and not _on_screen(ui, "Have a") and ui.find_child("CrewClue", true, false) == null, "nothing to press when nothing is known to be wrong")
+	ui.game.matters.open.kovac["clue"] = ["rauth", "kovac", "okoye"]
+	ui.refresh()
+	check(_on_screen(ui, "Rauth, Kovac or Okoye") and _on_screen(ui, "Kovac *") and _on_screen(ui, "Look over Kovac's room") and not _on_screen(ui, "quiet word"), "a clue says who it could be, and their rooms can be looked over")
+	ui.look_at("person_pick", "teller")
+	check(not _on_screen(ui, "Look over Teller") and not _on_screen(ui, "Teller *"), "nobody else's")
+	ui.act({"type": "check_room", "post": "rauth"})
+	check(_on_screen(ui, "Kovac or Okoye") and _on_screen(ui, "Leave the next until tomorrow"), "one room a day, and it's between the two who are left")
+	ui.game.matters.erase("checked")
+	ui.look_at("person_pick", "kovac")
+	ui.act({"type": "check_room", "post": "kovac"})
+	check(ui.find_child("CrewClue", true, false) == null and _on_screen(ui, "Have a quiet word with Kovac") and not _on_screen(ui, "Look over"), "found: now there's a word to be had")
 
 
 # The Ship map shows what was bought: the parts, as built or better, and the bays.

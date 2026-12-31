@@ -355,6 +355,8 @@ func tend_crew(game, legal: Array) -> Dictionary:
 	for a in legal:
 		if a.type == "talk" and a.how == "gentle":
 			return a
+	if has(legal, "check_room"):
+		return first_of(legal, "check_room")
 	return {}
 
 

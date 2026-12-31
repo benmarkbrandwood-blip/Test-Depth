@@ -329,7 +329,7 @@ static func _slots(game, e: Dictionary) -> Dictionary:
 	if e.kind == "fight_end":
 		if data.crew.has(e.hurt) and Losses.holder(game, e.hurt) != "":
 			out["who"] = person(data, Losses.holder(game, e.hurt))
-	elif e.has("matter") or e.kind == "matter_calmed":
+	elif e.has("matter") and e.has("post") or e.kind == "matter_calmed":
 		out["who"] = person(data, Losses.holder(game, e.post))
 		out["with"] = person(data, Losses.holder(game, e.with)) if e.get("with", "") != "" else ""
 	elif e.has("who") and e.who is String and e.who != "captain":

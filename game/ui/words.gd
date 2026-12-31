@@ -7,6 +7,7 @@ const Moons = preload("res://core/moons.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
 const Matters = preload("res://core/matters.gd")
+const Places = preload("res://core/places.gd")
 const Choir = preload("res://core/choir.gd")
 const Routes = preload("res://core/routes.gd")
 const Orders = preload("res://core/orders.gd")
@@ -971,6 +972,10 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.scanner.texts.report % [person(data, e.who), e.line]
 		"matter_begun", "matter_found":
 			return _matter_line(data, e, "report" if e.kind == "matter_begun" else "found")
+		"matter_clue":
+			return matter_clue(data, e.matter, e.posts.map(func(p): return now(data, p)))
+		"matter_left":
+			return "That leaves only one answer. " + _matter_line(data, e, "found")
 		"matter_brought":
 			return data.matters.texts.brought + _matter_line(data, e, "report")
 		"matter_festers":
@@ -1249,6 +1254,13 @@ static func _plain(data, e: Dictionary) -> String:
 				return data.peril.endings[e.outcome].line
 			return {"impounded": "You didn't pay in time. Quillon Bank has had your ship seized.", "killed": "The lenders are finished with you.", "fell": "You don't get up."}.get(e.get("outcome", ""), "The case is closed.")
 	return ""
+
+
+# The sign of a hidden trouble, and who it could be. For a quarrel it's a plain list; for the rest it's one or another.
+static func matter_clue(data, matter: String, names: Array) -> String:
+	var kind: Dictionary = Matters.kind_of_data(data, matter)
+	var list: String = Places.listed(names)
+	return kind.clue % (list if kind.get("pair", false) else list.replace(" and ", " or "))
 
 
 # One line of a matter's words: the kinds that involve two people take both names, the one spoken to first.

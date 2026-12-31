@@ -5,9 +5,16 @@
  "gentle_percent": 70,
  "firm_percent": 55,
  "calm_days": 10,
+ "clue_names": 3,
+ "early_percent": {
+  "gentle": 95,
+  "firm": 80,
+  "together": 95
+ },
  "kinds": [
   {
    "id": "ration",
+   "clue": "The stores are going down faster than they should be, for the meals you've had. It could be %s who's helping themselves.",
    "report": "%s has been helping themselves to extra rations, and the others have noticed.",
    "gentle": "You mention that the stores have to last all of you. %s goes a bit pink. The extra helpings stop.",
    "firm": "You tell %s that a ration's a ration. There's no argument.",
@@ -17,6 +24,7 @@
   },
   {
    "id": "lights",
+   "clue": "There's a bunk light that's been on all night, and it isn't the first time. It could be %s who's keeping it on.",
    "report": "%s keeps the lights on in the bunk room all night, and nobody else can sleep.",
    "gentle": "You ask %s, quietly, if they'd mind using a hand lamp. They don't mind at all. They just hadn't thought.",
    "firm": "You order %s to put the lights out. They're out that night.",
@@ -26,6 +34,7 @@
   },
   {
    "id": "cleaning",
+   "clue": "One of the rooms hasn't been cleaned when it should have been, and you can smell it from the passage. It could be %s who's let it go.",
    "report": "%s hasn't been doing their share of the cleaning, and you can tell which room is theirs by the smell.",
    "gentle": "You offer to go through the rota with %s. By morning the room's been scrubbed.",
    "firm": "You read the cleaning rota aloud to %s. The room's clean by the end of the watch.",
@@ -35,6 +44,7 @@
   },
   {
    "id": "upkeep",
+   "clue": "Someone's signed off a maintenance round, and nobody remembers them doing it. You can't read the initials. They could belong to %s.",
    "report": "%s has been skipping the maintenance rounds, and the small faults are adding up.",
    "gentle": "You walk the rounds with %s once, and talk about other things. After that, they keep them up.",
    "firm": "You tell %s that the rounds aren't optional. The log starts to fill up again.",
@@ -44,6 +54,7 @@
   },
   {
    "id": "quarrel",
+   "clue": "Two of the crew have stopped sitting at the same table. It could be any two of these: %s.",
    "pair": true,
    "report": "%s and %s have fallen out, and the rest of the crew are taking sides.",
    "found": "You can see it in the door log, and at the mess tables: %s and %s have been going out of their way not to meet.",
@@ -65,14 +76,17 @@
   "calm_label": "Have a friendly word with %s, to keep things easy",
   "fail_trust": "%s will remember it.",
   "festers_pair": "Nothing's been done about the quarrel between %s and %s, and everyone aboard can feel it. Morale falls.",
-  "unease": "Something's bothering the crew, and nobody will tell you what. Morale falls.",
+  "unease": "You still haven't got to the bottom of what's bothering the crew. Morale falls.",
+  "clue_head": "SOMETHING'S WRONG",
+  "clue_how": "Look over their rooms and records to find out. If you get to it early, a word will nearly always put it right.",
+  "clue_wait": "You've looked over one room today. Leave the next until tomorrow.",
   "together_label": "Sit %s and %s down together",
   "check_label": "Look over %s's room and records",
   "clear": "You look over %s's room and records. Everything's as it should be.",
   "already": "You've looked at the records once today. Leave it until tomorrow."
  },
- "come_percent": 30,
- "notice_days": 2,
+ "come_percent": 12,
+ "notice_days": 5,
  "quarrel_percent": {
   "gentle": 35,
   "firm": 25,

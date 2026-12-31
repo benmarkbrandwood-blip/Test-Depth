@@ -5276,7 +5276,10 @@ func test_matters() -> void:
 	h.chapter = _closed()
 	h.matters = {"open": {"kovac": {"kind": "ration", "day": h.day(), "tried": 0, "known": false}, "teller": {"kind": "quarrel", "day": h.day(), "tried": 0, "known": false, "with": "rauth"}}, "calm": {}, "seen": h.day()}
 	check(not h.legal_actions().any(func(a): return a.type in ["talk", "bring_together"]), "a hidden trouble offers no word")
-	check(h.legal_actions().any(func(a): return a.type == "check_room" and a.post == "kovac"), "a room may be looked over")
+	check(not h.legal_actions().any(func(a): return a.type in ["check_room", "calm_word"]) and not Matters.waiting(h), "with nothing to go on, there's nothing to press")
+	h.matters.open.kovac["clue"] = ["teller", "kovac", "okoye"]
+	h.matters.open.teller["clue"] = ["rauth", "teller", "okoye"]
+	check(Matters.waiting(h) and h.legal_actions().any(func(a): return a.type == "check_room" and a.post == "kovac"), "once there's a clue, a room may be looked over")
 	check(h.apply({"type": "check_room", "post": "rauth"}) == "", "look over the other party's room")
 	check(h.legal_actions().any(func(a): return a.type == "bring_together" and a.post == "teller"), "found through either party")
 	check(h.apply({"type": "check_room", "post": "kovac"}) != "", "only one look a day")
@@ -5299,8 +5302,67 @@ func test_matters() -> void:
 		for e in unseen.events:
 			told = told or e.kind in ["matter_begun", "matter_brought"]
 	check(told or not Matters.open_of(unseen).has("kovac"), "an unfound trouble comes out in the crew's reports")
-	var calm = fresh(3)
-	check(calm.apply({"type": "calm_word", "post": "rauth"}) == "" and not calm.legal_actions().any(func(a): return a.type == "calm_word" and a.post == "rauth"), "a friendly word heads off trouble for a while")
+	check(fresh(3).apply({"type": "calm_word", "post": "rauth"}) == "", "a move that older games have made still counts")
+	_test_clues(Matters)
+
+
+# The clue to a hidden trouble (G79): it comes in a day or two, names three people with the right ones among them, and leads to the answer.
+func _test_clues(Matters) -> void:
+	var words := {}
+	for s in range(1, 31):
+		for kind in data.matters.kinds:
+			var g = fresh(s)
+			g.chapter = _closed()
+			g.morale = 3
+			var m := {"kind": kind.id, "day": g.day(), "tried": 0, "known": false}
+			if kind.get("pair", false):
+				m["with"] = "okoye"
+			g.matters = {"open": {"kovac": m}, "calm": {}, "seen": g.day()}
+			var clue: Array = []
+			for i in 2:
+				g.apply({"type": "wait", "watches": 4})
+				for e in g.events:
+					if e.kind == "matter_clue":
+						clue = e.posts
+						words[kind.id] = Words.event(data, e, 1)
+				if not clue.is_empty() or not Matters.open_of(g).has("kovac"):
+					break
+			var now: Dictionary = Matters.open_of(g).get("kovac", {})
+			if now.get("known", true):         # they came and said so first
+				continue
+			check(clue.size() == 3 and "kovac" in clue and (not m.has("with") or "okoye" in clue), "a clue in two days, with the right people in it: %s" % [clue])
+			check(g.legal_actions().filter(func(a): return a.type == "check_room").map(func(a): return a.post) == clue, "only their rooms can be looked over")
+			var loaded = Save.from_text(Save.to_text(g), data).game
+			check(Matters.clues(loaded) == Matters.clues(g), "the clue is kept in a save")
+			var wrong: String = clue.filter(func(p): return p != "kovac" and p != m.get("with", ""))[0]
+			g.apply({"type": "check_room", "post": wrong})
+			check(g.events[0].kind == "room_clear" and not wrong in Matters.open_of(g).kovac.clue, "somebody it isn't is out of it")
+			if m.has("with"):
+				check(g.events[-1].kind == "matter_left" and Words.event(data, g.events[-1], 1).contains("Kovac") and Matters.find(g, "kovac") == "kovac", "when nobody else is left, the Captain knows")
+			else:
+				check(Matters.find(g, "kovac") == "" and Matters.clues(g)[0].posts.size() == 2, "two are left")
+				loaded.apply({"type": "check_room", "post": "kovac"})
+				check(Matters.find(loaded, "kovac") == "kovac" and loaded.legal_actions().any(func(a): return a.type == "talk" and a.post == "kovac"), "found, and now there's a word to be had")
+				check(Matters.percent(loaded, Matters.open_of(loaded).kovac, "gentle") == data.matters.early_percent.gentle, "early, a word nearly always works")
+				loaded.watch += 4 * data.matters.fester_every
+				check(Matters.percent(loaded, Matters.open_of(loaded).kovac, "gentle") == data.matters.gentle_percent, "later it's as hard as ever")
+	check(words.size() == data.matters.kinds.size() and words.quarrel.contains(" and ") and words.ration.contains(" or "), "every clue is worded: %s" % [words])
+	# Left alone it costs morale while it's hidden; but not in the same press of Wait that brings the clue.
+	var hurt := 0
+	for s in range(1, 31):
+		var g = fresh(s)
+		g.chapter = _closed()
+		g.morale = 4
+		g.matters = {"open": {"kovac": {"kind": "ration", "day": g.day(), "tried": 0, "known": false}}, "calm": {}, "seen": g.day()}
+		var one = Save.from_text(Save.to_text(g), data).game
+		one.watch += 12
+		one.events = []
+		Matters.settle(one)
+		check(one.morale == 4 and Matters.waiting(one), "three days at one press: the Captain hears of it before it costs anything")
+		for i in 3:
+			g.apply({"type": "wait", "watches": 4})
+			hurt += int(g.events.any(func(e): return e.kind == "matter_unease"))
+	check(hurt > 10, "left hidden, it costs morale: %d of 30" % hurt)
 
 
 func test_bar_repairs() -> void:

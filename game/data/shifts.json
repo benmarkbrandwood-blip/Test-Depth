@@ -1,12 +1,4 @@
 {
- "hint_percent": 45,
- "hints": {
-  "ration": "The stores are going down faster than they should be, for the meals we've had.",
-  "lights": "There's a bunk light that's been on all night. It isn't the first time.",
-  "cleaning": "One of the rooms hasn't been cleaned when it should have been.",
-  "upkeep": "Someone's signed off a maintenance round, and nobody remembers them doing it.",
-  "quarrel": "Two of the crew have stopped sitting at the same table."
- },
  "morale": {
   "high": [
    "Everyone's in good spirits. It was an easy watch.",
