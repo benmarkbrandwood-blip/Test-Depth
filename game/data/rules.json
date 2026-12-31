@@ -649,7 +649,7 @@
    },
    "moon_met": {
     "amount": 3000,
-    "text": "When you get back to the ship, there's %d cr in its account that wasn't there this morning. The sender is given as the lights on Hollow."
+    "text": "Before you left the ice, Hollow told you about an account that it kept in the days when it still spoke to people. There's %d cr in it. The ship has already asked for it."
    },
    "moon_stage": {
     "amount": 2500,

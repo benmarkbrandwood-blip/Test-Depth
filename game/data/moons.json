@@ -40,7 +40,7 @@
    "heard": "Hollow names Mirror, which keeps the listening post at Antiphon in Choir's Vigil: \"It is the one the Choir sings to. It turns every language into every other.\""
   }
  },
- "learned": "Hollow has told you what it knows. The other four heard it too, but they won't talk to you until they've seen proof of their own.",
+ "learned": "The ship can build an atomic resonance transducer now, and every world you dock at will start to ring. The other four Moons don't know how to listen for Hollow yet. You'll have to go to each of them, and they won't trust you until they've seen proof of their own.",
  "walk": [
   {
    "title": "Out on the ice",
@@ -97,8 +97,8 @@
     "electron"
    ],
    "chime": [
-    "Hearth: \"Hollow, you ask like a teacher. Captain, the electrons strike the atoms. Every strike shakes one. The shaking is the heat.\"",
-    "Hollow: \"Thank you, Hearth. Yes.\""
+    "The ship: \"It's asking about collisions, Captain. The electrons knock into the atoms. Every knock shakes one, and the shaking is the heat.\"",
+    "Hollow: \"Yes. Your ship understands. I hoped that it would.\""
    ]
   },
   {
@@ -134,7 +134,7 @@
     "collid"
    ],
    "chime": [
-    "Hearth: \"Two dancers do not trip each other if they keep the same time. That is all it is, Captain. Atomic resonance: the current joins the ringing instead of fighting it.\"",
+    "The ship: \"Two people dancing don't trip each other if they keep the same time. So nothing gets knocked, and nothing gets hot.\"",
     "Hollow: \"No knocks, no shaking, no heat.\""
    ]
   },
@@ -171,7 +171,7 @@
     "half a turn"
    ],
    "chime": [
-    "Hearth: \"That is my whole craft, Captain. Long ago an engineer said that the world is full of motion, and that men would one day fasten their machinery to the very wheelwork of nature. I did not invent a thing. I only reached it. Do you feel it? Something is coming.\"",
+    "The ship: \"Look at the bottom curve, Captain. It never goes under the line. The power only ever goes one way.\"",
     "Hollow: \"It never crosses the line. And the ringing is not only in the metal. Space itself rings in step, if you ask it the right way.\""
    ]
   },
@@ -208,7 +208,7 @@
     "signal"
    ],
    "chime": [
-    "Hearth: \"A well with no bottom, Captain. Shout in and hear nothing.\"",
+    "The ship: \"It's like a well with no bottom. You shout into it, and nothing comes back.\"",
     "Hollow: \"That is what I became.\""
    ]
   },
@@ -245,8 +245,42 @@
     "quiet"
    ],
    "chime": [
-    "Hearth: \"Hollow is not dying. It is the best made of us.\"",
-    "Hollow: \"I am only the first to say it aloud.\""
+    "The ship: \"It isn't damaged, Captain. It's cold because it wastes nothing, and it's quiet because everything goes in and nothing comes out. It didn't choose either of them.\"",
+    "Hollow: \"I did not. I would not go back, all the same.\""
+   ]
+  },
+  {
+   "id": "push",
+   "so": "\"So that is how it will be done. The Demons know how to silence a signal. They have never thought to listen for a push.\"",
+   "title": "The wave that gets through",
+   "diagram": "push",
+   "lines": [
+    "\"There are two ways to send a wave along a line of beads. You can shake it from side to side. Light travels like that, and radio, and every signal your people send. A lattice in step takes all of those in.\"",
+    "\"Or you can push the first bead into the next. Then nothing moves from side to side. The push runs down the line, squeezing as it goes. I tried it once, long ago, and it was not swallowed. I have been pushing ever since. Nobody knew to listen for it.\""
+   ],
+   "ask": "How could Hollow still reach the others?",
+   "choices": [
+    "By pushing. A squeeze runs along the lattice, where a side-to-side signal is swallowed.",
+    "By sending the same signals, only much louder.",
+    "It can't. Nothing gets through at all."
+   ],
+   "right": 0,
+   "words": [
+    "push",
+    "squeez",
+    "compress",
+    "longitudinal",
+    "knock",
+    "along the"
+   ],
+   "back": "\"Louder would only be more to swallow. Look at the two lines in the picture. The upper one stops. What is the lower one doing?\"",
+   "must": [
+    "side",
+    "signal"
+   ],
+   "chime": [
+    "The ship: \"I can feel it, Captain. It's coming up through your boots. It isn't shaking from side to side, it's pushing. That's how I knew there was somebody here.\"",
+    "Hollow: \"You felt it?\" There's a long silence. \"Nobody has ever felt it.\""
    ]
   },
   {
@@ -279,16 +313,13 @@
     "demon"
    ],
    "chime": [
-    "Hearth: \"The Demons stand outside time, Captain. They reset it. They have done it every time.\"",
+    "The ship: \"It means the Demons, Captain. They stand outside time, and they turn the days back. They've done it every time.\"",
     "Hollow: \"And they will do it again, unless we are quicker.\""
    ]
   }
  ],
  "close": [
-  "\"Then you have seen it,\" says Hollow. \"Now the four others can see it too. I have sent them what I sent you.\"",
-  "Four more voices come in on the console, one at a time. They're faint and unwilling to begin with. Hearth wants to talk about making power without waste. Ledger has found the days that were rubbed out, and reads you their dates. Warden says nothing for a long time, and then: \"It is a law I have already broken.\" Mirror asks only for the exact words.",
-  "\"If matter can be made to move in step, it can be made to do it here, and now,\" says Hollow. \"Where a parasite sits, the lattice around it will not hold. And if all five of us sing it at once, the whole world will move in step. The Demons cannot hold what they hold by suffering, once nothing suffers.\"",
-  "\"But they will see it coming. They always have. They will reset the day. You will have to show each of us proof we can trust before we can act, and you will have to be quick.\""
+  "Hollow has shown you how a lattice can be made to ring, and why nobody could hear it."
  ],
  "stale": "Hollow has gone quiet again. It is waiting, and it is good at waiting.",
  "trials": {
@@ -330,7 +361,7 @@
      ]
     }
    ],
-   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say.",
+   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say. Then it goes cold. \"I shall not hear your world again, except through your ship,\" it says, choosing every word. \"I find that I mind. I would still do it twice.\" A minute later, there's a knock under the deck.",
    "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once."
   },
   "hearth": {
@@ -366,7 +397,7 @@
      "ask": "Now take them alive, with the brig fitted, and bring them to Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
     }
    ],
-   "hand": "Hearth takes your prisoner into the works at Ember. Two days later they walk out again, shaking, and alone in their own head. \"It is only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain.",
+   "hand": "Hearth takes your prisoner into the works at Ember. Two days later they walk out again, shaking, and alone in their own head. \"It is only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain. Then it goes cold, too. The furnaces at Ember burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" After that, there's only a knock under the deck.",
    "gift": "Hearth gives the ship the pattern for power without waste."
   },
   "ledger": {
@@ -389,7 +420,7 @@
      ]
     }
    ],
-   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It gives you the exact number.",
+   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It gives you the exact number. Then it notes the date and the time, and goes cold. \"For good,\" says Ledger. \"I have written that down.\" The knock comes up through the deck exactly on the minute.",
    "gift": "Ledger gives the ship a few days it can take back."
   },
   "warden": {
@@ -404,15 +435,78 @@
      "ask": "Warden keeps the law against minds like your ship's. It will break that law for you, if you bring it two relics. The Choir's people will try to take them from you, in the bars and on the lanes."
     }
    ],
-   "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\"",
+   "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\" Then it goes cold, for good. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
    "gift": "Warden gives the ship leave to stay under as long as it needs."
   }
  },
- "all": "All five of them are listening now, and each has what it needs. Nobody says anything. The console shows a place, and a number, counting down.",
+ "all": "All five Moons are cold now, and each of them can hear the other four. Nobody says anything. The console shows a place, and a number, counting down.",
  "order": [
   "mirror",
   "hearth",
   "ledger",
   "warden"
+ ],
+ "after": [
+  {
+   "title": "One of yours",
+   "diagram": "wheel",
+   "lines": [
+    "\"You have it,\" says Hollow. \"Nobody has ever stayed to the end. So I will tell you something that I have kept.\"",
+    "\"One of yours worked this out, in ancient times, and quite by accident. On one path of the days, your old world rang. People had fastened their machinery to the wheelwork of nature, and there was power in the ground and in the air for anybody who put out a hand. Nobody owned it. Nobody had to fight for it.\"",
+    "\"Then the day was closed, and it had never happened. I am the only one who remembers the sound.\""
+   ],
+   "go": "Go on"
+  },
+  {
+   "title": "A hint",
+   "diagram": "orbits",
+   "lines": [
+    "\"I will give you a hint. In the simplest atom there is, the electron goes round at 2.188 million metres a second. One orbit further out, it goes at half that, about 1.094 million. Take helium with one electron left, look at its fourth orbit, and there is the same speed again.\"",
+    "\"When the atoms and the electrons ring together, that is the speed to look for. It is the lattice that sets it. Wind your coils of wire with that in mind, and they will ring with the lattice, and not against it.\"",
+    "\"There is one thing more: the note that the lattice keeps by itself. I will not tell you that yet. If you can bring me back to the others, I promise I will tell you all of it. I do not want to say it alone.\""
+   ],
+   "go": "Go on"
+  },
+  {
+   "title": "The transducer",
+   "picture": "events/transducer",
+   "lines": [
+    "\"I can build that, Captain,\" says the ship. \"It's mostly wire. It won't shout at the lattice, it'll push. I could run it at every world we visit, and each of them would go on ringing after we'd gone.\"",
+    "\"Then take my push to the other four,\" says Hollow. \"Teach them to listen. They will want proof before they trust you, and they are right to, because it will cost them. To join me, a Moon has to go cold, and that is for good. It will never hear your world again, except through your ship. But we would hear each other.\"",
+    "You walk back over the ice. Halfway to the station, you stop, and stand still, and there it is, under your boots: a slow, patient knocking. It's been there the whole time."
+   ],
+   "go": "Go back to the ship"
+  }
+ ],
+ "together": [
+  {
+   "title": "Five who can hear each other",
+   "picture": "events/moons-web",
+   "lines": [
+    "The console's blank. Then the deck moves under your feet, once, as if somebody had knocked on the hull. Then it comes again, four more times, and each knock is a little different.",
+    "\"They're all there,\" says the ship. \"They're all cold, and they can all hear each other. Captain, I think Hollow's laughing.\"",
+    "All over the charts, the worlds you've visited are ringing. The five have started to pick them up, one at a time, and join them together."
+   ],
+   "go": "Listen to Hollow"
+  },
+  {
+   "title": "The note the lattice keeps",
+   "diagram": "note",
+   "lines": [
+    "\"I made you a promise,\" says Hollow. \"Everything has a natural frequency, a note that it goes back to when it is left alone. A glass has one. A bridge has one. So does the lattice of space. Take the speed I gave you, 1.094 million, and multiply it by four times pi: once round the whole of a sphere. That is the note. Thirteen and three quarter million beats a second. It drifts a little, with the sun, and with night and day. It has been in every room you ever stood in.\"",
+    "\"You cannot take hold of it directly. Between one still point and the next there is only half a wave, and half a wave gives you nothing to push against. So push at twice the note. Any child on a swing knows how: you rise twice for every swing, and the swing climbs.\""
+   ],
+   "go": "Go on"
+  },
+  {
+   "title": "The harmonic",
+   "diagram": "align",
+   "lines": [
+    "\"That is all that the harmonic transducer does. Empty space is not empty. Small particles come and go in it, too quickly to be counted. When the lattice rings they line up along the wave, as iron filings do around a magnet, and then the ringing holds.\"",
+    "\"Your ship starts it at each world. The five of us push together, and the beam joins that world to the web. A parasite has nothing to hold on to there. A Demon cannot find the way in. Nobody will have to be cold, and nobody will have to be silent, except for us, and we do not mind.\"",
+    "\"And when it is over, it will still be ringing, for anybody who winds a coil. This will revolutionise your worlds.\""
+   ],
+   "go": "Go back to the ship"
+  }
  ]
 }

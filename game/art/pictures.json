@@ -7125,5 +7125,38 @@
   "shift": 3,
   "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur, everything in focus. A lone person seen from behind in a plain dark grey spacesuit and round helmet with a small shoulder lamp, arms at their sides, standing on a plain of grey ice before an old dead relay station: a tall dark unlit lattice mast and a low black doorway in a half buried broken spacecraft hull, frost on the metal. Black sky full of stars, a tiny cold white sun low in the distance. Vast, silent, lonely, blue grey.",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/parts/transducer.webp",
+  "seed": 7301,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic product photograph, sharp focus. One science fiction machine isolated on a plain flat bright green chroma key background: a compact resonance transducer, a tall upright coil of bright bare copper wire wound neatly around a clear glass column, held between two thick round dark steel plates, a flat spiral copper coil on top, short thick cables at the base. Side view, whole machine visible, centred, even studio light, no text, no lettering, no shadows on the background.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/transducer.webp",
+  "seed": 7302,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction photograph, sharp focus, no motion blur. Inside the lowest deck of a spacecraft, a dark narrow steel room with ribs along the walls. In the middle stands a waist-high machine: a tall upright coil of bright copper wire wound around a clear glass column between two thick round steel plates, a flat spiral copper coil on top. A soft steady blue-white glow inside the glass, fine even ripples in the dust on the steel deck around it in perfect rings. Nobody in the room. Quiet, precise, beautiful. No text, no lettering.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/moons-web.webp",
+  "seed": 7303,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic cinematic science fiction matte painting, sharp focus. Deep black space seen from far away: five grey frosted moons with veins of cyan circuitry, widely spaced in a ring, and between and around them a dozen small distant planets in blue, ochre and green. Thin perfectly straight threads of pale blue-white light join every moon and planet to its neighbours in one great even web, like a crystal lattice, with a small bright point where each thread meets a world. Stars behind. Calm, vast, hopeful. No text, no lettering, no spacecraft. [Drawn with six moons; the lowest was then replaced by a copy of a small planet, by hand.]",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

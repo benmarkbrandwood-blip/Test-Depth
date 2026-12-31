@@ -506,11 +506,38 @@ func brief() -> void:
 			chime.pressed.emit()
 			scan(ui)
 	check(not ui.hollow, "back from the ice")
-	check(ui.game.moons.met == ["hollow"] and ui.card and ui.card_kind == "news", "all six lessons seen on screen, and the ending told on a card")
+	check(ui.tale == "after" and ui.find_child("TalePage", true, false) != null, "Hollow tells one thing more")
+	var spoken := ""
+	for n in ui.data.moons.after.size():
+		check(ui.find_child("Drawing", true, false) != null or ui.data.moons.after[n].has("picture"), "with something to look at: %d" % n)
+		for l in ui.find_children("*", "Label", true, false):
+			spoken += l.text + "\n"
+		scan(ui)
+		ui.find_child("TaleOn", true, false).pressed.emit()
+	check(spoken.contains("2.188 million") and spoken.contains("1.094 million") and spoken.contains("wheelwork") and not spoken.contains("Thirteen"), "the hint, and not yet the note")
+	check(ui.tale == "" and ui.game.moons.rung == ["hollow"], "then the news; and Scree is ringing")
+	check(ui.game.moons.met == ["hollow"] and ui.card and ui.card_kind == "news", "all seven lessons seen on screen, and the ending told on a card")
 	scan(ui)
 	ui.look_at("card", false)
 	ui.refresh()
 	check(_on_screen(ui, "Mirror (language)"), "the other Moons are listed")
+	ui.look_at("tab", "Ship map")
+	ui.find_child("Part_transducer", true, false).pressed.emit()
+	check(_on_screen(ui, "Worlds ringing: 1 of") and _on_screen(ui, "2 of 5") == false and ui.find_child("TransducerPictures", true, false).get_child_count() == 1, "the transducer is on the Ship map")
+	scan(ui)
+	ui.find_child("TaleAfter", true, false).pressed.emit()
+	check(ui.find_child("TalePage", true, false) != null, "and what Hollow said can be read again")
+	ui.tale = ""
+	ui.open_tale("together")
+	spoken = ""
+	for n in ui.data.moons.together.size():
+		for l in ui.find_children("*", "Label", true, false):
+			spoken += l.text + "\n"
+		scan(ui)
+		ui.find_child("TaleOn", true, false).pressed.emit()
+	check(spoken.contains("Thirteen and three quarter million") and spoken.strip_edges().contains("This will revolutionise your worlds."), "the note is kept for when all five are together")
+	ui.look_at("part_pick", "")
+	ui.look_at("tab", "Dock")
 	scan(ui)
 	ui.game.moons["proof"] = {"mirror": 4}
 	ui.game.port = "antiphon"

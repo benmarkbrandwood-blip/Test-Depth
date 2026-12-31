@@ -121,5 +121,7 @@
    "\"%d days. We won't ask again after this. That isn't true. We'll ask every time you dock.\""
   ],
   "choir_where": "\"Go to Scree, in Ashfall, and let your ship listen. We can't hear what's there. We think that you can.\""
- }
+ },
+ "moon_met": "Hollow can't call the others, so I'll carry its knock to them. I've started winding the coil.",
+ "moon_hand": "One of the Moons has what it asked for, and it's gone cold. I can feel it through the deck."
 }

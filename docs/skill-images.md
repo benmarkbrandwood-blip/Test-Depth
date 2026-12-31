@@ -66,6 +66,7 @@ Look at every picture at full size, beside the person's own portrait in `images/
 | A paper bag or cone of popcorn | printed with lettering | "a big plain white paper bag" |
 | A market stall | price tags with scribble on them, whatever is said | look for them, and crop (Varga's lemon tree lost its left quarter) |
 | Fruit on a little tree | "a small potted lemon tree": no lemons | the number and the colour: "with five bright yellow lemons" |
+| An exact number of things in a ring | "exactly five moons at the corners of a pentagon": six, every time (two seeds, 2026-12-31) | draw it, then replace the one too many by hand with a piece of the same picture, and redraw the threads whole |
 | A game booth without a headset | | say what is there, not only what isn't: "face bare and clearly seen" |
 
 In general: this model pays little heed to "no ...". Describe the thing you do want in the place where the unwanted one would go. Anything named in the prompt may turn up on or in the hands of the main person.

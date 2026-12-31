@@ -7,6 +7,7 @@ extends Control
 const Words = preload("words.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
+const Moons = preload("res://core/moons.gd")
 
 const SIZE := Vector2(1116, 406)
 # Where each room sits, bow to the left, with the passage between the two rows.
@@ -21,6 +22,7 @@ const PARTS := {
 	"sealed_recycler": ["recycler", "Water recycler", Rect2(786, 256, 56, 44)], "proper_bunks": ["bunk", "Bunks", Rect2(518, 256, 66, 44)],
 	"signals_jammer": ["jammer", "Radio set", Rect2(530, 164, 62, 42)],
 	"strong_hatches": ["hatch", "Hatches", Rect2(184, 180, 36, 56)], "padded_vests": ["vest", "Crew's jackets", Rect2(236, 256, 40, 44)]}
+const TRANSDUCER := Rect2(843, 256, 36, 44)      # wound by the ship itself once Hollow has shown it how (docs/plan-g85-the-push.md)
 const OWNED := Color(1.0, 0.78, 0.3)
 const PLAIN := Color(0.62, 0.72, 0.84)
 const HULL := [Vector2(4, 214), Vector2(226, 84), Vector2(1036, 84), Vector2(1080, 150), Vector2(1080, 260), Vector2(1030, 396), Vector2(226, 372)]
@@ -108,6 +110,23 @@ func build(from) -> void:
 		_room(id)
 	for id in PARTS:
 		_part(id)
+	if Moons.has_transducer(ui.game):
+		var coil := TextureButton.new()
+		coil.name = "Part_transducer"
+		coil.texture_normal = art("transducer")
+		coil.ignore_texture_size = true
+		coil.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		coil.position = TRANSDUCER.position
+		coil.size = TRANSDUCER.size
+		coil.tooltip_text = "The transducer"
+		coil.pressed.connect(ui.look_at.bind("part_pick", "transducer"))
+		stage.add_child(coil)
+		var ring := Panel.new()
+		ring.position = TRANSDUCER.position
+		ring.size = TRANSDUCER.size
+		ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.add_theme_stylebox_override("panel", _box(Color(0.5, 0.9, 1.0), 2))
+		stage.add_child(ring)
 	for n in BAYS.size():
 		_bay(n)
 

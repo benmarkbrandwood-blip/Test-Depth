@@ -24,10 +24,30 @@ static func blockaded(game) -> bool:
 
 
 static func tick(game) -> void:
+	_ring(game)
 	var back: int = game.moons.get("back", 0)
 	if back > 0 and game.day() >= back + game.data.moons.blockade_days:
 		game.moons["back"] = -1
 		game.events.append({"kind": "blockade_lifted"})
+
+
+# Hollow has shown the ship how to wind a transducer: every world it docks at after that starts to ring (docs/plan-g85-the-push.md).
+static func has_transducer(game) -> bool:
+	return met(game, "hollow")
+
+
+static func ringing(game) -> Array:
+	return game.moons.get("rung", [])
+
+
+static func _ring(game) -> void:
+	if not has_transducer(game) or not _docked(game) or not game.ending.is_empty() or game.port in ringing(game):
+		return
+	var rung: Array = ringing(game).duplicate()
+	rung.append(game.port)
+	game.moons["rung"] = rung
+	if game.port != game.data.moons.moons.hollow.place:      # that one was ringing already
+		game.events.append({"kind": "world_rung", "world": game.port, "n": rung.size()})
 
 
 # The trial being worked on: the first Moon in order that has not yet been satisfied. Only its evidence counts.

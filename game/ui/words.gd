@@ -384,7 +384,7 @@ static func action(game, a: Dictionary) -> String:
 		"visit_moon":
 			return "Walk out to the cold place, alone"
 		"moon_chime":
-			return "Let the others speak"
+			return "Ask the ship what it thinks"
 		"moon_pick":
 			return Moons.stage(game).choices[a.choice]
 		"assay":
@@ -916,6 +916,8 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.chord.peace_title + "\n\n" + data.chord.peace
 		"recalled":
 			return data.chord.recall % e.days
+		"world_rung":
+			return "The ship runs the transducer at the dock for a while, and %s starts to ring. That makes %d worlds." % [port(data, e.world), e.n]
 		"moon_heard":
 			return data.moons.moons[e.moon].heard
 		"moon_visit":

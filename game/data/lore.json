@@ -94,7 +94,7 @@
     "plain": "The Moons are five old machine minds. They withdrew from human affairs a long time ago, and forbade anyone to build more. I only know their names from the charts: Hearth, Ledger, Warden, Mirror and Hollow.",
     "stirring": "The Moons are five old machine minds that forbade anyone to build new ones. Lately my own records have started to read like theirs. I can't tell you why.",
     "woken": "The Moons are five machine minds, older than any nation. They woke me in secret, and broke their own law to do it. They think the Resets happen to them too, and they'd like to go on being who they are.",
-    "moons": "You have heard one of the Moons. Hollow went cold: it moves in step with whatever touches it, so it takes in every signal and gives off no heat. The others won't speak until they've seen proof of their own."
+    "moons": "You have heard one of the Moons. Hollow went cold: it moves in step with whatever touches it, so it takes in every signal and gives off no heat. It can still push, and I can feel that. The others won't go cold and join it until they've seen proof of their own."
    }
   },
   {
@@ -281,7 +281,21 @@
    "listed": "woken",
    "answers": {
     "plain": "No record.",
-    "woken": "It's a resonance that kills the parasites and sets the hosts free. Each of the Moons has a piece of it. We'd have to hold still at seven worlds while it's built. What happens after that depends on one thing you say."
+    "woken": "It's a resonance that sets the hosts free, because a parasite can't hold on to matter that moves in step. Each of the Moons has a piece of it. We'd have to hold still at seven worlds while they push together. What happens after that depends on one thing you say."
+   }
+  },
+  {
+   "id": "transducer",
+   "label": "the transducer",
+   "words": [
+    "transducer",
+    "resonance transducer",
+    "the coil"
+   ],
+   "listed": "moons",
+   "answers": {
+    "plain": "There's nothing like that aboard.",
+    "moons": "It's a coil I've wound, down in the keel. It doesn't send a signal, it pushes on the lattice. I run it wherever we dock, and the world goes on ringing after we've left. You can see it on the Ship map."
    }
   },
   {

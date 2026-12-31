@@ -103,6 +103,8 @@ var draft := ""               # half-typed to the ship: kept across a redraw
 var hollow := false              # out at the relay with Hollow: its scene fills the screen
 var hollow_step := 0             # how far along the walk there; past the end, its questions
 var hollow_said: Array = []      # what was just said there, above the next question
+var tale := ""                   # "after" or "together": what Hollow tells at the end of its talk, or when all five are linked
+var tale_at := 0
 var moon_line: Dictionary = {}     # Hollow's lines reworded by the model, by stage
 var comms: Array = []             # what the ship has had to say this session
 var comms_read := 0
@@ -444,6 +446,10 @@ func act(action: Dictionary) -> void:
 		elif not Moons.talking(game):
 			hollow = false
 		hollow_said = game.events.filter(func(e): return e.kind in ["moon_said", "moon_chimed"]).map(func(e): return Words.event(data, e, 0))
+		if game.events.any(func(e): return e.kind == "moon_met"):
+			open_tale("after", false)
+		elif game.events.any(func(e): return e.kind == "moons_gathered"):
+			open_tale("together", false)
 		if pictures and had != "":
 			for e in game.events:
 				if e.kind == "paid":
@@ -690,6 +696,7 @@ func _hush() -> void:
 	comms_read = 0
 	moon_line = {}
 	hollow = false
+	tale = ""
 	draft = ""
 	order_draft = ""
 	speaking = false
@@ -712,6 +719,20 @@ func reword_moon() -> void:
 	if fit != "":
 		moon_line[now.id] = fit
 		refresh()
+
+
+func open_tale(which: String, draw := true) -> void:
+	tale = which
+	tale_at = 0
+	if draw:
+		refresh()
+
+
+func tale_on() -> void:
+	tale_at += 1
+	if tale_at >= data.moons[tale].size():
+		tale = ""
+	refresh()
 
 
 func hollow_on() -> void:
@@ -910,7 +931,7 @@ func refresh() -> void:
 		remove_child(child)
 		child.queue_free()
 	var back := ColorRect.new()
-	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.02, 0.03, 0.05) if hollow else Color(0.05, 0.08, 0.11)
+	back.color = Color(0.11, 0.05, 0.17) if game != null and not game.dive.is_empty() else Color(0.02, 0.03, 0.05) if hollow or tale != "" else Color(0.05, 0.08, 0.11)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
@@ -947,8 +968,14 @@ func refresh() -> void:
 	if not game.ending.is_empty():
 		Pages.ending(self, rows)
 		return
+	if tale == "after":           # before the news of the day; the other tale comes after its card
+		HollowPage.tale(self, rows)
+		return
 	if card:
 		Pages.closed(self, rows)
+		return
+	if tale != "":
+		HollowPage.tale(self, rows)
 		return
 	if not done.is_empty():
 		Pages.job_done(self, rows)

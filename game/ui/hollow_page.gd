@@ -31,6 +31,29 @@ static func page(ui, box: Node) -> void:
 	P._button(box.get_child(box.get_child_count() - 1) if ui.hollow_step < walk.size() else P._row(box), "Walk back to the ship", ui.look_at.bind("hollow", false)).name = "HollowLeave"
 
 
+# What is told once the questions are over ("after"), or once all five Moons are together: one page at a time.
+static func tale(ui, box: Node) -> void:
+	var P = load("res://ui/pages.gd")
+	var pages: Array = ui.data.moons[ui.tale]
+	var now: Dictionary = pages[ui.tale_at]
+	var page := VBoxContainer.new()
+	page.name = "TalePage"
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_theme_constant_override("separation", 10)
+	box.add_child(page)
+	P._text(page, now.title, true)
+	if now.has("diagram"):
+		var view := PhysicsView.new()
+		view.name = "Drawing"
+		view.mode = now.diagram
+		page.add_child(view)
+	else:
+		P._picture(page, now.picture, 380)
+	for line in now.lines:
+		P._text(page, line)
+	P._button(P._row(box), now.go, ui.tale_on).name = "TaleOn"
+
+
 # A line of the scene, with the name of the one who was examined.
 static func told(game, line: String) -> String:
 	var id: String = game.passenger.get("id", "")
@@ -68,7 +91,7 @@ static func _question(ui, P, page: Node) -> void:
 		if a.type == "moon_pick":
 			P._chip(ui, page, now.choices[a.choice], a).alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if Moons.can_chime(game):
-		P._chip(ui, page, "Let the others speak", {"type": "moon_chime"}).alignment = HORIZONTAL_ALIGNMENT_LEFT
+		P._chip(ui, page, "Ask the ship what it thinks", {"type": "moon_chime"}).alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var line := LineEdit.new()
 	line.name = "AnswerHollow"
 	line.placeholder_text = "Or answer in your own words"

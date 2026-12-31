@@ -1650,7 +1650,9 @@ static func _deck(ui, page: Node) -> void:
 	deck.name = "Deck"
 	deck.build(ui)
 	page.add_child(deck)
-	if ui.part_pick != "":
+	if ui.part_pick == "transducer" and Moons.has_transducer(ui.game):
+		_transducer_told(ui, page)
+	elif ui.part_pick != "" and ui.part_pick != "transducer":
 		_part_told(ui, page)
 	else:
 		_room_told(ui, page)
@@ -1717,6 +1719,35 @@ static func _parts(ui, page: Node) -> void:
 			label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			card.add_child(label)
 			label.size = Vector2(214, 18)          # again: the first time it was measured in the larger letters
+
+
+# The transducer, the worlds it has set ringing, and the web they make once the five Moons are together.
+static func _transducer_told(ui, page: Node) -> void:
+	var game = ui.game
+	var rung: Array = Moons.ringing(game)
+	var joined: Array = Chord.released(game)
+	_text(page, "The atomic resonance transducer", true)
+	var pair := HBoxContainer.new()
+	pair.name = "TransducerPictures"
+	pair.add_theme_constant_override("separation", 10)
+	page.add_child(pair)
+	_picture(pair, "events/transducer", 260)
+	if Chord.begun(game):
+		_picture(pair, "events/moons-web", 260)
+	_text(page, "The ship wound this coil itself, down in the keel. It doesn't send a signal. It pushes on the lattice, and wherever you dock, the world goes on ringing after you've left.")
+	_text(page, "Worlds ringing: %d of %d." % [rung.size(), ui.data.ports.size()], true).name = "Ringing"
+	var systems := {}
+	for p in rung:
+		var where: String = ui.data.systems[ui.data.system_of(p)].name
+		systems[where] = systems.get(where, []) + [Words.port(ui.data, p) + (" (in the web)" if p in joined or Chord.freed(game) else "")]
+	for where in systems:
+		_text(page, "%s: %s" % [where, ", ".join(systems[where])])
+	_text(page, "The wave has gone. Every world is in the web." if Chord.freed(game) else "The five Moons are pushing together. %d of 7 worlds have joined them in the web, where the lattice is strongest. The rest will follow with the wave." % joined.size() if Chord.begun(game)
+		else "Moons that have gone cold and can hear each other: %d of 5. When all five can, they'll push together, and join the ringing worlds into a web." % game.moons.met.size())
+	var row := _row(page)
+	_button(row, "What Hollow told you", ui.open_tale.bind("after")).name = "TaleAfter"
+	if Chord.begun(game):
+		_button(row, "The note the lattice keeps", ui.open_tale.bind("together")).name = "TaleTogether"
 
 
 # The part picked: what it does, or what could be bought in its place and where.
@@ -2862,7 +2893,7 @@ static func _moons(ui, page: Node) -> void:
 	if Moons.met(game, "hollow"):
 		_text(page, "The Moons", true)
 		for id in game.data.moons.order:
-			var state := "listening"
+			var state := "cold, and in touch with the others"
 			if not id in game.moons.met:
 				state = "waiting its turn" if id != Moons.active(game) else "%s, %d of %d" % [Moons.current(game, id).what, Moons.progress(game, id), Moons.current(game, id).need] if not Moons.complete(game, id) else "ready: take what it asked for to %s" % Words.port(game.data, game.data.moons.moons[id].place)
 			_text(page, "%s (%s): %s" % [game.data.moons.moons[id].name, game.data.moons.moons[id].domain.to_lower(), state])
