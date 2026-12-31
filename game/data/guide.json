@@ -117,7 +117,7 @@
    "id": "console",
    "title": "The ship's console and typed orders",
    "paragraphs": [
-    "On the Console tab, you can talk to the ship. Ask it where you are, the time, the heat, what's in the hold, how much money you have, your job, what's broken, or what's in the crew's records. You can ask about the nations and places you've come across. You can also ask how to do things (\"how do I make money?\"). Nothing you say there changes the game.",
+    "On the Console tab, you can talk to the ship. Ask it where you are, the time, the heat, what's in the hold, how much money you have, your job, what's broken, or what's in the crew's records. You can ask about the nations and places you've come across. Hold the cursor over the red light marked Ship Console to see what else it can tell you. You can also ask how to do things (\"how do I make money?\"). Nothing you say there changes the game.",
     "In the box at the bottom of the screen, you can type orders: \"set course for Rafe\", \"buy water\", \"ask Teller where they were on watch 4 on day 2\", \"search the locker\". Typing only brings up the button. Nothing happens until you press it, or press Enter. It doesn't matter if you get a letter or two wrong in a name.",
     "You don't need to install anything else. If you have the free program Ollama and its small model, the ship can also chat with you, and it understands orders that are worded more loosely. (PLAYING.txt, beside the game, tells you how to set it up.) Without it, the ship answers from its own notes, and looks for the key words in your orders. If it can't make sense of an order, use the buttons."
    ],

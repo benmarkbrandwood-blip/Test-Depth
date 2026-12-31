@@ -184,7 +184,15 @@ func screens() -> void:
 	ui.look_at("tab", "Signals")
 	check(ui.find_child("Radar", true, false) != null and _on_screen(ui, "SIGNALS ROOM"), "and it has the scanner's scope")
 	ui.look_at("tab", "Console")
-	check(not _on_screen(ui, "Demons") and not _on_screen(ui, "parasites") and not _on_screen(ui, "Resets") and _on_screen(ui, "You can ask me about"), "the console's hint leaves out the Demons, parasites and Resets")
+	var hint: Control = ui.find_child("ConsoleHint", true, false)
+	check(hint != null and _on_screen(hint, "Ship Console") and hint.find_child("Lamp", true, false) != null and not _on_screen(ui, "You can ask me about"), "what can be asked is kept behind a light")
+	hint.mouse_entered.emit()
+	await process_frame
+	await process_frame
+	check(_on_screen(hint, "You can ask me about") and not _on_screen(ui, "Demons") and not _on_screen(ui, "parasites") and not _on_screen(ui, "Resets"), "the cursor on it shows the hint, which leaves out the Demons, parasites and Resets")
+	check(hint.get_viewport_rect().encloses(hint.get_node("Words").get_global_rect()), "all of it on the screen: %s" % hint.get_node("Words").get_global_rect())
+	hint.mouse_exited.emit()
+	check(not _on_screen(ui, "You can ask me about"), "and it goes when the cursor leaves")
 	ui.look_at("tab", "Signals")
 	scan(ui)
 	var scan_chip: Button = find_chip({"type": "scan"})

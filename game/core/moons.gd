@@ -205,7 +205,10 @@ static func note(game) -> void:
 				game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": current(game, id).need, "what": current(game, id).what, "done": 1 if complete(game, id) else 0})
 				return
 			continue
-		if complete(game, id) or not _counts(game, current(game, id), e):
+		if complete(game, id):
+			continue
+		if not _counts(game, current(game, id), e):
+			_put_by(game, id, e)
 			continue
 		var before := stage_of(game, id)
 		var now := current(game, id)          # the stage this counts for: when it is the last of it, that is what is told
@@ -216,7 +219,28 @@ static func note(game) -> void:
 		game.moons["day"] = game.day()          # the last day anything moved: only comms.gd reads it
 		game.events.append({"kind": "moon_proof", "moon": id, "n": n, "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
 		if stage_of(game, id) != before and not complete(game, id):
-			game.events.append({"kind": "moon_stage", "moon": id, "stage": stage_of(game, id)})
+			var at := stage_of(game, id)
+			var had := early(game, id)
+			proofs[id] += had          # what was caught before its turn counts now
+			game.events.append({"kind": "moon_stage", "moon": id, "stage": at, "early": had})
+			if complete(game, id):
+				game.events.append({"kind": "moon_proof", "moon": id, "n": had, "need": had, "what": game.data.moons.trials[id].stages[at].what, "done": 1})
+
+
+# Evidence for the second stage that turned up during the first, where the trial allows it (moons.json "early": Mirror's drone reports).
+static func early(game, id: String) -> int:
+	return game.moons.get("early", {}).get(id, 0)
+
+
+static func _put_by(game, id: String, e: Dictionary) -> void:
+	var stages: Array = game.data.moons.trials[id].stages
+	if stage_of(game, id) > 0 or stages.size() < 2 or not stages[1].has("early") or early(game, id) >= stages[1].need or not _counts(game, stages[1], e):
+		return
+	var kept: Dictionary = game.moons.get("early", {})
+	kept[id] = early(game, id) + 1
+	game.moons["early"] = kept
+	game.moons["day"] = game.day()
+	game.events.append({"kind": "moon_early", "moon": id, "n": kept[id]})
 
 
 # A stage's evidence is its own kind of event, or any of its `also` kinds (a way that asks no fighting: a cipher read or a trail walked).

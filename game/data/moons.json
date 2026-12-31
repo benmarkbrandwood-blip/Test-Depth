@@ -350,6 +350,11 @@
      "pressure": "hunters",
      "what": "drone reports caught",
      "ask": "Now catch the reports from three messenger drones, and lay them side by side. You can do it on a job to intercept a drone. A message you decode on a cipher job counts too, and there's work like that in Choir's Vigil itself. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three.",
+     "early": {
+      "kept": "For Mirror: drone reports put by for later, %d of %d. They'll count once you've reported on the ship you followed.",
+      "some": "You've already caught %d on the way, and they count. That leaves %d.",
+      "all": "Mirror wants the reports from three messenger drones as well, laid side by side. You've already caught them on the way, so there's nothing more to find."
+     },
      "also": [
       {
        "kind": "deck_end",

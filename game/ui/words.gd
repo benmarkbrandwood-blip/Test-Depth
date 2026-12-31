@@ -906,7 +906,14 @@ static func _plain(data, e: Dictionary) -> String:
 		"hollow_told":
 			return data.comms.report.said + "\n\n" + "\n\n".join(PackedStringArray(data.comms.report.lines))
 		"moon_stage":
-			return data.moons.trials[e.moon].stages[e.stage].ask
+			var next: Dictionary = data.moons.trials[e.moon].stages[e.stage]
+			var had: int = e.get("early", 0)
+			if had == 0:
+				return next.ask
+			return next.early.all if had >= next.need else next.ask + "\n\n" + next.early.some % [had, next.need - had]
+		"moon_early":
+			var later: Dictionary = data.moons.trials[e.moon].stages[1]
+			return later.early.kept % [e.n, later.need]
 		"moon_hand":
 			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
 		"moons_gathered":

@@ -38,7 +38,7 @@ static func plot_items(game, data) -> Array:
 			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
 		else:
 			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": "", "moon": 1})
+			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + put_by(game, data) if put_by(game, data) != "" else "") + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": "", "moon": 1})
 	if Moons.met(game, "hollow") and not game.moons.has("told") and not Chord.freed(game):
 		items.append({"title": "A report for Brandt", "text": "Brandt doesn't know yet what you found at Scree. You can send a few lines by message drone, from the Dock page, wherever you're docked.", "port": ""})
 	var world: String = Chord.next(game)
@@ -57,7 +57,10 @@ static func work_here(game, data) -> String:
 	var said := ""
 	var hand: Array = Jobs.held(game).filter(func(j): return Moons.wants_job(game, j.id))
 	var offers: Array = Jobs.candidates(game).filter(func(o): return Moons.wants_job(game, o.id)) if game.voyage.is_empty() and game.at == "" else []
-	if "trace_paid" in kinds and not game.trace.is_empty():
+	if "trace_paid" in kinds and not game.trace.is_empty() and game.trace.heard == 1:
+		var t: Dictionary = Tracking.entry(game, game.trace.id)
+		said = "We've got what %s asked for, Captain: we know where the %s goes, and what it says. It only counts once we've reported it. %s Or we can send it to Command, from any dock." % [moon, t.ship, "Your client's in the bar here." if t.from == game.port else "Your client's in the bar at %s." % Words.port(data, t.from)]
+	elif "trace_paid" in kinds and not game.trace.is_empty():
 		said = "Following the %s will do for %s, Captain. It'll count once we've reported what we heard." % [Tracking.entry(game, game.trace.id).ship, moon]
 	elif not hand.is_empty():
 		said = "The job we've got in hand will do for %s, Captain: %s." % [moon, Words.job_name(game, hand[0].id)]
@@ -68,6 +71,15 @@ static func work_here(game, data) -> String:
 	elif not offers.is_empty():
 		said = "There's a job here that would do for %s, Captain: %s, to %s." % [moon, Words.job_name(game, offers[0].id), Words.port(data, offers[0].to_port)]
 	return "" if said == "" else "%s: \"%s\"" % [Words.person(data, who) if who != "" else "The Navigator", said]
+
+
+# What was caught before its turn, and is kept for the next part of the trial, or "".
+static func put_by(game, data) -> String:
+	var id: String = Moons.active(game)
+	var n: int = Moons.early(game, id)
+	if n == 0 or Moons.stage_of(game, id) > 0:
+		return ""
+	return Words.event(data, {"kind": "moon_early", "moon": id, "n": n}, 0)
 
 
 # The nearest places that offer the kind of work a Moon is asking for, or "".

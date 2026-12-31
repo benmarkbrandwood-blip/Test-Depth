@@ -4322,14 +4322,14 @@ func test_trial_ways() -> void:
 	check(Moons.active(game) == "mirror", "Mirror's trial is the one being worked")
 	game.events = [{"kind": "deck_end", "won": false, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 0, "a lost trail, or a cipher out of turn, counts for nothing")
+	check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == 1, "a lost trail counts for nothing, and a cipher read early is put by")
 	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1, "a trail walked to its end is a courier followed")
+	check(Moons.proof(game, "mirror") == 2 and Moons.stage_of(game, "mirror") == 1, "a trail walked to its end is a courier followed, and the early cipher counts")
 	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 2, "now only a cipher counts")
-	for n in 2:
+	check(Moons.proof(game, "mirror") == 3 and not Moons.complete(game, "mirror"), "now only a cipher counts")
+	for n in 1:
 		game.events = [{"kind": "deck_end", "won": true, "job": "j214", "type": "decrypt"}]
 		Moons.note(game)
 	check(Moons.complete(game, "mirror"), "three messages read finish Mirror's trial without a fight")
@@ -5087,7 +5087,9 @@ func test_moons() -> void:
 	check(Moons.active(game) == "mirror" and Moons.current(game, "mirror").kind == "trace_paid" and not Moons.pressure(game, "hunters"), "Mirror first: follow a courier, and no hunters yet")
 	game.events = [{"kind": "captured"}, {"kind": "boarded"}, {"kind": "took", "item": relic, "lost": false}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 0, "nothing counts out of its turn")
+	check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_early" and e.n == 1), "nothing counts out of its turn, but a drone report is put by")
+	check(load("res://ui/plot.gd").put_by(game, data).contains("1 of 3") and Save.from_text(Save.to_text(game), data).game.moons == game.moons, "which is said, and saved")
+	game.moons.erase("early")
 	game.events = [{"kind": "trace_paid"}]
 	Moons.note(game)
 	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_proof" and e.n == 1 and e.need == 1) and game.events.any(func(e): return e.kind == "moon_stage"), "the courier followed, the next stage opens")
@@ -7644,7 +7646,32 @@ func test_right_work() -> void:
 	check(Plot.work_here(game, data).contains("Evensong") and Plot.work_here(game, data).contains("Mirror") and Plot.work_here(game, data).contains("bar"), "the crew name the ship, and say it's in the bar: %s" % Plot.work_here(game, data))
 	check(not Moons.wants_job(game, "j186") and not Moons.wants_job(game, "j258") and Moons.wants_job(game, "j216"), "food for Verger won't do, nor a cipher yet; a shadowing job will")
 	check(game.apply({"type": "take_trace", "trace": "choir"}) == "" and Plot.work_here(game, data).contains("Following the Evensong"), "taken: they say it's the right one")
+	game.trace.heard = 1
+	check(Plot.work_here(game, data).contains("in the bar here") and Plot.work_here(game, data).contains("Command"), "heard: they say who to report to, and where")
+	game.port = "verger"
+	check(Plot.work_here(game, data).contains("in the bar at %s" % load("res://ui/words.gd").port(data, "antiphon")), "from another world too")
+	game.port = "antiphon"
 	game.trace = {}
+	var W = load("res://ui/words.gd")
+	for caught in [2, 5]:      # drones caught before the courier is reported count when it is
+		game.moons.erase("proof")
+		game.moons.erase("early")
+		game.events = []
+		for i in caught:
+			game.events.append({"kind": "captured"})
+		Moons.note(game)
+		check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == mini(caught, 3), "%d caught early are put by, three at most" % caught)
+		game.events = [{"kind": "trace_paid"}]
+		Moons.note(game)
+		var opened: Array = game.events.filter(func(e): return e.kind == "moon_stage")
+		check(Moons.proof(game, "mirror") == 1 + mini(caught, 3) and Moons.complete(game, "mirror") == (caught > 2) and opened.size() == 1, "and count once it's reported")
+		check(W.event(data, opened[0], 0).contains("That leaves 1" if caught == 2 else "nothing more to find") and Plot.put_by(game, data) == "", "and the Captain is told: %s" % W.event(data, opened[0], 0))
+		check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1) == (caught > 2), "finished only with all three")
+		if caught == 2:
+			game.events = [{"kind": "captured"}]
+			Moons.note(game)
+			check(Moons.complete(game, "mirror"), "the last one finishes it")
+	game.moons.erase("early")
 	game.moons["proof"] = {"mirror": 1}
 	check(Moons.wants_job(game, "j258") and not Moons.wants_job(game, "j216"), "then the ciphers count")
 	data.rules.job_board.on = 1

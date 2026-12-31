@@ -7,6 +7,7 @@ const Yards = preload("res://core/yards.gd")
 const Plot = preload("plot.gd")
 const Clips = preload("clips.gd")
 const Crt = preload("crt_console.gd")
+const HintLight = preload("hint_light.gd")
 const JobHints = preload("job_hints.gd")
 const Orders = preload("res://core/orders.gd")
 const Places = preload("res://core/places.gd")
@@ -1568,7 +1569,7 @@ static func _console(ui, page: Node) -> void:
 		_console_line(box, crt, "The ship says: " + Comms.say(game, 1), true)
 	for line in ui.comms.slice(-6):
 		_console_line(box, crt, "Logged: " + line)
-	_console_line(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more. Ask \"who do we know?\" for the people we've met or heard of, then ask about any of them by name. Ask \"what should we do next?\" for what Command wants, or \"explain the job\" for the work in hand.")
+	_console_hint(box, crt, "You can ask me about the nations, places and people we've come across, and what we've found: " + ", ".join(ShipVoice.lore_subjects(game)) + ", and more. Ask \"who do we know?\" for the people we've met or heard of, then ask about any of them by name. Ask \"what should we do next?\" for what Command wants, or \"explain the job\" for the work in hand.")
 	var line := LineEdit.new()
 	line.name = "Speak"
 	line.placeholder_text = "Speak to the ship"
@@ -1595,6 +1596,19 @@ static func _console(ui, page: Node) -> void:
 		if crt and i == 0 and DisplayServer.get_name() != "headless" and ui.console_typed != entry.ship:
 			ui.console_typed = entry.ship
 			Crt.type_out(reply)
+
+
+# What can be asked, kept behind a light: the words show while the cursor is on it.
+static func _console_hint(box: Node, crt: bool, words: String) -> void:
+	var light := HintLight.new()
+	light.name = "ConsoleHint"
+	var title := Label.new()
+	title.text = "Ship Console"
+	if crt:
+		Crt.style(title)
+		light.dressing = Crt.style
+	light.setup(title, words)
+	box.add_child(light)
 
 
 # One line of the console: plain page text, or green on the old screen.
@@ -2850,6 +2864,17 @@ static func _trace_in_hand(ui, page: Node) -> void:
 		_text(page, "You know what the %s has been saying. Your client at %s will pay you %d cr for it. Command would pay you %d cr, from anywhere, and that would go badly for the ship's owners." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
 
 
+# What was heard can be reported from the Dock and Jobs pages too, not only in the bar.
+static func _trace_reports(ui, page: Node) -> void:
+	var ways: Array = ui.game.legal_actions().filter(func(a): return a.type in ["report_trace", "send_command"])
+	if ways.is_empty():
+		return
+	var row := _row(page)
+	row.name = "TraceReports"
+	for a in ways:
+		_chip(ui, row, Words.action(ui.game, a), a)
+
+
 static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
 	var button := _button(row, words, ui.show_place.bind(port))
 	button.name = "OnMap" + port
@@ -2930,6 +2955,10 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, Moons.current(game, on).ask)
 			if Plot.work_here(game, game.data) != "":
 				_text(page, Plot.work_here(game, game.data), true).name = "MoonWorkHere"
+				if "trace_paid" in Moons.wants(game):
+					_trace_reports(ui, page)
+			if Plot.put_by(game, game.data) != "":
+				_text(page, Plot.put_by(game, game.data), true).name = "MoonPutBy"
 			if Plot.work_places(game, game.data) != "":
 				_text(page, Plot.work_places(game, game.data)).name = "MoonWork"
 			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
@@ -3102,6 +3131,7 @@ static func _bar_work(ui, page: Node) -> void:
 		_prisoner_in_hand(ui, page)
 	if not game.trace.is_empty():
 		_trace_in_hand(ui, page)
+		_trace_reports(ui, page)
 	var places := _row(page)
 	for m in MapView.wanted(game).filter(func(m): return m.colour == MapView.WORK):
 		_on_map(ui, places, m.port, "Show %s on map" % Words.port(ui.data, m.port))

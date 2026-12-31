@@ -10,6 +10,9 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 Save format 38. In the source only.
 - On a silent run, a short scan may hear the hunter coming, and the ship then starts further from it. Now and then the hunter hears the scan instead (G87, `docs/plan-g87-hear-it-coming.md`).
 - Work that a Moon's trial asks for is always on show where it's offered, is marked, and one of the crew names it (G88, `docs/plan-g88-the-right-work.md`, spoilers). In 0.1.9 a bar could be holding it back for a few days.
+- What was heard from a ship you followed can be reported from the Jobs page as well as the bar, and from the Dock page when a trial is waiting for it; the crew say who to tell and where.
+- Drone reports caught, and ciphers read, before the courier has been reported are put by, and count toward the three when it is.
+- On the ship's console, the list of what can be asked is behind a slowly pulsing red light, "Ship Console": hold the cursor over it.
 
 ### 0.1.9 (2026-12-31), tag `v0.1.9`
 Save format 38, as in 0.1.4 to 0.1.8: older saves load. A save played on in 0.1.9 should not be opened in an older version, which knows nothing of the new jobs. Packs: Linux, Windows, macOS (unsigned).
