@@ -882,9 +882,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"sighting":
 			return "%s\n\nYou add it to Brandt's file." % data.dossier.facts[e.leader][e.way]
 		"choir_said":
-			return data.choir.talk[e.stage].replies[e.choice]
+			return data.choir.talk[e.stage]["replies_met" if e.get("met", 0) == 1 else "replies"][e.choice]
 		"choir_closed":
-			return data.choir.close
+			return data.choir["close_met" if e.get("met", 0) == 1 else "close"]
 		"courier_taken":
 			return data.choir.taken
 		"relics_seized":

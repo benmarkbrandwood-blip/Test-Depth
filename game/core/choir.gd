@@ -72,7 +72,8 @@ static func say(game, choice: Variant) -> String:
 		return "there is nobody to answer"
 	var at: int = game.moons.choir_talk
 	game.moons["choir_talk"] = at + 1
-	game.events.append({"kind": "choir_said", "stage": at, "choice": choice})
+	var met: bool = "hollow" in game.moons.get("met", [])      # the errand and the cold place may be done in either order
+	game.events.append({"kind": "choir_said", "stage": at, "choice": choice, "met": 1 if met else 0})
 	if at + 1 >= game.data.choir.talk.size():
-		game.events.append({"kind": "choir_closed"})
+		game.events.append({"kind": "choir_closed", "met": 1 if met else 0})
 	return ""

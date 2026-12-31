@@ -2901,6 +2901,7 @@ static func _moons(ui, page: Node) -> void:
 		if on != "" and not Moons.complete(game, on):
 			_picture(page, "events/trial-" + on, 200)
 			_text(page, Moons.current(game, on).ask)
+			_text(page, "When you have it, take it to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
 			_picture(page, "mood/moon-" + ready, 220)

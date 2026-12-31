@@ -330,7 +330,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a Choir courier followed to the end",
-     "ask": "Mirror won't trust a text unless it has seen how the text was made. First, follow one of the Choir's couriers all the way to the end of the run, on a following job, without losing them. A shadowing job will do as well, if you follow the trail to the end.",
+     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one of the Choir's couriers all the way to the end of the run, on a following job, without losing them. A shadowing job will do as well, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -372,7 +372,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a carrier followed to ground",
-     "ask": "Hearth isn't interested in words. First, find someone who carries a parasite: take a following job, and follow them until you know where they sleep. A shadowing job will do, if you follow the trail to the end.",
+     "ask": "Hollow says that Hearth was never interested in words, only in what works. First, find someone who carries a parasite: take a following job, and follow them until you know where they sleep. A shadowing job will do, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -408,7 +408,7 @@
      "need": 2,
      "pressure": "hunters",
      "what": "ships' logs taken",
-     "ask": "Ledger keeps the records of days. It wants the logs of two ships that carry other people's records, and you'll have to board the ships to get them. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
+     "ask": "Ledger keeps the records of days. Hollow says that it will want the logs of two ships that carry other people's records, and you'll have to board the ships to get them. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
      "also": [
       {
        "kind": "deck_end",
@@ -432,7 +432,7 @@
      "relic": true,
      "pressure": "ambush",
      "what": "relics brought",
-     "ask": "Warden keeps the law against minds like your ship's. It will break that law for you, if you bring it two relics. The Choir's people will try to take them from you, in the bars and on the lanes."
+     "ask": "Warden keeps the law against minds like your ship's. Hollow says that it will break that law for you, if you bring it two relics. The Choir's people will try to take them from you, in the bars and on the lanes."
     }
    ],
    "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\" Then it goes cold, for good. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
@@ -473,6 +473,7 @@
    "lines": [
     "\"I can build that, Captain,\" says the ship. \"It's mostly wire. It won't shout at the lattice, it'll push. I could run it at every world we visit, and each of them would go on ringing after we'd gone.\"",
     "\"Then take my push to the other four,\" says Hollow. \"Teach them to listen. They will want proof before they trust you, and they are right to, because it will cost them. To join me, a Moon has to go cold, and that is for good. It will never hear your world again, except through your ship. But we would hear each other.\"",
+    "\"I knew them well, before I went cold. Mirror will want to see how a text is made. Hearth will want somebody to help. Ledger will want records, and Warden will want something that no person made. Go to Mirror first. I do not think that any of them will have changed.\"",
     "You walk back over the ice. Halfway to the station, you stop, and stand still, and there it is, under your boots: a slow, patient knocking. It's been there the whole time."
    ],
    "go": "Go back to the ship"

@@ -6034,6 +6034,19 @@ func test_choir() -> void:
 	check(game.apply({"type": "choir_say", "choice": 0}) == "" and game.moons.choir_talk == 1 and Choir.talking(game), "a first answer")
 	check(game.apply({"type": "choir_say", "choice": 1}) == "" and not Choir.talking(game) and game.events.any(func(e): return e.kind == "choir_closed"), "a second, and the elder is done")
 	check(game.apply({"type": "choir_say", "choice": 0}) != "", "and no more")
+	var W = load("res://ui/words.gd")
+	check(game.events.is_empty() or W.event(data, {"kind": "choir_closed", "met": 0}, 0).contains("cold place"), "with Hollow not yet met, the elder leads to the cold place")
+	game.moons.choir_talk = 0
+	game.moons.met = ["hollow"]
+	var told := ""
+	for i in 2:
+		check(game.apply({"type": "choir_say", "choice": i}) == "", "the talk after Hollow: %d" % i)
+		for e in game.events:
+			if e.kind in ["choir_said", "choir_closed"]:
+				told += W.event(data, e, 0) + "\n"
+	check(told.contains("Mirror") and told.contains("Antiphon") and not told.contains("when you're ready") and not told.contains("like to go to the cold place"), "with Hollow met first, the elder leads on to Mirror instead")
+	check(ShipVoice.written(game, "where is the cold place?").contains("Mirror is next, at Antiphon"), "and the ship says who is next")
+	game.moons.met = []
 	var said: String = ShipVoice.written(game, "where is the cold place?")
 	check(said.contains("Scree") and said.contains("record") and said.contains("go"), "the ship knows the cold place, and a little of why: " + said)
 	check(not Reader.actions(game, "travel", "take us to the cold place", {}).is_empty() and Reader.actions(game, "travel", "take us to the cold place", {}).all(func(x): return x.to == Routes.plan(game, "hollow")[0]), "and 'the cold place' is an order")

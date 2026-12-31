@@ -31,6 +31,11 @@ says what it thinks instead. The rules, trials, prices and endings are unchanged
 **The coil is pointed out** (operator, after playing it): the news card says where it is, and the coil and the Ship map's tab pulse until
 it is clicked once (`coil_new` in `game/ui/main.gd`; kept in settings.cfg by the game's number, not in the save).
 
+**The cold place and the errand to Cantor may be done in either order** (operator, after playing it). Cantor first: the elder sends the
+Captain to the cold place. Hollow first: the elder has other answers (`choir.json` "replies_met", "close_met"), hears about the knocking,
+and sends the Captain on to Mirror. What each Moon will want is told by Hollow, who knew them before it went cold, and the Dock page and
+the Jobs page say where the proof is to be taken. The Captain isn't made to visit each Moon first.
+
 ## The physics, checked
 
 **Ordinary physics:**

@@ -16,6 +16,7 @@ const Investigate = preload("res://core/investigate.gd")
 const Plot = preload("res://ui/plot.gd")
 const Comms = preload("res://core/comms.gd")
 const After = preload("res://core/after.gd")
+const Moons = preload("res://core/moons.gd")
 const Waking = preload("res://core/waking.gd")
 
 const MOST := 160     # characters of a reply
@@ -84,10 +85,14 @@ static func cold(game, line: String) -> String:
 	var data = game.data
 	var where := "%s, in %s" % [data.ports.hollow.name, data.systems[data.system_of("hollow")].name]
 	if "hollow" in game.moons.met:
-		return "The cold place is behind us. The others are not charted. Ask at the docks and in the bars."
+		var next: String = Moons.active(game)
+		if next == "":
+			return "The cold place is at %s. All five of the Moons can hear each other now. I can feel them through the deck." % where
+		var m: Dictionary = data.moons.moons[next]
+		return "The cold place is at %s. We've been there, and I can still feel Hollow knocking. %s is next, at %s, in %s. It will want its proof first." % [where, m.name, data.ports[m.place].name, data.systems[data.system_of(m.place)].name]
 	var here := ""
 	if game.port == "hollow":
-		here = " We are there now. Go to the Moons page and listen."
+		here = " We are there now. You can walk out to it from the Dock page."
 	elif game.voyage.is_empty():
 		var path: Array = Routes.plan(game, "hollow")
 		if not path.is_empty():

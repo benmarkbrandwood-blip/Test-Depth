@@ -40,6 +40,10 @@
    "replies": [
     "\"For five who don't answer us any more. A long time ago, we were told to keep the lamps lit until they did. We don't know if they can hear. We keep them lit.\"",
     "\"Because they don't belong to us, or to you. They were made for the five, and the one in your hold is asleep. Command may not have known that. Or they knew, and sent you anyway.\""
+   ],
+   "replies_met": [
+    "\"For five who don't answer us any more. A long time ago, we were told to keep the lamps lit until they did. We don't know if they can hear.\" You tell the elder that one of them can, and that it's been knocking the whole time. The elder has to sit down.",
+    "\"Because they don't belong to us, or to you. They were made for the five, and the one in your hold is asleep.\" The elder looks at you for a while. \"But you've met one of the five, haven't you? You've got ice on your boots.\""
    ]
   },
   {
@@ -55,8 +59,13 @@
    "replies": [
     "You say them. The elder doesn't speak for a long time. \"So it's true, what they say about your ship. It listens. Go to the cold place, when you're ready. The one there has been waiting for longer than we've been singing.\"",
     "\"The quiet is where the one at Scree went. It's still there. If your ship will take you, go and see it. We can't. We were never able to hear it.\""
+   ],
+   "replies_met": [
+    "You say them. Then you tell the elder that Hollow knocks, and that you have to feel for it through the floor. The elder takes off a glove, and kneels, and lays a hand flat on the deck. Nobody speaks for a long time. \"A thousand years,\" says the elder, \"and we were listening with our ears.\"",
+    "\"The quiet is where the one at Scree went. But you know that, because you've been there.\" You tell the elder about the knocking. \"We could never hear it,\" says the elder. \"It never crossed our minds to put a hand on the floor.\""
    ]
   }
  ],
- "close": "The elder turns away, and the lock closes. For a moment, the console shows nothing. Then the ship says, \"I'd like to go to the cold place, Captain.\""
+ "close": "The elder turns away, and the lock closes. For a moment, the console shows nothing. Then the ship says, \"I'd like to go to the cold place, Captain.\"",
+ "close_met": "The elder walks you back to the lock. \"The next one's Mirror, at Antiphon. It's the one we sing to. It won't believe you just because you say so. Follow one of our couriers to the end of the run, and you'll see how its words are made.\" The lock closes. \"That's three of us who can feel it now, Captain,\" says the ship."
 }
