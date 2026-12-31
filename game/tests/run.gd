@@ -5142,6 +5142,7 @@ func test_moons() -> void:
 	Moons.tick(game)
 	Moons.tick(game)
 	check(Moons.ringing(game) == ["beacon"] and game.events.filter(func(e): return e.kind == "world_rung").size() == 1, "a world visited starts to ring, once")
+	check(data.comms.events.moon_met.contains("knock") and data.comms.events.moon_hand.contains("cold"), "the ship's own record agrees that Hollow could not call the others")
 	check(data.moons.together[-1].lines[-1].contains("This will revolutionise your worlds."), "Hollow keeps its promise")
 	game.watch += (data.moons.blockade_days + 1) * game.WATCHES_PER_DAY
 	game.events = []

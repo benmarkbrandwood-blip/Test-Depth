@@ -21,9 +21,9 @@
   "blockade_returned": "Signals Room: the pickets are back across the lanes into Halden Gate and Cairn.",
   "moon_heard": "Our guest talked about a cold place, at Scree, in Ashfall. I've marked it on the map.",
   "moon_visit": "There's something listening at Scree. It knows I'm awake.",
-  "moon_met": "Hollow has told the other four. They're listening now.",
+  "moon_met": "Hollow can't call the others, so I'll carry its knock to them. I've started winding the coil.",
   "moon_proof": "We have proof for one of the Moons. It's in the hold.",
-  "moon_hand": "One of the Moons has what it asked for.",
+  "moon_hand": "One of the Moons has what it asked for, and it's gone cold. I can feel it through the deck.",
   "moon_stage": "That's another step in a Moon's trial.",
   "courier_done": "The Choir have told us a name.",
   "relics_seized": "They took our relics at the lock.",
@@ -121,7 +121,5 @@
    "\"%d days. We won't ask again after this. That isn't true. We'll ask every time you dock.\""
   ],
   "choir_where": "\"Go to Scree, in Ashfall, and let your ship listen. We can't hear what's there. We think that you can.\""
- },
- "moon_met": "Hollow can't call the others, so I'll carry its knock to them. I've started winding the coil.",
- "moon_hand": "One of the Moons has what it asked for, and it's gone cold. I can feel it through the deck."
+ }
 }
