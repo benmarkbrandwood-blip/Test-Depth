@@ -1,6 +1,6 @@
 # itch.io page text (paste-ready)
 
-The main description for the game's page, with the updates under it. Written for 0.1.8. The full 0.1.8 post is `itch-0.1.8.md`.
+The main description for the game's page, with the updates under it. Written for 0.1.9. The full 0.1.9 post is `itch-0.1.9.md`.
 
 ---
 
@@ -44,6 +44,13 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 ---
 
 ## Updates
+
+### 0.1.9: the second half of the story, told properly
+- **Five new full-screen scenes** in the later chapters, with new pictures and films.
+- **The story makes sense in any order,** says how each job is done, and warns you before a choice that can end the game.
+- **A Get ready page before a fight:** choose who goes, and see how the sides stand.
+- **Save points** with your own notes, and three quick saves.
+- **Trouble aboard shows signs first,** so you can work out who's behind it.
 
 ### 0.1.8: new shipyards, and your ship cut open
 
