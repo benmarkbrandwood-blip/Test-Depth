@@ -303,7 +303,8 @@ static func lose(game) -> void:
 	if game.voyage.has("raider"):
 		Scanner.rob(game)
 	game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY
-	game.voyage.erase("surfaced")            # beaten and thrown off course: no going back under
+	game.voyage.erase("surfaced")
+	game.voyage["beaten"] = 1                # beaten and thrown off course: no going back under
 	var to: String = game.voyage.to
 	var places: Array = game.data.systems[game.data.system_of(to)].ports.filter(func(p): return p != to and p != game.port)
 	if not places.is_empty():

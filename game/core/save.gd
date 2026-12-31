@@ -13,7 +13,8 @@ const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent"
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
 
 
-static func to_text(game) -> String:
+# `about` is what the player said of a save point (ui/saves.gd): it is kept in the file and plays no part in the game.
+static func to_text(game, about := {}) -> String:
 	var state := {
 		"version": VERSION,
 		"seed": game.game_seed,
@@ -97,6 +98,8 @@ static func to_text(game) -> String:
 	}
 	if not game.told.lines.is_empty():      # an empty Log is not written, so a save from before there was one stays as it is
 		state["told"] = game.told
+	if not about.is_empty():
+		state["about"] = about
 	return JSON.stringify(state, "\t", true, true) + "\n"
 
 
@@ -344,12 +347,16 @@ static func from_text(text: String, data) -> Dictionary:
 
 
 # Writes to a temporary file first, so a crash cannot leave half a save.
-static func write(game, path: String) -> String:
+static func write(game, path: String, about := {}) -> String:
+	return put(to_text(game, about), path)
+
+
+static func put(text: String, path: String) -> String:
 	var temp := path + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
 		return "cannot write " + temp
-	file.store_string(to_text(game))
+	file.store_string(text)
 	var failed := file.get_error() != OK
 	file.close()
 	if failed or DirAccess.rename_absolute(temp, path) != OK:

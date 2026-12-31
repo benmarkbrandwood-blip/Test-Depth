@@ -69,9 +69,11 @@ static func fighter(data, id: String) -> String:
 
 # A hunter overhead on a silent run: one of the crew says what coming up would cost, before the Captain chooses.
 static func stay_under(game) -> String:
-	if game.voyage.get("dark", 0) != 1 or not Hunt.offered(game):
+	if not game.voyage.has("to") or not Hunt.offered(game):
 		return ""
 	var who: String = Jobs.navigator(game)
+	if game.voyage.get("dark", 0) != 1:       # an open trip: hiding from this hunter doesn't hide the ship when it docks
+		return "" if Jobs.dark_reason(game, game.voyage.to) == "" else "%s: \"We set out openly, Captain, so they'll see us arrive at %s, even if this one never finds us. Once it's gone, we can run silent the rest of the way.\"" % [person(game.data, who) if who != "" else "The Navigator", port(game.data, game.voyage.to)]
 	var place: String = port(game.data, game.voyage.to)
 	var why: String = "If we come up now, they'll see us arrive at %s." % place
 	match Jobs.dark_reason(game, game.voyage.to):
@@ -455,7 +457,7 @@ static func action(game, a: Dictionary) -> String:
 				return "Sell the %s (%d cr, but Haldmark will mind)" % [name, data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 			return "Take off the %s (%d cr back)" % [data.pods[a.pod].name.to_lower(), data.pods[a.pod].cost * data.rules.unfit_refund_percent / 100]
 		"go_under":
-			return "Go back under (%s, %d cr)" % [shifts(data.rules.go_under.watches), Jobs.go_under_cost(game)]
+			return ("Go back under (%s, %d cr)" if game.voyage.has("surfaced") else "Run silent the rest of the way (%s, %d cr)") % [shifts(data.rules.go_under.watches), Jobs.go_under_cost(game)]
 		"patch":
 			return "Patch the %s (%d cr)" % [data.faults[a.get("fault", "recycler")].name.to_lower(), data.faults[a.get("fault", "recycler")].patch.cost]
 		"repair":
@@ -1181,7 +1183,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"black_market":
 			return "Nobody saw you come in to %s. There's no inspection, and the black market will deal with you, just this once." % port(data, e.at)
 		"back_under":
-			return "You let the ship cool down, and then take it back under. Nobody will see you come in to %s, if you can stay hidden." % port(data, e.to)
+			return "You let the ship cool down, and then take it under. Nobody will see you come in to %s, if you can stay hidden." % port(data, e.to)
 		"crew_protest":
 			return "The crew don't like it. There's nothing to hide at %s, and running silent for no reason makes people curious. The hunters will notice." % port(data, e.to)
 		"hired_hunter":

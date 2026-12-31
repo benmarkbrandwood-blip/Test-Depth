@@ -846,7 +846,7 @@
     "quit",
     "exit"
    ],
-   "answer": "The game saves by itself, and keeps the last few. You can save it yourself, too, with the buttons at the bottom. If you lose the ship, load an earlier save."
+   "answer": "The game saves by itself, and keeps the last few. You can save it yourself, too. Press Save and load at the bottom to make a save point with a comment, or use a quick save. If you lose the ship, load an earlier save."
   },
   {
    "name": "settings",

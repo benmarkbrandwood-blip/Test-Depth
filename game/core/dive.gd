@@ -217,6 +217,8 @@ static func _finish(game, outcome: String) -> void:
 	game.dive = {}
 	var fight: bool = outcome == "found" and not intercept and game.voyage.has("to") and not game.voyage.has("station")     # a hunter on a leg: a duel
 	game.events.append({"kind": "dive_over", "outcome": outcome, "duel": fight})
+	if outcome != "found" and not intercept and game.voyage.has("to") and game.voyage.get("dark", 0) != 1:
+		game.voyage["surfaced"] = 1        # hidden from a hunter on an open trip: it's behind the ship now (Jobs.go_under)
 	match outcome:
 		"clean":
 			game.change_morale(1)

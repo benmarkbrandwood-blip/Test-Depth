@@ -26,6 +26,7 @@ const Model = preload("res://llm/model.gd")
 const Music = preload("music.gd")
 
 const Bar = preload("res://core/bar.gd")
+const Saves = preload("res://ui/saves.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
 const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "moon_visit", "luck"]
 const SLOTS := 3
@@ -74,6 +75,11 @@ var story := -1               # the picture story before the orders: the panel s
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
 var setup := false            # the settings page is up
+var saves := false            # the Save and load screen is up (saves.gd)
+var saves_said := ""          # its last note
+var saves_draft := ""         # half-typed comment for a new save point
+var saves_edit := ""          # the save point whose comment is being changed
+var saves_delete := ""        # the one about to be deleted, once more is pressed
 var guide := false            # the player guide is up
 var chosen: Dictionary = {}   # difficulty for the next new game (empty: Normal)
 var legal := ""               # which licence text the credits are showing
@@ -500,11 +506,44 @@ func save_path(slot: int) -> String:
 
 
 func save_slot(slot: int) -> void:
+	Saves.keep_last(save_path(slot))
 	var why: String = Save.write(game, save_path(slot))
-	var said := "Saved in slot %d." % slot if why == "" else why
+	var said := "Saved in quick save %d." % slot if why == "" else why
 	message = said + "\n\n" + message.trim_prefix(saved_note)      # what was there to read stays, with one note of the save above it
 	saved_note = said + "\n\n"
 	refresh()
+
+
+# Not under a hunter, and not in the middle of a scene.
+func can_save() -> bool:
+	return game != null and game.ending.is_empty() and game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty() and game.deciding.is_empty()
+
+
+func add_point() -> void:
+	if not can_save():
+		return
+	var why: String = Saves.add(self, saves_draft)
+	saves_said = "Saved." if why == "" else why
+	if why == "":
+		saves_draft = ""
+	refresh()
+
+
+func open_saves() -> void:
+	saves_said = ""
+	saves_edit = ""
+	saves_delete = ""
+	look_at("saves", true)
+
+
+func load_path(path: String, label: String) -> void:
+	_load_file(path, label)
+	if saves and message == label + " loaded.":
+		saves = false
+		refresh()
+	elif saves:
+		saves_said = message
+		refresh()
 
 
 func auto_path(n: int) -> String:
@@ -535,7 +574,7 @@ func load_auto(n: int) -> void:
 
 
 func load_slot(slot: int) -> void:
-	_load_file(save_path(slot), "Slot %d" % slot)
+	_load_file(save_path(slot), "Quick save %d" % slot)
 
 
 func _load_file(path: String, label: String) -> void:
@@ -811,6 +850,8 @@ func refresh() -> void:
 	sound.follow(self)
 	var set_was := find_child("SettingsPage", true, false) as ScrollContainer
 	var set_place: int = set_was.scroll_vertical if set_was != null else 0
+	var saves_was := find_child("SavesPage", true, false) as ScrollContainer
+	var saves_place: int = saves_was.scroll_vertical if saves_was != null else 0
 	var pad := find_child("Notes", true, false) as TextEdit     # an answer may redraw mid-sentence
 	var caret := Vector2i(-1, -1)
 	if pad != null and pad.has_focus():
@@ -834,6 +875,10 @@ func refresh() -> void:
 	margin.add_child(rows)
 	if credits:
 		Pages.credits(self, rows)
+		return
+	if saves:
+		Saves.page(self, rows)
+		_scroll_to(find_child("SavesPage", true, false), saves_place)
 		return
 	if setup:
 		Pages.settings(self, rows)

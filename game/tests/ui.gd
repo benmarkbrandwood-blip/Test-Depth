@@ -261,6 +261,8 @@ func screens() -> void:
 		plans.append(said)
 	check(spies.size() > 2 and plans.all(func(p): return p == plans[0]), "the plan gives nothing away")
 	crew_clues()
+	silent_first()
+	await save_points()
 	await ship_parts()
 
 	ui.start(6)                                      # notes: kept by game number, outside the game
@@ -1051,6 +1053,94 @@ func _as_saved(ui, text: String) -> bool:
 	var last: Dictionary = ui.game.history[-1]
 	var same = Save.from_text(text, ui.data).game
 	return last.type == "again" and same.apply(last.duplicate()) == "" and Save.to_text(same) == Save.to_text(ui.game)
+
+
+# The Save and load screen: save points with a comment, the quick saves with what they were before, and the ship's own.
+func save_points() -> void:
+	var Saves = load("res://ui/saves.gd")
+	for path in Saves.points(ui):
+		DirAccess.remove_absolute(path)
+	for slot in 3:
+		DirAccess.remove_absolute(ui.save_path(slot + 1))
+		DirAccess.remove_absolute(Saves.before(ui.save_path(slot + 1)))
+	ui.start(6)
+	ui.find_child("Saves", true, false).pressed.emit()
+	await process_frame
+	check(ui.find_child("SavesPage", true, false) != null and _on_screen(ui, "You haven't made any yet"), "the screen opens from the bottom row")
+	var line: LineEdit = ui.find_child("SaveComment", true, false)
+	line.text = "Before Tollhouse"
+	line.text_changed.emit(line.text)
+	var before: String = Save.to_text(ui.game)
+	ui.find_child("AddPoint", true, false).pressed.emit()
+	ui.add_point()
+	await process_frame
+	var all: Array = Saves.points(ui)
+	check(all.size() == 2 and _on_screen(ui, "Before Tollhouse"), "two save points, neither over the other, and the comment is shown")
+	var mine: String = all.filter(func(p): return Saves.about(ui, p).comment != "")[0]
+	var year: String = str(Time.get_datetime_dict_from_system().year)
+	check(_on_screen(ui, year) and _on_screen(ui, Words.watch(ui.game.watch).capitalize()) and _on_screen(ui, "cr."), "with the date and time, the day and watch, and the money")
+	check(Save.to_text(ui.game) == before and Save.to_text(Save.read(mine, ui.data).game) == before, "the comment plays no part in the game")
+	ui.look_at("saves_edit", mine)
+	ui.find_child("EditComment", true, false).text = "The night \"raid\""
+	ui.find_child("KeepComment", true, false).pressed.emit()
+	await process_frame
+	check(Saves.about(ui, mine).comment == "The night \"raid\"" and Save.to_text(Save.read(mine, ui.data).game) == before, "a comment can be changed, and the game in it is as it was")
+	ui.look_at("saves", false)
+	ui.save_slot(1)
+	ui.act({"type": "wait", "watches": 1})
+	ui.save_slot(1)
+	ui.open_saves()
+	check(ui.find_child("LoadBefore1", true, false) != null and ui.find_child("LoadQuick2", true, false).disabled, "a quick save saved over can still be loaded")
+	ui.find_child("LoadBefore1", true, false).pressed.emit()
+	await process_frame
+	check(not ui.saves and _as_saved(ui, before), "and it's the game from before")
+	ui.open_saves()
+	var later: Array = ui.find_children("*", "Button", true, false).filter(func(b): return b.get_meta("point", "") == mine)
+	later[0].pressed.emit()
+	await process_frame
+	check(not ui.saves and _as_saved(ui, before), "a save point loads")
+	ui.open_saves()
+	ui.look_at("saves_delete", mine)
+	check(FileAccess.file_exists(mine), "Delete asks first")
+	ui.find_child("DeleteYes", true, false).pressed.emit()
+	check(not FileAccess.file_exists(mine) and Saves.points(ui).size() == 1, "and then deletes that one only")
+	var bad: String = Saves.dir(ui).path_join("point-bad.json")
+	var file := FileAccess.open(bad, FileAccess.WRITE)
+	file.store_string("nonsense")
+	file.close()
+	ui.refresh()
+	check(_on_screen(ui, "This save is damaged"), "a damaged file is said to be one")
+	DirAccess.remove_absolute(bad)
+	ui.game.deciding = {"job": "x"}
+	check(not ui.can_save(), "not in the middle of something")
+	ui.game = null
+	ui.refresh()
+	check(_on_screen(ui, "LOAD A GAME") and ui.find_child("AddPoint", true, false) == null, "from the first page it only loads")
+	ui.look_at("saves", false)
+	DirAccess.remove_absolute(ui.save_path(1))
+
+
+# With a reason to arrive unseen, the silent run is the first button, in dark red, and the open way is said to be open.
+func silent_first() -> void:
+	ui.start(6)
+	ui.game.voyage = {}
+	ui.game.dive_in = 0
+	ui.game.standing[ui.data.ports.greenreach.faction] = -2
+	ui.look_at("tab", "Map")
+	ui.look_at("port_pick", "greenreach")
+	var dark := find_chip({"type": "travel", "to": "greenreach", "dark": true})
+	var open := find_chip({"type": "travel", "to": "greenreach"})
+	check(dark != null and open != null and ui.find_child("Openly", true, false) != null, "both ways are offered, and the open one is called so")
+	if dark == null or open == null:
+		return
+	check(dark.get_parent().get_index() < open.get_parent().get_index(), "the silent run comes first")
+	check(dark.get_theme_stylebox("normal").bg_color.r > 0.25 and dark.get_theme_stylebox("normal").bg_color.g < 0.1 and not open.has_theme_stylebox_override("normal"), "and it's dark red")
+	check(chips(ui, []).filter(func(c): return c.get_meta("action").get("dark", false)).size() == 1, "offered once")
+	ui.act({"type": "travel", "to": "greenreach"})
+	for k in ["hunter", "raider", "patrol"]:
+		ui.game.voyage.erase(k)
+	ui.look_at("tab", "Dock")
+	check(ui.find_child("GoUnder", true, false) != null and _on_screen(ui, "they'll see you arrive at Greenreach"), "set out openly, there's still a way to go under")
 
 
 # The Crew page has a button only when there's something to do with it: a clue to look into, then a word to be had.
@@ -2446,7 +2536,7 @@ func _visible_text(node: Node, bad: Array) -> Array:
 
 
 func _save_buttons(node: Node, out: Array) -> void:
-	if node is Button and node.text.begins_with("Save "):
+	if node is Button and node.text.begins_with("Quick save "):
 		out.append(node)
 	for child in node.get_children():
 		_save_buttons(child, out)
@@ -2523,7 +2613,12 @@ func _run() -> void:
 	ui.start(5)
 
 	var used := {}
+	# UI_PART splits the run so parts can go side by side (tests/ui.sh): "g0" to "g5" play two of the twelve games each, "rest" is all the
+	# pages after them. Without it, everything runs in turn.
+	var part: String = OS.get_environment("UI_PART")
 	for seed_number in 12:
+		if part == "rest" or part.begins_with("g") and part != "g%d" % (seed_number % 6):
+			continue
 		ui.start(seed_number)
 		var pick = Rng.new()
 		pick.setup(seed_number)
@@ -2562,7 +2657,11 @@ func _run() -> void:
 					check(ui.find_child("Page", true, false).size.y > 300, name + ": the page is tall enough")
 					var page: Node = ui.find_child("Page", true, false).get_child(0)
 					check(page.get_child_count() > 0, "%s is never blank (game %d step %d)" % [name, seed_number, step])
-	check(used.size() >= 18, "kinds of action driven through chips: %s" % [used.keys()])
+	if part.begins_with("g"):
+		print("%d screen checks, %d failures (part %s)" % [checks, failures, part])
+		quit(1 if failures > 0 else 0)
+		return
+	check(part == "rest" or used.size() >= 18, "kinds of action driven through chips: %s" % [used.keys()])
 
 	for seed_number in [11, 12, 13]:              # the end of a case, through the chips
 		ui.start(seed_number)
@@ -2675,7 +2774,7 @@ func _run() -> void:
 	var shown: String = ui.message
 	ui.save_slot(1)
 	ui.save_slot(2)
-	check(ui.message == "Saved in slot 2.\n\n" + shown, "saving leaves what was there to read, with one note above it")
+	check(ui.message == "Saved in quick save 2.\n\n" + shown, "saving leaves what was there to read, with one note above it")
 	ui.save_slot(1)
 	ui.act({"type": "wait", "watches": 1})
 	ui.load_slot(1)

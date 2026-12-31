@@ -116,7 +116,9 @@ static func _button(box: Node, words: String, pressed: Callable, off := false) -
 static func _chip(ui, box: Node, words: String, action: Dictionary) -> Button:
 	var button := _button(box, words, ui.act.bind(action))
 	button.set_meta("action", action)
-	if action.get("type", "") in RISKY:
+	if action.get("dark", false) or action.get("type", "") == "go_under":
+		_tint(button, SILENT[0], SILENT[1])
+	elif action.get("type", "") in RISKY:
 		_tint(button, Color(0.40, 0.15, 0.12), Color(0.55, 0.2, 0.15))
 	elif action.get("type", "") in GAIN:
 		_tint(button, Color(0.13, 0.32, 0.20), Color(0.18, 0.45, 0.28))
@@ -125,6 +127,7 @@ static func _chip(ui, box: Node, words: String, action: Dictionary) -> Button:
 
 # Chips that cannot be taken back or put the ship at risk are red; chips that bring money in are green.
 const RISKY := ["accuse", "name_spy", "fight_go", "confront", "seize", "borrow", "rollover", "break_off", "board_hunter"]
+const SILENT := [Color(0.30, 0.03, 0.06), Color(0.46, 0.06, 0.10)]      # running silent: dark red, so it is never taken for the open way
 const GAIN := ["accept", "sell", "deliver", "claim", "sell_finds", "repay"]
 
 
@@ -205,15 +208,13 @@ static func start(ui, box: Node) -> void:
 		ui.tab = "Help"
 		ui.story = 0
 		ui.look_at("intro", true)).name = "New"
-	for slot in range(1, ui.SLOTS + 1):
-		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+	_button(row, "Continue", ui.load_auto.bind(1), not FileAccess.file_exists(ui.auto_path(1)))       # the newest of the ship's own saves
+	_button(row, "Load a game", ui.open_saves).name = "Saves"
 	_music(ui, row)
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
-	var auto := _row(box)         # the last five rests, kept by the game itself
-	for n in range(1, ui.AUTOSAVES + 1):
-		_button(auto, "Continue" if n == 1 else "Auto %d" % n, ui.load_auto.bind(n), not FileAccess.file_exists(ui.auto_path(n)))
+	var auto := _row(box)
 	_button(auto, "Test Save", ui.start_test_save).name = "TestSave"
 	_button(auto, ui.data.after.start.button, ui.look_at.bind("part_two", true)).name = "PartTwo"
 
@@ -647,8 +648,8 @@ static func bottom_bar(ui, box: Node) -> void:
 		var cost: String = " (%d cr wages)" % Money.wage(game) if game.voyage.is_empty() and (game.watch + rest) / game.WATCHES_PER_DAY > game.visit.get("yard", 0) / game.WATCHES_PER_DAY else ""      # the yard's days are paid for
 		_chip(ui, row, "Wait until morning" + cost, {"type": "wait", "watches": rest})
 	for slot in range(1, ui.SLOTS + 1):
-		_button(row, "Save %d" % slot, ui.save_slot.bind(slot), under or not game.deciding.is_empty())     # not mid-scene
-		_button(row, "Load %d" % slot, ui.load_slot.bind(slot), not FileAccess.file_exists(ui.save_path(slot)))
+		_button(row, "Quick save %d" % slot, ui.save_slot.bind(slot), not ui.can_save())     # not mid-scene
+	_button(row, "Save and load", ui.open_saves).name = "Saves"
 	_button(row, "Credits", ui.look_at.bind("credits", true)).name = "Credits"
 	_button(row, "Settings", ui.look_at.bind("setup", true)).name = "Settings"
 	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
@@ -746,7 +747,10 @@ static func _journey(ui, page: Node) -> void:
 		return
 	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
 	if Jobs.can_go_under(game):
-		_text(page, "You came up to deal with the hunter, so they'll see you arrive. You can go back under for the rest of the way, but the ship has to cool down first. " + ("Your jammer kept the hunter quiet, so no others are coming." if Jobs.jammed(game) else "The hunter may have called another one. A signals jammer would have stopped it.")).name = "BackUnder"
+		var more: String = "A hunter will come looking for you, as it does on any silent run."
+		if game.voyage.has("surfaced"):
+			more = "Your jammer kept the hunter quiet, so no others are coming." if Jobs.jammed(game) else "The hunter may have called another one. A signals jammer would have stopped it."
+		_text(page, "As things are, they'll see you arrive at %s. You can go under for the rest of the way and come in unseen, but the ship has to cool down first. %s" % [Words.port(ui.data, game.voyage.to), more]).name = "BackUnder"
 		_chip(ui, _row(page), Words.action(game, {"type": "go_under"}), {"type": "go_under"}).name = "GoUnder"
 	_chip(ui, _row(page), "Continue the journey", {"type": "wait", "watches": left}).name = "ContinueJourney"
 
@@ -2249,7 +2253,8 @@ static func _course(ui, page: Node) -> void:
 	_selected(ui, page)
 	if ui.port_pick != "" and ui.port_pick != ui.game.port and ui.game.deciding.is_empty():
 		_jobs_to(ui, page, ui.port_pick)        # below the order to set out, so that button keeps its place
-	_run_silent(ui, page)
+	if ui.port_pick != "" and not _silent_first(ui):
+		_run_silent(ui, page)
 	_place(ui, page, ui.port_pick if ui.port_pick != "" else ui.game.port)
 	_jobs_by_place(ui, page)
 	_destinations(ui, page)
@@ -2415,10 +2420,16 @@ static func _selected(ui, page: Node) -> void:
 		if path.size() > 1:
 			label = "%s to %s, on the way to %s" % ["Run silent" if World.picketed(game, game.port, path[0]) else "Go", Words.port(ui.data, path[0]), Words.port(ui.data, to)]
 			_text(page, "The ship will go on from each stop by itself. If anything needs you on the way, press Carry on afterwards, on the Dock page.")
-		_button(_row(page), label, ui.follow.bind(path)).name = "FollowRoute"
 		if Jobs.dark_reason(game, to) in ["taking", "choir", "smuggling", "contraband", "closed", "window", "watching"]:
-			_text(page, "You have a reason to arrive unseen.")
-			_button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true)).name = "FollowRouteDark"
+			_text(page, "You have a reason to arrive at %s unseen." % Words.port(ui.data, to))
+			var quiet := _button(_row(page), "Follow the route, and run silent on the last leg", ui.follow.bind(path, true))
+			quiet.name = "FollowRouteDark"
+			_tint(quiet, SILENT[0], SILENT[1])
+			_text(page, "Or go openly, and they'll see you arrive:").name = "Openly"
+		var go := _button(_row(page), label, ui.follow.bind(path))
+		go.name = "FollowRoute"
+		if World.picketed(game, game.port, path[0]):
+			_tint(go, SILENT[0], SILENT[1])
 		return
 	var days: int = Fuel.days(game, game.port, to)
 	_text(page, "%s: %d days, %d cr (wages, fuel and docking fees)." % [Words.port(ui.data, to), days, _fare(game, to)])
@@ -2428,7 +2439,15 @@ static func _selected(ui, page: Node) -> void:
 		_text(page, "This route passes close to a sun. If you have to hide there, listening won't tell you anything.")
 	if Jobs.intercepting(game, to):
 		_text(page, "Halfway there, you'll go under and wait for the drone.")
+	if _silent_first(ui):
+		_run_silent(ui, page)
+		_text(page, "Or go openly, and they'll see you arrive:").name = "Openly"
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
+
+
+# With a reason to arrive unseen, the silent run comes before the open one, and the difference is said.
+static func _silent_first(ui) -> bool:
+	return Jobs.can_run_dark(ui.game, ui.port_pick) and Jobs.dark_reason(ui.game, ui.port_pick) != ""
 
 
 # Why part of the route has to be run silent: who is holding the lane, and for how long, so that waiting is a choice too.
@@ -3515,7 +3534,7 @@ static func _crew(ui, page: Node) -> void:
 static func _board(ui, page: Node) -> void:
 	var game = ui.game
 	_text(page, "Running silent (coming in unseen)", true)
-	_text(page, "Pick a place on the Map tab. If you have a reason to arrive unseen, there's a second button under 'Set course': 'Run silent to ...', or for somewhere further off, 'Follow the route, and run silent on the last leg'. If there's a blockade on the way, the ship runs silent past it by itself. A reason might be a market that's closed to you, a smuggling job, contraband, relics for Choir's Vigil, a person you've come to capture, or the blockade. You'll be hiding all the way in, and if you're found, you lose your chance.")
+	_text(page, "Pick a place on the Map tab. If you have a reason to arrive unseen, there's a dark red button above 'Set course': 'Run silent to ...', or for somewhere further off, 'Follow the route, and run silent on the last leg'. If there's a blockade on the way, the ship runs silent past it by itself. A reason might be a market that's closed to you, a smuggling job, contraband, relics for Choir's Vigil, a person you've come to capture, or the blockade. You'll be hiding all the way in, and if you're found, you lose your chance unless you go back under. If you set out openly, they'll see you arrive, even if you hide from a hunter on the way. You can still choose to run silent for the rest of the trip.")
 	_text(page, "The case", true)
 	var accusable: Array = Verdict.accusable(game)
 	if game.day() < Verdict.first_day(game):

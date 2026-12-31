@@ -1567,6 +1567,36 @@ func _surfaced(seed_number: int):
 	return game
 
 
+# Set out openly with a reason to hide (operator, 2026-12-31: hid from the hunter, and was seen at the dock all the same): the ship
+# can still go under for the rest of the way.
+func _test_open_trip(under: Dictionary) -> void:
+	var certain := 0
+	var second := 0
+	var unseen := 0
+	for n in 40:
+		var g = fresh(n + 1)
+		g.cash = 5000
+		g.standing[data.ports.greenreach.faction] = -2
+		g.apply({"type": "travel", "to": "greenreach"})
+		for k in ["hunter", "raider", "patrol", "snag", "luck"]:
+			g.voyage.erase(k)
+		check(g.legal_actions().has(under) and Words.action(g, under).begins_with("Run silent the rest"), "from the start of an open trip")
+		var hid = Save.from_text(Save.to_text(g), data).game
+		g.apply(under)
+		certain += int(g.voyage.has("hunter"))
+		Dive.start(hid)
+		Dive._finish(hid, "clean")
+		check(hid.voyage.has("surfaced") and hid.legal_actions().has(under), "and after hiding from a hunter")
+		hid.apply(under)
+		if hid.voyage.has("hunter"):
+			second += 1
+			continue
+		wait_out(hid)
+		unseen += int(hid.port == "greenreach" and hid.visit.get("black", 0) == 1)
+	check(certain == 40, "setting out openly is no way round the hunter of a silent run")
+	check(second > 4 and second < 24 and unseen == 40 - second, "once it's behind the ship, one in three meets another: %d, unseen %d" % [second, unseen])
+
+
 # Going back to a save is a new try: the bombs fall on other turns. A game that was never loaded is as it was.
 func test_again() -> void:
 	var Peril = load("res://core/peril.gd")
@@ -1621,7 +1651,10 @@ func test_back_under() -> void:
 	check(not Words.stay_under(warned).begins_with(Words.person(data, "kovac")), "somebody else, if the navigator is under guard")
 	warned.held = {}
 	warned.voyage.erase("dark")
-	check(Words.stay_under(warned) == "", "nothing to lose on an open run, so no warning")
+	check(Words.stay_under(warned).contains("set out openly") and Words.stay_under(warned).contains("Greenreach"), "on an open trip with a reason to hide, the crew say the ship will be seen")
+	warned.standing[data.ports.greenreach.faction] = 0
+	check(Words.stay_under(warned) == "", "nothing to lose on an open trip, so no warning")
+	_test_open_trip(under)
 	var game = _surfaced(1)
 	check(not game.voyage.has("dark") and not game.legal_actions().has(under) and game.apply(under) != "", "not while the hunt is on")
 	game.apply({"type": "break_off"})

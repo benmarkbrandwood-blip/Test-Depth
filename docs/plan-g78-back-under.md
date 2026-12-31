@@ -46,3 +46,10 @@ Operator: "this is too difficult; I have resumed from a save ... 4 times but eac
 | Hard, other runs | 100 / 64 | 75 / 21 | 48 / 10 | 25 / 3 |
 
 Before, on Normal: 64, 25 and 1. Once all five Moons are met, Warden's gift takes over (`chord.json`), which these figures leave out.
+
+## Setting out openly by mistake (G80, 2026-12-31)
+Fault: the operator set out for Tollhouse with *Set course*, hid from the hunter on the way, and was seen at the dock, because the trip had never been a silent one. The rules did as they were written, but nothing on the screen told the two apart.
+- **On the Map**, with a reason to arrive unseen, *Run silent* comes first and *Set course* stands under "Or go openly, and they'll see you arrive". The same for a route of several legs.
+- Every button that runs silent is **dark red** (operator), including a route that goes through a blockade.
+- **Under a hunter on an open trip**, one of the crew says the ship will still be seen when it docks, and that it can run silent once the hunter has gone.
+- **An open trip can become a silent one** at any point, for the same half day and money as going back under (`Jobs.go_under`). If no hunter has come yet, one comes for certain, as on any silent run, so this is no way round it. If one has come and gone, however it went, another comes 2 times in 6, or never with a jammer. A ship beaten in the duel and thrown off course still can't (`voyage.beaten`).
