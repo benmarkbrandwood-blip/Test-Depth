@@ -23,10 +23,7 @@ static func plot_items(game, data) -> Array:
 	if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
 		items.append({"title": "Command's package for Cantor", "text": "Take it to Cantor, in Choir's Vigil. If you arrive openly, you'll meet the Choir, and they'll take it at the lock. If you run silent, you can deliver it quietly. You'll be paid %d cr, and get a name that Command wants." % data.choir.pay, "port": data.choir.place})
 	if game.passenger.has("asked") and not Passenger.done(game):
-		if game.passenger.has("assayed"):
-			items.append({"title": "A host aboard", "text": "%s is in the brig, and has been examined. Decide what happens to them." % data.dossier.leaders[game.passenger.id].name, "port": ""})
-		else:
-			items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
+		items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
 		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there and listen.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)

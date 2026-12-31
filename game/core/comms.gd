@@ -123,7 +123,7 @@ static func hint(game) -> Dictionary:
 	if not game.waking.has("done") or game.passenger.is_empty():
 		return {}
 	if game.passenger.has("id"):
-		return _pods(game) if not game.passenger.has("assayed") and not "lab" in game.pods else {"call": "assay" if not game.passenger.has("assayed") else "decide", "args": []}
+		return _pods(game) if not "lab" in game.pods else {"call": "assay", "args": []}
 	var yard: String = Yards.nearest(game, data.rules.full_yards)
 	if game.extra_bay == 0:
 		return {"call": "bay", "args": [data.ports[yard].name], "place": yard}

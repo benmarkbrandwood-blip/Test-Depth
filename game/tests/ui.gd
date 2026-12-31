@@ -2,6 +2,7 @@
 extends SceneTree
 
 const Save = preload("res://core/save.gd")
+const Bar = preload("res://core/bar.gd")
 const Rng = preload("res://core/rng.gd")
 const Words = preload("res://ui/words.gd")
 const Jobs = preload("res://core/jobs.gd")
@@ -263,6 +264,7 @@ func screens() -> void:
 	crew_clues()
 	silent_first()
 	await save_points()
+	await get_ready()
 	await ship_parts()
 
 	ui.start(6)                                      # notes: kept by game number, outside the game
@@ -567,7 +569,7 @@ func brief() -> void:
 	host_job()
 	scan(ui)
 	ui.look_at("tab", "Dock")
-	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}, {"type": "host_fate", "choice": 1}]:
+	for step in [{"type": "add_bay"}, {"type": "fit", "pod": "brig"}, {"type": "fit", "pod": "lab"}, {"type": "take_host", "way": "household"}, {"type": "assay"}]:
 		if step.type == "take_host":
 			ui.game.port = "citadel"
 			ui.game.visit["black"] = 1
@@ -590,6 +592,7 @@ func brief() -> void:
 			go.pressed.emit()
 			scan(ui)
 	check(_on_screen(ui, "CHAPTER CLOSED: THE PASSENGER"), "chapter 4's closing card")
+	check(ui.find_child("HostPictures", true, false).get_child_count() == 2 and _on_screen(ui, "It's a parasite") and not _on_screen(ui, "{"), "with the parasite beside the person, and what the hour was for")
 	scan(ui)
 	ui.look_at("card", false)
 
@@ -1053,6 +1056,46 @@ func _as_saved(ui, text: String) -> bool:
 	var last: Dictionary = ui.game.history[-1]
 	var same = Save.from_text(text, ui.data).game
 	return last.type == "again" and same.apply(last.duplicate()) == "" and Save.to_text(same) == Save.to_text(ui.game)
+
+
+# The page before a fight the Captain starts: how many are waiting, who goes, and the way back.
+func get_ready() -> void:
+	ui.start(6)
+	ui.pictures = true
+	var game = ui.game
+	game.chapter = {"closed": 1, "day": 1}
+	game.voyage = {}
+	game.port = ui.data.dossier.leaders.orrey.port
+	game.visit = game.new_visit()
+	game.visit["black"] = 1
+	game.pods = ["brig"]
+	game.waking = {"day": 1, "stage": 0, "picked": [], "done": 1}
+	game.passenger = {"asked": 1}
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "orrey", "way": "bar", "day": 0, "told": true}, {"leader": "orrey", "way": "dispatch", "day": 0, "told": true}]}
+	game.cash = 5000
+	var move := {"type": "take_host", "way": "night"}
+	ui.act(move)
+	await process_frame
+	check(ui.find_child("ReadyPage", true, false) != null and game.fight.is_empty(), "first, who goes")
+	check(ui.ready_with.size() == 2 and _on_screen(ui, "There are 3 people on guard"), "the usual two, and three guards")
+	check(ui.find_child("ReadyGo", true, false).text.begins_with("Go in with Okoye") or ui.find_child("ReadyGo", true, false).text.contains("Okoye"), "the button names them")
+	for who in ["rauth", "teller", "kovac", "okoye"]:
+		if not who in ui.ready_with:
+			ui.find_child("Take_" + who, true, false).pressed.emit()
+			await process_frame
+	check(ui.ready_with.size() == 4 and _on_screen(ui, "There are 5 people on guard"), "all four can go, and two more guards come out")
+	ui.find_child("ReadyNot", true, false).pressed.emit()
+	await process_frame
+	check(ui.find_child("ReadyPage", true, false) == null and ui.ready_for.is_empty() and game.fight.is_empty(), "Not yet goes back")
+	ui.act(move)
+	for who in ui.ready_with.duplicate():
+		ui.ready_toggle(who)
+	check(ui.find_child("ReadyGo", true, false).text == "Go in alone", "or nobody")
+	ui.look_at("ready_for", {})
+	ui.game.duel = {}
+	ui.act({"type": "wait", "watches": 1})
+	check(ui.ready_for.is_empty(), "no such page for anything else")
+	ui.pictures = false
 
 
 # The Save and load screen: save points with a comment, the quick saves with what they were before, and the ship's own.
@@ -2625,7 +2668,7 @@ func _run() -> void:
 		for step in 120:
 			if not ui.game.ending.is_empty():
 				break
-			var legal: Array = ui.game.legal_actions()
+			var legal: Array = ui.game.legal_actions().filter(func(a): return a.type != "bring" or not Bar.mustering(ui.game))      # who goes is chosen on the Get ready page
 			var action: Dictionary = legal[pick.between("events", 0, legal.size() - 1)]
 			if action.has("watch"):
 				action.watch = pick.between("events", 0, Investigate.last_watch(ui.game))

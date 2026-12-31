@@ -312,7 +312,8 @@ static func duel(ui, page: Node) -> void:
 	else:
 		_text(beside, "The hunter's drive is out, and it's drifting.")
 		_picture(beside, "events/duel-disabled", 220)
-	_party_chips(ui, beside)
+	if state.crippled:
+		_tired_note(ui, beside)
 	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
 		_text(beside, "You can't win this turn. Jump clear, or hold still and work out what it'll do next.")
 	var row := VBoxContainer.new()
@@ -1864,9 +1865,21 @@ static func closed(ui, box: Node) -> void:
 		return
 	if ui.card_kind == "passenger":
 		_text(box, ui.data.passenger.close.title, true)
-		_picture(box, "events/parasite-freed", 220)
-		for line in ui.data.passenger.close.lines:
-			_text(box, line)
+		var pair := HBoxContainer.new()
+		pair.name = "HostPictures"
+		pair.add_theme_constant_override("separation", 10)
+		box.add_child(pair)
+		_picture(pair, "events/parasite-close", 230)
+		_picture(pair, "events/parasite-freed", 230)
+		var page := ScrollContainer.new()
+		page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		page.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		box.add_child(page)
+		var told := VBoxContainer.new()
+		told.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		page.add_child(told)
+		for line in Words.passenger_close(ui.game):
+			_text(told, line)
 		_button(_row(box), "Carry on", func(): ui.look_at("card", false)).name = "CarryOn"
 		return
 	if ui.card_kind == "waking":
@@ -2085,25 +2098,11 @@ static func _tired_note(ui, page: Node) -> void:
 		_text(page, "Your crew are still hurt from the last fight, and won't be themselves until day %d. They'll start with half their strength, and they won't last long. If you lose this one, you won't get away." % Peril.rested_on(ui.game)).name = "TiredWarning"
 
 
-# Who goes across with the Captain, should it come to blades.
-static func _party_chips(ui, page: Node) -> void:
-	var game = ui.game
-	if not Bar.mustering(game):
-		return
-	_text(page, "Who's going across with you? Their crew may put up a fight.%s" % ("" if Bar.limit(game) >= 4 else " It's a small ship, and only %d can fit through the airlock with you." % Bar.limit(game)))
-	_tired_note(ui, page)
-	var mates := _row(page)
-	for who in Bar.companions(game):
-		var style: Dictionary = ui.data.fight.styles[(ui.data.fight.crew[who] if ui.data.fight.crew.has(who) else Losses.merc(ui.data, who)).style]
-		_chip(ui, mates, "%s (%s %s)%s" % [Words.holder(game, who), ui.data.fight.skill.names[Fight.rank_of(game, who)], style.name, ": coming" if who in Bar.party(game) else ""], {"type": "bring", "who": who})
-
-
 # Aboard a Snared ship. Each choice says what it costs before it is made.
 static func _boarding(ui, page: Node) -> void:
 	var scene: Dictionary = Jobs.scene(ui.game)
 	_text(page, "BOARDING: %s." % ui.data.jobs[ui.game.job.id].boarding.target, true)
 	_text(page, scene.situation)
-	_party_chips(ui, page)
 	for i in scene.options.size():
 		var option: Dictionary = scene.options[i]
 		var facts: Array = []
@@ -2730,7 +2729,7 @@ static func _warrants(ui, page: Node) -> void:
 		if Bounty.can_ask(game):
 			_chip(ui, _row(page), Words.action(game, {"type": "ask_around"}), {"type": "ask_around"})
 		if Bounty.can_confront(game):
-			_text(page, "Choose who goes with you, above. Your target will have friends, and will make a run for it if things go badly.")
+			_text(page, "You'll choose who goes with you first. Your target will have friends, and will make a run for it if things go badly.")
 			_chip(ui, _row(page), Words.action(game, {"type": "seize"}), {"type": "seize"})
 	if not game.prisoner.is_empty():
 		_prisoner_in_hand(ui, page)
@@ -2951,17 +2950,15 @@ static func _passenger(ui, page: Node) -> void:
 			_on_map(ui, _row(page), next, "Show %s on map" % Words.port(ui.data, next))
 		if not game.prisoner.is_empty():
 			_text(page, "You already have someone in the brig. Hand them over first.")
-	elif not game.passenger.has("assayed"):
-		_picture(page, "events/parasite-dish", 200)
+	else:
+		_picture(page, "events/parasite-corridor", 200)
 		for line in Plot.host_steps(game, ui.data):
 			_text(page, line)
 		if Plot.host_next(game, ui.data) not in ["", game.port]:
 			_on_map(ui, _row(page), Plot.host_next(game, ui.data), "Show %s on map" % Words.port(ui.data, Plot.host_next(game, ui.data)))
-	else:
-		_text(page, "You don't have long. Decide what happens to %s." % ui.data.dossier.leaders[game.passenger.id].name)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["take_host", "assay", "host_fate"]:
+		if a.type in ["take_host", "assay"]:
 			_chip(ui, row, Words.action(game, a), a)
 
 

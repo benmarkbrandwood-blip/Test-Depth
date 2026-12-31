@@ -215,7 +215,7 @@ static func _scene(ui, page: Node) -> void:
 		if can.has(action):
 			_chip(ui, page, action)
 			if s.choices[i].get("start", "") != "":
-				P._text(page, "This is a fight. Your security officer and one other will go with you." if s.choices[i].start == "fight" else "You'll have to go under and stay quiet. If you're heard, it costs you 200 cr, and you can try again.")
+				P._text(page, "This is a fight. You'll choose who goes with you first." if s.choices[i].start == "fight" else "You'll have to go under and stay quiet. If you're heard, it costs you 200 cr, and you can try again.")
 		elif s.choices[i].get("needs", "") == "dark" and not game.visit.get("black", 0) == 1:
 			P._text(page, "(If you'd arrived by running silent, you could have watched from hiding.)")
 	if s.has("puzzle"):
@@ -244,7 +244,7 @@ static func _work(ui, page: Node) -> void:
 		if Work.may(game, c):
 			_chip(ui, page, {"type": "after_work", "choice": i})
 			match c.get("start", ""):
-				"fight": P._text(page, "This is a fight. Your security officer and one other will go with you.")
+				"fight": P._text(page, "This is a fight. You'll choose who goes with you first.")
 				"under", "shadow": P._text(page, "You'll have to go under and stay quiet. If you're heard, it costs you %d cr, and you can try again." % ui.data.work.fine)
 		elif c.has("good"):
 			P._text(page, "(%s: you need %d crate%s of %s aboard.)" % [c.label, c.crates, "" if c.crates == 1 else "s", ui.data.goods[c.good].name.to_lower()])

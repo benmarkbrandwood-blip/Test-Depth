@@ -89,14 +89,20 @@ static func mustering(game) -> bool:
 
 # Who stands to go unless the Captain says otherwise: the security officer and one other.
 static func muster(game) -> void:
+	if game.party_chosen:                 # the Captain has said who (ready.gd)
+		return
+	var with := {}
+	for who in usual(game):
+		with[who] = 1
+	game.visit["with"] = with
+
+
+static func usual(game) -> Array:
 	var aboard: Array = companions(game)
 	if "okoye" in aboard:
 		aboard.erase("okoye")
 		aboard.push_front("okoye")
-	var with := {}
-	for who in aboard.slice(0, mini(2, limit(game))):
-		with[who] = 1
-	game.visit["with"] = with
+	return aboard.slice(0, mini(2, limit(game)))
 
 
 static func wanted(game) -> bool:

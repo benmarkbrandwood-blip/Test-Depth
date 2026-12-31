@@ -96,6 +96,7 @@ func _run() -> void:
 	ui.look_at("tab", "Money")
 	await scroll_to(620)
 	await snap("money")
+	ui.game.matters = {"open": {"kovac": {"kind": "ration", "day": ui.game.day(), "tried": 0, "known": false, "clue": ["rauth", "kovac", "okoye"]}}, "calm": {}, "seen": ui.game.day()}
 	ui.look_at("tab", "Crew")
 	await snap("crew")
 	ui.look_at("tab", "Officers' Mess")

@@ -27,6 +27,8 @@ const Music = preload("music.gd")
 
 const Bar = preload("res://core/bar.gd")
 const Saves = preload("res://ui/saves.gd")
+const Ready = preload("res://core/ready.gd")
+const ReadyPage = preload("res://ui/ready_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
 const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "moon_visit", "luck"]
 const SLOTS := 3
@@ -75,6 +77,8 @@ var story := -1               # the picture story before the orders: the panel s
 var intro := false            # the opening story is up
 var credits := false          # the credits are up
 var setup := false            # the settings page is up
+var ready_for: Dictionary = {}     # the move that starts a fight, while the Captain gets ready for it (ready_page.gd)
+var ready_with: Array = []         # who is going
 var saves := false            # the Save and load screen is up (saves.gd)
 var saves_said := ""          # its last note
 var saves_draft := ""         # half-typed comment for a new save point
@@ -338,6 +342,11 @@ func _write_log(notes: int) -> void:
 
 
 func act(action: Dictionary) -> void:
+	if pictures and not action.has("with") and not Ready.facing(game, action).is_empty():      # a fight: first, who goes
+		ready_for = action
+		ready_with = Ready.usual(game)
+		refresh()
+		return
 	if action.type == "travel" and not _routing:
 		route = []
 	_forget()
@@ -529,6 +538,20 @@ func add_point() -> void:
 	refresh()
 
 
+func ready_toggle(who: String) -> void:
+	if who in ready_with:
+		ready_with.erase(who)
+	else:
+		ready_with.append(who)
+	refresh()
+
+
+func go_ready() -> void:
+	var action: Dictionary = ready_for.duplicate()
+	action["with"] = ready_with.duplicate()
+	act(action)
+
+
 func open_saves() -> void:
 	saves_said = ""
 	saves_edit = ""
@@ -604,6 +627,7 @@ func _load_file(path: String, label: String) -> void:
 
 
 func _forget() -> void:
+	ready_for = {}
 	_asked += 1
 	proposals = []
 
@@ -907,6 +931,9 @@ func refresh() -> void:
 		return
 	if leaving != "":
 		Pages.departing(self, rows)
+		return
+	if not ready_for.is_empty():
+		ReadyPage.page(self, rows)
 		return
 	Pages.top_bar(self, rows)
 	var middle := HBoxContainer.new()

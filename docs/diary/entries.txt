@@ -521,6 +521,8 @@
 - I handed them over to Command. It's what I was told to do, and there are good reasons for it. They didn't make any fuss. I asked where they'd be taken. I asked twice.
 @fate_free | on=host_gone | if=choice:1 | w=5
 - I let them go. It won't hold, we both knew that. They asked me to remind them of their own name, so I said it, and they said it back, and they went off down the ramp saying it.
+@host_safe | on=host_gone | if=choice:2 | w=5
+- Renn's taken {leader} away to be looked after. I carried the bag down. There was almost nothing in it. I keep thinking that somewhere under all that politeness there's a person who knows my name now, and is waiting for somebody to knock.
 @passenger_done | on=passenger_closed | w=4 | once
 - They're not monsters. I wish I'd known that when I started the files. I went back to the first page and crossed out a word. I won't say which.
 # ---- The Moons ----

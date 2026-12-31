@@ -2297,6 +2297,19 @@
    }
   },
   {
+   "id": "host_safe",
+   "weight": 5,
+   "lines": [
+    "Renn's taken {leader} away to be looked after. I carried the bag down. There was almost nothing in it. I keep thinking that somewhere under all that politeness there's a person who knows my name now, and is waiting for somebody to knock."
+   ],
+   "on": [
+    "host_gone"
+   ],
+   "if": {
+    "choice": 2
+   }
+  },
+  {
    "id": "passenger_done",
    "weight": 4,
    "lines": [

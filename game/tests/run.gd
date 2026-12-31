@@ -204,6 +204,7 @@ func _init() -> void:
 		test_notoriety()
 		test_dark_arrival()
 		test_back_under()
+		test_ready()
 		test_again()
 		test_thrown()
 		test_duel()
@@ -1597,6 +1598,42 @@ func _test_open_trip(under: Dictionary) -> void:
 	check(second > 4 and second < 24 and unseen == 40 - second, "once it's behind the ship, one in three meets another: %d, unseen %d" % [second, unseen])
 
 
+# Who goes to a fight the Captain starts (ready.gd): the move carries them, and it's the same fight after a save or a refusal.
+func test_ready() -> void:
+	var Ready = load("res://core/ready.gd")
+	var Fight = load("res://core/fight.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	game.port = "citadel"
+	game.visit = game.new_visit()
+	game.visit["black"] = 1
+	game.cash = 9000
+	game.pods = ["brig"]
+	game.waking = {"day": 0, "stage": data.waking.stages.size(), "picked": [], "done": 0}
+	game.dossier = {"brief": "", "closed": 0, "orders": 0, "held": 0, "seen": [{"leader": "vant", "way": "bar", "day": 0, "told": true}, {"leader": "vant", "way": "dispatch", "day": 0, "told": true}]}
+	game.passenger = {"asked": 0}
+	var all: Array = Bar.companions(game)
+	var text: String = Save.to_text(game)
+	check(Ready.facing(game, {"type": "wait", "watches": 1}).is_empty() and Ready.facing(game, {"type": "take_host", "way": "nonsense"}).is_empty(), "nothing to get ready for")
+	for n in all.size() + 1:
+		var g = Save.from_text(text, data).game
+		var move := {"type": "take_host", "way": "night", "with": all.slice(0, n)}
+		var guards: int = data.passenger.ways.night.guards + maxi(0, n - 2)
+		check(Ready.facing(g, move).least == guards, "%d going: %d guards are told of" % [n, guards])
+		check(g.apply(move) == "" and g.fight.units.filter(func(u): return u.side == "them").size() == guards, "and that many are there")
+		check(g.fight.units.filter(func(u): return u.side == "us").map(func(u): return u.id) == ["captain"] + all.slice(0, n), "and those who were picked, and no others")
+		check(g.history[-1] == move and Save.from_text(Save.to_text(g), data).game != null, "the choice is in the history, and it saves")
+		for u in g.fight.units:
+			check(u.max == (Fight.strength(game, u.id) if u.side == "us" else Fight.foe_strength(game, "host")), "each as strong as the page says")
+	for bad in [["nobody"], "okoye", [3], all + all]:
+		check(game.apply({"type": "take_host", "way": "night", "with": bad}) != "" and Save.to_text(game) == text, "refused, and nothing changes: %s" % [bad])
+	check(game.apply({"type": "wait", "watches": 1, "with": []}) != "" and Save.to_text(game) == text, "nor for a move that isn't a fight")
+	check(game.apply({"type": "take_host", "way": "night"}) == "" and game.fight.units.filter(func(u): return u.side == "us").size() == 3, "said nothing: the usual two")
+	var tired = Save.from_text(text, data).game
+	tired.matters["peril"] = {"hurt_day": tired.day()}
+	check(Fight.strength(tired, "okoye") < Fight.strength(Save.from_text(text, data).game, "okoye") and Ready.odds(tired, all, Ready.facing(tired, {"type": "take_host", "way": "night"})) < 160, "a crew still hurt is weaker, and the page says so")
+
+
 # Going back to a save is a new try: the bombs fall on other turns. A game that was never loaded is as it was.
 func test_again() -> void:
 	var Peril = load("res://core/peril.gd")
@@ -2525,8 +2562,6 @@ func test_ship_plan() -> void:
 	check(Comms.hint(game).call == "pods" and "\n".join(Plot.host_steps(game, data)).contains("can't be done until the laboratory") and Plot.host_next(game, data) == "kilnholm", "somebody in the brig and no laboratory: that first")
 	game.pods = ["brig", "lab"]
 	check(Comms.hint(game).call == "assay" and ShipVoice.written(game, "what about the surgeon").contains("at any dock"), "then the surgeon")
-	game.passenger["assayed"] = 2
-	check(ShipVoice.written(game, "what next").contains("We should decide") and ShipVoice.written(game, "explain the task").contains("Decide what happens"), "then what to do with them")
 	# the Moons
 	game.passenger = {"asked": 1, "id": "orrey", "assayed": 2, "done": 3, "fate": 0}
 	game.moons = {"heard": ["hollow"], "met": [], "day": 3}
@@ -4988,14 +5023,17 @@ func test_passenger() -> void:
 	check(game.apply({"type": "fight_go"}) == "" and game.passenger.id == "vant", "and taken")
 	game.voyage = {}
 	check(not game.legal_actions().has({"type": "unfit", "pod": "brig"}), "the brig cannot come off")
-	check(game.apply({"type": "assay"}) == "" and game.events.any(func(e): return e.kind == "assayed"), "the assay")
-	game.voyage = {}
-	for i in data.passenger.fates.size():
-		var at = Save.from_text(Save.to_text(game), data).game
-		check(at.apply({"type": "host_fate", "choice": i}) == "" and at.events.any(func(e): return e.kind == "passenger_closed") and at.events.any(func(e): return e.kind == "blockade_lifted"), "decided %d, and the lanes open" % i)
-		check(at.apply({"type": "host_fate", "choice": i}) != "", "once")
-		var back = Save.from_text(Save.to_text(at), data)
-		check(back.error == "" and back.game.passenger.fate == i and back.game.extra_bay == 1, "and kept: " + back.error)
+	var half = Save.from_text(Save.to_text(game), data).game
+	check(game.apply({"type": "assay"}) == "" and ["assayed", "passenger_closed", "blockade_lifted"].all(func(k): return game.events.any(func(e): return e.kind == k)), "the parasite is found, the chapter closes, and the lanes open")
+	check(not game.legal_actions().any(func(a): return a.type in ["assay", "host_fate"]) and game.apply({"type": "assay"}) != "", "once, and there's nothing to choose")
+	var told: String = "\n".join(Words.passenger_close(game))
+	check(told.contains("It's a parasite") and told.contains("Vant wakes up") and not told.contains("{") and told.contains("wears off in about an hour"), "the card says what was found and what the hour was for")
+	var back = Save.from_text(Save.to_text(game), data)
+	check(back.error == "" and back.game.passenger.has("done") and back.game.extra_bay == 1, "and kept: " + back.error)
+	half.passenger["assayed"] = half.day()        # an older save, waiting for the old choice
+	half.apply({"type": "wait", "watches": 1})
+	check(half.passenger.has("done") and half.events.any(func(e): return e.kind == "passenger_closed"), "an older save from the middle of it goes on")
+	check(half.apply({"type": "wait", "watches": 1}) == "" and not half.events.any(func(e): return e.kind == "passenger_closed"), "once")
 
 
 func test_moons() -> void:
@@ -6045,7 +6083,7 @@ func test_comms() -> void:
 	game.watch += 13 * game.WATCHES_PER_DAY
 	check(not Comms.buoy(game).is_empty(), "a host left in the brig is asked after")
 	game.passenger["assayed"] = 0
-	check(Comms.hint(game).call == "decide" and not Comms.buoy(game).is_empty(), "and still, once examined")
+	check(Comms.hint(game).call == "assay", "nothing is left to decide about them")
 	game.passenger["done"] = 0                    # the Moons, and the Choir's errand
 	game.moons = {"day": game.day(), "heard": ["hollow"], "met": [], "talk": {}, "back": 0}
 	check(Comms.buoy(game).is_empty(), "nobody asks on the day something moved")

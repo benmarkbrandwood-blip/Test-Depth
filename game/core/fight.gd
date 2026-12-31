@@ -21,11 +21,11 @@ static func start(game, map: String, party: Array, foes: int, why: String) -> vo
 	for i in mini(ids.size(), field.party.size()):
 		var who: Dictionary = r.crew[ids[i]] if r.crew.has(ids[i]) else Losses.merc(game.data, ids[i])
 		var rank := rank_of(game, ids[i])
-		units.append(_unit(ids[i], "us", who.style, hp_at(game, ids[i], who.hp, rank) * (game.data.rules.upgrades.padded_vests.hp_percent if Upgrades.has(game, "padded_vests") else 100) / 100, field.party[i]))
+		units.append(_unit(ids[i], "us", who.style, _whole(game, ids[i]), field.party[i]))
 		units[-1]["rank"] = rank
 	for i in clampi(foes, 1, field.foes.size()):
 		var style: String = r.foe.styles[game.rng.between("dice", 0, r.foe.styles.size() - 1)]
-		units.append(_unit("foe%d" % (i + 1), "them", style, (r.foe.hp * (Peril.by_setting(game).prize_hp if why in ["prize", "boarding"] else Peril.by_setting(game).foe_hp) + 50) / 100, field.foes[i]))
+		units.append(_unit("foe%d" % (i + 1), "them", style, foe_strength(game, why), field.foes[i]))
 	game.fight = {"map": map, "why": why, "turn": 1, "units": units, "hopeless": 0}
 	if standing(game, "them") >= standing(game, "us") * 2:
 		game.fight.hopeless = 1
@@ -54,6 +54,22 @@ static func hp_at(game, id: String, base: int, rank: int) -> int:
 	var skill: Dictionary = rules(game).skill
 	var top: int = skill.merc_hp if id in game.mercs else skill.top_hp
 	return base + maxi(0, top - base) * rank / (skill.names.size() - 1)
+
+
+# What somebody of the ship's can take when well, vest and all.
+static func _whole(game, id: String) -> int:
+	var who: Dictionary = rules(game).crew[id] if rules(game).crew.has(id) else Losses.merc(game.data, id)
+	return hp_at(game, id, who.hp, rank_of(game, id)) * (game.data.rules.upgrades.padded_vests.hp_percent if Upgrades.has(game, "padded_vests") else 100) / 100
+
+
+# The same as they are today: half, if the crew are still hurt from the last fight (Peril.begin_fight).
+static func strength(game, id: String) -> int:
+	return maxi(1, _whole(game, id) / 2) if id != "captain" and Peril.tired(game) else _whole(game, id)
+
+
+static func foe_strength(game, why: String) -> int:
+	var set: Dictionary = Peril.by_setting(game)
+	return (rules(game).foe.hp * (set.prize_hp if why in ["prize", "boarding"] else set.foe_hp) + 50) / 100
 
 
 # Those who traded blows and are still alive have learned something. Run after the deaths are known.

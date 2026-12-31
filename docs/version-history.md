@@ -6,6 +6,14 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
+### Next version (not built yet)
+Save format 38. In the source only: the operator asked on 2026-12-31 to collect changes and build once.
+- Trouble in the crew shows itself first: something is noticed, three people who could be behind it are named, and only their rooms can be looked over. The quiet word is offered once the Captain knows whose trouble it is (G79, `docs/plan-g79-trouble-in-the-crew.md`).
+- On an ordinary trip too, a ship that has dealt with a hunter can go back under, and it arrives silent (G80, in `docs/plan-g78-back-under.md`). Buttons for running silent are dark red.
+- Three quick saves, and a Save and load page with save points: date and time, game day and watch, and a comment (G81, `docs/plan-g81-save-and-load.md`).
+- A Get ready page before every fight the Captain starts: how many are waiting, who goes, and how the sides stand. Up to four can go after a leader, and more of them bring out more guards (G82, `docs/plan-g82-getting-ready.md`).
+- Chapter 4 ends with what was found, what the hour was for, and two moving pictures side by side; there's no choice to make about the person taken (G83, `docs/plan-g83-the-parasite-explained.md`).
+
 ### 0.1.8 (2026-12-30), tag `v0.1.8`
 Save format 38, as in 0.1.4 to 0.1.7: older saves load. A ship held in a yard by an older save finds the place open. A save played on in 0.1.8 should not be opened in an older version, which knows nothing of the new parts or of a yard at work. Packs: Linux, Windows, macOS (unsigned).
 - Brandt never comes to the ship: every word to and from Brandt goes by message drone (G72, `docs/plan-g72-brandt-by-drone.md`).
@@ -94,6 +102,8 @@ Reports are kept in `reports/` (git-ignored; they can hold a saved game). One ro
 | Date | Version | Symptom | Recreated? | Fixed in |
 |---|---|---|---|---|
 | 2026-12-30 | 0.1.7 (an earlier build) | With one delivery in hand at Envoy, the player could not take another job and could not see why | Yes, from the report's save: one job needed a crate more room than was free, the other is done alone. The rules were right; the Jobs page didn't say | 0.1.7 (last build): the Jobs page lists the work here with the reasons (G70) |
+| 2026-12-31 | 0.1.8 build 2 | A ship that got away from its hunter on the way to Tollhouse arrived openly, though the player had run silent | Yes, from the player's save: going back under was offered only on runs that had to be silent | Next version: offered on every trip, with a warning about coming up |
+| 2026-12-31 | 0.1.8 build 2 | Only three people could go after a leader, whoever had been picked in the bar | Yes: taking a leader set the party again to the usual two and the Captain | Next version: chosen on the Get ready page, up to four |
 | 2026-12-30 | 0.1.7 (an earlier build) | The Map wouldn't plan a way to Anvil, and didn't say why | Yes, from the player's save: a blockade of Cairn shut its lanes to every ship | 0.1.7: told in red, and passable by running silent |
 | 2026-12-30 | 0.1.7 (an earlier build) | "Chapter closed: Cold Conduct", but the page still said a leader had not been watched | Yes, from the player's save: closed on day 38 on one file, by the rule before 2026-12-27; new games were right | 0.1.7: such a chapter opens again |
 | 2026-12-30 | 0.1.7 (an earlier build) | After chapter 2 was closed, talk about the leaders was still added to the file, and Brandt still asked for it | Yes, from the player's saves | 0.1.7: stops when a file holds, in old saves too |

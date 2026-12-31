@@ -90,10 +90,6 @@
   "chord": [
    "\"The next of the seven worlds is %s, in %s, Captain. That's %d done. Come in dark, and hold still.\"",
    "The next world of the chord is %s, in %s. We've done %d. We have to come in unseen, and hold still with a hunter over us."
-  ],
-  "decide": [
-   "\"You've still got somebody in your brig, Captain, and we both know who else is in there. It has to be decided, and I'm afraid it has to be you.\"",
-   "The person in the brig is still waiting to hear what we'll do. So is the other one. We should decide."
   ]
  },
  "overdue_line": "\"I haven't heard from you for %d days, Captain. I was starting to worry.\" ",

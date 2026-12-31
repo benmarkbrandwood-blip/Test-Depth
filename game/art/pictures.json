@@ -7092,5 +7092,16 @@
   "shift": 3,
   "prompt": "Hyper realistic product photograph of a thick quilted dark blue protective vest on a simple clothes hanger, with broad padded shoulders and side straps, isolated on a plain flat bright green chroma key background, whole object in frame, centred, soft even studio light, no shadow on the background, plain unmarked surfaces.",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/parasite-close.webp",
+  "seed": 7101,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Hyper realistic macro photograph, sharp focus, no motion blur, everything in focus. Close-up from slightly above of one shallow round clear glass laboratory dish, filling most of the frame, on a flat brushed steel laboratory table. In the middle of the dish lies one small living alien creature: a smooth pale ivory ridged body as long as a finger, with eight long thin translucent threads spreading out across the bottom of the glass, faint rose-coloured veins inside it. A little clear liquid in the dish. Cold white light from a laboratory lamp above, soft shadows, dark grey out-of-focus laboratory behind. Clean, clinical, unsettling.",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

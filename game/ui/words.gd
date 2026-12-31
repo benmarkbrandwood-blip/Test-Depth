@@ -389,8 +389,6 @@ static func action(game, a: Dictionary) -> String:
 			return Moons.stage(game).choices[a.choice]
 		"assay":
 			return "Have the surgeon examine them (a day)"
-		"host_fate":
-			return data.passenger.fates[a.choice].label
 		"tell_brandt":
 			return "Send Brandt what you have on %s" % data.dossier.leaders[a.leader].name
 		"watch_leader":
@@ -1028,14 +1026,11 @@ static func _plain(data, e: Dictionary) -> String:
 		"host_taken":
 			return data.passenger.ways[e.way].said
 		"assayed":
-			var said := PackedStringArray(data.passenger.assay.lines)
-			said.append(data.passenger.assay.hour[e.leader])
-			said.append_array(data.passenger.assay.after)
-			return "\n\n".join(said)
+			return data.passenger.assay.told % data.dossier.leaders[e.leader].name
 		"host_gone":
-			return data.passenger.fates[e.choice].reply
+			return data.passenger.assay.safe % data.dossier.leaders[e.leader].name
 		"passenger_closed":
-			return "The hour is over."
+			return "Haldmark has its answer: the other side's leaders have parasites."
 		"conduct_reopened":
 			var left: PackedStringArray = PackedStringArray(e.leaders.map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, port(data, data.dossier.leaders[id].port)]))
 			return "Brandt has been back through your file, and it isn't finished: \"I closed this too soon. I still need something that holds on %s.\"" % " and ".join(left)
@@ -1263,6 +1258,12 @@ static func matter_clue(data, matter: String, names: Array) -> String:
 	var kind: Dictionary = Matters.kind_of_data(data, matter)
 	var list: String = Places.listed(names)
 	return kind.clue % (list if kind.get("pair", false) else list.replace(" and ", " or "))
+
+
+# The end of chapter 4, told about the leader who was taken.
+static func passenger_close(game) -> Array:
+	var id: String = game.passenger.id
+	return game.data.passenger.close.lines.map(func(line): return line.format({"name": game.data.dossier.leaders[id].name.split(" ")[-1], "hour": game.data.passenger.assay.hour[id]}))
 
 
 # One line of a matter's words: the kinds that involve two people take both names, the one spoken to first.

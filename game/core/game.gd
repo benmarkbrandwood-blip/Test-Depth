@@ -24,6 +24,7 @@ const Upgrades = preload("upgrades.gd")
 const Yards = preload("yards.gd")
 const Expedition = preload("expedition.gd")
 const Bar = preload("bar.gd")
+const Ready = preload("ready.gd")
 const Bounty = preload("bounty.gd")
 const Career = preload("career.gd")
 const Dossier = preload("dossier.gd")
@@ -73,6 +74,7 @@ var visit: Dictionary = {}        # what has been done since arriving
 var pods: Array = []              # pods fitted in the bays, by id
 var finds: Dictionary = {}        # expedition finds in the hold: item -> {raw, tested}
 var surveyed: Dictionary = {}     # site -> the day it was last searched
+var party_chosen := false         # for this move only: the Captain said who goes (ready.gd)
 var expedition: Dictionary = {}   # the landing party out now: kind, the finds laid out, the picks left
 var states: Dictionary = {}       # system -> {id, until}: its trade or war state, or the quiet after one
 var hunt: Dictionary = {}         # the ship hunting a hunter in subspace (hunt.gd)
@@ -465,9 +467,6 @@ func _moves() -> Array:
 			out.append({"type": "moon_chime"})
 	if Passenger.can_assay(self):
 		out.append({"type": "assay"})
-	if Passenger.can_decide(self):
-		for i in data.passenger.fates.size():
-			out.append({"type": "host_fate", "choice": i})
 	for leader in Dossier.untold(self):
 		out.append({"type": "tell_brandt", "leader": leader})
 	if Career.embed_pending(self):
@@ -588,6 +587,15 @@ func apply(action: Dictionary) -> String:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
+	var told: Dictionary = action            # as it was given, for the history
+	var with_was: Variant = visit.get("with")
+	party_chosen = action.has("with")
+	if party_chosen:
+		why = Ready.bring(self, action)
+		if why != "":
+			return why
+		action = action.duplicate()
+		action.erase("with")
 	events = []
 	match action.get("type"):
 		"wait":
@@ -731,8 +739,6 @@ func apply(action: Dictionary) -> String:
 			why = Moons.chime(self) if Moons.docked_at(self) else "nobody is here"
 		"assay":
 			why = Passenger.assay(self)
-		"host_fate":
-			why = Passenger.decide(self, action.get("choice"))
 		"tell_brandt":
 			why = Dossier.tell(self, action.get("leader"))
 		"watch_leader":
@@ -806,6 +812,10 @@ func apply(action: Dictionary) -> String:
 			why = Investigate.look(self, action) if looking else "unknown action"
 	if why != "":
 		events = happened
+		if party_chosen and with_was == null:
+			visit.erase("with")
+		elif party_chosen:
+			visit["with"] = with_was
 		return why
 	for e in events.duplicate():
 		if e.kind == "fight_end":
@@ -851,7 +861,7 @@ func apply(action: Dictionary) -> String:
 	Investigate.reports(self)
 	Director.tick(self)
 	World.tick(self)
-	history.append(action.duplicate(true))
+	history.append(told.duplicate(true))
 	note_money()
 	Diary.tick(self, action)
 	return ""

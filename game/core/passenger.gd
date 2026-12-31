@@ -23,6 +23,8 @@ static func _docked(game) -> bool:
 
 # The liaison asks, at the next dock after the Waking.
 static func settle(game) -> void:
+	if aboard(game) and game.passenger.has("assayed") and _docked(game):
+		_close(game)
 	if not game.passenger.is_empty() or not game.waking.has("done") or not game.ending.is_empty() or not _docked(game):
 		return
 	game.passenger = {"asked": game.day()}
@@ -72,6 +74,12 @@ static func can_take(game, way: String) -> bool:
 	return game.cash >= how.cash and (how.needs == "" or game.dossier.seen.any(func(f): return f.leader == id and Dossier.kind_of(game, f.way) == how.needs))
 
 
+# How many stand in the way: more after a failed try, and one more for each person past two who goes along, because a crowd is seen coming.
+static func guards_for(game, way: String, going: int) -> int:
+	var cfg: Dictionary = game.data.passenger
+	return mini(mini(cfg.ways[way].guards + game.passenger.get("alert", 0), 6) + maxi(0, going - cfg.quiet_party), cfg.most_guards)
+
+
 static func take(game, way: Variant) -> String:
 	if not way is String or not can_take(game, way):
 		return "nobody can be taken like that here"
@@ -80,7 +88,7 @@ static func take(game, way: Variant) -> String:
 	game.passenger["way"] = way
 	game.passenger["at"] = here(game)
 	Bar.muster(game)
-	var guards: int = mini(how.guards + game.passenger.get("alert", 0), 6)
+	var guards: int = guards_for(game, way, Bar.party(game).size())
 	Fight.start(game, "home", Bar.party(game), guards, "host")
 	game.fight["mark"] = game.fight.units.size() - guards      # the first of the guards stands between you and the one you came for
 	return ""
@@ -115,23 +123,16 @@ static func assay(game) -> String:
 	game.passenger["assayed"] = game.day()
 	game.lay_up(1)
 	game.events.append({"kind": "assayed", "leader": game.passenger.id})
+	_close(game)
 	return ""
 
 
-static func can_decide(game) -> bool:
-	return aboard(game) and game.passenger.has("assayed") and _docked(game)
-
-
-static func decide(game, choice: Variant) -> String:
-	if not can_decide(game) or not choice is int or choice < 0 or choice >= game.data.passenger.fates.size():
-		return "there's nothing to decide yet"
-	var fate: Dictionary = game.data.passenger.fates[choice]
-	game.change_standing({"haldmark": fate.haldmark})
-	game.change_morale(fate.morale)
-	game.notoriety.consortium = mini(4, game.notoriety.consortium + fate.notoriety)
-	game.passenger["fate"] = choice
+# The parasite is found, the person has their hour, and they go somewhere safe with the surgeon. It used to wait for the Captain to
+# choose what became of them (0 or 1 in `fate`; until 2026-12-31): a save from the middle of that is closed at the next dock.
+static func _close(game) -> void:
+	game.change_morale(1)
+	game.passenger["fate"] = 2
 	game.passenger["done"] = game.day()
-	game.events.append({"kind": "host_gone", "choice": choice})
+	game.events.append({"kind": "host_gone", "choice": 2, "leader": game.passenger.id})
 	game.events.append({"kind": "passenger_closed"})
 	game.events.append({"kind": "blockade_lifted"})
-	return ""

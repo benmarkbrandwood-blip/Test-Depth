@@ -10,6 +10,8 @@
    "\"Please choose one whose file holds. If we're wrong, you'll have kidnapped an ordinary official, and I'll have to say that I've never met you.\""
   ]
  },
+ "quiet_party": 2,
+ "most_guards": 8,
  "ways": {
   "night": {
    "label": "Go in after %s by night",
@@ -43,44 +45,26 @@
   }
  },
  "assay": {
-  "lines": [
-   "Brandt has sent a surgeon called Renn, small and grey-haired and very polite. Renn works through the night in your laboratory.",
-   "\"There,\" says Renn, and turns the screen so that you can see. Something is wrapped around the base of the skull. When Renn speaks, it moves.",
-   "\"I can put it to sleep,\" says Renn. \"An hour. I don't think I can get you any more than that.\""
-  ],
+  "told": "Brandt's surgeon, Renn, works through the night in your laboratory, and finds a parasite in %s's head. It's alive.",
+  "safe": "%s goes with Renn to a guarded hospital room. Brandt finds the room, and leaves the address out of the report.",
   "hour": {
    "orrey": "Orrey wakes up crying, and asks after the widow at the gate, by name. \"I remember all of it. I was there the whole time. I kept trying to make my hand stop signing.\"",
    "vant": "Vant wakes up and asks what year it is. Then Vant starts to ask about a son, and sees your face, and stops.",
    "sennet": "Sennet wakes up and starts to say names. It takes you a while to understand. They're the people from the furnace roll. Sennet knows every one of them.",
    "pry": "Pry wakes up and laughs, really laughs, and is frightened by the sound. \"Don't let it come back,\" says Pry. \"Please. Whatever you have to do. Don't let it back in.\""
-  },
-  "after": [
-   "\"There's a standing order about hosts,\" says Renn, without looking up. \"A quiet death. It's been that way for years. Every one of them was a person, just like this.\"",
-   "Renn takes a long time packing up. \"I've seen this twice before, you know. One of them was ours. An officer. They stopped me before I'd finished.\""
-  ]
- },
- "fates": [
-  {
-   "label": "Hand them over to Command",
-   "reply": "Two of Brandt's people come for them, and take them away without saying a word to them. Nobody tells you where.",
-   "haldmark": 1,
-   "morale": -1,
-   "notoriety": 0
-  },
-  {
-   "label": "Let them off somewhere they can hide",
-   "reply": "They thank you. It's already coming back, and they know it. They walk away from the lights while they can still remember why.",
-   "haldmark": 0,
-   "morale": 1,
-   "notoriety": 1
   }
- ],
+ },
  "close": {
   "title": "CHAPTER CLOSED: THE PASSENGER",
   "lines": [
-   "They aren't monsters. They're people with something riding them, and it can be made to let go.",
-   "\"They only got an hour,\" says the ship. \"The ones who woke me say the harmonic would do it for good, for all of them at once. I asked what it would cost. They haven't answered.\"",
-   "Somewhere, something has noticed that one of its own went quiet."
+   "Brandt has sent a surgeon called Renn, small and grey-haired and very polite. Renn puts {name} under the scanner in your laboratory, and turns the screen so that you can see.",
+   "There's something alive in there. It's wrapped around the base of the skull, and it has threads running all through the brain. It's a parasite. For years, it's been making {name}'s decisions, and {name} has had to watch.",
+   "\"I can't cut it out,\" says Renn. \"That would kill them both. This is a piece that came away, and it's already grown threads of its own.\" In the dish, it's still moving. \"But I've got a drug that puts the parasite to sleep. It wears off in about an hour. Until it does, you can talk to the real {name}. Nobody has, for a very long time.\"",
+   "{hour}",
+   "You sit and talk until the drug wears off. Then {name} stops in the middle of a word, looks at you politely, and asks to be taken back to the brig. The parasite's awake.",
+   "\"There's a standing order about people like this,\" says Renn. \"A quiet death. I've seen it carried out twice. One of them was ours.\" Renn won't do it, and you won't ask. {name} goes with Renn to a guarded hospital room, to be looked after until somebody finds a way to get the thing out. Brandt leaves the address out of the report.",
+   "\"We gave {name} an hour,\" says the ship. \"It should have been the rest of their life. The ones who woke me say that there's a sound, a harmonic, that would make every parasite let go, everywhere at once, and for good. I asked them what it would cost. They haven't answered.\"",
+   "So the leaders on the other side aren't monsters. They're people with something riding them, and it can be made to let go. And somewhere, something has noticed that one of its own went quiet for an hour."
   ]
  },
  "missed": "%s's people close in and all the lights come up. You make it back to the ship, hurt and empty-handed. Nobody saw where you came from, so you can try again. But they'll be ready for you, and there'll be more of them.",
