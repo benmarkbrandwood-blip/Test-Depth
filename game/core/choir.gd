@@ -21,7 +21,7 @@ static func carrying(game) -> bool:
 
 
 static func can_ask(game) -> bool:
-	return game.passenger.has("done") and not game.moons.is_empty() and courier(game).is_empty() and game.voyage.is_empty() and game.at == "" and game.dive.is_empty()
+	return game.passenger.has("done") and not game.moons.is_empty() and courier(game).is_empty() and not game.moons.get("chord", {}).has("freed") and game.voyage.is_empty() and game.at == "" and game.dive.is_empty()
 
 
 static func ask(game) -> String:
@@ -72,8 +72,9 @@ static func say(game, choice: Variant) -> String:
 		return "there is nobody to answer"
 	var at: int = game.moons.choir_talk
 	game.moons["choir_talk"] = at + 1
-	var met: bool = "hollow" in game.moons.get("met", [])      # the errand and the cold place may be done in either order
-	game.events.append({"kind": "choir_said", "stage": at, "choice": choice, "met": 1 if met else 0})
+	var with: Array = game.moons.get("met", [])      # the errand and the cold place may be done in either order: 1 once Hollow is met, 2 once Mirror is too
+	var met: int = 2 if "mirror" in with else 1 if "hollow" in with else 0
+	game.events.append({"kind": "choir_said", "stage": at, "choice": choice, "met": met})
 	if at + 1 >= game.data.choir.talk.size():
-		game.events.append({"kind": "choir_closed", "met": 1 if met else 0})
+		game.events.append({"kind": "choir_closed", "met": met})
 	return ""

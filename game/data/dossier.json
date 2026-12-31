@@ -169,7 +169,12 @@
   },
   "thin": "\"One kind of proof, Captain. If I wanted to fool us, I could manage one kind. Find me the same thing from somewhere else, and I'll take it upstairs.\"",
   "holds": "There's a long gap in the recording before Brandt goes on. \"Two sources, and they've never heard of each other. That holds. I'm closing the file.\" Then another gap. \"I've seen someone behave like this before. It was a good deal closer to home than the Concord.\"",
-  "again": "\"That fits with what we already have. Thank you.\""
+  "holds_more": [
+    "\"That one holds as well. Two people, two worlds, and I could lay one file over the other and not see the join.\"",
+    "\"That's three that hold. I've tried reading them in a different order, to see if it helps. It doesn't.\"",
+    "\"That's all four.\" There's a very long gap. \"Thank you, Captain. I'll take them upstairs myself. I don't think I'll send them with a clerk.\""
+   ],
+   "again": "\"That fits with what we already have. Thank you.\""
  },
  "wrong_after_days": 6,
  "wrong_lines": [

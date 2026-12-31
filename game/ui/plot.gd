@@ -9,9 +9,12 @@ const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Choir = preload("res://core/choir.gd")
 const Moons = preload("res://core/moons.gd")
+const Chord = preload("res://core/chord.gd")
 const After = preload("res://core/after.gd")
 const Pods = preload("res://core/pods.gd")
 const Yards = preload("res://core/yards.gd")
+const Routes = preload("res://core/routes.gd")
+const Places = preload("res://core/places.gd")
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
@@ -25,7 +28,7 @@ static func plot_items(game, data) -> Array:
 	if game.passenger.has("asked") and not Passenger.done(game):
 		items.append({"title": "One of them, alive", "text": "\n".join(host_steps(game, data)), "port": host_next(game, data)})
 	if Moons.begun(game) and not Moons.met(game, "hollow"):
-		items.append({"title": "The cold place", "text": "Hollow, at Scree in Ashfall, will talk to a ship that listens. Go there, and walk out over the ice to the old relay. The ship thinks it knows how to make the parasites let go.", "port": data.moons.moons.hollow.place})
+		items.append({"title": "The cold place", "text": "Something at Scree, in Ashfall, will talk to a ship that listens. Go there, and walk out over the ice to the old relay. The ship thinks it knows how to make the parasites let go.", "port": data.moons.moons.hollow.place})
 	var on: String = Moons.active(game)
 	if on != "":
 		var m: Dictionary = data.moons.moons[on]
@@ -33,8 +36,23 @@ static func plot_items(game, data) -> Array:
 			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
 		else:
 			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s: %d of %d %s. %s" % [m.name, Moons.progress(game, on), now.need, now.what, now.ask] + " When you have it, take it to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": ""})
+			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": ""})
+	var world: String = Chord.next(game)
+	if world != "":
+		items.append({"title": "The seven worlds", "text": "Released %d of 7. The next is %s, in %s, but you can do them in any order: the Dock page lists them. Come in by running silent, with %d cr to charge the core, and hold still under the hunter until the note is out." % [Chord.released(game).size(), Words.port(data, world), data.systems[data.system_of(world)].name, data.chord.cost], "port": world})
 	return items
+
+
+# The nearest places that offer the kind of work a Moon is asking for, or "".
+static func work_places(game, data) -> String:
+	var far := {}
+	for p in Moons.work_at(game):
+		var path: Array = [] if p == game.port else Routes.plan(game, p)
+		if p == game.port or not path.is_empty():
+			far[p] = 0 if p == game.port else Routes.summary(game, path).days
+	var near: Array = far.keys()
+	near.sort_custom(func(a, b): return far[a] < far[b] or far[a] == far[b] and a < b)
+	return "" if near.is_empty() else "The nearest places where work like that comes up: %s." % Places.listed(near.slice(0, 4).map(func(p): return "%s in %s" % [Words.port(data, p), data.systems[data.system_of(p)].name]))
 
 
 # Chapter 4 in order: what is done, what is still to do, and where.

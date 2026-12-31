@@ -2,6 +2,8 @@
 # place and leads the Captain, step by step, to see why it went cold and quiet. Code owns every step; nothing a model says moves it.
 extends RefCounted
 
+const Choir = preload("choir.gd")
+
 
 static func begun(game) -> bool:
 	return not game.moons.is_empty()
@@ -67,8 +69,59 @@ static func total(game, id: String) -> int:
 	return n
 
 
+# Warden's proof is the relics in the hold, whenever they were found. Hearth's last piece is somebody alive in the brig: hand them
+# over for the money, and there is somebody else to find.
 static func proof(game, id: String) -> int:
-	return mini(game.moons.get("proof", {}).get(id, 0), total(game, id))
+	var all := total(game, id)
+	if game.data.moons.trials[id].stages[-1].get("holds", false):
+		return mini(relics_held(game), all)
+	var n: int = mini(game.moons.get("proof", {}).get(id, 0), all)
+	return all - 1 if n == all and game.data.moons.trials[id].get("needs_prisoner", false) and not _someone(game) else n
+
+
+static func relics_held(game) -> int:
+	var n := 0
+	for id in Choir.relics(game):
+		n += game.finds[id].raw + game.finds[id].tested
+	return n
+
+
+# Is there somebody living under guard? (A contract killing also leaves a claim in `prisoner`, but nobody in the brig.)
+static func _someone(game) -> bool:
+	var Bounty = load("res://core/bounty.gd")
+	return not game.prisoner.is_empty() and Bounty.kind(Bounty.entry(game, game.prisoner.id)) != "mark"
+
+
+# Two relics for Warden, out of the hold.
+static func _give_relics(game, n: int) -> void:
+	for id in Choir.relics(game):
+		for which in ["raw", "tested"]:
+			var some: int = mini(n, game.finds[id][which])
+			game.finds[id][which] -= some
+			n -= some
+		if game.finds[id].raw + game.finds[id].tested == 0:
+			game.finds.erase(id)
+
+
+# Where the work that counts for this stage is offered, so that the Captain can be told: places with such a job, or somebody who
+# wants a ship followed. The bars' warrants and the relic sites come and go, and are heard of in the bars.
+static func work_at(game) -> Array:
+	var id := active(game)
+	if id == "" or complete(game, id):
+		return []
+	var now := current(game, id)
+	var kinds: Array = [now.kind] + now.get("also", []).filter(func(w): return w.kind == "deck_end").map(func(w): return w.where.type)
+	var out: Array = []
+	if "trace_paid" in kinds:
+		out.append_array(game.data.tracking.traces.map(func(t): return t.from))
+	for j in game.data.jobs.values():
+		if j.type in kinds or j.get("intercept", false) and "captured" in kinds or j.has("boarding") and "boarded" in kinds:
+			out.append(j.from_port)
+	var once: Array = []
+	for p in out:
+		if not p in once:
+			once.append(p)
+	return once
 
 
 # Which stage the proof so far has reached, and how far into it.
@@ -111,15 +164,22 @@ static func note(game) -> void:
 	if id == "":
 		return
 	for e in game.events.duplicate():
+		if current(game, id).get("holds", false):          # what is in the hold is the proof: only say so
+			if _way(game, current(game, id), e) and not e.get("lost", false):
+				game.moons["day"] = game.day()
+				game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": current(game, id).need, "what": current(game, id).what, "done": 1 if complete(game, id) else 0})
+				return
+			continue
 		if complete(game, id) or not _counts(game, current(game, id), e):
 			continue
 		var before := stage_of(game, id)
+		var now := current(game, id)          # the stage this counts for: when it is the last of it, that is what is told
+		var n: int = progress(game, id) + 1
 		var proofs: Dictionary = game.moons.get("proof", {})
 		proofs[id] = proof(game, id) + 1
 		game.moons["proof"] = proofs
 		game.moons["day"] = game.day()          # the last day anything moved: only comms.gd reads it
-		var now := current(game, id)
-		game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
+		game.events.append({"kind": "moon_proof", "moon": id, "n": n, "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
 		if stage_of(game, id) != before:
 			game.events.append({"kind": "moon_stage", "moon": id, "stage": stage_of(game, id)})
 
@@ -154,7 +214,10 @@ static func hand_in(game, id: Variant) -> String:
 		return "nothing can be handed over here"
 	var t: Dictionary = game.data.moons.trials[id]
 	if t.get("needs_prisoner", false):
+		load("res://core/bounty.gd")._close(game, game.prisoner.id)      # the same person isn't wanted again next week
 		game.prisoner = {}
+	if t.stages[-1].get("holds", false):
+		_give_relics(game, total(game, id))
 	game.moons.met.append(id)
 	game.moons["day"] = game.day()
 	game.lay_up(t.days)

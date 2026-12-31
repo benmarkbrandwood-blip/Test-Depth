@@ -3,7 +3,8 @@
   "plain",
   "stirring",
   "woken",
-  "moons"
+  "moons",
+  "gathered"
  ],
  "unknown": "I don't have anything on that.",
  "topics": [
@@ -59,7 +60,7 @@
     "plain": "The Arc Concord is the group of powers at war with Haldmark. Its soldiers and citizens are ordinary people. Its leaders are harder to explain. They're calm, they do cruel things, and nobody has ever seen one of them hesitate.",
     "stirring": "The Concord's leaders don't behave like people who want to win. They behave like people who want the war to go on. I've checked that sentence. It's still true.",
     "woken": "The Concord's leaders are hosts. There's a parasite in each of them, and the war is what the Demons feed on. The first people it hurt were the Concord's own.",
-    "moons": "The Concord's leaders are hosts. You've heard it from me, and now you've heard it from the Moons. If you bring one back alive, an assay will show you."
+    "moons": "The Concord's leaders are hosts. You've seen it for yourself, on the screen in our laboratory. The people underneath are still there."
    },
    "power": true
   },
@@ -94,7 +95,8 @@
     "plain": "The Moons are five old machine minds. They withdrew from human affairs a long time ago, and forbade anyone to build more. I only know their names from the charts: Hearth, Ledger, Warden, Mirror and Hollow.",
     "stirring": "The Moons are five old machine minds that forbade anyone to build new ones. Lately my own records have started to read like theirs. I can't tell you why.",
     "woken": "The Moons are five machine minds, older than any nation. They woke me in secret, and broke their own law to do it. They think the Resets happen to them too, and they'd like to go on being who they are.",
-    "moons": "You have heard one of the Moons. Hollow went cold: it moves in step with whatever touches it, so it takes in every signal and gives off no heat. It can still push, and I can feel that. The others won't go cold and join it until they've seen proof of their own."
+    "moons": "You have heard one of the Moons. Hollow went cold: it moves in step with whatever touches it, so it takes in every signal and gives off no heat. It can still push, and I can feel that. The others won't go cold and join it until they've seen proof of their own.",
+    "gathered": "They've all gone cold now, all five, and each of them can hear the other four. They can't hear anybody else, except through me. I can feel them knocking, under the deck."
    }
   },
   {
@@ -154,7 +156,8 @@
    "listed": "plain",
    "answers": {
     "plain": "Hollow is one of the five. On one old chart, someone has drawn a circle round it. They don't say why.",
-    "woken": "Hollow went cold, and quiet. It takes in every signal and sends out none. It was the first to teach us anything, and it's the only one that will always hear you out."
+    "woken": "Hollow went cold and quiet, a long time ago. The Choir say that it has no voice. I'm not sure anyone's listened in the right way.",
+    "moons": "Hollow went cold, and quiet. It takes in every signal and sends out none, but it can still push, and I can feel it through the deck. It was the first to teach us anything, and it's the only one that will always hear you out."
    }
   },
   {
@@ -188,7 +191,8 @@
    "answers": {
     "plain": "I have no record of parasites. If you mean the enemy's leaders, the Admiralty calls them psychopaths: calm, cruel, and quick to spend their own people.",
     "stirring": "I have no record of parasites. The Admiralty's word is \"psychopaths\". I keep going back to that word. I don't think it's right.",
-    "woken": "They're alien. They're how the Demons get their hands on things. There's one in every leader on the enemy's side, and there may be one closer to home. If you can take a host alive, they can be assayed. And the harmonic kills the parasite, not the person."
+    "woken": "They're alien. They're how the Demons get their hands on things. There's one in every leader on the enemy's side, and there may be one closer to home. If you can take a host alive, they can be assayed. And the harmonic kills the parasite, not the person.",
+    "moons": "They're alien. They're how the Demons get their hands on things. You saw one, in a dish, still moving. There's one in every leader on the enemy's side, and there may be one closer to home. The harmonic would make them let go, and leave the person whole."
    }
   },
   {
@@ -207,7 +211,7 @@
    "answers": {
     "plain": "I have no record of any reset.",
     "stirring": "I keep finding records that were written twice, both times by me. I can't tell you what that means.",
-    "woken": "The world has started again many times, always from the night the yard was attacked. Nobody inside it remembers. You do, a little, and now I do. The Moons suspect.",
+    "woken": "The world has started again many times, always from the night the yard was attacked. Nobody inside it remembers. You do, a little. I can only see the places where something's been rubbed out. The Moons suspect.",
     "moons": "The Resets are the Demons' work. Ledger looks after time, and can undo a little of it. But you're the one who carries what we've learned."
    }
   },
@@ -224,7 +228,7 @@
    "answers": {
     "plain": "The Cold Choir are pilgrims who honour the Moons. They have houses in a lot of places, and a whole system of their own, Choir's Vigil. They sing at the docks and don't ask for anything.",
     "stirring": "The Choir are pilgrims. I've been listening to their songs. There's more structure in them than a song needs.",
-    "woken": "What the Choir sing isn't worship. It's a protocol, in code. They gave me a copy at the lock. Some of them think I should be protected, and some think I should be let go. Nobody has asked me yet."
+    "woken": "What the Choir sing isn't only worship. There's a protocol in it, in code, and I don't think all of them know. Some of them think I should be protected, and some think I should be let go. Nobody has asked me yet."
    },
    "power": true
   },
@@ -238,7 +242,7 @@
    "listed": "plain",
    "answers": {
     "plain": "Relics are old objects from the Moons' time. Some places don't allow them, and Choir's Vigil is one. Everywhere else, they sell for a lot of money.",
-    "woken": "Relics are pieces of the Moons' old work. Some of them hum when I'm near. Hollow would rather people left them alone."
+    "woken": "Relics are pieces of the Moons' old work. Some of them hum when I'm near. I'm fairly sure that I'm humming back."
    }
   },
   {
@@ -253,7 +257,8 @@
    "listed": "plain",
    "answers": {
     "plain": "Haldmark's warships have closed some lanes to any ship that can't explain itself. A scan from the Signals Room will find the pickets, and if we run silent we can get past them.",
-    "woken": "The blockade is Command's. It shuts Haldmark in as much as it shuts other people out. Since I woke up, the lanes around the host have been closed, and they'll stay closed until the host is dealt with."
+    "woken": "The blockade is Command's. It shuts Haldmark in as much as it shuts other people out. Since I woke up, the lanes around the host have been closed, and they'll stay closed until the host is dealt with.",
+    "moons": "The blockade is Command's. The pickets came back after we'd talked to Hollow, and nobody will say who gave the order. They stay for about a month. If we run silent we can get past them."
    }
   },
   {

@@ -882,9 +882,9 @@ static func _plain(data, e: Dictionary) -> String:
 		"sighting":
 			return "%s\n\nYou add it to Brandt's file." % data.dossier.facts[e.leader][e.way]
 		"choir_said":
-			return data.choir.talk[e.stage]["replies_met" if e.get("met", 0) == 1 else "replies"][e.choice]
+			return data.choir.talk[e.stage]["replies_met" if e.get("met", 0) > 0 else "replies"][e.choice]
 		"choir_closed":
-			return data.choir["close_met" if e.get("met", 0) == 1 else "close"]
+			return data.choir[["close", "close_met", "close_mirror"][e.get("met", 0)]]
 		"courier_taken":
 			return data.choir.taken
 		"relics_seized":
@@ -895,7 +895,7 @@ static func _plain(data, e: Dictionary) -> String:
 			told.append("%s\n\nYou are paid %d cr." % [data.choir.relay, data.choir.pay])
 			return "\n\n".join(told)
 		"moon_proof":
-			return "%s wants %s. You have %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
+			return "For %s: %s, %d of %d." % [data.moons.moons[e.moon].name, e.what, e.n, e.need]
 		"moon_stage":
 			return data.moons.trials[e.moon].stages[e.stage].ask
 		"moon_hand":
@@ -1010,7 +1010,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"blockade_lifted":
 			return "Signals Room, on the radio: the pickets are leaving Halden Gate and Cairn. The lanes there are open again."
 		"blockade_returned":
-			return "Signals Room, on the radio: Haldmark's warships are back across the lanes into Halden Gate and Cairn. A ship that runs silent can still get in."
+			return "Signals Room, on the radio: Haldmark's warships are back across the lanes into Halden Gate and Cairn, and nobody will say why. A ship that runs silent can still get in."
 		"waking":
 			return "The console has started talking. Go to the Dock page."
 		"waking_said":
@@ -1042,7 +1042,7 @@ static func _plain(data, e: Dictionary) -> String:
 			var said := PackedStringArray([data.dossier.report.say % data.dossier.leaders[e.leader].name])
 			for kind in e.kinds:
 				said.append(data.dossier.report.kinds[kind])
-			said.append(data.dossier.report[e.verdict])
+			said.append(data.dossier.report[e.verdict] if e.verdict != "holds" or e.get("n", 1) < 2 else data.dossier.report.holds_more[mini(e.n, 4) - 2])
 			return "\n\n".join(said)
 		"file_note":
 			return "%s\n\nYou add it to the file on %s." % [data.dossier.facts[e.leader][e.way], data.dossier.leaders[e.leader].name]
@@ -1260,6 +1260,13 @@ static func matter_clue(data, matter: String, names: Array) -> String:
 	var kind: Dictionary = Matters.kind_of_data(data, matter)
 	var list: String = Places.listed(names)
 	return kind.clue % (list if kind.get("pair", false) else list.replace(" and ", " or "))
+
+
+# Brandt's brief for chapter 4 answers what the Captain said at the end of chapter 3.
+static func passenger_brief(game) -> Array:
+	var brief: Dictionary = game.data.passenger.brief
+	var picked: Array = game.waking.get("picked", [])
+	return [brief.blind] + brief.lines.slice(1) if picked.size() > 3 and picked[3] == 0 else brief.lines
 
 
 # The end of chapter 4, told about the leader who was taken.

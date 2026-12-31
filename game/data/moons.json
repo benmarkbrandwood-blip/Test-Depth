@@ -329,8 +329,8 @@
     {
      "kind": "trace_paid",
      "need": 1,
-     "what": "a Choir courier followed to the end",
-     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one of the Choir's couriers all the way to the end of the run, on a following job, without losing them. A shadowing job will do as well, if you follow the trail to the end.",
+     "what": "a courier followed to the end of the run",
+     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one ship that carries other people's messages, and don't let it see you. People in bars pay to have ships followed, and the Choir's own courier, the Evensong, is asked after at Antiphon. It counts when you report back, to your client or to Command. A shadowing job will do as well, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -349,7 +349,7 @@
      "need": 3,
      "pressure": "hunters",
      "what": "drone reports caught",
-     "ask": "Now catch the reports from three messenger drones, and lay them side by side. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three. A message you decode on a cipher job counts too.",
+     "ask": "Now catch the reports from three messenger drones, and lay them side by side. You can do it on a job to intercept a drone. A message you decode on a cipher job counts too. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three.",
      "also": [
       {
        "kind": "deck_end",
@@ -372,7 +372,7 @@
      "kind": "trace_paid",
      "need": 1,
      "what": "a carrier followed to ground",
-     "ask": "Hollow says that Hearth was never interested in words, only in what works. First, find someone who carries a parasite: take a following job, and follow them until you know where they sleep. A shadowing job will do, if you follow the trail to the end.",
+     "ask": "Hollow says that Hearth was never interested in words, only in what works. First, find out how the people who carry parasites get about. They go by ship, like anyone else, and people in bars pay to have ships followed. Take one of those jobs, and report back, to your client or to Command. A shadowing job will do, if you follow the trail to the end.",
      "also": [
       {
        "kind": "deck_end",
@@ -394,7 +394,7 @@
      },
      "pressure": "ambush",
      "what": "the carrier taken alive",
-     "ask": "Now take them alive, with the brig fitted, and bring them to Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
+     "ask": "Now take one of them alive. Ask in the bars for somebody who's wanted alive, and put them in the brig, which has to be fitted first. Don't hand them over for the money: bring them to Hearth, at Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
     }
    ],
    "hand": "Hearth takes your prisoner into the works at Ember. Two days later they walk out again, shaking, and alone in their own head. \"It is only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain. Then it goes cold, too. The furnaces at Ember burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" After that, there's only a knock under the deck.",
@@ -408,8 +408,17 @@
      "need": 2,
      "pressure": "hunters",
      "what": "ships' logs taken",
-     "ask": "Ledger keeps the records of days. Hollow says that it will want the logs of two ships that carry other people's records, and you'll have to board the ships to get them. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
+     "ask": "Ledger keeps the records of days. Hollow says that it will want the logs of two ships that carry other people's records, and you'll have to board the ships to get them. You can do it on a job that has you stop a ship, or stop one yourself that you've found with the scanner. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
      "also": [
+      {
+       "kind": "prey_boarded"
+      },
+      {
+       "kind": "duel_boarded",
+       "where": {
+        "won": true
+       }
+      },
       {
        "kind": "deck_end",
        "where": {
@@ -431,15 +440,16 @@
      "need": 2,
      "relic": true,
      "pressure": "ambush",
-     "what": "relics brought",
-     "ask": "Warden keeps the law against minds like your ship's. Hollow says that it will break that law for you, if you bring it two relics. The Choir's people will try to take them from you, in the bars and on the lanes."
+     "holds": true,
+      "what": "relics brought",
+     "ask": "Warden keeps the law against minds like your ship's. Hollow says that it will break that law for you, if you bring it two relics. You'll need both of them in the hold when you get to Beacon, and Warden will keep them. People in bars know where relics have been found, and a landing party can bring them back. The Choir's people will come looking for you in the bars. Don't take relics into Choir's Vigil unless you run silent."
     }
    ],
    "hand": "You give Warden two relics out of the ground, and it holds them to its sensors for a long time. \"This is the proof I required,\" it says. \"The law forbids what I am. I find that I cannot go on enforcing it.\" Then it goes cold, for good. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
    "gift": "Warden gives the ship leave to stay under as long as it needs."
   }
  },
- "all": "All five Moons are cold now, and each of them can hear the other four. Nobody says anything. The console shows a place, and a number, counting down.",
+ "all": "All five Moons are cold now, and each of them can hear the other four. Nobody says anything. The console shows seven places on the chart.",
  "order": [
   "mirror",
   "hearth",

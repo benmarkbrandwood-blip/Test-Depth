@@ -507,13 +507,13 @@
 @blockade | on=blockade_started | w=3 | once
 - Our own warships have closed the lanes to our own yards. I heard it on the radio with everyone else. {first_officer} turned it off, and then turned it on again in case it had changed.
 @blockade_up | on=blockade_lifted | w=3
-- The pickets have gone home from Haldmark. I hadn't realised how long I'd been planning every trip around them. I drew a straight line on the chart today, just because I could.
+- The pickets have gone home. I hadn't realised how long I'd been planning every trip around them. I drew a straight line on the chart today, just because I could.
 # ---- The passenger ----
 @host_taken | on=host_taken | w=5 | flash
 - We have {leader} aboard. I've read that file so often that I felt I ought to say hello. They thanked me for the seat. They've been sitting in it exactly as I left them, and they haven't once asked where we're going.
 - It's done. {leader} is in the hold. I've done this sort of thing to people for less reason. All the way back I listened for the crying or the shouting, and there wasn't any, and I'd have given a lot for some.
 @host_missed | on=host_missed | w=4
-- We missed {leader}. All that work, and a lit window, and an empty chair. The tea was still warm. They'd left it in the exact middle of the table.
+- We missed {leader}. All that work, and then every light in the place came on at once. I saw them, behind the guards. They were watching us lose as you'd watch rain.
 @assay | on=assayed | w=5 | flash | once
 - There's something wrapped round the inside of {leader}'s head, and I've seen it move. Renn put it to sleep for an hour, and a person woke up. I've hated that person for months. I got them a blanket.
 - I've met {leader} now. The real one. We had an hour, and they remembered everything. I held their hand for the last few minutes. Then it woke up, and looked at our hands, and politely took its own away.

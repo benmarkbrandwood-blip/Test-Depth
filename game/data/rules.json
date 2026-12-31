@@ -653,7 +653,7 @@
    },
    "moon_stage": {
     "amount": 2500,
-    "text": "%d cr arrives in the ship's account the same hour, toward the next part of it."
+    "text": "The ship draws %d cr from Hollow's old account, toward the next part of it."
    },
    "moon_hand": {
     "amount": 5000,
@@ -661,7 +661,7 @@
    },
    "chord_released": {
     "amount": 2000,
-    "text": "The ship's account is %d cr better off by morning. The other Moons are paying your way."
+    "text": "The ship draws %d cr from the accounts that the Moons left it. They won't be needing them."
    }
   }
  },

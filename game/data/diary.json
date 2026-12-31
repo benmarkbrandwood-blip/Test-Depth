@@ -2229,7 +2229,7 @@
    "id": "blockade_up",
    "weight": 3,
    "lines": [
-    "The pickets have gone home from Haldmark. I hadn't realised how long I'd been planning every trip around them. I drew a straight line on the chart today, just because I could."
+    "The pickets have gone home. I hadn't realised how long I'd been planning every trip around them. I drew a straight line on the chart today, just because I could."
    ],
    "on": [
     "blockade_lifted"
@@ -2251,7 +2251,7 @@
    "id": "host_missed",
    "weight": 4,
    "lines": [
-    "We missed {leader}. All that work, and a lit window, and an empty chair. The tea was still warm. They'd left it in the exact middle of the table."
+    "We missed {leader}. All that work, and then every light in the place came on at once. I saw them, behind the guards. They were watching us lose as you'd watch rain."
    ],
    "on": [
     "host_missed"

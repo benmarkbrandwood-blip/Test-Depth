@@ -131,6 +131,7 @@ func _init() -> void:
 		test_board_party()
 		test_deck()
 		test_trial_ways()
+		test_story_told()
 		test_peace()
 		test_area_warship()
 		test_peril()
@@ -3317,7 +3318,7 @@ func test_encyclopedia() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var game = fresh()
 	var before: String = Save.to_text(game)
-	check(not data.lore.topics.is_empty() and data.lore.stages == ["plain", "stirring", "woken", "moons"], "lore is loaded")
+	check(not data.lore.topics.is_empty() and data.lore.stages == ["plain", "stirring", "woken", "moons", "gathered"], "lore is loaded")
 	var late := ["parasite", "demon", "host ", "reset", "outside time", "Waking", "Attention is how", "harmonic kills", "assay"]
 	var ids := {}
 	for topic in data.lore.topics:
@@ -5086,7 +5087,7 @@ func test_moons() -> void:
 	check(Moons.proof(game, "mirror") == 0, "nothing counts out of its turn")
 	game.events = [{"kind": "trace_paid"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_stage"), "the courier followed, the next stage opens")
+	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_proof" and e.n == 1 and e.need == 1) and game.events.any(func(e): return e.kind == "moon_stage"), "the courier followed, the next stage opens")
 	check(Moons.pressure(game, "hunters") and not Moons.pressure(game, "ambush"), "and now hunters are on every run")
 	game.port = "haven"
 	game.visit = game.new_visit()
@@ -5119,11 +5120,16 @@ func test_moons() -> void:
 	Moons.note(game)
 	game.port = "ember"
 	game.visit = game.new_visit()
-	check(Moons.complete(game, "hearth") and Moons.ready_here(game) == "", "Hearth wants the person brought, not a rumour of one")
+	check(not Moons.complete(game, "hearth") and Moons.ready_here(game) == "" and Moons.current(game, "hearth").kind == "prisoner_taken" and Comms.hint(game).call == "gather", "Hearth wants the person brought: handed over for the money, there's another to find")
+	var killed: String = data.bounty.warrants.filter(func(w): return w.get("kind", "") == "mark")[0].id
+	game.prisoner = {"id": killed, "day": game.day()}
+	check(not Moons.complete(game, "hearth"), "and a claim for a killing is nobody in the brig")
 	game.prisoner = {"id": "pettifer", "day": game.day()}
-	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and game.prisoner.is_empty(), "handed over, and kept")
+	check(Moons.complete(game, "hearth") and Moons.ready_here(game) == "hearth", "with somebody aboard it is ready")
+	check(load("res://ui/words.gd").event(data, {"kind": "moon_proof", "moon": "mirror", "what": "a thing", "n": 1, "need": 1}, 0) == "For Mirror: a thing, 1 of 1.", "a step finished is told as finished")
+	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and game.prisoner.is_empty() and game.served.has("pettifer"), "handed over, and kept, and not wanted again at once")
 	game.voyage = {}
-	game.events = [{"kind": "boarded"}, {"kind": "boarded"}]
+	game.events = [{"kind": "duel_boarded", "won": true}, {"kind": "prey_boarded"}]      # ships stopped by the Captain's own hand count too
 	Moons.note(game)
 	game.port = "fathom"
 	game.visit = game.new_visit()
@@ -5131,9 +5137,13 @@ func test_moons() -> void:
 	game.voyage = {}
 	game.events = [{"kind": "took", "item": plant, "lost": false}, {"kind": "took", "item": relic, "lost": false}, {"kind": "took", "item": relic, "lost": false}]
 	Moons.note(game)
+	check(not Moons.complete(game, "warden"), "Warden wants relics in the hold, not relics once found")
+	game.finds = {relic: {"raw": 2, "tested": 1}}
+	Moons.note(game)
+	check(Moons.complete(game, "warden") and game.events.any(func(e): return e.kind == "moon_proof" and e.moon == "warden" and e.done == 1), "two in the hold will do")
 	game.port = "beacon"
 	game.visit = game.new_visit()
-	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "", "and Warden its two relics")
+	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "" and game.finds[relic].raw + game.finds[relic].tested == 1, "and Warden keeps two of the three")
 	check(Moons.gathered(game) and Comms.hint(game).call == "chord", "all five are listening")
 	check(Moons.has_transducer(game), "the ship has its transducer")
 	game.moons.rung = []
@@ -6044,6 +6054,12 @@ func test_choir() -> void:
 		for e in game.events:
 			if e.kind in ["choir_said", "choir_closed"]:
 				told += W.event(data, e, 0) + "\n"
+	game.moons.choir_talk = 1
+	game.moons.met = ["hollow", "mirror"]
+	game.apply({"type": "choir_say", "choice": 0})
+	var late: String = "\n".join(game.events.filter(func(e): return e.kind == "choir_closed").map(func(e): return W.event(data, e, 0)))
+	check(late.contains("gone quiet") and not late.contains("The next one"), "with Mirror cold already, the elder has noticed")
+	game.moons.met = ["hollow"]
 	check(told.contains("Mirror") and told.contains("Antiphon") and not told.contains("when you're ready") and not told.contains("like to go to the cold place"), "with Hollow met first, the elder leads on to Mirror instead")
 	check(ShipVoice.written(game, "where is the cold place?").contains("Mirror is next, at Antiphon"), "and the ship says who is next")
 	game.moons.met = []
@@ -7504,3 +7520,53 @@ func test_night_out() -> void:
 		game.watch = d * 4
 		check(Pages.night_out(game).all(func(o): return o.quiet == 1), "no casino at %s" % game.port)
 
+
+
+# Each part of the story says enough to go on, whichever way it was come to (docs/audit-story-2026-12-31.md).
+func test_story_told() -> void:
+	var Comms = load("res://core/comms.gd")
+	var Dossier = load("res://core/dossier.gd")
+	var Moons = load("res://core/moons.gd")
+	var Choir = load("res://core/choir.gd")
+	var Plot = load("res://ui/plot.gd")
+	var W = load("res://ui/words.gd")
+	var game = fresh()
+	game.chapter = _closed()
+	var proof := func(id, told): return [{"leader": id, "way": "talk", "day": 1, "told": told}, {"leader": id, "way": "dispatch", "day": 2, "told": told}]
+	game.dossier = {"brief": "orrey", "seen": proof.call("orrey", true)}
+	check(Dossier.leader(game).is_empty() and Comms.hint(game).call == "more" and not Dossier.to_watch(game, "orrey"), "a file made to hold by talk alone: nobody is sent to watch any more")
+	var said: String = Comms.say(game, 0)
+	check(not said.contains("Orrey") and said.contains("Vant at") and said.contains("Sennet at") and said.contains("Pry at"), "the leaders still wanted are named, with where they are: " + said)
+	var lines := {}
+	for id in ["vant", "sennet", "pry"]:
+		game.dossier.seen += proof.call(id, false)
+		game.events = []
+		Dossier.tell(game, id)
+		lines[W.event(data, game.events[-1], 0).get_slice("\n\n", 3)] = true
+	check(lines.size() == 3 and Dossier.all_hold(game), "Brandt says something of their own to each file that holds")
+	game.dossier["closed"] = 1
+	game.dossier["orders"] = 0
+	game.waking = {"day": 1, "stage": data.waking.stages.size(), "picked": [0, 0, 0, 0], "done": 1}
+	check(W.passenger_brief(game)[0].contains("blind") and W.passenger_brief(game).size() == data.passenger.brief.lines.size(), "Brandt answers what was said")
+	game.waking.picked[3] = 1
+	check(W.passenger_brief(game) == data.passenger.brief.lines, "either way")
+	game.passenger = {"asked": 1, "id": "vant", "done": 2}
+	game.moons = {"day": 2, "heard": ["hollow"], "met": [], "talk": {}, "back": 0}
+	check(not Plot.plot_items(game, data).any(func(i): return i.text.contains("Hollow")), "the cold place has no name until the Captain has been there")
+	game.moons.met = ["hollow"]
+	game.moons.courier = {"day": 3}
+	check(Comms.hint(game).call == "courier" and Comms.hint(game, false).call == "gather", "with the package aboard, the Moons' work is still known")
+	check(ShipVoice.written(game, "what next?").contains("Mirror"), "and the ship says so")
+	for id in data.moons.order:
+		var at: Array = Moons.work_at(game)
+		for p in at:
+			check(data.ports.has(p), "work for %s at a real place" % id)
+		check((id in ["mirror", "ledger", "hearth"]) == not at.is_empty(), "%s: where to look for the work" % id)
+		check(at.is_empty() or Plot.work_places(game, data).contains(" in "), "and it is told")
+		game.moons.met.append(id)
+	check(ShipVoice.lore_stage(game) == "gathered" and not ShipVoice.written(game, "what are the moons").contains("won't go cold"), "with all five cold, the ship doesn't say they are waiting")
+	check(Plot.plot_items(game, data).any(func(i): return i.title == "The seven worlds" and i.port == data.chord.order[0]), "the seven worlds are on the Jobs page")
+	game.moons.erase("courier")
+	check(Choir.can_ask(game), "the errand is there to the end")
+	game.moons["chord"] = {"released": data.chord.order.duplicate(), "attention": 7, "freed": game.day()}
+	check(not Choir.can_ask(game), "but not once the wave has gone")

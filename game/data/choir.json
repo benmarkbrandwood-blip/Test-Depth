@@ -7,7 +7,7 @@
  "ask": [
   "\"I have a package that needs carrying, Captain. It's a relic. It's for a monk at Cantor, in Choir's Vigil.\"",
   "\"In return, the monk will tell you a name: the name of whatever it is the parasites answer to. We've been guessing at it for years. I'd very much like to stop guessing.\"",
-  "\"I should warn you that the Choir don't allow relics in, and they don't make exceptions. If you want to keep it, come in dark. If you'd rather meet them, come in openly. I'll leave that to you.\""
+  "\"I should warn you that the Choir don't allow relics in, and they don't make exceptions. If you want to put it in the monk's own hands, come in dark. If you come in openly, the Choir will take it at the lock, and you'll have to talk to them. I'll leave that to you.\""
  ],
  "taken": "The package is at the dock office, in your name. It's something wrapped in grey cloth, and it's warmer than the room. There's a card tucked into the string, in Brandt's handwriting: \"Cantor. Please don't open it.\"",
  "seized": [
@@ -39,17 +39,21 @@
    ],
    "replies": [
     "\"For five who don't answer us any more. A long time ago, we were told to keep the lamps lit until they did. We don't know if they can hear. We keep them lit.\"",
-    "\"Because they don't belong to us, or to you. They were made for the five, and the one in your hold is asleep. Command may not have known that. Or they knew, and sent you anyway.\""
+    "\"Because they don't belong to us, or to you. They were made for the five, and the one you brought us is asleep. Command may not have known that. Or they knew, and sent you anyway.\""
    ],
    "replies_met": [
     "\"For five who don't answer us any more. A long time ago, we were told to keep the lamps lit until they did. We don't know if they can hear.\" You tell the elder that one of them can, and that it's been knocking the whole time. The elder has to sit down.",
-    "\"Because they don't belong to us, or to you. They were made for the five, and the one in your hold is asleep.\" The elder looks at you for a while. \"But you've met one of the five, haven't you? You've got ice on your boots.\""
+    "\"Because they don't belong to us, or to you. They were made for the five, and the one you brought us is asleep.\" The elder looks at you for a while. \"But you've met one of the five, haven't you? You stand like somebody who's listening to the floor.\""
+   ],
+   "lines_dark": [
+    "You're casting off again when you see that there's somebody standing in the lock. It's one of the elders, in grey cloth. The face behind it is mostly metal, and very old, and kind. \"You came in without your lights on,\" says the elder. \"We do hear people, you know. We just don't always say.\"",
+    "\"We're the Cold Choir. People say that we pray. Mostly we keep watch. The person who sent you thinks we're a cult.\" The elder considers this. \"We are a bit.\""
    ]
   },
   {
    "title": "What is sung",
    "lines": [
-    "\"We sing the same words every night,\" says the elder. \"Say them, if you like. It's why we let you in.\"",
+    "\"We sing the same words every night,\" says the elder. \"Say them, if you like. Hardly anybody asks to.\"",
     "\"What is given to the quiet is not lost.\""
    ],
    "choices": [
@@ -67,5 +71,6 @@
   }
  ],
  "close": "The elder turns away, and the lock closes. For a moment, the console shows nothing. Then the ship says, \"I'd like to go to the cold place, Captain.\"",
+ "close_mirror": "The elder walks you back to the lock. \"Mirror's gone quiet. We sang to it last night, as we always do, and for the first time nobody was turning the words over.\" You say that it's with Hollow now, and that it can be felt through the deck. \"Then we'll sing with our shoes off,\" says the elder. The lock closes. \"I like them,\" says the ship.",
  "close_met": "The elder walks you back to the lock. \"The next one's Mirror, at Antiphon. It's the one we sing to. It won't believe you just because you say so. Follow one of our couriers to the end of the run, and you'll see how its words are made.\" The lock closes. \"That's three of us who can feel it now, Captain,\" says the ship."
 }

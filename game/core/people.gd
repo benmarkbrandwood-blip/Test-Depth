@@ -120,7 +120,7 @@ static func _moons(game, out: Array) -> void:
 		if id == "hollow" and not Moons.met(game, id):
 			continue                     # not yet named: the ship tells of "the cold place" (ship_voice.gd)
 		_add(out, m.name, "moons", "%s is one of the Moons. It keeps to %s, in %s. %s" % [m.name, game.data.ports[m.place].name, game.data.systems[game.data.system_of(m.place)].name,
-			"You've met it." if Moons.met(game, id) else "You haven't met it yet."])
+			"You've met it." if id == "hollow" and Moons.met(game, id) else "It's gone cold, to join Hollow." if Moons.met(game, id) else "You haven't met it yet."])
 
 
 # Part 2: the eight in the open register, the four from the Fund once the page shows them, and people met in the work.

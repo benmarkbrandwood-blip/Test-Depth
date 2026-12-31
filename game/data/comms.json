@@ -22,7 +22,7 @@
   "moon_heard": "Our guest talked about a cold place, at Scree, in Ashfall. I've marked it on the map.",
   "moon_visit": "There's something listening at Scree. It knows I'm awake.",
   "moon_met": "Hollow can't call the others, so I'll carry its knock to them. I've started winding the coil.",
-  "moon_proof": "We have proof for one of the Moons. It's in the hold.",
+  "moon_proof": "We have something for the Moon we're working for. I've made a note of it.",
   "moon_hand": "One of the Moons has what it asked for, and it's gone cold. I can feel it through the deck.",
   "moon_stage": "That's another step in a Moon's trial.",
   "courier_done": "The Choir have told us a name.",
@@ -56,8 +56,8 @@
    "The file on %s holds up. It's %s, in %s. We should come in dark. There are guards."
   ],
   "more": [
-   "\"We can't prove any of them yet, Captain. Go where they are and watch them, or bring me their messages, or what people say about them in the bars. Two different kinds of proof will do it.\"",
-   "We can't prove anything about any of the leaders yet. I think we should listen more."
+   "\"I still need a file that holds on %s, Captain. Go where they are and watch them, or bring me their messages, or what people say about them in the bars. Two different kinds of proof will do it.\"",
+   "We still need a file that holds on %s. I think we should listen more."
   ],
   "assay": [
    "\"My surgeon's waiting at your dock, Captain. Let them do their work.\"",
@@ -84,7 +84,7 @@
    "We have what %s asked for. It's time to go to %s, in %s."
   ],
   "courier": [
-   "\"The package is for Cantor, Captain. Come in dark if you want to keep hold of it, or openly if you'd like to meet them.\"",
+   "\"The package is for Cantor, Captain. Come in dark if you want to hand it over yourself, or openly if you don't mind the Choir taking it at the lock.\"",
    "The package is for Cantor, in Choir's Vigil. If they see us, they'll take it. If we come in dark, they won't see us."
   ],
   "chord": [

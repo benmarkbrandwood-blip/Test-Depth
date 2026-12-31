@@ -2812,6 +2812,9 @@ static func _prisoner_in_hand(ui, page: Node) -> void:
 		_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
 	else:
 		_text(page, "Aboard, under guard: %s. Hand them over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
+		var moon: String = Moons.active(game)
+		if moon != "" and Moons.complete(game, moon) and ui.data.moons.trials[moon].get("needs_prisoner", false):
+			_text(page, "%s wants them too, at %s. If you hand them over for the money, you'll have to find somebody else." % [ui.data.moons.moons[moon].name, Words.port(ui.data, ui.data.moons.moons[moon].place)]).name = "MoonWantsThem"
 
 
 static func _trace_in_hand(ui, page: Node) -> void:
@@ -2867,7 +2870,7 @@ static func _courier(ui, page: Node) -> void:
 	elif Choir.talking(game):
 		var now: Dictionary = Choir.stage(game)
 		_text(page, now.title, true)
-		for line in now.lines:
+		for line in (now.get("lines_dark", now.lines) if Choir.courier(game).get("seen", 1) == 0 else now.lines):
 			_text(page, line)
 		var row := _row(page)
 		for a in game.legal_actions():
@@ -2901,7 +2904,9 @@ static func _moons(ui, page: Node) -> void:
 		if on != "" and not Moons.complete(game, on):
 			_picture(page, "events/trial-" + on, 200)
 			_text(page, Moons.current(game, on).ask)
-			_text(page, "When you have it, take it to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
+			if Plot.work_places(game, game.data) != "":
+				_text(page, Plot.work_places(game, game.data)).name = "MoonWork"
+			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"
 		var ready: String = Moons.ready_here(game)
 		if ready != "":
 			_picture(page, "mood/moon-" + ready, 220)
@@ -2916,7 +2921,8 @@ static func _moons(ui, page: Node) -> void:
 	if Chord.begun(game):
 		_text(page, "The seven worlds" if not Chord.freed(game) else "The seven worlds: the wave has gone", true)
 		if not Chord.freed(game):
-			_text(page, "Attention %d of %d. Released %d of 7. For each one, come in unseen, then hold still under the hunter until the note is out." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size()])
+			_text(page, "Attention %d of %d. Released %d of 7. For each one, come in unseen, then hold still under the hunter until the note is out. Each one costs %d cr." % [Chord.attention(game), game.data.chord.limit, Chord.released(game).size(), game.data.chord.cost])
+			_text(page, "Attention goes up by 1 for each world you release, and by %d if you're found before the note is out. From %d on, hunters will find you on every run. If it gets to %d, the day is closed on you, and it's over." % [game.data.chord.failed_attention, game.data.chord.tight_at, game.data.chord.limit]).name = "AttentionTold"
 		else:
 			_text(page, "Nothing is watching you any more. Attention is spent. %s" % ("The war is over." if game.moons.has("peace") else "The war is running down."))
 		for p in game.data.chord.order:
@@ -2934,6 +2940,8 @@ static func _moons(ui, page: Node) -> void:
 				_text(page, game.data.chord.cost_text % game.data.chord.cost)
 				if Chord.can_release(game):
 					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})
+				elif game.cash < game.data.chord.cost:
+					_text(page, "You have %d cr, so you can't charge the core yet." % game.cash)
 			else:
 				_text(page, "They saw you come in. You can only do this if you arrive unseen. Leave, and come back running silent.")
 
@@ -2945,7 +2953,7 @@ static func _passenger(ui, page: Node) -> void:
 		return
 	_text(page, "One of them, alive", true)
 	if not game.passenger.has("id"):
-		_liaison(ui, page, "face/brandt-cover", ui.data.passenger.brief.lines)
+		_liaison(ui, page, "face/brandt-cover", Words.passenger_brief(game))
 		_picture(page, "events/parasite-corridor", 200)
 		for line in Plot.host_steps(game, ui.data):
 			_text(page, line)

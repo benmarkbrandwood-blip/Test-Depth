@@ -98,8 +98,8 @@ static func cold(game, line: String) -> String:
 		if not path.is_empty():
 			here = " From here it is %d days by the Map." % Routes.summary(game, path).days
 	if game.moons.has("choir"):
-		return "%s is where it is. The Choir loaded their record into my core at the lock: a cold place is a place that takes in every signal and gives back no heat, and that is why it is quiet. It has heard that I am awake. I would like to go.%s" % [where, here]
-	return "The host said %s. I hold no more than that.%s" % [where, here]
+		return "%s is where it is. The Choir loaded their record into my core at the lock: a cold place is a place that takes in every signal and gives back no heat, and that is why it is quiet. It's heard that I'm awake. I'd like to go.%s" % [where, here]
+	return "The host said %s. That's all I know.%s" % [where, here]
 
 
 # What to do next, and the work in hand, found by the words in data/ship_voice.json "plan": no model is asked. It tells what the
@@ -177,6 +177,11 @@ static func _wanted(game) -> String:
 			var path: Array = Routes.plan(game, place)
 			if not path.is_empty():
 				said += " " + words.far % Words.days(Routes.summary(game, path).days)
+	if hint.call == "courier":        # the errand isn't all there is: the story goes on without it
+		var then: Dictionary = Comms.hint(game, false)
+		if not then.is_empty():
+			var line: String = game.data.comms.calls[then.call][1]
+			said += " " + words.besides + " " + (line % then.args if not then.args.is_empty() else line)
 	return said
 
 
@@ -230,7 +235,7 @@ static func _job_told(game) -> String:
 static func lore_stage(game) -> String:
 	var stage: String = _stage(game)
 	if stage == "woken" and game.moons.has("met") and not game.moons.met.is_empty():
-		return "moons"
+		return "gathered" if Chord.begun(game) else "moons"
 	return stage
 
 

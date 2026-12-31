@@ -15,6 +15,8 @@ Save format 38. In the source only: the operator asked on 2026-12-31 to collect 
 - Chapter 4 ends with what was found, what the hour was for, and two moving pictures side by side; there's no choice to make about the person taken (G83, `docs/plan-g83-the-parasite-explained.md`).
 - Hollow's talk at Scree fills the screen: the Captain walks out over the ice alone, with the ship in their ear, and each question is tied to freeing people from the parasites (G84, `docs/plan-g84-hollow-on-the-ice.md`). It used to open low down on the Dock page, where it was missed.
 - Hollow has been pushing on the lattice all this time, and nobody knew to listen (G85, `docs/plan-g85-the-push.md`, spoilers): one more lesson and three pages after the lessons, a transducer on the Ship map that sets every world you dock at ringing, Moons that go cold for good when they join, a last explanation when all five are together, and drawings that move.
+- The story read through from every side (`docs/audit-story-2026-12-31.md`, spoilers): the cold place and Command's errand to Cantor make sense in either order; each Moon's trial says how the work is done and where it's offered; Warden needs two relics in the hold and keeps them; Hearth needs somebody alive in the brig; ships boarded by the Captain's own hand count for Ledger; Brandt names the leaders whose files don't hold yet; the page about the seven worlds says what Attention does.
+- The coil in the keel and the Ship map's tab pulse until the coil has been clicked once.
 - Credits is on the first page only, so the row of buttons at the bottom keeps to one line.
 
 ### 0.1.8 (2026-12-30), tag `v0.1.8`

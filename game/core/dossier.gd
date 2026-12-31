@@ -23,7 +23,13 @@ static func take(game) -> String:
 
 
 static func leader(game) -> Dictionary:
-	return {} if game.dossier.is_empty() or game.dossier.brief == "" else game.data.dossier.leaders[game.dossier.brief]
+	return {} if game.dossier.is_empty() or _asked(game) == "" else game.data.dossier.leaders[game.dossier.brief]
+
+
+# The one Brandt asked for first, until they have been watched, or until talk picked up elsewhere has made their file hold.
+static func _asked(game) -> String:
+	var id: String = game.dossier.brief
+	return "" if id == "" or holds(game, id) else id
 
 
 static func _has(game, id: String, ways: Array) -> bool:
@@ -36,7 +42,7 @@ static func watched(game, id: String) -> bool:
 
 # Who may be watched in person: the one asked for, and the others once the first has been filed.
 static func open(game, id: String) -> bool:
-	return not game.dossier.is_empty() and not watched(game, id) and (game.dossier.brief in ["", id])
+	return not game.dossier.is_empty() and not watched(game, id) and (_asked(game) in ["", id])
 
 
 static func here(game) -> String:
@@ -92,7 +98,7 @@ static func collecting(game) -> bool:
 
 # Is this leader still to be watched, for the Map and the file: not once their file holds, or the chapter is closed.
 static func to_watch(game, id: String) -> bool:
-	return open(game, id) and not closed(game) and (game.dossier.get("brief", "") == id or not holds(game, id))
+	return open(game, id) and not closed(game) and not holds(game, id)
 
 
 # A game from before 2026-12-27 could close the chapter on one file. Unless the next chapter has begun, it opens again until all four hold.
@@ -185,5 +191,5 @@ static func tell(game, id: Variant) -> String:
 	if not game.dossier.has("held") and all_hold(game):
 		game.dossier["held"] = game.day()
 		game.dossier["orders"] = _orders(game)
-	game.events.append({"kind": "told_brandt", "leader": id, "kinds": kinds, "verdict": "again" if held else "holds" if holds(game, id) else "thin"})
+	game.events.append({"kind": "told_brandt", "leader": id, "kinds": kinds, "verdict": "again" if held else "holds" if holds(game, id) else "thin", "n": game.data.dossier.leaders.size() - remaining(game).size()})
 	return ""

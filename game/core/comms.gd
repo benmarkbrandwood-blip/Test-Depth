@@ -10,6 +10,7 @@ const Chord = preload("chord.gd")
 const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
 const After = preload("after.gd")
+const Places = preload("places.gd")
 
 
 # The ship's own words for the things that happened in one action.
@@ -85,7 +86,8 @@ static func buoy(game) -> Dictionary:
 
 
 # The next thing that is wanted, as {call, args, place} or {} when there is nothing to say.
-static func hint(game) -> Dictionary:
+# `errand` false leaves out Command's package, for what comes after it.
+static func hint(game, errand := true) -> Dictionary:
 	var data = game.data
 	if game.chapter.is_empty() or game.ending.is_empty() == false:
 		return {}
@@ -97,12 +99,12 @@ static func hint(game) -> Dictionary:
 	if not game.dossier.has("closed"):
 		var lead: Dictionary = Dossier.leader(game)
 		if lead.is_empty():
-			return {"call": "more", "args": []}
+			return _more(game)
 		return {"call": "watch", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
 	if Passenger.done(game):
 		if game.moons.is_empty():
 			return {}
-		if not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
+		if errand and not Choir.courier(game).is_empty() and not Choir.courier(game).has("done"):
 			return {"call": "courier", "args": [], "place": data.choir.place}
 		if Moons.met(game, "hollow"):
 			var id := Moons.active(game)
@@ -133,7 +135,14 @@ static func hint(game) -> Dictionary:
 		if Dossier.holds(game, id):
 			var lead: Dictionary = data.dossier.leaders[id]
 			return {"call": "take", "args": [lead.name, data.ports[lead.port].name, data.systems[data.system_of(lead.port)].name], "place": lead.port}
-	return {"call": "more", "args": []}
+	return _more(game)
+
+
+# The leaders whose files don't hold yet, by name and place.
+static func _more(game) -> Dictionary:
+	var data = game.data
+	var left: Array = Dossier.remaining(game).map(func(id): return "%s at %s" % [data.dossier.leaders[id].name, data.ports[data.dossier.leaders[id].port].name])
+	return {"call": "more", "args": [Places.listed(left)]} if not left.is_empty() else {}
 
 
 # The pods still to be fitted for the one in the brig, and the yard that fits them.
