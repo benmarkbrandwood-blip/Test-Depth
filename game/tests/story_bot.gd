@@ -179,10 +179,6 @@ func _work(game) -> String:
 		return "tracker"
 	if not game.warrant.is_empty():
 		return "bounty"
-	var id := Moon.active(game)
-	if id != "" and not Moon.complete(game, id):
-		match Moon.current(game, id).kind:
-			"took": return "relic"
 	return trades[turn % trades.size()] if not game.chapter.is_empty() else "jobber"
 
 
@@ -293,7 +289,7 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 	var now: Dictionary = Moon.current(game, id)
 	if now.kind == "orders_caught":              # the drones come to the ship, on any trip: set off for Mirror
 		return _out(game, legal) if game.port == data.moons.moons[id].place else _to(game, legal, data.moons.moons[id].place)
-	if now.kind == "archive_read":
+	if now.kind in ["archive_read", "records_read"]:
 		if has(legal, "break_in"):
 			return first_of(legal, "break_in")
 		var left: Array = Hack.unread(game).filter(func(p): return p != game.port)
@@ -307,19 +303,6 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 		at = at.filter(func(p): return p != game.port and route_days(game, p) > 0)
 		at.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
 		return _to(game, legal, at[0]) if not at.is_empty() else {}
-	if now.kind == "took":       # where to dig is learned in bars
-		if has(legal, "survey"):
-			return first_of(legal, "survey")
-		var due := func(p): return Expedition.heard_of(game, p) and game.day() + 2 - game.surveyed.get(p, -1000) >= data.expeditions.regrow_days
-		var sites: Array = data.expeditions.kinds.relic.places.filter(func(p): return p != game.port and due.call(p))
-		if sites.is_empty() and has(legal, "bar_round"):
-			return first_of(legal, "bar_round")
-		if sites.is_empty():
-			sites = data.ports.keys().filter(func(p): return data.ports[p].kind in data.bar.kinds and p != game.port and game.day() - been.get(p, -100) > 14)
-		been[game.port] = game.day()
-		sites = sites.filter(func(p): return route_days(game, p) > 0)
-		sites.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
-		return _to(game, legal, sites[0]) if not sites.is_empty() else {}
 	return {}
 
 

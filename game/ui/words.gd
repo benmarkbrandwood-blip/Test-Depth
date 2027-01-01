@@ -744,14 +744,16 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.hack.texts.begin
 		"archive_read":
 			return data.moons.archives_found[e.n] + (" " + data.hack.texts.archive_more % data.hack.archive_extra if e.more else "")
+		"records_read":
+			return data.moons.archives[e.at].doors[e.n].found
 		"archive_lost":
-			return data.hack.texts["lost_" + e.how if e.how != "left" else "archive_left"] + " " + data.hack.texts.archive_again % e.days
+			return data.hack.texts["lost_" + e.how if e.how != "left" else "archive_left"] + " " + data.hack.texts.archive_again % days(e.days)
 		"hack_heard":
 			return data.hack.texts.heard
 		"hack_trail":
 			return data.hack.texts.trailed
 		"hack_found":
-			return data.hack.texts["found_" + e.what]
+			return data.moons.archives[e.at].doors[e.door].answer if e.has("door") else data.hack.texts["found_" + e.what]
 		"hack_end":
 			var did: Dictionary = data.jobs[e.job].hack
 			return (did.found + (" " + data.hack.texts.with_more if e.more else "")) if e.won else data.hack.texts["lost_" + e.how] + (" " + data.hack.texts.lawful if did.get("lawful", 0) == 1 else "")
@@ -994,7 +996,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"chord_consent":
 			return data.chord.last.agreed
 		"chord_open":
-			return data.chord.opened % port(data, e.world)
+			return data.chord.opened % [port(data, e.world), {7: "seven", 9: "nine"}.get(e.turns, str(e.turns))]
 		"chord_released":
 			return data.chord.released % [port(data, e.world), e.n]
 		"chord_failed":

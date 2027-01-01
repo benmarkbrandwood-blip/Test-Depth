@@ -5089,7 +5089,6 @@ func test_moons() -> void:
 	check(MapView.wanted(game).filter(func(m): return m.colour == MapView.MOON).size() == 4, "four more marks on the map")
 	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and it is all saved")
 	var relic: String = data.expeditions.kinds.relic.items[0].id
-	var plant: String = data.expeditions.kinds.botanical.items[0].id
 	check(Moons.active(game) == "mirror" and Moons.current(game, "mirror").kind == "orders_caught", "Mirror first: three orders, caught on the way")
 	game.events = [{"kind": "captured"}, {"kind": "boarded"}, {"kind": "took", "item": relic, "lost": false}]
 	Moons.note(game)
@@ -5119,15 +5118,14 @@ func test_moons() -> void:
 	game.visit = game.new_visit()
 	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and not game.moons.has("guest"), "Hearth has its samples, and somebody to free")
 	game.voyage = {}
-	game.events = [{"kind": "took", "item": plant, "lost": false}, {"kind": "took", "item": relic, "lost": false}, {"kind": "took", "item": relic, "lost": false}]
+	game.finds = {relic: {"raw": 2, "tested": 0}}
+	check(not Moons.complete(game, "warden"), "Warden has no use for relics")
+	game.events = [{"kind": "records_read", "n": 0, "at": "glimmer"}, {"kind": "records_read", "n": 1, "at": "glimmer"}, {"kind": "records_read", "n": 2, "at": "glimmer"}]
 	Moons.note(game)
-	check(not Moons.complete(game, "warden"), "Warden wants relics in the hold, not relics once found")
-	game.finds = {relic: {"raw": 2, "tested": 1}}
-	Moons.note(game)
-	check(Moons.complete(game, "warden") and game.events.any(func(e): return e.kind == "moon_proof" and e.moon == "warden" and e.done == 1), "two in the hold will do")
+	check(Moons.complete(game, "warden") and game.events.any(func(e): return e.kind == "moon_proof" and e.moon == "warden" and e.done == 1), "three doors")
 	game.port = "beacon"
 	game.visit = game.new_visit()
-	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "" and game.finds[relic].raw + game.finds[relic].tested == 1, "and Warden keeps two of the three")
+	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "" and game.finds[relic].raw == 2, "and the relics stay in the hold")
 	check(Moons.gathered(game) and Comms.hint(game).call == "chord", "all five are listening")
 	check(Moons.has_transducer(game), "the ship has its transducer")
 	game.moons.rung = []
@@ -7589,7 +7587,7 @@ func test_story_told() -> void:
 	check(Comms.hint(game).call == "courier" and Comms.hint(game, false).call == "gather", "with the package aboard, the Moons' work is still known")
 	check(ShipVoice.written(game, "what next?").contains("Mirror"), "and the ship says so")
 	for id in data.moons.order:
-		check((id in ["ledger", "hearth"]) == Plot.work_places(game, data).contains(" in "), "%s: where to go is told" % id)
+		check((id != "mirror") == Plot.work_places(game, data).contains(" in "), "%s: where to go is told" % id)
 		game.moons.met.append(id)
 	check(ShipVoice.lore_stage(game) == "gathered" and not ShipVoice.written(game, "what are the moons").contains("won't go cold"), "with all five cold, the ship doesn't say they are waiting")
 	check(Plot.plot_items(game, data).any(func(i): return i.title == "The seven worlds" and i.port == data.chord.order[0]), "the seven worlds are on the Jobs page")
@@ -7618,7 +7616,6 @@ func test_right_work() -> void:
 	check(Plot.work_here(game, data) == "", "nothing is said between places")
 	# With nothing here, the crew and the ship say where to go, and what they say is so when the ship gets there.
 	game.voyage = {}
-	game.heard = ["relic:hulk", "relic:tinker"]
 	var all := {"ledger": [{}], "warden": [{}], "hearth": [{}, {"people": ["haven", "kilnholm"], "animals": ["greenreach"], "proof": {"hearth": 3}},
 			{"people": ["haven", "rafe", "anvil", "tally", "citadel", "oxide"], "animals": ["greenreach", "quad"], "proof": {"hearth": 8}},
 			{"people": ["haven", "rafe", "anvil", "tally", "citadel", "oxide"], "animals": ["greenreach", "quad"], "proof": {"hearth": 9}}]}
@@ -7641,10 +7638,71 @@ func test_right_work() -> void:
 				game.visit = game.new_visit()
 				check(Plot.next_work(game).days == 0, "%s: sent to %s, and it's there" % [id, next.port])
 	check(sent > 10, "sent on %d times" % sent)
-	game.heard = []
-	game.moons.met = data.moons.order.filter(func(m): return m != "warden") + ["hollow"]
-	game.moons["proof"] = {}
-	check(Plot.next_work(game).is_empty() and Plot.work_here(game, data).contains("Somebody in a bar may know"), "no relic site heard of: ask in the bars")
+
+
+# Warden's part of the case: three doors at Glimmer, opened by what the other three found; and what ringing worlds do for a release.
+func test_records() -> void:
+	var Moons = load("res://core/moons.gd")
+	var Hack = load("res://core/hack.gd")
+	var Chord = load("res://core/chord.gd")
+	var W = load("res://ui/words.gd")
+	var make := func(n: int):
+		var g = load("res://core/test_game.gd").after_hollow(data, n)
+		g.moons.met = ["hollow", "mirror", "ledger", "hearth"]
+		g.moons["told"] = 1
+		g.moons["case"] = ["mirror", "ledger", "hearth"]
+		g.moons["sent"] = ["mirror", "ledger", "hearth"]
+		g.port = "glimmer"
+		g.visit = g.new_visit()
+		return g
+	for n in 40:      # every door can be opened, whatever the day
+		var g = make.call(n + 1)
+		for door in 3:
+			g.moons["doors"] = door
+			g.watch += g.WATCHES_PER_DAY
+			g.deciding = {}
+			check(g.apply({"type": "break_in"}) == "" and Hack.way(Hack.plan(g), g.deciding).size() >= data.hack.sizes.deep.least, "door %d can be opened" % door)
+	var game = make.call(7)
+	game.job = {}
+	check(Hack.unread(game) == ["glimmer"], "only Glimmer")
+	check(game.apply({"type": "break_in"}) == "" and game.apply({"type": "hack", "do": "leave"}) == "" and Hack.shut_until(game, "glimmer") == game.day() + 1 and W.event(data, game.events[0], 0).contains("1 day,"), "given up: it can be tried tomorrow: " + W.event(data, game.events[0], 0))
+	game.watch += game.WATCHES_PER_DAY
+	var cash: int = game.cash
+	for door in 3:
+		check(game.apply({"type": "break_in"}) == "", "in")
+		var said := ""
+		for m in Hack.way(Hack.plan(game), game.deciding):
+			check(game.apply(m) == "" and Save.from_text(Save.to_text(game), data).error == "", "%s" % [m])
+			for e in game.events:
+				said += W.event(data, e, 0) + "\n"
+		check(said.contains(["That is noted", "gives it the day", "one note, quite flat"][door]) and said.contains(["It's a farm", "the spring", "didn't make you kind"][door]), "door %d asks for what a Moon proved, and what's behind it is told" % door)
+		check(Moons.proof(game, "warden") == door + 1 and Save.from_text(Save.to_text(game), data).game.moons == game.moons, "counted and saved")
+	check(Moons.complete(game, "warden") and Hack.unread(game).is_empty(), "all three")
+	game.port = "beacon"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "" and Moons.gathered(game), "and Warden is the last of the five")
+	game.voyage = {}
+	check(game.apply({"type": "tell_moon", "moon": "warden"}) == "" and W.event(data, game.events[0], 0).contains("our guns won't fire"), "Command has the day")
+	# a release is shorter where the worlds of the system are ringing
+	game.port = "tally"
+	game.visit = game.new_visit()
+	game.visit["black"] = 1
+	game.cash = 5000
+	game.moons["rung"] = ["tollhouse"]
+	check(Chord.hold(game) == data.rules.dive.turns, "one of three isn't half")
+	game.moons["rung"] = ["tollhouse", "tally"]
+	check(Chord.hold(game) == 7, "two of three are enough")
+	check(game.apply({"type": "release"}) == "" and game.dive.turns == 7 and game.events.any(func(e): return e.kind == "chord_open" and W.event(data, e, 0).contains("seven turns")), "seven turns")
+	var turns := 0
+	while not game.dive.is_empty() and turns < 12:
+		game.dive.search = 0
+		game.dive.heat = 0
+		game.apply({"type": "order", "order": "quiet"})
+		turns += 1
+	check(turns == 7 and "tally" in Chord.released(game), "and it's out in %d" % turns)
+	var old = make.call(6)
+	old.moons["proof"] = {"warden": 2}
+	check(Moons.proof(Save.from_text(Save.to_text(old), data).game, "warden") == 0, "proof from under the old rules doesn't count")
 
 
 # Hearth's part of the case: samples, the laboratory, and one person to free (docs/plan-g89-the-moons-own-work.md).

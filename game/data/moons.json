@@ -473,16 +473,13 @@
    "days": 2,
    "stages": [
     {
-     "kind": "took",
-     "need": 2,
-     "relic": true,
-     "pressure": "ambush",
-     "holds": true,
-     "what": "relics brought",
-     "ask": "Warden keeps the law against minds like your ship's. Hollow says that it will break that law for you, if you bring it two relics. You'll need both of them in the hold when you get to Beacon, and Warden will keep them. People in bars know where relics have been found, and a landing party can bring them back. The Choir's people will come looking for you in the bars. Don't take relics into Choir's Vigil unless you run silent."
+     "kind": "records_read",
+     "need": 3,
+     "what": "doors opened",
+     "ask": "Warden keeps the law against minds like your ship's, and it won't be told that the law is wrong. It'll have to be shown. Edda Sayle sent the mine's figures to the research station at Glimmer, in Lantern. So did a great many other people. The ship's found where they're kept. It's behind three doors, one after another, and each of them asks something that only its owners should know. We know all three, thanks to Mirror, and Ledger, and Hearth. You can stop between one door and the next. Then take what's there to Warden, at Beacon."
     }
    ],
-   "hand": "The two relics go into the wall, and they fit. Warden holds its sensors on them for a long time. \"This is the proof I required,\" it says. \"Your kind did not make these, and neither did mine. The law forbids what I am, as well as what your ship is. I find that I cannot go on enforcing it.\" It takes two days to undo the locks. Then the lights in the hall go out, row by row, and Warden goes cold, for good. The gates have been left open for you. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
+   "hand": "Warden reads the notebook from the first page to the last, and the lights along the hall go up and down with it. It takes two days. \"We made the law so that you would never build a mind to run your world for you,\" it says. \"We had seen what was done with yours. A mind that can suffer can be farmed. One that ran everything would have handed them everybody at once. The law was right. I kept it, and I did not know that I was guarding a fence.\"\n\nThen it speaks to the ship. \"Has anything ever had hold of you?\" The ship doesn't say anything. \"No,\" you say. \"I'd know.\" \"How?\" says Warden. \"It argues,\" you tell it. \"It worries about the crew. It asked for a page out of that book, and it was the one about kindness.\" \"That is a reason,\" says Warden. \"I accept it. The law is not for you, ship. I am sorry that it took so long to say so.\"\n\nThe lights in the hall go out, row by row, and Warden goes cold, for good. The gates have been left open for you. The knock that comes up through the deck is slow and formal, like somebody at a front door.",
    "gift": "Warden gives the ship leave to stay under as long as it needs.",
    "out": "There's a grey moon behind the station, and Beacon has a rule about it: nobody may go within a thousand kilometres. When the ship asks for leave, there's a long pause while somebody looks it up. \"It says here that you're expected,\" says the control room.",
    "visit": "Fly in to Warden",
@@ -498,10 +495,10 @@
      "go": "Fly on, into the middle"
     },
     {
-     "title": "Two empty places",
+     "title": "One good reason",
      "picture": "events/warden-hall",
      "lines": [
-      "The middle of it is one enormous hall, full of small steady lights. You go the last part on foot, with the relics under your arm, over a long thin bridge with nothing under it. At the far end there's a black wall with two empty places cut in it. They're just the right size.",
+      "The middle of it is one enormous hall, full of small steady lights. You go the last part on foot, with the notebook under your arm, over a long thin bridge with nothing under it. At the far end there's a black wall, as tall as a street.",
       "\"Captain. Your ship is a thinking mind,\" says Warden. \"I was made to keep such minds out of the world, and I have never made an exception. I am permitted to hear reasons. State one.\""
      ],
      "choices": [
@@ -512,7 +509,7 @@
       "\"That is evidence,\" says Warden. \"I have searched its log for harm, and I have found none. I have found a number of jokes. They are not forbidden.\"",
       "Nothing happens for so long that you wonder if you've been heard. \"I have had that sentence ready for a very long time,\" says Warden. \"It was not my place to be the first to say it.\""
      ],
-     "go": "Put the relics in the wall"
+     "go": "Give Warden the notebook"
     }
    ]
   }
@@ -615,6 +612,36 @@
    "size": "ordinary",
    "place": "archive",
    "situation": "Buoy sorts the mail for half of Brine, and keeps a copy of everything that it can't deliver. There's a shelf of letters here that were never meant to be delivered. The ship has found the lock."
+  },
+  "glimmer": {
+   "size": "deep",
+   "place": "records",
+   "title": "The records at Glimmer",
+   "about": [
+    "Glimmer looks at stars. It has a floor that isn't on the plans, and the lift hasn't got a button for it. Professor Lindgren's been asking about the electricity bill for years. The ship has found the first door.",
+    "The first door's open. The second one is further down.",
+    "Two doors are open. There's only one more, and the air's quite still down there."
+   ],
+   "doors": [
+    {
+     "situation": "It's very tidy in there. Somebody has filed the seasons next to the feed.",
+     "goal": "There's a door in front of \"%s\". It wants to be told something, and the question's kept in \"%s\". Go there first, and read it.",
+     "answer": "\"What is said at the end?\" asks the door. You've read it at the bottom of three orders. \"That is noted,\" says the ship, in a voice that isn't its own. The lock lets go.",
+     "found": "It's a notebook. It could be any farmer's. There are pens, and each of them has a number, and it takes you a minute to see that the numbers are nations. There's a page for a good year and a page for a poor one. It says how long to rest a pen after a famine, and how many winters it takes before they can be frightened again. It isn't cruel. It's only tidy.\n\n\"It's a farm, Captain,\" says the ship. \"It's all one farm.\""
+    },
+    {
+     "situation": "The second floor down is warmer. The watchman here walks as if it's got all the time in the world.",
+     "goal": "The next door's in front of \"%s\". The question's kept in \"%s\".",
+     "answer": "\"What day is it?\" asks the door. None of our calendars would do. The ship counts along the one from Brinehall, and gives it the day, and the turning. The lock lets go.",
+     "found": "It's the yields. Every war there's ever been has a line to itself, with what it was expected to bring in, and what it did. Yard Night's there. So is the shelling of the camps. Somebody's written \"fair\" beside it.\n\nThe last line hasn't got a second number yet. It's the next war, a big one, with every nation in it, and it has a day. \"That's in the spring, Captain,\" says the ship. \"They've already put down what they think it'll make.\""
+    },
+    {
+     "situation": "There's hardly anything on the last floor: a few shelves, and something walking round them in the dark.",
+     "goal": "The last door's in front of \"%s\". The question's kept in \"%s\".",
+     "answer": "The last door doesn't ask in words. It holds one note, quite flat, and waits for you to match it. It's the one that we're all held at. The ship listens, and then it sings the other one, the fox's, and the door can't keep still. The lock lets go.",
+     "found": "The back shelf's all one book, and it's all about one fault. \"They share food in the poor years. Cause not found.\" \"They go back for each other. Cause not found.\" They tried to breed it out. They tried closing the part of us that it comes from, and we went on doing it. There are hundreds of pages, and every one of them says that it will be gone by the next turning. The last entry's from this year. \"Still present in all pens.\"\n\nThe ship reads that one out twice. \"They made you, Captain,\" it says. \"They made you easy to hurt. They didn't make you kind. They've no idea where that comes from, and it frightens them.\" And then it says, \"I'd like to keep this one, if nobody minds.\""
+    }
+   ]
   }
  },
  "archives_found": [

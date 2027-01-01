@@ -13,7 +13,6 @@ const Pods = preload("pods.gd")
 const Passenger = preload("passenger.gd")
 const World = preload("world.gd")
 const Losses = preload("losses.gd")
-const Moons = preload("moons.gd")
 const Choir = preload("choir.gd")
 const Chord = preload("chord.gd")
 const Faults = preload("faults.gd")
@@ -339,7 +338,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 		return "the ship can't run silent on this run"
 	var days: int = Fuel.days(game, game.port, to)
 	var peace: bool = After.on(game)         # Part 2: the war's hunters and warships have gone home; raiders have not
-	if not peace and (Moons.pressure(game, "hunters") or Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
+	if not peace and (Chord.tight(game) or game.notoriety.get(data.ports[to].faction, 0) >= data.rules.notoriety_wary) and game.dive_in > 1:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)

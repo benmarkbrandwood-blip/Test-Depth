@@ -1828,6 +1828,24 @@ func pace_screens() -> void:
 	ui.card = false
 	ui.look_at("tab", "Map")
 	scan(ui)
+	# Warden's three doors
+	ui.game.moons = {"day": 1, "heard": ["hollow"], "met": ["hollow", "mirror", "ledger", "hearth"], "talk": {}, "back": 0, "told": 1}
+	ui.game.port = "glimmer"
+	ui.game.job = {}
+	for door in 3:
+		ui.game.voyage = {}
+		ui.game.visit = ui.game.new_visit()
+		ui.look_at("tab", "Dock")
+		check(ui.find_child("ArchiveHere", true, false) != null and _on_screen(ui, "The records at Glimmer"), "the next door is on the Dock page")
+		scan(ui)
+		ui.act({"type": "break_in"})
+		check(_on_screen(ui, "the question"), "and the map says what the door asks")
+		scan(ui)
+		for m in load("res://core/hack.gd").way(load("res://core/hack.gd").plan(ui.game), ui.game.deciding):
+			ui.act(m)
+		check(ui.card and ui.news_picture == "events/trial-warden", "what's behind it is told on a card")
+		scan(ui)
+		ui.card = false
 	# Hearth: each step is first on the Dock page, and the laboratory's answer and the inspector are told on cards
 	ui.game.moons = {"day": 1, "heard": ["hollow"], "met": ["hollow", "mirror", "ledger"], "talk": {}, "back": 0, "told": 1}
 	for step in [["quad", {"type": "sample", "of": "people"}, {}], ["quad", {"type": "sample", "of": "animal"}, {}],

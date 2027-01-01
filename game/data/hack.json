@@ -649,6 +649,295 @@
      ]
     }
    ]
+  },
+  "deep": {
+   "least": 11,
+   "most": 24,
+   "alone": 55,
+   "shapes": [
+    {
+     "rooms": [
+      [
+       0,
+       50
+      ],
+      [
+       32,
+       15
+      ],
+      [
+       32,
+       85
+      ],
+      [
+       66,
+       15
+      ],
+      [
+       66,
+       50
+      ],
+      [
+       66,
+       85
+      ],
+      [
+       100,
+       25
+      ],
+      [
+       100,
+       75
+      ]
+     ],
+     "lines": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "round": [
+      3,
+      6,
+      7,
+      5,
+      2,
+      4,
+      1
+     ],
+     "near": [
+      1,
+      2
+     ]
+    },
+    {
+     "rooms": [
+      [
+       0,
+       50
+      ],
+      [
+       32,
+       15
+      ],
+      [
+       32,
+       85
+      ],
+      [
+       66,
+       15
+      ],
+      [
+       66,
+       50
+      ],
+      [
+       66,
+       85
+      ],
+      [
+       100,
+       25
+      ],
+      [
+       100,
+       75
+      ]
+     ],
+     "lines": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "round": [
+      4,
+      6,
+      7
+     ],
+     "near": [
+      1,
+      2
+     ]
+    },
+    {
+     "rooms": [
+      [
+       0,
+       50
+      ],
+      [
+       32,
+       15
+      ],
+      [
+       32,
+       85
+      ],
+      [
+       66,
+       15
+      ],
+      [
+       66,
+       50
+      ],
+      [
+       66,
+       85
+      ],
+      [
+       100,
+       25
+      ],
+      [
+       100,
+       75
+      ]
+     ],
+     "lines": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       6,
+       7
+      ]
+     ],
+     "round": [
+      1,
+      4,
+      7,
+      5,
+      2,
+      4,
+      6,
+      3
+     ],
+     "near": [
+      1,
+      2
+     ]
+    }
+   ]
   }
  },
  "rooms": {
@@ -695,6 +984,16 @@
    "Old wars",
    "Seals",
    "Locked shelf"
+  ],
+  "records": [
+   "The way in",
+   "Telescope time",
+   "Spare parts",
+   "Seasons",
+   "Feed",
+   "Pens",
+   "Yields",
+   "The back shelf"
   ]
  },
  "texts": {
@@ -728,8 +1027,9 @@
   "archive_extra": "There's something else in \"%s\" that a dealer would give you %d cr for.",
   "archive_more": "The ship sells the other thing to a dealer for %d cr, and feels a little bad about it.",
   "archive_left": "The ship comes away with nothing.",
-  "archive_again": "They'll be watching for it now. You can try again in %d days, and the locks will have been changed."
+  "archive_again": "They'll be watching for it now. You can try again in %s, and the locks will have been changed."
  },
  "archive_extra": 400,
- "archive_shut": 3
+ "archive_shut": 3,
+ "records_shut": 1
 }

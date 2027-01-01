@@ -23,7 +23,10 @@ static func active(game) -> bool:
 static func entry(game) -> Dictionary:
 	if not active(game):
 		return {}
-	return game.data.moons.archives[game.port] if game.deciding.has("moon") else game.data.jobs[game.job.id].hack
+	if not game.deciding.has("moon"):
+		return game.data.jobs[game.job.id].hack
+	var a: Dictionary = game.data.moons.archives[game.port]
+	return a if not a.has("doors") else a.merged(a.doors[mini(game.moons.get("doors", 0), a.doors.size() - 1)], true)
 
 
 # What is where: the shape of the map, and which room holds what. {rooms, lines, round, way_in, record, word, more}
@@ -117,7 +120,10 @@ static func _lay(game, size: String, key: String, late: int) -> void:
 
 # The places still to be read, for the trial in hand.
 static func unread(game) -> Array:
-	return game.data.moons.archives.keys().filter(func(p): return not p in game.moons.get("read", [])) if "archive_read" in Moons.wants(game) else []
+	var all: Dictionary = game.data.moons.archives
+	if "records_read" in Moons.wants(game):      # the one with three doors, for Warden
+		return all.keys().filter(func(p): return all[p].has("doors"))
+	return all.keys().filter(func(p): return not all[p].has("doors") and not p in game.moons.get("read", [])) if "archive_read" in Moons.wants(game) else []
 
 
 # After a break-in that went wrong, the day on which it can be tried again there, or 0.
@@ -133,25 +139,33 @@ static func can_break_in(game) -> bool:
 static func break_in(game) -> String:
 	if not can_break_in(game):
 		return "there's nothing to break into here"
-	_lay(game, game.data.moons.archives[game.port].size, "archive:" + game.port, 0)
+	var a: Dictionary = game.data.moons.archives[game.port]
+	_lay(game, a.size, "archive:%s:%d" % [game.port, game.moons.get("doors", 0)] if a.has("doors") else "archive:" + game.port, 0)
 	game.deciding["moon"] = 1
+	if a.has("doors"):
+		game.deciding.more = 1      # nothing else here is worth having
 	game.events.append({"kind": "archive_open"})
 	return ""
 
 
 static func _archive_end(game, won: bool, how: String) -> void:
 	var more: bool = won and game.deciding.more == 1
+	var doors: bool = game.data.moons.archives[game.port].has("doors")
 	game.deciding = {}
-	if won:
+	if won and doors:
+		game.moons["doors"] = game.moons.get("doors", 0) + 1
+		game.events.append({"kind": "records_read", "n": game.moons.doors - 1, "at": game.port})
+	elif won:
 		game.moons["read"] = game.moons.get("read", []) + [game.port]
 		if more:
 			game.cash += cfg(game).archive_extra
 		game.events.append({"kind": "archive_read", "n": mini(Moons.progress(game, Moons.active(game)), 1), "more": more})
 	else:
 		var shut: Dictionary = game.moons.get("shut", {})
-		shut[game.port] = game.day() + cfg(game).archive_shut
+		var days: int = cfg(game).records_shut if doors else cfg(game).archive_shut
+		shut[game.port] = game.day() + days
 		game.moons["shut"] = shut
-		game.events.append({"kind": "archive_lost", "how": how, "days": cfg(game).archive_shut})
+		game.events.append({"kind": "archive_lost", "how": how, "days": days})
 
 
 static func moves(game) -> Array:
@@ -205,6 +219,9 @@ static func act(game, what: Variant, room: Variant = -1) -> String:
 			var found: String = "word" if d.at == map.word else ("record" if d.at == map.record else "more")
 			d["got" if found == "record" else found] = 1
 			game.events.append({"kind": "hack_found", "what": found})
+			if found == "word" and entry(game).has("answer"):
+				game.events[-1]["door"] = game.moons.get("doors", 0)
+				game.events[-1]["at"] = game.port
 		"trail":
 			d.trails -= 1
 			d.held = cfg(game).held

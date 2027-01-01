@@ -40,7 +40,7 @@ static func page(ui, box: Node) -> void:
 	if d.turn == 0:
 		P._text(box, Hack.entry(game).situation, true)
 		P._text(box, t.how)
-	P._text(box, t.goal_out if d.got == 1 else (t.goal_record % name.call(map.record) if d.word == 1 else t.goal_word % [name.call(map.record), name.call(map.word)]), true).name = "HackGoal"
+	P._text(box, t.goal_out if d.got == 1 else (t.goal_record % name.call(map.record) if d.word == 1 else Hack.entry(game).get("goal", t.goal_word) % [name.call(map.record), name.call(map.word)]), true).name = "HackGoal"
 	var where: String = t.unheard if heard.is_empty() else (t.held_line % name.call(heard[0]) if d.held > 0 else t.heard_line % [name.call(heard[0]), name.call(heard[1]), name.call(heard[2])])
 	P._text(box, where).name = "HackWatch"
 	var moves: Array = Hack.moves(game)
@@ -78,7 +78,7 @@ static func _room(ui, game, map: Dictionary, heard: Array, r: int, moves: Array)
 	if r == map.record and d.got == 0:
 		tags.append("locked" if d.word == 0 else "the record")
 	if r == map.word and d.word == 0:
-		tags.append("the word")
+		tags.append("the question" if Hack.entry(game).has("answer") else "the word")
 	if r == map.more and d.more == 0:
 		tags.append("extra")
 	var b := Button.new()

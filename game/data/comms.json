@@ -35,7 +35,8 @@
   "archive_read": "I've been through their shelves. I've kept a copy, and I've put everything back.",
   "sampled": "That's one more for the rack. I've labelled it.",
   "compared": "I've looked at it again, twice. It still says the same.",
-  "guest_aboard": "Our guest's in the spare cabin. I'm listening to both of them."
+  "guest_aboard": "Our guest's in the spare cabin. I'm listening to both of them.",
+  "records_read": "I've copied all of it. I'd quite like to wash."
  },
  "calls": {
   "after": [
@@ -165,6 +166,15 @@
    "lines": [
     "\"Renn's done it again from the beginning, with new samples,\" says the answer. \"Thirty of us rolled up our sleeves, and then we had to be told that it was the cheek. It's the same in every one. The general's is the same as the cook's. I don't know why I'd hoped that it wouldn't be.\"",
     "\"Renn sat up with the one from the old bones, and came out in the morning and said, 'We aren't ill, then. We're kept.' Nobody's had much to say since, but I'll tell you something odd. People have been holding doors for each other all day. Go on, Captain. Find out who's keeping the books.\""
+   ]
+  },
+  "warden": {
+   "label": "Send Brandt the notebook",
+   "ask": "Brandt hasn't seen the notebook from Glimmer.",
+   "said": "You send all of it: the pens, and the yields, and the day in the spring. You put the page about kindness on the top, so that it's the first thing anybody reads.",
+   "lines": [
+    "\"I read it to the staff, out loud, with the doors open,\" says the answer. \"I'd meant to keep it to three or four of us. Then I thought, no, that's how they'd want it done. When I got to what they'd put down for the spring, a colonel of thirty years' service stood up and said that he'd rather be shot than give them the satisfaction. Nobody shot him.\"",
+    "\"So on that day, our guns won't fire. I've written to the other side to tell them so, and why, and I've sent them the page. Somebody over there wrote back. It only said, 'Ours either.' I don't know who they are, Captain. I've got it here on the desk. Finish it, if you can.\""
    ]
   }
  }

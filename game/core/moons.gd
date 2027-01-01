@@ -2,7 +2,6 @@
 # place and leads the Captain, step by step, to see why it went cold and quiet. Code owns every step; nothing a model says moves it.
 extends RefCounted
 
-const Choir = preload("choir.gd")
 
 
 static func begun(game) -> bool:
@@ -69,19 +68,9 @@ static func total(game, id: String) -> int:
 	return n
 
 
-# Warden's proof is the relics in the hold, whenever they were found.
 static func proof(game, id: String) -> int:
 	var all := total(game, id)
-	if game.data.moons.trials[id].stages[-1].get("holds", false):
-		return mini(relics_held(game), all)
 	return mini(game.moons.get("proof", {}).get(id, 0), all)
-
-
-static func relics_held(game) -> int:
-	var n := 0
-	for id in Choir.relics(game):
-		n += game.finds[id].raw + game.finds[id].tested
-	return n
 
 
 # The one who was talked aboard for Hearth to free, by name, or "" (the ship hears the parasite in them: moons.json "sign").
@@ -123,17 +112,6 @@ static func tell(game, id: Variant) -> String:
 	return ""
 
 
-# Two relics for Warden, out of the hold.
-static func _give_relics(game, n: int) -> void:
-	for id in Choir.relics(game):
-		for which in ["raw", "tested"]:
-			var some: int = mini(n, game.finds[id][which])
-			game.finds[id][which] -= some
-			n -= some
-		if game.finds[id].raw + game.finds[id].tested == 0:
-			game.finds.erase(id)
-
-
 # The kind of evidence that counts now, for the trial in hand: [] when there is none, or it is complete.
 static func wants(game) -> Array:
 	var id := active(game)
@@ -168,27 +146,15 @@ static func complete(game, id: String) -> bool:
 	return proof(game, id) >= total(game, id)
 
 
-# What is making the going hard now: "hunters" on every run, "ambush" in every bar.
-static func pressure(game, kind: String) -> bool:
-	var id := active(game)
-	return id != "" and not complete(game, id) and current(game, id).get("pressure", "") == kind
-
-
 # Evidence, counted as it happens (once Hollow has been met), toward the active trial's current stage only.
 static func note(game) -> void:
 	var id := active(game)
 	if id == "":
 		return
 	for e in game.events.duplicate():
-		if current(game, id).get("holds", false):          # what is in the hold is the proof: only say so
-			if _way(game, current(game, id), e) and not e.get("lost", false):
-				game.moons["day"] = game.day()
-				game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": current(game, id).need, "what": current(game, id).what, "done": 1 if complete(game, id) else 0})
-				return
-			continue
 		if complete(game, id):
 			continue
-		if not _counts(game, current(game, id), e):
+		if e.kind != current(game, id).kind:
 			continue
 		var before := stage_of(game, id)
 		var now := current(game, id)          # the stage this counts for: when it is the last of it, that is what is told
@@ -201,23 +167,6 @@ static func note(game) -> void:
 		if stage_of(game, id) != before and not complete(game, id):
 			var at := stage_of(game, id)
 			game.events.append({"kind": "moon_stage", "moon": id, "stage": at})
-
-
-# A stage's evidence is its own kind of event, or any of its `also` kinds (a way that asks no fighting: a cipher read or a trail walked).
-static func _counts(game, t: Dictionary, e: Dictionary) -> bool:
-	for way in [t] + t.get("also", []):
-		if _way(game, way, e):
-			return true
-	return false
-
-
-static func _way(game, t: Dictionary, e: Dictionary) -> bool:
-	if e.kind != t.kind:
-		return false
-	for key in t.get("where", {}):
-		if e.get(key) != t.where[key]:
-			return false
-	return not t.get("relic", false) or game.data.expeditions.kinds.relic.items.any(func(i): return i.id == e.item)
 
 
 # The Moon whose proof is complete and whose place this is.
@@ -233,8 +182,6 @@ static func hand_in(game, id: Variant) -> String:
 		return "nothing can be handed over here"
 	var t: Dictionary = game.data.moons.trials[id]
 	game.moons.erase("guest")
-	if t.stages[-1].get("holds", false):
-		_give_relics(game, total(game, id))
 	game.moons.met.append(id)
 	game.moons["case"] = game.moons.get("case", []) + [id]
 	game.moons["day"] = game.day()

@@ -184,3 +184,11 @@ The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kil
 - Once freed, Sayle remembers that the mine's figures went to Glimmer. That's Warden's step, which is next: until then Warden still asks for relics.
 - No Moon asks for other people's jobs, warrants or ships to follow any more, so the marks on such work, and the rule that kept it on show, are gone (they were G88's). Hearth no longer sends anybody after the Captain in the bars.
 - A save from under the old rules starts Hearth afresh, after Ledger, and keeps whoever is in its brig.
+
+**Step 5, built 2027-01-01.** Warden's part: `moons.json` archives "glimmer" with its three "doors", size "deep" in `hack.json`, `comms.json` "reports.warden", `Chord.hold`.
+- Three break-ins at Glimmer, one after another, with a stop between them. Each map keeps the question that its door asks in one room and the door in another, and the answer is what Mirror, Ledger or Hearth proved. One that goes wrong costs a day, and the doors already opened stay open. The ship can try any of them alone.
+- Behind them: the pens, then the yields with the day of the next war, then the book about the one fault they've never bred out. The ship asks to keep that one.
+- Warden's hall keeps its picture, and the relics are gone from it, and the contradiction about who made them with them. Relics are only for trade, the Choir and the bars now.
+- Where at least half the worlds of a system are ringing, a release takes seven turns of holding still and not nine.
+- The wave's own text says what else lets go, and that it doesn't make anybody good.
+- Nothing sends hunters or fighters after the Captain on a Moon's account before the releases.

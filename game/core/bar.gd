@@ -106,7 +106,7 @@ static func usual(game) -> Array:
 
 
 static func wanted(game) -> bool:
-	return not Money.shark_debts(game).is_empty() or notorious(game) or Moons.pressure(game, "ambush")
+	return not Money.shark_debts(game).is_empty() or notorious(game)
 
 
 # Notoriety with any faction at the wary level: somebody remembers the ship.
@@ -213,7 +213,7 @@ static func drink(game) -> String:
 
 # Talk travels, and somebody comes through the door: a brawl, when the ship is wanted for debt or known to a faction.
 static func trouble(game, with: Array) -> void:
-	if here(game) and venue(game) in ["bar", "cafe"] and wanted(game) and game.roll() <= (2 if Moons.pressure(game, "ambush") else 1):
+	if here(game) and venue(game) in ["bar", "cafe"] and wanted(game) and game.roll() <= 1:
 		var foes: int = 1 + Money.shark_debts(game).size() + (2 if notorious(game) else 0) + game.rng.between("events", 0, 2)
 		Fight.start(game, room(game), with, maxi(2, foes), "ambush")
 

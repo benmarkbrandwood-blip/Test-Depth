@@ -9,8 +9,6 @@ const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Choir = preload("res://core/choir.gd")
 const Moons = preload("res://core/moons.gd")
-const Tracking = preload("res://core/tracking.gd")
-const Bounty = preload("res://core/bounty.gd")
 const Chord = preload("res://core/chord.gd")
 const After = preload("res://core/after.gd")
 const Pods = preload("res://core/pods.gd")
@@ -20,8 +18,6 @@ const Places = preload("res://core/places.gd")
 const World = preload("res://core/world.gd")
 const Hack = preload("res://core/hack.gd")
 const Blood = preload("res://core/blood.gd")
-const Bar = preload("res://core/bar.gd")
-const Expedition = preload("res://core/expedition.gd")
 
 
 # Command's and the Moons' work once taken on, with where it is to be done, so that it is not forgotten.
@@ -58,13 +54,8 @@ static func plot_items(game, data) -> Array:
 static func work_here(game, data) -> String:
 	if Moons.wants(game).is_empty():
 		return ""
-	var moon: String = data.moons.moons[Moons.active(game)].name
 	var who: String = Jobs.navigator(game)
-	var said := ""
-	if "took" in Moons.wants(game) and _docked(game) and Expedition.kind_of(game) == "relic" and Expedition.why_not_survey(game) == "":
-		said = "There may be a relic here, Captain, and %s wants one. We could send a landing party." % moon
-	else:
-		said = _go_on(game, data, moon)
+	var said := _go_on(game, data)
 	return "" if said == "" else "%s: \"%s\"" % [Words.person(data, who) if who != "" else "The Navigator", said]
 
 
@@ -72,14 +63,15 @@ static func work_here(game, data) -> String:
 static func _archives(game, data) -> String:
 	if not _docked(game):
 		return ""
+	var left: Array = Hack.unread(game)
 	if Hack.can_break_in(game):
-		return "This is one of the places, Captain. The ship can go in as soon as you say so."
+		return "This is the place, Captain. The ship can go in as soon as you say so." if left.size() == 1 else "This is one of the places, Captain. The ship can go in as soon as you say so."
 	var next := next_work(game)
 	if next.is_empty():
 		return ""
 	if next.port == game.port:
 		return "They're watching for us here now, Captain. We could try again in %s." % Words.days(next.days)
-	return "The next archive is at %s, in %s, Captain. We could go in there in %s." % [Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)]
+	return "The %s at %s, in %s, Captain. We could go in there in %s." % ["records are" if "records_read" in Moons.wants(game) else "next archive is", Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)]
 
 
 # What can be done for Hearth here, or the nearest place where something can.
@@ -108,27 +100,13 @@ static func _docked(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
 
 
-# Nothing here will do for the Moon: wait, if such work comes round here sooner than the ship could be anywhere else that has it, or
-# go to the nearest place that will have some when the ship gets there.
-static func _go_on(game, data, moon: String) -> String:
+static func _go_on(game, data) -> String:
 	if "orders_caught" in Moons.wants(game):
 		if not _docked(game):
 			return ""
 		var to: String = data.moons.moons[Moons.active(game)].place
 		return "We don't need to look for a job, Captain. The drones will come to us, between one world and the next. %s" % ("Any trip will do." if game.port == to else "I'd set off for %s, and keep listening on the way." % Words.port(data, to))
-	if "archive_read" in Moons.wants(game):
-		return _archives(game, data)
-	if Moons.active(game) == "hearth":
-		return _hearth(game, data)
-	var next := next_work(game)
-	if next.is_empty():
-		return "Nobody's told us yet where relics have been found, Captain, and %s wants them. Somebody in a bar may know." % moon if "took" in Moons.wants(game) and _docked(game) else ""
-	if next.days == 0:
-		return ""
-	if next.port == game.port:
-		return "There's nothing here for %s today, Captain, but there will be if we wait %s." % [moon, Words.days(next.days)]
-	return "There's nothing here that will do for %s, Captain. The nearest place that has something is %s, in %s, %s away." % [moon, Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)] \
-		+ (" Somebody in a bar may know of a nearer one." if "took" in Moons.wants(game) and not Bar.unfound(game).is_empty() else "")
+	return _hearth(game, data) if Moons.active(game) == "hearth" else _archives(game, data)
 
 
 # The same, in a few words, for the ship to say on any page.
@@ -161,7 +139,6 @@ static func next_work(game) -> Dictionary:
 # {place: the first day on which it has work that counts}: jobs, ships to follow, warrants, and relic sites that have been heard of.
 static func work_from(game) -> Dictionary:
 	var data = game.data
-	var kinds: Array = Moons.wants(game)
 	var out := {}
 	var add := func(place: String, day: int) -> void:
 		out[place] = mini(out.get(place, 1 << 30), maxi(day, game.day()))
@@ -175,14 +152,10 @@ static func work_from(game) -> Dictionary:
 				add.call(p, 0)
 	if Blood.inviting(game):
 		add.call(data.moons.samples.guest.at, Blood.waits_until(game))
-	if "took" in kinds:
-		for place in data.expeditions.kinds.relic.places:
-			if Expedition.heard_of(game, place):
-				add.call(place, game.surveyed.get(place, -1000) + data.expeditions.regrow_days)
 	return out
 
 
-# The places that are still to be gone to for the trial in hand, by name, or "": relic sites are only heard of in bars.
+# The places that are still to be gone to for the trial in hand, by name, or "".
 static func work_places(game, data) -> String:
 	var at: Array = Hack.unread(game)
 	if Blood.sampling(game):

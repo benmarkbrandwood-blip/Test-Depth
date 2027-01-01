@@ -2,6 +2,8 @@
 # release and more with each failure; at the limit the day is closed over the ship (a Reset, here an ending card).
 extends RefCounted
 
+const Moons = preload("moons.gd")
+
 
 static func state(game) -> Dictionary:
 	return game.moons.get("chord", {})
@@ -78,18 +80,29 @@ static func can_release(game) -> bool:
 	return here(game) != "" and game.visit.get("black", 0) == 1 and game.cash >= game.data.chord.cost and game.deciding.is_empty() and (not final(game) or consented(game))
 
 
+# Turns to hold still while the note goes out: fewer where half the worlds of the system, or more, are ringing already.
+static func hold(game) -> int:
+	return game.data.chord.ringing_turns if rings(game, game.port) else game.data.rules.dive.turns
+
+
+static func rings(game, place: String) -> bool:
+	var near: Array = game.data.systems[game.data.system_of(place)].ports
+	return near.filter(func(p): return p in Moons.ringing(game)).size() * 2 >= near.size()
+
+
 # The dive is started by the caller (Dive.start); this pays, and marks the dive as a hold.
 static func open(game) -> String:
 	if not can_release(game):
 		return "the window can't be held here"
 	game.cash -= game.data.chord.cost
-	game.events.append({"kind": "chord_open", "world": game.port})
+	game.events.append({"kind": "chord_open", "world": game.port, "turns": hold(game)})
 	return ""
 
 
 # Called once the dive has been started.
 static func mark(game) -> void:
 	game.dive["window"] = 1
+	game.dive["turns"] = hold(game)
 	game.dive["search"] = attention(game) / 2      # the more that look this way, the nearer the hunter starts
 
 

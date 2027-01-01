@@ -1048,8 +1048,9 @@ static func _port(ui, page: Node) -> void:
 	if _busy(ui, page):
 		return
 	if Hack.can_break_in(game):
-		_text(page, "An archive for Ledger", true)
-		_text(page, game.data.moons.archives[game.port].situation).name = "ArchiveHere"
+		var archive: Dictionary = game.data.moons.archives[game.port]
+		_text(page, archive.get("title", "An archive for Ledger"), true)
+		_text(page, archive.about[game.moons.get("doors", 0)] if archive.has("doors") else archive.situation).name = "ArchiveHere"
 		_chip(ui, _row(page), Words.action(game, {"type": "break_in"}), {"type": "break_in"})
 	_hearth(ui, page)
 	_waking(ui, page)
@@ -3032,6 +3033,8 @@ static func _moons(ui, page: Node) -> void:
 					_chip(ui, _row(page), game.data.chord.last.choices[i].label, {"type": "last_word", "choice": i})
 			elif game.visit.get("black", 0) == 1:
 				_text(page, game.data.chord.cost_text % game.data.chord.cost)
+				if Chord.rings(game, game.port):
+					_text(page, game.data.chord.ringing % Chord.hold(game))
 				if Chord.can_release(game):
 					_chip(ui, _row(page), Words.action(game, {"type": "release"}), {"type": "release"})
 				elif game.cash < game.data.chord.cost:

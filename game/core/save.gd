@@ -238,7 +238,7 @@ static func from_text(text: String, data) -> Dictionary:
 			and (not moons.has("proof") or moons.proof is Dictionary and moons.proof.keys().all(func(k): return data.moons.trials.has(k)) and moons.proof.values().all(func(v): return v is int)) and moons.heard.all(func(m): return data.moons.moons.has(m)) and moons.met.all(func(m): return data.moons.moons.has(m))
 			and (not moons.has("read") or moons.read is Array and moons.read.all(func(p): return data.moons.archives.has(p)))
 			and (not moons.has("shut") or moons.shut is Dictionary and moons.shut.keys().all(func(p): return data.moons.archives.has(p)) and moons.shut.values().all(func(v): return v is int))
-			and Blood.good(moons, data)
+			and Blood.good(moons, data) and (not moons.has("doors") or moons.doors is int and moons.doors >= 0 and moons.doors <= 3)
 			and ["case", "sent"].all(func(k): return not moons.has(k) or moons[k] is Array and moons[k].all(func(m): return data.moons.trials.has(m)))
 			and (not moons.has("choir") or moons.choir is int) and (not moons.has("recalled") or moons.recalled is int) and (not moons.has("rung") or moons.rung is Array and moons.rung.all(func(p): return p is String and data.ports.has(p))) and (not moons.has("chord") or moons.chord is Dictionary and moons.chord.get("released", []) is Array and moons.chord.get("attention", 0) is int and moons.chord.get("released", []).all(func(p): return data.chord.order.has(p))) and (not moons.has("choir_talk") or moons.choir_talk is int) and (not moons.has("courier") or moons.courier is Dictionary and moons.courier.values().all(func(v): return v is int)) and moons.get("talk") is Dictionary and (moons.talk.is_empty() or moons.talk.get("stage") is int and moons.talk.get("misses") is int and moons.talk.stage >= 0 and moons.talk.stage < data.moons.stages.size()))):
 		return _refuse("the save file is damaged: moons")
@@ -360,11 +360,13 @@ static func from_text(text: String, data) -> Dictionary:
 
 # Before version 39 Mirror wanted a courier followed and then three drones, and Hearth came before Ledger. The drones still count, one
 # for one, and a Hearth already begun is finished first.
-# Ledger's proof is the archives that were read, and nothing else: ships' logs from before the case was told don't count.
+# Ledger's proof is the archives that were read, and Warden's the doors opened: logs and relics from before the case was told don't count.
 static func _ledgers_proof(moons: Variant) -> void:
 	if moons is Dictionary and moons.get("proof") is Dictionary and moons.proof.get("ledger") is int and moons.get("met") is Array and not "ledger" in moons.met:
 		var read: Variant = moons.get("read", [])
 		moons.proof["ledger"] = read.size() if read is Array else 0
+	if moons is Dictionary and moons.get("proof") is Dictionary and moons.proof.get("warden") is int and moons.get("met") is Array and not "warden" in moons.met:
+		moons.proof["warden"] = moons.get("doors") if moons.get("doors") is int else 0
 
 
 static func _older_moons(moons: Dictionary) -> void:
