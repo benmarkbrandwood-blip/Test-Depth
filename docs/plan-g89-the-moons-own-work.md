@@ -2,138 +2,142 @@
 
 **Librarian type:** plan
 **CONTAINS SPOILERS** for chapters 4 to 6. Don't show it to playtest players.
-**Status:** draft for discussion, 2027-01-01. Nothing is built. If it's agreed, it replaces the trials in `design-draft-endgame.md` §4, the evidence rules of `plan-g88-the-right-work.md`, and point C of `plan-g86-five-meetings.md`.
+**Status:** second draft, 2027-01-01, after the operator's answers to the first. Nothing is built. Once agreed, it replaces the trials in `design-draft-endgame.md` §4, the evidence rules of `plan-g88-the-right-work.md`, and point C of `plan-g86-five-meetings.md`.
 
-## What was asked for (operator, 2027-01-01)
+## What the operator decided (2027-01-01)
 
-The trials count ordinary jobs, done for other people. That makes a gap: why would a Moon care that a grower paid to have a ship followed? The work should be new, belong only to the Moons, and give them proof that the Demons are behind human affairs. It should send the Captain to as many worlds as possible, so that the wave reaches as far as it can. The laboratory can be used for parasites and for DNA: the Demons have been altering people with viruses. And the test button should start a game at the end of the meeting with Hollow.
+- The trials must be **new work that belongs to the Moons**, and it gives them proof that the Demons are behind human affairs. Ordinary jobs all stay available: the Captain still has a ship to pay for.
+- The case is built **in order**, each part pointing to the next: messages, then hacking, then DNA, then the truth.
+- **The Moons forbade thinking machines to keep that much control out of the Demons' hands.** (The first draft had a host asking for the law. That's dropped.)
+- **The Demons have controlled people for all time. They made us.** They farm our suffering as we farm sheep. That's who gains.
+- **The virus doesn't help the parasites.** It keeps people from waking up to what's going on, by stopping human DNA from changing its frequency.
+- DNA is gathered from peoples who live far apart, and compared with animals, in the ship's laboratory. That's Hearth's part.
+- **The ship does the hacking.** Espionage and company hacking jobs are seeded earlier in the game, and there's a hacking game to play, which comes to its height with Warden.
+- **Mirror builds the ship a faster drive**, with nanobots, because there's no time to lose. Trips take half as long.
+- The work sends the Captain to as many worlds as possible. A new set of pictures is wanted, and pictures and clips of the pods among the ship's rooms.
 
-## The idea
+## The case
 
-Hollow knows how to make the parasites let go. The other four won't go cold, for good, on one Moon's word. **So the Captain builds a case.** Each Moon asks the question that it's best able to judge, and each answer makes the next question worse.
+| | Moon | What the Captain does | What it proves | Where it points |
+|---|---|---|---|---|
+| 1 | **Mirror**, language | Catches three governments' orders from message drones | Enemies are being given their orders by one voice, and it keeps a calendar | The archives where the calendar is kept |
+| 2 | **Ledger**, time | The ship breaks into two archives | Wars are planned years ahead, and begun on set days with set words, like a rite. There's also a file about people's blood | The laboratories |
+| 3 | **Hearth**, the living | Takes samples from people on many worlds, and from animals, wild and farmed | Something holds human DNA still. It's in everybody, and there was never a time before it: **we were made** | The place that keeps the records of the herd |
+| 4 | **Warden**, the law | The ship breaks into that place, using what the other three found | **It's a farm.** Every war is in it, with what it was expected to yield | The wave |
 
-| Moon | Its question | What the Captain finds |
-|---|---|---|
-| Mirror (language) | Who is speaking? | Governments on opposite sides of the war are sending orders written by the same hand |
-| Hearth (the living) | How do they get in? | There's something in human DNA that gives a parasite a place to hold, and everybody has it |
-| Ledger (time) | When was it done? | It arrived in everyone on the same day, and that day is one of the eleven that are missing |
-| Warden (the law) | Who gains? | The law against thinking ships was asked for by a host, because a mind with no DNA can't be held |
+Ledger was the open question. Giving it the first break-ins suits it: it keeps the records of days, and what it needs to see is that wars have *dates*.
 
-**The last answer is why the ship matters.** It has no cells, so there's nothing in it to hold on to. The Demons didn't fear minds like the ship because they were dangerous. They feared them because they couldn't ride them. That also explains why Warden breaks its own law.
+### 1. Mirror: one voice
+Three drones, on the way from Scree to Antiphon that the ship has to fly anyway: near **Rafe**, near **Sanctum**, and near **Cantor**. One order is from the Arc Concord, one from the Combine, and one from Haldmark Command, sent by somebody who isn't named. Each is caught under silent running, and whoever's listening says what to do. If one gets away, another comes on the next leg.
 
-"That is noted" is already in the game: all four leaders say it, and it ends the order that brought the pickets back. Here the Captain finds out what it is.
+Side by side, the three have the same pauses and the same last line, "That is noted." All three give a day by a calendar that no nation uses.
 
-## The work
+**Then Mirror builds the drive.** It's seen this go wrong every time for the same reason: they were too slow. Small machines, like a silver dust, go over the keel all night. In the morning the ship says that it feels as if it's had its first good sleep. **Every trip takes half the time, and never less than a day.** It costs nothing, and the new drive is on the Ship map.
 
-The ship gives it, on the Dock page and the Jobs page. There's no client, no job board and no fee; the Moons pay from Hollow's old account, as they do now. Nobody else is offered it, and nothing done for anybody else counts.
+### 2. Ledger: the calendar
+Two break-ins by the ship, at **Brinehall** and **Buoy**, in Brine. Ledger lays what it finds along its line of posts, at Fathom:
+- Wars that seemed to have nothing to do with each other began on the same days of that calendar, at the same hour, and both sides used the same words.
+- The orders were written before the insults, murders and accidents that were supposed to have caused them.
+- One file isn't about war. It's about blood, and it's marked with the same calendar.
 
-**Mirror, Hearth and Ledger are open together, in any order.** Warden is last, because it judges what the others found.
+The eleven missing days stay as they are: they're the days on which people nearly found out.
 
-### Mirror: one voice
-Three orders, caught from message drones sent by three governments:
-- **Envoy**, in Meridian Cross: an order from the Arc Concord.
-- **Hush**, in Gloam: an order from the Combine.
-- **Cantor**, in Choir's Vigil: an order from Haldmark Command, sent by somebody who isn't named.
+### 3. Hearth: what was done to us
+- **People.** The surgeon asks for volunteers wherever the ship docks: six worlds, in at least four systems, from peoples who haven't lived near each other for centuries. It takes one watch.
+- **Animals.** A wild one and a farmed one, from **Greenreach** and **Quad**.
+- **The laboratory puts them side by side.** The wild animal's DNA moves about: it rings, and the note changes. The sheep's is calmer, because we bred it to be calm. The human one doesn't move at all. It's being held. The surgeon has seen something like it before, and says so: "We did this to the sheep."
+- **The oldest bones there are**, in the store at **Quad**, have it too. There's no "before". Whoever did it was there at the start.
+- **One person to free**, as now, so that Hearth's kiln scene stays. It's an inspector at **Umbra** who keeps signing the miners' air ration down, and can't say why. They can be talked aboard in a clear moment, lured, or taken by force.
 
-Each is caught by running silent and listening, as now, or read on the spot as a cipher, for a Captain who'd rather not hide. At Antiphon, Mirror lays them together. The spelling, the pauses and the last line are the same in all three.
+### 4. Warden: the farm
+The records are at **Glimmer**, in Lantern, behind the front of an ordinary research station. It's the hardest break-in in the game, with three doors, and each is opened by what an earlier Moon proved: **the phrase** (Mirror), **the day** (Ledger) and **the note** (Hearth).
 
-### Hearth: something to hold
-- **Volunteers.** At any world, the surgeon can ask for people willing to give a drop of blood. It takes one watch. Eight worlds are wanted, in at least four systems. People say yes for their own reasons, and a few of them say something worth hearing.
-- **The parasite.** The piece that came away in chapter 4 is still in its dish. The laboratory compares the two, and the threads fit what's in the blood like a key in a lock.
-- **Someone to help.** An inspector at Umbra keeps signing the miners' air ration down, and can't say why. They can be talked aboard in a clear moment, lured, or taken by force. Hearth frees them, as now.
+What's inside is written like a farmer's notebook: pens, seasons, a good year, a poor year, when to bring on a famine and when to let them rest. It isn't cruel. It's tidy. The next war is in it, with a day.
 
-### Ledger: the day it happened
-- **Something older.** Blood from before the change, which doesn't have it. There are two places to look, and one will do: a store of old seed and tissue at **Seedvault**, in Terrace, or a ship frozen for three hundred years near **Buoy**, in Brine.
-- **Two sets of records** for the same week, from two places that never spoke to each other: **Quad** and **Brinehall**. Each has a day that somebody has tidied.
+Warden reads it and understands its own law. The five forbade thinking machines because **a mind that can suffer can be farmed**, and a machine that runs everything would have handed the Demons everybody at once. The law was right, and it was kept to protect people. Then it asks the ship whether anything has ever had hold of it. The Captain answers for it, and Warden opens the gates.
 
-Ledger puts a date on it, and walks the Captain back to the gap in the line of posts.
+This also takes the relics out of Warden's part, and with them a contradiction that's in the game now: the ship says that relics are pieces of the Moons' old work, and Warden says that the Moons never made them.
 
-### Warden: who asked for the law
-- **The first copy of the law**, at **Gaslight** or **Glimmer**, in Lantern. It's the request that matters, and not the law: who wanted it, and how the letter ended.
-- **A witness.** Somebody who has been freed says what it was like, in their own words: the person Hearth helped.
-- Then the whole case is read out in Warden's hall, and the Captain answers one question about it.
+### What the Captain is left with
+It could be very bleak, and it mustn't be. They made us, and they made us easy to hurt. **They didn't make us kind.** Nothing in the notebook can account for it: the people who share their rations in a bad year, the ones who go back for somebody. It's written down in there over and over as a fault in the stock. The ship finds that page, and reads it out.
 
-The two empty places in Warden's wall are filled by the letter and the record of the case, instead of by relics. This also settles a contradiction that's in the game now: the ship says that relics are pieces of the Moons' old work, and Warden says that the Moons never made them.
+## The hacking game
+
+Turn by turn, with no clock and nothing that needs quick hands. It's drawn by the game as a lit map: rooms joined by lines, in a computer that belongs to somebody else.
+
+- **The ship goes in, and the Captain guides it.** Each turn is one move: go to the next room, listen, copy a record, try a door, or leave a false trail.
+- **A watchman goes round.** Listening shows where it'll go for the next few turns. If it finds the ship, the ship has to leave.
+- **Doors need something found elsewhere** on the same map: a word, a number, a habit of the person who locked it.
+- **Leaving is part of it.** Get out with what you came for, or take one more record and risk it.
+- **Being caught isn't the end.** It costs some standing, and the place can be tried again after a few days with the doors changed.
+- **The ship can do it alone**, for anyone who doesn't like puzzles. It tells you its chances first. Warden's can be done that way too, one door at a time.
+
+It feels like silent running, but indoors. Nobody else's lights and sounds are needed: the ship talks all the way through, and it's rather enjoying itself.
+
+**Small:** 6 rooms. **Ordinary:** 9. **Warden's:** three maps of 8, with a place to stop and save between them.
+
+### Seeding it earlier
+About ten ordinary jobs, offered on the boards and in bars from chapter 2 on, paid, and against the law:
+- **Company work:** a rival's prices, a shipyard's drawings, who's really behind a takeover, a debt that somebody would like to lose.
+- **Espionage:** a ministry's guest list, a fleet's fuel orders, a list of informers that someone wants burned.
+- **Kinder ones:** a miners' safety report that's been hidden, a family's file.
+
+Until the ship wakes, whoever's in Signals does it with the ship's computer. After that, the ship does it itself, and has opinions.
+
+**In a few of them there's a line that makes no sense at the time:** a date in no known calendar, or "That is noted" at the bottom of something dull. When Mirror explains the calendar, the ship remembers where it's seen it.
 
 ## As many worlds as possible
 
-There are 13 systems. The seven worlds of chapter 6 are in Grenzstern, Halden Gate, Cairn, Vossen's Gap, Ceder, Terrace and the Scatter. This work covers the other six: Ashfall, Gloam, Brine, Meridian Cross, Choir's Vigil and Lantern. **Between them, the Captain rings every system there is.**
+The seven worlds of chapter 6 are in Grenzstern, Halden Gate, Cairn, Vossen's Gap, Ceder, Terrace and the Scatter. This work covers Ashfall, Choir's Vigil, Brine, Meridian Cross, Gloam and Lantern. **Between them, every one of the 13 systems rings.**
 
-Measured on the real map, one round of all the Moons' work from Scree docks at 17 worlds in 7 systems and takes about 94 days of travel. The shortest round of the four Moons is 59 days, and the fixed order used now takes 65, before any looking for jobs. The operator's own game spent 54 days on Mirror alone, and wasn't finished.
+Measured on the real map, without the extra fuel tank: one sensible round of all this docks at about 17 worlds in 7 systems. It takes **about 63 days with Mirror's drive**, 20 of them before the drive is fitted, and would take 98 without it. (That round is without the farmed animal at Greenreach.) The operator's own game spent 54 days on Mirror alone under the old rules.
 
-Ringing a world should also do something:
-- **In chapter 6:** where at least half the worlds of a system are ringing, the ship has to hold still for seven turns there instead of nine.
-- **At the wave:** it's told by how many worlds are ringing. Every world is reached in the end, so nobody is left out because the Captain missed a stop. A wide web means that it's over in a moment; a thin one means that it takes a night.
-- The Ship map already counts them. It'll show them by system too.
+Ringing worlds makes a difference: where at least half the worlds of a system are ringing, a release in chapter 6 needs seven turns of holding still and not nine. The wave is told by how many worlds ring, and it always reaches everybody.
 
-## A faster ship (operator, 2027-01-01)
+**The wave does a second thing now.** The parasites let go, as before, and whatever holds human DNA still lets go too. Nobody changes overnight. People are only able to, for the first time. Part 2 and the draft of Part 3 stay true, because ordinary people can still do harm, and now it's their own.
 
-"After the first moon, we can make the player's purchased ship upgrades make the ship able to travel further quicker. An upgraded warp drive perhaps."
+## Told with care
 
-It follows from what Hollow teaches. An engine that shakes wastes most of what it burns as heat, and one that moves in step wastes nothing. So once Hollow has been met, a full yard can rebuild the warp drive with what the ship now knows.
+- **It's in everyone alive,** the Captain and crew included, letter for letter the same. The point of sampling peoples who live far apart is that there's **no difference between them**. Nobody is purer, and nobody is more awake by birth.
+- **It didn't come from a medicine, a clinic or a vaccine.** It was there from the start, and the surgeon says so.
+- **The ones who plan the wars aren't a people, a faith, a family or a bank.** They're Demons, and the humans who sign for them are prisoners in their own heads. The old stories about a secret group of humans who run the world have done real harm, so nothing here may sound like one. The word "ritual" belongs to the Demons only, and the Choir has no part in it.
+- **Nobody is sampled without being asked,** and never a child.
+- **What's real is kept apart from what's the story's.** Real: about a twelfth of human DNA was left by old viruses, and animals have them too; farm animals really do carry the marks of being bred. The story's: DNA with a note that can be held still, and anybody doing it.
 
-- **The resonant drive:** a new part, bought at Kilnholm or Hulk, and only after Hollow. Every journey takes about a third less time, and never less than a day.
-- **What's been bought already counts toward it.** The harmonic dampers, the lean drive and the extended fuel tank each take something off the price, because the yard would otherwise have to fit the same things first.
-- **The extended fuel tank** does what it does now: the long lanes have no stop for fuel.
-- **A second step, free:** when the next Moon goes cold, it tunes the drive, and journeys take half the time they used to.
+## Pictures and clips
 
-Measured on the real map, for the whole round of 17 worlds:
+All made on this computer, with the game's own tools.
 
-| Ship | Days |
+| For | Pictures |
 |---|---|
-| As now | 94 |
-| With the extended fuel tank | 87 |
-| With the tank and the resonant drive | 68 |
-| With the tank and the drive tuned | 49 |
+| The case | Three orders side by side; nanobots on the keel; the new drive; the calendar; the archive at Brinehall; taking a sample; the laboratory comparing them; wild animal and sheep; the oldest bones; the inspector at Umbra; the front at Glimmer; the notebook; Warden reading the case |
+| Hacking | The ship going in; the watchman; caught; out and clear. The map itself is drawn by the game |
+| Pods as rooms | The inside of all 11: cargo extension, brig, medibay, laboratory, listening rig, decryption core, mining rig, void liner, gas skimmer, berths and fuel tank. Each can be chosen on the Ship map, like a room, and moves. Now there's only the outside of each |
 
-A real game would fall between the last two, because the drive is tuned part of the way round. Food, wages and repairs go by the day, so a faster ship is cheaper to run too. What has to be checked by the bots: delivery jobs get easier to do on time, and trade rounds pay more for each day. If that's too much, pay for ordinary deliveries stays level by giving them fewer days.
+About 28 pictures, most with a short clip.
 
-## The DNA, told with care
+## What changes for saved games
 
-**What's real:** about a twelfth of human DNA was left there by viruses, over millions of years. The laboratory says so, and says that it's ordinary.
-
-**What's the story's:** one piece that's the same in everybody, letter for letter. Old pieces drift apart as families do. This one hasn't, so it didn't spread. It was put there, everywhere, at once.
-
-Rules for the words:
-- **It's in everyone alive, the Captain and crew included.** No people, nation or family has more of it or less. Nobody is purer than anybody else.
-- **It didn't come from a medicine, a clinic or a vaccine.** One morning it was there. The surgeon says so plainly.
-- **It doesn't make anybody cruel.** It's only a place to hold. What people do without a parasite is their own doing, which Part 2 and Part 3 need.
-- **Nobody is sampled without being asked**, and never a child.
-- After the wave it's still there, and it doesn't matter: a lock with nobody left to turn it.
-
-## What changes in the game
-
-| Part | Change |
-|---|---|
-| Trials | New steps, each at a place, in `moons.json`. Ordinary jobs, warrants, ships to follow and relics no longer count. They stay in the game as ordinary work |
-| Pressure | Kept, but lighter: hunters come after the second order is caught, and somebody comes looking after the inspector is taken. It's told as the Demons noticing |
-| The crew's hints (G88) | Kept, and simpler: the navigator and the ship name the nearest step and how far it is |
-| The four meetings (G86) | Kept. What's handed over changes, so some lines do: Mirror, Ledger and Warden most |
-| Hollow | The last page says what each Moon will ask, and why |
-| The other endings, gifts, seven worlds | As they are |
-| Save games | A Moon already satisfied stays satisfied. Proof gathered under the old rules counts for the matching step, so nobody loses work |
-| Pictures | About eight: blood samples in the laboratory, the key and lock, the frozen ship, the seed store, the old letter, the inspector, the case in Warden's hall, the three orders side by side |
-| Diary, guide, ship's answers | New lines; nothing in the public guide gives it away |
-
-Each way through has one that asks no fighting, as now.
+A Moon that's already satisfied stays satisfied. Proof gathered under the old rules counts for the matching part. A game with Mirror satisfied gets the drive at once.
 
 ## The test button
 
-"Test save" keeps its present start and gets a second one: **docked at Scree on the last page of Hollow's talk**, with the brig and laboratory fitted, chapter 4 done, enough money, and the blockade just back. It's built in code from the same rules as a real game, so it doesn't go out of date.
+The test save keeps its present start and gets a second one: **docked at Scree, on the last page of Hollow's talk**, with chapter 4 done, the brig and laboratory fitted, enough money, and the blockade just back.
 
 ## Order of building
 
-1. The steps and their rules, old saves, the resonant drive, and the second test start.
-2. Mirror and Hearth, with their words.
-3. Ledger and Warden, with their words.
-4. What ringing a world does.
-5. Pictures and clips, diary, guide.
-6. The bots play it through on each setting. Aim: under 80 days from Scree to all five, and no more dangerous than now.
+Each step is tested and can be played before the next.
 
-## To settle with the operator
+1. The second test start, the order of the case, old saves, and Mirror with its drive.
+2. The hacking game, and the ordinary hacking jobs.
+3. Ledger.
+4. Hearth: sampling, and the laboratory.
+5. Warden, and what the wave now does.
+6. Pictures and clips, pods as rooms, diary, guide and the ship's answers.
+7. The bots play it on each setting: under 80 days from Scree to all five Moons, and no more dangerous than now. Ordinary deliveries are checked too, because a ship that's twice as fast earns more in a day.
 
-1. **The order:** three open together and Warden last (recommended), or one at a time as now?
-2. **The ship and the law:** is it right that the ship matters because it can't be ridden? This is the biggest thing the plan adds to the story.
-3. **Volunteers:** eight worlds in four systems, or more? More rings more worlds, and takes longer.
-4. **Wanted people, relics and followed ships:** may they drop out of the Moons' part altogether (recommended)?
-5. **The drive:** bought after Hollow and tuned by the next Moon (recommended), or one step only?
+## Still to settle
+
+1. **The order:** Mirror, Ledger, Hearth, Warden. Now it's Mirror, Hearth, Ledger, Warden.
+2. **The person to free at Umbra:** keep one, for the sake of Hearth's kiln scene (recommended), or leave it out?
+3. **The page about kindness:** is that the right note to end on?
