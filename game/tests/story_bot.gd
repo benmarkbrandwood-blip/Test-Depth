@@ -190,9 +190,11 @@ func _story(game, legal: Array) -> Dictionary:
 	for a in legal:
 		if a.type == "take_career" and a.career == "tracking":
 			return a
-	for kind in ["embed", "take_brief", "tell_brandt", "waking", "assay", "take_courier", "choir_say", "visit_moon", "moon_hand", "release"]:
+	for kind in ["embed", "take_brief", "tell_brandt", "waking", "assay", "take_courier", "choir_say", "visit_moon", "moon_hand", "release", "tell_hollow", "tell_moon", "clear_command"]:
 		if has(legal, kind):
 			return first_of(legal, kind)
+	if has(legal, "name_hosts"):
+		return {"type": "name_hosts", "who": load("res://core/command.gd").hosts(game)}
 	if has(legal, "watch_leader"):
 		for a in legal:
 			if a.type == "watch_leader" and a.way == "seen":

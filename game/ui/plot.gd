@@ -9,6 +9,7 @@ const Dossier = preload("res://core/dossier.gd")
 const Passenger = preload("res://core/passenger.gd")
 const Choir = preload("res://core/choir.gd")
 const Moons = preload("res://core/moons.gd")
+const Command = preload("res://core/command.gd")
 const Chord = preload("res://core/chord.gd")
 const After = preload("res://core/after.gd")
 const Pods = preload("res://core/pods.gd")
@@ -44,6 +45,14 @@ static func plot_items(game, data) -> Array:
 		items.append({"title": "A report for Brandt", "text": "Brandt doesn't know yet what you found at Scree. You can send a few lines by message drone, from the Dock page, wherever you're docked.", "port": ""})
 	if Moons.to_tell(game) != "":
 		items.append({"title": "A report for Brandt", "text": data.comms.reports[Moons.to_tell(game)].ask + " You can send it by message drone, from the Dock page, wherever you're docked.", "port": ""})
+	if Command.open(game) and not game.moons.has("cleared"):
+		var c: Dictionary = data.comms.command
+		if not game.moons.has("named"):
+			items.append({"title": c.title, "text": c.ask + " They're on the Dock page.", "port": ""})
+		elif Command.waiting(game):
+			items.append({"title": c.title, "text": c.ready % Words.names_of(data, game.moons.named), "port": c.at[0]})
+		else:
+			items.append({"title": c.title, "text": c.wait % Words.names_of(data, game.moons.named), "port": ""})
 	var world: String = Chord.next(game)
 	if world != "":
 		items.append({"title": "The seven worlds", "text": "Released %d of 7. The next is %s, in %s, but you can do them in any order: the Dock page lists them. Come in by running silent, with %d cr to charge the core, and hold still under the hunter until the note is out.%s" % [Chord.released(game).size(), Words.port(data, world), data.systems[data.system_of(world)].name, data.chord.cost, " " + data.chord.last.ahead if Chord.final(game) else ""], "port": world})

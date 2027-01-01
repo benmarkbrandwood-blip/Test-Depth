@@ -36,7 +36,9 @@
   "sampled": "That's one more for the rack. I've labelled it.",
   "compared": "I've looked at it again, twice. It still says the same.",
   "guest_aboard": "Our guest's in the spare cabin. I'm listening to both of them.",
-  "records_read": "I've copied all of it. I'd quite like to wash."
+  "records_read": "I've copied all of it. I'd quite like to wash.",
+  "command_named": "Brandt has the three names. I've put my copy where nobody will look.",
+  "command_cleared": "I held all five notes in one room. I was very careful with the edges."
  },
  "calls": {
   "after": [
@@ -155,8 +157,9 @@
    "ask": "Brandt hasn't seen the calendar yet.",
    "said": "You send the whole calendar, with our own wars marked on it. It's a long message, and there isn't much in it that needs explaining. You don't send the file about the stock. You say that there is one, and that you don't understand it yet.",
    "lines": [
-    "\"I've put your calendar next to our own war plans, Captain,\" says the answer. \"I did it by myself, at night, with the door shut. Our spring offensive's been moved four times, by four different people, who each had a good reason. It's ended up on one of your marked days. I checked that twice, and then I went and stood outside for a bit.\"",
-    "\"I've asked for it to be moved once more. I said it was the weather. If somebody here objects, I'll know that they mind, and that's more than I knew yesterday. Be careful, please. And when you understand that file, I'd like to be told, even if it's bad.\""
+    "\"I've put your calendar next to our own war plans, Captain,\" says the answer. \"I did it by myself, at night, with the door shut. Our spring offensive's been moved four times, and there was a good reason every time. It's ended up on one of your marked days. I checked that twice, and then I went and stood outside for a bit.\"",
+    "\"I haven't asked for it to be moved back. If I did, somebody here would know that we can read. What I've done is go through the files for everyone who's been moving our days about, and there are six of them. Three are generals, and three are people who tell generals what to do. I've sent you all six, with the dates. I left my own name off, Captain, and I think that you should bear that in mind.\"",
+    "\"There are three different seals on the orders that end 'That is noted', so I think that there are three of them. Tell me which three you'd look at. Then we'll do nothing at all about it, and that's going to be the hard part. When you understand that file, I'd like to be told, even if it's bad.\""
    ]
   },
   "hearth": {
@@ -164,8 +167,8 @@
    "ask": "Brandt hasn't heard what the laboratory found.",
    "said": "You send the pictures from the laboratory, and you say what the ship thinks that they mean. You read it through four times before you let the drone go. You ask Brandt to have somebody check it.",
    "lines": [
-    "\"Renn's done it again from the beginning, with new samples,\" says the answer. \"Thirty of us rolled up our sleeves, and then we had to be told that it was the cheek. It's the same in every one. The general's is the same as the cook's. I don't know why I'd hoped that it wouldn't be.\"",
-    "\"Renn sat up with the one from the old bones, and came out in the morning and said, 'We aren't ill, then. We're kept.' Nobody's had much to say since, but I'll tell you something odd. People have been holding doors for each other all day. Go on, Captain. Find out who's keeping the books.\""
+    "\"Renn's done it again from the beginning, with new samples,\" says the answer. \"Renn asked for volunteers, and said that it was to do with where we all come from, which is true. Thirty of us rolled up our sleeves, and then we had to be told that it was the cheek. It's the same in every one. The general's is the same as the cook's. I don't know why I'd hoped that it wouldn't be.\"",
+    "\"We've told the thirty that they all came out alike, and they were rather pleased. We haven't told them the rest. Renn sat up with the one from the old bones, and came out in the morning and said, 'We aren't ill, then. We're kept.' That's gone no further than the two of us. Renn's been holding doors for people all day. Go on, Captain. Find out who's keeping the books.\""
    ]
   },
   "warden": {
@@ -173,9 +176,44 @@
    "ask": "Brandt hasn't seen the notebook from Glimmer.",
    "said": "You send all of it: the pens, and the yields, and the day in the spring. You put the page about kindness on the top, so that it's the first thing anybody reads.",
    "lines": [
-    "\"I read it to the staff, out loud, with the doors open,\" says the answer. \"I'd meant to keep it to three or four of us. Then I thought, no, that's how they'd want it done. When I got to what they'd put down for the spring, a colonel of thirty years' service stood up and said that he'd rather be shot than give them the satisfaction. Nobody shot him.\"",
-    "\"So on that day, our guns won't fire. I've written to the other side to tell them so, and why, and I've sent them the page. Somebody over there wrote back. It only said, 'Ours either.' I don't know who they are, Captain. I've got it here on the desk. Finish it, if you can.\""
+    "\"I've read it by myself, with the door shut,\" says the answer. \"Then I went and got Renn, and read out the page about kindness, and we sat there. I want to read it to everybody, Captain. I want to read it out loud with the doors open. I can't yet, because somebody on my staff would take a note of it.\"",
+    "\"But that's the last of your proof, isn't it? So we can stop pretending not to know. Your ship's carrying all five notes now, and it thinks that it can hold them in one room. I'll call a meeting about the spring offensive, and ask the three whose names you've sent me, or the three you're going to send. Bring the ship to Bulwark or to Kettle. Nobody will be told what the meeting's really for.\""
    ]
   }
+ },
+ "command": {
+  "marked": 8,
+  "at": [
+   "bulwark",
+   "kettle"
+  ],
+  "people": [
+   "General Otmar Strake",
+   "General Liesl Hoven",
+   "Quartermaster-General Pell Ansgar",
+   "Minister Renata Kolb",
+   "Senator Joachim Weir",
+   "Privy Secretary Ida Lanz"
+  ],
+  "title": "The six at Command",
+  "ask": "Six people at Command have been moving the war plans about. Each of them has given four orders that changed the day of something. The ones who take their days from Ledger's calendar will have landed on a marked day every time. The others will have hit one by luck, now and then. Pick the three you'd look at, and send the names to Brandt.",
+  "marked_text": "Marked days on the calendar, this year: %s.",
+  "person": "%s: moved from day %s.",
+  "send": "Send Brandt these three names",
+  "pick_more": "Pick three. You have %d.",
+  "named": "You send three names: %s. You read them over twice before you let the drone go.\n\n\"I have them,\" says the answer. \"I shan't tell you whether I'd have picked the same. They'll go on coming to meetings, and I'll go on passing them the biscuits. Nobody's going to be arrested, and nobody's going to be looked at oddly in a corridor. If they find out that we know, so does whatever's behind them. Get the last of your proof, Captain. Then we'll do it all at once.\"",
+  "wait": "Brandt has your three names: %s. They've been left where they are, so that nothing behind them finds out that you know. It can be settled once Brandt has Warden's proof.",
+  "ready": "Brandt is ready to call a meeting about the spring offensive, and to ask %s. Take the ship to Bulwark or Kettle, and it'll do the rest.",
+  "label": "Hold the note in the meeting room",
+  "cleared": "It's an ordinary meeting, with a long table and a jug of water. The ship's at the dock, three floors down. You stand outside the door, and you feel it in your feet before you hear it: all five notes, held very close together, and aimed at one room.",
+  "found": [
+   "Nobody at the table lets go of anything. Three people look round politely, and ask whether the heating's been seen to. You say sorry to all three of them. By the evening three others have left Command in a hurry, and the last order that they sent has put the warships back across the lanes.",
+   "One of the three puts down a pen, and looks at it, and starts to cry. The other two ask what that noise was, and then go and sit on either side and hold on. By the evening two others have left Command in a hurry, and the last order that they sent has put the warships back across the lanes.",
+   "Two of the three stop talking in the middle of the same word. One of them asks what year it is. The third looks from one to the other, and gets up, and goes to find blankets. By the evening somebody else has left Command in a hurry, and the last order that they sent has put the warships back across the lanes.",
+   "All three stop talking in the middle of the same word. It's very quiet. One of them asks what year it is. One of them asks for somebody by name, and has to be told. The third reads the agenda for the spring offensive all the way down, and says, \"I didn't write this,\" and then, \"I did, didn't I?\" Somebody fetches blankets, and somebody fetches soup."
+  ],
+  "missed": "\"We got some of it wrong,\" writes Brandt that night, \"and they've gone, and they left their hats. They know that we had a meeting. They don't know how we did it. There's nobody left at the table who minds what day it is, and that's what I wanted.\"",
+  "right": "\"That's the three we could find,\" writes Brandt that night. \"I shan't say that it's all of them. I was outside the door myself, Captain, and I'd like to tell you that I didn't feel a thing. But then I would say that, wouldn't I?\"",
+  "after": "\"So I've read your notebook to the staff, out loud, with the doors open. When I got to what they'd put down for the spring, a colonel of thirty years' service stood up and said that they'd rather be shot than give anybody the satisfaction. Nobody shot them. On that day, our guns won't fire. I've written to the other side to tell them so, and why, and I've sent them the page about kindness. Somebody over there wrote back. It only said, 'Ours either.' I've got it here on the desk. Finish it, if you can.\""
  }
 }

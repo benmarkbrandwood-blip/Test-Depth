@@ -38,6 +38,7 @@ const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
+const Command = preload("command.gd")
 const Mail = preload("mail.gd")
 const Funds = preload("funds.gd")
 const Chord = preload("chord.gd")
@@ -471,6 +472,7 @@ func _moves() -> Array:
 		out.append({"type": "tell_hollow"})
 	if Moons.to_tell(self) != "":
 		out.append({"type": "tell_moon", "moon": Moons.to_tell(self)})
+	out.append_array(Command.moves(self))
 	if Hack.can_break_in(self):
 		out.append({"type": "break_in"})
 	out.append_array(Blood.moves(self))
@@ -767,6 +769,10 @@ func apply(action: Dictionary) -> String:
 			why = Moons.report(self)
 		"tell_moon":
 			why = Moons.tell(self, action.get("moon"))
+		"name_hosts":
+			why = Command.name_them(self, action.get("who"))
+		"clear_command":
+			why = Command.clear(self)
 		"moon_hand":
 			why = Moons.hand_in(self, action.get("moon"))
 		"moon_chime":

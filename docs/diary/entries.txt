@@ -554,6 +554,10 @@
 - The ship burgled a library today, and I held its coat. We came out with a calendar. Nobody I've ever met would use it. It hasn't got a Sunday in it, or a harvest, or anybody's birthday.
 @archive_two | on=archive_read | if=n:1 | w=7 | once
 - I looked up Yard Night. It was on the calendar. Of course it was. I've been so angry for so long with whoever gave that order, and it had been put down in a book before any of them was born.
+@six_names | on=command_named | w=8 | once
+- I sent Brandt three names today. I had them written down in order, and I kept thinking that they look like the names of people who'd hold a door for you. Brandt's going to go on passing them the biscuits. I don't think that I could.
+@six_cleared | on=command_cleared | w=9 | once
+- I stood in a corridor at Command and felt five Moons go by under the carpet. When the door opened, somebody had already gone to put the kettle on. I've been in that building a dozen times to be told off. It's the first time I've been glad that I went.
 @samples_queue | on=sampled | if=of:people | w=5 | once
 - I put up a table and a hand-written sign, and sat behind it feeling like somebody selling jam. They queued round the corner. I'd got a speech ready about why it mattered, and nobody needed it. They only wanted to know if it'd help.
 @samples_sheep | on=sampled | if=of:greenreach | w=5 | once

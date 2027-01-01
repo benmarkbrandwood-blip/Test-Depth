@@ -7698,7 +7698,7 @@ func test_records() -> void:
 	game.visit = game.new_visit()
 	check(game.apply({"type": "moon_hand", "moon": "warden"}) == "" and Moons.gathered(game), "and Warden is the last of the five")
 	game.voyage = {}
-	check(game.apply({"type": "tell_moon", "moon": "warden"}) == "" and W.event(data, game.events[0], 0).contains("our guns won't fire"), "Command has the day")
+	check(game.apply({"type": "tell_moon", "moon": "warden"}) == "" and W.event(data, game.events[0], 0).contains("with the door shut"), "Brandt has the notebook, and keeps it quiet")
 	# a release is shorter where the worlds of the system are ringing
 	game.port = "tally"
 	game.visit = game.new_visit()
@@ -7722,6 +7722,71 @@ func test_records() -> void:
 
 
 # Hearth's part of the case: samples, the laboratory, and one person to free (docs/plan-g89-the-moons-own-work.md).
+# The six at Command: the calendar tells three of them apart, they are left alone until Warden has its proof, and Brandt is never cleared.
+func test_command() -> void:
+	var Command = load("res://core/command.gd")
+	var W = load("res://ui/words.gd")
+	var Plot = load("res://ui/plot.gd")
+	var make := func(n: int, sent: Array):
+		var g = load("res://core/test_game.gd").after_hollow(data, n)
+		g.moons.met = ["hollow"] + sent
+		g.moons["told"] = 1
+		g.moons["case"] = sent.duplicate()
+		g.moons["sent"] = sent.duplicate()
+		return g
+	var dealt := {}
+	for n in 200:      # the sums can always be done, and have one answer
+		var g = make.call(n + 1, ["mirror", "ledger"])
+		var plan: Dictionary = Command.plan(g)
+		var every: Array = []
+		for p in 6:
+			check(plan.people[p].all(func(m): return m[0] < m[1] and m[0] > 0 and not m[0] in plan.marked), "a day is moved on, from a day that isn't marked")
+			var hits: int = plan.people[p].filter(func(m): return m[1] in plan.marked).size()
+			check(hits >= 1, "everybody hits one by luck")
+			if hits == 4:
+				every.append(p)
+			check(plan.people[p].map(func(m): return m[1]).all(func(d): return plan.people[p].filter(func(m): return m[1] == d).size() == 1), "four different days")
+		check(every == Command.hosts(g), "only the three land on a marked day every time")
+		dealt[str(every)] = true
+	check(dealt.size() > 10, "not the same three in every game")
+	var early = make.call(3, ["mirror"])
+	check(Command.moves(early).is_empty() and not early.apply({"type": "name_hosts", "who": [0, 1, 2]}) == "", "not before the calendar")
+	var saves := func(g): return Save.from_text(Save.to_text(g), data).error == "" and Save.from_text(Save.to_text(g), data).game.moons == g.moons
+	for wrong in [0, 1, 3]:
+		var game = make.call(7, ["mirror", "ledger"])
+		game.voyage = {}
+		var who: Array = Command.hosts(game).duplicate()
+		var rest: Array = range(6).filter(func(p): return not p in who)
+		for i in wrong:
+			who[i] = rest[i]
+		who.sort()
+		for bad in [[0, 1], [0, 0, 1], [0, 1, 6], "x", null, [0.5, 1, 2]]:
+			check(game.apply({"type": "name_hosts", "who": bad}) != "", "three names, all different")
+		check(game.legal_actions().has({"type": "name_hosts", "who": who}) and game.apply({"type": "name_hosts", "who": who}) == "" and saves.call(game), "named")
+		check(not W.event(data, game.events[0], 0).contains("right"), "Brandt doesn't say who's right")
+		for port in data.comms.command.at:
+			game.port = port
+			game.visit = game.new_visit()
+			check(Command.moves(game).is_empty(), "left where they are")
+		game.moons.met = ["hollow", "mirror", "ledger", "hearth", "warden"]
+		game.moons["case"] = ["mirror", "ledger", "hearth", "warden"]
+		game.moons["sent"] = game.moons["case"].duplicate()
+		check(Plot.plot_items(game, data).any(func(i): return i.title == data.comms.command.title and i.port == "bulwark"), "and then it's time")
+		game.moons["back"] = 0
+		check(game.legal_actions().has({"type": "clear_command"}) and game.apply({"type": "clear_command"}) == "", "held in one room")
+		check(saves.call(game), "saved")
+		var said: String = W.event(data, game.events.filter(func(e): return e.kind == "command_cleared")[0], 0)
+		check(said.contains("our guns won't fire") and said.contains(data.comms.command.found[3 - wrong]), "and it's told")
+		check((game.moons.get("back", 0) == 0) == (wrong == 0), "whoever was missed sends one more order")
+		check(Command.moves(game).is_empty(), "once")
+	# nothing waits for it
+	var late = make.call(9, ["mirror", "ledger", "hearth", "warden"])
+	check(load("res://core/moons.gd").gathered(late) and load("res://core/chord.gd").next(late) != "", "the seven worlds don't wait for the names")
+	late.moons["chord"] = {"released": [], "attention": 0, "freed": 1}
+	check(Command.moves(late).is_empty(), "and it's closed when everybody's free")
+	check(not JSON.stringify(data.comms.command.people).contains("Brandt"), "Brandt is not on the list")
+
+
 func test_blood() -> void:
 	var Moons = load("res://core/moons.gd")
 	var Blood = load("res://core/blood.gd")

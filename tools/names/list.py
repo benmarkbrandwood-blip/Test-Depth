@@ -50,7 +50,7 @@ def gather():
             rows.append([c["name"], c["about"]])
     out.append(("Replacement crew", ["Name", "About"], rows))
     out.append(("Mercenaries", ["Name", "About"], [[m["name"], m["about"]] for m in load("bar")["mercs"]]))
-    out.append(("Command", ["Name", "Part"], [["Orla Brandt", "Command's liaison (`liaison.json`)"]]))
+    out.append(("Command", ["Name", "Part"], [["Orla Brandt", "Command's liaison (`liaison.json`)"]] + [[n, "One of the six whose orders are laid beside the calendar (`comms.json`)"] for n in load("comms")["command"]["people"]]))
     out.append(("The four leaders (main plot)", ["Name", "Place"], [[l["name"], place[l["port"]]] for l in load("dossier")["leaders"].values()]))
     after = load("after")
     out.append(("Part 2: people who could be behind it", ["Name", "Place"], [[p["name"], place[p["port"]]] for p in after["people"].values()]))

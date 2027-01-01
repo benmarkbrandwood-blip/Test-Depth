@@ -36,6 +36,7 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const Command = preload("res://core/command.gd")
 const Mail = preload("res://core/mail.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const Gifts = preload("res://core/gifts.gd")
@@ -2987,6 +2988,40 @@ static func _hearth(ui, page: Node) -> void:
 		_picture(pictures, "events/" + name, 220)
 
 
+# The six at Command whose orders are laid beside Ledger's calendar (core/command.gd).
+static func _command(ui, page: Node) -> void:
+	var game = ui.game
+	var c: Dictionary = game.data.comms.command
+	if not Command.open(game) or game.moons.has("cleared"):
+		return
+	_text(page, c.title, true)
+	if game.moons.has("named"):
+		_text(page, (c.ready if Command.waiting(game) else c.wait) % Words.names_of(game.data, game.moons.named)).name = "CommandWait"
+		if Command.can_clear(game):
+			_chip(ui, _row(page), Words.action(game, {"type": "clear_command"}), {"type": "clear_command"})
+		return
+	_text(page, c.ask)
+	var plan: Dictionary = Command.plan(game)
+	_text(page, c.marked_text % ", ".join(PackedStringArray(plan.marked.map(func(d): return str(d)))), true).name = "CommandDays"
+	for p in c.people.size():
+		var box := CheckBox.new()
+		box.name = "Host_%d" % p
+		box.text = c.person % [c.people[p], "; ".join(PackedStringArray(plan.people[p].map(func(m): return "%d to %d" % m)))]
+		box.button_pressed = p in ui.host_picks
+		box.toggled.connect(func(on):
+			ui.host_picks.erase(p)
+			if on:
+				ui.host_picks.append(p)
+			ui.refresh())
+		page.add_child(box)
+	var who: Array = ui.host_picks.duplicate()
+	who.sort()
+	if who.size() == 3 and Command.can_name(game):
+		_chip(ui, _row(page), Words.action(game, {"type": "name_hosts", "who": who}), {"type": "name_hosts", "who": who})
+	else:
+		_text(page, c.pick_more % who.size()).name = "CommandMore"
+
+
 # Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.
 static func _moons(ui, page: Node) -> void:
 	var game = ui.game
@@ -3014,6 +3049,7 @@ static func _moons(ui, page: Node) -> void:
 			var of := {"type": "tell_moon", "moon": Moons.to_tell(game)}
 			_text(page, game.data.comms.reports[of.moon].ask).name = "MoonUntold"
 			_chip(ui, _row(page), Words.action(game, of), of)
+		_command(ui, page)
 		var on: String = Moons.active(game)
 		if Moons.carrier(game) != "":
 			_text(page, HollowPage.told(game, game.data.moons.trials.hearth.sign)).name = "CarrierHeard"

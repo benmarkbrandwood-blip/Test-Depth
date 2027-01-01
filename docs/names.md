@@ -51,6 +51,12 @@ Made by `tools/names/list.py` from `game/data/`. Don't edit the lists by hand: c
 | Name | Part |
 |---|---|
 | Orla Brandt | Command's liaison (`liaison.json`) |
+| General Otmar Strake | One of the six whose orders are laid beside the calendar (`comms.json`) |
+| General Liesl Hoven | One of the six whose orders are laid beside the calendar (`comms.json`) |
+| Quartermaster-General Pell Ansgar | One of the six whose orders are laid beside the calendar (`comms.json`) |
+| Minister Renata Kolb | One of the six whose orders are laid beside the calendar (`comms.json`) |
+| Senator Joachim Weir | One of the six whose orders are laid beside the calendar (`comms.json`) |
+| Privy Secretary Ida Lanz | One of the six whose orders are laid beside the calendar (`comms.json`) |
 
 ## The four leaders (main plot)
 

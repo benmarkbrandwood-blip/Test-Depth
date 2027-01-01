@@ -2497,6 +2497,28 @@
    "once": true
   },
   {
+   "id": "six_names",
+   "weight": 8,
+   "lines": [
+    "I sent Brandt three names today. I had them written down in order, and I kept thinking that they look like the names of people who'd hold a door for you. Brandt's going to go on passing them the biscuits. I don't think that I could."
+   ],
+   "on": [
+    "command_named"
+   ],
+   "once": true
+  },
+  {
+   "id": "six_cleared",
+   "weight": 9,
+   "lines": [
+    "I stood in a corridor at Command and felt five Moons go by under the carpet. When the door opened, somebody had already gone to put the kettle on. I've been in that building a dozen times to be told off. It's the first time I've been glad that I went."
+   ],
+   "on": [
+    "command_cleared"
+   ],
+   "once": true
+  },
+  {
    "id": "samples_queue",
    "weight": 5,
    "lines": [

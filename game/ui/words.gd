@@ -376,6 +376,10 @@ static func action(game, a: Dictionary) -> String:
 			return "Go under, and catch the drone"
 		"tell_moon":
 			return data.comms.reports[a.moon].label
+		"name_hosts":
+			return data.comms.command.send + ": " + names_of(data, a.who)
+		"clear_command":
+			return data.comms.command.label
 		"tell_hollow":
 			return "Send Brandt a few lines about Hollow"
 		"moon_hand":
@@ -989,6 +993,11 @@ static func _plain(data, e: Dictionary) -> String:
 			return data.moons.orders_missed
 		"moon_told":
 			return data.comms.reports[e.moon].said + "\n\n" + "\n\n".join(PackedStringArray(data.comms.reports[e.moon].lines))
+		"command_named":
+			return data.comms.command.named % names_of(data, e.who)
+		"command_cleared":
+			var c: Dictionary = data.comms.command
+			return "\n\n".join(PackedStringArray([c.cleared, c.found[e.n], c.right if e.n == 3 else c.missed, c.after]))
 		"moon_hand":
 			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
 		"moons_gathered":
@@ -1382,3 +1391,9 @@ static func _matter_line(data, e: Dictionary, field: String) -> String:
 	if kind.get("pair", false):
 		return kind[field] % [now(data, e.post), now(data, e.get("with", e.post))]
 	return kind[field] % now(data, e.post)
+
+
+# The people picked out of Brandt's six, in a sentence.
+static func names_of(data, who: Array) -> String:
+	var names: Array = who.map(func(p): return data.comms.command.people[p])
+	return ", ".join(PackedStringArray(names.slice(0, -1))) + " and " + names[-1]

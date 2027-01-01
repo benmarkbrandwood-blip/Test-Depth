@@ -31,7 +31,7 @@ const Ready = preload("res://core/ready.gd")
 const ReadyPage = preload("res://ui/ready_page.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
-const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "orders_caught", "archive_read", "archive_lost", "records_read", "hack_end", "compared", "guest_aboard", "moon_told", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "orders_caught", "archive_read", "archive_lost", "records_read", "hack_end", "compared", "guest_aboard", "moon_told", "command_named", "command_cleared", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -59,6 +59,7 @@ var person_pick := "rauth"
 var watch_pick := -1          # -1: the latest
 var board_pick := ""          # "", "reports" or a crew id
 var plot_pick := "spy"
+var host_picks: Array = []      # the names ticked among Brandt's six
 var sale_pick := ""           # where the finances page sells the goods; "": work it out
 var seed_text := ""
 var part_two := false            # the start page shows the warning before Part 2
@@ -464,7 +465,7 @@ func act(action: Dictionary) -> void:
 						news_picture = "events/trial-hearth"
 					elif e.kind == "archive_read":
 						news_picture = "events/case-calendar"
-					elif e.kind in ["hollow_told", "moon_told"]:
+					elif e.kind in ["hollow_told", "moon_told", "command_named", "command_cleared"]:
 						news_picture = "face/brandt-cover"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":
 						news_picture = ("mood/moon-" if e.kind == "moon_hand" else "events/trial-") + String(e.moon)
