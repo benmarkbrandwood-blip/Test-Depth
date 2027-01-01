@@ -49,7 +49,8 @@ Peoples are all human, with cultural and genetic variants. Powers (shares are pl
 | **Deepfolk** | Dark-world miners adapted to low light. |
 | **Ungoverned frontier** | Lawless and hungry. |
 | **Cold Choir enclaves** | Pilgrim monasteries; partly cybernetic. |
-| **Moon anchors** | The five Moons and relic fields. |
+| **Moon anchors** | The five Moons. |
+| **Relic fields** | A few far worlds where things turn up that people didn't make. Nobody knows who did, and it wasn't the Moons. |
 
 **Overlays** (not territories, but present inside them): **the Combine** (corporate concessions, press and hunters), **Syndicates** (smugglers and cartels), **Cold Choir shrines**, **Salvage Fleets** (wreck-strippers).
 
