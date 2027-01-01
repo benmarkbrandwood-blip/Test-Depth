@@ -58,3 +58,9 @@ The danger figures are 225, 222 and 220 for mining, and 205, 223 and 240 for ski
 **Found by testing:** the "Go under anyway" button was greyed out on the Helm; a void liner made an inspection worse than having none; and when the last day to name the spy came while the crew were out with the rig, the game offered only the rig's buttons and refused them; an order for ore or gas, once taken, pointed at whoever wanted it and not at where to find it, on the Jobs page, the Map, the hints and the console; and the liner hid any amount, though it says four crates (more than four is now found as often as ever). All are put right, each with a test.
 
 **Tests:** 174 of 174 rule tests, 24 batches of random games and all seven screen parts, no failures.
+
+## Afterwards: the guide to each career (2027-01-01, build 3)
+
+The operator asked whether the guide says enough about where to find each kind of work. It didn't. `data/guide.json` has a section `work` with eleven entries (an optional `entries` list, each with its own button), and `ship_voice.json` has the same advice, with new answers for relics, following ships, contracts, piracy and smuggling. `test_guide_careers` works out the yards, prices, buyers, sites and job places from the game's data again and fails if the text doesn't match, so change the text when you change the data.
+
+**The 45 hours on the itch page** is an estimate: 15 for the main story and 6 or 7 for Part 2, as measured before, and the rest for ten other careers at about 2 hours each (test players took 171 to 383 actions in 90 days, at the operator's 30 seconds an action), with a little for the other endings.

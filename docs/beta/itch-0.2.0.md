@@ -22,6 +22,7 @@ The later chapters used to ask you for more of the same jobs. They don't any mor
 - **Mine for ore, or skim gas from the clouds.** Pick how hard to push each turn, watch the strain climb, and come home before something gives. Anyone can try it by hand, and a proper rig from a shipyard brings back far more. There are 25 orders waiting to be filled.
 - **Carry people.** Fit some bunks, and take nurses, apprentices, a wedding party or a whole choir where they're going. But your ship has a secret, and passengers talk.
 - **Hide things.** A void liner keeps goods out of an inspector's sight, and some people will only trust a ship that has one.
+- **A guide to every career**, in the player guide: where to start, what to buy and where, and what can go wrong. Or ask the ship "how do I become a bounty hunter?", and it'll tell you.
 - None of it needs the story, and it's all still there when the story's over.
 
 **Your ship**

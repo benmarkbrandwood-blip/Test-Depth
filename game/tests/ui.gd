@@ -1474,6 +1474,9 @@ func guide_page() -> void:
 	check(ui.guide and _on_screen(ui, "PLAYER GUIDE") and sections.all(func(sec): return ui.find_child("Go_" + sec.id, true, false) != null and ui.find_child("Head_" + sec.id, true, false) != null), "the guide lists and shows every section")
 	for sec in sections:
 		check(sec.picture == "" or ui.find_child("Shot_" + sec.id, true, false) != null, "%s: its picture is shown" % sec.id)
+	for sec in sections:
+		for entry in sec.get("entries", []):
+			check(ui.find_child("GoTo_" + entry.title.validate_node_name(), true, false) != null and _on_screen(ui, entry.text.left(60)), "%s: shown, with a button to it" % entry.title)
 	ui.find_child("Go_" + sections[3].id, true, false).pressed.emit()
 	await process_frame
 	ui.find_child("GuideBack", true, false).pressed.emit()

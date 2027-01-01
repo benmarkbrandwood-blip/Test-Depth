@@ -101,6 +101,7 @@ func _init() -> void:
 		test_after_lanes()
 		test_part_two()
 		test_guide()
+		test_guide_careers()
 		test_console_without_model()
 		test_job_rules()
 		test_two_jobs()
@@ -2556,7 +2557,7 @@ func test_ship_plan() -> void:
 	game.dossier = {"brief": "orrey", "seen": [], "day": game.day(), "orders": 0}
 	var plain: String = ShipVoice.written(game, "what next")
 	check(Comms.hint(game).call == "watch" and plain.contains("Tollhouse") and not plain.contains("I think") and not plain.contains("brig"), "chapter 2: " + plain)
-	check(ShipVoice.written(game, "what does Brandt want us to do").contains("Tollhouse") and ShipVoice.written(game, "tell me about the lab").begins_with("Expeditions"), "asked by the task; a laboratory is only for plants yet")
+	check(ShipVoice.written(game, "what does Brandt want us to do").contains("Tollhouse") and ShipVoice.written(game, "tell me about the lab").begins_with("Plants grow"), "asked by the task; a laboratory is only for plants yet")
 	game.dossier["closed"] = game.day()
 	check(ShipVoice.written(game, "what next").begins_with(words.quiet), "between chapters nothing is let slip")
 	# chapter 4
@@ -2578,7 +2579,7 @@ func test_ship_plan() -> void:
 	for q in ["what's the plan", "explain the plot task", "explain the job", "what does Command want"]:
 		var all: String = ShipVoice.written(game, q)
 		check(all.contains("2. The brig: fitted.") and all.contains("3. Fit the laboratory") and all.contains("5. Have the surgeon"), "%s: %s" % [q, all])
-	check(ShipVoice.written(game, "how do I test plant samples in the lab").begins_with("Expeditions"), "plant work is still plant work")
+	check(ShipVoice.written(game, "how do I test plant samples in the lab").begins_with("Plants grow"), "plant work is still plant work")
 	check(ShipVoice.written(game, "tell me about Tollhouse").contains(data.places.places.tollhouse.world) and ShipVoice.written(game, "who is Orrey").begins_with("Governor Orrey"), "places and people as before")
 	check(ShipVoice.written(game, "who is the spy") == ShipVoice._text(game, "spy"), "and suspicion")
 	game.port = "tollhouse"
@@ -2676,15 +2677,71 @@ func test_guide() -> void:
 		check(not ids.has(sec.id) and sec.title != "" and not sec.paragraphs.is_empty(), "%s: a title and text" % sec.id)
 		ids[sec.id] = true
 		check(sec.picture == "" or FileAccess.file_exists("res://art/guide/%s.webp" % sec.picture), "%s: its picture is made" % sec.id)
-		var all: String = sec.title + " " + " ".join(sec.paragraphs) + " " + sec.caption
+		var all: String = sec.title + " " + " ".join(sec.paragraphs + sec.get("entries", []).map(func(e): return e.title + " " + e.text)) + " " + sec.caption
 		check(late.search(all.to_lower()) == null, "%s: nothing of the later story (%s)" % [sec.id, late.search(all.to_lower()).get_string() if late.search(all.to_lower()) != null else ""])
 		check(made.search(all.to_lower()) == null, "%s: no sea or making-of words" % sec.id)
 	# The buttons the guide names are there to be pressed.
 	for name in ["Take it", "Show on map", "Set course for", "Zoom out: all lanes", "Where the ship is", "Back to the system map", "Carry on", "Run silent to", "Scan from the Signals Room",
 			"Go after the ship", "Answer the call", "Board the disabled ship", "Leave it drifting", "Carry out the orders", "slips out through the door", "Vent heat", "Run quiet", "Listen",
-			"Drift away", "Hold still", "Don't fight", "Look over", "down together", "Take up", "Open the player guide"]:
+			"Drift away", "Hold still", "Don't fight", "Look over", "down together", "Take up", "Open the player guide",
+			"Ask around", "Stay in its shadow and listen", "Go planetside and explore"]:
 		check(source.contains(name), "the guide names a button that exists: " + name)
 	check(Save.to_text(fresh()) != "", "the guide changes nothing")
+
+
+# What the guide and the ship's console say of each career is what the game does: the yards, prices and places are worked out again here.
+func test_guide_careers() -> void:
+	var guide: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/guide.json"))
+	var said := {}
+	for e in guide.sections.filter(func(sec): return sec.id == "work")[0].entries:
+		said[e.title] = e.text
+	var tell := {}
+	for a in data.ship_voice.advice:
+		tell[a.name] = a.answer
+	var listed := func(ids: Array, word: String) -> String:
+		var names: Array = ids.map(func(p): return data.ports[p].name)
+		return names[0] if names.size() == 1 else ", ".join(names.slice(0, -1)) + " " + word + " " + names[-1]
+	var places := func(ids: Array) -> String:
+		var once: Array = []
+		for p in ids:
+			if not p in once:
+				once.append(p)
+		once.sort_custom(func(a, b): return data.ports[a].name < data.ports[b].name)
+		return listed.call(once, "and")
+	var pods := {"cargo": ["Trading", ""], "mining": ["Mining and gas skimming", "rigs"], "skimmer": ["Mining and gas skimming", "rigs"], "lab": ["Collecting plants", "plants"], "brig": ["Bounty hunting", "bounty"],
+		"antenna": ["Following ships", "tracking"], "berths": ["Carrying people", "passengers"], "void_liner": ["Smuggling", "liner"]}
+	for id in pods:
+		var yards: String = listed.call(data.pods[id].yards, "or")
+		check(said[pods[id][0]].contains("%d cr, at %s" % [data.pods[id].cost, yards]), "%s: what it costs and which yards fit it, in the guide" % id)
+		check(pods[id][1] == "" or tell[pods[id][1]].contains(yards), "%s: which yards fit it, on the console" % id)
+	for pair in [["relics", "lab"], ["contracts", "brig"], ["smuggling", "void_liner"]]:
+		check(tell[pair[0]].contains(listed.call(data.pods[pair[1]].yards, "or")), "%s: the yards, on the console" % pair[0])
+	var kinds: Dictionary = data.expeditions.kinds
+	var buyers := func(which: Array) -> String: return places.call(data.ports.keys().filter(func(p): return data.ports[p].kind in which))
+	check(said["Mining and gas skimming"].contains("Ore: %s." % places.call(data.rigs.kinds.ore.sites.keys())) and said["Mining and gas skimming"].contains("Gas: %s." % places.call(data.rigs.kinds.gas.sites.keys())), "where there's ore and gas")
+	check(said["Mining and gas skimming"].contains("sell ore at %s." % buyers.call(kinds.ore.buyers.keys())), "who buys ore")
+	check(said["Collecting plants"].contains("sell plants at %s." % buyers.call(kinds.botanical.buyers.keys())) and said["Collecting plants"].contains("rare ones are at %s." % buyers.call(kinds.botanical.premium.places)), "who buys plants")
+	check(kinds.botanical.wild[0] == ["saltmere", "sanctum"] and int(kinds.botanical.premium.certify) == 3, "plants near Haven, and the certificate")
+	check([said["Relic hunting"], tell.relics].all(func(t): return t.contains("sell them at %s." % buyers.call(kinds.relic.buyers.keys()))), "who buys relics")
+	check(data.systems[data.choir.system].ports.all(func(p): return said["Relic hunting"].contains(data.ports[p].name) and tell.relics.contains(data.ports[p].name)), "where relics are against the law")
+	var asked := func(need: String) -> String: return places.call(data.jobs.values().filter(func(j): return j.get("needs", "") == need).map(func(j): return j.from_port))
+	check(said["Carrying people"].contains("Dock page at %s." % asked.call("berths")) and said["Smuggling"].contains("They're at %s." % asked.call("void_liner")), "where the work for berths and a void liner is")
+	var raiders: String = places.call(data.jobs.values().filter(func(j): return j.get("hunt", "") == "raider").map(func(j): return j.from_port))
+	check(said["Piracy, and the letter of marque"].contains("at %s." % raiders) and tell.piracy.contains("at %s." % raiders), "where raiders are hunted")
+	check(["haven", "kilnholm", "rafe"].all(func(p): return data.jobs.values().any(func(j): return j.type == "smuggling" and j.from_port == p and not j.has("needs"))), "smuggling near Haven, with no void liner")
+	check(["haven", "kilnholm", "greenreach", "rafe"].all(func(p): return data.tracking.traces.any(func(t): return t.from == p)) and data.tracking.traces.any(func(t): return t.command < t.pay) and data.tracking.traces.any(func(t): return t.command > t.pay) and int(data.tracking.rig_pay) == 250, "ships to follow near Haven, and what it pays")
+	check(["", "snatch", "mark"].all(func(k): return data.bounty.warrants.any(func(w): return w.from == "haven" and w.get("kind", "") == k)), "warrants and contracts at Haven")
+	check(int(data.rules.bays) == 1 and int(data.rules.unfit_refund_percent) == 50 and int(data.pods.void_liner.hold) == 4, "one bay, half the price back, and four crates")
+	var Voice = load("res://llm/ship_voice.gd")
+	for pair in [["how do I become a trader", "trade"], ["how do I become a miner", "rigs"], ["where can I get a gas skimmer", "rigs"], ["how do I become a botanist", "plants"], ["where do I sell plants", "plants"],
+			["how do I become a relic hunter", "relics"], ["where do I sell relics", "relics"], ["how do I become a bounty hunter", "bounty"], ["where can I get a brig", "bounty"], ["how do I become a tracker", "tracking"],
+			["how do I follow a ship", "tracking"], ["how do I carry passengers", "passengers"], ["how do I become a smuggler", "smuggling"], ["where can I get a void liner", "liner"], ["how do I become a pirate", "piracy"],
+			["how do I get a letter of marque", "piracy"], ["how do I start kidnapping", "contracts"], ["how do I become an assassin", "contracts"], ["how do I choose a career", "careers"]]:
+		for later in [false, true]:
+			var game = fresh()
+			if later:
+				game.chapter = {"outcome": "test", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+			check(Voice.written(game, pair[0]) == tell[pair[1]], "%s -> %s" % [pair[0], Voice.written(game, pair[0]).left(60)])
 
 
 func test_console_without_model() -> void:

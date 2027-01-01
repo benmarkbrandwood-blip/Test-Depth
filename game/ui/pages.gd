@@ -482,7 +482,7 @@ static func guide(ui, box: Node) -> void:
 	var contents := _row(page)
 	var heads := {}
 	for section in data.sections:
-		var button := _button(contents, section.title, func(): scroll.ensure_control_visible(heads[section.id]))
+		var button := _button(contents, section.title, func(): scroll.scroll_vertical = int(heads[section.id].position.y))
 		button.name = "Go_" + section.id
 	for section in data.sections:
 		heads[section.id] = _text(page, "\n" + section.title, true)
@@ -501,6 +501,11 @@ static func guide(ui, box: Node) -> void:
 				_text(page, section.caption).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		for line in section.paragraphs:
 			_text(page, line)
+		var jumps: Node = _row(page) if section.has("entries") else null      # a long section has its own row of buttons
+		for entry in section.get("entries", []):
+			var head := _text(page, "\n" + entry.title, true)
+			_button(jumps, entry.title, func(): scroll.scroll_vertical = int(head.position.y)).name = "GoTo_" + entry.title.validate_node_name()
+			_text(page, entry.text)
 
 
 # What the Captain is told at the outset, and no more: Command keeps the rest to itself.

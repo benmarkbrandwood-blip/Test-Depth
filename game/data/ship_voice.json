@@ -358,7 +358,12 @@
   "why does",
   "what does",
   "what is a",
-  "what are the rules"
+  "what are the rules",
+  "where do i",
+  "where can i",
+  "where do we",
+  "where can we",
+  "where should"
  ],
  "advice": [
   {
@@ -454,7 +459,10 @@
     "merchant",
     "merchants",
     "crates",
-    "sell for more"
+    "sell for more",
+    "trader",
+    "trader",
+    "trader"
    ],
    "answer": "Every place has its own prices. Things are cheap where they're made and expensive where they're scarce. Buy at one market and sell at another. The hold is only so big, so try to fill it."
   },
@@ -627,8 +635,7 @@
     "battle",
     "weapons",
     "guns",
-    "shoot",
-    "kill"
+    "shoot"
    ],
    "answer": "Once a ship's drive is disabled, you can board it. You choose who goes with you, and you fight in the hold. What you find depends on the kind of ship. A fight takes a shift and tires everyone out. People get better at it with practice. A weak or tired party loses."
   },
@@ -645,10 +652,8 @@
     "contact",
     "stalk",
     "stalking",
-    "follow a ship",
     "targets",
-    "ear",
-    "rig"
+    "ear"
    ],
    "answer": "The Signals page has the long-range scanner. It finds other ships, and you can follow them by the trace they leave in the lane. A scan wears out the equipment, and others can hear it. While we're under, I only have the EAR in the Signals Room, and near a sun I can't hear a thing."
   },
@@ -658,27 +663,19 @@
    "words": [
     "career",
     "careers",
-    "trader",
     "jobber",
-    "smuggler",
-    "smuggling",
-    "bounty hunter",
     "specialise",
     "specialize",
-    "kidnap",
-    "kidnapping",
-    "assassin",
-    "relic hunter",
-    "relic hunting",
-    "pirate",
-    "piracy",
-    "what kind of work"
+    "what kind of work",
+    "what work",
+    "line of work",
+    "kinds of work"
    ],
-   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, mining, gas skimming, tracking, and darker work, such as kidnapping, killing for hire and relic hunting. If you're good at something, you'll be offered more of it. Command may help you to start a career. Darker work means witnesses, and some of the crew won't like it."
+   "answer": "You can do any kind of work you like: trading, deliveries, mining, gas skimming, plants, relics, bounties, following ships, carrying people, smuggling, or boarding. Once the spy is gone, Command will offer to help you start one of them. I've only one bay for a pod, so choose with care. Ask me about any of them, and I'll tell you where to begin."
   },
   {
    "name": "rigs",
-    "hint": "ore and gas",
+   "hint": "ore and gas",
    "words": [
     "mining",
     "miner",
@@ -691,26 +688,44 @@
     "skim gas",
     "skimmer",
     "helium",
-    "hydrogen"
+    "hydrogen",
+    "rig",
+    "mining rig",
+    "gas skimmer",
+    "gas",
+    "rig",
+    "mining rig",
+    "gas skimmer",
+    "gas",
+    "rig",
+    "mining rig",
+    "gas skimmer",
+    "gas"
    ],
-   "answer": "Dock at a mining place for ore, or at a gas world for gas, and look on the Dock page. Each thing you do puts strain on the rock or the hull, so watch the signs, ease off when it's restless, and come back before something breaks. Anyone can do a little by hand. A mining rig or a gas skimmer, fitted at a shipyard, brings back far more. The Map tells you where to go."
+   "answer": "Look on the Dock page at a place with ore or gas. Rafe has the nearest ore to Haven, and Respite has gas. Watch the signs, ease off when it's restless, and come back before something breaks. By hand, you'll only bring back a little. Kilnholm, Hulk or Tinker can fit a mining rig. For a gas skimmer, it's Kilnholm, Hulk, Kettle, Tinker, Slipway or Crossing."
   },
   {
    "name": "passengers",
-    "hint": "passengers",
+   "hint": "passengers",
    "words": [
     "passenger",
     "passengers",
     "berths",
     "bunks",
     "carry people",
-    "take people"
+    "take people",
+    "carrying people",
+    "ferry people",
+    "carrying people",
+    "ferry people",
+    "carrying people",
+    "ferry people"
    ],
-   "answer": "With passenger berths fitted, you'll be offered parties of people who need a way to somewhere. They don't know about our drive, Captain. If we go under while they're aboard, they'll see it, and they'll tell people, and hunters will come looking for us more often for a while. It's your choice."
+   "answer": "Kilnholm, Hulk, Slipway or Crossing can fit berths. Then people who need a way to somewhere will ask for you on the Dock page. Haven and Greenreach are the nearest. They don't know about our drive, Captain. If we go under while they're aboard, they'll tell people, and hunters will come looking for us more often for a while. It's your choice."
   },
   {
    "name": "liner",
-    "hint": "the void liner",
+   "hint": "the void liner",
    "words": [
     "void liner",
     "liner",
@@ -718,7 +733,80 @@
     "inspector",
     "inspectors"
    ],
-   "answer": "A void liner is a hidden space behind the wall of the hold. Inspectors hardly ever find what's in it, but if they do, the fine is twice as big. Some people will only send their goods with a ship that has one. Kilnholm, Hulk and Crossing can fit it."
+   "answer": "A void liner hides four crates behind the wall of the hold. Inspectors hardly ever find them, but if they do, the fine is twice as big. Some people will only send their goods with a ship that has one. Kilnholm, Hulk or Crossing can fit it."
+  },
+  {
+   "name": "relics",
+   "hint": "relic hunting",
+   "words": [
+    "relic",
+    "relics",
+    "relic hunter",
+    "relic hunting",
+    "sell relics",
+    "dig",
+    "digging"
+   ],
+   "answer": "Once the lanes are open, buy a round in a bar, and you may hear of a place with relics. Then explore there from the Dock page. They're worth more tested, and Kilnholm or Hulk can fit a laboratory. You can sell them at Beacon, Citadel, Envoy, Gaslight, Glimmer, Gutter, Haven, Kilnholm, Quad and Seedvault. Don't take them to Verger, Cantor, Antiphon or Reliquary. It's against the law there."
+  },
+  {
+   "name": "tracking",
+   "hint": "following ships",
+   "words": [
+    "tracker",
+    "tracking",
+    "track a ship",
+    "follow a ship",
+    "follow ships",
+    "following ships",
+    "shadow a ship",
+    "listening rig"
+   ],
+   "answer": "Somebody in a bar will pay you to follow a ship. Try Haven, Kilnholm, Greenreach or Rafe. Ask after the ship in the bars where it calls, and when it's there, stay in its shadow and listen. Then tell your client. You can do it with nothing, but a listening rig finds the ship for you, and the pay is much better. Kilnholm, Hulk or Kettle can fit one."
+  },
+  {
+   "name": "contracts",
+   "hint": "kidnapping and killing for hire",
+   "words": [
+    "kidnap",
+    "kidnapping",
+    "kidnapper",
+    "assassin",
+    "assassination",
+    "hitman",
+    "kill",
+    "killing for hire",
+    "contract killing"
+   ],
+   "answer": "That work is in the bars, at Haven and further out, once the spy is gone. Kidnapping needs a brig, and Kilnholm, Hulk or Bulwark can fit one. For a killing, you need a mercenary aboard. Both are crimes, Captain. People will see you do it, and the crew won't like it."
+  },
+  {
+   "name": "piracy",
+   "hint": "piracy",
+   "words": [
+    "pirate",
+    "pirates",
+    "piracy",
+    "privateer",
+    "letter of marque",
+    "marque",
+    "rob ships",
+    "raider",
+    "raiders"
+   ],
+   "answer": "Scan from the Signals page while we're between places. Go after what you find, come out behind it, and board it. If you rob ships without a letter of marque, a warship will come in the end. Only Command can give you the letter, when it offers to help you start a career. You can also hunt raiders. There are jobs for that at Gutter, Hulk, Rigg, Slag and Tether."
+  },
+  {
+   "name": "smuggling",
+   "hint": "smuggling",
+   "words": [
+    "smuggle",
+    "smuggler",
+    "smuggling",
+    "contraband",
+    "illegal goods"
+   ],
+   "answer": "Some jobs on the Dock page are against the law. Look for cargo without papers. Haven, Kilnholm and Rafe have some. Inspectors may search the hold when we dock. If we arrive silent, nobody sees us come in. A void liner hides four crates, and Kilnholm, Hulk or Crossing can fit one."
   },
   {
    "name": "bounty",
@@ -731,9 +819,27 @@
     "wanted",
     "fugitive",
     "fugitives",
-    "bounty board"
+    "bounty board",
+    "bounty hunter",
+    "bounty hunting",
+    "bounty hunters",
+    "brig",
+    "prisoner",
+    "prisoners",
+    "bounty hunter",
+    "bounty hunting",
+    "bounty hunters",
+    "brig",
+    "prisoner",
+    "prisoners",
+    "bounty hunter",
+    "bounty hunting",
+    "bounty hunters",
+    "brig",
+    "prisoner",
+    "prisoners"
    ],
-   "answer": "Warrants are posted in the bars, in four grades. Find the person by asking in bars and markets, follow them, then take them. The better grades pay more and fight harder. New ones don't come up often."
+   "answer": "Warrants are posted in the bars, and there's one at Haven to begin with. Take it, ask around in the bars it names, and bring the person back alive. Small warrants need nothing, but without a brig your prisoner may get away. The bigger ones need a brig. Kilnholm, Hulk or Bulwark can fit one."
   },
   {
    "name": "plants",
@@ -750,9 +856,18 @@
     "expeditions",
     "survey",
     "herbs",
-    "planetside"
+    "planetside",
+    "botany",
+    "sell plants",
+    "collect plants",
+    "botany",
+    "sell plants",
+    "collect plants",
+    "botany",
+    "sell plants",
+    "collect plants"
    ],
-   "answer": "Expeditions bring back plant samples. You need a laboratory to test them, and a certified one for the best buyers. You might find one in a wreck. Buyers pay for what is tested, and they may lend you money too."
+   "answer": "Plants grow wild at Saltmere or Sanctum, as the season goes, and always at Verge and Canopy. Explore from the Dock page. You need a laboratory to test them. Kilnholm or Hulk can fit one, but you'll come across one in a wreck if you go without. Kilnholm buys plants, and so do most of the bigger places."
   },
   {
    "name": "bars",
@@ -777,7 +892,6 @@
    "hint": "fuel",
    "words": [
     "fuel",
-    "gas",
     "range",
     "run out",
     "stranded",

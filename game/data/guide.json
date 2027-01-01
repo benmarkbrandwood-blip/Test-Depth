@@ -80,15 +80,68 @@
    "id": "careers",
    "title": "Careers",
    "paragraphs": [
-    "Nobody gives you a career. You choose one by what you do. If you do one kind of work well, you'll be offered more of it: trading, deliveries, bounty hunting, plant expeditions, mining, gas skimming, tracking, and darker work such as kidnapping, killing for hire and relic hunting.",
-    "Early on, Command may offer to help you start a career. Press Take up, and you'll begin to see more of that work.",
-    "Darker work costs you in other ways. There are witnesses and rumours, and some of your crew won't like it. For a bounty, look at the notices in the bars. Find the person by asking in bars and markets, follow them, and bring them in.",
-    "For plants, you need a laboratory to test what you bring back. You might find one in a wreck. If yours gets a certificate, buyers pay more.",
-    "For ore and gas, go to a mining place or a gas world and look on the Dock page. Each thing you do adds strain, so watch the signs, stop to rest when it's restless, and come back before something breaks. Anyone can do a little by hand. A mining rig or a gas skimmer, fitted at a shipyard, brings back far more.",
-    "With berths fitted, you can take parties of people where they're going. They don't know about the ship's drive. If you go under while they're aboard, they'll tell everyone, and hunters will come after you more often. A void liner hides goods from inspectors, and some people will only send things with a ship that has one."
+    "You choose a career by what you do. You can try any kind of work, change your mind, or do several at once. Trading and deliveries need nothing but the ship. The next page of this guide, \"Finding work in each career\", tells you where to start with each of them.",
+    "Once the spy is off your ship, Command offers to help you start a career. It happens once, so look through the list before you press Take up. If the work can't be done without a pod, Command has it fitted. On Easy, Command gives you money too. On Normal and Hard, for most of them, it's a loan, paid back out of what you earn. If you choose freelance work, you get nothing and owe nothing. Whatever you choose, you can still do all the others.",
+    "The ship has one bay for a pod, and for a good part of the story that's all it has. So you can have a brig or a laboratory, but not both. A yard will take a pod off again, and give you half of what it cost. If Command's offer needs a pod, your bay has to be empty before you can take it.",
+    "Bars don't tell you about everything at once. If you're new to a kind of work, you may not see it in the first bar you try. Ask in another bar, or come back in a few days. Once you've done that work, you'll be shown it whenever there is some."
    ],
    "picture": "careers",
    "caption": "The Bar: gossip, other kinds of work, and a night on the town."
+  },
+  {
+   "id": "work",
+   "title": "Finding work in each career",
+   "paragraphs": [
+    "Each of these tells you where to start, what you need, where to get it, and what can go wrong. You can also ask the ship. Go to the Console, and type something like \"how do I become a bounty hunter\"."
+   ],
+   "entries": [
+    {
+     "title": "Trading",
+     "text": "Start at Haven's market, because you don't need anything but a little money and some room in the hold. Buy something that's cheap where you are, and sell it where it's scarce. The Market tab shows you the prices, and the Map tells you what each place makes and what it's short of. People at the stalls and in the bars will sometimes tell you about a good round. A cargo pod gives you a bigger hold: it costs 900 cr, at Kilnholm, Hulk, Slipway or Crossing. Prices move while you travel, so don't spend everything on one load."
+    },
+    {
+     "title": "Deliveries",
+     "text": "Look on the Dock page wherever you are. There's nearly always something, and you don't need a pod. You're paid when you deliver. If you're late you're paid less, and if you're very late you lose the job. Once the spy is off your ship, there's work on other people's computers in the same list. See \"Getting into somebody's computer\"."
+    },
+    {
+     "title": "Mining and gas skimming",
+     "text": "Dock where there's ore or gas, and look on the Dock page for the trip out. The nearest ore to Haven is at Rafe. For gas, you'll have to leave the system, and Respite is a good place to start. Each thing you do adds strain, so watch the signs, rest when it's restless, and come back before something breaks. Then leave the place for a few days before you go again.\nYou can do a little by hand. A mining rig costs 900 cr, at Kilnholm, Hulk or Tinker. A gas skimmer costs 900 cr, at Kilnholm, Hulk, Kettle, Tinker, Slipway or Crossing. They bring back far more.\nOre: Cinder, Dune, Oxide, Rafe, Skerry, Slag, Tinker, Umbra and Verger.\nGas: Farside, Glimmer, Kettle, Pennant, Quad, Respite, Rigg, Skimmer and Wick.\nYou can sell ore at Anvil, Beacon, Cantor, Citadel, Crossing, Ember, Harrow, Haven, Hulk, Kettle, Kilnholm, Slipway and Tally. Most of the bigger places buy gas. There are also orders on the Dock page, for so many crates of a certain kind, and they pay better. Once you've taken one, the Jobs page shows you where to dig as well as where to deliver."
+    },
+    {
+     "title": "Collecting plants",
+     "text": "You gather plants on worlds where they grow wild, with \"Go planetside and explore\" on the Dock page. Near Haven, they grow at Saltmere or Sanctum, one at a time, and it changes with the season. Verge and Canopy, in the Terrace system, always have some.\nYou need a laboratory to test what you bring back. Tested plants sell for about twice as much. A laboratory costs 1100 cr, at Kilnholm or Hulk, but don't hurry to buy one. If you go exploring for plants without one, your people will come across a wreck with a laboratory in it, and you can have it for nothing if you've a free bay.\nYou can sell plants at Anvil, Beacon, Buoy, Cantor, Citadel, Envoy, Fathom, Gaslight, Glimmer, Haven, Kettle, Kilnholm, Pennant, Quad, Seedvault, Skerry, Slipway and Wick. The best prices for rare ones are at Anvil, Citadel, Envoy, Fathom, Glimmer, Kettle, Kilnholm, Quad, Seedvault and Slipway. Sell to those on three visits, and they'll give your laboratory a certificate. After that you can sell tested rare plants at any market. Some plants spoil, some sting, and people can come back ill."
+    },
+    {
+     "title": "Relic hunting",
+     "text": "Nobody knows who made the relics. You can't look for them until the lanes to the other systems are open, and you have to hear about a site before you can dig there. Buy a round in any bar, and sometimes somebody will tell you about one. If you take up relic hunting with Command, they'll give you the whole list. Then go there, and use \"Go planetside and explore\" on the Dock page.\nYou can sell relics as they are, but tested ones are worth more, and for that you need the same laboratory as for plants. You can sell them at Beacon, Citadel, Envoy, Gaslight, Glimmer, Gutter, Haven, Kilnholm, Quad and Seedvault. Another crew may want what you've found, and some relics are dangerous.\nIt's against the law to carry relics into Verger, Cantor, Antiphon or Reliquary. If you're seen arriving, they'll be taken from you."
+    },
+    {
+     "title": "Bounty hunting",
+     "text": "Look for a notice in the bar at Haven. Most systems have a bar or two with one. Take the warrant, go to one of the places it names, and press \"Ask around\" in the bar there. People move on every few days, so don't be slow. When you find them, you'll have to fight them and their friends. Then take them back to the bar where you got the warrant.\nThe smallest warrants don't need anything, but without a brig your prisoner sleeps in the bunk room, and may get away. For the bigger ones, you must have a brig. It costs 700 cr, at Kilnholm, Hulk or Bulwark. If you're late, you're paid half. Practise on the small ones first, and think about hiring a mercenary."
+    },
+    {
+     "title": "Following ships",
+     "text": "This is tracking. Somebody in a bar wants to know what a certain ship is up to. There's work like this at Haven, Kilnholm, Greenreach and Rafe, and further out too. Take the job, go to one of the places the ship calls at, and ask around in the bar. When it's there, press \"Stay in its shadow and listen\". Keep quiet, and don't get too close. If they see you, you lose the job.\nYou can do all this without buying anything. With a listening rig, you're told where the ship is without asking, and you're paid two and a half times as much. It costs 900 cr, at Kilnholm, Hulk or Kettle. Go back to your client to be paid. Or you can send what you heard to Command, from anywhere. Command sometimes pays more and sometimes less, and the ship's owners will think worse of you."
+    },
+    {
+     "title": "Carrying people",
+     "text": "Parties of people need a way to go somewhere, and they'll only ask a ship with berths for them. Berths cost 800 cr, at Kilnholm, Hulk, Slipway or Crossing. Then look on the Dock page at Beacon, Brinehall, Citadel, Crossing, Greenreach, Harrow, Haven, Quad, Respite, Slipway, Tarn and Verger.\nThey don't know about the ship's drive. If you go under while they're aboard, they'll tell everyone, and for a while more hunters will come after you. It's your choice, but the crew will tell you what they think."
+    },
+    {
+     "title": "Smuggling",
+     "text": "Some jobs on the Dock page are against the law. There'll be something about no papers, or a patrol you'd rather not meet. Haven, Kilnholm and Rafe all have some. Inspectors may search your hold when you dock, and if they find something, you lose it and pay a fine. If you arrive by running silent, nobody sees you come in.\nA void liner hides up to four crates from inspectors. It costs 1000 cr, at Kilnholm, Hulk or Crossing. Some people will only send their goods with a ship that has one. They're at Beacon, Crossing, Gutter, Haven, Kilnholm, Spindrift, Tally and Tinker. If inspectors do find what's behind it, the fine is twice as big."
+    },
+    {
+     "title": "Piracy, and the letter of marque",
+     "text": "You can board any ship you can catch. Scan from the Signals tab while you're between places, go after what you find, come out behind it, and board it. See \"Finding ships in the lanes\" and \"Boarding a ship\". You don't need a pod, but your people need to be good in a fight.\nIf you rob ships without permission, whoever owns the lane will think badly of you, and in the end a warship will come. A letter of marque from Haldmark makes it legal to take ships of the Arc Concord and the Meridian Reaches, and nobody else's. Only Command can give you one, when it offers to help you start a career. After that you'll also find prize orders on the Dock page: a named ship, where it travels, and what it's worth.\nYou can hunt the raiders instead, and the law's on your side. There are jobs for that at Gutter, Hulk, Rigg, Slag and Tether."
+    },
+    {
+     "title": "Kidnapping and killing for hire",
+     "text": "These are crimes, and nobody will ask you until the spy is off your ship. The work is in the same bars as the warrants, at Haven and further out, and you find people in the same way. For kidnapping, you must have a brig. For killing, you must have a mercenary aboard, because your own crew won't do it. You can hire one in some of the bars.\nThe pay is high. People see you do it, whoever runs the place will think worse of you, and your crew's morale falls each time."
+    }
+   ],
+   "picture": "",
+   "caption": ""
   },
   {
    "id": "crew",

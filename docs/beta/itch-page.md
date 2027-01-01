@@ -8,7 +8,9 @@ The main description for the game's page, with the updates under it. Written for
 
 **Somebody aboard is a spy.** You have a crew you don't trust yet, and orders that frighten you: go undercover, take up a career, listen in the bars and markets, and find out what this war is really for.
 
-**It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 6 or 7 hours.
+**And the spy is only the beginning.** There's a rich story here, told in chapters, with pictures, short films and a diary that your Captain keeps along the way. It's full of twists and turns that you won't see coming. Every answer opens a bigger question, people aren't always what they seem, and by the end you may look back on the first day quite differently. We won't say any more than that.
+
+**It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 6 or 7 hours. If you want to see everything, with every career tried and the other endings found, allow about 45 hours.
 
 **Then do it all again.** The game is made to be replayed. The mysteries are dealt out afresh each time: a new spy to find, new culprits, new clues. Knowing the answer last time won't save you. Try another career, or see how long you last on Hard.
 
@@ -51,6 +53,7 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 - **Break-ins:** guide your ship through somebody else's computer, past the watchman, and out again. Twelve new jobs, some of them honest.
 - **Mine for ore, skim gas from the clouds, or carry passengers** for a living, with new pods for your ship and 45 new jobs.
 - **Look inside every pod** on the Ship map.
+- **A guide to every career:** where to start, what you need, and who pays. You can ask the ship, too.
 - **A quick scan on silent runs** that may hear the hunter coming.
 - Your saves still work.
 
