@@ -105,6 +105,39 @@
   "events/cargo-beacon": [
    "still_events_cargo-beacon"
   ],
+  "events/case-archive": [
+   "still_events_case-archive"
+  ],
+  "events/case-bones": [
+   "still_events_case-bones"
+  ],
+  "events/case-calendar": [
+   "still_events_case-calendar"
+  ],
+  "events/case-fox": [
+   "still_events_case-fox"
+  ],
+  "events/case-glimmer": [
+   "still_events_case-glimmer"
+  ],
+  "events/case-inspector": [
+   "still_events_case-inspector"
+  ],
+  "events/case-laboratory": [
+   "still_events_case-laboratory"
+  ],
+  "events/case-nanobots": [
+   "still_events_case-nanobots"
+  ],
+  "events/case-orders": [
+   "still_events_case-orders"
+  ],
+  "events/case-sample": [
+   "still_events_case-sample"
+  ],
+  "events/case-sheep": [
+   "still_events_case-sheep"
+  ],
   "events/chart-door-sensor": [
    "still_events_chart-door-sensor"
   ],
@@ -177,6 +210,18 @@
   "events/fin-patched": [
    "repair_fin",
    "still_events_fin-patched"
+  ],
+  "events/hack-caught": [
+   "still_events_hack-caught"
+  ],
+  "events/hack-in": [
+   "still_events_hack-in"
+  ],
+  "events/hack-out": [
+   "still_events_hack-out"
+  ],
+  "events/hack-watchman": [
+   "still_events_hack-watchman"
   ],
   "events/handover": [
    "still_events_handover"
@@ -1249,10 +1294,46 @@
    "room_keel",
    "still_rooms_keel"
   ],
+  "rooms/keel-mirror": [
+   "still_rooms_keel-mirror"
+  ],
   "rooms/mess": [
    "room_mess",
    "room_new-mess",
    "still_rooms_mess"
+  ],
+  "rooms/pod-antenna": [
+   "still_rooms_pod-antenna"
+  ],
+  "rooms/pod-berths": [
+   "still_rooms_pod-berths"
+  ],
+  "rooms/pod-brig": [
+   "still_rooms_pod-brig"
+  ],
+  "rooms/pod-cargo": [
+   "still_rooms_pod-cargo"
+  ],
+  "rooms/pod-decryption": [
+   "still_rooms_pod-decryption"
+  ],
+  "rooms/pod-lab": [
+   "still_rooms_pod-lab"
+  ],
+  "rooms/pod-medibay": [
+   "still_rooms_pod-medibay"
+  ],
+  "rooms/pod-mining": [
+   "still_rooms_pod-mining"
+  ],
+  "rooms/pod-skimmer": [
+   "still_rooms_pod-skimmer"
+  ],
+  "rooms/pod-tank": [
+   "still_rooms_pod-tank"
+  ],
+  "rooms/pod-void_liner": [
+   "still_rooms_pod-void_liner"
   ],
   "rooms/rec": [
    "room_rec",

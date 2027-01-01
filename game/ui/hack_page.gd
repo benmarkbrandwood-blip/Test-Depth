@@ -58,6 +58,7 @@ static func page(ui, box: Node) -> void:
 	box.add_child(view)
 	for r in map.rooms.size():
 		view.add_child(_room(ui, game, map, heard, r, moves))
+	P._picture(box, "events/hack-in" if heard.is_empty() else "events/hack-watchman", 200)
 	if d.more == 0:
 		P._text(box, t.archive_extra % [name.call(map.more), ui.data.hack.archive_extra] if d.has("moon") else t.more % [name.call(map.more), ui.data.hack.more_percent])
 	if game.deciding.late > 0:

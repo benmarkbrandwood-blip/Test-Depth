@@ -56,6 +56,8 @@ def gather():
     out.append(("Part 2: people who could be behind it", ["Name", "Place"], [[p["name"], place[p["port"]]] for p in after["people"].values()]))
     out.append(("Part 2: the Mending Fund", ["Name", "About"], [[p["name"], p["about"]] for p in after["friends"].values()]))
     out.append(("The Moons (main plot)", ["Name", "Place"], [[m["name"], place[m["place"]]] for m in load("moons")["moons"].values()]))
+    guest = load("moons")["samples"]["guest"]
+    out.append(("Met on the Moons' work", ["Name", "Place"], [[guest["name"], place[guest["at"]]]]))
     told = load("places")["places"]
     home = {p: s["name"] for s in systems for p in s["ports"]}
     out.append(("Who is in charge of each place", ["System", "Place", "Who"], [[home[p], place[p], told[p]["ruler"]] for s in systems for p in s["ports"]]))

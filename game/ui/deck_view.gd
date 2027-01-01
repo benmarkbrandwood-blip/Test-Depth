@@ -8,6 +8,7 @@ const Words = preload("words.gd")
 const Pods = preload("res://core/pods.gd")
 const Faults = preload("res://core/faults.gd")
 const Moons = preload("res://core/moons.gd")
+const Gifts = preload("res://core/gifts.gd")
 
 const SIZE := Vector2(1116, 406)
 # Where each room sits, bow to the left, with the passage between the two rows.
@@ -35,6 +36,11 @@ var stage: Control
 static func art(name: String) -> Texture2D:
 	var path: String = "res://art/pic/deck/%s.webp" % name
 	return load(path) if ResourceLoader.exists(path) else null
+
+
+# The picture of a room as it is now: the keel has another drive in it once Mirror has built one.
+static func room_art(game, room: String) -> String:
+	return "keel-mirror" if room == "keel" and Gifts.has(game, "mirror") else room
 
 
 static func owned(game, id: String) -> bool:
@@ -147,6 +153,18 @@ func _room(id: String) -> void:
 	stage.add_child(room)
 	if pictured:
 		_glass(room, StyleBoxEmpty.new())
+		var now := room_art(ui.game, id)
+		if now != id and ResourceLoader.exists("res://art/pic/rooms/%s.webp" % now):      # changed since the ship was drawn
+			var view := TextureRect.new()
+			view.name = "New_" + id
+			view.texture = load("res://art/pic/rooms/%s.webp" % now)
+			view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			view.position = PLACES[id].position
+			view.size = PLACES[id].size
+			view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			stage.add_child(view)
+			stage.move_child(view, room.get_index())
 	var strip := Rect2(PLACES[id].position + Vector2(2, 2), Vector2(PLACES[id].size.x - 4, 18))
 	_label(Words.room(ui.data, id), strip, 13)
 	if marks != "":
@@ -198,6 +216,16 @@ func _bay(n: int) -> void:
 		pod.size = Vector2(94, box.size.y - 4)
 		pod.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(pod)
+	if id != "":
+		var go := Button.new()
+		go.name = "Pod_" + id
+		go.position = box.position
+		go.size = box.size
+		go.disabled = ui.part_pick == "pod:" + id
+		go.tooltip_text = "Look inside"
+		go.pressed.connect(ui.look_at.bind("part_pick", "pod:" + id))
+		_glass(go, StyleBoxEmpty.new())
+		stage.add_child(go)
 	var said: String = "Bay %d: not opened" % (n + 1) if n >= Pods.bays(game) else "Bay %d: empty" % (n + 1) if id == "" else game.data.pods[id].name if Pods.ready(game, id) else "%s: being fitted" % game.data.pods[id].name
 	var left: float = 98.0 if id != "" else 2.0        # a pod is shown whole, with its name beside it
 	_label(said, Rect2(box.position + Vector2(left, 2), Vector2(box.size.x - left - 2, box.size.y - 4)), 12, Color(0.95, 0.96, 0.98), true)

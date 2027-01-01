@@ -3335,6 +3335,8 @@ func test_encyclopedia() -> void:
 	var Voice = load("res://llm/ship_voice.gd")
 	var game = fresh()
 	var before: String = Save.to_text(game)
+	var proved = load("res://core/test_game.gd").after_hollow(data, 1)
+	proved.moons.met = ["hollow"] + data.moons.order
 	check(not data.lore.topics.is_empty() and data.lore.stages == ["plain", "stirring", "woken", "moons", "gathered"], "lore is loaded")
 	var late := ["parasite", "demon", "host ", "reset", "outside time", "Waking", "Attention is how", "harmonic kills", "assay"]
 	var ids := {}
@@ -3350,7 +3352,7 @@ func test_encyclopedia() -> void:
 				for w in ["outside time", "Waking", "assay", "harmonic kills", "Attention is how"]:
 					check(not text.contains(w), "%s plain: no secret of a later chapter (%s)" % [topic.id, w])
 		for w in topic.words:
-			check(Voice.lore_entry(game, Reader.plain("what is " + w)).get("id", "") != "" , "%s: '%s' finds an entry" % [topic.id, w])
+			check(Voice.lore_entry(proved if topic.has("until") else game, Reader.plain("what is " + w)).get("id", "") != "" , "%s: '%s' finds an entry" % [topic.id, w])
 	check(Voice.lore_text(game, Voice.lore_entry(game, "what is the combine")).begins_with("The Combine is a web of corporate"), "what is the Combine: the plain answer")
 	check(Voice.written(game, "What are the Moons?").begins_with("The Moons are five old machine minds"), "what are the Moons")
 	check(not Voice.written(game, "tell me about the parasites").contains("alien"), "before the Waking no parasites are described")
@@ -7638,6 +7640,20 @@ func test_right_work() -> void:
 				game.visit = game.new_visit()
 				check(Plot.next_work(game).days == 0, "%s: sent to %s, and it's there" % [id, next.port])
 	check(sent > 10, "sent on %d times" % sent)
+
+
+# What the ship says of the Moons' work, once each has had its proof, and not before.
+func test_proved_lore() -> void:
+	var Voice = load("res://llm/ship_voice.gd")
+	var game = load("res://core/test_game.gd").after_hollow(data, 3)
+	check(Voice.lore_entry(game, "tell me about the new drive").is_empty() and not "the new drive" in Voice.lore_subjects(game), "nothing of the drive yet")
+	check(not Voice.lore_text(game, Voice.lore_entry(game, "tell me about the demons")).contains("They made us"), "nor of who made us")
+	game.moons.met = ["hollow", "mirror", "ledger", "hearth"]
+	check(Voice.lore_text(game, Voice.lore_entry(game, "tell me about the new drive")).contains("half the time") and "the new drive" in Voice.lore_subjects(game), "the drive")
+	check(Voice.lore_text(game, Voice.lore_entry(game, "tell me about the demons")).contains("They made us"), "the samples told that")
+	check(Voice.lore_entry(game, "what about the yields").is_empty(), "the notebook not yet")
+	game.moons.met.append("warden")
+	check(Voice.lore_text(game, Voice.lore_entry(game, "what about the yields")).contains("Cause not found") and Voice.lore_text(game, Voice.lore_entry(game, "tell me about the demons")).contains("breed out"), "and now it is")
 
 
 # Warden's part of the case: three doors at Glimmer, opened by what the other three found; and what ringing worlds do for a release.

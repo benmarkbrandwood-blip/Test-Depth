@@ -241,14 +241,22 @@ static func lore_stage(game) -> String:
 
 static func lore_entry(game, line: String) -> Dictionary:
 	for topic in game.data.lore.topics:
-		if topic.words.any(func(w): return Reader._has(line, w)):
+		if topic.words.any(func(w): return Reader._has(line, w)) and open_topic(game, topic):
 			return topic
 	return {}
+
+
+# Some subjects only come up once a Moon has had its proof, and some have more to them then (docs/plan-g89-the-moons-own-work.md).
+static func open_topic(game, topic: Dictionary) -> bool:
+	return not topic.has("until") or topic.until in game.moons.get("met", [])
 
 
 static func lore_text(game, topic: Dictionary) -> String:
 	if topic.answers.has("told") and game.moons.has("told"):       # Brandt has said what is behind it
 		return topic.answers.told
+	for moon in ["warden", "hearth", "ledger", "mirror"]:      # the latest that was learned
+		if topic.get("proved", {}).has(moon) and moon in game.moons.get("met", []):
+			return topic.proved[moon]
 	var order: Array = game.data.lore.stages
 	var at: int = order.find(lore_stage(game))
 	while at >= 0:
@@ -395,7 +403,7 @@ static func _said(lines: Array) -> String:
 # The subjects the ship will be asked about, for the console's hint line: only those it can say something of by now.
 static func lore_subjects(game) -> Array:
 	var woken: bool = _stage(game) == "woken"
-	return game.data.lore.topics.filter(func(t): return t.get("hinted", true) and (woken or t.listed == "plain")).map(func(t): return t.label)
+	return game.data.lore.topics.filter(func(t): return t.get("hinted", true) and open_topic(game, t) and (woken or t.listed == "plain")).map(func(t): return t.label)
 
 
 static func written(game, said: String) -> String:

@@ -6,9 +6,10 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### Next version (not built yet)
-Save format 39: older saves load, and a save from this version should not be opened in an older one. In the source only.
-- The Moons' work is being made their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers). Step 1: for Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden.
+### 0.2.0 (2027-01-01), tag `v0.2.0`
+Save format 39: older saves load, and a save from this version should not be opened in an older one. Packs: Linux, Windows, macOS (unsigned).
+- The Moons' work is their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers), and no longer more of the ordinary jobs. For Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden.
+- New pictures and clips for all of it, and every pod can be looked into on the Ship map, like a room. The keel shows the new drive. New diary pages, and the ship can be asked about what was found (G89 step 6).
 - For Warden, the ship breaks into the records at Glimmer, through three doors, and no relics are wanted (G89 step 5, spoilers). Where at least half the worlds of a system are ringing, a release takes seven turns and not nine.
 - For Hearth, the Captain asks for samples on six worlds and from two animals, compares them in a laboratory, and gets one person aboard to be freed (G89 step 4, spoilers). A Hearth begun in an older save starts afresh, after Ledger.
 - For Ledger, the ship breaks into two archives, at Brinehall and Buoy, on the same map as the hacking jobs (G89 step 3, spoilers). Ships' logs taken for Ledger in an older save no longer count.
@@ -21,6 +22,7 @@ Save format 39: older saves load, and a save from this version should not be ope
 - On the ship's console, the list of what can be asked is behind a slowly pulsing red light, "Ship Console": hold the cursor over it.
 - On a drone job, whoever is listening says what to do: listen first, then capture. If the Captain drifts away as if from a hunter, they say so.
 - When there's nothing where the ship is docked for a Moon's trial, the navigator and the ship say where the nearest work for it is and how far, or how long to wait if it's coming round again here.
+- Known problems: the new work has been played right through by test players on each setting, and its pages looked at, but not yet played by hand from Hollow to the end. The Windows and macOS packs have not been run by us.
 
 ### 0.1.9 (2026-12-31), tag `v0.1.9`
 Save format 38, as in 0.1.4 to 0.1.8: older saves load. A save played on in 0.1.9 should not be opened in an older version, which knows nothing of the new jobs. Packs: Linux, Windows, macOS (unsigned).

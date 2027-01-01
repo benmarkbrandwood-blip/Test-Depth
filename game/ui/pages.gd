@@ -1052,6 +1052,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, archive.get("title", "An archive for Ledger"), true)
 		_text(page, archive.about[game.moons.get("doors", 0)] if archive.has("doors") else archive.situation).name = "ArchiveHere"
 		_chip(ui, _row(page), Words.action(game, {"type": "break_in"}), {"type": "break_in"})
+		_picture(page, "events/case-glimmer" if archive.has("doors") else "events/case-archive", 220)
 	_hearth(ui, page)
 	_waking(ui, page)
 	_passenger(ui, page)
@@ -1698,14 +1699,16 @@ static func _notes(ui, page: Node) -> void:
 
 static func _deck(ui, page: Node) -> void:
 	var data = ui.data
-	_text(page, "The Siebenschlaefer, cut open (not to scale). Bow to the left. Choose a room or a part.", true)
+	_text(page, "The Siebenschlaefer, cut open (not to scale). Bow to the left. Choose a room, a part or a pod.", true)
 	var deck := DeckView.new()
 	deck.name = "Deck"
 	deck.build(ui)
 	page.add_child(deck)
 	if ui.part_pick == "transducer" and Moons.has_transducer(ui.game):
 		_transducer_told(ui, page)
-	elif ui.part_pick != "" and ui.part_pick != "transducer":
+	elif ui.part_pick.begins_with("pod:") and ui.part_pick.substr(4) in ui.game.pods:
+		_pod_told(ui, page, ui.part_pick.substr(4))
+	elif ui.part_pick in DeckView.PARTS:
 		_part_told(ui, page)
 	else:
 		_room_told(ui, page)
@@ -1728,12 +1731,27 @@ static func _room_told(ui, page: Node) -> void:
 	var records: Array = data.spy_case.ship_records.values().filter(func(r): return r.room == room).map(func(r): return r.name)
 	if not records.is_empty():
 		_text(page, "Ship records from here: %s." % ", ".join(records))
-	_scene(page, room, [], 300)
+	if room == "keel" and Gifts.has(ui.game, "mirror"):
+		_text(page, "The drive in here is the one that Mirror's machines built, a grain at a time, out of our old one. It takes the ship anywhere in half the time.").name = "NewDrive"
+		var pair := HBoxContainer.new()
+		page.add_child(pair)
+		_picture(pair, "rooms/keel-mirror", 300)
+		_picture(pair, "events/case-nanobots", 300)
+	else:
+		_scene(page, room, [], 300)
 	if room in ["mess", "captain"] and ui.game.dive.is_empty() and ui.game.deciding.is_empty() and ui.game.vacancy == "":
 		_routine(ui, page, room)
 	_button(_row(page), "Go to this room's records (Ship)", func():
 		ui.room_pick = room
 		ui.look_at("tab", "Ship"))
+
+
+# Inside a pod, like a room of the ship.
+static func _pod_told(ui, page: Node, id: String) -> void:
+	var pod: Dictionary = ui.data.pods[id]
+	_text(page, pod.name, true).name = "PodHead"
+	_text(page, pod.text if Pods.ready(ui.game, id) else "It's still being fitted. " + pod.text)
+	_picture(page, "rooms/pod-" + id, 300)
 
 
 # The parts of the ship: as built, or the better ones that were bought.
@@ -1826,6 +1844,7 @@ static func _pods(ui, page: Node) -> void:
 		if ResourceLoader.exists("res://art/pic/pods/%s.webp" % id):
 			_picture(row, "pods/" + id, 110, 200)
 		_text(row, "%s%s%s. %s" % [ui.data.pods[id].name, " (lent by Command)" if id in game.loaned else "", "" if Pods.ready(game, id) else " (still being fitted)", ui.data.pods[id].text])
+		_button(row, "Look inside", ui.look_at.bind("part_pick", "pod:" + id)).name = "Inside_" + id
 	if game.pods.is_empty():
 		_text(page, "You haven't fitted any pods. A shipyard can do it.")
 
@@ -2955,9 +2974,17 @@ static func _hearth(ui, page: Node) -> void:
 		_text(page, c.ready).name = "HearthHere"
 	else:
 		_text(page, c.here % [Blood.people(game).size(), c.people]).name = "HearthHere"
+	var shown: Array = ["case-inspector"] if moves[0].type == "invite" else ["case-laboratory"] if moves[0].type == "compare" else []
+	for m in moves:
+		if m.type == "sample":
+			shown += {"people": ["case-sample"], "greenreach": ["case-sheep"], "quad": ["case-fox", "case-bones"]}["people" if m.of == "people" else game.port]
 	var row := _row(page)
 	for m in moves:
 		_chip(ui, row, Words.action(game, m), m)
+	var pictures := HBoxContainer.new()
+	page.add_child(pictures)
+	for name in shown:
+		_picture(pictures, "events/" + name, 220)
 
 
 # Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.

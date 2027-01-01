@@ -1,6 +1,6 @@
 # itch.io page text (paste-ready)
 
-The main description for the game's page, with the updates under it. Written for 0.1.9. The full 0.1.9 post is `itch-0.1.9.md`.
+The main description for the game's page, with the updates under it. Written for 0.2.0. The full 0.2.0 post is `itch-0.2.0.md`.
 
 ---
 
@@ -8,7 +8,7 @@ The main description for the game's page, with the updates under it. Written for
 
 **Somebody aboard is a spy.** You have a crew you don't trust yet, and orders that frighten you: go undercover, take up a career, listen in the bars and markets, and find out what this war is really for.
 
-**It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 7 or 8 hours.
+**It's a long voyage.** We reckon on about 15 hours for the main story, even if you hardly put a foot wrong, and most captains will. When you've solved the last mystery, stay on and play freely, or take on the second stage: a whole new story, good for another 6 or 7 hours.
 
 **Then do it all again.** The game is made to be replayed. The mysteries are dealt out afresh each time: a new spy to find, new culprits, new clues. Knowing the answer last time won't save you. Try another career, or see how long you last on Hard.
 
@@ -16,6 +16,7 @@ The main description for the game's page, with the updates under it. Written for
 
 - **Find the spy.** Question your crew, search the ship, catch the lie, and decide who to accuse. If you're wrong, you'll have to live with it.
 - **Roam 13 star systems and more than 50 places.** Haul cargo, play the markets, chase over 200 different jobs, and pay your lenders, or dodge them.
+- **Break in.** Guide the ship through somebody else's computer, room by room, while a watchman walks its rounds.
 - **Hide, hunt and fight.** Run silent while a hunter sweeps overhead. Slip through a blockade. Jump in front of ships in a turn-based duel, then board them and fight it out with blades in their hold. Raiders may do the same to you, on your own deck. And some bars aren't safe either.
 - **Choose how you live.** Trader, botanist, bounty hunter, tracker, relic hunter, pirate, or darker work if you've the stomach for it.
 - **Make the ship your own.** Fit a laboratory, a brig or a medical bay, buy better parts, and see it all on a picture of your ship cut open.
@@ -44,6 +45,13 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 ---
 
 ## Updates
+
+### 0.2.0: break-ins, a faster ship, and a new last third of the story
+- **New work in the later chapters** that takes you right across the map, with around 30 new pictures, most with a short film.
+- **Break-ins:** guide your ship through somebody else's computer, past the watchman, and out again. Twelve new jobs, some of them honest.
+- **Look inside every pod** on the Ship map.
+- **A quick scan on silent runs** that may hear the hunter coming.
+- Your saves still work.
 
 ### 0.1.9: the second half of the story, told properly
 - **Five new full-screen scenes** in the later chapters, with new pictures and films.

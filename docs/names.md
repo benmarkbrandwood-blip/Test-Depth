@@ -94,6 +94,12 @@ Made by `tools/names/list.py` from `game/data/`. Don't edit the lists by hand: c
 | Warden | Beacon |
 | Mirror | Antiphon |
 
+## Met on the Moons' work
+
+| Name | Place |
+|---|---|
+| Edda Sayle | Umbra |
+
 ## Who is in charge of each place
 
 | System | Place | Who |

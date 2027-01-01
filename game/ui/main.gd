@@ -31,7 +31,7 @@ const Ready = preload("res://core/ready.gd")
 const ReadyPage = preload("res://ui/ready_page.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
-const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "orders_caught", "archive_read", "records_read", "compared", "guest_aboard", "moon_told", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "orders_caught", "archive_read", "archive_lost", "records_read", "hack_end", "compared", "guest_aboard", "moon_told", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -453,13 +453,17 @@ func act(action: Dictionary) -> void:
 					elif e.kind == "moon_met":
 						news_picture = "mood/moon-hollow"
 					elif e.kind == "orders_caught":
-						news_picture = "things/drone"
+						news_picture = "events/case-orders" if e.n == 2 else "things/drone"
 					elif e.kind == "records_read":
 						news_picture = "events/trial-warden"
-					elif e.kind in ["compared", "guest_aboard"]:
+					elif e.kind in ["hack_end", "archive_lost"]:
+						news_picture = "events/hack-out" if e.get("won", false) else "events/hack-caught"
+					elif e.kind == "compared":
+						news_picture = "events/case-laboratory"
+					elif e.kind == "guest_aboard":
 						news_picture = "events/trial-hearth"
 					elif e.kind == "archive_read":
-						news_picture = "events/trial-ledger"
+						news_picture = "events/case-calendar"
 					elif e.kind in ["hollow_told", "moon_told"]:
 						news_picture = "face/brandt-cover"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The clips for the way out to the four Moons (docs/plan-g86-five-meetings.md): a slow camera move over each still, with the kilns'
+"""The clips for the way out to the four Moons (docs/plan-g86-five-meetings.md), for the Moons' own work and for the insides of the
+pods (docs/plan-g89-the-moons-own-work.md; a name with rooms/ before it is in images/rooms/): a slow camera move over each still, with the kilns'
 light breathing and Warden's gate flown into. Nothing is redrawn, so nothing can melt. Usage: moon_walks.py OUTDIR [name ...]"""
 import math, os, subprocess, sys
 import numpy as np
@@ -16,6 +17,34 @@ SHOTS = {
     "ledger-gap": (145, 1.16, 1.02, (0.15, 0.6), (0.6, 0.5), False),
     "warden-gate": (193, 1.0, 3.2, (0.5, 0.5), (0.5, 0.5), False),
     "warden-hall": (145, 1.0, 1.25, (0.5, 0.5), (0.5, 0.45), False),
+    "trial-warden": (121, 1.0, 1.22, (0.5, 0.5), (0.5, 0.6), False),
+    "case-orders": (121, 1.2, 1.2, (0.0, 0.5), (1.0, 0.6), False),
+    "case-nanobots": (145, 1.25, 1.25, (0.0, 0.5), (1.0, 0.5), False),
+    "case-calendar": (145, 1.0, 1.3, (0.5, 0.5), (0.5, 0.5), True),
+    "case-archive": (145, 1.0, 1.5, (0.5, 0.5), (0.4, 0.5), True),
+    "case-sample": (121, 1.15, 1.15, (0.1, 0.5), (0.9, 0.5), False),
+    "case-laboratory": (145, 1.25, 1.25, (0.05, 0.5), (0.95, 0.5), False),
+    "case-fox": (121, 1.0, 1.25, (0.5, 0.5), (0.55, 0.3), False),
+    "case-sheep": (121, 1.0, 1.2, (0.5, 0.5), (0.5, 0.75), False),
+    "case-bones": (121, 1.15, 1.02, (0.2, 0.6), (0.5, 0.5), True),
+    "case-inspector": (145, 1.0, 1.3, (0.5, 0.5), (0.55, 0.5), False),
+    "case-glimmer": (145, 1.0, 1.4, (0.5, 0.5), (0.5, 0.5), False),
+    "hack-in": (121, 1.0, 1.5, (0.5, 0.5), (0.5, 0.5), True),
+    "hack-watchman": (145, 1.15, 1.15, (0.0, 0.5), (1.0, 0.5), False),
+    "hack-caught": (97, 1.5, 1.0, (0.5, 0.5), (0.5, 0.5), True),
+    "hack-out": (121, 1.35, 1.0, (0.5, 0.5), (0.5, 0.5), True),
+    "rooms/keel-mirror": (145, 1.0, 1.2, (0.5, 0.5), (0.5, 0.45), False),
+    "rooms/pod-cargo": (121, 1.0, 1.25, (0.5, 0.5), (0.5, 0.5), True),
+    "rooms/pod-brig": (121, 1.15, 1.15, (0.1, 0.5), (0.9, 0.5), False),
+    "rooms/pod-medibay": (121, 1.15, 1.15, (0.9, 0.5), (0.1, 0.5), False),
+    "rooms/pod-lab": (121, 1.15, 1.15, (0.1, 0.5), (0.9, 0.5), False),
+    "rooms/pod-antenna": (121, 1.0, 1.2, (0.5, 0.5), (0.5, 0.45), False),
+    "rooms/pod-decryption": (121, 1.0, 1.25, (0.5, 0.5), (0.5, 0.5), False),
+    "rooms/pod-mining": (121, 1.15, 1.15, (0.9, 0.5), (0.1, 0.5), True),
+    "rooms/pod-void_liner": (121, 1.0, 1.3, (0.5, 0.5), (0.5, 0.5), False),
+    "rooms/pod-skimmer": (121, 1.15, 1.15, (0.1, 0.5), (0.9, 0.5), True),
+    "rooms/pod-berths": (121, 1.0, 1.2, (0.5, 0.5), (0.5, 0.5), True),
+    "rooms/pod-tank": (121, 1.15, 1.15, (0.1, 0.5), (0.9, 0.5), False),
 }
 CENTRE = {"warden-gate": (0.487, 0.443)}      # the gate itself: the camera ends on it
 PLAIN = ROOT + "/images/video/warden-gate-plain.webp"      # the gate without the ship: our own ship is laid over it, very small
@@ -74,10 +103,11 @@ def frames(name, still):
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 for name in sys.argv[2:] or SHOTS:
-    still = Image.open(PLAIN if name == "warden-gate" else f"{ROOT}/images/events/{name}.webp").convert("RGB")
+    file = name if "/" in name else "events/" + name
+    still = Image.open(PLAIN if name == "warden-gate" else f"{ROOT}/images/{file}.webp").convert("RGB")
     if name == "warden-gate":      # the still picture is the clip's first frame
         with_ship(still, 0).resize(still.size, Image.LANCZOS).save(f"{ROOT}/images/events/{name}.webp", quality=93)
-    path = f"{out}/still_events_{name}.mp4"
+    path = f"{out}/still_{file.replace('/', '_', 1)}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)
     for f in frames(name, still):

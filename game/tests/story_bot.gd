@@ -300,8 +300,14 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 			if has(legal, kind):
 				return first_of(legal, kind)
 		var at: Array = Blood.places(game) if now.kind == "sampled" else ([data.moons.samples.guest.at] if now.kind == "guest_aboard" else data.ports.keys().filter(func(p): return data.ports[p].kind in data.moons.samples.laboratories))
-		at = at.filter(func(p): return p != game.port and route_days(game, p) > 0)
-		at.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
+		var ways: Dictionary = Routes.ways(game)      # every place at once: planning each way by itself takes minutes
+		at = at.filter(func(p): return ways.has(p))
+		var far := {}
+		for p in at:
+			far[p] = 0
+			for i in ways[p].size():
+				far[p] += data.days_between(game.port if i == 0 else ways[p][i - 1], ways[p][i])
+		at.sort_custom(func(a, b): return far[a] < far[b])
 		return _to(game, legal, at[0]) if not at.is_empty() else {}
 	return {}
 

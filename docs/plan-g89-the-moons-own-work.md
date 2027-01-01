@@ -192,3 +192,17 @@ The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kil
 - Where at least half the worlds of a system are ringing, a release takes seven turns of holding still and not nine.
 - The wave's own text says what else lets go, and that it doesn't make anybody good.
 - Nothing sends hunters or fighters after the Captain on a Moon's account before the releases.
+
+**Step 6, built 2027-01-01.** 28 pictures, drawn on this computer, each with a clip made by moving over the still (`tools/video/moon_walks.py`): `events/case-*`, `events/hack-*`, a new `events/trial-warden` (the notebook: the old one showed two relics), `rooms/keel-mirror` and `rooms/pod-*`.
+- A pod in its bay can be chosen on the Ship map, and every pod has a "Look inside" button in the list (the fuel tank hangs outside, so only there). Picking is `part_pick` "pod:<id>"; a pod that's gone falls back to the room.
+- Once Mirror has built the drive, the keel on the Ship map is the new picture.
+- A break-in ends on a card, with a picture of getting out or of being chased out.
+- 16 diary pages (`docs/diary/entries.txt`, after `@warden_visit`), each once, hacking jobs apart.
+- The ship's answers: a subject in `lore.json` may have `until` (it only comes up once that Moon is with us) and `proved` (another answer once a Moon is with us). New subjects: the new drive, the calendar, our samples, the notebook from Glimmer.
+
+**Step 7, measured 2027-01-01.**
+- `game/tests/story_bot.gd`, begun just after Hollow, three games on each setting: all nine reached the end of the war, on days 381 to 438, with five tries out of nearly 700 ending the game. Hollow to the fifth Moon took it 108 to 149 days, as it also does the Choir's errand and stops to earn.
+- A player who only goes where the crew say: Ledger 11 days, Hearth 33 to 35, Warden 11. With about 24 for Mirror's three drones, that is about 80, which was the aim. Hearth is the long one, as meant: it's the one that goes round the worlds.
+- Money with the new drive, 60 days of ordinary trading or hauling, eight games each: still a small loss a day so late in the game, and a little less of one than with the old drive. Nothing was changed.
+- Part 2 with the new drive (`game/tests/after_bot.gd`, eight games over the three settings): all finished, in 232 to 257 days, with nobody named wrongly and one fight lost.
+- The same three Part 2 games on Normal with the old drive took 824 to 964 actions and 424 to 458 days; with the new one, 749 to 832 and 232 to 248. So the drive takes out days of waiting and about a tenth of what there is to do. The page for players now says 6 or 7 hours for Part 2, not 7 or 8.

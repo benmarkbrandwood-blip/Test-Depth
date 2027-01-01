@@ -2430,6 +2430,208 @@
    "once": true
   },
   {
+   "id": "orders_first",
+   "weight": 6,
+   "lines": [
+    "We opened somebody else's letter today. It tells somebody that they're going to be insulted, and gives them the day. I've read a lot of orders in my life. I've never read one that already knew how everyone was going to feel."
+   ],
+   "on": [
+    "orders_caught"
+   ],
+   "if": {
+    "n": 0
+   },
+   "once": true
+  },
+  {
+   "id": "orders_ours",
+   "weight": 8,
+   "lines": [
+    "The third one's ours. I know that paper. I've had orders on it, and I've carried them out, and I've been lying here trying to remember whether any of those ended with \"That is noted.\""
+   ],
+   "on": [
+    "orders_caught"
+   ],
+   "if": {
+    "n": 2
+   },
+   "once": true
+  },
+  {
+   "id": "orders_lost",
+   "weight": 3,
+   "lines": [
+    "Missed one. It went by so close that {engineer} waved at it. The ship says there's always another post. That's rather what worries me."
+   ],
+   "on": [
+    "orders_missed"
+   ],
+   "once": true
+  },
+  {
+   "id": "archive_one",
+   "weight": 7,
+   "lines": [
+    "The ship burgled a library today, and I held its coat. We came out with a calendar. Nobody I've ever met would use it. It hasn't got a Sunday in it, or a harvest, or anybody's birthday."
+   ],
+   "on": [
+    "archive_read"
+   ],
+   "if": {
+    "n": 0
+   },
+   "once": true
+  },
+  {
+   "id": "archive_two",
+   "weight": 7,
+   "lines": [
+    "I looked up Yard Night. It was on the calendar. Of course it was. I've been so angry for so long with whoever gave that order, and it had been put down in a book before any of them was born."
+   ],
+   "on": [
+    "archive_read"
+   ],
+   "if": {
+    "n": 1
+   },
+   "once": true
+  },
+  {
+   "id": "samples_queue",
+   "weight": 5,
+   "lines": [
+    "I put up a table and a hand-written sign, and sat behind it feeling like somebody selling jam. They queued round the corner. I'd got a speech ready about why it mattered, and nobody needed it. They only wanted to know if it'd help."
+   ],
+   "on": [
+    "sampled"
+   ],
+   "if": {
+    "of": "people"
+   },
+   "once": true
+  },
+  {
+   "id": "samples_sheep",
+   "weight": 5,
+   "lines": [
+    "I met a sheep called Duchess, who was very patient with me. I've thought about her all evening, and about the shepherd's hand on her back. It was a kind hand. That's the part that I can't get past."
+   ],
+   "on": [
+    "sampled"
+   ],
+   "if": {
+    "of": "greenreach"
+   },
+   "once": true
+  },
+  {
+   "id": "samples_fox",
+   "weight": 5,
+   "lines": [
+    "Bitten by a fox. {security} did the bandage and didn't say anything, in a way that was worse than saying it. I've decided that I like the fox. It's the only one of us that nobody's ever talked into anything."
+   ],
+   "on": [
+    "sampled"
+   ],
+   "if": {
+    "of": "quad"
+   },
+   "once": true
+  },
+  {
+   "id": "samples_told",
+   "weight": 8,
+   "lines": [
+    "We're all the same. I've said that in speeches. Today I saw it on a screen, letter for letter, and it was the worst news that I've ever had, and about ten minutes later it was the best. There's nobody to be better than. There's only us, and there's all of us."
+   ],
+   "on": [
+    "compared"
+   ],
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "guest_told",
+   "weight": 6,
+   "lines": [
+    "We've got Edda Sayle aboard. {anyone} gave up a bunk without being asked. Now and then somebody quite different looks out of that face, for a few seconds, and says \"thank you,\" as fast as they can."
+   ],
+   "on": [
+    "guest_aboard"
+   ],
+   "once": true
+  },
+  {
+   "id": "records_pens",
+   "weight": 7,
+   "lines": [
+    "It's a farmer's notebook. I grew up near farms. I know that handwriting, the sort that's had a long day and wants its supper. Our number's four. I looked."
+   ],
+   "on": [
+    "records_read"
+   ],
+   "if": {
+    "n": 0
+   },
+   "once": true
+  },
+  {
+   "id": "records_yields",
+   "weight": 7,
+   "lines": [
+    "They've marked Yard Night. Six ships, and everybody on them, and there's a figure beside it, and the word \"fair.\" I've closed the notebook and gone to sit with the others. I didn't tell them why. They moved up."
+   ],
+   "on": [
+    "records_read"
+   ],
+   "if": {
+    "n": 1
+   },
+   "once": true
+  },
+  {
+   "id": "records_kind",
+   "weight": 9,
+   "lines": [
+    "There's one thing wrong with us, as far as they can tell. They've been at it since the first day, and they can't get it out. We share. We go back for people. {engineer} came in while I was writing this, and left me half a biscuit, and went away again. Cause not found."
+   ],
+   "on": [
+    "records_read"
+   ],
+   "if": {
+    "n": 2
+   },
+   "flash": true,
+   "once": true
+  },
+  {
+   "id": "hack_won",
+   "weight": 2,
+   "lines": [
+    "The ship broke into an office today and was back before the tea was cold. It wanted to tell me all about the watchman. I've had junior officers come back from their first patrol less pleased with themselves.",
+    "We were paid to rob somebody who was paying to be robbed. {security} explained it to me twice. I said that I understood, and I've written it down here in case I ever do."
+   ],
+   "on": [
+    "hack_end"
+   ],
+   "if": {
+    "won": 1
+   }
+  },
+  {
+   "id": "hack_lost",
+   "weight": 2,
+   "lines": [
+    "The ship got chased out of a filing system. It says that it's fine. It's asked me for something easy to do, and I've given it the stores list, and we're not going to mention it."
+   ],
+   "on": [
+    "hack_end"
+   ],
+   "if": {
+    "won": 0
+   }
+  },
+  {
    "id": "choir_errand",
    "weight": 5,
    "lines": [

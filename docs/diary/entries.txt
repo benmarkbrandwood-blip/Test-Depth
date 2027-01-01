@@ -544,6 +544,37 @@
 - There's a post out there for every day, and I found Yard Night. It's a plain white post, the same as the ones either side. I don't know what I'd wanted. I put my hand on it, and it was cold, and I walked on. Then I came to the holes, and I'd have given a lot for another post.
 @warden_visit | on=moon_hand | if=moon:warden | w=8 | once
 - I've flown a ship inside a moon. Nobody'll ever believe me, and I'm not allowed to tell them. It asked me for one good reason, very politely, like a clerk at a counter. I've been asked for reasons all my life by people with a lot less to lose.
+@orders_first | on=orders_caught | if=n:0 | w=6 | once
+- We opened somebody else's letter today. It tells somebody that they're going to be insulted, and gives them the day. I've read a lot of orders in my life. I've never read one that already knew how everyone was going to feel.
+@orders_ours | on=orders_caught | if=n:2 | w=8 | once
+- The third one's ours. I know that paper. I've had orders on it, and I've carried them out, and I've been lying here trying to remember whether any of those ended with "That is noted."
+@orders_lost | on=orders_missed | w=3 | once
+- Missed one. It went by so close that {engineer} waved at it. The ship says there's always another post. That's rather what worries me.
+@archive_one | on=archive_read | if=n:0 | w=7 | once
+- The ship burgled a library today, and I held its coat. We came out with a calendar. Nobody I've ever met would use it. It hasn't got a Sunday in it, or a harvest, or anybody's birthday.
+@archive_two | on=archive_read | if=n:1 | w=7 | once
+- I looked up Yard Night. It was on the calendar. Of course it was. I've been so angry for so long with whoever gave that order, and it had been put down in a book before any of them was born.
+@samples_queue | on=sampled | if=of:people | w=5 | once
+- I put up a table and a hand-written sign, and sat behind it feeling like somebody selling jam. They queued round the corner. I'd got a speech ready about why it mattered, and nobody needed it. They only wanted to know if it'd help.
+@samples_sheep | on=sampled | if=of:greenreach | w=5 | once
+- I met a sheep called Duchess, who was very patient with me. I've thought about her all evening, and about the shepherd's hand on her back. It was a kind hand. That's the part that I can't get past.
+@samples_fox | on=sampled | if=of:quad | w=5 | once
+- Bitten by a fox. {security} did the bandage and didn't say anything, in a way that was worse than saying it. I've decided that I like the fox. It's the only one of us that nobody's ever talked into anything.
+@samples_told | on=compared | w=8 | flash | once
+- We're all the same. I've said that in speeches. Today I saw it on a screen, letter for letter, and it was the worst news that I've ever had, and about ten minutes later it was the best. There's nobody to be better than. There's only us, and there's all of us.
+@guest_told | on=guest_aboard | w=6 | once
+- We've got Edda Sayle aboard. {anyone} gave up a bunk without being asked. Now and then somebody quite different looks out of that face, for a few seconds, and says "thank you," as fast as they can.
+@records_pens | on=records_read | if=n:0 | w=7 | once
+- It's a farmer's notebook. I grew up near farms. I know that handwriting, the sort that's had a long day and wants its supper. Our number's four. I looked.
+@records_yields | on=records_read | if=n:1 | w=7 | once
+- They've marked Yard Night. Six ships, and everybody on them, and there's a figure beside it, and the word "fair." I've closed the notebook and gone to sit with the others. I didn't tell them why. They moved up.
+@records_kind | on=records_read | if=n:2 | w=9 | flash | once
+- There's one thing wrong with us, as far as they can tell. They've been at it since the first day, and they can't get it out. We share. We go back for people. {engineer} came in while I was writing this, and left me half a biscuit, and went away again. Cause not found.
+@hack_won | on=hack_end | if=won:1 | w=2
+- The ship broke into an office today and was back before the tea was cold. It wanted to tell me all about the watchman. I've had junior officers come back from their first patrol less pleased with themselves.
+- We were paid to rob somebody who was paying to be robbed. {security} explained it to me twice. I said that I understood, and I've written it down here in case I ever do.
+@hack_lost | on=hack_end | if=won:0 | w=2
+- The ship got chased out of a filing system. It says that it's fine. It's asked me for something easy to do, and I've given it the stores list, and we're not going to mention it.
 @choir_errand | on=choir_closed | w=5 | once
 - Somebody who must be a hundred years old bowed to me today, and I didn't know what to do with my hands. They've promised us a lamp in every house they've got. I've had medals that meant less. I've had one medal. It meant less.
 @hollow_reported | on=hollow_told | w=6 | once

@@ -109,6 +109,9 @@
    "answers": {
     "plain": "Hearth is one of the five. The old charts have its name, and nothing else.",
     "woken": "Hearth keeps the works at Ember, and makes power without wasting any. I think it would get on with engineers."
+   },
+   "proved": {
+    "hearth": "Hearth wanted to know whether people could be let go, and we took it somebody to try. It can let one person go at a time, for an hour or so. All five of them together can do more than that."
    }
   },
   {
@@ -121,6 +124,9 @@
    "answers": {
     "plain": "Ledger is one of the five. All I have is a name on an old chart.",
     "woken": "Ledger looks after time. It can undo a little of it, for a little while, and it keeps a record of every day that was rubbed out."
+   },
+   "proved": {
+    "ledger": "Ledger kept a post for every day, and the days that were rubbed out have holes. It can tell us which wars were planned, now that it's seen the calendar. It can undo a little time for us, as well."
    }
   },
   {
@@ -133,6 +139,9 @@
    "answers": {
     "plain": "Warden is one of the five. It's on the old charts. There isn't a note beside it.",
     "woken": "Warden keeps the ban on minds like mine. In public, it enforces it. In private, it lets me stay under."
+   },
+   "proved": {
+    "warden": "Warden's law was meant to stop the Demons from getting a mind that ran everything. It asked me whether anything had ever had hold of me. You answered for me, Captain. I've kept that."
    }
   },
   {
@@ -145,6 +154,9 @@
    "answers": {
     "plain": "Mirror is one of the five. The name's on the old charts, and that's all I have.",
     "woken": "Mirror looks after language. The song the Choir sings is its work. It knows what you mean before you've finished saying it, which can't be easy to live with."
+   },
+   "proved": {
+    "mirror": "Mirror knows a voice when it hears one, and it knew that the three orders all had the same one. It built us the drive, a grain at a time. I think that was its way of saying something."
    }
   },
   {
@@ -174,6 +186,10 @@
     "stirring": "I have no record of demons. I do have records that disagree with each other. I'm told that isn't the same thing.",
     "woken": "They're beings from outside time. They can't make anything. They can only spoil it, and they feed on suffering: war, hunger, debt, fear. The war is there for their sake. When people come close to breaking free, they reset the world.",
     "moons": "Whatever the Moons learn, the Demons take away again. That's why every loop begins with nobody remembering. Hollow says they'll do it again, unless we're quicker."
+   },
+   "proved": {
+    "hearth": "They made us, Captain. I don't know how else to say it. They aren't in time, and there's one piece of everybody that isn't either, so they can get at all of it at once. They plan the wars for what comes out.",
+    "warden": "They keep a farm, and the nations are the pens. They plan the famines, and how long to let people rest. And there's one thing in us that they've never been able to breed out. They've written it down hundreds of times, and they still don't know where it comes from."
    }
   },
   {
@@ -320,6 +336,72 @@
     "plain": "If the atoms in a conductor move in step with the current, no energy is lost as heat. It's an old idea. Nobody has ever built one.",
     "stirring": "If a lattice moves in step with the current, it makes power and no heat. I know that. I can't find out who taught me.",
     "woken": "It's power from movement that was always there, in metal, and in space itself. Hearth works on it. A long time ago, an engineer said that people would one day fasten their machinery to the very wheelwork of nature. We're close."
+   }
+  },
+  {
+   "id": "new_drive",
+   "until": "mirror",
+   "label": "the new drive",
+   "words": [
+    "new drive",
+    "mirror's drive",
+    "nanobots",
+    "nanobot",
+    "faster drive"
+   ],
+   "listed": "moons",
+   "answers": {
+    "plain": "Mirror's machines built it in the keel, a grain at a time, out of our old one. It takes us anywhere in half the time, though never in less than a day. You can see it on the Ship map."
+   }
+  },
+  {
+   "id": "calendar",
+   "until": "ledger",
+   "label": "the calendar",
+   "words": [
+    "calendar",
+    "turning",
+    "turnings"
+   ],
+   "listed": "moons",
+   "answers": {
+    "plain": "It isn't any nation's calendar. It counts in turnings, and the wars are on it years before anybody starts them. I can read it now. I'd rather not have needed to."
+   }
+  },
+  {
+   "id": "dna",
+   "until": "hearth",
+   "label": "our samples",
+   "words": [
+    "dna",
+    "genes",
+    "samples",
+    "duchess",
+    "the fox",
+    "what was done to us"
+   ],
+   "listed": "moons",
+   "answers": {
+    "plain": "One piece of everybody's DNA is held still, and it's the same piece, letter for letter, in everyone that we asked, and in the oldest bones there are. Nobody's got more of it than anybody else. It's where they drink from, and it was put in on the first day."
+   }
+  },
+  {
+   "id": "farm",
+   "until": "warden",
+   "label": "the notebook from Glimmer",
+   "words": [
+    "notebook",
+    "the farm",
+    "pens",
+    "yields",
+    "next war",
+    "kindness",
+    "being kind",
+    "cause not found"
+   ],
+   "listed": "moons",
+   "answers": {
+    "plain": "It's how they run us: the pens, the yields, and the day of the next war. I asked to keep the last part. \"They share food in the poor years. Cause not found.\" I read it when the watch is quiet."
    }
   }
  ],

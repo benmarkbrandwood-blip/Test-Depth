@@ -1353,6 +1353,25 @@ func ship_parts() -> void:
 		check(Rect2(Vector2.ZERO, View.SIZE).encloses(box) and View.PLACES.values().all(func(r): return not r.intersects(box) or box.position.y >= r.position.y + 36), id + " covers no room's name")
 	ui.find_child("Room_mess", true, false).pressed.emit()
 	check(ui.part_pick == "" and _on_screen(ui, ui.data.rooms.mess.holds), "and back to a room")
+	var had: Array = ui.game.pods.duplicate()
+	for id in ui.data.pods:                      # every pod can be looked into, and the one that hangs outside too
+		ui.game.pods = [id]
+		ui.refresh()
+		ui.find_child("Inside_" + id, true, false).pressed.emit()
+		check(ui.find_child("PodHead", true, false) != null and load("res://ui/pages.gd").art("rooms/pod-" + id) != null, "inside: " + id)
+		if ui.data.pods[id].bays > 0:
+			check(ui.find_child("Pod_" + id, true, false).disabled, "it's picked on the ship as well: " + id)
+	ui.game.pods = had
+	ui.refresh()
+	check(ui.find_child("PodHead", true, false) == null and _on_screen(ui, ui.data.rooms.mess.holds), "a pod that's gone can't be looked into")
+	var met = ui.game.moons
+	ui.game.moons = {"met": ["hollow", "mirror"]}
+	ui.look_at("deck_pick", "keel")
+	ui.look_at("part_pick", "")
+	check(ui.find_child("New_keel", true, false) != null and ui.find_child("NewDrive", true, false) != null, "Mirror's drive is in the keel")
+	ui.game.moons = met
+	ui.look_at("deck_pick", "mess")
+	check(ui.find_child("New_keel", true, false) == null, "and not before")
 	var order: Array = deck_order(ui.find_child("Deck", true, false).get_parent())
 	check(order == ["Deck", "Scene", "records", "Parts"], "the ship, the room's picture, the way to its records, then the parts: %s" % [order])
 
@@ -1823,7 +1842,7 @@ func pace_screens() -> void:
 	scan(ui)
 	for m in load("res://core/hack.gd").way(load("res://core/hack.gd").plan(ui.game), ui.game.deciding):
 		ui.act(m)
-	check(ui.card and ui.card_kind == "news" and ui.news_picture == "events/trial-ledger", "the calendar is told on a card")
+	check(ui.card and ui.card_kind == "news" and ui.news_picture == "events/case-calendar", "the calendar is told on a card")
 	scan(ui)
 	ui.card = false
 	ui.look_at("tab", "Map")

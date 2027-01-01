@@ -66,6 +66,8 @@ tools/video/to_game.sh out.mp4 clips/
 | Text only, no key | | **Fails** (the design changes) |
 | One key for a big change of state (a fold, a collapse) | | **Fails** (cuts to a tunnel, or melts the hull) |
 
+**A still with the camera moved over it (`tools/video/moon_walks.py`, 2026-12-31):** for anything the model would melt, or when the game is being played and the graphics card is wanted. Each line in its table gives the zoom and where the camera leans at the start and the end, and can make warm light breathe. 28 clips take under two minutes with seven at a time. A name with `rooms/` before it is in `images/rooms/`.
+
 ## 7. Playing them (design; not built)
 Godot 4 plays **Ogg Theora (`.ogv`)**: `tools/video/to_game.sh` makes it (`libtheora` is present). Each clip is 0.3 to 0.8 MB. A skippable overlay, music continues, no sound in the clip. `game/data/videos.json` maps an event or place to a clip with the still as the fallback. **Setting: Videos: always / first time only / off.** **Arrival clips play at every arrival** (operator, 2026-12-24) and obey that setting. Resolution test pending (§9).
 
