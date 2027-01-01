@@ -4341,17 +4341,9 @@ func test_trial_ways() -> void:
 	Moons.note(game)
 	check(Moons.proof(game, "ledger") == 0, "nor with Ledger")
 	game.moons.met = ["hollow", "mirror", "ledger"]
-	game.events = [{"kind": "deck_end", "won": false, "job": "j216", "type": "shadow"}]
+	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}, {"kind": "trace_paid"}, {"kind": "prisoner_taken", "brig": true}]
 	Moons.note(game)
-	check(Moons.proof(game, "hearth") == 0, "a lost trail counts for nothing")
-	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}]
-	Moons.note(game)
-	check(Moons.proof(game, "hearth") == 1, "a trail walked to its end does")
-	for id in ["hearth"]:
-		var ways: int = 0
-		for stage in data.moons.trials[id].stages:
-			ways += stage.get("also", []).size()
-		check(ways >= 1, "%s has a way that asks no fighting" % id)
+	check(Moons.proof(game, "hearth") == 0, "nor with Hearth")
 	for kind in ["shadow", "decrypt"]:
 		check(data.jobs.values().filter(func(j): return j.type == kind).size() >= 3, "enough %s jobs are on offer" % kind)
 
@@ -5111,35 +5103,21 @@ func test_moons() -> void:
 	game.visit = game.new_visit()
 	check(Comms.hint(game).call == "hand" and game.legal_actions().has({"type": "moon_hand", "moon": "mirror"}), "ready to hand over")
 	check(game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "ledger", "Mirror is satisfied, and Ledger is next")
-	game.moons["ahead"] = "hearth"
-	game.voyage = {}
-	game.events = [{"kind": "trace_paid"}]
-	Moons.note(game)
-	game.moons.proof.hearth = 0
-	game.events = [{"kind": "trace_told"}]
-	Moons.note(game)
-	check(Moons.pressure(game, "ambush") and Bar.wanted(game), "Hearth: hunted in the bars once the carrier is found")
-	game.events = [{"kind": "prisoner_taken", "brig": false}]
-	Moons.note(game)
-	check(not Moons.complete(game, "hearth"), "a prisoner with no brig does not count")
-	game.events = [{"kind": "prisoner_taken", "brig": true}]
-	Moons.note(game)
-	game.port = "ember"
-	game.visit = game.new_visit()
-	check(not Moons.complete(game, "hearth") and Moons.ready_here(game) == "" and Moons.current(game, "hearth").kind == "prisoner_taken" and Comms.hint(game).call == "gather", "Hearth wants the person brought: handed over for the money, there's another to find")
-	var killed: String = data.bounty.warrants.filter(func(w): return w.get("kind", "") == "mark")[0].id
-	game.prisoner = {"id": killed, "day": game.day()}
-	check(not Moons.complete(game, "hearth"), "and a claim for a killing is nobody in the brig")
-	game.prisoner = {"id": "pettifer", "day": game.day()}
-	check(Moons.complete(game, "hearth") and Moons.ready_here(game) == "hearth", "with somebody aboard it is ready")
 	check(load("res://ui/words.gd").event(data, {"kind": "moon_proof", "moon": "mirror", "what": "a thing", "n": 1, "need": 1}, 0) == "For Mirror: a thing, 1 of 1.", "a step finished is told as finished")
-	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and game.prisoner.is_empty() and game.served.has("pettifer"), "handed over, and kept, and not wanted again at once")
 	game.voyage = {}
 	game.events = [{"kind": "archive_read", "n": 0, "more": false}, {"kind": "archive_read", "n": 1, "more": false}]
 	Moons.note(game)
 	game.port = "fathom"
 	game.visit = game.new_visit()
 	check(game.apply({"type": "moon_hand", "moon": "ledger"}) == "", "Ledger has its calendar")
+	game.voyage = {}
+	game.moons["people"] = ["haven", "rafe", "anvil", "tally", "citadel", "oxide"]
+	game.moons["animals"] = ["greenreach", "quad"]
+	game.moons["guest"] = 1
+	game.moons.proof["hearth"] = 10
+	game.port = "ember"
+	game.visit = game.new_visit()
+	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and not game.moons.has("guest"), "Hearth has its samples, and somebody to free")
 	game.voyage = {}
 	game.events = [{"kind": "took", "item": plant, "lost": false}, {"kind": "took", "item": relic, "lost": false}, {"kind": "took", "item": relic, "lost": false}]
 	Moons.note(game)
@@ -7611,11 +7589,7 @@ func test_story_told() -> void:
 	check(Comms.hint(game).call == "courier" and Comms.hint(game, false).call == "gather", "with the package aboard, the Moons' work is still known")
 	check(ShipVoice.written(game, "what next?").contains("Mirror"), "and the ship says so")
 	for id in data.moons.order:
-		var at: Array = Moons.work_at(game)
-		for p in at:
-			check(data.ports.has(p), "work for %s at a real place" % id)
-		check((id in ["ledger", "hearth"]) == not at.is_empty(), "%s: where to look for the work" % id)
-		check(at.is_empty() or Plot.work_places(game, data).contains(" in "), "and it is told")
+		check((id in ["ledger", "hearth"]) == Plot.work_places(game, data).contains(" in "), "%s: where to go is told" % id)
 		game.moons.met.append(id)
 	check(ShipVoice.lore_stage(game) == "gathered" and not ShipVoice.written(game, "what are the moons").contains("won't go cold"), "with all five cold, the ship doesn't say they are waiting")
 	check(Plot.plot_items(game, data).any(func(i): return i.title == "The seven worlds" and i.port == data.chord.order[0]), "the seven worlds are on the Jobs page")
@@ -7628,92 +7602,143 @@ func test_story_told() -> void:
 # G88 (docs/plan-g88-the-right-work.md): what a Moon asks for is always on show where it is offered, is marked, and one of the crew names it.
 func test_right_work() -> void:
 	var Moons = load("res://core/moons.gd")
-	var Tracking = load("res://core/tracking.gd")
-	var Bounty = load("res://core/bounty.gd")
+	var Blood = load("res://core/blood.gd")
 	var Plot = load("res://ui/plot.gd")
+	var W = load("res://ui/words.gd")
 	var game = fresh()
 	game.chapter = _closed()
 	game.port = "antiphon"
 	game.visit = game.new_visit()
-	var shown := func() -> int:
-		var n := 0
-		for d in 12:
-			game.watch += game.WATCHES_PER_DAY
-			n += 0 if Tracking.offered(game).is_empty() else 1
-		return n
-	check(shown.call() < 12 and Plot.work_here(game, data) == "", "before the Moons, a ship to follow takes its turn, and nobody speaks of it")
+	check(Plot.work_here(game, data) == "", "before the Moons, nobody speaks of it")
 	game.moons = {"day": 2, "heard": ["hollow"], "met": ["hollow"], "talk": {}, "back": 0}
-	check(shown.call() < 12 and Plot.work_here(game, data).contains("drones will come to us"), "Mirror asks for no job: the crew say that the drones will come")
-	game.moons.met = ["hollow", "mirror", "ledger"]
-	check(shown.call() == 12, "once Hearth asks for it, it's there every day")
-	check(Plot.work_here(game, data).contains("Evensong") and Plot.work_here(game, data).contains("Hearth") and Plot.work_here(game, data).contains("bar"), "the crew name the ship, and say it's in the bar: %s" % Plot.work_here(game, data))
-	check(not Moons.wants_job(game, "j186") and not Moons.wants_job(game, "j258") and Moons.wants_job(game, "j216"), "food for Verger won't do, nor a cipher yet; a shadowing job will")
-	check(game.apply({"type": "take_trace", "trace": "choir"}) == "" and Plot.work_here(game, data).contains("Following the Evensong"), "taken: they say it's the right one")
-	game.trace.heard = 1
-	check(Plot.work_here(game, data).contains("in the bar here") and Plot.work_here(game, data).contains("Command"), "heard: they say who to report to, and where")
-	game.port = "verger"
-	check(Plot.work_here(game, data).contains("in the bar at %s" % load("res://ui/words.gd").port(data, "antiphon")), "from another world too")
-	game.port = "antiphon"
-	game.trace = {}
-	var W = load("res://ui/words.gd")
+	check(Plot.work_here(game, data).contains("drones will come to us"), "Mirror asks for no job: the crew say that the drones will come")
 	game.moons.met = ["hollow", "mirror"]
-	check(not Moons.wants_job(game, "j258") and not Moons.wants_job(game, "j216") and Plot.work_here(game, data).contains("The next archive is at"), "for Ledger nobody's job counts: the crew say where the archives are")
-	game.moons.met = ["hollow", "mirror", "ledger"]
-	game.port = "citadel"
-	game.visit = game.new_visit()
-	data.rules.job_board.on = 1
-	var there := 0
-	for d in 40:
-		game.watch += game.WATCHES_PER_DAY
-		there += int(Jobs.candidates(game).any(func(o): return o.id == "j217"))
-	data.rules.job_board.on = 0
-	check(there == 40, "and are always on the board: %d of 40 days" % there)
-	check(Plot.work_here(game, data).contains("There's a job here"), "and are named: %s" % Plot.work_here(game, data))
-	game.moons.met = ["hollow", "mirror", "ledger"]
-	game.moons["proof"] = {"hearth": 1}
-	for place in data.bounty.warrants.map(func(w): return w.from):
-		game.port = place
-		game.visit = game.new_visit()
-		if not Bounty.listing(game).is_empty():
-			check(not Bounty.offered(game).is_empty() and Plot.work_here(game, data).contains("warrant"), "Hearth's last piece: the warrant at %s shows" % place)
+	check(Plot.work_here(game, data).contains("The next archive is at"), "for Ledger, the crew say where the archives are")
 	game.voyage = {"to": "haven", "from": "rafe", "arrive": game.watch + 8, "left": game.watch}
 	check(Plot.work_here(game, data) == "", "nothing is said between places")
 	# With nothing here, the crew and the ship say where to go, and what they say is so when the ship gets there.
 	game.voyage = {}
 	game.heard = ["relic:hulk", "relic:tinker"]
+	var all := {"ledger": [{}], "warden": [{}], "hearth": [{}, {"people": ["haven", "kilnholm"], "animals": ["greenreach"], "proof": {"hearth": 3}},
+			{"people": ["haven", "rafe", "anvil", "tally", "citadel", "oxide"], "animals": ["greenreach", "quad"], "proof": {"hearth": 8}},
+			{"people": ["haven", "rafe", "anvil", "tally", "citadel", "oxide"], "animals": ["greenreach", "quad"], "proof": {"hearth": 9}}]}
 	var sent := 0
-	var waited := 0
-	for id in data.moons.order.slice(2):      # Mirror's drones come to the ship, and Ledger's archives are in test_archives
-		game.moons.met = ["hollow"] + data.moons.order.slice(0, data.moons.order.find(id))
-		var done := 0
-		for part in data.moons.trials[id].stages:
-			game.moons["proof"] = {id: done}
-			done += part.need
-			for place in ["saltmere", "haven", "kilnholm", "antiphon", "ember", "beacon", "rafe", "citadel"]:
+	for id in all:
+		for part in all[id]:
+			game.moons = {"day": 2, "heard": ["hollow"], "met": ["hollow"] + data.moons.order.slice(0, data.moons.order.find(id)), "talk": {}, "back": 0}
+			game.moons.merge(part.duplicate(true), true)
+			for place in ["saltmere", "haven", "kilnholm", "antiphon", "ember", "beacon", "rafe", "tether", "umbra"]:
 				game.port = place
 				game.visit = game.new_visit()
-				game.taken = {"j217": game.day() - 7}      # this one comes round again tomorrow
 				var next: Dictionary = Plot.next_work(game)
 				var words: String = Plot.work_here(game, data)
 				check(not next.is_empty() and words != "", "%s at %s: something is said" % [id, place])
 				if next.is_empty() or next.days == 0:
-					check(not words.contains("nothing here"), "%s at %s: there's work here: %s" % [id, place, words])
 					continue
-				var away: String = W.port(data, next.port)
-				check(words.contains("nothing here") and words.contains("if we wait" if next.port == place else away) and Plot.next_short(game, data).contains(W.days(next.days)), "%s at %s: %s" % [id, place, words])
-				sent += int(next.port != place)
-				waited += int(next.port == place)
-				var was: int = game.watch
+				check(words.contains(W.port(data, next.port)) and Plot.next_short(game, data).contains(W.days(next.days)), "%s at %s: %s" % [id, place, words])
+				sent += 1
 				game.port = next.port
-				game.watch += next.days * game.WATCHES_PER_DAY
 				game.visit = game.new_visit()
-				check(not Plot.work_here(game, data).contains("nothing here"), "%s: sent to %s, and it's there: %s" % [id, next.port, Plot.work_here(game, data)])
-				game.watch = was
-	check(sent > 10 and waited > 0, "sent on %d times, told to wait %d" % [sent, waited])
+				check(Plot.next_work(game).days == 0, "%s: sent to %s, and it's there" % [id, next.port])
+	check(sent > 10, "sent on %d times" % sent)
 	game.heard = []
 	game.moons.met = data.moons.order.filter(func(m): return m != "warden") + ["hollow"]
 	game.moons["proof"] = {}
 	check(Plot.next_work(game).is_empty() and Plot.work_here(game, data).contains("Somebody in a bar may know"), "no relic site heard of: ask in the bars")
+
+
+# Hearth's part of the case: samples, the laboratory, and one person to free (docs/plan-g89-the-moons-own-work.md).
+func test_blood() -> void:
+	var Moons = load("res://core/moons.gd")
+	var Blood = load("res://core/blood.gd")
+	var W = load("res://ui/words.gd")
+	var make := func(n: int):
+		var g = load("res://core/test_game.gd").after_hollow(data, n)
+		g.moons.met = ["hollow", "mirror", "ledger"]
+		g.moons["told"] = 1
+		g.moons["case"] = ["mirror", "ledger"]
+		g.moons["sent"] = ["mirror", "ledger"]
+		return g
+	var at := func(g, port: String):
+		g.port = port
+		g.voyage = {}
+		g.visit = g.new_visit()
+	var saves := func(g): return Save.from_text(Save.to_text(g), data).error == "" and Save.from_text(Save.to_text(g), data).game.moons == g.moons
+	# Whatever order the places are gone to in, six worlds are always from four systems or more, and never a dead end.
+	for n in 60:
+		var g = make.call(3)
+		var order: Array = data.ports.keys()
+		var from := RandomNumberGenerator.new()
+		from.seed = n
+		for i in range(order.size() - 1, 0, -1):
+			var k := from.randi_range(0, i)
+			var was = order[i]
+			order[i] = order[k]
+			order[k] = was
+		if n % 3 == 0:                # as awkward as it gets: one system after another
+			order.sort_custom(func(a, b): return data.system_of(a) < data.system_of(b))
+		for p in order:
+			at.call(g, p)
+			g.apply({"type": "sample", "of": "people"})
+		var systems := {}
+		for p in Blood.people(g):
+			systems[data.system_of(p)] = 1
+		check(Blood.people(g).size() == 6 and systems.size() >= 4 and not "tether" in Blood.people(g), "six worlds from %d systems" % systems.size())
+	var game = make.call(5)
+	at.call(game, "haven")
+	var cash: int = game.cash
+	var stood: Dictionary = game.standing.duplicate()
+	check(game.legal_actions().has({"type": "sample", "of": "people"}) and not game.legal_actions().has({"type": "sample", "of": "animal"}), "people can be asked at Haven")
+	check(game.apply({"type": "sample", "of": "people"}) == "" and Moons.proof(game, "hearth") == 1 and game.apply({"type": "sample", "of": "people"}) != "", "once")
+	at.call(game, "tether")
+	check(game.apply({"type": "sample", "of": "people"}) != "", "nobody asks prisoners")
+	for p in ["quad", "greenreach", "citadel", "anvil", "tally", "ember"]:
+		at.call(game, p)
+		for what in ["people", "animal"]:
+			if game.legal_actions().has({"type": "sample", "of": what}):
+				check(game.apply({"type": "sample", "of": what}) == "" and W.event(data, game.events[0], 0) != "", "%s at %s" % [what, p])
+				check(saves.call(game), "and it saves")
+	check(game.cash >= cash and game.standing == stood, "it costs nothing, and nobody minds")
+	check(Moons.current(game, "hearth").kind == "compared" and game.events.any(func(e): return e.kind == "moon_stage"), "all eight: the laboratory is next")
+	game.pods = []
+	check(not Blood.can_compare(game), "no laboratory here")
+	at.call(game, "quad")
+	check(Blood.can_compare(game), "but the station lends its own")
+	check(game.apply({"type": "compare"}) == "" and Moons.current(game, "hearth").kind == "guest_aboard" and saves.call(game), "compared")
+	var told: String = data.moons.samples.compared
+	check(told.contains("letter for letter") and told.contains("wasn't a medicine") and told.contains("always open"), "what must be said is said")
+	at.call(game, "umbra")
+	for way in ["talk", "lure", "force"]:
+		var won := 0
+		for n in 60:
+			var g = make.call(n + 1)
+			g.moons.merge(game.moons.duplicate(true), true)
+			at.call(g, "umbra")
+			g.job = {}
+			check(g.legal_actions().has({"type": "invite", "way": way}), way + " is offered")
+			g.apply({"type": "invite", "way": way})
+			if g.moons.has("guest"):
+				won += 1
+				check(Moons.complete(g, "hearth") and Moons.carrier(g) == "Edda Sayle" and g.prisoner.is_empty(), "aboard, and nobody's prisoner")
+			else:
+				check(Blood.moves(g).is_empty() and saves.call(g), "not today")
+				g.watch += g.WATCHES_PER_DAY
+				check(Blood.moves(g).size() == 3, "but tomorrow")
+		var chance: int = data.moons.samples.ways[way].chance
+		check(absi(won * 100 / 60 - chance) <= 18, "%s works as often as it says: %d of 60" % [way, won])
+	game.apply({"type": "invite", "way": "force"})
+	check(saves.call(game) and Moons.complete(game, "hearth"), "and that saves")
+	at.call(game, "ember")
+	check(game.apply({"type": "moon_hand", "moon": "hearth"}) == "" and Moons.carrier(game) == "" and Moons.active(game) == "warden" and W.event(data, game.events[0], 0).contains("Glimmer"), "freed, and it points to the records")
+	game.voyage = {}
+	check(game.apply({"type": "tell_moon", "moon": "hearth"}) == "" and W.event(data, game.events[0], 0).contains("Renn"), "and Command repeats the test")
+	# a save from under the old rules: a ship followed and somebody in the brig count for nothing, and Ledger comes first
+	var old = make.call(6)
+	old.moons.met = ["hollow", "mirror"]
+	old.moons["proof"] = {"mirror": 3, "hearth": 2}
+	old.prisoner = {"id": "pettifer", "day": old.day()}
+	var back = Save.from_text(Save.to_text(old).replace('"talk"', '"ahead": "hearth", "talk"'), data)
+	check(back.error == "" and Moons.active(back.game) == "ledger" and Moons.proof(back.game, "hearth") == 0 and back.game.prisoner.id == "pettifer", "an older save starts Hearth afresh, and keeps its prisoner: " + back.error)
 
 
 # Ledger's part of the case: two archives, broken into by the ship for nobody's pay (docs/plan-g89-the-moons-own-work.md).
@@ -7898,8 +7923,8 @@ func test_moons_own_work() -> void:
 	game.moons["told"] = game.day()
 	check(game.legal_actions().has({"type": "tell_moon", "moon": "mirror"}) and game.apply({"type": "tell_moon", "moon": "mirror"}) == "" and W.event(data, game.events[0], 0).contains("I'm one of them") and Moons.to_tell(game) == "", "then about the orders, once")
 	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and that is saved")
-	# older saves: the drones still count, the courier doesn't, and a Hearth begun is finished first
-	for c in [[{"proof": {"mirror": 3}}, 2, "mirror"], [{"proof": {"mirror": 4}}, 3, "mirror"], [{"proof": {"mirror": 1}}, 0, "mirror"], [{"early": {"mirror": 2}}, 2, "mirror"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4, "hearth": 1}}, 3, "hearth"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4}}, 3, "ledger"]]:
+	# older saves: the drones still count, the courier doesn't, and Ledger comes before Hearth
+	for c in [[{"proof": {"mirror": 3}}, 2, "mirror"], [{"proof": {"mirror": 4}}, 3, "mirror"], [{"proof": {"mirror": 1}}, 0, "mirror"], [{"early": {"mirror": 2}}, 2, "mirror"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4, "hearth": 1}}, 3, "ledger"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4}}, 3, "ledger"]]:
 		var old = load("res://core/test_game.gd").after_hollow(data, 6)
 		old.moons.merge(c[0].duplicate(true), true)
 		var got: Dictionary = Save.from_text(Save.to_text(old).replace('"version": 39', '"version": 38').replace('"version":39', '"version":38'), data)
@@ -7935,20 +7960,6 @@ func test_five_meetings() -> void:
 	check(Voice.lore_text(game, data.lore.topics.filter(func(x): return x.id == "blockade")[0]) != before, "and the ship knows why the pickets came back")
 	var kept: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(kept.game != null and kept.game.moons == game.moons, "it is saved" + str(kept.get("error", "")))
-	# somebody already in the brig will do for Hearth
-	game.moons["met"] = ["hollow", "mirror", "ledger"]
-	game.moons["proof"] = {}
-	game.prisoner = {"id": "pettifer", "day": game.day()}
-	game.events = [{"kind": "trace_paid"}]
-	Moons.note(game)
-	check(Moons.complete(game, "hearth") and Moons.carrier(game) == "Lazlo Pettifer" and not game.events.any(func(e): return e.kind == "moon_stage"), "the one in the brig is the one, and nobody is sent for another")
-	check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1 and W.event(data, e, 0).contains("only one body")), "and the ship says what it hears")
-	game.prisoner = {}
-	check(not Moons.complete(game, "hearth") and Moons.carrier(game) == "", "handed over, there's another to find")
-	game.prisoner = {"id": "pettifer", "day": game.day()}
-	game.events = [{"kind": "prisoner_taken", "brig": true}]
-	Moons.note(game)
-	check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1), "taking them is told")
 	# the Choir
 	check(not JSON.stringify(data.choir).to_lower().contains("a name:") and not data.comms.events.courier_done.contains("a name"), "the Choir give no name")
 	game.prisoner = {}

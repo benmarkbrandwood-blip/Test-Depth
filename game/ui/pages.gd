@@ -22,6 +22,7 @@ const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Deck = preload("res://core/deck.gd")
+const Blood = preload("res://core/blood.gd")
 const Hack = preload("res://core/hack.gd")
 const HackPage = preload("res://ui/hack_page.gd")
 const Market = preload("res://core/market.gd")
@@ -1050,6 +1051,7 @@ static func _port(ui, page: Node) -> void:
 		_text(page, "An archive for Ledger", true)
 		_text(page, game.data.moons.archives[game.port].situation).name = "ArchiveHere"
 		_chip(ui, _row(page), Words.action(game, {"type": "break_in"}), {"type": "break_in"})
+	_hearth(ui, page)
 	_waking(ui, page)
 	_passenger(ui, page)
 	_courier(ui, page)
@@ -1101,8 +1103,6 @@ static func _port(ui, page: Node) -> void:
 		var risk: String = Words.risk(game, offer.id)
 		if risk != "":
 			_text(page, risk).name = "Risk"
-		if Moons.wants_job(game, offer.id):
-			_moon_wants(ui, page)
 		var along: String = JobHints.hint(game, ui.route, offer.to_port)
 		if along != "":
 			_text(page, along, true).name = "RouteHint"
@@ -1929,7 +1929,7 @@ static func closed(ui, box: Node) -> void:
 			go.add_child(wait)
 		return
 	if ui.card_kind == "news":
-		_text(box, "ON THE DOCK" if ui.game.voyage.is_empty() else "ON THE WAY", true)
+		_text(box, "ON THE DOCK" if ui.game.voyage.is_empty() or ui.game.voyage.to == ui.game.port else "ON THE WAY", true)
 		if ui.news_picture != "":
 			_picture(box, ui.news_picture, 220)
 		for line in ui.news:
@@ -2448,8 +2448,6 @@ static func _map_job(ui, page: Node, offer: Dictionary, targets: Array) -> void:
 	var game = ui.game
 	var why: String = Jobs.refusal(game, offer)
 	_text(page, "%s. %s: %d days allowed, %d cr." % [Words.job_name(game, offer.id), Words.from_to(ui.data, offer.id), offer.days_allowed, offer.pay]).name = "MapJob_" + offer.id
-	if Moons.wants_job(game, offer.id):
-		_moon_wants(ui, page)
 	var toward: String = JobHints.direction(game, offer.to_port, targets)
 	if toward != "":
 		_text(page, toward, true)
@@ -2786,19 +2784,12 @@ static func _your_way(ui, page: Node, places: Array, targets: Array) -> void:
 		_text(page, line, true).name = "BarHint"
 
 
-# Beside any work that would do for the Moon's trial in hand.
-static func _moon_wants(ui, page: Node) -> void:
-	_text(page, "This is the kind of work that %s wants to see." % ui.data.moons.moons[Moons.active(ui.game)].name, true).name = "MoonWants"
-
-
 # A ship to follow: the work on offer here, and the one in hand.
 static func _traces(ui, page: Node) -> void:
 	var game = ui.game
 	var offer := Tracking.offered(game)
 	if not offer.is_empty():
 		_text(page, "Follow the %s, because %s. You'll be paid %d cr when you come back and tell your client, within %d days." % [offer.ship, offer.why, Tracking.worth(game, offer.pay), ui.data.tracking.days], true)
-		if "trace_paid" in Moons.wants(game):
-			_moon_wants(ui, page)
 		_your_way(ui, page, offer.stops, direction_targets(game, ui.data))
 		_chip(ui, _row(page), Words.action(game, {"type": "take_trace", "trace": offer.id}), {"type": "take_trace", "trace": offer.id})
 	if game.trace.is_empty():
@@ -2842,8 +2833,6 @@ static func _offer(ui, page: Node, offer: Dictionary) -> void:
 		_text(page, "Illegal, and it's murder: %s, who %s. You'll be paid %d cr when it's done and you come back here, within %d days." % [offer.name, offer.crime, pay, days], true)
 	else:
 		_text(page, "Wanted alive: %s, who %s. You'll be paid %d cr for bringing them here, within %d days." % [offer.name, offer.crime, pay, days], true)
-	if which == "" and "prisoner_taken" in Moons.wants(game):
-		_moon_wants(ui, page)
 	_your_way(ui, page, offer.hides, targets)
 	var choices := _row(page)
 	if not Bounty.can_hold(game, offer):
@@ -2875,9 +2864,6 @@ static func _prisoner_in_hand(ui, page: Node) -> void:
 		_text(page, "%s is dead. Claim %d cr at %s." % [w.name, Bounty.pay_for(game), Words.port(ui.data, w.from)], true)
 	else:
 		_text(page, "Aboard, under guard: %s. Hand them over at %s for %d cr." % [w.name, Words.port(ui.data, w.from), Bounty.pay_for(game)], true)
-		var moon: String = Moons.active(game)
-		if moon != "" and Moons.complete(game, moon) and ui.data.moons.trials[moon].get("needs_prisoner", false):
-			_text(page, "%s wants them too, at %s. If you hand them over for the money, you'll have to find somebody else." % [ui.data.moons.moons[moon].name, Words.port(ui.data, ui.data.moons.moons[moon].place)]).name = "MoonWantsThem"
 
 
 static func _trace_in_hand(ui, page: Node) -> void:
@@ -2894,7 +2880,7 @@ static func _trace_in_hand(ui, page: Node) -> void:
 		_text(page, "You know what the %s has been saying. Your client at %s will pay you %d cr for it. Command would pay you %d cr, from anywhere, and that would go badly for the ship's owners." % [t.ship, Words.port(ui.data, t.from), Tracking.worth(game, t.pay), Tracking.worth(game, t.command)], true)
 
 
-# What was heard can be reported from the Dock and Jobs pages too, not only in the bar.
+# What was heard can be reported from the Jobs page too, not only in the bar.
 static func _trace_reports(ui, page: Node) -> void:
 	var ways: Array = ui.game.legal_actions().filter(func(a): return a.type in ["report_trace", "send_command"])
 	if ways.is_empty():
@@ -2954,6 +2940,25 @@ static func _courier(ui, page: Node) -> void:
 		_text(page, "Command's package is in the hold. It's for Cantor, in Choir's Vigil. The Choir will take it at the lock, unless you come in unseen.")
 
 
+# What can be done here for Hearth, first on the page: somebody to ask, an animal, the laboratory, or the inspector.
+static func _hearth(ui, page: Node) -> void:
+	var game = ui.game
+	var moves: Array = Blood.moves(game)
+	if moves.is_empty():
+		return
+	var c: Dictionary = game.data.moons.samples
+	_text(page, c.guest.title if moves[0].type == "invite" else c.title, true)
+	if moves[0].type == "invite":
+		_text(page, c.guest.about).name = "HearthHere"
+	elif moves[0].type == "compare":
+		_text(page, c.ready).name = "HearthHere"
+	else:
+		_text(page, c.here % [Blood.people(game).size(), c.people]).name = "HearthHere"
+	var row := _row(page)
+	for m in moves:
+		_chip(ui, row, Words.action(game, m), m)
+
+
 # Chapter 5: the cold place, and Hollow's lessons one at a time, each with its drawing and the answers to choose from or write.
 static func _moons(ui, page: Node) -> void:
 	var game = ui.game
@@ -2989,8 +2994,6 @@ static func _moons(ui, page: Node) -> void:
 			_text(page, Moons.current(game, on).ask)
 			if Plot.work_here(game, game.data) != "":
 				_text(page, Plot.work_here(game, game.data), true).name = "MoonWorkHere"
-				if "trace_paid" in Moons.wants(game):
-					_trace_reports(ui, page)
 			if Plot.work_places(game, game.data) != "":
 				_text(page, Plot.work_places(game, game.data)).name = "MoonWork"
 			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"

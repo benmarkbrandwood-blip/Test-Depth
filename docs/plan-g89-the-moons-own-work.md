@@ -175,3 +175,12 @@ The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kil
 - If the ship is caught or gives up, nothing is lost but three days: the place is watched, and the next try is on another map. It can be tried at the other one meanwhile.
 - Ledger no longer sends hunters after the ship.
 - Ships' logs taken for Ledger in an older save don't count, and the save is put right when it's loaded.
+
+**Step 4, built 2027-01-01.** Hearth's part: `game/core/blood.gd`, words in `moons.json` "samples", `comms.json` "reports.hearth".
+- Eight samples in any order (six worlds in four systems or more, the sheep at Greenreach, the fox and the oldest bones at Quad), then a day in the ship's laboratory or a research station's, then the inspector at Umbra, Edda Sayle. Two of the six may come from a system already asked, so six worlds are never from fewer than four systems.
+- It's a swab, asked for at a table by the lock. Nobody asks at Tether, because prisoners can't well say no.
+- Sayle can be asked in a clear minute (50%), sent an inspection to do (80%, 300 cr) or taken by the arm (certain, and it costs standing and morale). None of them is a fight. They ride in a cabin and not the brig, so whoever is in the brig has nothing to do with it.
+- The report comes from Renn, who repeats the test, and Brandt's own result isn't mentioned.
+- Once freed, Sayle remembers that the mine's figures went to Glimmer. That's Warden's step, which is next: until then Warden still asks for relics.
+- No Moon asks for other people's jobs, warrants or ships to follow any more, so the marks on such work, and the rule that kept it on show, are gone (they were G88's). Hearth no longer sends anybody after the Captain in the bars.
+- A save from under the old rules starts Hearth afresh, after Ledger, and keeps whoever is in its brig.

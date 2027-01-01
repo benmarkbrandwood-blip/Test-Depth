@@ -32,7 +32,10 @@
   "orders_caught": "I have another of their orders. I've put it next to the others.",
   "moon_told": "Brandt has our report. I kept a copy.",
   "hollow_told": "Brandt knows about Hollow now. I was mentioned. I read it twice.",
-  "archive_read": "I've been through their shelves. I've kept a copy, and I've put everything back."
+  "archive_read": "I've been through their shelves. I've kept a copy, and I've put everything back.",
+  "sampled": "That's one more for the rack. I've labelled it.",
+  "compared": "I've looked at it again, twice. It still says the same.",
+  "guest_aboard": "Our guest's in the spare cabin. I'm listening to both of them."
  },
  "calls": {
   "after": [
@@ -153,6 +156,15 @@
    "lines": [
     "\"I've put your calendar next to our own war plans, Captain,\" says the answer. \"I did it by myself, at night, with the door shut. Our spring offensive's been moved four times, by four different people, who each had a good reason. It's ended up on one of your marked days. I checked that twice, and then I went and stood outside for a bit.\"",
     "\"I've asked for it to be moved once more. I said it was the weather. If somebody here objects, I'll know that they mind, and that's more than I knew yesterday. Be careful, please. And when you understand that file, I'd like to be told, even if it's bad.\""
+   ]
+  },
+  "hearth": {
+   "label": "Send Brandt the samples",
+   "ask": "Brandt hasn't heard what the laboratory found.",
+   "said": "You send the pictures from the laboratory, and you say what the ship thinks that they mean. You read it through four times before you let the drone go. You ask Brandt to have somebody check it.",
+   "lines": [
+    "\"Renn's done it again from the beginning, with new samples,\" says the answer. \"Thirty of us rolled up our sleeves, and then we had to be told that it was the cheek. It's the same in every one. The general's is the same as the cook's. I don't know why I'd hoped that it wouldn't be.\"",
+    "\"Renn sat up with the one from the old bones, and came out in the morning and said, 'We aren't ill, then. We're kept.' Nobody's had much to say since, but I'll tell you something odd. People have been holding doors for each other all day. Go on, Captain. Find out who's keeping the books.\""
    ]
   }
  }

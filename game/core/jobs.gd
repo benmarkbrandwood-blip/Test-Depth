@@ -186,8 +186,7 @@ static func _on_board(game, found: Array) -> Array:
 	if cfg.on != 1 or percent >= 100 or found.size() < 2:
 		return found
 	var roll := func(o) -> int: return Rng._fnv1a("%d:board:%s:%d" % [game.game_seed, o.id, game.day() / cfg.days]) % 100
-	var wanted: Array = Moons.wants(game)      # what a Moon's trial asks for is always on show
-	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or o.get("blockade", false) or Moons.helps(o, wanted) or roll.call(o) < percent)
+	var kept: Array = found.filter(func(o): return o.get("faction_job", false) or o.get("bar", false) or o.get("blockade", false) or roll.call(o) < percent)
 	if kept.is_empty():
 		found.sort_custom(func(a, b): return roll.call(a) < roll.call(b))
 		return [found[0]]

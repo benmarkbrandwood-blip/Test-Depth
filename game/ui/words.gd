@@ -302,6 +302,13 @@ static func action(game, a: Dictionary) -> String:
 		"bar_round":
 			var bar = load("res://core/bar.gd")
 			return bar.venue_info(game).round % bar.price(game)
+		"sample":
+			return data.moons.samples.ask[a.of if a.of == "people" else game.port]
+		"compare":
+			return data.moons.samples.ask.compare
+		"invite":
+			var way: Dictionary = data.moons.samples.ways[a.way]
+			return "%s (%d%% chance%s)" % [way.label, way.chance, ", %d cr" % way.cash if way.cash > 0 else ""]
 		"break_in":
 			return data.hack.texts.break_in
 		"hack":
@@ -725,6 +732,14 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.has("job") and data.jobs[e.job].has("hack"):
 				return data.hack.texts.begin
 			return "You have a decision to make before the job's done." if not (e.has("job") and data.jobs[e.job].has("deck")) else "It's time to do the work. The cards are face down."
+		"sampled":
+			return data.moons.samples.people_said[e.n] if e.of == "people" else data.moons.samples.animals[e.at]
+		"compared":
+			return data.moons.samples.compared
+		"guest_aboard":
+			return data.moons.samples.ways[e.way].done
+		"guest_missed":
+			return data.moons.samples.ways[e.way].missed
 		"archive_open":
 			return data.hack.texts.begin
 		"archive_read":

@@ -369,38 +369,27 @@
   },
   "hearth": {
    "days": 2,
-   "needs_prisoner": true,
    "stages": [
     {
-     "kind": "trace_paid",
-     "need": 1,
-     "what": "a carrier followed to ground",
-     "ask": "Hollow says that Hearth was never interested in words, only in what works. First, find out how the people who carry parasites get about. They go by ship, like anyone else, and people in bars pay to have ships followed. Take one of those jobs, and report back, to your client or to Command. A shadowing job will do, if you follow the trail to the end.",
-     "also": [
-      {
-       "kind": "deck_end",
-       "where": {
-        "won": true,
-        "type": "shadow"
-       }
-      },
-      {
-       "kind": "trace_told"
-      }
-     ]
+     "kind": "sampled",
+     "need": 8,
+     "what": "samples taken",
+     "ask": "Hearth doesn't care for paper. It works on living things, and it'll want to see what that file means by \"the stock\". So ask people. We need samples from six worlds, in at least four systems, from people whose families haven't lived near each other for hundreds of years. Anyone can say no. We also need two animals to put beside them: a sheep from the farms at Greenreach, and something wild from the research station at Quad. You can do it in any order, and take other work on the way."
     },
     {
-     "kind": "prisoner_taken",
+     "kind": "compared",
      "need": 1,
-     "where": {
-      "brig": true
-     },
-     "pressure": "ambush",
-     "what": "the carrier taken alive",
-     "ask": "Now take one of them alive. People with parasites do things that they can't explain afterwards, and a good many of them end up on a wanted list. Ask in the bars for somebody who's wanted alive, and put them in the brig, which has to be fitted first. The ship knows now what a parasite sounds like, and it'll listen through the wall. Don't hand them over for the money: bring them to Hearth, at Ember. People will talk. Until it's done, somebody will come looking for you in every bar you drink in."
+     "what": "samples compared",
+     "ask": "That's all eight samples. Now put them side by side, in the ship's laboratory. If you haven't got one, the research stations at Quad, Glimmer and Seedvault will lend you theirs, and so will the laboratory at Fathom."
+    },
+    {
+     "kind": "guest_aboard",
+     "need": 1,
+     "what": "somebody to be freed",
+     "ask": "Hearth will want to see it in somebody living. There's an air inspector at Umbra, Edda Sayle, who signs the miners' air ration down a little every month, and cries afterwards, and can't say why. The ship has listened to Sayle on the mine's own line, and there are two people in there. Go to Umbra, and get them aboard."
     }
    ],
-   "hand": "Two days later, the person you brought walks out of the kiln, shaking, and alone in their own head. Somebody's made soup. \"It's only a matter of the right note,\" says Hearth, and is plainly delighted, and won't explain. Then it goes cold, too. Out past the kilns the ground shines blue and orange through the cinders, all the way to the horizon, and you see what Ember was built on. It fades. The furnaces burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" When you get back to the ship, there's a knock under the deck, and then another one, quicker, that you haven't heard before.",
+   "hand": "You show Hearth the samples while the kiln warms. It goes very quiet, for Hearth. \"So that's why,\" it says. \"I've kept people warm for longer than you've had names for it, and I could never make it last. I thought it was something I was doing wrong.\"\n\nTwo days later, Edda Sayle walks out of the kiln, shaking, and alone in their own head. Somebody's made soup. They eat all of it before they say anything. \"I sent the figures off every month,\" says Sayle. \"How many were sick, and how many had stopped singing. They went to the research station at Glimmer. I never once asked what anybody there wanted them for.\" Then they ask for a pen, and sign the miners' air back up.\n\n\"It's only a matter of the right note,\" says Hearth, and is plainly delighted. \"That one was a small one. Warden will know what the law says about a big one.\" Then it goes cold, too. Out past the kilns the ground shines blue and orange through the cinders, all the way to the horizon, and you see what Ember was built on. It fades. The furnaces burn on, but the voice stops in the middle of a laugh. \"Oh,\" it says. \"I can hear Hollow.\" When you get back to the ship, there's a knock under the deck, and then another one, quicker, that you haven't heard before.",
    "gift": "Hearth gives the ship the pattern for power without waste.",
    "out": "Kilnkeeper Edric Tolliver points down the long row of kilns. The last one's the one you want, and nobody stokes it. You'll have to walk {prisoner} there yourself.",
    "visit": "Walk {prisoner} to the last kiln",
@@ -409,7 +398,7 @@
      "title": "The long row",
      "picture": "events/hearth-walk",
      "lines": [
-      "You take {prisoner} out of the brig yourself, and the two of you walk. It's cinders underfoot, and it's warm, and the only light comes from the open doors of the kilns.",
+      "You fetch {prisoner} from the cabin yourself, and the two of you walk. It's cinders underfoot, and it's warm, and the only light comes from the open doors of the kilns.",
       "\"I don't like it here,\" says the ship, in your ear. \"I mean that the other one doesn't. The one in there with them. It's gone very quiet, and it's holding on.\"",
       "{prisoner} hasn't said a word since the lock. Halfway down the row they stop, and hold out both hands to one of the doors, as anybody would on a cold night. \"I'd forgotten about that,\" they say. Then their face goes smooth again, and you walk on."
      ],
@@ -433,8 +422,8 @@
      "go": "Leave {prisoner} with Hearth"
     }
    ],
-   "sign": "The ship's been listening through the wall of the brig. \"There are two of them in there, Captain,\" it says. \"{prisoner}, and somebody else, who only ever says one thing. I heard it in {name}, and I'd know it anywhere. I think Hearth can get it out.\"",
-   "heard": "\"There are two people in the brig, Captain, and only one body,\" says the ship. \"I know what that sounds like now. This is one of them.\""
+   "sign": "The ship's been listening through the cabin wall. \"There are two of them in there, Captain,\" it says. \"{prisoner}, and somebody else, who only ever says one thing. I heard it in {name}, and I'd know it anywhere. I think Hearth can get it out.\"",
+   "heard": "\"There are two people in that cabin, Captain, and only one body,\" says the ship. \"I know what that sounds like now.\""
   },
   "ledger": {
    "days": 2,
@@ -631,5 +620,86 @@
  "archives_found": [
   "It's the calendar. It goes back further than any of the nations do, and it's full. The ship has put our wars beside it, as many as it has dates for. \"They all begin on a marked day, Captain,\" it says. \"They begin at the same hour. Both sides read out the same words first, and I don't think that either side knows. It isn't a plan. People change plans. It's more like a ceremony, and it has to be done properly.\"",
   "It's letters, hundreds of them. They're orders to be insulted, or robbed, or murdered, and every one was written years before it happened. \"So nobody was ever provoked,\" says the ship. \"They'd been told when to be.\"\n\nAt the back there's a file that isn't about war. It has the same calendar on the cover, and it's about people's blood. \"The stock is holding still. That is noted.\" The ship reads that line out twice. \"I don't know what it means, Captain,\" it says. \"I don't like the word 'stock'.\""
- ]
+ ],
+ "samples": {
+  "people": 6,
+  "systems": 4,
+  "unfree": [
+   "tether"
+  ],
+  "laboratories": [
+   "research station",
+   "marine laboratory"
+  ],
+  "title": "Samples for Hearth",
+  "here": "The ship's shown you how to do it: a swab from the inside of the cheek, and it doesn't hurt. You have %d of the %d that you need from people.",
+  "ready": "You have all eight samples. It'll take a day to put them side by side.",
+  "ask": {
+   "people": "Ask for volunteers",
+   "greenreach": "Ask the shepherd for a sample",
+   "quad": "Ask the station for a sample",
+   "compare": "Compare the samples"
+  },
+  "people_said": [
+   "You put up a table at the lock with a sign on it, and expect nobody. There's a queue in ten minutes. \"What's it for?\" asks the first one. You say that you want to find out whether something was done to all of us, a long time ago. They think about that. \"Go on, then,\" they say, and open their mouth.",
+   "Somebody very old asks whether it'll show who their people were. You say that it might only show that they were the same as everybody else's. \"That'd do,\" they say.",
+   "Two dockers who aren't speaking to each other come separately, and each asks you not to tell the other. You label the two tubes, and put them in the same rack.",
+   "A teacher comes with a class, to show them how it's done. You take the teacher's sample, and nobody else's. The children are very disappointed, so the ship shows them their own voices on a screen instead.",
+   "Somebody says no, and you thank them. They come back an hour later with a cake. \"I still don't want to,\" they say. \"But you were nice about it.\" Their neighbour volunteers, and has some of the cake.",
+   "The last one's a nurse at the end of a double shift. \"Will it help anybody?\" they ask. You say that you think it might help everybody. They laugh, and roll up a sleeve, and you have to explain that it's the cheek."
+  ],
+  "animals": {
+   "greenreach": "The shepherd at Greenreach picks out a sheep called Duchess, who stands still for it. \"They weren't always like this,\" says the shepherd. \"The wild ones would've had your hand off. It took us hundreds of years. You keep the quiet ones, and you don't keep the others, and one day they're all quiet.\" The shepherd scratches her between the ears. \"I've never been sure they'd thank us.\"",
+   "quad": "The station at Quad has a fox, which nobody's ever bred, or managed to keep in. It bites two people, and you have your sample. The keeper of the bone store has heard what you're doing, and brings up a tray. They're the oldest human bones that anybody's ever found. \"If you want to know what we were like before,\" says the keeper, \"this is before.\""
+  },
+  "compared": "You put all of them on one screen. The fox comes first, and its DNA won't keep still. It hums, and the note keeps changing. The sheep's is slower, and softer. \"That's what the shepherd did,\" says the ship.\n\nThen it puts up the people. They don't move at all. There's one stretch in the middle that's held, like a string with a finger on it, and it's in every one of them, from four systems, letter for letter. \"I can't tell you which of them is which, Captain,\" says the ship. \"Nobody's got more of it, and nobody's got less. It's in you, as well.\"\n\nIt's in the old bones too. There isn't a before. \"So it wasn't a medicine, and it wasn't anything that we did to ourselves,\" it says. \"It was there from the first day. 'The stock is holding still.' It means us. Somebody made people, and did this while they were doing it.\"\n\nIt's quiet for a bit. \"Everything alive moves along in time, and its DNA moves with it. This part doesn't. It's the same point on every day there's ever been. Hollow said that the Demons aren't in time at all. So to them it's one tap, and it's always open, and whatever anybody suffers runs out of it. That's how they do it, Captain. That's why a note makes them let go. You can't drink from something that won't keep still.\"\n\n\"And look where it's been put,\" says the ship. \"It's the part that answers to other people. They tried to shut it. I don't think it worked. You had a queue.\"",
+  "guest": {
+   "at": "umbra",
+   "title": "Somebody for Hearth",
+   "name": "Edda Sayle",
+   "about": "Edda Sayle, the air inspector, has an office by the pit head, with the blind down. The ship says that now and then, for a minute or so, there's only one voice in there."
+  },
+  "ways": {
+   "talk": {
+    "label": "Wait for a clear minute, and ask them",
+    "chance": 50,
+    "cash": 0,
+    "standing": {},
+    "morale": 0,
+    "done": "You sit in the corridor for most of a shift. Then the door opens, and somebody looks out who you haven't seen before, though it's the same face. \"Quickly,\" says Edda Sayle. \"Please.\" You have them aboard before the minute's up.",
+    "missed": "You sit outside all day, and the minute doesn't come. Sayle goes past you twice without seeing you, signing things. You can try again tomorrow."
+   },
+   "lure": {
+    "label": "Ask them to inspect the ship's air",
+    "chance": 80,
+    "cash": 300,
+    "standing": {},
+    "morale": 0,
+    "done": "You pay for an inspection, in advance, with a form. Nothing that's riding in an inspector can turn down a form. Sayle comes up the ramp with a case of instruments, and the lock shuts. \"Thank you,\" says somebody, very quietly, and then the other one starts to shout.",
+    "missed": "Sayle stops at the foot of the ramp, and listens to something, and goes away again. The fee isn't returned. You can try again tomorrow."
+   },
+   "force": {
+    "label": "Take them by the arm, and walk them aboard",
+    "chance": 100,
+    "cash": 0,
+    "standing": {
+     "consortium": -1
+    },
+    "morale": -1,
+    "done": "Two of your crew walk in and lift Sayle out of the chair. They fight like three people. Some of the miners see it, and turn round, and look at the wall. Nobody aboard says much at supper. But they're here."
+   }
+  },
+  "says": {
+   "animal": "This is one of the two places with an animal for us, Captain. We only have to ask.",
+   "people": "We could ask people here, Captain. Nobody from this place is in the rack yet.",
+   "compare": "We have all of them, Captain. The laboratory's ready when you are.",
+   "guest": "The inspector's here, Captain. I don't like it, but I'd like leaving them here less.",
+   "wait": "We'll have to leave the inspector alone until tomorrow, Captain.",
+   "near": "We have enough people from round here, Captain. We want some who live a long way off. I'd try %s.",
+   "unfree": "I wouldn't ask anybody here, Captain. They can't very well say no. I'd try %s.",
+   "on": "There's nothing more for Hearth here, Captain. I'd try %s.",
+   "laboratory": "We need a laboratory, Captain, and we haven't got one. The nearest is at %s.",
+   "to_guest": "The inspector's at %s, Captain."
+  }
+ }
 }

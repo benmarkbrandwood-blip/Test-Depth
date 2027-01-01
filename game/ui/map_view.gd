@@ -3,6 +3,7 @@ extends Control
 
 signal picked(port: String)
 
+const Blood = preload("res://core/blood.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
@@ -69,6 +70,11 @@ static func wanted(game) -> Array:
 	for id in game.moons.get("heard", []):     # the Moons, once heard of; the first is not yet named
 		if not Moons.met(game, id):
 			out.append({"port": data.moons.moons[id].place, "text": "the cold place" if id == "hollow" else data.moons.moons[id].name.to_lower(), "colour": MOON})
+	if Blood.sampling(game):
+		for p in Blood.animals_left(game):
+			out.append({"port": p, "text": "animal", "colour": MOON})
+	if Blood.inviting(game):
+		out.append({"port": data.moons.samples.guest.at, "text": "inspector", "colour": MOON})
 	for p in load("res://core/hack.gd").unread(game):
 		out.append({"port": p, "text": "archive", "colour": MOON})
 	if Chord.begun(game) and not Chord.freed(game):

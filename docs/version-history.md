@@ -8,13 +8,14 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ### Next version (not built yet)
 Save format 39: older saves load, and a save from this version should not be opened in an older one. In the source only.
-- The Moons' work is being made their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers). Step 1: for Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden (a Hearth already begun is finished first).
+- The Moons' work is being made their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers). Step 1: for Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden.
+- For Hearth, the Captain asks for samples on six worlds and from two animals, compares them in a laboratory, and gets one person aboard to be freed (G89 step 4, spoilers). A Hearth begun in an older save starts afresh, after Ledger.
 - For Ledger, the ship breaks into two archives, at Brinehall and Buoy, on the same map as the hacking jobs (G89 step 3, spoilers). Ships' logs taken for Ledger in an older save no longer count.
 - Hacking jobs: the ship goes into somebody else's computer, drawn as a map of lit rooms with a watchman going round, and the Captain guides it turn by turn, or lets it try alone. Twelve jobs, four of them lawful tests of a client's own locks, and a page in the guide (G89 step 2).
 - A second test start, "Test Save: after Hollow".
 - With a weak array, the crew tell you to search actively for a drone, and don't say that it has to be a guess.
 - On a silent run, a short scan may hear the hunter coming, and the ship then starts further from it. Now and then the hunter hears the scan instead (G87, `docs/plan-g87-hear-it-coming.md`).
-- Work that a Moon's trial asks for is always on show where it's offered, is marked, and one of the crew names it (G88, `docs/plan-g88-the-right-work.md`, spoilers). In 0.1.9 a bar could be holding it back for a few days.
+- One of the crew says what can be done here for a Moon's trial, or where to go for it (G88, `docs/plan-g88-the-right-work.md`, spoilers; its marks on other people's jobs went when the Moons' work became their own).
 - What was heard from a ship you followed can be reported from the Jobs page as well as the bar, and from the Dock page when a trial is waiting for it; the crew say who to tell and where.
 - On the ship's console, the list of what can be asked is behind a slowly pulsing red light, "Ship Console": hold the cursor over it.
 - On a drone job, whoever is listening says what to do: listen first, then capture. If the Captain drifts away as if from a hunter, they say so.

@@ -56,8 +56,8 @@ static func _ring(game) -> void:
 static func active(game) -> String:
 	if not met(game, "hollow"):
 		return ""
-	for id in [game.moons.get("ahead", "")] + game.data.moons.order:      # "ahead": an older save was already part way through this one
-		if id != "" and not met(game, id):
+	for id in game.data.moons.order:
+		if not met(game, id):
 			return id
 	return ""
 
@@ -69,16 +69,12 @@ static func total(game, id: String) -> int:
 	return n
 
 
-# Warden's proof is the relics in the hold, whenever they were found. Hearth's last piece is somebody alive in the brig: hand them
-# over for the money, and there is somebody else to find.
+# Warden's proof is the relics in the hold, whenever they were found.
 static func proof(game, id: String) -> int:
 	var all := total(game, id)
 	if game.data.moons.trials[id].stages[-1].get("holds", false):
 		return mini(relics_held(game), all)
-	var n: int = mini(game.moons.get("proof", {}).get(id, 0), all)
-	if game.data.moons.trials[id].get("needs_prisoner", false) and n >= all - 1:      # whoever is in the brig will do, whenever they were taken
-		return all if _someone(game) else all - 1
-	return n
+	return mini(game.moons.get("proof", {}).get(id, 0), all)
 
 
 static func relics_held(game) -> int:
@@ -88,15 +84,9 @@ static func relics_held(game) -> int:
 	return n
 
 
-# Is there somebody living under guard? (A contract killing also leaves a claim in `prisoner`, but nobody in the brig.)
-static func _someone(game) -> bool:
-	var Bounty = load("res://core/bounty.gd")
-	return not game.prisoner.is_empty() and Bounty.kind(Bounty.entry(game, game.prisoner.id)) != "mark"
-
-
-# The one in the brig whom Hearth can help, by name, or "" (the ship hears the parasite in them: moons.json "sign").
+# The one who was talked aboard for Hearth to free, by name, or "" (the ship hears the parasite in them: moons.json "sign").
 static func carrier(game) -> String:
-	return load("res://core/bounty.gd").entry(game, game.prisoner.id).name if active(game) == "hearth" and _someone(game) else ""
+	return game.data.moons.samples.guest.name if game.moons.has("guest") else ""
 
 
 # Brandt is told about Hollow by message drone, once, when the Captain likes; it is then that the pickets are explained (comms.json "report").
@@ -144,51 +134,10 @@ static func _give_relics(game, n: int) -> void:
 			game.finds.erase(id)
 
 
-# The kinds of work that count now, for the trial in hand: [] when there is none, or it is complete.
+# The kind of evidence that counts now, for the trial in hand: [] when there is none, or it is complete.
 static func wants(game) -> Array:
 	var id := active(game)
-	if id == "" or complete(game, id):
-		return []
-	var now := current(game, id)
-	return [now.kind] + now.get("also", []).filter(func(w): return w.kind == "deck_end").map(func(w): return w.where.type)
-
-
-static func helps(job: Dictionary, kinds: Array) -> bool:
-	return job.get("type", "") in kinds or job.get("intercept", false) and "captured" in kinds or job.has("boarding") and "boarded" in kinds
-
-
-# Is this job the kind of work the trial asks for? Such work is always on show, and marked (docs/plan-g88-the-right-work.md).
-static func wants_job(game, id: String) -> bool:
-	return helps(game.data.jobs[id], wants(game))
-
-
-# What is in hand already that counts for the trial: a job, a ship to follow or a warrant, by id.
-static func work_in_hand(game) -> Array:
-	var kinds := wants(game)
-	var out: Array = load("res://core/jobs.gd").held(game).filter(func(j): return wants_job(game, j.id)).map(func(j): return j.id)
-	if "trace_paid" in kinds and not game.trace.is_empty():
-		out.append(game.trace.id)
-	if "prisoner_taken" in kinds and not game.warrant.is_empty():
-		out.append(game.warrant.id)
-	return out
-
-
-# Where the work that counts for this stage is offered, so that the Captain can be told: places with such a job, or somebody who
-# wants a ship followed. The bars' warrants and the relic sites come and go, and are heard of in the bars.
-static func work_at(game) -> Array:
-	var kinds := wants(game)
-	var out: Array = []
-	if "trace_paid" in kinds:
-		out.append_array(game.data.tracking.traces.map(func(t): return t.from))
-	for j in game.data.jobs.values():
-		if helps(j, kinds):
-			out.append(j.from_port)
-	out.append_array(load("res://core/hack.gd").unread(game))
-	var once: Array = []
-	for p in out:
-		if not p in once:
-			once.append(p)
-	return once
+	return [] if id == "" or complete(game, id) else [current(game, id).kind]
 
 
 # Which stage the proof so far has reached, and how far into it.
@@ -231,7 +180,7 @@ static func note(game) -> void:
 	if id == "":
 		return
 	for e in game.events.duplicate():
-		if current(game, id).get("holds", false) or complete(game, id) and carrier(game) != "":          # what is in the hold, or who is in the brig, is the proof: only say so
+		if current(game, id).get("holds", false):          # what is in the hold is the proof: only say so
 			if _way(game, current(game, id), e) and not e.get("lost", false):
 				game.moons["day"] = game.day()
 				game.events.append({"kind": "moon_proof", "moon": id, "n": progress(game, id), "need": current(game, id).need, "what": current(game, id).what, "done": 1 if complete(game, id) else 0})
@@ -276,16 +225,14 @@ static func ready_here(game) -> String:
 	var id := active(game)
 	if id == "" or not _docked(game) or game.data.moons.moons[id].place != game.port or not complete(game, id):
 		return ""
-	return id if not game.data.moons.trials[id].get("needs_prisoner", false) or not game.prisoner.is_empty() else ""
+	return id
 
 
 static func hand_in(game, id: Variant) -> String:
 	if not id is String or ready_here(game) != id:
 		return "nothing can be handed over here"
 	var t: Dictionary = game.data.moons.trials[id]
-	if t.get("needs_prisoner", false):
-		load("res://core/bounty.gd")._close(game, game.prisoner.id)      # the same person isn't wanted again next week
-		game.prisoner = {}
+	game.moons.erase("guest")
 	if t.stages[-1].get("holds", false):
 		_give_relics(game, total(game, id))
 	game.moons.met.append(id)

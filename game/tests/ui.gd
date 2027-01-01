@@ -567,15 +567,18 @@ func brief() -> void:
 	ui.refresh()
 	scan(ui)
 	for id in ui.data.moons.order:                 # the way out to each of the four, read through without handing anything over
-		var held := {"met": ui.game.moons.met.duplicate(), "proof": ui.game.moons.proof.duplicate(), "prisoner": ui.game.prisoner.duplicate(), "finds": ui.game.finds.duplicate(true), "port": ui.game.port}
+		var held := {"met": ui.game.moons.met.duplicate(), "proof": ui.game.moons.proof.duplicate(), "finds": ui.game.finds.duplicate(true), "port": ui.game.port}
 		ui.game.moons["met"] = ["hollow"] + ui.data.moons.order.slice(0, ui.data.moons.order.find(id))
 		ui.game.moons["proof"] = {id: 9}
-		ui.game.prisoner = {"id": "pettifer", "day": ui.game.day()}
+		ui.game.moons.erase("guest")
+		if id == "hearth":
+			ui.game.moons["guest"] = 1
+			ui.game.moons.proof["hearth"] = 10
 		ui.game.finds = {ui.data.expeditions.kinds.relic.items[0].id: {"raw": 2, "tested": 0}}
 		ui.game.port = ui.data.moons.moons[id].place
 		ui.refresh()
 		scan(ui)
-		check(_on_screen(ui, "Lazlo Pettifer, and somebody else") == (id == "hearth"), "the ship hears the one in the brig when Hearth is next: " + id)
+		check(_on_screen(ui, "Edda Sayle, and somebody else") == (id == "hearth"), "the ship hears the one in the cabin when Hearth is next: " + id)
 		var out_to: Button = ui.find_child("MoonVisit", true, false)
 		check(out_to != null, "a way out to " + id)
 		if out_to != null:
@@ -592,7 +595,7 @@ func brief() -> void:
 			check(ui.find_child("MoonPage", true, false) == null and ui.find_child("MoonVisit", true, false) != null, "and the Captain can go back to the ship, and out again")
 		ui.game.moons["met"] = held.met
 		ui.game.moons["proof"] = held.proof
-		ui.game.prisoner = held.prisoner
+		ui.game.moons.erase("guest")
 		ui.game.finds = held.finds
 		ui.game.port = held.port
 	ui.refresh()
@@ -1825,6 +1828,27 @@ func pace_screens() -> void:
 	ui.card = false
 	ui.look_at("tab", "Map")
 	scan(ui)
+	# Hearth: each step is first on the Dock page, and the laboratory's answer and the inspector are told on cards
+	ui.game.moons = {"day": 1, "heard": ["hollow"], "met": ["hollow", "mirror", "ledger"], "talk": {}, "back": 0, "told": 1}
+	for step in [["quad", {"type": "sample", "of": "people"}, {}], ["quad", {"type": "sample", "of": "animal"}, {}],
+			["quad", {"type": "compare"}, {"people": ["haven", "rafe", "anvil", "tally", "citadel", "oxide"], "animals": ["greenreach", "quad"], "proof": {"hearth": 8}}],
+			["umbra", {"type": "invite", "way": "force"}, {"proof": {"hearth": 9}}]]:
+		ui.game.moons.merge(step[2], true)
+		ui.game.port = step[0]
+		ui.game.voyage = {}
+		ui.game.visit = ui.game.new_visit()
+		ui.look_at("tab", "Map")
+		scan(ui)
+		ui.look_at("tab", "Dock")
+		check(ui.find_child("HearthHere", true, false) != null, "Hearth's work is on the Dock page")
+		scan(ui)
+		var press: Button = find_chip(step[1])
+		check(press != null, "with a button: %s" % [step[1]])
+		if press != null:
+			press.pressed.emit()
+			check(ui.card == (step[1].type != "sample"), "told: %s" % [step[1]])
+			scan(ui)
+		ui.card = false
 	ui.game.moons = was_moons
 	# a break-in, from the dock
 	var Hack = load("res://core/hack.gd")

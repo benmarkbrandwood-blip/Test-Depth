@@ -8,6 +8,7 @@ extends "res://tests/bot.gd"
 
 const Moon = preload("res://core/moons.gd")
 const Chord = preload("res://core/chord.gd")
+const Blood = preload("res://core/blood.gd")
 const Dives = preload("res://core/dive.gd")
 
 var talks := false
@@ -181,8 +182,6 @@ func _work(game) -> String:
 	var id := Moon.active(game)
 	if id != "" and not Moon.complete(game, id):
 		match Moon.current(game, id).kind:
-			"trace_paid": return "tracker"
-			"prisoner_taken": return "bounty"
 			"took": return "relic"
 	return trades[turn % trades.size()] if not game.chapter.is_empty() else "jobber"
 
@@ -290,8 +289,6 @@ func _buy(game, legal: Array, want: Dictionary, cost: int) -> Dictionary:
 
 func _trial(game, legal: Array, id: String) -> Dictionary:
 	if Moon.complete(game, id):
-		if data.moons.trials[id].get("needs_prisoner", false) and game.prisoner.is_empty():
-			return {}
 		return _to(game, legal, data.moons.moons[id].place)
 	var now: Dictionary = Moon.current(game, id)
 	if now.kind == "orders_caught":              # the drones come to the ship, on any trip: set off for Mirror
@@ -302,8 +299,14 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 		var left: Array = Hack.unread(game).filter(func(p): return p != game.port)
 		left.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
 		return _to(game, legal, left[0]) if not left.is_empty() else (_out(game, legal))
-	if now.kind == "prisoner_taken" and not "brig" in game.pods:
-		return _buy(game, legal, {"type": "fit", "pod": "brig"}, data.pods.brig.cost)
+	if id == "hearth":
+		for kind in ["sample", "compare", "invite"]:
+			if has(legal, kind):
+				return first_of(legal, kind)
+		var at: Array = Blood.places(game) if now.kind == "sampled" else ([data.moons.samples.guest.at] if now.kind == "guest_aboard" else data.ports.keys().filter(func(p): return data.ports[p].kind in data.moons.samples.laboratories))
+		at = at.filter(func(p): return p != game.port and route_days(game, p) > 0)
+		at.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
+		return _to(game, legal, at[0]) if not at.is_empty() else {}
 	if now.kind == "took":       # where to dig is learned in bars
 		if has(legal, "survey"):
 			return first_of(legal, "survey")
@@ -317,22 +320,7 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 		sites = sites.filter(func(p): return route_days(game, p) > 0)
 		sites.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
 		return _to(game, legal, sites[0]) if not sites.is_empty() else {}
-	if now.kind in ["captured", "boarded"]:       # the jobs that bring it: a drone's report or a cipher; a ship boarded or a cipher
-		for a in legal:
-			if a.type == "accept" and _proves(now.kind, data.jobs[a.job]):
-				return a
-		var places: Array = []
-		for j in data.jobs.values():
-			if _proves(now.kind, j) and j.from_port != game.port and not j.from_port in places:
-				places.append(j.from_port)
-		var near: Array = places.filter(func(q): return route_days(game, q) > 0)
-		near.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
-		return _to(game, legal, near[game.day() / 12 % mini(3, near.size())]) if not near.is_empty() else {}
 	return {}
-
-
-func _proves(kind: String, job: Dictionary) -> bool:
-	return job.get("deck", {}).get("type", "") == "decrypt" or (job.get("intercept", false) if kind == "captured" else job.has("boarding"))
 
 
 # Out of a place where the ship has been seen, so as to come back in the dark.

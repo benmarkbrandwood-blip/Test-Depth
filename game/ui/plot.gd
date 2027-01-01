@@ -19,6 +19,7 @@ const Routes = preload("res://core/routes.gd")
 const Places = preload("res://core/places.gd")
 const World = preload("res://core/world.gd")
 const Hack = preload("res://core/hack.gd")
+const Blood = preload("res://core/blood.gd")
 const Bar = preload("res://core/bar.gd")
 const Expedition = preload("res://core/expedition.gd")
 
@@ -42,7 +43,7 @@ static func plot_items(game, data) -> Array:
 			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
 		else:
 			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": Hack.unread(game)[0] if not Hack.unread(game).is_empty() else "", "moon": 1})
+			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": next_work(game).get("port", "") if next_work(game).get("port", "") != game.port else "", "moon": 1})
 	if Moons.met(game, "hollow") and not game.moons.has("told") and not Chord.freed(game):
 		items.append({"title": "A report for Brandt", "text": "Brandt doesn't know yet what you found at Scree. You can send a few lines by message drone, from the Dock page, wherever you're docked.", "port": ""})
 	if Moons.to_tell(game) != "":
@@ -53,34 +54,14 @@ static func plot_items(game, data) -> Array:
 	return items
 
 
-# One of the crew says which work here, or in hand, would do for the Moon's trial, by name, or else where to go for some.
+# One of the crew says what can be done here for the Moon's trial, or else where to go for it.
 static func work_here(game, data) -> String:
-	var kinds: Array = Moons.wants(game)
-	if kinds.is_empty():
+	if Moons.wants(game).is_empty():
 		return ""
 	var moon: String = data.moons.moons[Moons.active(game)].name
 	var who: String = Jobs.navigator(game)
 	var said := ""
-	var hand: Array = Jobs.held(game).filter(func(j): return Moons.wants_job(game, j.id))
-	var offers: Array = Jobs.candidates(game).filter(func(o): return Moons.wants_job(game, o.id)) if game.voyage.is_empty() and game.at == "" else []
-	if "trace_paid" in kinds and not game.trace.is_empty() and game.trace.heard == 1:
-		var t: Dictionary = Tracking.entry(game, game.trace.id)
-		said = "We've got what %s asked for, Captain: we know where the %s goes, and what it says. It only counts once we've reported it. %s Or we can send it to Command, from any dock." % [moon, t.ship, "Your client's in the bar here." if t.from == game.port else "Your client's in the bar at %s." % Words.port(data, t.from)]
-	elif "trace_paid" in kinds and not game.trace.is_empty():
-		said = "Following the %s will do for %s, Captain. It'll count once we've reported what we heard." % [Tracking.entry(game, game.trace.id).ship, moon]
-	elif not hand.is_empty():
-		said = "The job we've got in hand will do for %s, Captain: %s." % [moon, Words.job_name(game, hand[0].id)]
-	elif "trace_paid" in kinds and not Tracking.offered(game).is_empty():
-		said = "Somebody in the bar here wants a ship followed, Captain: the %s. That's just what %s asked for. It's in the bar, not with the other jobs." % [Tracking.offered(game).ship, moon]
-	elif "prisoner_taken" in kinds and not game.warrant.is_empty() and Bounty.kind(Bounty.entry(game, game.warrant.id)) == "":
-		said = "We're after %s already, Captain. Take them alive and keep them aboard, and that's what %s asked for." % [Bounty.entry(game, game.warrant.id).name, moon]
-	elif "prisoner_taken" in kinds and not Bounty.offered(game).is_empty():
-		said = "There's a warrant in the bar here, Captain, for %s. Bring them back alive, and that's what %s asked for." % [Bounty.offered(game).name, moon]
-	elif not offers.is_empty():
-		var job: String = Words.job_name(game, offers[0].id)
-		var to: String = Words.port(data, offers[0].to_port)
-		said = "There's a job here that would do for %s, Captain: %s%s." % [moon, job, "" if job.contains(to) else ", to " + to]
-	elif "took" in kinds and _docked(game) and Expedition.kind_of(game) == "relic" and Expedition.why_not_survey(game) == "":
+	if "took" in Moons.wants(game) and _docked(game) and Expedition.kind_of(game) == "relic" and Expedition.why_not_survey(game) == "":
 		said = "There may be a relic here, Captain, and %s wants one. We could send a landing party." % moon
 	else:
 		said = _go_on(game, data, moon)
@@ -101,6 +82,28 @@ static func _archives(game, data) -> String:
 	return "The next archive is at %s, in %s, Captain. We could go in there in %s." % [Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)]
 
 
+# What can be done for Hearth here, or the nearest place where something can.
+static func _hearth(game, data) -> String:
+	if not _docked(game):
+		return ""
+	var words: Dictionary = data.moons.samples.says
+	if Blood.can_sample(game, "animal"):
+		return words.animal
+	if Blood.can_sample(game, "people"):
+		return words.people
+	if Blood.can_compare(game):
+		return words.compare
+	var next := next_work(game)
+	if next.is_empty():
+		return ""
+	if next.port == game.port:
+		return words.guest if next.days == 0 else words.wait
+	var way: String = "%s, in %s, and that's %s away" % [Words.port(data, next.port), data.systems[data.system_of(next.port)].name, Words.days(next.days)]
+	if Blood.sampling(game):
+		return (words.near if Blood.why_not_people(game, game.port) == "near" else words.unfree if Blood.why_not_people(game, game.port) == "unfree" else words.on) % way
+	return (words.laboratory if Blood.comparing(game) else words.to_guest) % way
+
+
 static func _docked(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
 
@@ -115,6 +118,8 @@ static func _go_on(game, data, moon: String) -> String:
 		return "We don't need to look for a job, Captain. The drones will come to us, between one world and the next. %s" % ("Any trip will do." if game.port == to else "I'd set off for %s, and keep listening on the way." % Words.port(data, to))
 	if "archive_read" in Moons.wants(game):
 		return _archives(game, data)
+	if Moons.active(game) == "hearth":
+		return _hearth(game, data)
 	var next := next_work(game)
 	if next.is_empty():
 		return "Nobody's told us yet where relics have been found, Captain, and %s wants them. Somebody in a bar may know." % moon if "took" in Moons.wants(game) and _docked(game) else ""
@@ -128,7 +133,7 @@ static func _go_on(game, data, moon: String) -> String:
 
 # The same, in a few words, for the ship to say on any page.
 static func next_short(game, data) -> String:
-	if Moons.wants(game).is_empty() or not Moons.work_in_hand(game).is_empty():
+	if Moons.wants(game).is_empty():
 		return ""
 	var next := next_work(game)
 	if next.is_empty() or next.days == 0:
@@ -160,19 +165,16 @@ static func work_from(game) -> Dictionary:
 	var out := {}
 	var add := func(place: String, day: int) -> void:
 		out[place] = mini(out.get(place, 1 << 30), maxi(day, game.day()))
-	for j in data.jobs.values():
-		if Moons.helps(j, kinds) and not Jobs._closed(game, j.from_port) and not Jobs._closed(game, j.to_port) and not Faults.blocks_job(game, j) \
-				and (not j.get("bar", false) or j.id in game.heard) and (not j.get("intercept", false) or Jobs.knows_drones(game)) and World.picketed(game, j.from_port, j.to_port) == j.get("blockade", false):
-			add.call(j.from_port, game.taken.get(j.id, -1000) + data.rules.job_renew_days)
 	for p in Hack.unread(game):
 		add.call(p, Hack.shut_until(game, p))
-	if "trace_paid" in kinds:
-		for t in data.tracking.traces:
-			add.call(t.from, game.served.get(t.id, -1000) + data.tracking.again)
-	if "prisoner_taken" in kinds:
-		for w in data.bounty.warrants:
-			if Bounty.kind(w) == "" and Bounty.can_hold(game, w):
-				add.call(w.from, game.served.get(w.id, -1000) + w.again)
+	for p in Blood.places(game):
+		add.call(p, 0)
+	if Blood.comparing(game):
+		for p in data.ports:
+			if Blood.Pods.ready(game, "lab") or data.ports[p].kind in data.moons.samples.laboratories:
+				add.call(p, 0)
+	if Blood.inviting(game):
+		add.call(data.moons.samples.guest.at, Blood.waits_until(game))
 	if "took" in kinds:
 		for place in data.expeditions.kinds.relic.places:
 			if Expedition.heard_of(game, place):
@@ -180,16 +182,14 @@ static func work_from(game) -> Dictionary:
 	return out
 
 
-# The nearest places that offer the kind of work a Moon is asking for, or "".
+# The places that are still to be gone to for the trial in hand, by name, or "": relic sites are only heard of in bars.
 static func work_places(game, data) -> String:
-	var far := {}
-	for p in Moons.work_at(game):
-		var path: Array = [] if p == game.port else Routes.plan(game, p)
-		if p == game.port or not path.is_empty():
-			far[p] = 0 if p == game.port else Routes.summary(game, path).days
-	var near: Array = far.keys()
-	near.sort_custom(func(a, b): return far[a] < far[b] or far[a] == far[b] and a < b)
-	return "" if near.is_empty() else ("Still to be read: %s." if "archive_read" in Moons.wants(game) else "The nearest places where work like that comes up: %s.") % Places.listed(near.slice(0, 4).map(func(p): return "%s in %s" % [Words.port(data, p), data.systems[data.system_of(p)].name]))
+	var at: Array = Hack.unread(game)
+	if Blood.sampling(game):
+		at = Blood.animals_left(game)
+	elif Blood.inviting(game):
+		at = [data.moons.samples.guest.at]
+	return "" if at.is_empty() else "Still to go to: %s." % Places.listed(at.map(func(p): return "%s in %s" % [Words.port(data, p), data.systems[data.system_of(p)].name]))
 
 
 # Chapter 4 in order: what is done, what is still to do, and where.

@@ -7,6 +7,7 @@ const Jobs = preload("jobs.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
 const Hack = preload("hack.gd")
+const Blood = preload("blood.gd")
 const Market = preload("market.gd")
 const Chances = preload("chances.gd")
 const Diary = preload("diary.gd")
@@ -472,6 +473,7 @@ func _moves() -> Array:
 		out.append({"type": "tell_moon", "moon": Moons.to_tell(self)})
 	if Hack.can_break_in(self):
 		out.append({"type": "break_in"})
+	out.append_array(Blood.moves(self))
 	if Moons.ready_here(self) != "":
 		out.append({"type": "moon_hand", "moon": Moons.ready_here(self)})
 	if Moons.talking(self) and Moons.docked_at(self):
@@ -650,6 +652,12 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.go_under(self)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
+		"sample":
+			why = Blood.sample(self, action.get("of"))
+		"compare":
+			why = Blood.compare(self)
+		"invite":
+			why = Blood.invite(self, action.get("way"))
 		"break_in":
 			why = Hack.break_in(self)
 		"hack":
