@@ -2,7 +2,7 @@
 
 **Librarian type:** plan
 **CONTAINS SPOILERS** for chapters 4 to 6. Don't show it to playtest players.
-**Status:** second draft, 2027-01-01, after the operator's answers to the first. Nothing is built. Once agreed, it replaces the trials in `design-draft-endgame.md` §4, the evidence rules of `plan-g88-the-right-work.md`, and point C of `plan-g86-five-meetings.md`.
+**Status:** agreed by the operator, 2027-01-01, and being built in the order at the end. It replaces the trials in `design-draft-endgame.md` §4, the evidence rules of `plan-g88-the-right-work.md`, and point C of `plan-g86-five-meetings.md`.
 
 ## What the operator decided (2027-01-01)
 
@@ -12,6 +12,9 @@
 - **The Demons have controlled people for all time. They made us.** They farm our suffering as we farm sheep. That's who gains.
 - **The virus doesn't help the parasites.** It keeps people from waking up to what's going on, by stopping human DNA from changing its frequency.
 - DNA is gathered from peoples who live far apart, and compared with animals, in the ship's laboratory. That's Hearth's part.
+- **Human kindness is what they were trying to breed out of us,** and they never managed it.
+- Comparing samples from different human groups proves that **we're all in this together**.
+- Hacking jobs belong in the game in general: company and government espionage, and **testing a company's own security** for it.
 - **The ship does the hacking.** Espionage and company hacking jobs are seeded earlier in the game, and there's a hacking game to play, which comes to its height with Warden.
 - **Mirror builds the ship a faster drive**, with nanobots, because there's no time to lose. Trips take half as long.
 - The work sends the Captain to as many worlds as possible. A new set of pictures is wanted, and pictures and clips of the pods among the ship's rooms.
@@ -45,7 +48,7 @@ The eleven missing days stay as they are: they're the days on which people nearl
 ### 3. Hearth: what was done to us
 - **People.** The surgeon asks for volunteers wherever the ship docks: six worlds, in at least four systems, from peoples who haven't lived near each other for centuries. It takes one watch.
 - **Animals.** A wild one and a farmed one, from **Greenreach** and **Quad**.
-- **The laboratory puts them side by side.** The wild animal's DNA moves about: it rings, and the note changes. The sheep's is calmer, because we bred it to be calm. The human one doesn't move at all. It's being held. The surgeon has seen something like it before, and says so: "We did this to the sheep."
+- **The laboratory puts them side by side.** The wild animal's DNA moves about: it rings, and the note changes. The sheep's is calmer, because we bred it to be calm. The human one doesn't move at all. It's being held, and it's the part of us that answers to other people that they were trying to shut. The surgeon has seen something like it before, and says so: "We did this to the sheep."
 - **The oldest bones there are**, in the store at **Quad**, have it too. There's no "before". Whoever did it was there at the start.
 - **One person to free**, as now, so that Hearth's kiln scene stays. It's an inspector at **Umbra** who keeps signing the miners' air ration down, and can't say why. They can be talked aboard in a clear moment, lured, or taken by force.
 
@@ -59,7 +62,7 @@ Warden reads it and understands its own law. The five forbade thinking machines 
 This also takes the relics out of Warden's part, and with them a contradiction that's in the game now: the ship says that relics are pieces of the Moons' old work, and Warden says that the Moons never made them.
 
 ### What the Captain is left with
-It could be very bleak, and it mustn't be. They made us, and they made us easy to hurt. **They didn't make us kind.** Nothing in the notebook can account for it: the people who share their rations in a bad year, the ones who go back for somebody. It's written down in there over and over as a fault in the stock. The ship finds that page, and reads it out.
+It could be very bleak, and it mustn't be. They made us, and they made us easy to hurt. **They didn't make us kind.** Nothing in the notebook can account for it: the people who share their rations in a bad year, the ones who go back for somebody. Breeding it out is what the tampering was for, and it's written down over and over as the one thing that never took. The ship finds that page, and reads it out.
 
 ## The hacking game
 
@@ -77,9 +80,10 @@ It feels like silent running, but indoors. Nobody else's lights and sounds are n
 **Small:** 6 rooms. **Ordinary:** 9. **Warden's:** three maps of 8, with a place to stop and save between them.
 
 ### Seeding it earlier
-About ten ordinary jobs, offered on the boards and in bars from chapter 2 on, paid, and against the law:
+About ten ordinary jobs, offered on the boards and in bars from chapter 2 on, paid, and mostly against the law:
 - **Company work:** a rival's prices, a shipyard's drawings, who's really behind a takeover, a debt that somebody would like to lose.
 - **Espionage:** a ministry's guest list, a fleet's fuel orders, a list of informers that someone wants burned.
+- **Testing security:** a company hires the ship to try its own locks, and wants a list of what didn't hold. This is lawful, and a good place to learn.
 - **Kinder ones:** a miners' safety report that's been hidden, a family's file.
 
 Until the ship wakes, whoever's in Signals does it with the ship's computer. After that, the ship does it itself, and has opinions.
@@ -136,8 +140,6 @@ Each step is tested and can be played before the next.
 6. Pictures and clips, pods as rooms, diary, guide and the ship's answers.
 7. The bots play it on each setting: under 80 days from Scree to all five Moons, and no more dangerous than now. Ordinary deliveries are checked too, because a ship that's twice as fast earns more in a day.
 
-## Still to settle
+## Settled (2027-01-01)
 
-1. **The order:** Mirror, Ledger, Hearth, Warden. Now it's Mirror, Hearth, Ledger, Warden.
-2. **The person to free at Umbra:** keep one, for the sake of Hearth's kiln scene (recommended), or leave it out?
-3. **The page about kindness:** is that the right note to end on?
+The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kiln. The page about kindness is the note it ends on.
