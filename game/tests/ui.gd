@@ -1804,6 +1804,28 @@ func pace_screens() -> void:
 	check(ui.game != null and not ui.game.career.is_empty() and ui.game.dossier.has("closed") and not ui.game.waking.is_empty(), "it starts a game with the spy and career done, the ship awake")
 	check(ui.card and ui.card_kind == "awakening", "at the moment the ship wakes")
 	ui.card = false
+	# Ledger's archive: offered on the Dock, done on the same map, and told on a card
+	var was_moons: Dictionary = ui.game.moons.duplicate(true)
+	ui.game.moons = {"day": 1, "heard": ["hollow", "mirror", "ledger"], "met": ["hollow", "mirror"], "talk": {}, "back": 0, "told": 1}
+	ui.game.port = "brinehall"
+	ui.game.voyage = {}
+	ui.game.job = {}
+	ui.game.visit = ui.game.new_visit()
+	ui.card = false
+	ui.look_at("tab", "Dock")
+	check(ui.find_child("ArchiveHere", true, false) != null, "the archive is on the Dock page")
+	scan(ui)
+	ui.act({"type": "break_in"})
+	check(ui.find_child("HackMap", true, false) != null, "and the map opens")
+	scan(ui)
+	for m in load("res://core/hack.gd").way(load("res://core/hack.gd").plan(ui.game), ui.game.deciding):
+		ui.act(m)
+	check(ui.card and ui.card_kind == "news" and ui.news_picture == "events/trial-ledger", "the calendar is told on a card")
+	scan(ui)
+	ui.card = false
+	ui.look_at("tab", "Map")
+	scan(ui)
+	ui.game.moons = was_moons
 	# a break-in, from the dock
 	var Hack = load("res://core/hack.gd")
 	for id in ["j262", "j265"]:

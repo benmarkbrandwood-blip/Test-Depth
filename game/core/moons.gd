@@ -183,6 +183,7 @@ static func work_at(game) -> Array:
 	for j in game.data.jobs.values():
 		if helps(j, kinds):
 			out.append(j.from_port)
+	out.append_array(load("res://core/hack.gd").unread(game))
 	var once: Array = []
 	for p in out:
 		if not p in once:

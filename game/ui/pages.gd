@@ -1046,6 +1046,10 @@ static func _port(ui, page: Node) -> void:
 		return
 	if _busy(ui, page):
 		return
+	if Hack.can_break_in(game):
+		_text(page, "An archive for Ledger", true)
+		_text(page, game.data.moons.archives[game.port].situation).name = "ArchiveHere"
+		_chip(ui, _row(page), Words.action(game, {"type": "break_in"}), {"type": "break_in"})
 	_waking(ui, page)
 	_passenger(ui, page)
 	_courier(ui, page)

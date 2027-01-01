@@ -684,6 +684,17 @@
    "Complaints",
    "Manager",
    "Safe"
+  ],
+  "archive": [
+   "The way in",
+   "Reading room",
+   "Postmarks",
+   "Births",
+   "Weather",
+   "Bookbinding",
+   "Old wars",
+   "Seals",
+   "Locked shelf"
   ]
  },
  "texts": {
@@ -712,6 +723,13 @@
   "lost_caught": "The watchman's found the ship. It gets out just in time, with nothing to show for it.",
   "lost_left": "The ship comes away with nothing, and the client won't pay.",
   "lost_alone": "The ship tries it alone, and the watchman finds it. It gets out with nothing.",
-  "lawful": "The people who hired you are very pleased about that, and don't see why they should pay for it."
- }
+  "lawful": "The people who hired you are very pleased about that, and don't see why they should pay for it.",
+  "break_in": "Send the ship in",
+  "archive_extra": "There's something else in \"%s\" that a dealer would give you %d cr for.",
+  "archive_more": "The ship sells the other thing to a dealer for %d cr, and feels a little bad about it.",
+  "archive_left": "The ship comes away with nothing.",
+  "archive_again": "They'll be watching for it now. You can try again in %d days, and the locks will have been changed."
+ },
+ "archive_extra": 400,
+ "archive_shut": 3
 }

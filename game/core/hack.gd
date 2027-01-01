@@ -9,6 +9,7 @@ const Jobs = preload("jobs.gd")
 const Money = preload("money.gd")
 const Rng = preload("rng.gd")
 const Losses = preload("losses.gd")
+const Moons = preload("moons.gd")
 
 
 static func cfg(game) -> Dictionary:
@@ -20,7 +21,9 @@ static func active(game) -> bool:
 
 
 static func entry(game) -> Dictionary:
-	return game.data.jobs[game.job.id].hack if active(game) and game.job.has("id") else {}
+	if not active(game):
+		return {}
+	return game.data.moons.archives[game.port] if game.deciding.has("moon") else game.data.jobs[game.job.id].hack
 
 
 # What is where: the shape of the map, and which room holds what. {rooms, lines, round, way_in, record, word, more}
@@ -101,9 +104,54 @@ static func pick(game, size: String, key: String) -> Dictionary:
 
 
 static func begin(game, job: Dictionary, late: int) -> void:
-	game.deciding = {"late": late, "at": 0, "turn": 0, "known": 0, "held": 0, "word": 0, "got": 0, "more": 0, "trails": cfg(game).trails}
-	game.deciding.merge(pick(game, job.hack.size, job.id))
+	_lay(game, job.hack.size, job.id, late)
 	game.events.append({"kind": "decision", "job": job.id})
+
+
+static func _lay(game, size: String, key: String, late: int) -> void:
+	game.deciding = {"late": late, "at": 0, "turn": 0, "known": 0, "held": 0, "word": 0, "got": 0, "more": 0, "trails": cfg(game).trails}
+	game.deciding.merge(pick(game, size, key))
+
+
+# ---- The archives that a Moon wants read (moons.json "archives"): nobody's job, and nobody pays ----
+
+# The places still to be read, for the trial in hand.
+static func unread(game) -> Array:
+	return game.data.moons.archives.keys().filter(func(p): return not p in game.moons.get("read", [])) if "archive_read" in Moons.wants(game) else []
+
+
+# After a break-in that went wrong, the day on which it can be tried again there, or 0.
+static func shut_until(game, port: String) -> int:
+	var day: int = game.moons.get("shut", {}).get(port, 0)
+	return day if day > game.day() else 0
+
+
+static func can_break_in(game) -> bool:
+	return game.port in unread(game) and shut_until(game, game.port) == 0 and Moons._docked(game) and game.deciding.is_empty() and game.expedition.is_empty()
+
+
+static func break_in(game) -> String:
+	if not can_break_in(game):
+		return "there's nothing to break into here"
+	_lay(game, game.data.moons.archives[game.port].size, "archive:" + game.port, 0)
+	game.deciding["moon"] = 1
+	game.events.append({"kind": "archive_open"})
+	return ""
+
+
+static func _archive_end(game, won: bool, how: String) -> void:
+	var more: bool = won and game.deciding.more == 1
+	game.deciding = {}
+	if won:
+		game.moons["read"] = game.moons.get("read", []) + [game.port]
+		if more:
+			game.cash += cfg(game).archive_extra
+		game.events.append({"kind": "archive_read", "n": mini(Moons.progress(game, Moons.active(game)), 1), "more": more})
+	else:
+		var shut: Dictionary = game.moons.get("shut", {})
+		shut[game.port] = game.day() + cfg(game).archive_shut
+		game.moons["shut"] = shut
+		game.events.append({"kind": "archive_lost", "how": how, "days": cfg(game).archive_shut})
 
 
 static func moves(game) -> Array:
@@ -192,6 +240,9 @@ static func heard(game) -> Array:
 
 
 static func _end(game, won: bool, how: String) -> void:
+	if game.deciding.has("moon"):
+		_archive_end(game, won, how)
+		return
 	var job: Dictionary = game.data.jobs[game.job.id]
 	var late: int = game.deciding.late
 	var more: bool = won and game.deciding.more == 1

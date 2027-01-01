@@ -31,7 +31,8 @@
   "chord_failed": "They found us. Now they know where we were.",
   "orders_caught": "I have another of their orders. I've put it next to the others.",
   "moon_told": "Brandt has our report. I kept a copy.",
-  "hollow_told": "Brandt knows about Hollow now. I was mentioned. I read it twice."
+  "hollow_told": "Brandt knows about Hollow now. I was mentioned. I read it twice.",
+  "archive_read": "I've been through their shelves. I've kept a copy, and I've put everything back."
  },
  "calls": {
   "after": [
@@ -143,6 +144,15 @@
    "lines": [
     "It takes a whole watch for the answer to come. \"The first two I could have believed by breakfast. I've been looking at the third one ever since. It's our paper, and it's our seal. It isn't a forgery, Captain. Somebody here sent those ships the long way round.\"",
     "\"I can't tell you who, because I don't know. There are a dozen people who could have used that seal, and I'm one of them. From now on your reports will go to a shorter list. I've told the people on it that three enemies are being given their orders by one voice. Nobody argued. Two of them asked me what day it is, by that calendar. I'd like to know that, too.\""
+   ]
+  },
+  "ledger": {
+   "label": "Send Brandt the calendar",
+   "ask": "Brandt hasn't seen the calendar yet.",
+   "said": "You send the whole calendar, with our own wars marked on it. It's a long message, and there isn't much in it that needs explaining. You don't send the file about the stock. You say that there is one, and that you don't understand it yet.",
+   "lines": [
+    "\"I've put your calendar next to our own war plans, Captain,\" says the answer. \"I did it by myself, at night, with the door shut. Our spring offensive's been moved four times, by four different people, who each had a good reason. It's ended up on one of your marked days. I checked that twice, and then I went and stood outside for a bit.\"",
+    "\"I've asked for it to be moved once more. I said it was the weather. If somebody here objects, I'll know that they mind, and that's more than I knew yesterday. Be careful, please. And when you understand that file, I'd like to be told, even if it's bad.\""
    ]
   }
  }

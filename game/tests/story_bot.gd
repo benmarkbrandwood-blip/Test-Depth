@@ -296,6 +296,12 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 	var now: Dictionary = Moon.current(game, id)
 	if now.kind == "orders_caught":              # the drones come to the ship, on any trip: set off for Mirror
 		return _out(game, legal) if game.port == data.moons.moons[id].place else _to(game, legal, data.moons.moons[id].place)
+	if now.kind == "archive_read":
+		if has(legal, "break_in"):
+			return first_of(legal, "break_in")
+		var left: Array = Hack.unread(game).filter(func(p): return p != game.port)
+		left.sort_custom(func(a, b): return route_days(game, a) < route_days(game, b))
+		return _to(game, legal, left[0]) if not left.is_empty() else (_out(game, legal))
 	if now.kind == "prisoner_taken" and not "brig" in game.pods:
 		return _buy(game, legal, {"type": "fit", "pod": "brig"}, data.pods.brig.cost)
 	if now.kind == "took":       # where to dig is learned in bars

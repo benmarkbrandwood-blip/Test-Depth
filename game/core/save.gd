@@ -229,9 +229,12 @@ static func from_text(text: String, data) -> Dictionary:
 		state["moons"] = {}
 	if state.version < 39 and state.get("moons") is Dictionary:
 		_older_moons(state.moons)
+	_ledgers_proof(state.get("moons"))
 	var moons: Variant = state.get("moons")
 	if not (moons is Dictionary and (moons.is_empty() or moons.get("day") is int and moons.get("back") is int and moons.get("heard") is Array and moons.get("met") is Array
 			and (not moons.has("proof") or moons.proof is Dictionary and moons.proof.keys().all(func(k): return data.moons.trials.has(k)) and moons.proof.values().all(func(v): return v is int)) and moons.heard.all(func(m): return data.moons.moons.has(m)) and moons.met.all(func(m): return data.moons.moons.has(m))
+			and (not moons.has("read") or moons.read is Array and moons.read.all(func(p): return data.moons.archives.has(p)))
+			and (not moons.has("shut") or moons.shut is Dictionary and moons.shut.keys().all(func(p): return data.moons.archives.has(p)) and moons.shut.values().all(func(v): return v is int))
 			and (not moons.has("ahead") or moons.ahead is String and data.moons.trials.has(moons.ahead))
 			and ["case", "sent"].all(func(k): return not moons.has(k) or moons[k] is Array and moons[k].all(func(m): return data.moons.trials.has(m)))
 			and (not moons.has("choir") or moons.choir is int) and (not moons.has("recalled") or moons.recalled is int) and (not moons.has("rung") or moons.rung is Array and moons.rung.all(func(p): return p is String and data.ports.has(p))) and (not moons.has("chord") or moons.chord is Dictionary and moons.chord.get("released", []) is Array and moons.chord.get("attention", 0) is int and moons.chord.get("released", []).all(func(p): return data.chord.order.has(p))) and (not moons.has("choir_talk") or moons.choir_talk is int) and (not moons.has("courier") or moons.courier is Dictionary and moons.courier.values().all(func(v): return v is int)) and moons.get("talk") is Dictionary and (moons.talk.is_empty() or moons.talk.get("stage") is int and moons.talk.get("misses") is int and moons.talk.stage >= 0 and moons.talk.stage < data.moons.stages.size()))):
@@ -300,10 +303,10 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: " + bad)
 	if not state.job.is_empty() and not (state.job.has_all(["id", "day", "pay", "scale"]) and data.jobs.has(state.job.id)):
 		return _refuse("the save file is damaged: job")
-	if not state.deciding.is_empty() and not (state.deciding.has("late") and not state.job.is_empty() and (data.jobs[state.job.id].has("decision")
+	if not state.deciding.is_empty() and not (state.deciding.has("late") and (state.deciding.has("moon") and data.moons.archives.has(state.port) and Hack.good(state.deciding, data, data.moons.archives[state.port].size) or not state.job.is_empty() and (data.jobs[state.job.id].has("decision")
 			or data.jobs[state.job.id].has("deck") and state.deciding.has("deck") and state.deciding.get("good", -1) >= 0 and state.deciding.get("bad", -1) >= 0
 			or data.jobs[state.job.id].has("hack") and Hack.good(state.deciding, data, data.jobs[state.job.id].hack.size)
-			or data.jobs[state.job.id].has("boarding") and state.deciding.get("step", -1) >= 0 and state.deciding.step < data.rules.boarding.steps.size())):
+			or data.jobs[state.job.id].has("boarding") and state.deciding.get("step", -1) >= 0 and state.deciding.step < data.rules.boarding.steps.size()))):
 		return _refuse("the save file is damaged: decision")
 	if not state.voyage.is_empty() and not (state.voyage.has_all(["to", "arrive"]) and data.ports.has(state.voyage.to) and state.voyage.arrive > state.watch
 			and (not state.voyage.has("from") or ((data.ports.has(state.voyage.from) or state.voyage.from == "wreck") and state.voyage.has("left")))):
@@ -354,6 +357,13 @@ static func from_text(text: String, data) -> Dictionary:
 
 # Before version 39 Mirror wanted a courier followed and then three drones, and Hearth came before Ledger. The drones still count, one
 # for one, and a Hearth already begun is finished first.
+# Ledger's proof is the archives that were read, and nothing else: ships' logs from before the case was told don't count.
+static func _ledgers_proof(moons: Variant) -> void:
+	if moons is Dictionary and moons.get("proof") is Dictionary and moons.proof.get("ledger") is int and moons.get("met") is Array and not "ledger" in moons.met:
+		var read: Variant = moons.get("read", [])
+		moons.proof["ledger"] = read.size() if read is Array else 0
+
+
 static func _older_moons(moons: Dictionary) -> void:
 	var early: Variant = moons.get("early", {})
 	moons.erase("early")

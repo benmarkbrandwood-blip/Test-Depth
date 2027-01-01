@@ -302,6 +302,8 @@ static func action(game, a: Dictionary) -> String:
 		"bar_round":
 			var bar = load("res://core/bar.gd")
 			return bar.venue_info(game).round % bar.price(game)
+		"break_in":
+			return data.hack.texts.break_in
 		"hack":
 			var h: Dictionary = data.hack.texts
 			if a.do == "go":
@@ -723,6 +725,12 @@ static func _plain(data, e: Dictionary) -> String:
 			if e.has("job") and data.jobs[e.job].has("hack"):
 				return data.hack.texts.begin
 			return "You have a decision to make before the job's done." if not (e.has("job") and data.jobs[e.job].has("deck")) else "It's time to do the work. The cards are face down."
+		"archive_open":
+			return data.hack.texts.begin
+		"archive_read":
+			return data.moons.archives_found[e.n] + (" " + data.hack.texts.archive_more % data.hack.archive_extra if e.more else "")
+		"archive_lost":
+			return data.hack.texts["lost_" + e.how if e.how != "left" else "archive_left"] + " " + data.hack.texts.archive_again % e.days
 		"hack_heard":
 			return data.hack.texts.heard
 		"hack_trail":

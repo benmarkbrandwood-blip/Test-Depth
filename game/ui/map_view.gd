@@ -69,6 +69,8 @@ static func wanted(game) -> Array:
 	for id in game.moons.get("heard", []):     # the Moons, once heard of; the first is not yet named
 		if not Moons.met(game, id):
 			out.append({"port": data.moons.moons[id].place, "text": "the cold place" if id == "hollow" else data.moons.moons[id].name.to_lower(), "colour": MOON})
+	for p in load("res://core/hack.gd").unread(game):
+		out.append({"port": p, "text": "archive", "colour": MOON})
 	if Chord.begun(game) and not Chord.freed(game):
 		for p in Chord.left(game):
 			out.append({"port": p, "text": "release", "colour": MOON})

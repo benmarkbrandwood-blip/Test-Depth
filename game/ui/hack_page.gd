@@ -59,7 +59,7 @@ static func page(ui, box: Node) -> void:
 	for r in map.rooms.size():
 		view.add_child(_room(ui, game, map, heard, r, moves))
 	if d.more == 0:
-		P._text(box, t.more % [name.call(map.more), ui.data.hack.more_percent])
+		P._text(box, t.archive_extra % [name.call(map.more), ui.data.hack.archive_extra] if d.has("moon") else t.more % [name.call(map.more), ui.data.hack.more_percent])
 	if game.deciding.late > 0:
 		P._text(box, "You're %d days late, so your pay is cut by %d%%." % [d.late, mini(100, d.late * ui.data.rules.late_percent_per_day)])
 

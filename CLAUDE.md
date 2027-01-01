@@ -19,7 +19,7 @@ A single-ship, map-driven, text-console space "U-boat" adventure. The player is 
 
 **Working design (authoritative order):** `docs/design-findings-v0.3.md` (Round 3 section wins) > `design-draft-*.md` (play-structure, tech-and-budget, narrative) > the v0.1/v0.2 "Test Depth" docs (idea quarry; read through the file-name map in findings §5).
 
-**Being built since 2027-01-01 (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers):** the Moons' trials as their own work, in the order Mirror, Ledger, Hearth, Warden. Step 1 is in (`game/core/mail.gd`, Mirror's drive in `Fuel.quick`, a second test start, save version 39). Step 2 is in: the hacking game (`game/core/hack.gd`, `game/data/hack.json`, `game/ui/hack_page.gd`) and twelve hacking jobs. Next Ledger's two archives.
+**Being built since 2027-01-01 (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers):** the Moons' trials as their own work, in the order Mirror, Ledger, Hearth, Warden. Step 1 is in (`game/core/mail.gd`, Mirror's drive in `Fuel.quick`, a second test start, save version 39). Step 2 is in: the hacking game (`game/core/hack.gd`, `game/data/hack.json`, `game/ui/hack_page.gd`) and twelve hacking jobs. Step 3 is in: Ledger's two archives. Next Hearth's samples.
 
 **Built 2026-12-31 after 0.1.9, for the next version:** a scan for hunters on silent runs (G87, `docs/plan-g87-hear-it-coming.md`), and the work a Moon asks for always on show, marked and named by the crew (G88, `docs/plan-g88-the-right-work.md`).
 

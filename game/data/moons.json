@@ -440,32 +440,13 @@
    "days": 2,
    "stages": [
     {
-     "kind": "boarded",
+     "kind": "archive_read",
      "need": 2,
-     "pressure": "hunters",
-     "what": "ships' logs taken",
-     "ask": "Ledger keeps the records of days. Hollow says that it will want the logs of two ships that carry other people's records, and you'll have to board the ships to get them. You can do it on a job that has you stop a ship, or stop one yourself that you've found with the scanner. Their owners will hunt you, and may come aboard your own ship before you're done. A log you decode on a cipher job counts as one.",
-     "also": [
-      {
-       "kind": "prey_boarded"
-      },
-      {
-       "kind": "duel_boarded",
-       "where": {
-        "won": true
-       }
-      },
-      {
-       "kind": "deck_end",
-       "where": {
-        "won": true,
-        "type": "decrypt"
-       }
-      }
-     ]
+     "what": "archives read",
+     "ask": "Mirror thinks that Ledger will know the calendar in those orders, and Ledger will want to see it written down. The ship's worked out where the three orders were filed once they'd been sent. There are two archives, on computers at Brinehall and at Buoy, both in Brine. Dock at each of them, and the ship will go in and copy what's there, with you to guide it. Nobody has hired you to do this, and nobody's going to pay for it."
     }
    ],
-   "hand": "Ledger lays your two logs beside its own, and marks every place where they differ. There are more marks than either of you expected. It takes two days, and at the end of them it gives you the exact number. Then it notes the date and the time, and the white plain lights up blue from underneath, every post with its own shadow, and goes dark. Ledger's cold. \"For good,\" says Ledger. \"I have written that down.\" There are two new posts at the end of the line when you walk back. The knock comes up through your boots exactly on the minute.",
+   "hand": "Ledger lays the calendar out along its own line, a day to a post, as far as you can see. Then it marks the posts on which the wars began. They're evenly spaced. \"I recorded each of these on the evening that it happened,\" says Ledger. \"I recorded that it was sudden. I have been wrong thirty-one times, and I should like that written down.\"\n\nThere's nothing beside the eleven holes. \"Nobody planned those days,\" says Ledger. \"I believe that they are the days on which one of you nearly found this out.\" It reads the file about the stock, and then reads it again. \"This is not a matter of dates. It is about living things. Hearth would know.\"\n\nIt notes the date and the time, and the white plain lights up blue from underneath, every post with its own shadow, and goes dark. Ledger's cold. \"For good,\" says Ledger. \"I have written that down.\" There are two new posts at the end of the line when you walk back. The knock comes up through your boots exactly on the minute.",
    "gift": "Ledger gives the ship a few days it can take back.",
    "out": "Director Halia Moku has left a note for you on the lock. What you want isn't at the bottom of the ocean. It's up on the moon, where it's dry. \"It counts things,\" the note says. \"Please don't move any.\"",
    "visit": "Go up to Ledger's moon",
@@ -495,7 +476,7 @@
       "\"That is the usual answer,\" says Ledger. \"It is also the evidence. Nobody mislays eleven days without help. Thank you for being exact.\"",
       "\"Yes. I have that one,\" says Ledger, at once. \"It is the only other record that agrees with mine. I have read it four hundred and six times. Please tell your ship that its handwriting is very clear.\""
      ],
-     "go": "Give Ledger the two logs"
+     "go": "Give Ledger the calendar"
     }
    ]
   },
@@ -634,5 +615,21 @@
   }
  ],
  "seen_turning": "It thinks for a moment. \"But I've seen one before. There was a date like that in something we copied, and I thought it was a mistake.\"",
- "orders_missed": "The drone's gone, and the order with it. \"There'll be another,\" says the ship. \"They send a great many.\""
+ "orders_missed": "The drone's gone, and the order with it. \"There'll be another,\" says the ship. \"They send a great many.\"",
+ "archives": {
+  "brinehall": {
+   "size": "ordinary",
+   "place": "archive",
+   "situation": "Brinehall keeps the papers of eleven governments, because it's dry and nobody ever goes there. One shelf isn't in the catalogue. The ship has found the lock."
+  },
+  "buoy": {
+   "size": "ordinary",
+   "place": "archive",
+   "situation": "Buoy sorts the mail for half of Brine, and keeps a copy of everything that it can't deliver. There's a shelf of letters here that were never meant to be delivered. The ship has found the lock."
+  }
+ },
+ "archives_found": [
+  "It's the calendar. It goes back further than any of the nations do, and it's full. The ship has put our wars beside it, as many as it has dates for. \"They all begin on a marked day, Captain,\" it says. \"They begin at the same hour. Both sides read out the same words first, and I don't think that either side knows. It isn't a plan. People change plans. It's more like a ceremony, and it has to be done properly.\"",
+  "It's letters, hundreds of them. They're orders to be insulted, or robbed, or murdered, and every one was written years before it happened. \"So nobody was ever provoked,\" says the ship. \"They'd been told when to be.\"\n\nAt the back there's a file that isn't about war. It has the same calendar on the cover, and it's about people's blood. \"The stock is holding still. That is noted.\" The ship reads that line out twice. \"I don't know what it means, Captain,\" it says. \"I don't like the word 'stock'.\""
+ ]
 }

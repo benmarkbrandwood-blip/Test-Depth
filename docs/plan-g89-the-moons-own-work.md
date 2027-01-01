@@ -169,3 +169,9 @@ The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kil
 - Three jobs hold a date or a phrase that makes no sense. If the Captain has done one, the ship remembers it at Mirror's first order.
 - Simpler than planned: there are no doors but the one on the record, and until the ship wakes the words still speak of the ship, not of whoever is in Signals.
 - The hacking game's turn was first kept under the name that boarding uses ("step"), and some pages could have taken a break-in for a boarding. It's "beat" now.
+
+**Step 3, built 2027-01-01.** Ledger's two archives: `moons.json` "archives" and "archives_found", `Hack.break_in` and what follows it, `comms.json` "reports.ledger".
+- The ship goes in from the top of the Dock page at Brinehall and Buoy. Whatever job is in hand isn't touched. The calendar is always found first and the file about the stock second, whichever place comes first.
+- If the ship is caught or gives up, nothing is lost but three days: the place is watched, and the next try is on another map. It can be tried at the other one meanwhile.
+- Ledger no longer sends hunters after the ship.
+- Ships' logs taken for Ledger in an older save don't count, and the save is put right when it's loaded.

@@ -470,6 +470,8 @@ func _moves() -> Array:
 		out.append({"type": "tell_hollow"})
 	if Moons.to_tell(self) != "":
 		out.append({"type": "tell_moon", "moon": Moons.to_tell(self)})
+	if Hack.can_break_in(self):
+		out.append({"type": "break_in"})
 	if Moons.ready_here(self) != "":
 		out.append({"type": "moon_hand", "moon": Moons.ready_here(self)})
 	if Moons.talking(self) and Moons.docked_at(self):
@@ -648,6 +650,8 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.go_under(self)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
+		"break_in":
+			why = Hack.break_in(self)
 		"hack":
 			why = Hack.act(self, action.get("do"), action.get("room", -1))
 		"strike":

@@ -490,10 +490,10 @@ static func intercepting(game, to: String) -> bool:
 
 # The open choice: at the dock on arrival, or aboard a Snared ship.
 static func scene(game) -> Dictionary:
+	if game.deciding.has("hack"):
+		return {"situation": Hack.entry(game).situation, "options": []}
 	if game.data.jobs[game.job.id].has("boarding"):
 		return Boarding.step(game)
-	if game.deciding.has("hack"):
-		return {"situation": game.data.jobs[game.job.id].hack.situation, "options": []}
 	if game.deciding.has("deck"):
 		return {"situation": game.data.jobs[game.job.id].deck.situation, "options": []}
 	var scene: Dictionary = game.data.jobs[game.job.id].decision.duplicate()
