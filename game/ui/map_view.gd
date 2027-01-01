@@ -3,6 +3,7 @@ extends Control
 
 signal picked(port: String)
 
+const Rigs = preload("res://core/rigs.gd")
 const Blood = preload("res://core/blood.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Dossier = preload("res://core/dossier.gd")
@@ -41,6 +42,9 @@ static func wanted(game) -> Array:
 	var data = game.data
 	var out: Array = []
 	for job in Jobs.held(game):
+		var near: String = Rigs.source(game, data.jobs[job.id])
+		if near != "":
+			out.append({"port": near, "text": data.rigs.kinds[data.jobs[job.id].fetch.kind].tag, "colour": WORK})
 		out.append({"port": data.jobs[job.id].to_port, "text": "job %dd" % (Jobs.last_day(game, job) - game.day()), "colour": JOB})
 	if not game.warrant.is_empty():
 		var w: Dictionary = Bounty.entry(game, game.warrant.id)

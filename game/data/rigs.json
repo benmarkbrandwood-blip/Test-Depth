@@ -127,7 +127,8 @@
      "rich": 0
     }
    },
-   "map": "There's ore to be had here. The crew can dig a little by hand, and far more with a mining rig."
+   "map": "There's ore to be had here. The crew can dig a little by hand, and far more with a mining rig.",
+   "tag": "ore"
   },
   "gas": {
    "pod": "skimmer",
@@ -201,7 +202,8 @@
      "rich": 15
     }
    },
-   "map": "There's gas to be had here. The crew can fill a few bottles by hand, and far more with a gas skimmer."
+   "map": "There's gas to be had here. The crew can fill a few bottles by hand, and far more with a gas skimmer.",
+   "tag": "gas"
   }
  }
 }

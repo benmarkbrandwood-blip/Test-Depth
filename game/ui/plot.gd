@@ -2,6 +2,7 @@
 # the ship's console, so that they all say the same (docs/plan-g75-the-ship-knows-the-plan.md). Nothing here changes the game.
 extends RefCounted
 
+const Rigs = preload("res://core/rigs.gd")
 const Words = preload("words.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Faults = preload("res://core/faults.gd")
@@ -239,6 +240,17 @@ static func yard(game) -> String:
 
 
 # What the job in hand still needs.
+# An order for ore or gas: where to find it, or that there's enough to deliver.
+static func fetch_text(game, entry: Dictionary) -> String:
+	var near: String = Rigs.source(game, entry)
+	var wanted: String = "%d crates of %s" % [entry.fetch.crates, Words.wanted(game.data, entry.fetch)]
+	if near == "":
+		return "You have the %s. Take them to %s." % [wanted, Words.port(game.data, entry.to_port)]
+	if near == game.port:
+		return "You still have to find %s, and you have %d. You can get it here: look on the Dock page. Then take it to %s." % [wanted, Rigs.held_for(game, entry.fetch), Words.port(game.data, entry.to_port)]
+	return "You still have to find %s, and you have %d. The nearest place for it is %s. Then take it to %s." % [wanted, Rigs.held_for(game, entry.fetch), Words.port(game.data, near), Words.port(game.data, entry.to_port)]
+
+
 static func job_state(game) -> Array:
 	var entry: Dictionary = game.data.jobs[game.job.id]
 	var lines: Array = []
@@ -261,6 +273,8 @@ static func job_state(game) -> Array:
 		lines.append("On arrival: %s" % entry.deck.situation)
 	elif entry.has("decision"):
 		lines.append("On arrival: %s" % entry.decision.situation)
+	elif entry.has("fetch"):
+		lines.append(fetch_text(game, entry))
 	else:
 		lines.append("Deliver it, and you'll be paid when you arrive.")
 	return lines

@@ -387,14 +387,14 @@
     "hard": 70
    },
    "mining": {
-    "easy": 195,
+    "easy": 225,
     "normal": 222,
     "hard": 220
    },
    "skimming": {
-    "easy": 180,
+    "easy": 205,
     "normal": 223,
-    "hard": 220
+    "hard": 240
    }
   }
  },

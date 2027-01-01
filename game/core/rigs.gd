@@ -10,6 +10,7 @@ const Market = preload("market.gd")
 const Matters = preload("matters.gd")
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
+const Routes = preload("routes.gd")
 
 
 static func cfg(game) -> Dictionary:
@@ -202,6 +203,16 @@ static func held_for(game, fetch: Dictionary) -> int:
 	for id in suits(game, fetch):
 		n += game.finds[id].raw
 	return n
+
+
+# Where an order's ore or gas is still to be found: the nearest place for it that isn't settling. "" once there's enough, and for any other job.
+static func source(game, entry: Dictionary) -> String:
+	if not entry.has("fetch") or held_for(game, entry.fetch) >= entry.fetch.crates:
+		return ""
+	var sites: Array = cfg(game).kinds[entry.fetch.kind].sites.keys()
+	var ready: Array = sites.filter(func(p): return rested(game, p) == 0)
+	var near: String = Routes.nearest(game, ready if not ready.is_empty() else sites)
+	return near if near != "" else sites[0]
 
 
 static func hand_over(game, fetch: Dictionary) -> bool:

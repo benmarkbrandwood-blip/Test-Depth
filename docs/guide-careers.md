@@ -55,6 +55,8 @@ A career is not finished until it can earn a living, with its open work, in most
 | Killing for hire | 82 | 47 | 26 |
 | Relic hunting | 86 | 50 | 29 |
 
+Mining and gas skimming, by the newer measure: 91, 58, 33 and 79, 58, 37 (`plan-g90-command-and-the-rigs.md`).
+
 **Bars show other work in turns** (operator, 2026-12-20, `core/notices.gd`): a career taken up, or a kind of job ever taken on, shows in full; the rest rotate, one per bar, by place and every 3 days. Command's own warrant always shows.
 
 ## The recipe

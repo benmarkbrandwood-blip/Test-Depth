@@ -226,7 +226,7 @@ static func _job_told(game) -> String:
 	out += Plot.job_state(game)
 	out.append(Plot.due_text(game))
 	for job in game.matters.get("jobs", []):
-		out.append("Also in hand: %s. %s. %s" % [Words.job_name(game, job.id), Words.from_to(game.data, job.id), Plot.due_text(game, job)])
+		out.append("Also in hand: %s. %s. %s" % [Words.job_name(game, job.id), Words.from_to(game.data, job.id), (Plot.fetch_text(game, game.data.jobs[job.id]) + " " if game.data.jobs[job.id].has("fetch") else "") + Plot.due_text(game, job)])
 	return " ".join(out)
 
 

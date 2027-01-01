@@ -7864,6 +7864,22 @@ func test_rigs() -> void:
 	cash = hauler.cash
 	sail(hauler, "kilnholm")
 	check(hauler.job.is_empty() and not hauler.finds.has("ironore") and hauler.finds.silverore.raw == 1, "delivered, the plain ore first: %s" % hauler.finds)
+	# an order points at the ore until there's enough of it, and then at whoever asked for it
+	var Plot = load("res://ui/plot.gd")
+	var Map = load("res://ui/map_view.gd")
+	var P = load("res://ui/pages.gd")
+	var carrier = make.call("haven", [])
+	carrier.job = {"id": "j275", "day": carrier.day(), "pay": 1300, "scale": 10000, "days": 13}
+	check(Rigs.source(carrier, data.jobs.j275) == "rafe" and Plot.job_state(carrier)[0].contains("The nearest place for it is Rafe"), "the nearest ore: %s" % Plot.job_state(carrier)[0])
+	check(Map.wanted(carrier).any(func(m): return m.port == "rafe" and m.text == "ore") and P.direction_targets(carrier, data)[0].port == "rafe", "on the Map and in the hints too")
+	carrier.finds = {"ironore": {"raw": 9, "tested": 0}, "copperore": {"raw": 3, "tested": 0}}
+	check(Rigs.source(carrier, data.jobs.j275) == "rafe", "iron won't do for copper")
+	carrier.finds.copperore.raw = 4
+	check(Rigs.source(carrier, data.jobs.j275) == "" and Plot.job_state(carrier)[0].contains("Take them to Kilnholm") and P.direction_targets(carrier, data)[0].port == "kilnholm", "then it's Kilnholm")
+	check(not Map.wanted(carrier).any(func(m): return m.text == "ore"), "and the ore's flag is gone")
+	var rushed = make.call("haven", [])
+	rushed.job = {"id": "j275", "day": rushed.day() - 11, "pay": 1300, "scale": 10000, "days": 13}
+	check(load("res://core/jobs.gd").refusal(rushed, data.jobs.j07).contains("in time"), "the way round by the diggings counts when another job is taken")
 	# the last day to name the spy, or an empty post, waits until the crew are back
 	for what in ["asked", "post"]:
 		var late = make.call("rafe", [])
@@ -7946,6 +7962,16 @@ func test_aboard() -> void:
 			g.events = []
 			load("res://core/ship.gd").inspect_and_wear(g)
 			found[pods.size()] += g.events.filter(func(e): return e.kind == "seized").size()
+	var full := 0
+	for n in 600:      # five crates don't fit behind a lining that holds four
+		var g = make.call(n + 1)
+		g.pods = ["void_liner"]
+		g.cargo = {"stimulants": 5}
+		g.cargo_cost = {"stimulants": 100}
+		g.events = []
+		load("res://core/ship.gd").inspect_and_wear(g)
+		full += g.events.filter(func(e): return e.kind == "seized").size()
+	check(full == found[0], "what doesn't fit behind it is found as often as ever: %d" % full)
 	check(found[1] * 2 < found[0], "what's behind the lining is found less than half as often: %s" % found)
 
 

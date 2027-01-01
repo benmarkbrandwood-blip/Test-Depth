@@ -12,7 +12,10 @@ const Pods = preload("pods.gd")
 static func inspect_and_wear(game) -> void:
 	var rules: Dictionary = game.data.rules
 	var hidden: Array = game.cargo.keys().filter(func(g): return game.data.goods[g].legal != "legal")
-	var liner: bool = Pods.ready(game, "void_liner") and game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal")
+	var crates := 0
+	for g in hidden:
+		crates += game.cargo[g]
+	var liner: bool = Pods.ready(game, "void_liner") and crates > 0 and crates <= game.data.pods.void_liner.hold      # what doesn't fit behind it is out in the open
 	if liner and not game.visit.has("black"):      # hidden behind the lining: hardly ever found, and worse when it is
 		if game.rng.between("events", 1, rules.liner.found_one_in) == 1:
 			_seize(game, hidden, rules.inspection_fine * rules.liner.fine_percent / 100)

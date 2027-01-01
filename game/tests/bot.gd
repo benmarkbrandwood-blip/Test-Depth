@@ -536,6 +536,8 @@ func ferry_run(game, legal: Array, pick) -> Dictionary:
 			return a
 	if not Pods.has(game, "berths") and game.cash >= 3000 and game.debts.is_empty() and game.job.is_empty():
 		return head_for(game, legal, data.pods.berths.yards)
+	if Pods.has(game, "berths") and game.job.is_empty() and game.cash >= 600:      # on to where people are waiting
+		return head_for(game, legal, data.jobs.values().filter(func(j): return j.get("needs", "") == "berths").map(func(j): return j.from_port))
 	return trade(game, legal, pick)
 
 

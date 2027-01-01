@@ -42,15 +42,19 @@ Twelve of the thirteen systems have one or the other; there is none in Brine. **
 
 ## How it was measured
 
-Test players on fresh seeds, 120 days, with the story moving on; the share still alive (targets 80, 50 and 30):
+Test players on seeds not used for tuning, 120 days, with the story moving on; the share still alive (targets 80, 50 and 30), 24 games a figure, so each can be out by 10 points:
 
 | Career | Easy | Normal | Hard |
 |---|---|---|---|
-| Mining | 87 at edge 170, 100 at 175 | 81 at 200, 65 at 215, 25 at 240 | 62 at 145, 45 at 195 |
-| Gas skimming | 81 and 85 at 180 | 68 at 215, 35 at 230, 41 at 240 | 75 at 180, 25 at 225 |
+| Mining | 91% | 58% | 33% |
+| Gas skimming | 79% | 58% | 37% |
 
-12 to 20 games a figure, so each can be out by 10 points or more. The edges were then set between those: mining 195, 222 and 220, skimming 180, 223 and 220. **Those last figures were read off the table, and not measured again.** Carrying passengers as a living, with trade between: 6 of 12 alive on Normal. The botanist and the relic hunter play as they did before (the same seeds, 24 games; the relic hunter one loss more of 8).
+The danger figures are 225, 222 and 220 for mining, and 205, 223 and 240 for skimming (`rules.json` "career" "edge").
 
-**Found by testing:** the "Go under anyway" button was greyed out on the Helm; a void liner made an inspection worse than having none; and when the last day to name the spy came while the crew were out with the rig, the game offered only the rig's buttons and refused them. All three are put right, each with a test.
+**Passengers:** a test player who buys berths once there is money to spare, and goes where people are waiting: 9 of 12 alive on Normal, 9 of 12 with berths, and about one passenger trip a game between other jobs. So carrying people works beside trade, and has not been shown to be a living by itself. None of those games went under with people aboard; that part is covered by fixed tests only.
+
+**Others:** the botanist plays exactly as before on the same 16 seeds, and the relic hunter nearly so (8 games).
+
+**Found by testing:** the "Go under anyway" button was greyed out on the Helm; a void liner made an inspection worse than having none; and when the last day to name the spy came while the crew were out with the rig, the game offered only the rig's buttons and refused them; an order for ore or gas, once taken, pointed at whoever wanted it and not at where to find it, on the Jobs page, the Map, the hints and the console; and the liner hid any amount, though it says four crates (more than four is now found as often as ever). All are put right, each with a test.
 
 **Tests:** 174 of 174 rule tests, 24 batches of random games and all seven screen parts, no failures.

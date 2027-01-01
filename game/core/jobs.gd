@@ -120,8 +120,8 @@ static func _days(game, from: String, to: String, memo: Dictionary) -> int:
 
 # Can the jobs in hand and this one all be delivered by their last days, going to their places in some order from here?
 static func fits(game, offer: Dictionary) -> bool:
-	var stops: Array = held(game).map(func(j): return {"to": game.data.jobs[j.id].to_port, "due": j.day + allowed(game, j)})
-	stops.append({"to": offer.to_port, "due": game.day() + offer.days_allowed})
+	var stops: Array = held(game).map(func(j): return {"to": game.data.jobs[j.id].to_port, "due": j.day + allowed(game, j), "via": load("res://core/rigs.gd").source(game, game.data.jobs[j.id])})
+	stops.append({"to": offer.to_port, "due": game.day() + offer.days_allowed, "via": load("res://core/rigs.gd").source(game, offer)})
 	return _order_ok(game, game.port, game.day(), stops, {})
 
 
@@ -134,6 +134,9 @@ static func _order_ok(game, at: String, day: int, stops: Array, memo: Dictionary
 			places.append(stop.to)
 	for place in places:
 		var arrive: int = day + _days(game, at, place, memo)
+		for stop in stops:
+			if stop.to == place and stop.via != "":      # an order for ore or gas: it has to be fetched first, three days at most for the trip
+				arrive = maxi(arrive, day + _days(game, at, stop.via, memo) + 3 + _days(game, stop.via, place, memo))
 		if stops.any(func(s): return s.to == place and arrive > s.due):
 			continue            # this place first would make one of its jobs late
 		if _order_ok(game, place, arrive, stops.filter(func(s): return s.to != place), memo):

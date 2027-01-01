@@ -1317,7 +1317,7 @@ static func _jobs(ui, page: Node) -> void:
 		_text(page, risk)
 	_text(page, "Taken on day %d. %s" % [game.job.day, Plot.due_text(game)])
 	_text(page, "Pays %s, once the job is done. If you're late, you'll be paid less." % _job_pay(entry, game.job.pay))
-	_on_map(ui, _row(page), entry.to_port)
+	_job_on_map(ui, page, entry)
 	for job in game.matters.get("jobs", []):
 		var more: Dictionary = data.jobs[job.id]
 		_text(page, "Also in hand", true)
@@ -1326,7 +1326,9 @@ static func _jobs(ui, page: Node) -> void:
 		_text(page, Words.brief(game, job.id))
 		_text(page, "Taken on day %d. %s" % [job.day, Plot.due_text(game, job)])
 		_text(page, "Pays %d cr on delivery. If you're late, you'll be paid less." % job.pay)
-		_on_map(ui, _row(page), more.to_port)
+		if more.has("fetch"):
+			_text(page, Plot.fetch_text(game, more))
+		_job_on_map(ui, page, more)
 	_work_here(ui, page)
 	_text(page, "Where things stand", true)
 	var lines: Array = []
@@ -2442,7 +2444,8 @@ static func _destinations(ui, page: Node) -> void:
 static func direction_targets(game, data) -> Array:
 	var out: Array = []
 	for job in Jobs.held(game):
-		out.append({"port": data.jobs[job.id].to_port, "label": "you have a delivery to make"})
+		var near: String = Rigs.source(game, data.jobs[job.id])
+		out.append({"port": near, "label": "you have %s to find" % data.rigs.kinds[data.jobs[job.id].fetch.kind].tag} if near != "" else {"port": data.jobs[job.id].to_port, "label": "you have a delivery to make"})
 	for item in Plot.plot_items(game, data):
 		if item.port != "":
 			out.append({"port": item.port, "label": "you have a task (%s)" % item.title})
@@ -2940,6 +2943,17 @@ static func _trace_reports(ui, page: Node) -> void:
 	row.name = "TraceReports"
 	for a in ways:
 		_chip(ui, row, Words.action(ui.game, a), a)
+
+
+# A job's place on the map; for an order still to be filled, where to find the ore or gas comes first.
+static func _job_on_map(ui, page: Node, entry: Dictionary) -> void:
+	var row := _row(page)
+	var near: String = Rigs.source(ui.game, entry)
+	if near != "":
+		_on_map(ui, row, near, "Show %s on map, for the %s" % [Words.port(ui.data, near), ui.data.rigs.kinds[entry.fetch.kind].tag])
+		_on_map(ui, row, entry.to_port, "Show %s on map" % Words.port(ui.data, entry.to_port))
+	else:
+		_on_map(ui, row, entry.to_port)
 
 
 static func _on_map(ui, row: Node, port: String, words := "Show on map") -> void:
