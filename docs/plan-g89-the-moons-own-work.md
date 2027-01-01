@@ -66,6 +66,28 @@ Ringing a world should also do something:
 - **At the wave:** it's told by how many worlds are ringing. Every world is reached in the end, so nobody is left out because the Captain missed a stop. A wide web means that it's over in a moment; a thin one means that it takes a night.
 - The Ship map already counts them. It'll show them by system too.
 
+## A faster ship (operator, 2027-01-01)
+
+"After the first moon, we can make the player's purchased ship upgrades make the ship able to travel further quicker. An upgraded warp drive perhaps."
+
+It follows from what Hollow teaches. An engine that shakes wastes most of what it burns as heat, and one that moves in step wastes nothing. So once Hollow has been met, a full yard can rebuild the warp drive with what the ship now knows.
+
+- **The resonant drive:** a new part, bought at Kilnholm or Hulk, and only after Hollow. Every journey takes about a third less time, and never less than a day.
+- **What's been bought already counts toward it.** The harmonic dampers, the lean drive and the extended fuel tank each take something off the price, because the yard would otherwise have to fit the same things first.
+- **The extended fuel tank** does what it does now: the long lanes have no stop for fuel.
+- **A second step, free:** when the next Moon goes cold, it tunes the drive, and journeys take half the time they used to.
+
+Measured on the real map, for the whole round of 17 worlds:
+
+| Ship | Days |
+|---|---|
+| As now | 94 |
+| With the extended fuel tank | 87 |
+| With the tank and the resonant drive | 68 |
+| With the tank and the drive tuned | 49 |
+
+A real game would fall between the last two, because the drive is tuned part of the way round. Food, wages and repairs go by the day, so a faster ship is cheaper to run too. What has to be checked by the bots: delivery jobs get easier to do on time, and trade rounds pay more for each day. If that's too much, pay for ordinary deliveries stays level by giving them fewer days.
+
 ## The DNA, told with care
 
 **What's real:** about a twelfth of human DNA was left there by viruses, over millions of years. The laboratory says so, and says that it's ordinary.
@@ -101,12 +123,12 @@ Each way through has one that asks no fighting, as now.
 
 ## Order of building
 
-1. The steps and their rules, old saves, and the second test start.
+1. The steps and their rules, old saves, the resonant drive, and the second test start.
 2. Mirror and Hearth, with their words.
 3. Ledger and Warden, with their words.
 4. What ringing a world does.
 5. Pictures and clips, diary, guide.
-6. The bots play it through on each setting. Aim: under 100 days from Scree to all five, and no more dangerous than now.
+6. The bots play it through on each setting. Aim: under 80 days from Scree to all five, and no more dangerous than now.
 
 ## To settle with the operator
 
@@ -114,3 +136,4 @@ Each way through has one that asks no fighting, as now.
 2. **The ship and the law:** is it right that the ship matters because it can't be ridden? This is the biggest thing the plan adds to the story.
 3. **Volunteers:** eight worlds in four systems, or more? More rings more worlds, and takes longer.
 4. **Wanted people, relics and followed ships:** may they drop out of the Moons' part altogether (recommended)?
+5. **The drive:** bought after Hollow and tuned by the next Moon (recommended), or one step only?
