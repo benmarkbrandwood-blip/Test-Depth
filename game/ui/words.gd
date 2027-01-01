@@ -24,6 +24,8 @@ const Hunt = preload("res://core/hunt.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Scanner = preload("res://core/scanner.gd")
 const Expedition = preload("res://core/expedition.gd")
+const Rigs = preload("res://core/rigs.gd")
+const RigPage = preload("res://ui/rig_page.gd")
 const AfterWords = preload("res://ui/after_words.gd")
 
 const SHARKS := {"vell": "Mother Vell", "dace": "Dace", "bank": "Quillon Bank"}
@@ -324,7 +326,7 @@ static func action(game, a: Dictionary) -> String:
 			return data.storylets.decks.study
 		"talent":
 			var set: Dictionary = data.storylets.decks.kinds[data.jobs[game.job.id].type]
-			return set.pods[a.post] if set.get("pods", {}).has(a.post) else set.talents[a.post].replace("{name}", holder(game, a.post))
+			return set.talents[a.post].replace("{name}", holder(game, a.post))
 		"bring":
 			var coming: bool = a.who in game.visit.get("with", {})
 			return "%s %s" % [holder(game, a.who), "is coming: leave behind" if coming else ": bring along"]
@@ -455,6 +457,16 @@ static func action(game, a: Dictionary) -> String:
 			return "Board the disabled ship (a die roll)"
 		"leave_hunter":
 			return "Leave it drifting"
+		"rig_out":
+			return data.rigs.kinds[Rigs.kind_at(data, game.port)].offer
+		"rig":
+			if a["do"] == "back":
+				return "Go back with what you have"
+			var w: Array = Rigs.strain_of(game, a["do"])
+			var n: int = data.rigs.ways[a["do"]].crates
+			return "%s (%s)" % [data.rigs.kinds[game.matters.rig.kind].ways[a["do"]], "%d crate%s, adds %d to %d" % [n, "" if n == 1 else "s", maxi(0, w[0]), w[1]] if n > 0 else "takes off %d to %d" % [-w[1], -w[0]]]
+		"go_down":
+			return "Go under anyway, and let the passengers see it"
 		"survey":
 			return "Go planetside and explore (%d day)" % data.expeditions.survey_days
 		"take":
@@ -468,9 +480,11 @@ static func action(game, a: Dictionary) -> String:
 			return "Test the finds in the laboratory (%d days, and you'll know what they're worth)" % data.expeditions.test_days
 		"sell_finds":
 			var n: int = Expedition.can_sell(game, a.item, a.which)
+			if Rigs.is_kind(data, Expedition.kind_of_item(data, a.item)):
+				return "Sell %d crate%s of %s (%d cr)" % [n, "" if n == 1 else "s", Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which)]
 			return "Sell %d %s %s (%d cr%s)" % [n, a.which, Expedition.item(data, a.item).name.to_lower(), n * Expedition.price(game, a.item, a.which), ", a dock hand's low price" if Expedition.scrap_here(game, a.item) else ""]
 		"discard_finds":
-			return "Throw out the %s (%d crates), unpaid" % [Expedition.item(data, a.item).name.to_lower(), game.finds[a.item].raw + game.finds[a.item].tested]
+			return "Throw out the %s (%d crate%s), unpaid" % [Expedition.item(data, a.item).name.to_lower(), game.finds[a.item].raw + game.finds[a.item].tested, "" if game.finds[a.item].raw + game.finds[a.item].tested == 1 else "s"]
 		"fit":
 			return "Fit the %s (%d cr, %d days)" % [data.pods[a.pod].name.to_lower(), Pods.price(game, a.pod), data.pods[a.pod].days]
 		"upgrade":
@@ -766,7 +780,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"deck_studied":
 			return "You take another day over it, and cross out a bad card."
 		"deck_talent":
-			return "%s helps, and a bad card is crossed out." % now(data, e.post) if data.crew.has(e.post) else "The %s helps, and a bad card is crossed out." % data.pods[e.post].name.to_lower()
+			return "%s helps, and a bad card is crossed out." % now(data, e.post)
 		"deck_end":
 			var kind: Dictionary = data.storylets.decks.kinds[data.jobs[e.job].type]
 			return kind.win if e.won else kind.lose
@@ -1207,6 +1221,23 @@ static func _plain(data, e: Dictionary) -> String:
 			return "You tell Command who wants %s. They thank you, quietly, and pay you %d cr. Somebody here will have noticed." % [e.name, e.amount]
 		"lab_deal":
 			return "The buyer knows you by now, and has a laboratory fitted for you. It costs %d cr. They'll take %d%% of each sale until it's paid, with no interest and no deadline." % [e.cost, e.share]
+		"rig_out":
+			return data.rigs.kinds[e.of].start[e.rig]
+		"rig_turn":
+			return data.rigs.kinds[e.of].did[e.way] + ("" if e.got.is_empty() else " That's %s." % RigPage.load_of(data, e.got))
+		"rig_home":
+			if e.broke == 1:
+				return "%s It costs %d cr to put right, and you have %d crate%s left." % [data.rigs.kinds[e.of].broke, e.cost, e.crates, "" if e.crates == 1 else "s"]
+			return data.rigs.kinds[e.of].empty if e.crates == 0 else "%s %d crate%s go%s into the hold." % [data.rigs.kinds[e.of].home, e.crates, "" if e.crates == 1 else "s", "es" if e.crates == 1 else ""]
+		"rig_card":
+			return data.rigs.kinds[e.of].card
+		"fetch_short":
+			var want: Dictionary = data.jobs[e.job].fetch
+			return "They're waiting here for %s, and you have %d of the %d crates. The job's still yours until its last day." % [wanted(data, want), e.have, want.crates]
+		"guests_saw":
+			return "The stars go out, and there's a long silence in the passenger bunks. Then somebody says, \"What was *that*?\" They've seen the drive now, and they'll tell people."
+		"guests_talk":
+			return "Your passengers go ashore, and they can't wait to tell people what they saw. Hunters will be looking harder for you for the next %d days." % e.days
 		"surveyed":
 			return "The landing party spreads out everything they've found. Choose what to take back."
 		"took":
@@ -1268,6 +1299,8 @@ static func _plain(data, e: Dictionary) -> String:
 		"hunt_lost":
 			return "The hunter gets away. The chase has shaken something loose."
 		"duel":
+			if e.get("open", 0) == 1:
+				return "A hunter's come out ahead of you, and you have passengers aboard who don't know about the drive. The ship's still in the open. You can out-jump it up here, or take her under."
 			return "The hunter has found you, and it's charging its jump drive. It's a duel."
 		"duel_miss":
 			return "You both jump, and neither of you is caught."
@@ -1397,3 +1430,20 @@ static func _matter_line(data, e: Dictionary, field: String) -> String:
 static func names_of(data, who: Array) -> String:
 	var names: Array = who.map(func(p): return data.comms.command.people[p])
 	return ", ".join(PackedStringArray(names.slice(0, -1))) + " and " + names[-1]
+
+
+# What a contract asks for: "ore", or "copper ore or better".
+static func wanted(data, fetch: Dictionary) -> String:
+	if fetch.grade == 0:
+		return "any " + String(data.rigs.kinds[fetch.kind].need)
+	return data.expeditions.kinds[fetch.kind]["items"][fetch.grade].name.to_lower() + " or better"
+
+
+# What goes with a job: its crates, the passengers, or the ore or gas still to be found.
+static func load_of(game, id: String) -> String:
+	var entry: Dictionary = game.data.jobs[id]
+	if entry.has("fetch"):
+		return ", %d crates of %s (you have %d)" % [entry.fetch.crates, wanted(game.data, entry.fetch), Rigs.held_for(game, entry.fetch)]
+	if entry.crates == 0:
+		return ""
+	return ", %d crate%s" % [entry.crates, "" if entry.crates == 1 else "s"]

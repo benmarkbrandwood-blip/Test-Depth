@@ -324,6 +324,196 @@
    "rest_days": 60,
    "season_days": 90,
    "glut_percent": 60
+  },
+  "ore": {
+   "pod": "mining",
+   "rig": 1,
+   "noun": "ore",
+   "items": [
+    {
+     "id": "ironore",
+     "name": "Iron ore",
+     "text": "red and heavy, and there's always somebody who wants it",
+     "value": 60,
+     "danger": 0
+    },
+    {
+     "id": "copperore",
+     "name": "Copper ore",
+     "text": "green where the air's been at it",
+     "value": 90,
+     "danger": 0
+    },
+    {
+     "id": "silverore",
+     "name": "Silver ore",
+     "text": "grey, and softer than it looks",
+     "value": 145,
+     "danger": 0
+    },
+    {
+     "id": "platinumore",
+     "name": "Platinum ore",
+     "text": "small, pale and very heavy",
+     "value": 250,
+     "danger": 0
+    }
+   ],
+   "buyers": {
+    "Foundry world": {
+     "raw": 130,
+     "tested": 0
+    },
+    "foundry works": {
+     "raw": 130,
+     "tested": 0
+    },
+    "ceramics works": {
+     "raw": 115,
+     "tested": 0
+    },
+    "derelict yard": {
+     "raw": 115,
+     "tested": 0
+    },
+    "Haldmark naval yard": {
+     "raw": 120,
+     "tested": 0
+    },
+    "Haldmark deep yard": {
+     "raw": 120,
+     "tested": 0
+    },
+    "Free Ports hub": {
+     "raw": 105,
+     "tested": 0
+    },
+    "free market": {
+     "raw": 105,
+     "tested": 0
+    },
+    "capital city": {
+     "raw": 115,
+     "tested": 0
+    },
+    "free trade post": {
+     "raw": 100,
+     "tested": 0
+    },
+    "monastery": {
+     "raw": 100,
+     "tested": 0
+    },
+    "farm world": {
+     "raw": 100,
+     "tested": 0
+    }
+   },
+   "richness": {},
+   "cap": 10
+  },
+  "gas": {
+   "pod": "skimmer",
+   "rig": 1,
+   "noun": "gas",
+   "items": [
+    {
+     "id": "hydrogen",
+     "name": "Hydrogen",
+     "text": "plain reactor gas, by the tank",
+     "value": 60,
+     "danger": 0
+    },
+    {
+     "id": "helium",
+     "name": "Helium",
+     "text": "for cooling things that mustn't get warm",
+     "value": 90,
+     "danger": 0
+    },
+    {
+     "id": "heavyhydrogen",
+     "name": "Heavy hydrogen",
+     "text": "for drives that have to go a long way",
+     "value": 145,
+     "danger": 0
+    },
+    {
+     "id": "lighthelium",
+     "name": "Light helium",
+     "text": "the rarest there is, and the cleanest",
+     "value": 250,
+     "danger": 0
+    }
+   ],
+   "buyers": {
+    "fuel waystation": {
+     "raw": 125,
+     "tested": 0
+    },
+    "waystation": {
+     "raw": 105,
+     "tested": 0
+    },
+    "Haldmark naval yard": {
+     "raw": 125,
+     "tested": 0
+    },
+    "Haldmark deep yard": {
+     "raw": 125,
+     "tested": 0
+    },
+    "Haldmark fortress": {
+     "raw": 120,
+     "tested": 0
+    },
+    "research station": {
+     "raw": 115,
+     "tested": 0
+    },
+    "foundry works": {
+     "raw": 120,
+     "tested": 0
+    },
+    "Foundry world": {
+     "raw": 120,
+     "tested": 0
+    },
+    "Free Ports hub": {
+     "raw": 110,
+     "tested": 0
+    },
+    "capital city": {
+     "raw": 115,
+     "tested": 0
+    },
+    "pleasure city": {
+     "raw": 130,
+     "tested": 0
+    },
+    "sealed habitats": {
+     "raw": 125,
+     "tested": 0
+    },
+    "marine laboratory": {
+     "raw": 120,
+     "tested": 0
+    },
+    "free market": {
+     "raw": 105,
+     "tested": 0
+    },
+    "embassy city": {
+     "raw": 110,
+     "tested": 0
+    },
+    "free trade post": {
+     "raw": 100,
+     "tested": 0
+    }
+   },
+   "richness": {},
+   "cap": 10
   }
  }
 }

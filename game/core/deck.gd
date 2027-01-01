@@ -39,9 +39,6 @@ static func helpers(game) -> Array:
 	for post in set.talents:
 		if not d.has("used_" + post) and Storylets.usable(game, {"crew": post}):
 			out.append(post)
-	for pod in set.get("pods", {}):                # a fitted pod lends its talent too, whoever is aboard
-		if game.pods.has(pod) and not d.has("used_" + pod):
-			out.append(pod)
 	return out
 
 

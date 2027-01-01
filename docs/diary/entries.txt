@@ -66,6 +66,19 @@
 - It's going to be killing for hire. I asked who chooses the names. I was told not to worry about that. I've been worrying about it ever since.
 @career_relics | on=career | if=id:relics | w=4 | once
 - ~Relic hunting. Command has given us a list of places where someone once saw something. {navigator} read it out at supper in a ghost-story voice and got a round of applause.
+@career_mining | on=career | if=id:mining | w=4 | once
+- We're miners now. They've bolted a laser to the side of a ship that isn't supposed to exist, and given us all hats. {engineer} has drawn a face on theirs. I've never been so proud of anyone.
+@career_skimming | on=career | if=id:skimming | w=4 | once
+- ~Gas. We're to fly into the tops of clouds with our mouths open, like one of those enormous fish. {navigator} went and read the whole manual, and came back rather quiet.
+@rig_first_ore | on=rig_home | if=of:ore,broke:0 | w=4 | once
+- I cut a rock today. I mean that I held the lamp while other people cut a rock, but I held it very well. Under all that grey there was a seam as green as a pond. Nobody'd ever seen it before. I keep thinking about that.
+@rig_first_gas | on=rig_home | if=of:gas,broke:0 | w=4 | once
+- We went down into the clouds today, and it was all gold, with brown underneath, and a wind like somebody humming through a door. I'd have stayed longer. The hull had other ideas.
+@rig_broke | on=rig_home | if=broke:1 | w=5
+- I asked for one more, and I shouldn't have. Everybody's all right. I've counted them twice. {engineer} didn't say "I told you so," and I could hear them not saying it all the way home.
+- We lost half the load and a good piece of the gear, because I was greedy for about a minute and a half. I've written that down where I'll see it.
+@guests_saw | on=guests_saw | w=6
+- We went under with passengers aboard. I gave the order, and I'd give it again, I think. They all came to the window. One of them was crying, because it was beautiful. And by the end of the week the whole lane will know.
 @career_trade | on=career | if=id:trade | w=4 | once
 - We're traders now. Buy it here, sell it there, and don't fall in love with the cargo. My uncle did it all his life, and died owing money to every person who came to the funeral. They all came, though.
 @career_marque | on=career | if=id:marque | w=4 | once

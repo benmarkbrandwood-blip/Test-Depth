@@ -609,7 +609,7 @@ Once the systems and owners in section 8 are agreed, the main plot (the order of
 | O3 | One bay at the start and a second later, or two from the start? | One, then a second bay at Renown 3 (9.1) **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O4 | Can a pure Trader or Courier finish the game? | Yes, through Command-lent pods on Mandate jobs (9.4) **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O5 | Does geography stay fixed per game number, with politics re-rolling each Loop? | **Decided: yes.** There is no reason to change the map between Resets (4.5) |
-| O6 | Which careers are added beyond the seven (a Prospector/Miner)? | Keep seven; mining sits under Trader/Explorer **[Decided 2026-12-17: the operator accepted this recommendation]** |
+| O6 | Which careers are added beyond the seven (a Prospector/Miner)? | Keep seven; mining sits under Trader/Explorer **[Decided 2026-12-17: the operator accepted this recommendation; superseded 2027-01-01 by `plan-g90-command-and-the-rigs.md`: mining and gas skimming are careers of their own]** |
 | O7 | ~~Treat the one-bulk-body rule as hard or soft?~~ | **Decided: the rule is declined; real system data wins (4.3)** |
 | O8 | Multi-system route planning in one command? | Later; not in the first expansion **[Decided 2026-12-17: the operator accepted this recommendation]** |
 | O9 | How many people fight in a boarding or sword fight? | **Decided: set by the size of the boarded ship** (all aboard for a freighter or transport; a limit for a pinnace or sloop) |

@@ -104,9 +104,13 @@ static func can_unfit(game, id: String) -> String:
 		return "that pod isn't fitted"
 	if id in ["brig", "lab"] and game.passenger.has("id") and not game.passenger.has("done"):
 		return "there is someone aboard who needs it"
+	if id == "berths" and not game.job.is_empty() and ([game.job] + game.matters.get("jobs", [])).any(func(j): return game.data.jobs[j.id].get("needs", "") == id):
+		return "there are people in the bunks"
+	if id == "void_liner" and not game.job.is_empty() and game.data.jobs[game.job.id].get("needs", "") == id:
+		return "there is somebody's cargo behind it"
 	if id == "lab" and game.lab_deal.owed > 0:
 		return "the laboratory isn't paid for"
-	var theirs: String = {"tracking": "antenna", "bounty": "brig", "kidnap": "brig"}.get(game.career.get("id", ""), "")      # what Command fitted on payments
+	var theirs: String = load("res://core/career.gd").POD.get(game.career.get("id", ""), "")      # what Command fitted on payments
 	if id == theirs and game.career.get("owed", 0) > 0 and not (id == "antenna" and stowable(game)):
 		return "it isn't paid for"
 	if not (game.port in game.data.pods[id].yards and game.at == "") and not is_return_place(game, id):

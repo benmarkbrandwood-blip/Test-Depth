@@ -39,6 +39,8 @@ const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
 const Command = preload("command.gd")
+const Rigs = preload("rigs.gd")
+const Aboard = preload("aboard.gd")
 const Mail = preload("mail.gd")
 const Funds = preload("funds.gd")
 const Chord = preload("chord.gd")
@@ -311,6 +313,8 @@ func legal_actions() -> Array:
 				picks.append({"type": "take", "find": i})
 		picks.append({"type": "finish"})
 		return picks
+	if Rigs.out(self):
+		return Rigs.moves(self)
 	if not dive.is_empty():
 		var orders: Array = Dive.orders_now(self).map(func(o): return {"type": "order", "order": o}) + Dive.sends(self)
 		if Hunt.offered(self):
@@ -522,6 +526,8 @@ func _moves() -> Array:
 			out.append({"type": "bring", "who": who})
 	if Expedition.why_not_survey(self) == "":
 		out.append({"type": "survey"})
+	if Rigs.why_not(self) == "":
+		out.append({"type": "rig_out"})
 	if Expedition.can_salvage(self):
 		out.append({"type": "salvage_lab"})
 	if Expedition.deal_offered(self):
@@ -583,9 +589,9 @@ func apply(action: Dictionary) -> String:
 		return "the ship has dropped out of warp, and that has to be settled first" if Chances.open(self) else "the ship is running well"
 	if Money.short(self) and deciding.is_empty() and not Money.busy(self) and not action.get("type") in ["borrow", "sell", "unfit"]:
 		return "the cost isn't covered: borrow from someone, or sell something, first"
-	if vacancy != "" and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
+	if vacancy != "" and not Rigs.out(self) and deciding.is_empty() and fight.is_empty() and action.get("type") != "hire" and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "a post is empty: choose a replacement first"
-	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
+	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and not Rigs.out(self) and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "the time is up: name the spy, or name no one"
 	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring", "strike", "study", "talent", "hack"]:
 		return "a decision is waiting"
@@ -593,15 +599,17 @@ func apply(action: Dictionary) -> String:
 		return "the ship is hunting: see to the hunt"
 	if not looking and not fight.is_empty() and not action.get("type") in ["fight_move", "fight_go", "fight_leave"]:
 		return "there is a fight going on"
-	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter", "bring"]:
+	if not looking and not duel.is_empty() and not action.get("type") in ["jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "go_down"]:
 		return "a hunter is on the ship: see to the duel"
 	if not looking and fight.is_empty() and expedition.has("rivals") != (action.get("type") == "rivals"):
 		return "another crew wants what you found: settle that first" if expedition.has("rivals") else "there's nobody else here"
 	if not looking and fight.is_empty() and not expedition.is_empty() and not action.get("type") in ["take", "finish", "rivals"]:
 		return "the landing party is out: finish the visit first"
+	if not looking and fight.is_empty() and Rigs.out(self) != (action.get("type") == "rig"):
+		return "the crew are out with the rig: finish that first" if Rigs.out(self) else "nobody is out with a rig"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "go_under", "catch_orders", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "go_under", "catch_orders", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "go_down", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -706,6 +714,12 @@ func apply(action: Dictionary) -> String:
 			why = Pods.fit(self, action.get("pod"))
 		"unfit":
 			why = Pods.unfit(self, action.get("pod"))
+		"rig_out":
+			why = Rigs.start(self)
+		"rig":
+			why = Rigs.act(self, action.get("do"))
+		"go_down":
+			why = Duel.go_down(self)
 		"survey":
 			why = Expedition.survey(self)
 		"take":
@@ -1022,7 +1036,11 @@ func _pass(watches: int) -> void:
 			Chances.lucky(self)
 		elif voyage.has("hunter") and watch == voyage.hunter:
 			voyage.erase("hunter")
-			Dive.start(self)
+			if Aboard.carrying(self) and voyage.get("dark", 0) != 1 and not voyage.has("dark"):
+				voyage["past"] = 1
+				Duel.in_the_open(self)
+			else:
+				Dive.start(self)
 		elif watch == voyage.arrive:
 			Jobs.arrive(self)
 	else:      # crew wages run in port too; at sea they were paid on leaving

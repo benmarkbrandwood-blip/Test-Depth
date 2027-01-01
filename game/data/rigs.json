@@ -1,0 +1,207 @@
+{
+ "limit": 12,
+ "turns": 8,
+ "rest_days": 4,
+ "repair": 250,
+ "site_pays": 65,
+ "card_pays": 100,
+ "card_after": 4,
+ "grades": [
+  50,
+  83,
+  97
+ ],
+ "sign_strain": [
+  -1,
+  0,
+  2
+ ],
+ "ways": {
+  "easy": {
+   "hand": 1,
+   "crates": 1,
+   "grade": 0,
+   "strain": [
+    1,
+    2
+   ]
+  },
+  "full": {
+   "hand": 0,
+   "crates": 2,
+   "grade": 0,
+   "strain": [
+    2,
+    3
+   ]
+  },
+  "deep": {
+   "hand": 0,
+   "crates": 2,
+   "grade": 1,
+   "strain": [
+    3,
+    5
+   ]
+  },
+  "ease": {
+   "hand": 1,
+   "crates": 0,
+   "grade": 0,
+   "strain": [
+    -5,
+    -3
+   ]
+  }
+ },
+ "kinds": {
+  "ore": {
+   "pod": "mining",
+   "title": "Out on the rocks",
+   "picture": "events/rig-ore",
+   "by_hand": "events/rig-hand",
+   "strain": "Strain on the rock",
+   "limit_text": "If it reaches %d, the face comes down. You'd lose half of what you've cut, and pay for the damage.",
+   "signs": [
+    "The rock's quiet. It's a good moment to cut.",
+    "The rock ticks now and then, the way it does.",
+    "There's dust coming off the face, and the rock's talking. Anything you cut now will strain it badly."
+   ],
+   "ways": {
+    "easy": "Pick up what's loose",
+    "full": "Cut along the seam",
+    "deep": "Cut deep, where the good stuff is",
+    "ease": "Stop, and put in props"
+   },
+   "did": {
+    "easy": "They pick over the loose rock.",
+    "full": "The laser goes along the seam, and the rock comes away in slabs.",
+    "deep": "The laser goes in deep, and everybody holds their breath.",
+    "ease": "They stop cutting, and put in props. The ticking slows down."
+   },
+   "start": [
+    "You're out on the rocks, with hand tools, and lamps, and a long rope back to the ship. It'll do for what's loose.",
+    "The ship settles close against the rock, and the mining rig unfolds. The laser warms up."
+   ],
+   "broke": "There's a long crack, and then the whole face comes down. Everybody gets clear. Half of what you'd cut is under it, and so is some of the gear.",
+   "home": "The crew come in grey from head to foot, and very pleased with themselves.",
+   "empty": "The crew come in with nothing to show for it but dust.",
+   "card": "The buyers know your ore by now, and they've stopped checking it. They've given you an assayer's card, so you can sell ore at any market.",
+   "need": "ore",
+   "offer": "Take the crew out to the rocks (1 day, then a watch for each cut)",
+   "sites": {
+    "rafe": {
+     "ground": "There's rock all round Rafe that nobody's claimed. The Union doesn't mind who digs there, as long as they wear a hat.",
+     "rich": 0
+    },
+    "tinker": {
+     "ground": "The belt goes on for days in both directions. Nobody at Tinker has ever run out of it.",
+     "rich": 5
+    },
+    "oxide": {
+     "ground": "There are old diggings out past the dunes, and the good seams go down a long way.",
+     "rich": 10
+    },
+    "cinder": {
+     "ground": "On the dark side it's cool enough to work for a few hours. The metal's close to the surface here.",
+     "rich": 10
+    },
+    "umbra": {
+     "ground": "The old levels are open to anyone. You sign your name at the top, and again when you come back.",
+     "rich": 15
+    },
+    "slag": {
+     "ground": "Half the moon's been dug away. They say that it's the other half you want.",
+     "rich": 5
+    },
+    "dune": {
+     "ground": "The sand's only a few metres deep. What's under it has hardly been touched.",
+     "rich": 5
+    },
+    "skerry": {
+     "ground": "There's rubble out here as far as you can see, and some of it's worth having.",
+     "rich": 10
+    },
+    "verger": {
+     "ground": "The belt's quiet, and the miners will tell you which rocks are spoken for. They're polite about it.",
+     "rich": 0
+    }
+   },
+   "map": "There's ore to be had here. The crew can dig a little by hand, and far more with a mining rig."
+  },
+  "gas": {
+   "pod": "skimmer",
+   "title": "In the top of the clouds",
+   "picture": "events/rig-gas",
+   "by_hand": "events/rig-gas-hand",
+   "strain": "Heat in the hull",
+   "limit_text": "If it reaches %d, the scoops burn. You'd lose half of what you've taken, and pay for the damage.",
+   "signs": [
+    "The clouds are smooth. It's a good moment to go in.",
+    "There's some wind, and nothing that'll surprise you.",
+    "There's a storm coming round. Anything you do down there now will heat the hull badly."
+   ],
+   "ways": {
+    "easy": "Skim the high haze",
+    "full": "Ride the middle clouds",
+    "deep": "Go down for the heavy gas",
+    "ease": "Climb out, and cool off"
+   },
+   "did": {
+    "easy": "The ship goes along the top of the haze with the scoops just open.",
+    "full": "The ship rides down into the clouds, and the tanks start to sing.",
+    "deep": "The ship goes down until the light turns brown, and the whole hull creaks.",
+    "ease": "The ship climbs until the stars come out, and the hull ticks as it cools."
+   },
+   "start": [
+    "You've borrowed a scoop, and a hose, and a good deal of advice. It'll do for the high haze.",
+    "The ship noses over into the clouds, and the gas skimmer opens its scoops."
+   ],
+   "broke": "Something goes off like a gong. One of the scoops has burned right through, and half of the gas goes back where it came from. The ship climbs out as fast as it can.",
+   "home": "The ship comes back streaked with soot. Everybody's talking at once.",
+   "empty": "The ship comes back with its tanks empty.",
+   "card": "The buyers know your gas by now, and they've stopped testing it. They've given you a fuel dealer's card, so you can sell gas at any market.",
+   "need": "gas",
+   "offer": "Take the ship out to skim gas (1 day, then a watch for each pass)",
+   "sites": {
+    "kettle": {
+     "ground": "The yard hangs deep in a gas world. They'll let you work the upper clouds, as long as you don't wake the night shift.",
+     "rich": 0
+    },
+    "skimmer": {
+     "ground": "The giant goes down for ever, and the platform only reaches the top of it. There's plenty for everyone.",
+     "rich": 10
+    },
+    "farside": {
+     "ground": "It's cold out here, and the clouds are slow. People say that it's a good place to learn.",
+     "rich": 5
+    },
+    "rigg": {
+     "ground": "The wind's never the same twice. The crews at Rigg will tell you when they'd go, and when they wouldn't.",
+     "rich": 10
+    },
+    "pennant": {
+     "ground": "There's a small blue gas world a few hours out from Pennant, and hardly anybody works it.",
+     "rich": 5
+    },
+    "respite": {
+     "ground": "There's a gas giant half a day from the habitat. The children can see it from the school window, and they'll wave.",
+     "rich": 0
+    },
+    "quad": {
+     "ground": "The college looks after a gas world out past its moon. They'd like to know what you find, if you wouldn't mind writing it down.",
+     "rich": 5
+    },
+    "wick": {
+     "ground": "There's a little brown gas world close by, and somebody's always left the beacon on for you.",
+     "rich": 5
+    },
+    "glimmer": {
+     "ground": "The station sits in a cloud of shining dust, and there's good gas in it, if you go slowly.",
+     "rich": 15
+    }
+   },
+   "map": "There's gas to be had here. The crew can fill a few bottles by hand, and far more with a gas skimmer."
+  }
+ }
+}

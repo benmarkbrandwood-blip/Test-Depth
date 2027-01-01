@@ -34,7 +34,7 @@ static func short(game) -> bool:
 
 
 static func busy(game) -> bool:         # a scene, a fight or a hunt first
-	return not (game.deciding.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
+	return game.matters.has("rig") or not (game.deciding.is_empty() and game.fight.is_empty() and game.expedition.is_empty() and game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
 
 
 # What can cover a shortfall now: a loan, cargo sold, a pod sold back at a yard.

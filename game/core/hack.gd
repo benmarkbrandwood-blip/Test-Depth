@@ -193,7 +193,7 @@ static func can_copy(d: Dictionary, map: Dictionary) -> bool:
 # In a hundred, how likely the ship is to manage it by itself.
 static func chance(game) -> int:
 	var c: Dictionary = cfg(game)
-	return mini(95, c.sizes[entry(game).size].alone + (c.alone_core if "decryption" in game.pods else 0) + (c.alone_post if not game.chapter.is_empty() and Losses.holder(game, c.post) != "" else 0))
+	return mini(95, c.sizes[entry(game).size].alone + (c.alone_post if not game.chapter.is_empty() and Losses.holder(game, c.post) != "" else 0))
 
 
 static func act(game, what: Variant, room: Variant = -1) -> String:

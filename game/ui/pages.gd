@@ -25,6 +25,9 @@ const Deck = preload("res://core/deck.gd")
 const Blood = preload("res://core/blood.gd")
 const Hack = preload("res://core/hack.gd")
 const HackPage = preload("res://ui/hack_page.gd")
+const RigPage = preload("res://ui/rig_page.gd")
+const Rigs = preload("res://core/rigs.gd")
+const Aboard = preload("res://core/aboard.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Chances = preload("res://core/chances.gd")
@@ -324,6 +327,8 @@ static func duel(ui, page: Node) -> void:
 		_tired_note(ui, beside)
 	if not state.crippled and game.legal_actions().all(func(a): return a.type != "jump" or Duel.outlook(game, a.cell).values().all(func(k): return not k in ["destroy", "disable"])):
 		_text(beside, "You can't win this turn. Jump clear, or hold still and work out what it'll do next.")
+	if state.has("open") and state.turn == 0:
+		_text(beside, guests_advice(game)).name = "GuestsDuel"
 	var row := VBoxContainer.new()
 	beside.add_child(row)
 	for a in game.legal_actions():
@@ -647,7 +652,7 @@ static func bottom_bar(ui, box: Node) -> void:
 			ship_line(ui, box)
 	var row := _row(box)
 	var under: bool = not (game.dive.is_empty() and game.duel.is_empty() and game.hunt.is_empty())
-	var busy: bool = Chances.open(game) or not game.fight.is_empty() or not game.expedition.is_empty()      # something has to be answered before any time can pass
+	var busy: bool = Chances.open(game) or Rigs.out(game) or not game.fight.is_empty() or not game.expedition.is_empty()      # something has to be answered before any time can pass
 	if not under and not busy and game.deciding.is_empty() and game.vacancy == "" and not Verdict.asking(game):
 		_chip(ui, row, "Wait one watch", {"type": "wait", "watches": 1})
 		var rest: int = game.WATCHES_PER_DAY - game.watch_of_day()
@@ -763,6 +768,8 @@ static func _journey(ui, page: Node) -> void:
 		if game.voyage.has("surfaced"):
 			more = "Your jammer kept the hunter quiet, so no others are coming." if Jobs.jammed(game) else "The hunter may have called another one. A signals jammer would have stopped it."
 		_text(page, "As things are, they'll see you arrive at %s. You can go under for the rest of the way and come in unseen, but the ship has to cool down first. %s" % [Words.port(ui.data, game.voyage.to), more]).name = "BackUnder"
+		if Aboard.carrying(game):
+			_text(page, guests_advice(game)).name = "GuestsUnder"
 		_chip(ui, _row(page), Words.action(game, {"type": "go_under"}), {"type": "go_under"}).name = "GoUnder"
 	if Scanner.can_scan_hunters(game):
 		_text(page, game.data.scanner.hunters.texts.offer).name = "HunterScanLine"
@@ -916,7 +923,7 @@ static func _career(ui, page: Node) -> void:
 	_liaison(ui, page, "face/brandt", ui.data.liaison.offer)
 	var given := Career.grant(game, "trade") > 0
 	_text(page, "Choose one, and Command will help you start. You can still do any of the others.")
-	var groups := [["Trade and independence", ["trade", "freelance"]], ["Work that needs a fitted pod", ["bounty", "kidnap", "tracking"]],
+	var groups := [["Trade and independence", ["trade", "freelance"]], ["Work that needs a fitted pod", ["bounty", "kidnap", "tracking", "mining", "skimming"]],
 		["Work in the field", ["botany", "relics"]], ["Sworn and dark work", ["marque", "assassin"]]]
 	for group in groups:
 		_text(page, group[0], true)
@@ -927,7 +934,7 @@ static func _career(ui, page: Node) -> void:
 			if Career.advance(game, kind) > 0:
 				terms.append("%d cr advanced" % Career.advance(game, kind))
 			if Career.POD.has(kind):
-				terms.append("needs %s, %s" % ["a brig" if Career.POD[kind] == "brig" else "a listening rig", "fitted at their cost" if given else "fitted on the same terms"])
+				terms.append("needs %s, %s" % [{"brig": "a brig", "antenna": "a listening rig", "mining": "a mining rig", "skimmer": "a gas skimmer"}[Career.POD[kind]], "fitted at their cost" if given else "fitted on the same terms"])
 			if kind == "assassin":
 				terms.append("needs a mercenary aboard")
 			if kind == "marque":
@@ -996,6 +1003,9 @@ static func _port(ui, page: Node) -> void:
 	if Hack.active(game):
 		HackPage.page(ui, page)
 		return
+	if Rigs.out(game):
+		RigPage.page(ui, page)
+		return
 	if game.deciding.has("step"):
 		_text(page, "Alongside the ship you've stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
 	elif adrift(game):
@@ -1013,9 +1023,9 @@ static func _port(ui, page: Node) -> void:
 			_cry(ui, page, "guides")
 	if not game.job.is_empty():
 		var entry: Dictionary = data.jobs[game.job.id]
-		_text(page, "You're carrying: %s, %d crates. %s" % [Words.job_name(game, game.job.id), entry.crates, Plot.due_text(game)])
+		_text(page, "You're carrying: %s%s. %s" % [Words.job_name(game, game.job.id), Words.load_of(game, game.job.id), Plot.due_text(game)])
 		for job in game.matters.get("jobs", []):
-			_text(page, "You're also carrying: %s, %d crates. %s" % [Words.job_name(game, job.id), data.jobs[job.id].crates, Plot.due_text(game, job)])
+			_text(page, "You're also carrying: %s%s. %s" % [Words.job_name(game, job.id), Words.load_of(game, job.id), Plot.due_text(game, job)])
 	_dock_picture(ui, page)
 	if game.voyage.is_empty() and game.deciding.is_empty():
 		AfterPages.dock(ui, page)
@@ -1080,6 +1090,9 @@ static func _port(ui, page: Node) -> void:
 		_clear_message(ui, page)
 	if Expedition.kind_of(game) != "" or not game.expedition.is_empty():
 		_samples(ui, page)        # planetside from the dock too; the market has it as well
+	if Aboard.talked(game):
+		_alert(page, "Your last passengers saw the drive, and they're telling people. Hunters are likelier to find you until about day %d." % (game.matters.talk + data.rules.guests.days)).name = "GuestsTalk"
+	RigPage.here(ui, page)
 	_text(page, "Jobs on offer", true)
 	offers.sort_custom(func(a, b):      # Command's first, then by kind of work
 		if commands(data, a) != commands(data, b):
@@ -1100,6 +1113,8 @@ static func _port(ui, page: Node) -> void:
 		_text(page, Words.brief(game, offer.id))
 		_text(page, "%s %d days allowed.%s Pays %s." % [Words.profile(game, offer.id), offer.days_allowed,
 			" %d crates." % offer.crates if offer.crates > 1 else (" 1 crate." if offer.crates == 1 else ""), _job_pay(offer, offer.pay)]).name = "Profile"
+		if offer.has("fetch"):
+			_text(page, "You have to find it yourself: %d crates of %s. You have %d. The nearest places for it: %s." % [offer.fetch.crates, Words.wanted(data, offer.fetch), Rigs.held_for(game, offer.fetch), RigPage.nearest(game, data.rigs.kinds[offer.fetch.kind].sites.keys())]).name = "FetchFrom"
 		var turn: String = Words.turn(data, offer)
 		if turn != "":
 			_text(page, turn).name = "Turn"
@@ -1293,7 +1308,7 @@ static func _jobs(ui, page: Node) -> void:
 		_ship_state(ui, page)
 		return
 	var entry: Dictionary = data.jobs[game.job.id]
-	_text(page, "%s%s." % [Words.job_name(game, game.job.id), ", %d crates" % entry.crates if entry.crates > 0 else ""])
+	_text(page, "%s%s." % [Words.job_name(game, game.job.id), Words.load_of(game, game.job.id)])
 	_text(page, Words.from_to(data, game.job.id) + ".").name = "FromTo"
 	_text(page, Words.brief(game, game.job.id))
 	_text(page, Words.profile(game, game.job.id))
@@ -1306,7 +1321,7 @@ static func _jobs(ui, page: Node) -> void:
 	for job in game.matters.get("jobs", []):
 		var more: Dictionary = data.jobs[job.id]
 		_text(page, "Also in hand", true)
-		_text(page, "%s, %d crates." % [Words.job_name(game, job.id), more.crates]).name = "AlsoInHand"
+		_text(page, "%s%s." % [Words.job_name(game, job.id), Words.load_of(game, job.id)]).name = "AlsoInHand"
 		_text(page, Words.from_to(data, job.id) + ".")
 		_text(page, Words.brief(game, job.id))
 		_text(page, "Taken on day %d. %s" % [job.day, Plot.due_text(game, job)])
@@ -2370,6 +2385,9 @@ static func _place(ui, page: Node, port: String) -> void:
 	var lines: Array = Places.about(ui.game, port)
 	_text(page, lines[0], true).name = "PlaceAbout"
 	_text(page, "\n".join(lines.slice(1)))
+	var rig: String = Rigs.kind_at(ui.data, port)
+	if rig != "":
+		_text(page, ui.data.rigs.kinds[rig].map).name = "PlaceRig"
 
 
 # Where the jobs on offer here go, a button for each place, those in the Captain's direction first.
@@ -2547,6 +2565,15 @@ static func _selected(ui, page: Node) -> void:
 	_chip(ui, _row(page), "Set course for %s" % Words.port(ui.data, to), {"type": "travel", "to": to})
 
 
+# With people aboard, the crew say what going under would cost. It's the Captain's choice (core/aboard.gd).
+static func guests_advice(game) -> String:
+	var who: String = Jobs.navigator(game)
+	var said := "We've passengers aboard, Captain, and they don't know about the drive. If we go under, they'll see it, and they'll talk. We'd have hunters after us for weeks. I'd stay in the open, and out-jump anything that comes."
+	if Aboard.guests(game).all(func(j): return j.has("seen")):
+		said = "They've already seen the drive, Captain. There's no hiding it from them now, so we may as well use it."
+	return "%s: \"%s\"" % [Words.person(game.data, who) if who != "" else "The Navigator", said]
+
+
 # With a reason to arrive unseen, the silent run comes before the open one, and the difference is said.
 static func _silent_first(ui) -> bool:
 	return Jobs.can_run_dark(ui.game, ui.port_pick) and Jobs.dark_reason(ui.game, ui.port_pick) != ""
@@ -2590,6 +2617,8 @@ static func _run_silent(ui, page: Node) -> void:
 		if reason != "" and not Jobs.jammed(game):
 			var who: String = Jobs.navigator(game)
 			_text(page, "%s: \"We haven't got a signals jammer, Captain. If we have to come up, a hunter could call its friends. %s\"" % [Words.person(ui.data, who) if who != "" else "The Navigator", "The yard here can fit one." if Upgrades.offered(game, "signals_jammer") else "It's worth getting one from a shipyard."]).name = "WantJammer"
+		if Aboard.carrying(game):
+			_text(page, guests_advice(game)).name = "GuestsDark"
 		_chip(ui, _row(page), Words.action(game, {"type": "travel", "to": to, "dark": true}), {"type": "travel", "to": to, "dark": true})
 
 
@@ -2649,6 +2678,7 @@ static func _market(ui, page: Node) -> void:
 	_cry(ui, page, "vendors")
 	_traveller(ui, page)
 	_stalls(ui, page)
+	RigPage.here(ui, page)
 	_samples(ui, page)
 
 
@@ -3270,7 +3300,8 @@ static func _fight(ui, page: Node) -> void:
 static func _samples(ui, page: Node) -> void:
 	var game = ui.game
 	var kind: String = Expedition.kind_of(game)
-	if game.finds.is_empty() and game.expedition.is_empty() and kind == "" and not Expedition.buys_here(game):
+	var finds: Array = game.finds.keys().filter(func(id): return not Rigs.is_kind(ui.data, Expedition.kind_of_item(ui.data, id)))      # ore and gas have their own part (rig_page.gd)
+	if finds.is_empty() and game.expedition.is_empty() and kind == "" and not Expedition.buys_here(game):
 		return
 	_text(page, "Finds", true)
 	if game.expedition.has("rivals"):
@@ -3284,11 +3315,11 @@ static func _samples(ui, page: Node) -> void:
 		_text(page, "The landing party is out. You can take %d more, and each one fills a crate. You won't know what they're worth until you test them or sell them." % game.expedition.left)
 	else:
 		var held: PackedStringArray = []
-		for id in game.finds:
+		for id in finds:
 			held.append("%d %s%s" % [game.finds[id].raw + game.finds[id].tested, Expedition.item(ui.data, id).name.to_lower(), " (%s)" % game.known[id] if game.known.has(id) else ""])
 		_text(page, "Aboard: %s." % (", ".join(held) if not held.is_empty() else "nothing"))
 		var plants := _row(page)
-		for id in game.finds:
+		for id in finds:
 			if ResourceLoader.exists("res://art/pic/things/plant-%s.webp" % id):
 				_picture(plants, "things/plant-" + id, 90, 160)
 		if kind != "":
@@ -3296,15 +3327,15 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, ui.data.expeditions.kinds[kind].get("wild_ground" if Expedition.wild_now(ui.game, ui.data.expeditions.kinds[kind], ui.game.port) else "ground") if why == "" else "Exploring: %s." % why)
 			if Expedition.picked_over(game, ui.data.expeditions.kinds[kind]):
 				_text(page, "Someone's already picked the rare plants here. It'll be a while before there are more.")
-		if not game.finds.is_empty() and not Expedition.buys_here(game):
+		if not finds.is_empty() and not Expedition.buys_here(game):
 			var shown: PackedStringArray = []
-			for id in game.finds:
+			for id in finds:
 				if Expedition.kind_of_item(ui.data, id) == "botanical":
 					for place in Expedition.buyers_of(game, id).slice(0, 3):
 						var name: String = "%s (%s)" % [Words.port(ui.data, place), ui.data.systems[ui.data.system_of(place)].name]
 						if not name in shown:
 							shown.append(name)
-			var cheap: bool = game.finds.keys().any(func(id): return Expedition.scrap_here(game, id))
+			var cheap: bool = finds.any(func(id): return Expedition.scrap_here(game, id))
 			_text(page, "Nobody here pays a proper price for finds. %s%s" % ["A dock hand will give you a little for plants, or you can throw them out to make room." if cheap else "You can throw them out to make room.", " They sell for more at: %s." % ", ".join(shown) if not shown.is_empty() else ""])
 		if Expedition.buys_here(game):
 			_text(page, "They buy finds here, and pay more for tested ones. They'll take %d crates of each per visit." % ui.data.expeditions.buyer_cap)
@@ -3327,7 +3358,7 @@ static func _samples(ui, page: Node) -> void:
 			_text(page, "You still owe %d cr for the laboratory, taken from your sales of finds." % game.lab_deal.owed)
 	var row := _row(page)
 	for a in game.legal_actions():
-		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "discard_finds", "lab_deal", "salvage_lab", "take_backing"]:
+		if a.type in ["survey", "take", "finish", "test_finds", "sell_finds", "discard_finds", "lab_deal", "salvage_lab", "take_backing"] and not Rigs.is_kind(ui.data, Expedition.kind_of_item(ui.data, a.get("item", ""))):
 			_chip(ui, row, Words.action(game, a), a)
 
 

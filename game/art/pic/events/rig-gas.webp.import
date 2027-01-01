@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0fovesmguffj"
-path="res://.godot/imported/decryption.webp-1a4d3c4ebe83d5dee861fd95e3b3dc8b.ctex"
+uid="uid://bbtmlyljlojfx"
+path="res://.godot/imported/rig-gas.webp-04f0e4a23006e835b25bbd651e70be86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pic/pods/decryption.webp"
-dest_files=["res://.godot/imported/decryption.webp-1a4d3c4ebe83d5dee861fd95e3b3dc8b.ctex"]
+source_file="res://art/pic/events/rig-gas.webp"
+dest_files=["res://.godot/imported/rig-gas.webp-04f0e4a23006e835b25bbd651e70be86.ctex"]
 
 [params]
 

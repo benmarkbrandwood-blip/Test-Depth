@@ -26,6 +26,7 @@ const VERBS := {
 	"treat": "treat the crew, a night on the town, stand them drinks",
 	"patch": "patch a broken part of the ship cheaply, such as the water recycler",
 	"repair": "repair a broken part of the ship properly, such as the water recycler",
+	"rig_out": "go out to mine ore or skim gas",
 	"survey": "go planetside to explore and gather finds, such as plants or relics",
 	"test_finds": "test the finds in the laboratory",
 	"sell_finds": "sell the finds (plants, relics) to a research station or a yard",
@@ -401,7 +402,7 @@ static func actions(game, word: String, line: String, seen: Dictionary = {}) -> 
 			var ok := func(id): return (Pods.can_fit(game, id) if word == "fit" else Pods.can_unfit(game, id)) == ""
 			var pool: Array = named if not named.is_empty() else data.pods.keys().filter(func(id): return data.pods[id].offered)
 			return pool.filter(ok).map(func(id): return {"type": word, "pod": id})
-		"survey", "test_finds", "sell_finds":
+		"survey", "test_finds", "sell_finds", "rig_out":
 			return game.legal_actions().filter(func(a): return a.type == word)
 		"integrity":
 			return [{"type": "read_integrity"}]

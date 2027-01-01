@@ -252,9 +252,9 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 249, "249 jobs")
+	check(data.jobs.size() == 294, "294 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
-	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 64, "64 jobs with a decision")
+	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 72, "72 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
 	for route in expected.journey_cost:
 		var p: PackedStringArray = route.split(">")
@@ -360,12 +360,14 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v39.json")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v40.json")
 	if OS.get_environment("WRITE_GOLDEN") != "":
 		FileAccess.open(OS.get_environment("WRITE_GOLDEN"), FileAccess.WRITE).store_string(Save.to_text(game))
-	check(Save.to_text(game) == golden, "saving matches the version 39 file on disk")
+	check(Save.to_text(game) == golden, "saving matches the version 40 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 39 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 40 file loads and saves unchanged")
+	var v39: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v39.json"), data)     # before ore, gas and the six at Command
+	check(v39.game != null and Save.to_text(v39.game) == golden, "a version 39 save still loads")
 	var v38: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v38.json"), data)     # before the Moons' own work
 	check(v38.game != null and Save.to_text(v38.game) == golden, "a version 38 save still loads")
 	var v37: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v37.json"), data)     # before the diary
@@ -2100,8 +2102,7 @@ func test_pods() -> void:
 	check(Reader.actions(game, "fit", "put on an extra hold") == [{"type": "fit", "pod": "cargo"}], "typed orders fit it, by its words")
 	check(Reader.actions(game, "fit", "fit the brig").map(func(a): return a.pod) == ["brig"], "or the brig by name")
 	check(data.has_yard("kilnholm") and not data.has_yard("haven"), "Kilnholm has a yard and Haven has none")
-	check(not game.legal_actions().any(func(a): return a.type == "fit" and a.pod == "berths"), "and not a pod nobody fits yet")
-	check(game.apply({"type": "fit", "pod": "berths"}) != "", "a pod not on offer is refused")
+	check(game.apply({"type": "fit", "pod": "decryption"}) != "", "a pod that there isn't is refused")
 	var cash: int = game.cash
 	var day: int = game.day()
 	check(game.apply({"type": "fit", "pod": "cargo"}) == "", "the cargo pod is fitted")
@@ -4311,15 +4312,6 @@ func test_deck() -> void:
 	game.apply({"type": "talent", "post": "rauth"})
 	game.apply({"type": "study"})
 	check(game.deciding.is_empty() and game.job.is_empty() and game.cash > cash + Jobs.scaled(700, scale) - 400, "no bad cards left: the job is paid")
-	game = fresh()
-	game.chapter = _closed()
-	game.pods = ["decryption"]
-	game.apply({"type": "accept", "job": "j213"})
-	sail(game, "rafe")
-	check(moves(game).any(func(m): return m.type == "talent" and m.post == "decryption"), "a fitted decryption core lends its talent to a cipher")
-	var bad_before: int = Deck.state(game).bad
-	game.apply({"type": "talent", "post": "decryption"})
-	check(Deck.state(game).bad == bad_before - 1, "and strikes a bad card")
 	game = fresh()                               # blind play always ends
 	game.apply({"type": "accept", "job": "j216"})
 	sail(game, "kilnholm")
@@ -7787,6 +7779,176 @@ func test_command() -> void:
 	check(not JSON.stringify(data.comms.command.people).contains("Brandt"), "Brandt is not on the list")
 
 
+# Mining and gas skimming (core/rigs.gd): by hand and with the rig, sold, and carried to order.
+func test_rigs() -> void:
+	var Rigs = load("res://core/rigs.gd")
+	var W = load("res://ui/words.gd")
+	var make := func(port: String, pods: Array, n := 1):
+		var g = fresh(n)
+		g.chapter = _closed()
+		g.port = port
+		g.pods = pods
+		g.cash = 5000
+		g.visit = g.new_visit()
+		return g
+	var saves := func(g): return Save.from_text(Save.to_text(g), data).error == "" and Save.to_text(Save.from_text(Save.to_text(g), data).game) == Save.to_text(g)
+	var systems := {}
+	for kind in data.rigs.kinds:
+		for port in data.rigs.kinds[kind].sites:
+			systems[data.system_of(port)] = true
+			check(Rigs.kind_at(data, port) == kind, "%s is worked for one thing" % port)
+			var near: Array = data.pods[data.rigs.kinds[kind].pod].yards
+			check(near.size() >= 3, "and the rig is sold at several yards")
+	check(systems.size() >= 12, "there's rock or gas in nearly every system: %d" % systems.size())
+	check(not data.pods.has("decryption") and data.pods.values().all(func(p): return p.offered), "every pod there is can be bought")
+	for kind in data.rigs.kinds:
+		var port: String = data.rigs.kinds[kind].sites.keys()[0]
+		var worth := {}
+		for pods in [[], [data.rigs.kinds[kind].pod]]:
+			worth[pods.size()] = 0
+			var broke := 0
+			for n in 60:
+				var g = make.call(port, pods, n + 1)
+				var day: int = g.day()
+				check(g.legal_actions().has({"type": "rig_out"}) and g.apply({"type": "rig_out"}) == "" and g.day() == day + 1, "out for a day")
+				check(g.apply({"type": "travel", "to": "haven"}) != "" and g.apply({"type": "rig", "do": "nonsense"}) != "" and g.apply({"type": "rig"}) != "", "and busy")
+				check(W.event(data, g.events[0], 0) != "", "told")
+				var turns := 0
+				while Rigs.out(g):
+					check(saves.call(g) and g.legal_actions() == Rigs.moves(g) and turns < 10, "saved in the middle")
+					check(pods.size() == 1 or not g.legal_actions().has({"type": "rig", "do": "deep"}), "the deep cut needs the rig")
+					check(g.apply(load("res://tests/rig_player.gd").pick(g)) == "", "a turn")
+					turns += 1
+					for e in g.events:
+						check(W.event(data, e, 0) != "", "%s is told" % e.kind)
+						broke += 1 if e.kind == "rig_home" and e.broke == 1 else 0
+				for id in g.finds:
+					worth[pods.size()] += g.finds[id].raw * load("res://core/expedition.gd").item(data, id).value
+				check(g.apply({"type": "rig_out"}) != "" and Rigs.rested(g, port) > 0, "and it has to settle")
+			check(broke <= 15, "a careful crew seldom breaks anything: %d of 60" % broke)
+		check(worth[0] > 0 and worth[1] > worth[0] * 2, "%s: the rig brings back more than twice as much: %s" % [kind, worth])
+		var greedy := 0
+		for n in 40:
+			var g = make.call(port, [data.rigs.kinds[kind].pod], n + 1)
+			g.apply({"type": "rig_out"})
+			while Rigs.out(g):
+				g.apply(Rigs.moves(g).filter(func(m): return m["do"] in ["deep", "back"])[0])
+				greedy += g.events.filter(func(e): return e.kind == "rig_home" and e.broke == 1).size()
+		check(greedy >= 30, "and a greedy one nearly always does: %d of 40" % greedy)
+	# selling: little beside the diggings, more where it's needed, and anywhere with the card
+	var E = load("res://core/expedition.gd")
+	var ship = make.call("rafe", [])
+	ship.finds = {"ironore": {"raw": 12, "tested": 0}}
+	var low: int = E.price(ship, "ironore", "raw")
+	ship.port = "kilnholm"
+	ship.visit = ship.new_visit()
+	var cash: int = ship.cash
+	var high: int = E.price(ship, "ironore", "raw")
+	check(absi(high - low * 2) <= 1 and not ship.legal_actions().has({"type": "test_finds"}), "Kilnholm pays twice what the diggings do, and there's nothing to test")
+	check(ship.apply({"type": "sell_finds", "item": "ironore", "which": "raw"}) == "" and ship.cash == cash + 10 * high and ship.finds.ironore.raw == 2, "ten crates a visit")
+	check(ship.lab_deal.visits.is_empty() and saves.call(ship), "and the plant buyers don't count it")
+	ship.port = "greenreach"
+	ship.visit = ship.new_visit()
+	check(E.can_sell(ship, "ironore", "raw") == 0, "nobody at Greenreach wants it")
+	ship.matters["rig_sales"] = {"ore": data.rigs.card_after}
+	check(E.can_sell(ship, "ironore", "raw") == 2, "until there's a card")
+	# a contract waits until there's enough of it, and takes the plainest that will do
+	var hauler = make.call("rafe", [])
+	check(hauler.legal_actions().has({"type": "accept", "job": "j274"}) or load("res://core/jobs.gd").refusal(hauler, data.jobs.j274) == "", "anybody can take it")
+	hauler.job = {"id": "j274", "day": hauler.day(), "pay": 800, "scale": 10000, "days": 20}
+	hauler.finds = {"ironore": {"raw": 3, "tested": 0}, "silverore": {"raw": 1, "tested": 0}}
+	sail(hauler, "kilnholm")
+	check(hauler.job.get("id", "") == "j274" and hauler.finds.ironore.raw == 3, "four isn't five: the job stays open")
+	hauler.finds.silverore.raw = 3
+	sail(hauler, "haven")
+	cash = hauler.cash
+	sail(hauler, "kilnholm")
+	check(hauler.job.is_empty() and not hauler.finds.has("ironore") and hauler.finds.silverore.raw == 1, "delivered, the plain ore first: %s" % hauler.finds)
+	# the last day to name the spy, or an empty post, waits until the crew are back
+	for what in ["asked", "post"]:
+		var late = make.call("rafe", [])
+		late.apply({"type": "rig_out"})
+		if what == "asked":
+			late.verdict = "asked"
+		else:
+			late.vacancy = data.replacements.keys()[0]
+		check(late.legal_actions().all(func(a): return a.type == "rig") and late.apply({"type": "rig", "do": "easy"}) == "" and late.apply({"type": "rig", "do": "back"}) == "", "%s: the trip can be finished" % what)
+		check(late.legal_actions().all(func(a): return a.type in ["name_spy", "name_none", "hire"]), "and then it's asked")
+	# after the war, with another career, it's all still there
+	var old = make.call("kettle", [])
+	old.career = {"id": "bounty", "owed": 0, "day": 1}
+	check(old.legal_actions().has({"type": "fit", "pod": "skimmer"}) and old.legal_actions().has({"type": "rig_out"}), "no career is needed for it")
+	var later = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-0.1.5-after-supper.json"), data).game
+	later.port = "rafe"
+	later.at = ""
+	later.visit = later.new_visit()
+	check(Rigs.why_not(later) == "" and Rigs.start(later) == "", "nor does the end of the story stop it")
+
+
+# People being carried: the drive is a secret, the choice is the Captain's, and the consequences are real (core/aboard.gd).
+func test_aboard() -> void:
+	var Aboard = load("res://core/aboard.gd")
+	var W = load("res://ui/words.gd")
+	var make := func(n: int):
+		var g = fresh(n)
+		g.chapter = _closed()
+		g.cash = 9000
+		g.dive_in = 0
+		return g
+	var bare = make.call(1)
+	check(load("res://core/jobs.gd").refusal(bare, data.jobs.j307).contains("berths") and load("res://core/jobs.gd").refusal(bare, data.jobs.j299).contains("void liner"), "a job says which pod it needs")
+	bare.pods = ["berths"]
+	check(load("res://core/jobs.gd").refusal(bare, data.jobs.j307) == "", "and then it can be taken")
+	bare.job = {"id": "j307", "day": bare.day(), "pay": 700, "scale": 10000, "days": 20}
+	bare.port = "kilnholm"
+	bare.visit = bare.new_visit()
+	check(load("res://core/pods.gd").can_unfit(bare, "berths") == "there are people in the bunks", "the bunks stay while they're full")
+	for under in [false, true]:
+		var g = make.call(2)
+		g.pods = ["berths"]
+		g.job = {"id": "j307", "day": g.day(), "pay": 700, "scale": 10000, "days": 20}
+		g.dive_in = 1
+		check(g.apply({"type": "travel", "to": "greenreach"}) == "" and g.voyage.has("hunter"), "a hunter's due")
+		g.apply({"type": "wait", "watches": g.voyage.hunter - g.watch})
+		check(g.dive.is_empty() and g.duel.get("open", 0) == 1 and not g.job.has("seen"), "it's met in the open")
+		check(W.event(data, g.events.filter(func(e): return e.kind == "duel")[0], 0).contains("passengers"), "and that's said")
+		check(Save.from_text(Save.to_text(g), data).error == "", "saved")
+		if under:
+			check(g.legal_actions().has({"type": "go_down"}) and g.apply({"type": "go_down"}) == "" and not g.dive.is_empty() and g.job.has("seen"), "the Captain can go under all the same")
+			check(Save.from_text(Save.to_text(g), data).error == "", "saved")
+			g.dive = {}
+		else:
+			g.duel = {}
+		g.voyage["arrive"] = g.watch + 1
+		g.apply({"type": "wait", "watches": 1})
+		check(g.port == "greenreach" and g.job.is_empty(), "delivered")
+		check(Aboard.talked(g) == under, "they talk only if they saw it")
+		var met := 0
+		for n in 300:
+			met += 1 if Aboard.hunted(g) else 0
+		check((met > 70 and met < 140) if under else met == 0, "and hunters come more often: %d of 300" % met)
+		g.watch += data.rules.guests.days * g.WATCHES_PER_DAY
+		check(not Aboard.talked(g), "until it's forgotten")
+	var dark = make.call(3)
+	dark.pods = ["berths"]
+	dark.job = {"id": "j307", "day": dark.day(), "pay": 700, "scale": 10000, "days": 20}
+	check(dark.apply({"type": "travel", "to": "greenreach", "dark": true}) == "" and dark.job.has("seen"), "a silent run is seen too")
+	check(make.call(4).apply({"type": "go_down"}) != "", "only then")
+	# the void liner: inspectors hardly ever find what's behind it
+	var found := {}
+	for pods in [[], ["void_liner"]]:
+		found[pods.size()] = 0
+		for n in 600:
+			var g = make.call(n + 1)
+			g.pods = pods
+			g.cargo = {"stimulants": 2}
+			g.cargo_cost = {"stimulants": 100}
+			g.events = []
+			load("res://core/ship.gd").inspect_and_wear(g)
+			found[pods.size()] += g.events.filter(func(e): return e.kind == "seized").size()
+	check(found[1] * 2 < found[0], "what's behind the lining is found less than half as often: %s" % found)
+
+
 func test_blood() -> void:
 	var Moons = load("res://core/moons.gd")
 	var Blood = load("res://core/blood.gd")
@@ -8066,7 +8228,7 @@ func test_moons_own_work() -> void:
 	for c in [[{"proof": {"mirror": 3}}, 2, "mirror"], [{"proof": {"mirror": 4}}, 3, "mirror"], [{"proof": {"mirror": 1}}, 0, "mirror"], [{"early": {"mirror": 2}}, 2, "mirror"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4, "hearth": 1}}, 3, "ledger"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4}}, 3, "ledger"]]:
 		var old = load("res://core/test_game.gd").after_hollow(data, 6)
 		old.moons.merge(c[0].duplicate(true), true)
-		var got: Dictionary = Save.from_text(Save.to_text(old).replace('"version": 39', '"version": 38').replace('"version":39', '"version":38'), data)
+		var got: Dictionary = Save.from_text(Save.to_text(old).replace('"version": %d' % Save.VERSION, '"version": 38').replace('"version":%d' % Save.VERSION, '"version":38'), data)
 		check(got.error == "" and got.game.moons.get("proof", {}).get("mirror", 0) == c[1] and Moons.active(got.game) == c[2], "an older save with %s: %s" % [c[0], got.error])
 		if got.game != null:
 			check(Save.from_text(Save.to_text(got.game), data).game.moons == got.game.moons, "and it is converted only once")

@@ -287,6 +287,89 @@
    "once": true
   },
   {
+   "id": "career_mining",
+   "weight": 4,
+   "lines": [
+    "We're miners now. They've bolted a laser to the side of a ship that isn't supposed to exist, and given us all hats. {engineer} has drawn a face on theirs. I've never been so proud of anyone."
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "mining"
+   },
+   "once": true
+  },
+  {
+   "id": "career_skimming",
+   "weight": 4,
+   "lines": [
+    {
+     "text": "Gas. We're to fly into the tops of clouds with our mouths open, like one of those enormous fish. {navigator} went and read the whole manual, and came back rather quiet.",
+     "original": true
+    }
+   ],
+   "on": [
+    "career"
+   ],
+   "if": {
+    "id": "skimming"
+   },
+   "once": true
+  },
+  {
+   "id": "rig_first_ore",
+   "weight": 4,
+   "lines": [
+    "I cut a rock today. I mean that I held the lamp while other people cut a rock, but I held it very well. Under all that grey there was a seam as green as a pond. Nobody'd ever seen it before. I keep thinking about that."
+   ],
+   "on": [
+    "rig_home"
+   ],
+   "if": {
+    "of": "ore,broke"
+   },
+   "once": true
+  },
+  {
+   "id": "rig_first_gas",
+   "weight": 4,
+   "lines": [
+    "We went down into the clouds today, and it was all gold, with brown underneath, and a wind like somebody humming through a door. I'd have stayed longer. The hull had other ideas."
+   ],
+   "on": [
+    "rig_home"
+   ],
+   "if": {
+    "of": "gas,broke"
+   },
+   "once": true
+  },
+  {
+   "id": "rig_broke",
+   "weight": 5,
+   "lines": [
+    "I asked for one more, and I shouldn't have. Everybody's all right. I've counted them twice. {engineer} didn't say \"I told you so,\" and I could hear them not saying it all the way home.",
+    "We lost half the load and a good piece of the gear, because I was greedy for about a minute and a half. I've written that down where I'll see it."
+   ],
+   "on": [
+    "rig_home"
+   ],
+   "if": {
+    "broke": 1
+   }
+  },
+  {
+   "id": "guests_saw",
+   "weight": 6,
+   "lines": [
+    "We went under with passengers aboard. I gave the order, and I'd give it again, I think. They all came to the window. One of them was crying, because it was beautiful. And by the end of the week the whole lane will know."
+   ],
+   "on": [
+    "guests_saw"
+   ]
+  },
+  {
    "id": "career_trade",
    "weight": 4,
    "lines": [

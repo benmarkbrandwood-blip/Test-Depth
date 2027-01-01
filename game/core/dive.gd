@@ -13,10 +13,12 @@ const Gifts = preload("gifts.gd")
 const After = preload("after.gd")
 const Chord = preload("chord.gd")
 const Troubles = preload("troubles.gd")
+const Aboard = preload("aboard.gd")
 
 
 static func start(game, intercept := false) -> void:
 	var rules: Dictionary = game.data.rules.dive
+	Aboard.saw(game)
 	game.dive = {"turn": 0, "search": 0, "heat": 0, "offset": game.rng.between("events", 0, rules.cycle - 1), "known": 0}
 	if Gifts.has(game, "mirror"):
 		game.dive["known"] = 1         # Mirror's protocol: the hunter's sweep is read from the first turn

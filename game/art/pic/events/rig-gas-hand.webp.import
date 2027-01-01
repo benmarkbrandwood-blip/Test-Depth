@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0ss3vpa1vgxm"
-path="res://.godot/imported/pod-decryption.webp-3f8783524e89c2335d77277b97b2478c.ctex"
+uid="uid://lhv7ehx7qf0v"
+path="res://.godot/imported/rig-gas-hand.webp-ae4467e4be97daff58cc05d46ebb365a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/pic/rooms/pod-decryption.webp"
-dest_files=["res://.godot/imported/pod-decryption.webp-3f8783524e89c2335d77277b97b2478c.ctex"]
+source_file="res://art/pic/events/rig-gas-hand.webp"
+dest_files=["res://.godot/imported/rig-gas-hand.webp-ae4467e4be97daff58cc05d46ebb365a.ctex"]
 
 [params]
 

@@ -25,6 +25,8 @@ const Deck = preload("deck.gd")
 const Hack = preload("hack.gd")
 const After = preload("after.gd")
 const Routes = preload("routes.gd")
+const Aboard = preload("aboard.gd")
+const Yards = preload("yards.gd")
 
 
 # Jobs that can be taken now: the candidates that nothing in the way of the hold, the jobs in hand or the clock forbids.
@@ -35,6 +37,8 @@ static func offers(game) -> Array:
 # Why this offer cannot be taken now ("" if it can). With a job in hand a second may be taken only if both are plain deliveries,
 # the crates fit the hold, and every job can still be delivered on time (G55, docs/plan-g55-more-than-one-job.md).
 static func refusal(game, offer: Dictionary) -> String:
+	if offer.has("needs") and not Pods.ready(game, offer.needs):
+		return "it needs a pod called %s, and the nearest yard that fits one is at %s" % [game.data.pods[offer.needs].name.to_lower(), game.data.ports[Yards.nearest(game, game.data.pods[offer.needs].yards)].name]
 	if not game.job.is_empty():
 		if not plain(game.data.jobs[offer.id]) or not held_plain(game):
 			return "that kind of job is done alone: finish the job in hand first"
@@ -342,6 +346,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 		game.dive_in = 1          # a Moon's trial: they know what the ship is listening for
 	var cost: int = days * _day_cost(game, game.port) + Money.mooring(game, to)
 	Money.pay(game, cost)
+	if dark:
+		Aboard.saw(game)
 	game.voyage = {"to": to, "arrive": game.watch + days * game.WATCHES_PER_DAY, "from": game.port, "left": game.watch}
 	var halfway: int = game.watch + days * game.WATCHES_PER_DAY / 2
 	if game.dive_in > 0 and not peace:
@@ -382,6 +388,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 		elif After.hunted(game):                  # Part 2: somebody has paid for this one
 			game.voyage["hunter"] = halfway
 			game.voyage["hired"] = 1
+		elif Aboard.hunted(game):                 # passengers who saw too much have been talking
+			game.voyage["hunter"] = halfway
 		elif not peace:
 			var sent: String = Peril.radar(game)          # the enemy knows where the ship is
 			if sent != "":
@@ -420,6 +428,7 @@ static func go_under(game) -> String:
 		return "there's no need to go back under now"
 	var rules: Dictionary = game.data.rules.go_under
 	Money.pay(game, go_under_cost(game))
+	Aboard.saw(game)
 	var v: Dictionary = game.voyage
 	var met: bool = v.has("surfaced")     # a hunter has come and gone; if not, one comes, as on any silent run
 	v.erase("surfaced")
@@ -452,6 +461,7 @@ static func expire(game) -> void:
 	for job in more.duplicate():             # the jobs waiting behind the first are lost on their own
 		if game.day() > last_day(game, job):
 			more.erase(job)
+			Aboard.ashore(game, job)
 			var left: String = job.id
 			game.change_standing({game.data.ports[game.data.jobs[left].from_port].faction: -forfeit_cost(game.data, left)})
 			remember_client(game, game.data.jobs[left].from_port, false)
@@ -463,6 +473,7 @@ static func expire(game) -> void:
 		return
 	var id: String = game.job.id
 	var taken: int = game.job.day
+	Aboard.ashore(game, game.job)
 	game.change_standing({game.data.ports[game.data.jobs[id].from_port].faction: -forfeit_cost(game.data, id)})
 	game.job = {}
 	remember_client(game, game.data.jobs[id].from_port, false)
@@ -530,11 +541,14 @@ static func arrive(game) -> void:
 	_deliver_more(game, to)
 	if not game.job.is_empty() and data.jobs[game.job.id].to_port == to:
 		var entry: Dictionary = data.jobs[game.job.id]
+		Aboard.ashore(game, game.job)
 		var late: int = maxi(0, game.day() - game.job.day - allowed(game, game.job))
 		if game.job.has("lure"):         # the trap: the client never existed, and the ship is boarded as it docks
 			game.job = {}
 			game.events.append({"kind": "lure_sprung"})
 			Scanner.rob(game)
+		elif entry.has("fetch") and not _handed(game, entry):      # not enough of it yet: the job stays open until its last day
+			pass
 		elif entry.get("hunt", "") != "" and not game.job.has("got"):      # no raider boarded: nothing to show for it
 			game.job = {}
 			game.events.append({"kind": "hunt_empty"})
@@ -567,8 +581,9 @@ static func _deliver_more(game, to: String) -> void:
 	var more: Array = game.matters.get("jobs", [])
 	for job in more.duplicate():
 		var entry: Dictionary = game.data.jobs[job.id]
-		if entry.to_port != to:
+		if entry.to_port != to or entry.has("fetch") and not _handed(game, entry):
 			continue
+		Aboard.ashore(game, job)
 		more.erase(job)
 		_pay(game, job.pay, maxi(0, game.day() - job.day - allowed(game, job)), job.id)
 		game.delivered[entry.from_port] = game.delivered.get(entry.from_port, 0) + 1
@@ -576,6 +591,15 @@ static func _deliver_more(game, to: String) -> void:
 			game.change_standing({game.data.ports[entry.from_port].faction: 1})
 	if more.is_empty():
 		game.matters.erase("jobs")
+
+
+# A contract for ore or gas: what was asked for comes out of the hold. False, and told, when there isn't enough.
+static func _handed(game, entry: Dictionary) -> bool:
+	var Rigs = load("res://core/rigs.gd")
+	if Rigs.hand_over(game, entry.fetch):
+		return true
+	game.events.append({"kind": "fetch_short", "job": entry.id, "have": Rigs.held_for(game, entry.fetch)})
+	return false
 
 
 static func _day_cost(game, place: String) -> int:
@@ -618,6 +642,8 @@ static func decide(game, choice: Variant) -> String:
 	if option.roll_needed > 0:
 		var die: int = game.rng.between("dice", 1, 6)
 		var bonus: int = game.data.rules.risk_bonus if game.day() <= game.nerve_until else 0
+		if game.data.jobs[game.job.id].type == "smuggling" and Pods.ready(game, "void_liner"):      # it's behind the lining
+			bonus += 1
 		var total: int = die + bonus - (1 if game.morale <= 2 else 0)
 		game.nerve_until = game.day() + game.data.rules.risk_bonus_days
 		passed = total >= option.roll_needed

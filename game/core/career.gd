@@ -4,8 +4,8 @@ extends RefCounted
 
 const Pods = preload("pods.gd")
 
-const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", "trade", "marque", "freelance"]
-const POD := {"bounty": "brig", "kidnap": "brig", "tracking": "antenna"}      # what a line of work cannot do without
+const KINDS := ["bounty", "botany", "tracking", "kidnap", "assassin", "relics", "mining", "skimming", "trade", "marque", "freelance"]
+const POD := {"bounty": "brig", "kidnap": "brig", "tracking": "antenna", "mining": "mining", "skimming": "skimmer"}      # what a line of work cannot do without
 
 
 static var quick := false      # the quick storyline setting: no days to settle in before the offer and the brief

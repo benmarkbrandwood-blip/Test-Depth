@@ -674,7 +674,51 @@
     "piracy",
     "what kind of work"
    ],
-   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, tracking, and darker work, such as kidnapping, killing for hire and relic hunting. If you're good at something, you'll be offered more of it. Command may help you to start a career. Darker work means witnesses, and some of the crew won't like it."
+   "answer": "What you do shapes what is offered: trading, jobs, bounty hunting, plant expeditions, mining, gas skimming, tracking, and darker work, such as kidnapping, killing for hire and relic hunting. If you're good at something, you'll be offered more of it. Command may help you to start a career. Darker work means witnesses, and some of the crew won't like it."
+  },
+  {
+   "name": "rigs",
+    "hint": "ore and gas",
+   "words": [
+    "mining",
+    "miner",
+    "mine ore",
+    "ore",
+    "asteroid",
+    "asteroids",
+    "gas skimming",
+    "skimming",
+    "skim gas",
+    "skimmer",
+    "helium",
+    "hydrogen"
+   ],
+   "answer": "Dock at a mining place for ore, or at a gas world for gas, and look on the Dock page. Each thing you do puts strain on the rock or the hull, so watch the signs, ease off when it's restless, and come back before something breaks. Anyone can do a little by hand. A mining rig or a gas skimmer, fitted at a shipyard, brings back far more. The Map tells you where to go."
+  },
+  {
+   "name": "passengers",
+    "hint": "passengers",
+   "words": [
+    "passenger",
+    "passengers",
+    "berths",
+    "bunks",
+    "carry people",
+    "take people"
+   ],
+   "answer": "With passenger berths fitted, you'll be offered parties of people who need a way to somewhere. They don't know about our drive, Captain. If we go under while they're aboard, they'll see it, and they'll tell people, and hunters will come looking for us more often for a while. It's your choice."
+  },
+  {
+   "name": "liner",
+    "hint": "the void liner",
+   "words": [
+    "void liner",
+    "liner",
+    "hide cargo",
+    "inspector",
+    "inspectors"
+   ],
+   "answer": "A void liner is a hidden space behind the wall of the hold. Inspectors hardly ever find what's in it, but if they do, the fine is twice as big. Some people will only send their goods with a ship that has one. Kilnholm, Hulk and Crossing can fit it."
   },
   {
    "name": "bounty",

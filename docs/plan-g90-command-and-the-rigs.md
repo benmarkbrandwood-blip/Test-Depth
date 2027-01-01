@@ -1,0 +1,56 @@
+# G90: Command names its own, and work on rocks and clouds
+
+**Librarian type:** plan
+**Spoilers** (the first two parts). Asked for by the operator on 2027-01-01. Built the same day, for the second build of 0.2.0.
+
+## What was asked
+
+1. Nobody knows who made the relics: not people, and not the Moons. They set a mood early on, and leave room for later.
+2. Ledger's calendar, laid beside the orders of six people in Haldmark's upper ranks, shows Brandt and the Captain who is being used. They're left where they are, so that the Demons don't know that we know. It's settled after Warden. Nothing confirms or rules out Brandt (`core/command.gd`).
+3. Mining and gas skimming as careers, with jobs, for somebody who would rather do that than the story, or after it.
+4. The decryption core goes: the ship can break in by itself since G89.
+5. The void liner and the passenger berths become real, with jobs of their own.
+6. The drive is a secret. Passengers who see it will talk. **The choice is the player's**; the crew advise, and the consequences are enforced. Passengers are never told or warned.
+
+## Ore and gas (`core/rigs.gd`, `data/rigs.json`, `ui/rig_page.gd`)
+
+One set of rules for both. At a place with rock or gas the Dock page offers a trip: one day out, then up to eight turns of one watch. Each turn a sign says how the rock or the cloud is behaving, and every choice shows the strain it would add, as a least and a most. At 12 something gives way: half the load is lost, and there's 250 cr to pay. So nothing is hidden, and a careful crew seldom breaks anything.
+
+- **By hand** anybody can take the easy pickings, and nothing better than the second grade. **With the rig** there are two more ways to work, and the best grades: more than twice the worth.
+- A place has to settle for four days after a trip, so the work moves about.
+- It's sold at works, yards and markets that need it; the diggings themselves pay little. After selling to four buyers there's a card, and it sells anywhere: that is the step that removes a chore.
+- **Orders** (25 of them) ask for so many crates of a grade. The ore or gas has to be found first. An order waits until there's enough of it, and takes the plainest that will do.
+- It can be done under any career, and after the war.
+
+| System has | Places |
+|---|---|
+| Ore | Rafe, Tinker, Oxide, Cinder, Umbra, Slag, Dune, Skerry, Verger |
+| Gas | Kettle, Skimmer, Farside, Rigg, Pennant, Respite, Quad, Wick, Glimmer |
+
+Twelve of the thirteen systems have one or the other; there is none in Brine. **Mining rig** (900 cr): Kilnholm, Hulk, Tinker. **Gas skimmer** (900 cr): Kilnholm, Hulk, Kettle, Tinker, Slipway, Crossing. Those are the yards nearest to the work.
+
+## Carrying people, and hiding things
+
+- **Passenger berths** (800 cr; Kilnholm, Hulk, Slipway, Crossing): twelve parties of people.
+- **Void liner** (1,000 cr, and 4 crates of room; Kilnholm, Hulk, Crossing): hidden goods are found on one arrival in 30, and then the fine is double. Without it they're found on one in 12, and elixir at Rafe on one in three. (The first figure tried was one in eight, which made the liner worse than nothing.) Eight jobs that are given only to a ship with one.
+- **The drive** (`core/aboard.gd`). With passengers aboard, the navigator says beside every silent run what it would cost. A hunter on the way is met in the open, as a jump duel; "Go under anyway" is there on the first turn. If the ship goes under for any reason while they're aboard, they talk when they get off, and for 25 days each ordinary trip has an extra chance of a hunter: 25 in 100 on Easy, 35 on Normal, 45 on Hard. The Dock page says so while it lasts.
+
+## Rejected
+
+- Making rigs a kind of expedition: a place can only have one kind there, and several already have plants.
+- Forbidding subspace with passengers aboard: the operator wants it to be the player's choice.
+
+## How it was measured
+
+Test players on fresh seeds, 120 days, with the story moving on; the share still alive (targets 80, 50 and 30):
+
+| Career | Easy | Normal | Hard |
+|---|---|---|---|
+| Mining | 87 at edge 170, 100 at 175 | 81 at 200, 65 at 215, 25 at 240 | 62 at 145, 45 at 195 |
+| Gas skimming | 81 and 85 at 180 | 68 at 215, 35 at 230, 41 at 240 | 75 at 180, 25 at 225 |
+
+12 to 20 games a figure, so each can be out by 10 points or more. The edges were then set between those: mining 195, 222 and 220, skimming 180, 223 and 220. **Those last figures were read off the table, and not measured again.** Carrying passengers as a living, with trade between: 6 of 12 alive on Normal. The botanist and the relic hunter play as they did before (the same seeds, 24 games; the relic hunter one loss more of 8).
+
+**Found by testing:** the "Go under anyway" button was greyed out on the Helm; a void liner made an inspection worse than having none; and when the last day to name the spy came while the crew were out with the rig, the game offered only the rig's buttons and refused them. All three are put right, each with a test.
+
+**Tests:** 174 of 174 rule tests, 24 batches of random games and all seven screen parts, no failures.

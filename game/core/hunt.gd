@@ -52,6 +52,7 @@ static func stalk(game) -> String:
 		return "there's nothing to stalk"
 	var c: Dictionary = Scanner.contact(game)
 	var named: bool = game.voyage.has("contact_named")
+	load("res://core/aboard.gd").saw(game)
 	Scanner._clear(game)
 	game.voyage.erase("named")
 	if named:

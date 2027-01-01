@@ -9,6 +9,7 @@ const Market = preload("market.gd")
 const Money = preload("money.gd")
 const Pods = preload("pods.gd")
 const Jobs = preload("jobs.gd")
+const Rigs = preload("rigs.gd")
 
 
 # The kind of expedition this place offers, or "".
@@ -159,7 +160,7 @@ static func finish(game) -> String:
 
 # Raw finds whose lab is fitted.
 static func testable(game) -> Array:
-	return game.finds.keys().filter(func(id): return game.finds[id].raw > 0 and Pods.ready(game, game.data.expeditions.kinds[kind_of_item(game.data, id)].pod))
+	return game.finds.keys().filter(func(id): return game.finds[id].raw > 0 and not Rigs.is_kind(game.data, kind_of_item(game.data, id)) and Pods.ready(game, game.data.expeditions.kinds[kind_of_item(game.data, id)].pod))
 
 
 static func why_not_test(game) -> String:
@@ -188,6 +189,8 @@ static func test(game) -> String:
 # What this place pays per crate of one find, raw or tested; 0 when it does not buy that kind.
 static func price(game, id: String, which: String) -> int:
 	var kind: String = kind_of_item(game.data, id)
+	if Rigs.is_kind(game.data, kind):      # ore and gas: there's nothing to test
+		return Rigs.percent(game, kind) * item(game.data, id).value / 100 * Career.kind_percent(game, kind) / 100 if which == "raw" else 0
 	var buys: Dictionary = game.data.expeditions.kinds[kind].buyers.get(game.data.ports[game.port].kind, {})
 	if scrap_here(game, id):        # nobody here buys it properly: a dock hand takes plants cheap
 		buys = game.data.expeditions.scrap
@@ -245,13 +248,16 @@ static func agents_buy(game, id: String) -> bool:
 
 
 static func buys_here(game) -> bool:
-	return game.data.expeditions.kinds.values().any(func(k): return k.buyers.has(game.data.ports[game.port].kind)) \
+	return game.data.expeditions.kinds.values().any(func(k): return not k.has("rig") and k.buyers.has(game.data.ports[game.port].kind)) \
 		or game.finds.keys().any(func(id): return game.finds[id].tested > 0 and agents_buy(game, id))
 
 
 static func can_sell(game, id: String, which: String) -> int:
 	if not game.finds.has(id) or price(game, id, which) < 1 or not Market.is_open(game) or not game.expedition.is_empty():
 		return 0
+	var kind: String = kind_of_item(game.data, id)
+	if Rigs.is_kind(game.data, kind):
+		return maxi(0, mini(game.data.expeditions.kinds[kind].cap - game.visit.sold.get("find_" + kind, 0), game.finds[id][which]))
 	return maxi(0, mini(game.data.expeditions.buyer_cap - game.visit.sold.get("find_" + which, 0), game.finds[id][which]))
 
 
@@ -260,7 +266,7 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		return "nobody here wants those now"
 	var n := can_sell(game, id, which)
 	var got: int = n * price(game, id, which)
-	var paid: int = mini(game.lab_deal.owed, got * game.data.expeditions.deal.share / 100)     # toward a pod taken on payments
+	var paid: int = 0 if Rigs.is_kind(game.data, kind_of_item(game.data, id)) else mini(game.lab_deal.owed, got * game.data.expeditions.deal.share / 100)     # toward a pod taken on payments
 	game.lab_deal.owed -= paid
 	var toward := 0
 	if kind_of_item(game.data, id) == "botanical":
@@ -269,11 +275,14 @@ static func sell(game, id: Variant, which: Variant) -> String:
 		game.lab_deal.loan -= toward
 	toward += Career.repay(game, got - paid - toward)
 	game.cash += got - paid - toward
-	if not scrap_here(game, id) and not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold (not to a dock hand)
+	var rigged: bool = Rigs.is_kind(game.data, kind_of_item(game.data, id))
+	if rigged:
+		which = kind_of_item(game.data, id)      # counted apart from plants and relics
+	elif not scrap_here(game, id) and not game.visit.sold.has("find_counted"):       # one selling visit, however much is sold (not to a dock hand)
 		game.visit.sold["find_counted"] = 1
 		game.lab_deal.visits[game.port] = game.lab_deal.visits.get(game.port, 0) + 1
-	game.finds[id][which] -= n
-	if scarce(game.data, id):
+	game.finds[id]["raw" if rigged else which] -= n
+	if not rigged and scarce(game.data, id):
 		game.glut[game.port + "|" + id] = game.day()
 	var premium: Dictionary = game.data.expeditions.kinds[kind_of_item(game.data, id)].get("premium", {})
 	var new_paper := false
@@ -287,6 +296,8 @@ static func sell(game, id: Variant, which: Variant) -> String:
 	game.visit.sold["find_" + which] = game.visit.sold.get("find_" + which, 0) + n
 	game.known[id] = tier(game.data, id)
 	game.events.append({"kind": "sold_finds", "item": id, "which": which, "crates": n, "got": got, "paid": paid + toward})
+	if rigged:
+		Rigs.sold(game, which)
 	if new_paper:
 		game.events.append({"kind": "certified"})
 	return ""

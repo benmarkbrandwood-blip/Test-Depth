@@ -6,8 +6,14 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### 0.2.0 (2027-01-01), tag `v0.2.0`
-Save format 39: older saves load, and a save from this version should not be opened in an older one. Packs: Linux, Windows, macOS (unsigned).
+### 0.2.0 (2027-01-01), tags `v0.2.0` and `v0.2.0-build2`
+Save format 40 (39 in the first build): older saves load, and a save from this version should not be opened in an older one. Packs: Linux, Windows, macOS (unsigned).
+- Built twice on 2027-01-01, before anybody had been given the first: tag `v0.2.0` is the first build, without G90; tag `v0.2.0-build2` is the one in the packs.
+- Mining and gas skimming (G90, `docs/plan-g90-command-and-the-rigs.md`, spoilers in its first part): a trip out from 18 places in 12 systems, turn by turn, by hand or with a mining rig or a gas skimmer; 25 orders for ore or gas; two more careers that Command may offer.
+- Passenger berths and the void liner can be bought, with 12 and 8 jobs of their own. If the ship goes under with passengers aboard, they talk about the drive, and more hunters come for 25 days.
+- The decryption core pod is gone: the ship breaks in by itself. It could never be bought.
+- Nobody knows who made the relics. Two lines said that the Moons did.
+- After Ledger, Brandt and the Captain work out which of six people in Haldmark's upper ranks are being used, and it's settled after Warden (G90, spoilers).
 - The Moons' work is their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers), and no longer more of the ordinary jobs. For Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden.
 - New pictures and clips for all of it, and every pod can be looked into on the Ship map, like a room. The keel shows the new drive. New diary pages, and the ship can be asked about what was found (G89 step 6).
 - For Warden, the ship breaks into the records at Glimmer, through three doors, and no relics are wanted (G89 step 5, spoilers). Where at least half the worlds of a system are ringing, a release takes seven turns and not nine.

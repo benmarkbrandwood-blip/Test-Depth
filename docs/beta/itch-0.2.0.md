@@ -2,7 +2,7 @@
 
 For the post about this version. The page itself is in `itch-page.md`.
 
-**Title:** Test Depth 0.2.0: break-ins, a faster ship, and a new last third of the story
+**Title:** Test Depth 0.2.0: break-ins, mining, a faster ship, and a new last third of the story
 
 The later chapters used to ask you for more of the same jobs. They don't any more. They've got work of their own now, and it takes you right across the map.
 
@@ -17,6 +17,12 @@ The later chapters used to ask you for more of the same jobs. They don't any mor
 - **A new kind of job:** your ship gets into somebody else's computer, and you guide it. It's a map of lit rooms with a watchman walking round. Listen for it, lead it away, and get out with what you came for.
 - **Twelve of these jobs**, for companies and governments. Some are spying, and some are honest: you're paid to test the client's own locks.
 - **Not in the mood?** Let the ship try it alone. You'll see its chances first.
+
+**New ways to earn a living**
+- **Mine for ore, or skim gas from the clouds.** Pick how hard to push each turn, watch the strain climb, and come home before something gives. Anyone can try it by hand, and a proper rig from a shipyard brings back far more. There are 25 orders waiting to be filled.
+- **Carry people.** Fit some bunks, and take nurses, apprentices, a wedding party or a whole choir where they're going. But your ship has a secret, and passengers talk.
+- **Hide things.** A void liner keeps goods out of an inspector's sight, and some people will only trust a ship that has one.
+- None of it needs the story, and it's all still there when the story's over.
 
 **Your ship**
 - **Look inside every pod** on the Ship map, just like the rooms.

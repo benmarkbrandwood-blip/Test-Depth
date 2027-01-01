@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work", "night", "hack"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work", "night", "hack", "rigs"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -48,6 +48,7 @@ var peril: Dictionary = {}          # lost in warp, warp bombs, ruin: see peril.
 var dossier: Dictionary = {}
 var waking: Dictionary = {}
 var passenger: Dictionary = {}
+var rigs: Dictionary = {}           # mining and gas skimming: where, how, and what it strains
 var expeditions: Dictionary = {}    # sites that can be explored: what the finds are, and who pays for them
 var states: Dictionary = {}        # id -> trade or war state
 var diary_ids: Dictionary = {}     # the Captain's diary: id -> entry
@@ -83,6 +84,7 @@ func load_from(dir: String) -> bool:
 	stations = _by_id(raw.stations, "stations")
 	rules = raw.rules
 	expeditions = raw.expeditions
+	rigs = raw.rigs
 	bar = raw.bar
 	fight = raw.fight
 	bounty = raw.bounty
@@ -305,6 +307,14 @@ func _check() -> void:
 				room += pods[job.lends].hold
 		if job.crates > room:
 			errors.append("job %s does not fit the hold" % job.id)
+	for kind in rigs.kinds:
+		if not expeditions.kinds.has(kind) or not pods.has(rigs.kinds[kind].pod) or not pods[rigs.kinds[kind].pod].offered or not rigs.kinds[kind].sites.keys().all(func(p): return ports.has(p)):
+			errors.append("rigs: %s has no finds, or no pod for sale, or an unknown place" % kind)
+	for job in jobs.values():
+		if job.has("needs") and (not pods.has(job.needs) or not pods[job.needs].offered):
+			errors.append("job %s needs a pod that no yard fits" % job.id)
+		if job.has("fetch") and (not rigs.kinds.has(job.fetch.get("kind")) or not job.fetch.get("crates") is int or not job.fetch.get("grade") is int or rigs.kinds[job.fetch.kind].sites.has(job.to_port)):
+			errors.append("job %s asks for the wrong thing, or for it where it's found" % job.id)
 	var factions: Array = ports.values().map(func(port): return port.faction)
 	factions.append_array(rules.other_factions)
 	for job in jobs.values():

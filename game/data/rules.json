@@ -238,7 +238,9 @@
    "relics": 2500,
    "trade": 1000,
    "marque": 3000,
-   "freelance": 0
+   "freelance": 0,
+   "mining": 3000,
+   "skimming": 3000
   },
   "advance": {
    "bounty": {
@@ -276,6 +278,14 @@
    "freelance": {
     "normal": 0,
     "hard": 0
+   },
+   "mining": {
+    "normal": 2000,
+    "hard": 2000
+   },
+   "skimming": {
+    "normal": 2000,
+    "hard": 2000
    }
   },
   "warrant_pay": {
@@ -309,6 +319,16 @@
     "normal": 150,
     "hard": 220,
     "easy": 80
+   },
+   "ore": {
+    "easy": 100,
+    "normal": 125,
+    "hard": 130
+   },
+   "gas": {
+    "easy": 100,
+    "normal": 125,
+    "hard": 130
    }
   },
   "names": {
@@ -320,7 +340,9 @@
    "relics": "relic hunting",
    "trade": "trade",
    "marque": "a letter of marque",
-   "freelance": "freelance work"
+   "freelance": "freelance work",
+   "mining": "mining",
+   "skimming": "gas skimming"
   },
   "share": 40,
   "edge": {
@@ -363,6 +385,16 @@
     "easy": 80,
     "normal": 95,
     "hard": 70
+   },
+   "mining": {
+    "easy": 195,
+    "normal": 222,
+    "hard": 220
+   },
+   "skimming": {
+    "easy": 180,
+    "normal": 223,
+    "hard": 220
    }
   }
  },
@@ -531,13 +563,46 @@
    "text": "A box of aerials for the Signals Room, which drowns out every other radio nearby. If you have to come up and deal with a hunter, it can't tell anyone. Once you're rid of it, you can go back under, and no other hunter will come."
   }
  },
- "full_yards": ["kilnholm", "hulk"],
+ "full_yards": [
+  "kilnholm",
+  "hulk"
+ ],
+ "guests": {
+  "days": 25,
+  "hunters": {
+   "easy": 25,
+   "normal": 35,
+   "hard": 45
+  }
+ },
+ "liner": {
+  "found_one_in": 30,
+  "fine_percent": 200
+ },
  "small_yards": {
-  "bulwark": ["padded_vests", "strong_hatches"],
-  "slipway": ["strong_hatches", "sprung_fins", "steady_drive"],
-  "kettle": ["hardened_array", "deep_scanner", "signals_jammer"],
-  "tinker": ["lean_drive", "steady_dispenser", "sealed_recycler"],
-  "crossing": ["proper_bunks", "padded_vests"]
+  "bulwark": [
+   "padded_vests",
+   "strong_hatches"
+  ],
+  "slipway": [
+   "strong_hatches",
+   "sprung_fins",
+   "steady_drive"
+  ],
+  "kettle": [
+   "hardened_array",
+   "deep_scanner",
+   "signals_jammer"
+  ],
+  "tinker": [
+   "lean_drive",
+   "steady_dispenser",
+   "sealed_recycler"
+  ],
+  "crossing": [
+   "proper_bunks",
+   "padded_vests"
+  ]
  },
  "deep_scanner_lost": 15,
  "pace": {

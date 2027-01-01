@@ -389,6 +389,18 @@
   "events/release-verge": [
    "story_release-verge"
   ],
+  "events/rig-gas": [
+   "still_events_rig-gas"
+  ],
+  "events/rig-gas-hand": [
+   "still_events_rig-gas-hand"
+  ],
+  "events/rig-hand": [
+   "still_events_rig-hand"
+  ],
+  "events/rig-ore": [
+   "still_events_rig-ore"
+  ],
   "events/scanner-broken": [
    "still_events_scanner-broken"
   ],
@@ -1313,9 +1325,6 @@
   ],
   "rooms/pod-cargo": [
    "still_rooms_pod-cargo"
-  ],
-  "rooms/pod-decryption": [
-   "still_rooms_pod-decryption"
   ],
   "rooms/pod-lab": [
    "still_rooms_pod-lab"

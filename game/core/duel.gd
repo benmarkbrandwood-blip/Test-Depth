@@ -121,7 +121,26 @@ static func moves(game) -> Array:
 	if duel.dist == 0:
 		out.append({"type": "hold"})
 	out.append({"type": "yield"})
+	if duel.has("open") and duel.turn == 0:      # passengers aboard: the Captain may still take the ship under
+		out.append({"type": "go_down"})
 	return out
+
+
+# A hunter, with people aboard who mustn't see the drive used: it's met in the open unless the Captain says otherwise (aboard.gd).
+static func in_the_open(game) -> void:
+	start(game)
+	game.duel["open"] = 1
+	game.voyage["surfaced"] = 1      # once it's dealt with, the ship may go under for the rest of the way, as after any duel
+	game.events[-1]["open"] = 1
+
+
+static func go_down(game) -> String:
+	if not game.duel.has("open") or game.duel.turn != 0:
+		return "it's too late to go under"
+	game.duel = {}
+	game.voyage.erase("surfaced")
+	load("res://core/dive.gd").start(game)
+	return ""
 
 
 static func jump(game, cell: Variant) -> String:

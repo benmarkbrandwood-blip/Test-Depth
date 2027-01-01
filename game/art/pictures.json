@@ -7543,5 +7543,49 @@
   "shift": 3,
   "prompt": "Cinematic realistic interior of a modern starship, matte dark grey faceted armoured panels. A small medical bay with two identical white beds standing side by side, seen from the foot of the beds, a surgeon's cabinet with glass doors between them on the back wall, a folded-back robotic arm with a lamp on the ceiling, soft clean white and pale green light. No people. No text, no lettering, blank surfaces.",
   "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/rig-ore.webp",
+  "seed": 9111,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic photograph, science fiction film still, close view along a heavy worn grey robotic arm with yellow hydraulic joints reaching out to a dark asteroid rock face that fills the right side, a thin bright orange cutting beam from its tip opening a seam of copper ore that glints green and gold, slabs of rock and glittering dust drifting loose, a hard work lamp lighting the rough stone, black space and a few small distant asteroids on the left",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/rig-hand.webp",
+  "seed": 9112,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic photograph, science fiction film still, two crew members in scuffed orange spacesuits with round helmets seen from behind, kneeling side by side on a grey rocky asteroid surface, one holding up a bright lamp and the other working a hand drill into a seam of copper ore that glints green and gold, an open metal crate half full of rough ore beside them, slack tether lines, low sunlight with long shadows, black starry sky",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/rig-gas.webp",
+  "seed": 9113,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic photograph, science fiction film still, view from beneath a grey metal hull looking ahead, two wide open funnel scoops of worn steel mounted below the hull drawing in streaming glowing amber vapour, the golden and cream banded cloud tops of a gas giant racing past far below to a curved horizon, a pale thin ring arching over the dark sky, motion and wind",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
+ },
+ {
+  "file": "images/events/rig-gas-hand.webp",
+  "seed": 9114,
+  "width": 1536,
+  "height": 864,
+  "model": "Tongyi-MAI/Z-Image-Turbo (Apache 2.0)",
+  "steps": 8,
+  "shift": 3,
+  "prompt": "Realistic cinematic photograph, science fiction film still, inside an open cargo hatch high above the golden cloud tops of a gas giant, a crew member in a scuffed orange spacesuit with a round helmet seen from behind kneeling at the edge and paying out a thick ribbed hose that hangs down into the clouds, a row of frosted steel gas bottles strapped to the wall, warm lamplight inside, vast cream and brown clouds below",
+  "tool": "tools/pictures/draw_local.py, on our own computer"
  }
 ]

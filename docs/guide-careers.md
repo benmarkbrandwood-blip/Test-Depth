@@ -42,6 +42,8 @@ A career is not finished until it can earn a living, with its open work, in most
 
 ## The bar to reach (operator, 2026-12-20)
 
+> **Since 2026-12-28 the measure is a different one** (`docs/audit-balance-2026-12-28.md`): the share of test players still **alive after 120 days**, with the story moving on (`days=120 stage=clock`), same targets. Use that one, and `rules.json` "career" "edge" to move it. The older measure below gives nearly nought for every career now, because every job pays less and there is more to spend on.
+
 **Succeeded** = alive after 90 days with at least 10,000 cr clear of everything owed (5,000 on Hard). Targets: **Easy 80, Normal 50, Hard 30** of 100 test players (`tests/bot.gd`, `preset=`, the `succeeded` count). A few points either way is chance.
 
 | Career | Easy | Normal | Hard |

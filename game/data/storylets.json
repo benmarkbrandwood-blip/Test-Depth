@@ -327,10 +327,7 @@
      "rauth": "{name} recognises how the sender writes (crosses out a bad card)"
     },
     "win": "You break the code, and the client is delighted.",
-    "lose": "You get the code wrong, and the sender finds out that someone tried to read it. The client won't pay.",
-    "pods": {
-     "decryption": "Let the decryption core work on it (crosses out a bad card)"
-    }
+    "lose": "You get the code wrong, and the sender finds out that someone tried to read it. The client won't pay."
    },
    "shadow": {
     "title": "The trail",

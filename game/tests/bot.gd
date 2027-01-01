@@ -10,6 +10,8 @@ const Troubles = preload("res://core/troubles.gd")
 const Dossier = preload("res://core/dossier.gd")
 const Bounty = preload("res://core/bounty.gd")
 const Tracking = preload("res://core/tracking.gd")
+const Rigs = preload("res://core/rigs.gd")
+const RigPlayer = preload("res://tests/rig_player.gd")
 
 var style := "trader"
 var last_ctx := ""       # what was going on when the last action was given: dive, hunt, duel, raid, fight, travel, other
@@ -272,6 +274,10 @@ func wait_to_arrival(game) -> Dictionary:
 func choose(game, legal: Array, pick) -> Dictionary:
 	if nocareer:
 		legal = legal.filter(func(a): return a.type != "take_career")
+	if Rigs.out(game):
+		return RigPlayer.pick(game) if style != "random" else legal[pick.between("events", 0, legal.size() - 1)]
+	if style != "random":      # only those whose work it is take an order for ore or gas, or a trip for a party of people
+		legal = legal.filter(func(a): return a.type != "accept" or not data.jobs[a.job].has("fetch") or data.jobs[a.job].fetch.kind == {"miner": "ore", "skimmer": "gas"}.get(style, ""))
 	if not game.fight.is_empty():
 		return fight_move(game, legal, pick)
 	if not game.hunt.is_empty():
@@ -314,7 +320,7 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return at_station(game, legal)
 	if not duo.is_empty():          # the first line of work is the career; every few days the other kind is worked
 		style = duo[(game.day() / duo_days) % duo.size()]
-	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics", "pirate": "marque"}.get(duo[0] if not duo.is_empty() else style, "trade")     # Command's offer, taken at once
+	var line: String = {"bounty": "bounty", "botanist": "botany", "tracker": "tracking", "kidnapper": "kidnap", "assassin": "assassin", "relic": "relics", "pirate": "marque", "miner": "mining", "skimmer": "skimming"}.get(duo[0] if not duo.is_empty() else style, "trade")     # Command's offer, taken at once
 	for a in legal:
 		if a.type == "take_career" and a.career == line:
 			return a
@@ -341,6 +347,9 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		"trader": return trade(game, legal, pick)
 		"pod": return pod_run(game, legal, pick)
 		"botanist": return botany_run(game, legal, pick)
+		"miner": return rig_run(game, legal, "ore")
+		"skimmer": return rig_run(game, legal, "gas")
+		"ferry": return ferry_run(game, legal, pick)
 		"bounty": return bounty_move(game, legal)
 		"tracker": return tracker_move(game, legal)
 		"kidnapper": return contract_move(game, legal, "snatch")
@@ -477,6 +486,57 @@ func botany_run(game, legal: Array, pick) -> Dictionary:
 		if game.cash >= game.debts[who].owed + 600:
 			goal = data.rules.repay_at[who]
 	return head_for(game, legal, goal)
+
+
+# The miner and the gas skimmer: work a place, carry it where it pays, and fill an order on the way.
+func rig_run(game, legal: Array, kind: String) -> Dictionary:
+	var it: Dictionary = data.rigs.kinds[kind]
+	for a in legal:
+		if a.type == "borrow" and a.shark == "bank" and game.cash < 800:
+			return a
+		if a.type == "fit" and a.pod == it.pod and game.cash >= 1500:
+			return a
+	var order: Dictionary = data.jobs[game.job.id].get("fetch", {}) if not game.job.is_empty() else {}
+	var held := 0
+	for id in game.finds:
+		held += game.finds[id].raw if Expedition.kind_of_item(data, id) == kind else 0
+	for a in legal:
+		if a.type == "sell_finds" and Expedition.kind_of_item(data, a.item) == kind and Rigs.percent(game, kind) >= 100:
+			if order.is_empty() or Rigs.held_for(game, order) - (game.finds[a.item].raw if a.item in Rigs.suits(game, order) else 0) >= order.crates:
+				return a
+	if has(legal, "rig_out") and Market.space(game) >= 6:
+		return first_of(legal, "rig_out")
+	if game.job.is_empty():
+		for a in legal:
+			if a.type == "accept" and data.jobs[a.job].has("fetch"):
+				return a
+	var goal: Array = it.sites.keys().filter(func(p): return p != game.port and Rigs.rested(game, p) <= 2)
+	if not order.is_empty() and Rigs.held_for(game, order) >= order.crates:
+		goal = [data.jobs[game.job.id].to_port]
+	elif held >= 7 or goal.is_empty():
+		goal = data.ports.keys().filter(func(p): return p != game.port and not it.sites.has(p) and data.expeditions.kinds[kind].buyers.has(data.ports[p].kind))
+	if not Pods.has(game, it.pod) and game.cash >= 1900 and Pods.bays_used(game) < Pods.bays(game):
+		goal = data.pods[it.pod].yards
+	for who in game.debts.keys().filter(func(w): return data.rules.repay_at.has(w)):
+		if game.cash >= game.debts[who].owed + 600:
+			goal = data.rules.repay_at[who]
+	if not order.is_empty():      # an order is filled before it's carried
+		var step: Dictionary = toward(game, legal, goal.filter(func(p): return p != game.port))
+		return step if not step.is_empty() else {"type": "wait", "watches": 4}
+	return head_for(game, legal, goal)
+
+
+# Passengers: berths once there's money to spare, then parties of people before any other job, and never under while they're aboard.
+func ferry_run(game, legal: Array, pick) -> Dictionary:
+	for a in legal:
+		if a.type == "fit" and a.pod == "berths" and game.cash >= 2600 and game.debts.is_empty():
+			return a
+	for a in legal:
+		if a.type == "accept" and data.jobs[a.job].get("needs", "") == "berths":
+			return a
+	if not Pods.has(game, "berths") and game.cash >= 3000 and game.debts.is_empty() and game.job.is_empty():
+		return head_for(game, legal, data.pods.berths.yards)
+	return trade(game, legal, pick)
 
 
 # The bounty hunter: take the warrant on offer, ask after them where they were talked of, fight, take them back.

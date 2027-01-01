@@ -5712,5 +5712,1008 @@
    "standing_fail": {},
    "lawful": 1
   }
+ },
+ {
+  "id": "j274",
+  "from_port": "rafe",
+  "to_port": "kilnholm",
+  "type": "mining",
+  "days_allowed": 10,
+  "pay": 820,
+  "crates": 0,
+  "about": "The furnaces at Kilnholm are short of ore, and Rafe's own carriers are booked until next month. Five crates of any ore will do. They aren't fussy, and they pay on the dock.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 5,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j275",
+  "from_port": "haven",
+  "to_port": "kilnholm",
+  "type": "mining",
+  "days_allowed": 13,
+  "pay": 1300,
+  "crates": 0,
+  "about": "A wire maker at Kilnholm has a big order and no copper. They want four crates of copper ore or better. There's rock that nobody's claimed at Rafe.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j276",
+  "from_port": "tinker",
+  "to_port": "citadel",
+  "type": "mining",
+  "days_allowed": 10,
+  "pay": 820,
+  "crates": 0,
+  "about": "The Citadel's mending its roofs, and it's run through its iron. Five crates of any ore, please. The belt at Tinker's full of it.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 5,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j277",
+  "from_port": "oxide",
+  "to_port": "citadel",
+  "type": "mining",
+  "days_allowed": 9,
+  "pay": 860,
+  "crates": 0,
+  "about": "The mint at Citadel wants good metal: four crates of copper ore or better. They'll weigh it twice, and then they'll give you a biscuit.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j278",
+  "from_port": "cinder",
+  "to_port": "harrow",
+  "type": "mining",
+  "days_allowed": 12,
+  "pay": 950,
+  "crates": 0,
+  "about": "Harrow's ploughs are worn down to the bolts, and it's nearly planting time. Four crates of any ore from Cinder will put an edge back on them.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j279",
+  "from_port": "umbra",
+  "to_port": "ember",
+  "type": "mining",
+  "days_allowed": 9,
+  "pay": 810,
+  "crates": 0,
+  "about": "The kilns at Ember burn through six crates of ore a week, and the usual carrier has gone to a wedding. Anything out of the old levels at Umbra will do.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 6,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j280",
+  "from_port": "pall",
+  "to_port": "ember",
+  "type": "mining",
+  "days_allowed": 11,
+  "pay": 1200,
+  "crates": 0,
+  "about": "A glaze maker at Ember has run out of silver ore, and the last batch of cups came out brown. They want three crates of silver or better. The old levels at Umbra are the place to look.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 3,
+   "grade": 2
+  }
+ },
+ {
+  "id": "j281",
+  "from_port": "slag",
+  "to_port": "hollow",
+  "type": "mining",
+  "days_allowed": 10,
+  "pay": 730,
+  "crates": 0,
+  "about": "Somebody at Scree wants to mend an old hull, and won't say why. Four crates of any ore, and they'll do the melting themselves.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j282",
+  "from_port": "dune",
+  "to_port": "kilnholm",
+  "type": "mining",
+  "days_allowed": 16,
+  "pay": 1630,
+  "crates": 0,
+  "about": "The Clans owe Kilnholm for a crawler, and they'd like to pay in metal. They need four crates of copper ore or better, and somebody to take it.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j283",
+  "from_port": "skerry",
+  "to_port": "hulk",
+  "type": "mining",
+  "days_allowed": 10,
+  "pay": 920,
+  "crates": 0,
+  "about": "The yard at Hulk would sooner have new metal than cut up any more old ships. They want six crates of any ore. There's plenty in the rubble at Skerry.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 6,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j284",
+  "from_port": "gutter",
+  "to_port": "hulk",
+  "type": "mining",
+  "days_allowed": 13,
+  "pay": 1420,
+  "crates": 0,
+  "about": "Someone at Gutter makes very good jewellery, and doesn't want to be asked about it. Take three crates of silver ore or better to the melting shop at Hulk.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 3,
+   "grade": 2
+  }
+ },
+ {
+  "id": "j285",
+  "from_port": "verger",
+  "to_port": "cantor",
+  "type": "mining",
+  "days_allowed": 9,
+  "pay": 860,
+  "crates": 0,
+  "about": "The monks at Cantor are casting a bell, and the last one cracked. They want four crates of copper ore or better. The miners at Verger have promised to come and hear it.",
+  "fetch": {
+   "kind": "ore",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j286",
+  "from_port": "skimmer",
+  "to_port": "anvil",
+  "type": "skimming",
+  "days_allowed": 13,
+  "pay": 1160,
+  "crates": 0,
+  "about": "The furnaces at Anvil are burning faster than the platform can fill its tanks. They want five crates of any gas, and they want it hot off the clouds.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 5,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j287",
+  "from_port": "kettle",
+  "to_port": "tarn",
+  "type": "skimming",
+  "days_allowed": 10,
+  "pay": 730,
+  "crates": 0,
+  "about": "The pumps at Tarn are nearly dry, and there's a queue of ships round the lake. Four crates of any gas will see them through the week.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j288",
+  "from_port": "anvil",
+  "to_port": "slipway",
+  "type": "skimming",
+  "days_allowed": 22,
+  "pay": 2290,
+  "crates": 0,
+  "about": "The naval yard at Slipway has a cooling plant that won't stay cool. They want four crates of helium or better.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j289",
+  "from_port": "farside",
+  "to_port": "citadel",
+  "type": "skimming",
+  "days_allowed": 10,
+  "pay": 820,
+  "crates": 0,
+  "about": "It's been a cold spell at Citadel, and the heating's run low. Five crates of any gas, before the old people's halls have to close.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 5,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j290",
+  "from_port": "rime",
+  "to_port": "citadel",
+  "type": "skimming",
+  "days_allowed": 12,
+  "pay": 1310,
+  "crates": 0,
+  "about": "A hospital at Citadel needs three crates of heavy hydrogen or better for its scanner. They've been very polite about how long it's taken.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 3,
+   "grade": 2
+  }
+ },
+ {
+  "id": "j291",
+  "from_port": "rigg",
+  "to_port": "slag",
+  "type": "skimming",
+  "days_allowed": 9,
+  "pay": 620,
+  "crates": 0,
+  "about": "The town in the hole at Slag cooks on gas, and the last load went up in one go. Nobody was hurt, but they're living on sandwiches. Four crates of any gas.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j292",
+  "from_port": "hollow",
+  "to_port": "slag",
+  "type": "skimming",
+  "days_allowed": 11,
+  "pay": 930,
+  "crates": 0,
+  "about": "The clinic at Slag has to keep its medicines cold, and its helium's leaking. They want three crates of helium or better.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 3,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j293",
+  "from_port": "pennant",
+  "to_port": "tally",
+  "type": "skimming",
+  "days_allowed": 10,
+  "pay": 730,
+  "crates": 0,
+  "about": "Every office at Tally keeps its own stove, and every one of them has filled in a form. Four crates of any gas. They'll want a receipt.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j294",
+  "from_port": "tollhouse",
+  "to_port": "tally",
+  "type": "skimming",
+  "days_allowed": 12,
+  "pay": 1040,
+  "crates": 0,
+  "about": "A counting house at Tally has a computer the size of a street, and it's too warm. They want three crates of helium or better.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 3,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j295",
+  "from_port": "wick",
+  "to_port": "beacon",
+  "type": "skimming",
+  "days_allowed": 10,
+  "pay": 820,
+  "crates": 0,
+  "about": "The great lamp at Beacon runs on gas, and it's the lamp that everybody steers by. They want five crates of any gas, and they'd rather not say how low it's got.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 5,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j296",
+  "from_port": "gaslight",
+  "to_port": "beacon",
+  "type": "skimming",
+  "days_allowed": 11,
+  "pay": 1200,
+  "crates": 0,
+  "about": "Three crates of heavy hydrogen or better for the lamp at Beacon. They're trying a brighter one, and the whole of Gaslight has a bet on it.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 3,
+   "grade": 2
+  }
+ },
+ {
+  "id": "j297",
+  "from_port": "respite",
+  "to_port": "bulwark",
+  "type": "skimming",
+  "days_allowed": 10,
+  "pay": 730,
+  "crates": 0,
+  "about": "Bulwark has sent the habitat blankets all winter, and the people at Respite would like to send something back. They want four crates of any gas for the fortress stoves.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 0
+  }
+ },
+ {
+  "id": "j298",
+  "from_port": "quad",
+  "to_port": "envoy",
+  "type": "skimming",
+  "days_allowed": 12,
+  "pay": 1190,
+  "crates": 0,
+  "about": "The embassies at Envoy are having a summer party, and there'll be balloons. They want four crates of helium or better. It's in the diplomatic budget.",
+  "fetch": {
+   "kind": "gas",
+   "crates": 4,
+   "grade": 1
+  }
+ },
+ {
+  "id": "j299",
+  "from_port": "haven",
+  "to_port": "saltmere",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 8,
+  "pay": 1400,
+  "crates": 4,
+  "about": "Four crates of medicine for a clinic at Saltmere that isn't on anybody's list. The inspectors have been told to look out for it, so they'll only send it in a ship with a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Saltmere, with a scanner and a great deal of time. The medicine is behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1400,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1600,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1400,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j300",
+  "from_port": "kilnholm",
+  "to_port": "bulwark",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 10,
+  "pay": 1700,
+  "crates": 3,
+  "about": "Three crates of printing plates, going to somebody at Bulwark who'd like to print something the fortress hasn't read yet. It has to go behind a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Bulwark, with a scanner and a great deal of time. The printing plates are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1700,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1900,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {
+      "consortium": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1700,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "consortium": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j301",
+  "from_port": "tinker",
+  "to_port": "rime",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 8,
+  "pay": 1300,
+  "crates": 3,
+  "about": "The Union at Tinker wants its membership book kept somewhere cold and quiet. There are people at the gas platform who'd pay to read it. It has to go behind a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Rime, with a scanner and a great deal of time. The union papers are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1300,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1500,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {
+      "union": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1300,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "union": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j302",
+  "from_port": "gutter",
+  "to_port": "tether",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 7,
+  "pay": 1600,
+  "crates": 3,
+  "about": "Three crates of letters for people in the penal colony at Tether. The colony burns any that it finds. They'll only give them to a ship with a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Tether, with a scanner and a great deal of time. The letters are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1600,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1800,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1600,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j303",
+  "from_port": "crossing",
+  "to_port": "envoy",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 6,
+  "pay": 1500,
+  "crates": 2,
+  "about": "Two crates of paintings that were taken in the war. The family would like them back before the embassy notices that they've gone. It needs a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Envoy, with a scanner and a great deal of time. The somebody's paintings are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1500,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1700,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1500,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j304",
+  "from_port": "spindrift",
+  "to_port": "fathom",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 7,
+  "pay": 1350,
+  "crates": 3,
+  "about": "Somebody at Spindrift wants the laboratory at Fathom to find out what's really in the elixir. The dens would rather that nobody did. It needs a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Fathom, with a scanner and a great deal of time. The samples are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1350,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1550,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {
+      "syndicates": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1350,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "syndicates": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j305",
+  "from_port": "tally",
+  "to_port": "tollhouse",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 6,
+  "pay": 1450,
+  "crates": 2,
+  "about": "Two crates of account books that show what the customs gate has really been charging. They're for an honest clerk at Tollhouse. There is one. It needs a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Tollhouse, with a scanner and a great deal of time. The account books are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1450,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1650,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1450,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j306",
+  "from_port": "beacon",
+  "to_port": "gaslight",
+  "type": "smuggling",
+  "needs": "void_liner",
+  "days_allowed": 7,
+  "pay": 1400,
+  "crates": 4,
+  "about": "Four crates of radios for the staff of a casino at Gaslight, who aren't allowed them. They'd like to hear the news. It needs a void liner.",
+  "decision": {
+   "situation": "An inspector comes aboard at Gaslight, with a scanner and a great deal of time. The radios are behind the lining. The scanner goes along the wall, and stops, and goes back a little way.",
+   "options": [
+    {
+     "text": "Stand still, and trust the lining",
+     "pay": 1400,
+     "roll_needed": 2,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Ask after the inspector's family, all of them, by name",
+     "pay": 1600,
+     "roll_needed": 4,
+     "fail_cost": 300,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {
+      "brokers": -1
+     },
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 0,
+     "paid_on_fail": false
+    },
+    {
+     "text": "Pay for the inspector's lunch",
+     "pay": 1400,
+     "roll_needed": 0,
+     "fail_cost": 0,
+     "standing_pass": {
+      "brokers": 1
+     },
+     "standing_fail": {},
+     "morale": 0,
+     "extra_days": 0,
+     "up_front_cost": 250,
+     "paid_on_fail": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "j307",
+  "from_port": "haven",
+  "to_port": "greenreach",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "Six fruit pickers for the harvest at Greenreach. They've brought their own ladders."
+ },
+ {
+  "id": "j308",
+  "from_port": "greenreach",
+  "to_port": "haven",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "A school party from Greenreach, on its way to see the big market at Haven. There are five children and one teacher, and the teacher looks tired already."
+ },
+ {
+  "id": "j309",
+  "from_port": "respite",
+  "to_port": "bulwark",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "A family from Respite has found a flat at Bulwark at last. There are six of them, and a cat in a hatbox that nobody's going to mention."
+ },
+ {
+  "id": "j310",
+  "from_port": "slipway",
+  "to_port": "respite",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 5,
+  "pay": 570,
+  "crates": 0,
+  "about": "Four nurses for the habitat at Respite. They've each brought one bag of their own, and nine of bandages."
+ },
+ {
+  "id": "j311",
+  "from_port": "citadel",
+  "to_port": "tinker",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "Six apprentices, bound for the workshops at Tinker. It's the first time that any of them has been away from home, and they're all being very brave about it."
+ },
+ {
+  "id": "j312",
+  "from_port": "crossing",
+  "to_port": "quad",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 8,
+  "pay": 1020,
+  "crates": 0,
+  "about": "Some new students for the college at Quad. They've packed a great many books, and nobody's packed a towel."
+ },
+ {
+  "id": "j313",
+  "from_port": "quad",
+  "to_port": "crossing",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 8,
+  "pay": 1020,
+  "crates": 0,
+  "about": "The college choir, going to sing at the market in Crossing. They'd like to practise on the way, if nobody minds. They'd also like to practise if somebody does."
+ },
+ {
+  "id": "j314",
+  "from_port": "harrow",
+  "to_port": "sill",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 7,
+  "pay": 870,
+  "crates": 0,
+  "about": "Six cooks from Harrow, for the relief station at Sill. They've heard about the queue, and they've brought the big pans."
+ },
+ {
+  "id": "j315",
+  "from_port": "beacon",
+  "to_port": "gaslight",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "A wedding party for Gaslight. The couple aren't speaking to each other just now, but everybody says that's usual."
+ },
+ {
+  "id": "j316",
+  "from_port": "brinehall",
+  "to_port": "fathom",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 5,
+  "pay": 570,
+  "crates": 0,
+  "about": "Five divers for the laboratory at Fathom. They don't much like being dry, so there'll be a run on the washroom."
+ },
+ {
+  "id": "j317",
+  "from_port": "tarn",
+  "to_port": "kettle",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 6,
+  "pay": 720,
+  "crates": 0,
+  "about": "The night shift for the deep yard at Kettle. They'll sleep the whole way, if you let them."
+ },
+ {
+  "id": "j318",
+  "from_port": "verger",
+  "to_port": "cantor",
+  "type": "passage",
+  "needs": "berths",
+  "days_allowed": 5,
+  "pay": 570,
+  "crates": 0,
+  "about": "A few old miners from Verger, going to hear the singing at Cantor. One of them used to be able to sing, and would like to be asked."
  }
 ]

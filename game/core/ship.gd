@@ -5,12 +5,20 @@ const Money = preload("money.gd")
 const Market = preload("market.gd")
 const Faults = preload("faults.gd")
 const Peril = preload("peril.gd")
+const Pods = preload("pods.gd")
 
 
 # What happens on the way in, before any job is settled.
 static func inspect_and_wear(game) -> void:
 	var rules: Dictionary = game.data.rules
 	var hidden: Array = game.cargo.keys().filter(func(g): return game.data.goods[g].legal != "legal")
+	var liner: bool = Pods.ready(game, "void_liner") and game.cargo.keys().any(func(g): return game.data.goods[g].legal != "legal")
+	if liner and not game.visit.has("black"):      # hidden behind the lining: hardly ever found, and worse when it is
+		if game.rng.between("events", 1, rules.liner.found_one_in) == 1:
+			_seize(game, hidden, rules.inspection_fine * rules.liner.fine_percent / 100)
+		Faults.on_arrival(game)
+		Peril.on_arrival(game)
+		return
 	if not game.visit.has("black") and not hidden.is_empty() and game.rng.between("events", 1, rules.inspection_one_in) == 1:
 		if game.roll() < rules.inspection_hide_roll:
 			_seize(game, hidden, rules.inspection_fine)

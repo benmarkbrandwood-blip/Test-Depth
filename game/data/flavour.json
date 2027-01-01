@@ -87,6 +87,16 @@
    "A look inside a computer at {to}",
    "Quiet work on a computer at {to}",
    "Something to copy at {to}"
+  ],
+  "mining": [
+   "Ore for {to}",
+   "Digging for {to}",
+   "A load of ore, wanted at {to}"
+  ],
+  "skimming": [
+   "Gas for {to}",
+   "Tanks to fill for {to}",
+   "A load of gas, wanted at {to}"
   ]
  },
  "briefs": {
@@ -176,6 +186,16 @@
    "The client keeps saying \"just a look\".",
    "\"Nobody will get hurt,\" says the client. \"It's only numbers.\"",
    "The client asks whether your ship is any good at this. You say that it's never been caught, which is true so far."
+  ],
+  "mining": [
+   "Somebody's drawn a picture of a rock on the order, in case you weren't sure.",
+   "\"Mind your toes,\" says the clerk, and means it kindly.",
+   "They've lent you a wheelbarrow. They'd like it back."
+  ],
+  "skimming": [
+   "\"Don't light anything,\" says the clerk. Everybody laughs, and then they say it again.",
+   "They've chalked the last crew's best time on the wall, and left room underneath.",
+   "The tanks come with a very long list of instructions, and all of them say \"gently.\""
   ]
  },
  "vendors": [

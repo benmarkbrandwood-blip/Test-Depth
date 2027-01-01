@@ -1793,6 +1793,69 @@ func dock_hand_over() -> void:
 
 
 # The settle-in question on the Dock, the Test Save button, and the quick storyline setting.
+# A working button for an action: there, and not greyed out.
+func _works(type: String) -> Button:
+	for b in ui.find_children("*", "Button", true, false):
+		if b.has_meta("action") and b.get_meta("action").type == type and not b.disabled:
+			return b
+	return null
+
+
+# Mining and gas, and passengers when a hunter comes (G90): by pressing the buttons that a player sees.
+func rig_screens() -> void:
+	ui.start(6)
+	ui.game.chapter = {"outcome": "test", "spy": "", "day": 0, "reason": "", "wrong": [], "hired": [], "cash": 0, "owed": 0, "morale": 0}
+	var game = ui.game
+	game.cash = 5000
+	for place in [["rafe", "mining", "ironore", "kilnholm"], ["kettle", "skimmer", "hydrogen", "anvil"]]:
+		game.port = place[0]
+		game.visit = game.new_visit()
+		game.pods = []
+		ui.look_at("tab", "Dock")
+		await process_frame
+		check(ui.find_child("RigHere", true, false) != null and _on_screen(ui, "by hand"), "what can be worked at %s is on the Dock" % place[0])
+		game.pods = [place[1]]
+		ui.refresh()
+		await process_frame
+		_works("rig_out").pressed.emit()
+		for i in 3: await process_frame
+		check(game.matters.has("rig") and ui.find_child("RigStrain", true, false) != null, "the trip has the page to itself")
+		check(_works("wait") == null, "and no time is let go by on the side")
+		_works("rig").pressed.emit()
+		for i in 3: await process_frame
+		check(_on_screen(ui, "Turn 2 of"), "and goes on, turn by turn")
+		while game.matters.has("rig"):
+			ui.act({"type": "rig", "do": "back"})
+		await process_frame
+		game.finds = {place[2]: {"raw": 3, "tested": 0}}
+		game.port = place[3]
+		game.visit = game.new_visit()
+		ui.look_at("tab", "Market")
+		await process_frame
+		check(ui.find_child("RigAboard", true, false) != null and _works("sell_finds") != null, "it's sold at %s" % place[3])
+		game.finds = {}
+	game.pods = []
+	game.port = "rafe"
+	game.visit = game.new_visit()
+	ui.look_at("tab", "Dock")
+	await process_frame
+	check(not _on_screen(ui, "0 crates"), "a job with nothing to carry doesn't count its crates")
+	game.port = "haven"
+	game.visit = game.new_visit()
+	game.pods = ["berths"]
+	game.job = {"id": "j307", "day": game.day(), "pay": 700, "scale": 10000, "days": 20}
+	game.apply({"type": "travel", "to": "greenreach"})
+	load("res://core/duel.gd").in_the_open(game)
+	ui.leaving = ""
+	ui.look_at("tab", "Helm")
+	await process_frame
+	check(ui.find_child("GuestsDuel", true, false) != null, "the crew say what going under would cost")
+	check(_works("go_down") != null, "and the Captain can do it all the same")
+	_works("go_down").pressed.emit()
+	for i in 3: await process_frame
+	check(not game.dive.is_empty() and game.job.has("seen"), "down it goes, and they've seen it")
+
+
 func pace_screens() -> void:
 	var Career = load("res://core/career.gd")
 	Career.quick = false
@@ -3108,6 +3171,7 @@ func _run() -> void:
 	await blockades()
 	await story_jobs()
 	await pace_screens()
+	await rig_screens()
 	await reel_screens()
 	await wave_reel_screens()
 	await part_two_screens()

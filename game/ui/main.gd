@@ -529,7 +529,7 @@ func act(action: Dictionary) -> void:
 
 
 func _orders_only(node: Node) -> void:
-	if node is Button and node.has_meta("action") and not node.get_meta("action").type in ["order", "hunt", "sweep", "listen", "creep", "surface", "break_off", "jump", "hold", "yield", "board_hunter", "leave_hunter"]:
+	if node is Button and node.has_meta("action") and not node.get_meta("action").type in ["order", "hunt", "sweep", "listen", "creep", "surface", "break_off", "jump", "hold", "yield", "go_down", "board_hunter", "leave_hunter"]:
 		node.disabled = true
 	for child in node.get_children():
 		_orders_only(child)
