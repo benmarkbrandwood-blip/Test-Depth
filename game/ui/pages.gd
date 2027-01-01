@@ -22,6 +22,8 @@ const Verdict = preload("res://core/verdict.gd")
 const Jobs = preload("res://core/jobs.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Deck = preload("res://core/deck.gd")
+const Hack = preload("res://core/hack.gd")
+const HackPage = preload("res://ui/hack_page.gd")
 const Market = preload("res://core/market.gd")
 const Money = preload("res://core/money.gd")
 const Chances = preload("res://core/chances.gd")
@@ -989,6 +991,9 @@ static func _port(ui, page: Node) -> void:
 	if Mail.can_catch(game):
 		_drone_near(ui, page)
 		return
+	if Hack.active(game):
+		HackPage.page(ui, page)
+		return
 	if game.deciding.has("step"):
 		_text(page, "Alongside the ship you've stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
 	elif adrift(game):
@@ -1260,7 +1265,7 @@ static func _ship_state(ui, page: Node, faults := true) -> void:
 
 # A job's pay in words: a choice on arrival changes it, and a deck pays only if it goes well.
 static func _job_pay(entry: Dictionary, pay: int) -> String:
-	if entry.has("deck"):
+	if entry.has("deck") or entry.has("hack"):
 		return "%d cr if it goes well" % pay
 	return "about %d cr, depending on what you choose when you arrive" % pay if entry.has("decision") else "%d cr" % pay
 

@@ -2,7 +2,7 @@
 extends RefCounted
 
 const Num = preload("num.gd")
-const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work", "night"]
+const FILES: Array[String] = ["systems", "ports", "goods", "jobs", "rooms", "crew", "rules", "spy_case", "replacements", "life", "ship_voice", "pods", "faults", "stations", "expeditions", "states", "bar", "fight", "bounty", "tracking", "liaison", "dossier", "waking", "passenger", "comms", "moons", "choir", "chord", "intro", "scanner", "matters", "shifts", "flavour", "lore", "reel", "storylets", "peril", "places", "orders", "chances", "diary", "after", "work", "night", "hack"]
 
 var systems: Dictionary = {}  # id -> system: its name, its ports and where they sit on the map
 var ports: Dictionary = {}   # id -> port
@@ -42,6 +42,7 @@ var places: Dictionary = {}         # what each place and system is like: see pl
 var reel: Dictionary = {}
 var after: Dictionary = {}          # Part 2: see after.gd
 var work: Dictionary = {}           # and its work: see work.gd
+var hack: Dictionary = {}           # the hacking game: its maps and its words (core/hack.gd)
 var storylets: Dictionary = {}      # crew options by kind of job, and each kind's heat profile
 var peril: Dictionary = {}          # lost in warp, warp bombs, ruin: see peril.gd
 var dossier: Dictionary = {}
@@ -129,6 +130,7 @@ func load_from(dir: String) -> bool:
 			errors.append("places: nothing written about the system %s" % id)
 	reel = raw.reel
 	storylets = raw.storylets
+	hack = raw.hack
 	peril = raw.peril
 	dossier = raw.dossier
 	waking = raw.waking
@@ -359,6 +361,10 @@ func _check() -> void:
 	for job in jobs.values():
 		if job.get("about", "") == "" and (job.type != "cargo" or job.has("decision")):
 			errors.append("job %s says nothing about what it is" % job.id)
+	for job in jobs.values():
+		if (job.type == "hack") != job.has("hack") or job.has("hack") and (not hack.sizes.has(job.hack.get("size", "")) or not hack.rooms.has(job.hack.get("place", ""))
+				or not job.hack.has_all(["situation", "record", "found", "fail_cost", "standing", "standing_fail"])):
+			errors.append("job %s: its hacking is wrong" % job.id)
 	for kind in storylets.crew_options:
 		if not kinds.has(kind):
 			errors.append("storylets: crew options for %s, which no job has" % kind)

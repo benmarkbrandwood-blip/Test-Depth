@@ -137,6 +137,18 @@
    "caption": "The Signals tab, with a ship on the scope."
   },
   {
+   "id": "hacking",
+   "title": "Getting into somebody's computer",
+   "paragraphs": [
+    "Once the spy is off your ship, people will start to offer you work on other people's computers. Companies want to see what a rival's charging, and governments want to see each other's papers. Some clients only want you to test their own locks, and that's within the law.",
+    "When you dock, you'll see the computer as a map of rooms joined by lines. Each turn the ship does one thing: it goes to the next room, listens, copies what's there, or leaves a false trail. Then the watchman takes a step on its round. If the two of them are ever in the same room, the ship has to get out with nothing.",
+    "Listen first. You'll hear where the watchman is, and the next two rooms it's going to. The record you want is in a locked room, so copy the word for the lock on the way. A false trail holds the watchman where it is for a couple of turns, and you have two of them. Then bring the record back to the way in, and leave. You can wait at the way in for as long as you like.",
+    "If you don't care for puzzles, you can let the ship do it by itself, before you've made a move. It tells you its chances. Somebody good in Signals helps, and so does a decryption core."
+   ],
+   "picture": "hacking",
+   "caption": "Somebody else's computer, with the watchman's next two steps in red."
+  },
+  {
    "id": "boarding",
    "title": "Boarding a ship",
    "paragraphs": [

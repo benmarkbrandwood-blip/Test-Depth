@@ -5,6 +5,7 @@ extends SceneTree
 
 var ui
 var out := ""
+var only := ""             # only=hacking: just that one
 
 
 class Stub extends Node:
@@ -22,6 +23,8 @@ func _init() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("out="):
 			out = a.substr(4)
+		if a.begins_with("only="):
+			only = a.substr(5)
 	_run.call_deferred()
 
 
@@ -61,6 +64,19 @@ func _fresh(n: int) -> void:
 	ui.refresh()
 
 
+# Somebody else's computer, with the watchman heard.
+func _hacking() -> void:
+	_fresh(6)
+	var job: Dictionary = ui.data.jobs["j262"]
+	ui.game.port = job.to_port
+	ui.game.visit = ui.game.new_visit()
+	ui.game.job = {"id": job.id, "day": ui.game.day(), "pay": job.pay, "scale": 10000}
+	load("res://core/hack.gd").begin(ui.game, job, 0)
+	ui.look_at("tab", "Dock")
+	ui.act({"type": "hack", "do": "listen"})
+	await snap("hacking")
+
+
 func _run() -> void:
 	load("res://core/career.gd").quick = true
 	load("res://core/money.gd").ask = false
@@ -76,7 +92,12 @@ func _run() -> void:
 	for b in ui.find_children("*", "Button", true, false):
 		if b.text == "Test Save":
 			b.hide()
+	if only == "hacking":
+		await _hacking()
+		quit()
+		return
 	await snap("menu")
+	await _hacking()
 	_fresh(6)
 	ui.look_at("tab", "Dock")
 	await snap("screen")

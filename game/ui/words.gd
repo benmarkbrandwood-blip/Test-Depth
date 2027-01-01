@@ -302,6 +302,13 @@ static func action(game, a: Dictionary) -> String:
 		"bar_round":
 			var bar = load("res://core/bar.gd")
 			return bar.venue_info(game).round % bar.price(game)
+		"hack":
+			var h: Dictionary = data.hack.texts
+			if a.do == "go":
+				return h.go % load("res://core/hack.gd").room_name(game, a.room)
+			if a.do == "alone":
+				return h.alone % load("res://core/hack.gd").chance(game)
+			return h.leave_with if a.do == "leave" and game.deciding.get("got", 0) == 1 else h[a.do]
 		"strike":
 			return data.storylets.decks.strike
 		"study":
@@ -557,6 +564,11 @@ static func _order(data, id: String) -> Dictionary:
 # What can go wrong with a job and what it costs, taken from the job's own record; "" when there is nothing to lose but time.
 static func risk(game, job_id: String) -> String:
 	var entry: Dictionary = game.data.jobs[job_id]
+	if entry.has("hack"):
+		if entry.hack.get("lawful", 0) == 1:
+			return "Risk: if the ship's caught you won't be paid. It isn't against the law, because they've asked you to try."
+		var minds: Array = entry.hack.standing_fail.keys().map(func(f): return the_faction(f))
+		return "Risk: if the ship's caught you won't be paid, you'll owe %d cr, and your standing with %s will fall." % [entry.hack.fail_cost, " and ".join(minds)]
 	if entry.has("deck"):
 		var names: Array = entry.deck.standing_fail.keys().map(func(f): return the_faction(f))
 		return "Risk: if it goes wrong you won't be paid, you'll owe %d cr, and your standing with %s will fall." % [entry.deck.fail_cost, " and ".join(names)]
@@ -708,7 +720,18 @@ static func _plain(data, e: Dictionary) -> String:
 				lines.append("%d %s" % [e.goods[name], good(data, name)])
 			return "You take aboard %s." % ", ".join(lines) if not lines.is_empty() else "There isn't room in the hold for anything else."
 		"decision":
+			if e.has("job") and data.jobs[e.job].has("hack"):
+				return data.hack.texts.begin
 			return "You have a decision to make before the job's done." if not (e.has("job") and data.jobs[e.job].has("deck")) else "It's time to do the work. The cards are face down."
+		"hack_heard":
+			return data.hack.texts.heard
+		"hack_trail":
+			return data.hack.texts.trailed
+		"hack_found":
+			return data.hack.texts["found_" + e.what]
+		"hack_end":
+			var did: Dictionary = data.jobs[e.job].hack
+			return (did.found + (" " + data.hack.texts.with_more if e.more else "")) if e.won else data.hack.texts["lost_" + e.how] + (" " + data.hack.texts.lawful if did.get("lawful", 0) == 1 else "")
 		"deck_struck":
 			return "You cross out a card. It was a %s one." % ("good" if e.good else "bad")
 		"deck_studied":
@@ -936,7 +959,7 @@ static func _plain(data, e: Dictionary) -> String:
 		"orders_near":
 			return data.moons.orders[e.n].near
 		"orders_caught":
-			return data.moons.orders[e.n].text
+			return data.moons.orders[e.n].text + (" " + data.moons.seen_turning if e.n == 0 and e.get("seen", 0) == 1 else "")
 		"orders_missed":
 			return data.moons.orders_missed
 		"moon_told":

@@ -88,6 +88,8 @@ func move(game, legal: Array, pick) -> Dictionary:
 		return legal[0]
 	if not game.expedition.is_empty():
 		return pick_find(game, legal)
+	if game.deciding.has("hack"):
+		return Hack.way(Hack.plan(game), game.deciding)[0]
 	if not game.deciding.is_empty():
 		return choose_decision(game, legal, pick)
 	if not game.voyage.is_empty():

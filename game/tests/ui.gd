@@ -1804,6 +1804,29 @@ func pace_screens() -> void:
 	check(ui.game != null and not ui.game.career.is_empty() and ui.game.dossier.has("closed") and not ui.game.waking.is_empty(), "it starts a game with the spy and career done, the ship awake")
 	check(ui.card and ui.card_kind == "awakening", "at the moment the ship wakes")
 	ui.card = false
+	# a break-in, from the dock
+	var Hack = load("res://core/hack.gd")
+	for id in ["j262", "j265"]:
+		ui.game.port = ui.data.jobs[id].to_port
+		ui.game.voyage = {}
+		ui.game.visit = ui.game.new_visit()
+		ui.game.job = {"id": id, "day": ui.game.day(), "pay": 900, "scale": 10000}
+		Hack.begin(ui.game, ui.data.jobs[id], 0)
+		var had: int = ui.game.cash
+		ui.look_at("tab", "Dock")
+		check(ui.find_child("HackMap", true, false) != null and ui.find_child("HackGoal", true, false).text.contains("locked room"), "the map is drawn, and says what to do")
+		scan(ui)
+		ui.find_child("Hack_listen", true, false).pressed.emit()
+		check(ui.find_child("HackWatch", true, false).text.contains("Next it goes to"), "listening tells where the watchman is")
+		scan(ui)
+		for m in Hack.way(Hack.plan(ui.game), ui.game.deciding):
+			var press: Button = ui.find_child("Room_%d" % m.room if m.do == "go" else "Hack_" + m.do, true, false)
+			check(press != null and not press.disabled, "%s can be pressed" % [m])
+			press.pressed.emit()
+			scan(ui)
+		check(ui.game.job.is_empty() and ui.game.cash > had, "done from the page alone, and paid: %s" % ui.message)
+		ui.card = false
+		ui.done = {}
 	# the other one: Hollow's talk is over, and a drone for Mirror goes by on the way
 	ui.game = null
 	ui.refresh()

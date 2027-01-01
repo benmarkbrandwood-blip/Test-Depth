@@ -55,4 +55,4 @@ static func gone(game) -> void:
 
 # The end of the wait under: nothing here touches the job in hand.
 static func dived(game, got: bool) -> void:
-	game.events.append({"kind": "orders_caught", "n": which(game)} if got else {"kind": "orders_missed"})
+	game.events.append({"kind": "orders_caught", "n": which(game), "seen": game.matters.get("turning", 0)} if got else {"kind": "orders_missed"})

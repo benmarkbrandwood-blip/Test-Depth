@@ -252,7 +252,7 @@ func _init() -> void:
 func test_data() -> void:
 	var expected: Dictionary = Num.whole(JSON.parse_string(FileAccess.get_file_as_string("res://tests/fixtures/expected.json")))
 	check(data.ports.size() == 54 and data.goods.size() == 10, "54 ports, 10 goods")
-	check(data.jobs.size() == 237, "237 jobs")
+	check(data.jobs.size() == 249, "249 jobs")
 	check(data.bar.kinds.all(func(k): return data.bar.styles.has(k) and ResourceLoader.exists("res://art/pic/places/bar-%s.webp" % data.bar.styles[k])), "every kind of bar has its picture")
 	check(data.jobs.values().filter(func(j): return j.has("decision")).size() == 64, "64 jobs with a decision")
 	check(data.rooms.size() == 9 and data.crew.size() == 4, "9 rooms, 4 crew")
@@ -4253,7 +4253,7 @@ func test_storylets() -> void:
 		var entry: Dictionary = data.jobs[id]
 		var risk: String = Words.risk(game, id)
 		var chancy: Array = entry.get("decision", {}).get("options", []).filter(func(o): return o.roll_needed > 0)
-		check((risk != "") == (entry.has("deck") or entry.has("boarding") or entry.has("hunt") or entry.has("intercept") or not chancy.is_empty()), "job %s names a risk only when there is one" % id)
+		check((risk != "") == (entry.has("deck") or entry.has("hack") or entry.has("boarding") or entry.has("hunt") or entry.has("intercept") or not chancy.is_empty()), "job %s names a risk only when there is one" % id)
 		for cost in chancy.map(func(o): return o.fail_cost) + ([entry.deck.fail_cost] if entry.has("deck") else []):
 			check(cost == 0 or risk.contains("%d cr" % cost), "job %s names what a failure costs" % id)
 		check(entry.get("about", "").split(" ").size() <= 45, "job %s is explained briefly" % id)
@@ -7711,6 +7711,74 @@ func test_right_work() -> void:
 	game.moons.met = data.moons.order.filter(func(m): return m != "warden") + ["hollow"]
 	game.moons["proof"] = {}
 	check(Plot.next_work(game).is_empty() and Plot.work_here(game, data).contains("Somebody in a bar may know"), "no relic site heard of: ask in the bars")
+
+
+# The hacking game (core/hack.gd): every map offered can be done, the watchman is fair, and the jobs pay, fail and save.
+func test_hack() -> void:
+	var Hack = load("res://core/hack.gd")
+	var W = load("res://ui/words.gd")
+	var jobs: Array = data.jobs.values().filter(func(j): return j.type == "hack")
+	check(jobs.size() >= 12 and jobs.filter(func(j): return j.hack.get("lawful", 0) == 1).size() >= 4 and jobs.filter(func(j): return j.hack.has("turning")).size() == 3, "espionage, company work and lawful tests: %d" % jobs.size())
+	for size in data.hack.sizes:
+		for map in data.hack.sizes[size].shapes:
+			check(not 0 in map.round and range(map.round.size()).all(func(i): return map.round[(i + 1) % map.round.size()] in Hack.next_to(map, map.round[i])), "the watchman walks the lines, and never to the way in")
+			check(Hack.next_to(map, 0).all(func(r): return r in map.near), "and nothing is kept beside the way in")
+	for job in jobs:
+		for s in 6:
+			var game = fresh(s + 1)
+			game.port = job.from_port
+			game.visit = game.new_visit()
+			if s == 0:
+				data.rules.job_board.on = 0
+				check(not Jobs.candidates(game).any(func(o): return o.id == job.id), "not while the spy is aboard: " + job.id)
+				game.chapter = _closed()
+				check(Jobs.candidates(game).any(func(o): return o.id == job.id), "and then it is: " + job.id)
+				data.rules.job_board.on = 1
+			game.chapter = _closed()
+			game.port = job.to_port
+			game.job = {"id": job.id, "day": game.day(), "pay": job.pay, "scale": 10000}
+			Hack.begin(game, job, 0)
+			var way: Array = Hack.way(Hack.plan(game), game.deciding)
+			check(way.size() >= data.hack.sizes[job.hack.size].least and way.size() <= data.hack.sizes[job.hack.size].most, "%s can be done in %d turns" % [job.id, way.size()])
+			if s > 1:
+				continue
+			var cash: int = game.cash
+			for m in way:
+				check(game.legal_actions().has(m) and game.apply(m) == "", "%s: %s" % [job.id, m])
+				check(Save.from_text(Save.to_text(game), data).error == "", "saved in the middle")
+			check(game.deciding.is_empty() and game.job.is_empty() and game.cash > cash and game.events.any(func(e): return e.kind == "hack_end" and e.won), job.id + " is done and paid")
+			check(game.matters.has("turning") == job.hack.has("turning"), "a strange date is remembered")
+	# caught, given up, done alone, and the false trail
+	var job: Dictionary = jobs.filter(func(j): return j.hack.size == "ordinary" and not j.hack.standing_fail.is_empty())[0]
+	var start := func(n: int):
+		var g = fresh(n)
+		g.chapter = _closed()
+		g.port = job.to_port
+		g.job = {"id": job.id, "day": g.day(), "pay": job.pay, "scale": 10000}
+		Hack.begin(g, job, 0)
+		return g
+	var game = start.call(3)
+	var map: Dictionary = Hack.plan(game)
+	check(Hack.heard(game).is_empty() and game.apply({"type": "hack", "do": "listen"}) == "" and Hack.heard(game)[0] == Hack.watchman(map, game.deciding.beat), "listening tells where it is")
+	check(game.apply({"type": "hack", "do": "go", "room": map.record}) != "" and game.apply({"type": "hack", "do": "copy"}) != "", "not through walls, and nothing to copy at the way in")
+	game.deciding.at = map.round[0]
+	game.deciding.beat = 2
+	var stays: int = Hack.watchman(map, 2)
+	check(game.apply({"type": "hack", "do": "trail"}) == "" and Hack.watchman(map, game.deciding.beat) == stays and Hack.heard(game)[1] == stays, "a false trail holds it where it is")
+	var before: int = game.standing[job.hack.standing_fail.keys()[0]]
+	game.deciding.at = Hack.next_to(map, stays).filter(func(r): return r != 0 and r != map.record or game.deciding.word == 1)[0]
+	check(game.apply({"type": "hack", "do": "go", "room": stays}) == "" and game.events.any(func(e): return e.kind == "hack_end" and e.how == "caught") and game.job.is_empty() and game.standing[job.hack.standing_fail.keys()[0]] < before, "walking into it ends the job")
+	game = start.call(4)
+	check(game.apply({"type": "hack", "do": "leave"}) == "" and game.job.is_empty() and game.events.any(func(e): return e.kind == "hack_end" and not e.won), "giving up is allowed")
+	var did := 0
+	for n in 60:
+		game = start.call(n + 1)
+		var said: String = W.action(game, {"type": "hack", "do": "alone"})
+		check(said.contains("%d%%" % Hack.chance(game)), "the chance is told")
+		game.apply({"type": "hack", "do": "alone"})
+		did += int(game.events.any(func(e): return e.kind == "hack_end" and e.won))
+	check(did > 20 and did < 52, "alone, it works about as often as it says: %d of 60" % did)
+	check(W.event(data, {"kind": "orders_caught", "n": 0, "seen": 1}, 0).contains("seen one before"), "and the ship remembers the date")
 
 
 # G89 (docs/plan-g89-the-moons-own-work.md): Mirror's orders are caught on the way, touch nobody's job, and end in a faster ship.

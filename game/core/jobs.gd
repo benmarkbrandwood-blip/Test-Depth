@@ -23,6 +23,7 @@ const Rng = preload("rng.gd")
 const Fuel = preload("fuel.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
+const Hack = preload("hack.gd")
 const After = preload("after.gd")
 const Routes = preload("routes.gd")
 
@@ -88,7 +89,7 @@ static func held(game) -> Array:
 
 # A plain delivery: nothing happens on the way or on arrival but the pay. Only these may share the ship.
 static func plain(entry: Dictionary) -> bool:
-	for key in ["boarding", "deck", "decision", "intercept", "bar", "lends", "reveals"]:
+	for key in ["boarding", "deck", "hack", "decision", "intercept", "bar", "lends", "reveals"]:
 		if entry.get(key, false):
 			return false
 	return entry.get("hunt", "") == "" and entry.type != "smuggling"
@@ -153,6 +154,8 @@ static func candidates(game) -> Array:
 		if entry.get("blockade", false) != shut and (entry.type != "smuggling" or not shut):
 			continue          # nobody will send plain cargo through a blockade; the work of running one is only there while it lasts
 		if entry.get("bar", false) and not entry.id in game.heard:
+			continue
+		if entry.has("hack") and game.chapter.is_empty():      # nobody asks until the spy is off the ship
 			continue
 		if entry.get("intercept", false) and not knows_drones(game):
 			continue
@@ -489,6 +492,8 @@ static func intercepting(game, to: String) -> bool:
 static func scene(game) -> Dictionary:
 	if game.data.jobs[game.job.id].has("boarding"):
 		return Boarding.step(game)
+	if game.deciding.has("hack"):
+		return {"situation": game.data.jobs[game.job.id].hack.situation, "options": []}
 	if game.deciding.has("deck"):
 		return {"situation": game.data.jobs[game.job.id].deck.situation, "options": []}
 	var scene: Dictionary = game.data.jobs[game.job.id].decision.duplicate()
@@ -537,6 +542,8 @@ static func arrive(game) -> void:
 			game.events.append({"kind": "hunt_empty"})
 		elif entry.has("deck"):
 			Deck.start(game, entry, late)
+		elif entry.has("hack"):
+			Hack.begin(game, entry, late)
 		elif entry.has("decision"):
 			game.deciding = {"late": late}
 			game.events.append({"kind": "decision", "job": entry.id})
@@ -591,6 +598,8 @@ static func _pay(game, amount: int, late: int, job_id := "") -> void:
 static func decide(game, choice: Variant) -> String:
 	if game.deciding.is_empty():
 		return "there's nothing to decide"
+	if game.deciding.has("hack"):
+		return "the ship is in somebody's computer"
 	if game.deciding.has("deck"):
 		return "the cards are on the table"
 	if game.data.jobs[game.job.id].has("boarding"):

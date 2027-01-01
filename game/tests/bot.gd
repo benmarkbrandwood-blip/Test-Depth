@@ -3,6 +3,7 @@
 # Not part of tests/run.sh (it takes minutes). Prints one JSON line per style at the end.
 extends "res://tests/run.gd"
 
+const Hack = preload("res://core/hack.gd")
 const Storylets = preload("res://core/storylets.gd")
 const Peril = preload("res://core/peril.gd")
 const Troubles = preload("res://core/troubles.gd")
@@ -293,6 +294,8 @@ func choose(game, legal: Array, pick) -> Dictionary:
 		return legal[0] if Peril.tired(game) or style == "random" and pick.between("events", 0, 1) == 0 else legal[1]
 	if not game.expedition.is_empty():
 		return pick_find(game, legal)
+	if game.deciding.has("hack"):
+		return Hack.way(Hack.plan(game), game.deciding)[0]
 	if not game.deciding.is_empty():
 		return choose_decision(game, legal, pick)
 	if style == "random":

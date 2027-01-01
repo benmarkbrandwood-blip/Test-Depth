@@ -82,6 +82,11 @@
    "Follow someone around {to}",
    "Surveillance job at {to}",
    "Eyes open at {to}"
+  ],
+  "hack": [
+   "A look inside a computer at {to}",
+   "Quiet work on a computer at {to}",
+   "Something to copy at {to}"
   ]
  },
  "briefs": {
@@ -166,6 +171,11 @@
   "shadow": [
    "\"Look bored,\" the client advises. \"Nobody ever notices someone who's bored.\"",
    "Comfortable shoes would be a good idea."
+  ],
+  "hack": [
+   "The client keeps saying \"just a look\".",
+   "\"Nobody will get hurt,\" says the client. \"It's only numbers.\"",
+   "The client asks whether your ship is any good at this. You say that it's never been caught, which is true so far."
   ]
  },
  "vendors": [

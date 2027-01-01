@@ -9,6 +9,7 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 ### Next version (not built yet)
 Save format 39: older saves load, and a save from this version should not be opened in an older one. In the source only.
 - The Moons' work is being made their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers). Step 1: for Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden (a Hearth already begun is finished first).
+- Hacking jobs: the ship goes into somebody else's computer, drawn as a map of lit rooms with a watchman going round, and the Captain guides it turn by turn, or lets it try alone. Twelve jobs, four of them lawful tests of a client's own locks, and a page in the guide (G89 step 2).
 - A second test start, "Test Save: after Hollow".
 - With a weak array, the crew tell you to search actively for a drone, and don't say that it has to be a guess.
 - On a silent run, a short scan may hear the hunter coming, and the ship then starts further from it. Now and then the hunter hears the scan instead (G87, `docs/plan-g87-hear-it-coming.md`).

@@ -5425,5 +5425,292 @@
     "consortium": -1
    }
   }
+ },
+ {
+  "id": "j262",
+  "from_port": "haven",
+  "to_port": "kilnholm",
+  "type": "hack",
+  "about": "A broker at Haven is tired of being undersold, and wants to see what the Consortium really pays for its alloys. The prices are kept on a computer at Kilnholm. Your ship can get at them from the dock.",
+  "days_allowed": 5,
+  "pay": 800,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "company",
+   "situation": "The Consortium's price list is on a computer somewhere behind the dock office. Nobody's watching it but a watchman program, and it keeps to its round.",
+   "record": "price list",
+   "found": "You have the real prices. The broker reads them twice, and then goes for a long walk.",
+   "fail_cost": 200,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j263",
+  "from_port": "kilnholm",
+  "to_port": "haven",
+  "type": "hack",
+  "about": "The Consortium has put new locks on its computers at Haven, and would like somebody to try them. You're hired to break in, and to write down everything that didn't hold.",
+  "days_allowed": 5,
+  "pay": 700,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "company",
+   "situation": "They know that you're coming, but not when. Get in, bring out the test record, and tell them how you did it.",
+   "record": "test record",
+   "found": "You hand over the test record, and a list of four locks that didn't hold. There's a silence. Then you're paid, and somebody's sent for the locksmith.",
+   "fail_cost": 0,
+   "standing": {
+    "consortium": 1
+   },
+   "standing_fail": {},
+   "lawful": 1
+  }
+ },
+ {
+  "id": "j264",
+  "from_port": "beacon",
+  "to_port": "gaslight",
+  "type": "hack",
+  "about": "Somebody's buying up small shipping firms in Lantern, through other firms that don't seem to exist. A broker at Beacon wants to know who it is. The contracts are on a computer at Gaslight.",
+  "days_allowed": 6,
+  "pay": 1350,
+  "crates": 0,
+  "hack": {
+   "size": "ordinary",
+   "place": "company",
+   "situation": "The contracts are behind three sets of false names, on a computer over a gaming house. The watchman's a good one.",
+   "record": "contracts",
+   "found": "It's a bank in the Arc Concord, and it's buying everything with an engine. One contract has a date on it that isn't a date: \"to be complete by the ninth day of the fourth turning\". The broker thinks that's a printing mistake.",
+   "fail_cost": 200,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "syndicates": -1
+   },
+   "turning": 1
+  }
+ },
+ {
+  "id": "j265",
+  "from_port": "crossing",
+  "to_port": "envoy",
+  "type": "hack",
+  "about": "There's a peace dinner at Envoy next month, and the brokers at Crossing would like to know who hasn't been invited. The guest list is on the ministry's computer.",
+  "days_allowed": 4,
+  "pay": 1150,
+  "crates": 0,
+  "hack": {
+   "size": "ordinary",
+   "place": "office",
+   "situation": "It's late, and the ministry's empty, apart from its watchman. You can see the whole building from the dock.",
+   "record": "guest list",
+   "found": "You have the guest list. Nobody from either army is on it, and the flowers have been cancelled already. At the bottom somebody has written, \"That is noted.\"",
+   "fail_cost": 200,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   },
+   "turning": 1
+  }
+ },
+ {
+  "id": "j266",
+  "from_port": "oxide",
+  "to_port": "citadel",
+  "type": "hack",
+  "about": "Eleven miners at Oxide are ill, and the company says that the air's been tested, and it's fine. The Union thinks that there's a second report. It'd be at Citadel, if there is one.",
+  "days_allowed": 4,
+  "pay": 900,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "works",
+   "situation": "The report that everybody's seen says that the air's fine. The other one is in a room that isn't on the plan.",
+   "record": "safety report",
+   "found": "There was a second report. The Union reads it out at the pit head the next morning. By the evening the fans are being changed.",
+   "fail_cost": 200,
+   "standing": {
+    "union": 2
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j267",
+  "from_port": "harrow",
+  "to_port": "seedvault",
+  "type": "hack",
+  "about": "The Guild keeps the only list of what's in the Seedvault, and it's nervous about who could read it. It'd like you to try.",
+  "days_allowed": 5,
+  "pay": 750,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "office",
+   "situation": "The Guild has asked you to break into its own computer. Somebody's left a note for you at the way in. It says good luck, and it's signed.",
+   "record": "test record",
+   "found": "You bring out the test record, and tell them about the back door. \"But that's Ness's cat's birthday,\" they say. \"Who'd ever guess that?\" You did, in one turn.",
+   "fail_cost": 0,
+   "standing": {
+    "guild": 1
+   },
+   "standing_fail": {},
+   "lawful": 1
+  }
+ },
+ {
+  "id": "j268",
+  "from_port": "saltmere",
+  "to_port": "haven",
+  "type": "hack",
+  "about": "Someone in Saltmere would like to know how much reactant the Arc Concord's fleet has ordered, and for when. The orders go through a dealer's computer at Haven.",
+  "days_allowed": 6,
+  "pay": 1200,
+  "crates": 0,
+  "hack": {
+   "size": "ordinary",
+   "place": "office",
+   "situation": "The dealer's computer is old, and it's looked after by somebody who loves it. Be careful with it.",
+   "record": "fleet orders",
+   "found": "You have the orders. It's enough reactant to move a whole fleet, and it was ordered two years ago. It's wanted by \"the ninth of the fourth turning\", whatever that means. The client shrugs, and pays you.",
+   "fail_cost": 200,
+   "standing": {
+    "syndicates": 1
+   },
+   "standing_fail": {
+    "brokers": -1
+   },
+   "turning": 1
+  }
+ },
+ {
+  "id": "j269",
+  "from_port": "ember",
+  "to_port": "hush",
+  "type": "hack",
+  "about": "The listening post at Hush has a list of the people at Ember who've been telling tales. Most of them were frightened, and some of them were children when they did it. The kiln crews would like that list not to exist.",
+  "days_allowed": 5,
+  "pay": 1300,
+  "crates": 0,
+  "hack": {
+   "size": "ordinary",
+   "place": "office",
+   "situation": "You haven't come to read the list. You've come to take the only copy.",
+   "record": "list of names",
+   "found": "The list comes out, the only copy there is. You don't read it. You press one key, and it's gone. At Ember they've kept you a place by the fire.",
+   "fail_cost": 200,
+   "standing": {
+    "union": 2
+   },
+   "standing_fail": {
+    "syndicates": -1
+   }
+  }
+ },
+ {
+  "id": "j270",
+  "from_port": "brinehall",
+  "to_port": "buoy",
+  "type": "hack",
+  "about": "A yard at Brinehall has lost three orders to a rival that always seems to know what it's going to charge. It thinks that its drawings are being copied, and wants to see what the rival has on its computer at Buoy.",
+  "days_allowed": 4,
+  "pay": 1050,
+  "crates": 0,
+  "hack": {
+   "size": "ordinary",
+   "place": "works",
+   "situation": "If the drawings are here, then somebody at Brinehall's been selling them. Find them, and find out who.",
+   "record": "drawings",
+   "found": "They're the yard's own drawings, and they've still got a ring on them from somebody's mug. The client knows the mug.",
+   "fail_cost": 200,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "guild": -1
+   }
+  }
+ },
+ {
+  "id": "j271",
+  "from_port": "wick",
+  "to_port": "beacon",
+  "type": "hack",
+  "about": "The Free Ports hub at Beacon has had a great many visitors on its computers lately, and none of them signed in. It wants a friendly one, to see how it's done.",
+  "days_allowed": 5,
+  "pay": 700,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "company",
+   "situation": "You have a letter that says you're allowed to do this. The watchman hasn't read it.",
+   "record": "test record",
+   "found": "You bring out the test record. They ask you how long it took, and you tell them, and nobody says anything for a while.",
+   "fail_cost": 0,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {},
+   "lawful": 1
+  }
+ },
+ {
+  "id": "j272",
+  "from_port": "tally",
+  "to_port": "tollhouse",
+  "type": "hack",
+  "about": "A stallholder at Tally was charged the same toll twice, and has been paying interest on the second one for nine years. They've written forty letters. Now they'd like you to have a look at the books.",
+  "days_allowed": 4,
+  "pay": 850,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "office",
+   "situation": "The Tollhouse never makes a mistake, and it's got a room full of letters that say so. The books are behind it.",
+   "record": "toll book",
+   "found": "There it is, charged twice, on the same morning, by the same hand. The stallholder has it framed.",
+   "fail_cost": 200,
+   "standing": {
+    "brokers": 1
+   },
+   "standing_fail": {
+    "consortium": -1
+   }
+  }
+ },
+ {
+  "id": "j273",
+  "from_port": "antiphon",
+  "to_port": "verger",
+  "type": "hack",
+  "about": "The technicians at Antiphon have a relay at Verger that nobody's visited in years. They'd like to know whether anybody could get into it. They rather hope not.",
+  "days_allowed": 5,
+  "pay": 800,
+  "crates": 0,
+  "hack": {
+   "size": "small",
+   "place": "works",
+   "situation": "The relay's watchman has been going round by itself for six years. It doesn't know that anyone's asked you to come.",
+   "record": "test record",
+   "found": "You have the test record. You tell them which lock failed, and that the watchman would like some company.",
+   "fail_cost": 0,
+   "standing": {
+    "consortium": 1
+   },
+   "standing_fail": {},
+   "lawful": 1
+  }
  }
 ]

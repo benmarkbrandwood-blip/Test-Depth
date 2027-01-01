@@ -6,6 +6,7 @@ const SpyCase = preload("spy_case.gd")
 const Jobs = preload("jobs.gd")
 const Storylets = preload("storylets.gd")
 const Deck = preload("deck.gd")
+const Hack = preload("hack.gd")
 const Market = preload("market.gd")
 const Chances = preload("chances.gd")
 const Diary = preload("diary.gd")
@@ -347,6 +348,8 @@ func can_sail(a: String, b: String, dark := false) -> bool:
 func _moves() -> Array:
 	var out: Array = []
 	if not deciding.is_empty():
+		if deciding.has("hack"):
+			return Hack.moves(self)
 		if deciding.has("deck"):
 			return Deck.moves(self)
 		var scene: Dictionary = Jobs.scene(self)
@@ -578,7 +581,7 @@ func apply(action: Dictionary) -> String:
 		return "a post is empty: choose a replacement first"
 	if Verdict.asking(self) and at == "" and deciding.is_empty() and fight.is_empty() and voyage.is_empty() and expedition.is_empty() and dive.is_empty() and hunt.is_empty() and duel.is_empty() and not action.get("type") in ["name_spy", "name_none"] and not (Money.short(self) and action.get("type") in ["borrow", "sell", "unfit"]):
 		return "the time is up: name the spy, or name no one"
-	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring", "strike", "study", "talent"]:
+	if not looking and not deciding.is_empty() and fight.is_empty() and not action.get("type") in ["decide", "bring", "strike", "study", "talent", "hack"]:
 		return "a decision is waiting"
 	if not looking and not hunt.is_empty() and not action.get("type") in ["sweep", "listen", "creep", "surface", "break_off"]:
 		return "the ship is hunting: see to the hunt"
@@ -645,6 +648,8 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.go_under(self)
 		"decide":
 			why = Jobs.decide(self, action.get("option"))
+		"hack":
+			why = Hack.act(self, action.get("do"), action.get("room", -1))
 		"strike":
 			why = Deck.strike(self)
 		"study":

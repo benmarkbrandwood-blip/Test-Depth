@@ -162,3 +162,10 @@ The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kil
 - The drones are caught under silent running as on a drone job, but the end of it never touches the job in hand.
 - Until steps 3 to 5, Ledger, Hearth and Warden keep their old trials, in the new order.
 - Not balanced yet: a ship that's twice as fast earns more in a day (step 7). There's no picture of the new drive yet (step 6).
+
+**Step 2, built 2027-01-01.** `game/core/hack.gd` (the rules), `game/data/hack.json` (maps and words), `game/ui/hack_page.gd` (the lit map, first on the Dock page), twelve jobs `j262` to `j273`.
+- Three are company work, two are government papers, three are kinder ones (a hidden report, a list to be burned, a toll charged twice), and four are lawful tests of somebody's own locks, which cost nothing but the pay if the ship is caught. They're offered once the spy is off the ship.
+- A map is solved by the game before it's offered, and one that can't be done, or is too easy, is never used. A small one takes 9 to 16 turns, and an ordinary one 11 to 22.
+- Three jobs hold a date or a phrase that makes no sense. If the Captain has done one, the ship remembers it at Mirror's first order.
+- Simpler than planned: there are no doors but the one on the record, and until the ship wakes the words still speak of the ship, not of whoever is in Signals.
+- The hacking game's turn was first kept under the name that boarding uses ("step"), and some pages could have taken a break-in for a boarding. It's "beat" now.

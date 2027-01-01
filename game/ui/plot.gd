@@ -254,6 +254,8 @@ static func job_state(game) -> Array:
 			lines.append("The scanner is burned out, so you'll have to wait for the raiders to find you. A shipyard can mend it, and so can a good mechanic in a bar.")
 	elif entry.get("intercept", false):
 		lines.append("Halfway there, you'll go under and wait for the messenger drone. If you miss it, you lose the job." if not game.job.has("got") else "You have the drone's report.")
+	elif entry.has("hack"):
+		lines.append("On arrival: %s" % entry.hack.situation)
 	elif entry.has("deck"):
 		lines.append("On arrival: %s" % entry.deck.situation)
 	elif entry.has("decision"):
