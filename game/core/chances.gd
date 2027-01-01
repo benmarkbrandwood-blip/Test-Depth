@@ -26,7 +26,7 @@ static func by_setting(game) -> Dictionary:
 static func plan(game) -> void:
 	var c: Dictionary = cfg(game)
 	var v: Dictionary = game.voyage
-	if c.on != 1 or game.day() < c.from_day or v.has("station") or v.has("dark") or ["hunter", "deep", "board"].any(func(k): return v.has(k)):
+	if c.on != 1 or game.day() < c.from_day or v.has("station") or v.has("dark") or ["hunter", "deep", "board", "mail"].any(func(k): return v.has(k)):
 		return
 	var by: Dictionary = by_setting(game)
 	var snag: int = by.snag + (c.unkept if not Faults.broken_ids(game).is_empty() else 0)

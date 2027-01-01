@@ -56,8 +56,8 @@ static func _ring(game) -> void:
 static func active(game) -> String:
 	if not met(game, "hollow"):
 		return ""
-	for id in game.data.moons.order:
-		if not met(game, id):
+	for id in [game.moons.get("ahead", "")] + game.data.moons.order:      # "ahead": an older save was already part way through this one
+		if id != "" and not met(game, id):
 			return id
 	return ""
 
@@ -110,6 +110,26 @@ static func report(game) -> String:
 	game.moons["told"] = game.day()
 	game.moons["day"] = game.day()
 	game.events.append({"kind": "hollow_told"})
+	return ""
+
+
+# Command is kept informed (docs/plan-g89-the-moons-own-work.md): what each Moon made of the case, by message drone, when the Captain
+# likes. Only for a Moon whose part was played by these rules ("case"), and after Brandt has heard of Hollow. "" when there is nothing.
+static func to_tell(game) -> String:
+	if not game.moons.has("told") or not _docked(game) or not game.ending.is_empty() or game.moons.get("chord", {}).has("freed"):
+		return ""
+	for id in game.moons.get("case", []):
+		if not id in game.moons.get("sent", []) and game.data.comms.reports.has(id):
+			return id
+	return ""
+
+
+static func tell(game, id: Variant) -> String:
+	if not id is String or id == "" or to_tell(game) != id:
+		return "there's nothing to report"
+	game.moons["sent"] = game.moons.get("sent", []) + [id]
+	game.moons["day"] = game.day()
+	game.events.append({"kind": "moon_told", "moon": id})
 	return ""
 
 
@@ -204,7 +224,7 @@ static func pressure(game, kind: String) -> bool:
 	return id != "" and not complete(game, id) and current(game, id).get("pressure", "") == kind
 
 
-# Evidence, counted as it happens (once Hollow has told the others), toward the active trial's current stage only.
+# Evidence, counted as it happens (once Hollow has been met), toward the active trial's current stage only.
 static func note(game) -> void:
 	var id := active(game)
 	if id == "":
@@ -219,7 +239,6 @@ static func note(game) -> void:
 		if complete(game, id):
 			continue
 		if not _counts(game, current(game, id), e):
-			_put_by(game, id, e)
 			continue
 		var before := stage_of(game, id)
 		var now := current(game, id)          # the stage this counts for: when it is the last of it, that is what is told
@@ -231,27 +250,7 @@ static func note(game) -> void:
 		game.events.append({"kind": "moon_proof", "moon": id, "n": n, "need": now.need, "what": now.what, "done": 1 if complete(game, id) else 0})
 		if stage_of(game, id) != before and not complete(game, id):
 			var at := stage_of(game, id)
-			var had := early(game, id)
-			proofs[id] += had          # what was caught before its turn counts now
-			game.events.append({"kind": "moon_stage", "moon": id, "stage": at, "early": had})
-			if complete(game, id):
-				game.events.append({"kind": "moon_proof", "moon": id, "n": had, "need": had, "what": game.data.moons.trials[id].stages[at].what, "done": 1})
-
-
-# Evidence for the second stage that turned up during the first, where the trial allows it (moons.json "early": Mirror's drone reports).
-static func early(game, id: String) -> int:
-	return game.moons.get("early", {}).get(id, 0)
-
-
-static func _put_by(game, id: String, e: Dictionary) -> void:
-	var stages: Array = game.data.moons.trials[id].stages
-	if stage_of(game, id) > 0 or stages.size() < 2 or not stages[1].has("early") or early(game, id) >= stages[1].need or not _counts(game, stages[1], e):
-		return
-	var kept: Dictionary = game.moons.get("early", {})
-	kept[id] = early(game, id) + 1
-	game.moons["early"] = kept
-	game.moons["day"] = game.day()
-	game.events.append({"kind": "moon_early", "moon": id, "n": kept[id]})
+			game.events.append({"kind": "moon_stage", "moon": id, "stage": at})
 
 
 # A stage's evidence is its own kind of event, or any of its `also` kinds (a way that asks no fighting: a cipher read or a trail walked).
@@ -289,6 +288,7 @@ static func hand_in(game, id: Variant) -> String:
 	if t.stages[-1].get("holds", false):
 		_give_relics(game, total(game, id))
 	game.moons.met.append(id)
+	game.moons["case"] = game.moons.get("case", []) + [id]
 	game.moons["day"] = game.day()
 	game.lay_up(t.days)
 	game.events.append({"kind": "moon_hand", "moon": id})

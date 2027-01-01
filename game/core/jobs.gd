@@ -369,7 +369,8 @@ static func travel(game, to: Variant, dark := false) -> String:
 			game.voyage.erase("hunter")
 			game.dive_in = 1
 		game.voyage["board"] = halfway
-	if not dark and not game.voyage.has("hunter") and not game.voyage.has("deep") and not game.voyage.has("board"):
+	load("res://core/mail.gd").plan(game)      # an order for Mirror, going by
+	if not dark and not ["hunter", "deep", "board", "mail"].any(func(k): return game.voyage.has(k)):
 		if not peace and Scanner.patrol(game):                  # robbed too often: a warship comes
 			game.voyage["hunter"] = halfway
 			game.voyage["patrol"] = 1
@@ -400,7 +401,7 @@ static func travel(game, to: Variant, dark := false) -> String:
 static func can_go_under(game) -> bool:
 	var v: Dictionary = game.voyage
 	return v.has("from") and game.at == "" and not v.has("station") and not v.has("beaten") and v.get("dark", 0) != 1 and v.arrive > game.watch and not Money.busy(game) \
-		and not ["deep", "board"].any(func(k): return v.has(k)) and can_run_dark(game, v.to) and dark_reason(game, v.to) != ""
+		and not ["deep", "board", "mail", "mail_near"].any(func(k): return v.has(k)) and can_run_dark(game, v.to) and dark_reason(game, v.to) != ""
 
 
 # With a signals jammer, a hunter can't call another.

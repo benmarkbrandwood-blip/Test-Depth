@@ -7,11 +7,13 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 ## Versions
 
 ### Next version (not built yet)
-Save format 38. In the source only.
+Save format 39: older saves load, and a save from this version should not be opened in an older one. In the source only.
+- The Moons' work is being made their own (G89, `docs/plan-g89-the-moons-own-work.md`, spoilers). Step 1: for Mirror, three orders are caught from message drones that pass on any trip, which touches nobody's job; drones already caught in an older save count. Mirror then builds the ship a warp drive, and trips take half the time. What was found can be sent to Brandt. The order is now Mirror, Ledger, Hearth, Warden (a Hearth already begun is finished first).
+- A second test start, "Test Save: after Hollow".
+- With a weak array, the crew tell you to search actively for a drone, and don't say that it has to be a guess.
 - On a silent run, a short scan may hear the hunter coming, and the ship then starts further from it. Now and then the hunter hears the scan instead (G87, `docs/plan-g87-hear-it-coming.md`).
 - Work that a Moon's trial asks for is always on show where it's offered, is marked, and one of the crew names it (G88, `docs/plan-g88-the-right-work.md`, spoilers). In 0.1.9 a bar could be holding it back for a few days.
 - What was heard from a ship you followed can be reported from the Jobs page as well as the bar, and from the Dock page when a trial is waiting for it; the crew say who to tell and where.
-- Drone reports caught, and ciphers read, before the courier has been reported are put by, and count toward the three when it is.
 - On the ship's console, the list of what can be asked is behind a slowly pulsing red light, "Ship Console": hold the cursor over it.
 - On a drone job, whoever is listening says what to do: listen first, then capture. If the Captain drifts away as if from a hunter, they say so.
 - When there's nothing where the ship is docked for a Moon's trial, the navigator and the ship say where the nearest work for it is and how far, or how long to wait if it's coming round again here.

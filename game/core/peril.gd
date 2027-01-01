@@ -245,7 +245,7 @@ static func fight_time(game, e: Dictionary) -> void:
 		game.voyage["arrive"] += n
 		return
 	var cap: int = game.voyage.arrive
-	for stop in ["hunter", "deep", "board", "snag", "luck"]:
+	for stop in ["hunter", "deep", "board", "snag", "luck", "mail"]:
 		if game.voyage.has(stop):
 			cap = mini(cap, game.voyage[stop])
 	game.watch = mini(game.watch + n, maxi(game.watch, cap - 1))

@@ -220,6 +220,7 @@ static func _finish(game, outcome: String) -> void:
 		return
 	var intercept: bool = game.dive.has("drone")
 	var got: bool = intercept and game.dive.got == 1 and outcome != "found"
+	var mail: bool = game.dive.has("mail")
 	game.dive = {}
 	var fight: bool = outcome == "found" and not intercept and game.voyage.has("to") and not game.voyage.has("station")     # a hunter on a leg: a duel
 	game.events.append({"kind": "dive_over", "outcome": outcome, "duel": fight})
@@ -239,7 +240,10 @@ static func _finish(game, outcome: String) -> void:
 			Money.pay(game, rules.found_cost + rules.found_days * Jobs._day_cost(game, game.port))
 			game.change_morale(-1)
 			game.voyage.arrive += rules.found_days * game.WATCHES_PER_DAY
-	if intercept and not game.job.is_empty():
+	if mail:                  # Mirror's, and nothing to do with the job in hand
+		load("res://core/mail.gd").dived(game, got)
+		pursue(game)
+	elif intercept and not game.job.is_empty():
 		if got:
 			game.job["got"] = 1
 			game.events.append({"kind": "report_got"})

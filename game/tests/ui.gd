@@ -1804,6 +1804,48 @@ func pace_screens() -> void:
 	check(ui.game != null and not ui.game.career.is_empty() and ui.game.dossier.has("closed") and not ui.game.waking.is_empty(), "it starts a game with the spy and career done, the ship awake")
 	check(ui.card and ui.card_kind == "awakening", "at the moment the ship wakes")
 	ui.card = false
+	# the other one: Hollow's talk is over, and a drone for Mirror goes by on the way
+	ui.game = null
+	ui.refresh()
+	await process_frame
+	ui.find_child("TestHollow", true, false).pressed.emit()
+	await process_frame
+	check(ui.tale == "after" and _on_screen(ui, "Mirror will want to read the orders"), "it opens on the last page of Hollow's talk")
+	scan(ui)
+	ui.find_child("TaleOn", true, false).pressed.emit()
+	ui.look_at("tab", "Dock")
+	check(_on_screen(ui, "drones will come to us") and not _on_screen(ui, "kind of work that Mirror"), "the crew say that no job is needed")
+	scan(ui)
+	ui.act({"type": "travel", "to": "slag"})
+	ui.leaving = ""
+	ui.act({"type": "wait", "watches": ui.game.voyage.arrive - ui.game.watch})
+	ui.refresh()
+	check(ui.tab == "Dock" and ui.find_child("CatchOrders", true, false) != null and ui.find_child("LetItGo", true, false) != null and _on_screen(ui, "Arc Concord's seal"), "the first page tells of the drone, and asks")
+	scan(ui)
+	ui.find_child("CatchOrders", true, false).pressed.emit()
+	check(ui.game.dive.has("mail") and ui.find_child("DroneWord", true, false) != null, "and it is caught as any drone is")
+	scan(ui)
+	ui.game.dive.drone = ui.game.dive.turn
+	ui.act({"type": "order", "order": "capture"})
+	while not ui.game.dive.is_empty():
+		ui.game.dive.search = 0
+		ui.game.dive.heat = 0
+		ui.act({"type": "order", "order": "quiet"})
+	check(ui.card and ui.card_kind == "news" and _on_screen(ui, "fourth turning"), "the order is read on a card")
+	scan(ui)
+	ui.look_at("card", false)
+	ui.game.moons["case"] = ["mirror"]
+	ui.game.moons["met"] = ["hollow", "mirror"]
+	ui.game.moons["told"] = 1
+	ui.game.voyage = {}
+	ui.look_at("tab", "Dock")
+	var send: Button = find_chip({"type": "tell_moon", "moon": "mirror"})
+	check(send != null, "the orders can be sent to Brandt")
+	if send != null:
+		send.pressed.emit()
+		check(ui.card and _on_screen(ui, "those ships the long way"), "and Brandt answers on a card")
+		scan(ui)
+		ui.look_at("card", false)
 
 
 # The awakening card keeps its button back while the films play: the player tells when it is over.

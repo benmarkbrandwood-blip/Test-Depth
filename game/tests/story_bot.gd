@@ -154,6 +154,8 @@ func _days(from: Dictionary, roll: int, n: int, odd: Dictionary) -> Dictionary:
 
 func choose(game, legal: Array, pick) -> Dictionary:
 	style = _work(game)
+	if legal.has({"type": "catch_orders"}):
+		return {"type": "catch_orders"}
 	if legal.has({"type": "go_under"}):
 		return {"type": "go_under"}
 	if _free(game):
@@ -292,6 +294,8 @@ func _trial(game, legal: Array, id: String) -> Dictionary:
 			return {}
 		return _to(game, legal, data.moons.moons[id].place)
 	var now: Dictionary = Moon.current(game, id)
+	if now.kind == "orders_caught":              # the drones come to the ship, on any trip: set off for Mirror
+		return _out(game, legal) if game.port == data.moons.moons[id].place else _to(game, legal, data.moons.moons[id].place)
 	if now.kind == "prisoner_taken" and not "brig" in game.pods:
 		return _buy(game, legal, {"type": "fit", "pod": "brig"}, data.pods.brig.cost)
 	if now.kind == "took":       # where to dig is learned in bars

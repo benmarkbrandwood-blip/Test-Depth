@@ -360,12 +360,14 @@ func test_golden_save() -> void:
 	var game = Game.new(data)
 	game.new_game(2026)
 	play(game, 2026, 0, 12)
-	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v38.json")
+	var golden := FileAccess.get_file_as_string("res://tests/fixtures/save-v39.json")
 	if OS.get_environment("WRITE_GOLDEN") != "":
 		FileAccess.open(OS.get_environment("WRITE_GOLDEN"), FileAccess.WRITE).store_string(Save.to_text(game))
-	check(Save.to_text(game) == golden, "saving matches the version 38 file on disk")
+	check(Save.to_text(game) == golden, "saving matches the version 39 file on disk")
 	var loaded: Dictionary = Save.from_text(golden, data)
-	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 38 file loads and saves unchanged")
+	check(loaded.game != null and Save.to_text(loaded.game) == golden, "the version 39 file loads and saves unchanged")
+	var v38: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v38.json"), data)     # before the Moons' own work
+	check(v38.game != null and Save.to_text(v38.game) == golden, "a version 38 save still loads")
 	var v37: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v37.json"), data)     # before the diary
 	check(v37.game != null and v37.game.diary.pages.is_empty() and _no_ledger(Save.to_text(v37.game)) == _no_ledger(golden), "a version 37 save still loads, with an empty diary")
 	var v36: Dictionary = Save.from_text(FileAccess.get_file_as_string("res://tests/fixtures/save-v36.json"), data)     # before the newer difficulty figures
@@ -4331,21 +4333,21 @@ func test_trial_ways() -> void:
 	var Moons = load("res://core/moons.gd")
 	var game = fresh()
 	game.moons = {"met": ["hollow"], "heard": ["hollow"], "talk": {}}
-	check(Moons.active(game) == "mirror", "Mirror's trial is the one being worked")
-	game.events = [{"kind": "deck_end", "won": false, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
+	game.events = [{"kind": "trace_paid"}, {"kind": "captured"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == 1, "a lost trail counts for nothing, and a cipher read early is put by")
+	check(Moons.active(game) == "mirror" and Moons.proof(game, "mirror") == 0, "other people's jobs count for nothing with Mirror")
+	game.moons.met = ["hollow", "mirror"]
+	game.events = [{"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
+	Moons.note(game)
+	check(Moons.proof(game, "ledger") == 1, "a cipher read counts for Ledger")
+	game.moons.met = ["hollow", "mirror", "ledger"]
+	game.events = [{"kind": "deck_end", "won": false, "job": "j216", "type": "shadow"}]
+	Moons.note(game)
+	check(Moons.proof(game, "hearth") == 0, "a lost trail counts for nothing")
 	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 2 and Moons.stage_of(game, "mirror") == 1, "a trail walked to its end is a courier followed, and the early cipher counts")
-	game.events = [{"kind": "deck_end", "won": true, "job": "j216", "type": "shadow"}, {"kind": "deck_end", "won": true, "job": "j213", "type": "decrypt"}]
-	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 3 and not Moons.complete(game, "mirror"), "now only a cipher counts")
-	for n in 1:
-		game.events = [{"kind": "deck_end", "won": true, "job": "j214", "type": "decrypt"}]
-		Moons.note(game)
-	check(Moons.complete(game, "mirror"), "three messages read finish Mirror's trial without a fight")
-	for id in ["mirror", "hearth", "ledger"]:
+	check(Moons.proof(game, "hearth") == 1, "a trail walked to its end does")
+	for id in ["hearth", "ledger"]:
 		var ways: int = 0
 		for stage in data.moons.trials[id].stages:
 			ways += stage.get("also", []).size()
@@ -5096,33 +5098,20 @@ func test_moons() -> void:
 	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and it is all saved")
 	var relic: String = data.expeditions.kinds.relic.items[0].id
 	var plant: String = data.expeditions.kinds.botanical.items[0].id
-	check(Moons.active(game) == "mirror" and Moons.current(game, "mirror").kind == "trace_paid" and not Moons.pressure(game, "hunters"), "Mirror first: follow a courier, and no hunters yet")
+	check(Moons.active(game) == "mirror" and Moons.current(game, "mirror").kind == "orders_caught", "Mirror first: three orders, caught on the way")
 	game.events = [{"kind": "captured"}, {"kind": "boarded"}, {"kind": "took", "item": relic, "lost": false}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_early" and e.n == 1), "nothing counts out of its turn, but a drone report is put by")
-	check(load("res://ui/plot.gd").put_by(game, data).contains("1 of 3") and Save.from_text(Save.to_text(game), data).game.moons == game.moons, "which is said, and saved")
-	game.moons.erase("early")
-	game.events = [{"kind": "trace_paid"}]
+	check(Moons.proof(game, "mirror") == 0, "nobody else's work counts")
+	game.events = [{"kind": "orders_caught", "n": 0}, {"kind": "orders_caught", "n": 1}, {"kind": "orders_caught", "n": 2}, {"kind": "orders_caught", "n": 2}]
 	Moons.note(game)
-	check(Moons.proof(game, "mirror") == 1 and Moons.stage_of(game, "mirror") == 1 and game.events.any(func(e): return e.kind == "moon_proof" and e.n == 1 and e.need == 1) and game.events.any(func(e): return e.kind == "moon_stage"), "the courier followed, the next stage opens")
-	check(Moons.pressure(game, "hunters") and not Moons.pressure(game, "ambush"), "and now hunters are on every run")
-	game.port = "haven"
-	game.visit = game.new_visit()
-	game.voyage = {}
-	game.dive_in = 5
-	game.cash = 20000
-	Jobs.travel(game, "greenreach")
-	check(game.dive_in <= 1 or game.voyage.has("hunter"), "a hunter is due on the way")
-	game.voyage = {}
-	game.events = [{"kind": "captured"}, {"kind": "captured"}, {"kind": "captured"}, {"kind": "captured"}]
-	Moons.note(game)
-	check(Moons.complete(game, "mirror") and Moons.proof(game, "mirror") == 4 and not Moons.pressure(game, "hunters"), "three drone reports finish it, and the hunters ease")
+	check(Moons.complete(game, "mirror") and Moons.proof(game, "mirror") == 3, "three orders finish it")
 	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "the progress is saved")
 	game.port = "antiphon"
 	game.voyage = {}
 	game.visit = game.new_visit()
 	check(Comms.hint(game).call == "hand" and game.legal_actions().has({"type": "moon_hand", "moon": "mirror"}), "ready to hand over")
-	check(game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "hearth", "Mirror is satisfied, and Hearth is next")
+	check(game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "ledger", "Mirror is satisfied, and Ledger is next")
+	game.moons["ahead"] = "hearth"
 	game.voyage = {}
 	game.events = [{"kind": "trace_paid"}]
 	Moons.note(game)
@@ -7625,7 +7614,7 @@ func test_story_told() -> void:
 		var at: Array = Moons.work_at(game)
 		for p in at:
 			check(data.ports.has(p), "work for %s at a real place" % id)
-		check((id in ["mirror", "ledger", "hearth"]) == not at.is_empty(), "%s: where to look for the work" % id)
+		check((id in ["ledger", "hearth"]) == not at.is_empty(), "%s: where to look for the work" % id)
 		check(at.is_empty() or Plot.work_places(game, data).contains(" in "), "and it is told")
 		game.moons.met.append(id)
 	check(ShipVoice.lore_stage(game) == "gathered" and not ShipVoice.written(game, "what are the moons").contains("won't go cold"), "with all five cold, the ship doesn't say they are waiting")
@@ -7654,8 +7643,10 @@ func test_right_work() -> void:
 		return n
 	check(shown.call() < 12 and Plot.work_here(game, data) == "", "before the Moons, a ship to follow takes its turn, and nobody speaks of it")
 	game.moons = {"day": 2, "heard": ["hollow"], "met": ["hollow"], "talk": {}, "back": 0}
-	check(shown.call() == 12, "once Mirror asks for it, it's there every day")
-	check(Plot.work_here(game, data).contains("Evensong") and Plot.work_here(game, data).contains("Mirror") and Plot.work_here(game, data).contains("bar"), "the crew name the ship, and say it's in the bar: %s" % Plot.work_here(game, data))
+	check(shown.call() < 12 and Plot.work_here(game, data).contains("drones will come to us"), "Mirror asks for no job: the crew say that the drones will come")
+	game.moons.met = ["hollow", "mirror", "ledger"]
+	check(shown.call() == 12, "once Hearth asks for it, it's there every day")
+	check(Plot.work_here(game, data).contains("Evensong") and Plot.work_here(game, data).contains("Hearth") and Plot.work_here(game, data).contains("bar"), "the crew name the ship, and say it's in the bar: %s" % Plot.work_here(game, data))
 	check(not Moons.wants_job(game, "j186") and not Moons.wants_job(game, "j258") and Moons.wants_job(game, "j216"), "food for Verger won't do, nor a cipher yet; a shadowing job will")
 	check(game.apply({"type": "take_trace", "trace": "choir"}) == "" and Plot.work_here(game, data).contains("Following the Evensong"), "taken: they say it's the right one")
 	game.trace.heard = 1
@@ -7665,27 +7656,8 @@ func test_right_work() -> void:
 	game.port = "antiphon"
 	game.trace = {}
 	var W = load("res://ui/words.gd")
-	for caught in [2, 5]:      # drones caught before the courier is reported count when it is
-		game.moons.erase("proof")
-		game.moons.erase("early")
-		game.events = []
-		for i in caught:
-			game.events.append({"kind": "captured"})
-		Moons.note(game)
-		check(Moons.proof(game, "mirror") == 0 and Moons.early(game, "mirror") == mini(caught, 3), "%d caught early are put by, three at most" % caught)
-		game.events = [{"kind": "trace_paid"}]
-		Moons.note(game)
-		var opened: Array = game.events.filter(func(e): return e.kind == "moon_stage")
-		check(Moons.proof(game, "mirror") == 1 + mini(caught, 3) and Moons.complete(game, "mirror") == (caught > 2) and opened.size() == 1, "and count once it's reported")
-		check(W.event(data, opened[0], 0).contains("That leaves 1" if caught == 2 else "nothing more to find") and Plot.put_by(game, data) == "", "and the Captain is told: %s" % W.event(data, opened[0], 0))
-		check(game.events.any(func(e): return e.kind == "moon_proof" and e.done == 1) == (caught > 2), "finished only with all three")
-		if caught == 2:
-			game.events = [{"kind": "captured"}]
-			Moons.note(game)
-			check(Moons.complete(game, "mirror"), "the last one finishes it")
-	game.moons.erase("early")
-	game.moons["proof"] = {"mirror": 1}
-	check(Moons.wants_job(game, "j258") and not Moons.wants_job(game, "j216"), "then the ciphers count")
+	game.moons.met = ["hollow", "mirror"]
+	check(Moons.wants_job(game, "j258") and not Moons.wants_job(game, "j216"), "for Ledger the ciphers count")
 	data.rules.job_board.on = 1
 	var there := 0
 	for d in 40:
@@ -7694,7 +7666,7 @@ func test_right_work() -> void:
 	data.rules.job_board.on = 0
 	check(there == 40, "and are always on the board: %d of 40 days" % there)
 	check(Plot.work_here(game, data).contains("There's a job here"), "and are named: %s" % Plot.work_here(game, data))
-	game.moons.met = ["hollow", "mirror"]
+	game.moons.met = ["hollow", "mirror", "ledger"]
 	game.moons["proof"] = {"hearth": 1}
 	for place in data.bounty.warrants.map(func(w): return w.from):
 		game.port = place
@@ -7708,7 +7680,7 @@ func test_right_work() -> void:
 	game.heard = ["relic:hulk", "relic:tinker"]
 	var sent := 0
 	var waited := 0
-	for id in data.moons.order:
+	for id in data.moons.order.slice(1):      # Mirror's drones come to the ship
 		game.moons.met = ["hollow"] + data.moons.order.slice(0, data.moons.order.find(id))
 		var done := 0
 		for part in data.moons.trials[id].stages:
@@ -7741,6 +7713,78 @@ func test_right_work() -> void:
 	check(Plot.next_work(game).is_empty() and Plot.work_here(game, data).contains("Somebody in a bar may know"), "no relic site heard of: ask in the bars")
 
 
+# G89 (docs/plan-g89-the-moons-own-work.md): Mirror's orders are caught on the way, touch nobody's job, and end in a faster ship.
+func test_moons_own_work() -> void:
+	var Moons = load("res://core/moons.gd")
+	var Fuel = load("res://core/fuel.gd")
+	var Mail = load("res://core/mail.gd")
+	var W = load("res://ui/words.gd")
+	var game = load("res://core/test_game.gd").after_hollow(data, 5)
+	check(Moons.met(game, "hollow") and Moons.blockaded(game) and game.port == "hollow" and game.pods == ["brig", "lab"] and Save.from_text(Save.to_text(game), data).error == "", "the test start is docked at Scree, and saves")
+	check(Moons.active(game) == "mirror" and data.moons.order == ["mirror", "ledger", "hearth", "warden"] and data.moons.orders.size() == 3, "the case begins with Mirror")
+	var plain: String = data.jobs.values().filter(func(j): return Jobs.plain(j) and j.days_allowed > 8)[0].id
+	game.job = {"id": plain, "day": game.day(), "pay": 100, "scale": 100}
+	game.dive_in = 1
+	var held: Dictionary = game.job.duplicate()
+	var stood: Dictionary = game.standing.duplicate()
+	var due: int = Jobs.last_day(game)
+	check(game.apply({"type": "travel", "to": "slag"}) == "" and game.voyage.has("mail") and not game.voyage.has("hunter") and game.dive_in == 1, "a drone is on the way, and the hunter waits for the next trip")
+	check(game.apply({"type": "wait", "watches": game.voyage.arrive - game.watch}) == "" and game.voyage.has("mail_near") and game.events.any(func(e): return e.kind == "orders_near"), "the wait stops for it")
+	var near: Dictionary = Save.from_text(Save.to_text(game), data)
+	check(near.error == "" and near.game != null and near.game.legal_actions().has({"type": "catch_orders"}), "the choice is saved: " + near.error)
+	check(game.apply({"type": "wait", "watches": 1}) == "" and game.events.any(func(e): return e.kind == "orders_missed") and not game.legal_actions().has({"type": "catch_orders"}), "left alone, it goes by")
+	check(game.apply({"type": "catch_orders"}) != "" and game.job == held, "and the job in hand is as it was")
+	for n in 3:
+		game.voyage = {"to": "slag", "from": "hollow", "arrive": game.watch + 8, "left": game.watch}
+		game.dive = {}
+		game.duel = {}
+		game.hunt = {}
+		Mail.plan(game)
+		check(game.apply({"type": "wait", "watches": 8}) == "" and game.apply({"type": "catch_orders"}) == "" and game.dive.has("mail") and Save.from_text(Save.to_text(game), data).error == "", "under for it, and that saves too")
+		if n == 0:                                 # missed: nothing is lost but the order
+			game.dive.drone = -1
+			while not game.dive.is_empty():
+				game.apply({"type": "order", "order": "quiet"})
+			check(Moons.proof(game, "mirror") == 0 and game.events.any(func(e): return e.kind == "orders_missed") and game.job == held and game.standing == stood, "missed: the job and the standing are untouched")
+			game.voyage = {"to": "slag", "from": "hollow", "arrive": game.watch + 8, "left": game.watch}
+			Mail.plan(game)
+			game.apply({"type": "wait", "watches": 8})
+			game.apply({"type": "catch_orders"})
+		game.dive.drone = game.dive.turn
+		game.dive.search = 0
+		game.dive.heat = 0
+		game.apply({"type": "order", "order": "capture"})
+		while not game.dive.is_empty():
+			game.dive.search = 0
+			game.dive.heat = 0
+			game.apply({"type": "order", "order": "quiet"})
+		check(Moons.proof(game, "mirror") == n + 1 and game.job == held, "order %d caught, and the job is untouched" % (n + 1))
+		check(game.events.any(func(e): return e.kind == "orders_caught" and e.n == n and W.event(data, e, 0).contains("That is noted") and W.event(data, e, 0).contains("fourth turning")), "each has its own words")
+	check(Moons.complete(game, "mirror") and not Mail.wanted(game), "three are enough")
+	var before: int = Fuel.days(game, "slag", "rafe")
+	game.voyage = {}
+	game.port = "antiphon"
+	game.visit = game.new_visit()
+	game.job = held
+	check(Moons.to_tell(game) == "" and game.apply({"type": "moon_hand", "moon": "mirror"}) == "" and Moons.active(game) == "ledger", "Mirror has them, and Ledger is next")
+	check(Fuel.days(game, "slag", "rafe") == (before + 1) / 2 and data.ports.keys().all(func(p): return p == "slag" or not data.linked("slag", p) or Fuel.days(game, "slag", p) >= 1), "half the time, and never less than a day")
+	check(game.job.is_empty() or Jobs.last_day(game) == due, "and a job in hand keeps its last day")
+	game.moons.erase("told")
+	check(Moons.to_tell(game) == "", "Brandt hears about Hollow first")
+	game.voyage = {}
+	game.moons["told"] = game.day()
+	check(game.legal_actions().has({"type": "tell_moon", "moon": "mirror"}) and game.apply({"type": "tell_moon", "moon": "mirror"}) == "" and W.event(data, game.events[0], 0).contains("I'm one of them") and Moons.to_tell(game) == "", "then about the orders, once")
+	check(Save.from_text(Save.to_text(game), data).game.moons == game.moons, "and that is saved")
+	# older saves: the drones still count, the courier doesn't, and a Hearth begun is finished first
+	for c in [[{"proof": {"mirror": 3}}, 2, "mirror"], [{"proof": {"mirror": 4}}, 3, "mirror"], [{"proof": {"mirror": 1}}, 0, "mirror"], [{"early": {"mirror": 2}}, 2, "mirror"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4, "hearth": 1}}, 3, "hearth"], [{"met": ["hollow", "mirror"], "proof": {"mirror": 4}}, 3, "ledger"]]:
+		var old = load("res://core/test_game.gd").after_hollow(data, 6)
+		old.moons.merge(c[0].duplicate(true), true)
+		var got: Dictionary = Save.from_text(Save.to_text(old).replace('"version": 39', '"version": 38').replace('"version":39', '"version":38'), data)
+		check(got.error == "" and got.game.moons.get("proof", {}).get("mirror", 0) == c[1] and Moons.active(got.game) == c[2], "an older save with %s: %s" % [c[0], got.error])
+		if got.game != null:
+			check(Save.from_text(Save.to_text(got.game), data).game.moons == got.game.moons, "and it is converted only once")
+
+
 # G86 (docs/plan-g86-five-meetings.md): each Moon is met in a scene, Brandt hears of Hollow, and what was missing is said.
 func test_five_meetings() -> void:
 	var Comms = load("res://core/comms.gd")
@@ -7769,7 +7813,7 @@ func test_five_meetings() -> void:
 	var kept: Dictionary = Save.from_text(Save.to_text(game), data)
 	check(kept.game != null and kept.game.moons == game.moons, "it is saved" + str(kept.get("error", "")))
 	# somebody already in the brig will do for Hearth
-	game.moons["met"] = ["hollow", "mirror"]
+	game.moons["met"] = ["hollow", "mirror", "ledger"]
 	game.moons["proof"] = {}
 	game.prisoner = {"id": "pettifer", "day": game.day()}
 	game.events = [{"kind": "trace_paid"}]

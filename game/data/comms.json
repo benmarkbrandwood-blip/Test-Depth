@@ -29,6 +29,8 @@
   "relics_seized": "They took our relics at the lock.",
   "chord_released": "The note's out. The ones who aren't human felt it. So did I.",
   "chord_failed": "They found us. Now they know where we were.",
+  "orders_caught": "I have another of their orders. I've put it next to the others.",
+  "moon_told": "Brandt has our report. I kept a copy.",
   "hollow_told": "Brandt knows about Hollow now. I was mentioned. I read it twice."
  },
  "calls": {
@@ -132,5 +134,16 @@
    "\"Now, the pickets. An order sent them back across the lanes on the day you came off the ice. I can't find anybody who asked for it, and there's no name at the bottom. I have a copy here. It ends, 'That is noted.'\"",
    "\"I've read those words before, and so have you, in the files on those four. I think that one of them is here, Captain, inside Command. I think it felt something happen at Scree, and shut the lanes before it knew what. I can't tell you who it is. I'd be careful what you send us from now on, if I were you. I'm afraid that I'd include me.\""
   ]
+ },
+ "reports": {
+  "mirror": {
+   "label": "Send Brandt the three orders",
+   "ask": "Brandt hasn't seen the three orders yet.",
+   "said": "You send copies of all three, and what Mirror said about them. You think for a while about the third, the one from inside Command, and then you send that too.",
+   "lines": [
+    "It takes a whole watch for the answer to come. \"The first two I could have believed by breakfast. I've been looking at the third one ever since. It's our paper, and it's our seal. It isn't a forgery, Captain. Somebody here sent those ships the long way round.\"",
+    "\"I can't tell you who, because I don't know. There are a dozen people who could have used that seal, and I'm one of them. From now on your reports will go to a shorter list. I've told the people on it that three enemies are being given their orders by one voice. Nobody argued. Two of them asked me what day it is, by that calendar. I'd like to know that, too.\""
+   ]
+  }
  }
 }

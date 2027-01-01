@@ -23,7 +23,7 @@ static func plan(game, to: String, start := "") -> Array:
 		for place in data.ports:
 			if not game.can_sail(here, place, true):
 				continue
-			var days: int = best[here] + data.days_between(here, place)
+			var days: int = best[here] + Fuel.leg(game, here, place)
 			if days < best.get(place, 1 << 30):
 				best[place] = days
 				before[place] = here
@@ -49,7 +49,7 @@ static func ways(game) -> Dictionary:
 		for place in data.ports:
 			if not data.linked(here, place):      # most pairs: nothing more to ask
 				continue
-			var days: int = best[here] + data.days_between(here, place)
+			var days: int = best[here] + Fuel.leg(game, here, place)
 			if days < best.get(place, 1 << 30) and game.can_sail(here, place, true):
 				best[place] = days
 				out[place] = out[here] + [place]
@@ -85,7 +85,7 @@ static func nearest(game, places: Array) -> String:
 		for place in game.data.ports:
 			if place == here or best.has(place) and best[place] <= best[here] or not game.can_sail(here, place, true):
 				continue
-			var days: int = best[here] + game.data.days_between(here, place)
+			var days: int = best[here] + Fuel.leg(game, here, place)
 			if days < best.get(place, 1 << 30):
 				best[place] = days
 				if not open.has(place):

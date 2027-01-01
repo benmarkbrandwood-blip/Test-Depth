@@ -39,7 +39,7 @@
   "hearth": "Hearth's pattern: the ship can stand %d more heat under a hunter.",
   "warden": "Warden's leave: hunters have to search for %d more before they find you, they never wait twice as long for you, and far fewer warp bombs come near.",
   "ledger": "Ledger's days: you can take back %d more. A job you're carrying gains %d days.",
-  "mirror": "Mirror's protocol: the ship can read a hunter's sweep from the first turn under, so you'll know when it's quiet.",
+  "mirror": "Mirror's protocol: the ship can read a hunter's sweep from the first turn under, so you'll know when it's quiet. And with Mirror's warp drive, every trip takes half the time.",
   "hollow": "Hollow's key: hunters guess your jump %d%% less often, so you're likelier to come out in front of one."
  },
  "recall": "Ledger gives you back %d days. Your job has that much longer to run.",

@@ -192,7 +192,7 @@ static func _loop(game, path: Array) -> Dictionary:
 			return {}
 		legs.append(pick)
 		total += margin
-		days += game.data.days_between(path[i], path[i + 1])
+		days += load("res://core/fuel.gd").leg(game, path[i], path[i + 1])
 	return {"legs": legs, "per_crate": total, "days": days}
 
 

@@ -263,7 +263,7 @@ func _draw() -> void:
 	for p in here:
 		if p != at and at in here and data.linked(at, p):
 			draw_line(data.spots[at], data.spots[p], Color(0.3, 0.35, 0.45), 1.5)
-			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % data.days_between(at, p),
+			draw_string(font, data.spots[at].lerp(data.spots[p], 0.62) + Vector2(4, -4), "%d d" % (load("res://core/fuel.gd").leg(game, at, p) if game != null else data.days_between(at, p)),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.65, 0.7, 0.8))
 	var beyond := ship_beyond()
 	for stub in stubs():      # a lane: a line off the edge of the map to the far end

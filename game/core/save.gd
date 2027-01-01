@@ -6,8 +6,8 @@ const Num = preload("num.gd")
 const Diary = preload("diary.gd")
 const After = preload("after.gd")
 
-const VERSION := 38
-const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken; versions before 35 have one bay and no passenger; versions before 36 have heard of no Moon; versions before 37 take the newer difficulty figures from the setting they began at; versions before 38 have no diary (it starts from where they are)
+const VERSION := 39
+const OLDEST := 12      # version 12 has no Haldmark standing (added as 0); versions 12 and 13 have no pods (added as none); versions before 15 have no plant samples (added as none); versions before 16 have no notoriety (added as none); versions before 17 kept plant samples as two counts (they become silverfern); versions before 18 have no trade or war states (added as none); versions before 19 were played at Normal; versions before 20 have no jump duel; versions before 21 have no subspace hunt; versions before 22 have no money ledger (it starts afresh); versions before 23 have no laboratory on payments; versions before 24 have heard nothing in a bar; versions before 25 have no blade fight; versions before 26 have lost nobody and hired no mercenary; versions before 27 have everyone untried; versions before 28 have no warrants; versions before 29 have taken no career; versions before 30 have no worn-out sites, gluts or warrants come round again; versions before 31 follow no ship; versions before 32 remember no prices; versions before 33 have no file on the leaders; versions before 34 have a ship that has not yet spoken; versions before 35 have one bay and no passenger; versions before 36 have heard of no Moon; versions before 37 take the newer difficulty figures from the setting they began at; versions before 38 have no diary (it starts from where they are); versions before 39 followed a courier for Mirror first, and did Hearth before Ledger
 const TABLES := ["standing", "job", "deciding", "voyage", "taken", "pay_percent", "delivered",
 	"cargo", "cargo_cost", "bought_day", "bought_n", "debts", "visit", "faults", "looks", "trust", "dive", "seen", "director", "stations"]
 const PLAIN := ["at", "gone", "accused", "wrong", "held", "vacancy", "hired", "verdict", "ending", "chapter"]
@@ -226,10 +226,13 @@ static func from_text(text: String, data) -> Dictionary:
 		return _refuse("the save file is damaged: the new world")
 	if state.version < 36:
 		state["moons"] = {}
+	if state.version < 39 and state.get("moons") is Dictionary:
+		_older_moons(state.moons)
 	var moons: Variant = state.get("moons")
 	if not (moons is Dictionary and (moons.is_empty() or moons.get("day") is int and moons.get("back") is int and moons.get("heard") is Array and moons.get("met") is Array
 			and (not moons.has("proof") or moons.proof is Dictionary and moons.proof.keys().all(func(k): return data.moons.trials.has(k)) and moons.proof.values().all(func(v): return v is int)) and moons.heard.all(func(m): return data.moons.moons.has(m)) and moons.met.all(func(m): return data.moons.moons.has(m))
-			and (not moons.has("early") or moons.early is Dictionary and moons.early.keys().all(func(k): return data.moons.trials.has(k)) and moons.early.values().all(func(v): return v is int and v >= 0))
+			and (not moons.has("ahead") or moons.ahead is String and data.moons.trials.has(moons.ahead))
+			and ["case", "sent"].all(func(k): return not moons.has(k) or moons[k] is Array and moons[k].all(func(m): return data.moons.trials.has(m)))
 			and (not moons.has("choir") or moons.choir is int) and (not moons.has("recalled") or moons.recalled is int) and (not moons.has("rung") or moons.rung is Array and moons.rung.all(func(p): return p is String and data.ports.has(p))) and (not moons.has("chord") or moons.chord is Dictionary and moons.chord.get("released", []) is Array and moons.chord.get("attention", 0) is int and moons.chord.get("released", []).all(func(p): return data.chord.order.has(p))) and (not moons.has("choir_talk") or moons.choir_talk is int) and (not moons.has("courier") or moons.courier is Dictionary and moons.courier.values().all(func(v): return v is int)) and moons.get("talk") is Dictionary and (moons.talk.is_empty() or moons.talk.get("stage") is int and moons.talk.get("misses") is int and moons.talk.stage >= 0 and moons.talk.stage < data.moons.stages.size()))):
 		return _refuse("the save file is damaged: moons")
 	if state.version < 35:
@@ -345,6 +348,23 @@ static func from_text(text: String, data) -> Dictionary:
 	else:
 		return _refuse("the save file is damaged: diary")
 	return {"game": game, "error": ""}
+
+
+# Before version 39 Mirror wanted a courier followed and then three drones, and Hearth came before Ledger. The drones still count, one
+# for one, and a Hearth already begun is finished first.
+static func _older_moons(moons: Dictionary) -> void:
+	var early: Variant = moons.get("early", {})
+	moons.erase("early")
+	var proof: Variant = moons.get("proof", {})
+	if not proof is Dictionary or not early is Dictionary or not moons.get("met", []) is Array:
+		return
+	if proof.get("mirror") is int:
+		proof["mirror"] = clampi(proof.mirror - 1, 0, 3)
+	if early.get("mirror") is int and proof.get("mirror", 0) == 0:
+		proof["mirror"] = clampi(early.mirror, 0, 3)
+		moons["proof"] = proof
+	if proof.get("hearth") is int and proof.hearth > 0 and not "hearth" in moons.get("met", []):
+		moons["ahead"] = "hearth"
 
 
 # Writes to a temporary file first, so a crash cannot leave half a save.

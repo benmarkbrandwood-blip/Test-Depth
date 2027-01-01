@@ -49,6 +49,7 @@ The eleven missing days stay as they are: they're the days on which people nearl
 - **People.** The surgeon asks for volunteers wherever the ship docks: six worlds, in at least four systems, from peoples who haven't lived near each other for centuries. It takes one watch.
 - **Animals.** A wild one and a farmed one, from **Greenreach** and **Quad**.
 - **The laboratory puts them side by side.** The wild animal's DNA moves about: it rings, and the note changes. The sheep's is calmer, because we bred it to be calm. The human one doesn't move at all. It's being held, and it's the part of us that answers to other people that they were trying to shut. The surgeon has seen something like it before, and says so: "We did this to the sheep."
+- **How they feed (operator, 2027-01-01).** Everything alive moves through time, and its DNA moves with it. The held part doesn't. It's the same point on every day there has ever been, and the Demons stand outside time, as Hollow said, so to them it's one open tap. What a person suffers drains out through it. That's why a lattice that rings makes them let go: a point that moves can't be drunk from.
 - **The oldest bones there are**, in the store at **Quad**, have it too. There's no "before". Whoever did it was there at the start.
 - **One person to free**, as now, so that Hearth's kiln scene stays. It's an inspector at **Umbra** who keeps signing the miners' air ration down, and can't say why. They can be talked aboard in a clear moment, lured, or taken by force.
 
@@ -63,6 +64,16 @@ This also takes the relics out of Warden's part, and with them a contradiction t
 
 ### What the Captain is left with
 It could be very bleak, and it mustn't be. They made us, and they made us easy to hurt. **They didn't make us kind.** Nothing in the notebook can account for it: the people who share their rations in a bad year, the ones who go back for somebody. Breeding it out is what the tampering was for, and it's written down over and over as the one thing that never took. The ship finds that page, and reads it out.
+
+## Haldmark Command is kept informed (operator, 2027-01-01)
+
+After each Moon, the Captain can report what was found to Brandt, by message drone as always, and there's an answer. Command already knows about the Demons and the parasites, but not about this.
+- **Mirror:** one of the three orders came from inside Command. Brandt can't say who sent it, and asks for the next reports to go by a shorter list of people. Nothing may confirm or rule out Brandt.
+- **Ledger:** Command compares the calendar with its own war plans.
+- **Hearth:** Command's own surgeons repeat the test, and get the same answer.
+- **Warden:** Command has the day of the next war, and what it does with that is part of why the war can end.
+
+Reporting is never required, and costs nothing.
 
 ## The hacking game
 
@@ -143,3 +154,11 @@ Each step is tested and can be played before the next.
 ## Settled (2027-01-01)
 
 The order is Mirror, Ledger, Hearth, Warden. One person is freed at Hearth's kiln. The page about kindness is the note it ends on.
+
+## Results
+
+**Step 1, built 2027-01-01.** `game/core/mail.gd` (the orders), `Fuel.quick` (the drive), `Moons.tell` and `comms.json` "reports" (Command), `TestGame.after_hollow`. Save format 39.
+- A drone passes on every open trip that has no drone job, boarding or silent run on it, so one that's missed is followed by another. A hunter due on that trip waits for the next. Tried from six test starts: the three orders were usually caught by Sanctum, and the blockade isn't on that way.
+- The drones are caught under silent running as on a drone job, but the end of it never touches the job in hand.
+- Until steps 3 to 5, Ledger, Hearth and Warden keep their old trials, in the new order.
+- Not balanced yet: a ship that's twice as fast earns more in a day (step 7). There's no picture of the new drive yet (step 6).

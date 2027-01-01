@@ -31,7 +31,7 @@ const Ready = preload("res://core/ready.gd")
 const ReadyPage = preload("res://ui/ready_page.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const TABS := ["Dock", "Jobs", "Map", "Market", "Money", "Ship", "Ship map", "Console", "Crew", "Officers' Mess", "Log", "Diary", "Notes", "Help"]
-const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
+const NEWS := ["courier_done", "relics_seized", "blockade_started", "blockade_lifted", "blockade_returned", "moon_stage", "moon_hand", "orders_caught", "moon_told", "hollow_told", "moons_gathered", "chord_consent", "blockade_run", "chord_released", "chord_failed", "chord_free", "war_over", "area_watch", "recalled", "moon_met", "host_missed", "delivered_up", "fee_paid", "trace_paid", "trace_told", "forfeited", "escaped", "luck"]
 const SLOTS := 3
 const AUTOSAVES := 5          # the newest five rests; autosave-1 is the latest
 
@@ -197,6 +197,19 @@ func start_test_save() -> void:
 	if game.events.any(func(e): return e.kind == "waking"):
 		card = true
 		card_kind = "awakening"
+	refresh()
+
+
+# The same, at the end of Hollow's talk: the last page of it is open, and the Moons' own work begins.
+func start_test_hollow() -> void:
+	start(int(seed_text) if seed_text.is_valid_int() else randi())
+	game = load("res://core/test_game.gd").after_hollow(data, game.game_seed)
+	route = []
+	_note_play("test save")
+	tab = "Dock"
+	message = "A game with the first four chapters settled. You've just been out to Hollow."
+	open_tale("after", false)
+	tale_at = data.moons.after.size() - 1
 	refresh()
 
 
@@ -439,7 +452,9 @@ func act(action: Dictionary) -> void:
 						news_picture = data.chances.luck.filter(func(x): return x.id == e.luck)[0].picture
 					elif e.kind == "moon_met":
 						news_picture = "mood/moon-hollow"
-					elif e.kind == "hollow_told":
+					elif e.kind == "orders_caught":
+						news_picture = "things/drone"
+					elif e.kind in ["hollow_told", "moon_told"]:
 						news_picture = "face/brandt-cover"
 					elif e.kind in ["moon_hand", "moon_stage"] and news_picture == "":
 						news_picture = ("mood/moon-" if e.kind == "moon_hand" else "events/trial-") + String(e.moon)
@@ -477,7 +492,7 @@ func act(action: Dictionary) -> void:
 			message += "\n\nYOUR DIARY\n" + game.thought
 		if game.events.any(func(e): return e.kind == "snag"):      # the ship has stopped on its way: the page that says why
 			tab = "Ship"
-		if game.events.any(func(e): return e.kind in ["decision", "snared"]) or game.vacancy != "":
+		if game.events.any(func(e): return e.kind in ["decision", "snared", "orders_near"]) or game.vacancy != "":
 			tab = "Dock"
 		if game.events.any(func(e): return e.kind in ["hunter", "patrol", "raider", "hired_hunter", "deep", "duel", "hunt", "shadowing", "after_under", "after_work_under", "after_work_shadow"]):
 			tab = "Helm"

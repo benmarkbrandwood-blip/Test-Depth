@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Pods = preload("pods.gd")
+const Gifts = preload("gifts.gd")
 
 
 # The longest lane, in days, the ship can cross without a stop for reactant.
@@ -30,4 +31,14 @@ static func at_depot(game) -> bool:
 
 
 static func days(game, from: String, to: String) -> int:
-	return game.data.days_between(from, to) + stop_days(game, from, to)
+	return quick(game, game.data.days_between(from, to) + stop_days(game, from, to))
+
+
+# The drive that Mirror builds (docs/plan-g89-the-moons-own-work.md): every trip in half the time, and never less than a day.
+static func quick(game, n: int) -> int:
+	return maxi(1, (n + 1) / 2) if n > 0 and Gifts.has(game, "mirror") else n
+
+
+# A leg as the planner and the maps count it: the lane alone, until the new drive.
+static func leg(game, from: String, to: String) -> int:
+	return days(game, from, to) if Gifts.has(game, "mirror") else game.data.days_between(from, to)

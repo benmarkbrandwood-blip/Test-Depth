@@ -5,6 +5,7 @@ extends RefCounted
 
 const Waking = preload("waking.gd")
 const Career = preload("career.gd")
+const Moons = preload("moons.gd")
 
 
 static func build(data, seed_number: int):
@@ -19,4 +20,28 @@ static func build(data, seed_number: int):
 	game.voyage = {}
 	game.visit = game.new_visit()
 	Waking.settle(game)
+	return game
+
+
+# The same, further on: docked at Scree with Hollow's talk just over (docs/plan-g89-the-moons-own-work.md). The talk itself is played,
+# so that the blockade and the rest come from the game's own rules.
+static func after_hollow(data, seed_number: int):
+	var game = build(data, seed_number)
+	game.watch = 200 * game.WATCHES_PER_DAY
+	game.cash = 8000
+	game.extra_bay = 1
+	game.pods = ["brig", "lab"]
+	var leader: String = data.dossier.leaders.keys()[seed_number % data.dossier.leaders.size()]
+	game.waking = {"day": 150, "stage": data.waking.stages.size(), "picked": [0, 0, 0, 0], "done": 150}
+	game.passenger = {"asked": 150, "id": leader, "assayed": 190, "fate": 1, "done": 190}
+	game.states_day = game.day()
+	game.director.asked = game.day()
+	game.next_treat = game.day() + data.rules.treat_every
+	game.port = data.moons.moons.hollow.place
+	game.visit = game.new_visit()
+	game.events = []
+	Moons.settle(game)
+	game.apply({"type": "visit_moon"})
+	for s in data.moons.stages:
+		game.apply({"type": "moon_pick", "choice": s.right})
 	return game

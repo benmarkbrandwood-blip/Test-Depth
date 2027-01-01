@@ -327,47 +327,14 @@
    "days": 2,
    "stages": [
     {
-     "kind": "trace_paid",
-     "need": 1,
-     "what": "a courier followed to the end of the run",
-     "ask": "Hollow says that Mirror won't trust a text unless it has seen how the text was made. First, follow one ship that carries other people's messages, and don't let it see you. People in bars pay to have ships followed, and the Choir's own courier, the Evensong, is asked after in the bar at Antiphon. It counts when you report back, to your client or to Command. A shadowing job will do as well, if you follow the trail to the end.",
-     "also": [
-      {
-       "kind": "deck_end",
-       "where": {
-        "won": true,
-        "type": "shadow"
-       }
-      },
-      {
-       "kind": "trace_told"
-      }
-     ]
-    },
-    {
-     "kind": "captured",
+     "kind": "orders_caught",
      "need": 3,
-     "pressure": "hunters",
-     "what": "drone reports caught",
-     "ask": "Now catch the reports from three messenger drones, and lay them side by side. You can do it on a job to intercept a drone. A message you decode on a cipher job counts too, and there's work like that in Choir's Vigil itself. The Choir will realise what you're listening for, and hunters will find you on every run until you have all three.",
-     "early": {
-      "kept": "For Mirror: drone reports put by for later, %d of %d. They'll count once you've reported on the ship you followed.",
-      "some": "You've already caught %d on the way, and they count. That leaves %d.",
-      "all": "Mirror wants the reports from three messenger drones as well, laid side by side. You've already caught them on the way, so there's nothing more to find."
-     },
-     "also": [
-      {
-       "kind": "deck_end",
-       "where": {
-        "won": true,
-        "type": "decrypt"
-       }
-      }
-     ]
+     "what": "orders caught on their way",
+     "ask": "Hollow says that Mirror will want to read the orders that start the wars, in the words they were written in. Orders go by message drone, like everybody else's mail, and your ship has heard a parasite speak, so it knows now what to listen for. When you're on your way from one world to another, it'll tell you if there's a drone going by that's worth catching. Then you can go under, and catch it. Mirror will want three, to lay side by side. It isn't anybody's job, and nobody's going to pay you for it."
     }
    ],
-   "hand": "Mirror reads the courier's run and the three messages, one after another, and then all at once. It finds the places where one hand has been rubbing things out. For two days it says nothing. Then it gives you the words, in a form that a ship can say, and it goes cold. \"I shall not hear your world again, except through your ship,\" it says, choosing every word. \"I find that I mind. I would still do it twice.\" The bare moon under Antiphon lights up in blue, from one edge to the other, and for a minute anybody could see what it is. Then it's dark, and all the mirrors turn at once, and show you nothing but stars. You're back aboard, with your helmet off, when there's a knock under the deck.",
-   "gift": "Mirror gives the ship the protocol for the harmonic, in every language at once.",
+   "hand": "Mirror reads the three orders, one after another, and then all at once. \"Three languages, and three enemies, and one person,\" it says. \"No. I withdraw the word 'person'.\" It shows you how it knows. They all stop for breath in the same places. All three name a day, too, and it's by a calendar that Mirror has never seen. \"Ledger will know it,\" it says. \"Ledger knows every day that there is.\"\n\n\"I have watched this go wrong before, and always for the same reason. You were too slow.\" When you get back aboard, there's something like silver dust all over the keel, and it's busy. The dust is millions of tiny machines. By the second evening they've gone, and there's a new warp drive where the old one was. \"Captain,\" says the ship, \"I feel as if I've just had my first good night's sleep.\"\n\nThen Mirror goes cold. \"I shall not hear your world again, except through your ship,\" it says, choosing every word. \"I find that I mind. I would still do it twice.\" The bare moon under Antiphon lights up in blue, from one edge to the other, and for a minute anybody could see what it is. Then it's dark, and all the mirrors turn at once, and show you nothing but stars. There's a knock under the deck.",
+   "gift": "Mirror has built you a new warp drive, and it hasn't cost you anything. Every trip takes half the time now, though never less than a day. It's also given the ship the protocol for the harmonic, in every language at once.",
    "out": "The technicians say that Mirror is out among the big mirrors that hang over the post. There's a cable that runs out to them. You'd have to go on your own.",
    "visit": "Go out to Mirror",
    "walk": [
@@ -396,7 +363,7 @@
       "\"It is a small word, and you did not go looking for a bigger one,\" says Mirror. \"Good. Nor would I.\"",
       "\"That is exact,\" says Mirror, and it sounds pleased. \"I shall ask you again, then, through your ship. I do not often have something to look forward to.\""
      ],
-     "go": "Show Mirror the messages"
+     "go": "Show Mirror the three orders"
     }
    ]
   },
@@ -583,8 +550,8 @@
  "all": "All five Moons are cold now, and each of them can hear the other four. Nobody says anything. The console shows seven places on the chart.",
  "order": [
   "mirror",
-  "hearth",
   "ledger",
+  "hearth",
   "warden"
  ],
  "after": [
@@ -615,7 +582,7 @@
     "\"I can build that, Captain,\" says the ship. \"It's mostly wire. It won't shout at the lattice, it'll push. I could run it at every world we visit, and each of them would go on ringing after we'd gone.\"",
     "\"Then take my push to the other four,\" says Hollow. \"Teach them to listen. They will want proof before they trust you, and they are right to, because it will cost them. To join me, a Moon has to go cold, and that is for good. It will never hear your world again, except through your ship. But we would hear each other.\"",
     "\"You will not know them by looking. When we withdrew, we did not want to be found, so we drew rock and ice over ourselves and kept still. Then people came, and settled, and built on us, and nobody had the heart to tell them. Only Warden would not hide. It said that hiding was not in its nature.\"",
-    "\"I knew them well, before I went cold. Mirror will want to see how a text is made. Hearth will want somebody to help. Ledger will want records, and Warden will want something that no person made. Go to Mirror first. I do not think that any of them will have changed.\"",
+    "\"I knew them well, before I went cold. Mirror will want to read the orders that start your wars, in the words they were written in. Ledger will want records. Hearth will want somebody to help, and Warden will want something that no person made. Go to Mirror first. I do not think that any of them will have changed.\"",
     "You walk back over the ice. Halfway to the station, you stop, and stand still, and there it is, under your boots: a slow, patient knocking. It's been there the whole time."
    ],
    "go": "Go back to the ship"
@@ -651,5 +618,20 @@
    ],
    "go": "Go back to the ship"
   }
- ]
+ ],
+ "orders": [
+  {
+   "near": "\"Captain, there's a drone going to pass close to us,\" says the ship. \"It's got the Arc Concord's seal on it, but I don't think the Concord wrote it. It sounds like the other one did, in the brig. Shall we?\"",
+   "text": "It's an order from the Arc Concord's war office to a fort on the border. \"An envoy will insult you. Have your soldiers ready to answer on the ninth day of the fourth turning. That is noted.\"\n\n\"The envoy hasn't even set out yet,\" says the ship. \"And I don't know what a turning is.\""
+  },
+  {
+   "near": "\"There's another one, Captain,\" says the ship. \"This one's from the Combine. They've been at war with the Concord for longer than I've been alive, and it's got the same voice.\"",
+   "text": "It's from the head office of the Combine to everyone who sells grain. \"Bread is to cost double by the ninth day of the fourth turning. The crowds will do the rest. That is noted.\"\n\n\"It's the same day,\" says the ship. \"They're enemies. They've got the same day, Captain.\""
+  },
+  {
+   "near": "The ship doesn't say anything for a moment. \"There's a drone, Captain,\" it says. \"It's one of ours. It's from Haldmark Command, and it's got that voice.\"",
+   "text": "It's from Haldmark Command, and nobody's put their name to it. \"Send the relief ships by the long way round. They need not arrive before the ninth day of the fourth turning. That is noted.\"\n\nThe ship has laid all three side by side. \"They stop for breath in the same places,\" it says. \"Three governments, and they're all being told what to do by the same voice. And I've looked everywhere, Captain, and nobody has a calendar with turnings in it.\""
+  }
+ ],
+ "orders_missed": "The drone's gone, and the order with it. \"There'll be another,\" says the ship. \"They send a great many.\""
 }

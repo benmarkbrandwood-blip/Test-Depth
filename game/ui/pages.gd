@@ -33,6 +33,7 @@ const DuelScope = preload("res://ui/duel_scope.gd")
 const TrendView = preload("res://ui/trend_view.gd")
 const Hunt = preload("res://core/hunt.gd")
 const Moons = preload("res://core/moons.gd")
+const Mail = preload("res://core/mail.gd")
 const HollowPage = preload("res://ui/hollow_page.gd")
 const Gifts = preload("res://core/gifts.gd")
 const Chord = preload("res://core/chord.gd")
@@ -218,6 +219,7 @@ static func start(ui, box: Node) -> void:
 	_button(row, "Guide", ui.look_at.bind("guide", true)).name = "Guide"
 	var auto := _row(box)
 	_button(auto, "Test Save", ui.start_test_save).name = "TestSave"
+	_button(auto, "Test Save: after Hollow", ui.start_test_hollow).name = "TestHollow"
 	_button(auto, ui.data.after.start.button, ui.look_at.bind("part_two", true)).name = "PartTwo"
 
 
@@ -749,6 +751,8 @@ static func _journey(ui, page: Node) -> void:
 	if game.kept_in_port():
 		_chip(ui, _row(page), "Wait it out", {"type": "wait", "watches": left}).name = "WaitItOut"
 		return
+	if Mail.can_catch(game):
+		return          # asked at the top of the Dock page
 	_text(page, "You're still travelling: %d watch%s to %s." % [left, "" if left == 1 else "es", Words.port(ui.data, game.voyage.to)]).name = "JourneyLine"
 	if Jobs.can_go_under(game):
 		var more: String = "A hunter will come looking for you, as it does on any silent run."
@@ -968,9 +972,23 @@ static func _ship_kind(data, id: String) -> String:
 	return data.scanner.kinds.filter(func(k): return k.id == id)[0].label
 
 
+# One of the orders that Mirror wants is going by: the first thing on the page, and the only thing to decide.
+static func _drone_near(ui, page: Node) -> void:
+	var game = ui.game
+	_text(page, "A drone is going by", true)
+	_text(page, game.data.moons.orders[Mail.which(game)].near).name = "OrdersNear"
+	var pair := _row(page)
+	_chip(ui, pair, Words.action(game, {"type": "catch_orders"}), {"type": "catch_orders"}).name = "CatchOrders"
+	_chip(ui, pair, "Let it go by, and travel on", {"type": "wait", "watches": game.voyage.arrive - game.watch}).name = "LetItGo"
+	_picture(page, "things/drone", 300)
+
+
 static func _port(ui, page: Node) -> void:
 	var game = ui.game
 	var data = ui.data
+	if Mail.can_catch(game):
+		_drone_near(ui, page)
+		return
 	if game.deciding.has("step"):
 		_text(page, "Alongside the ship you've stopped, on the way to %s" % Words.port(data, game.voyage.to), true)
 	elif adrift(game):
@@ -1902,7 +1920,7 @@ static func closed(ui, box: Node) -> void:
 			go.add_child(wait)
 		return
 	if ui.card_kind == "news":
-		_text(box, "ON THE DOCK", true)
+		_text(box, "ON THE DOCK" if ui.game.voyage.is_empty() else "ON THE WAY", true)
 		if ui.news_picture != "":
 			_picture(box, ui.news_picture, 220)
 		for line in ui.news:
@@ -2950,6 +2968,10 @@ static func _moons(ui, page: Node) -> void:
 		if Moons.can_report(game):
 			_text(page, game.data.comms.report.ask).name = "BrandtUntold"
 			_chip(ui, _row(page), Words.action(game, {"type": "tell_hollow"}), {"type": "tell_hollow"})
+		if Moons.to_tell(game) != "":
+			var of := {"type": "tell_moon", "moon": Moons.to_tell(game)}
+			_text(page, game.data.comms.reports[of.moon].ask).name = "MoonUntold"
+			_chip(ui, _row(page), Words.action(game, of), of)
 		var on: String = Moons.active(game)
 		if Moons.carrier(game) != "":
 			_text(page, HollowPage.told(game, game.data.moons.trials.hearth.sign)).name = "CarrierHeard"
@@ -2960,8 +2982,6 @@ static func _moons(ui, page: Node) -> void:
 				_text(page, Plot.work_here(game, game.data), true).name = "MoonWorkHere"
 				if "trace_paid" in Moons.wants(game):
 					_trace_reports(ui, page)
-			if Plot.put_by(game, game.data) != "":
-				_text(page, Plot.put_by(game, game.data), true).name = "MoonPutBy"
 			if Plot.work_places(game, game.data) != "":
 				_text(page, Plot.work_places(game, game.data)).name = "MoonWork"
 			_text(page, "When you have everything it wants, go to %s, at %s in %s." % [game.data.moons.moons[on].name, Words.port(game.data, game.data.moons.moons[on].place), game.data.systems[game.data.system_of(game.data.moons.moons[on].place)].name]).name = "MoonWhere"

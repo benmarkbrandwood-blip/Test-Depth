@@ -41,9 +41,11 @@ static func plot_items(game, data) -> Array:
 			items.append({"title": "%s is waiting" % m.name, "text": "You have what it asked for. Take it to %s." % Words.port(data, m.place), "port": m.place})
 		else:
 			var now: Dictionary = Moons.current(game, on)
-			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + put_by(game, data) if put_by(game, data) != "" else "") + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": "", "moon": 1})
+			items.append({"title": "%s's trial" % m.name, "text": "%s%s, %d of %d. %s" % [now.what.left(1).to_upper(), now.what.substr(1), Moons.progress(game, on), now.need, now.ask] + (" " + work_places(game, data) if work_places(game, data) != "" else "") + " When you have everything it wants, go to %s, in %s." % [Words.port(data, m.place), data.systems[data.system_of(m.place)].name], "port": "", "moon": 1})
 	if Moons.met(game, "hollow") and not game.moons.has("told") and not Chord.freed(game):
 		items.append({"title": "A report for Brandt", "text": "Brandt doesn't know yet what you found at Scree. You can send a few lines by message drone, from the Dock page, wherever you're docked.", "port": ""})
+	if Moons.to_tell(game) != "":
+		items.append({"title": "A report for Brandt", "text": data.comms.reports[Moons.to_tell(game)].ask + " You can send it by message drone, from the Dock page, wherever you're docked.", "port": ""})
 	var world: String = Chord.next(game)
 	if world != "":
 		items.append({"title": "The seven worlds", "text": "Released %d of 7. The next is %s, in %s, but you can do them in any order: the Dock page lists them. Come in by running silent, with %d cr to charge the core, and hold still under the hunter until the note is out.%s" % [Chord.released(game).size(), Words.port(data, world), data.systems[data.system_of(world)].name, data.chord.cost, " " + data.chord.last.ahead if Chord.final(game) else ""], "port": world})
@@ -84,15 +86,6 @@ static func work_here(game, data) -> String:
 	return "" if said == "" else "%s: \"%s\"" % [Words.person(data, who) if who != "" else "The Navigator", said]
 
 
-# What was caught before its turn, and is kept for the next part of the trial, or "".
-static func put_by(game, data) -> String:
-	var id: String = Moons.active(game)
-	var n: int = Moons.early(game, id)
-	if n == 0 or Moons.stage_of(game, id) > 0:
-		return ""
-	return Words.event(data, {"kind": "moon_early", "moon": id, "n": n}, 0)
-
-
 static func _docked(game) -> bool:
 	return game.voyage.is_empty() and game.at == "" and game.dive.is_empty() and game.fight.is_empty()
 
@@ -100,6 +93,11 @@ static func _docked(game) -> bool:
 # Nothing here will do for the Moon: wait, if such work comes round here sooner than the ship could be anywhere else that has it, or
 # go to the nearest place that will have some when the ship gets there.
 static func _go_on(game, data, moon: String) -> String:
+	if "orders_caught" in Moons.wants(game):
+		if not _docked(game):
+			return ""
+		var to: String = data.moons.moons[Moons.active(game)].place
+		return "We don't need to look for a job, Captain. The drones will come to us, between one world and the next. %s" % ("Any trip will do." if game.port == to else "I'd set off for %s, and keep listening on the way." % Words.port(data, to))
 	var next := next_work(game)
 	if next.is_empty():
 		return "Nobody's told us yet where relics have been found, Captain, and %s wants them. Somebody in a bar may know." % moon if "took" in Moons.wants(game) and _docked(game) else ""

@@ -36,6 +36,7 @@ const Faults = preload("faults.gd")
 const Director = preload("director.gd")
 const World = preload("world.gd")
 const Moons = preload("moons.gd")
+const Mail = preload("mail.gd")
 const Funds = preload("funds.gd")
 const Chord = preload("chord.gd")
 const Scanner = preload("scanner.gd")
@@ -365,6 +366,8 @@ func _moves() -> Array:
 				out.append({"type": "patch", "fault": id})
 		if Jobs.can_go_under(self):
 			out.append({"type": "go_under"})
+		if Mail.can_catch(self):
+			out.append({"type": "catch_orders"})
 		if Scanner.can_scan(self):
 			out.append({"type": "scan"})
 		if Scanner.can_scan_hunters(self):
@@ -462,6 +465,8 @@ func _moves() -> Array:
 		out.append({"type": "visit_moon"})
 	if Moons.can_report(self):
 		out.append({"type": "tell_hollow"})
+	if Moons.to_tell(self) != "":
+		out.append({"type": "tell_moon", "moon": Moons.to_tell(self)})
 	if Moons.ready_here(self) != "":
 		out.append({"type": "moon_hand", "moon": Moons.ready_here(self)})
 	if Moons.talking(self) and Moons.docked_at(self):
@@ -587,7 +592,7 @@ func apply(action: Dictionary) -> String:
 		return "the landing party is out: finish the visit first"
 	if not looking and at != "" and not action.get("type") in Stations.AT:
 		return "the ship is at the %s: leave first" % data.stations[at].name.to_lower()
-	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "go_under", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
+	if not looking and deciding.is_empty() and fight.is_empty() and not voyage.is_empty() and not action.get("type") in ["wait", "patch", "go_under", "catch_orders", "snag", "accuse", "hire", "order", "jump", "hold", "yield", "board_hunter", "leave_hunter", "bring", "hunt", "sweep", "listen", "creep", "surface", "break_off", "scan", "stalk", "talk", "calm_word", "bring_together", "check_room"]:
 		return "the ship is still in transit"
 	var why := ""
 	var happened: Array = events
@@ -634,6 +639,8 @@ func apply(action: Dictionary) -> String:
 			why = Jobs.accept(self, action.get("job"))
 		"travel":
 			why = Jobs.travel(self, action.get("to"), action.get("dark", false) == true)
+		"catch_orders":
+			why = Mail.catch_it(self)
 		"go_under":
 			why = Jobs.go_under(self)
 		"decide":
@@ -741,6 +748,8 @@ func apply(action: Dictionary) -> String:
 			why = Moons.answer(self, action.get("choice")) if Moons.docked_at(self) else "there is nobody to answer"
 		"tell_hollow":
 			why = Moons.report(self)
+		"tell_moon":
+			why = Moons.tell(self, action.get("moon"))
 		"moon_hand":
 			why = Moons.hand_in(self, action.get("moon"))
 		"moon_chime":
@@ -964,7 +973,8 @@ func _scan_for_hunters() -> String:
 func _pass(watches: int) -> void:
 	var since: int = watch
 	var under_way: bool = not voyage.is_empty()
-	for stop in ["hunter", "deep", "board", "snag", "luck"]:      # the wait is cut short; refusing would warn of the hunter
+	Mail.gone(self)
+	for stop in ["hunter", "deep", "board", "snag", "luck", "mail"]:      # the wait is cut short; refusing would warn of the hunter
 		if voyage.has(stop):
 			watches = mini(watches, voyage[stop] - watch)
 	watch += watches
@@ -978,6 +988,9 @@ func _pass(watches: int) -> void:
 			voyage.erase("deep")
 			if Jobs.intercepting(self, voyage.to):
 				Dive.start(self, true)
+		elif voyage.has("mail") and watch == voyage.mail:
+			voyage.erase("mail")
+			Mail.come(self)
 		elif voyage.has("snag") and watch == voyage.snag:
 			voyage.erase("snag")
 			Chances.meet(self)

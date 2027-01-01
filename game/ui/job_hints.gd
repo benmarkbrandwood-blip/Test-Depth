@@ -2,6 +2,7 @@
 # A setting kept with the others in user://settings.cfg: automatic (on, but off on the hard difficulty), on, or off.
 extends RefCounted
 
+const Fuel = preload("res://core/fuel.gd")
 const Places = preload("res://core/places.gd")
 const Routes = preload("res://core/routes.gd")
 const SETTINGS := "user://settings.cfg"
@@ -55,8 +56,8 @@ static func hint(game, route: Array, to_port: String) -> String:
 	if to_port in route:
 		return "Already on your route: %s is a stop." % name if to_port != route.back() else "Already on your route: %s is where you are going." % name
 	var last: String = route.back()
-	if to_port != last and game.can_sail(last, to_port) and data.days_between(last, to_port) <= PAST:
-		return "Just past your route: %s is %s on from %s." % [name, "1 day" if data.days_between(last, to_port) == 1 else "%d days" % data.days_between(last, to_port), data.ports[last].name]
+	if to_port != last and game.can_sail(last, to_port) and Fuel.leg(game, last, to_port) <= PAST:
+		return "Just past your route: %s is %s on from %s." % [name, "1 day" if Fuel.leg(game, last, to_port) == 1 else "%d days" % Fuel.leg(game, last, to_port), data.ports[last].name]
 	return ""
 
 

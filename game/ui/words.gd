@@ -356,6 +356,10 @@ static func action(game, a: Dictionary) -> String:
 		"take_host":
 			var how: Dictionary = data.passenger.ways[a.way]
 			return how.label % data.dossier.leaders[Passenger.here(game)].name + (" (%d cr)" % how.cash if how.cash > 0 else "")
+		"catch_orders":
+			return "Go under, and catch the drone"
+		"tell_moon":
+			return data.comms.reports[a.moon].label
 		"tell_hollow":
 			return "Send Brandt a few lines about Hollow"
 		"moon_hand":
@@ -619,9 +623,10 @@ static func drone_word(game, last := "") -> String:
 		if turns == 0:
 			return "Here it comes, Captain! Capture it now!"
 		return "No need to slip away from this one, Captain. We want it to come to us. Be ready to capture it." if away else ""
-	if not game.dive.has("sun") and load("res://core/faults.gd").has_effect(game, "array_weak"):
-		return "The array's too weak to tell me when the drone will pass, Captain. We'll have to guess when to capture it."
-	var how: String = "Make an active search" if game.dive.has("sun") else "Listen"
+	var weak: bool = load("res://core/faults.gd").has_effect(game, "array_weak")      # listening tells nothing, but a search still does
+	var how: String = "Make an active search" if game.dive.has("sun") or weak else "Listen"
+	if weak and not game.dive.has("sun") and not away:
+		return "The array's too weak for listening to tell us anything, Captain. Make an active search, and I'll know when the drone's going to pass. Then capture it."
 	if away:
 		return "Captain, we're supposed to be catching this one, not getting away from it! %s, and I'll tell you when the drone's going to pass." % how
 	return "We're here to catch a drone, Captain. %s first, and I'll tell you when it's going to pass. Then capture it." % how
@@ -927,14 +932,15 @@ static func _plain(data, e: Dictionary) -> String:
 		"hollow_told":
 			return data.comms.report.said + "\n\n" + "\n\n".join(PackedStringArray(data.comms.report.lines))
 		"moon_stage":
-			var next: Dictionary = data.moons.trials[e.moon].stages[e.stage]
-			var had: int = e.get("early", 0)
-			if had == 0:
-				return next.ask
-			return next.early.all if had >= next.need else next.ask + "\n\n" + next.early.some % [had, next.need - had]
-		"moon_early":
-			var later: Dictionary = data.moons.trials[e.moon].stages[1]
-			return later.early.kept % [e.n, later.need]
+			return data.moons.trials[e.moon].stages[e.stage].ask
+		"orders_near":
+			return data.moons.orders[e.n].near
+		"orders_caught":
+			return data.moons.orders[e.n].text
+		"orders_missed":
+			return data.moons.orders_missed
+		"moon_told":
+			return data.comms.reports[e.moon].said + "\n\n" + "\n\n".join(PackedStringArray(data.comms.reports[e.moon].lines))
 		"moon_hand":
 			return data.moons.trials[e.moon].hand + "\n\n" + data.moons.trials[e.moon].gift
 		"moons_gathered":
