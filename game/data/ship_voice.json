@@ -515,9 +515,18 @@
     "the crew",
     "happy",
     "crew happy",
-    "keep the crew"
+    "keep the crew",
+    "rest",
+    "resting",
+    "wage",
+    "morale low",
+    "low morale",
+    "raise morale",
+    "wounded",
+    "medical bay",
+    "medibay"
    ],
-   "answer": "The crew must be paid, and they need rest. Tired people fight badly and make mistakes, and unhappy ones make trouble. The Crew page shows you each of them, with their shift reports. A night on the town wins back a little trust. If you lose someone, you can find a replacement at a dock, or hire a mercenary."
+   "answer": "The crew must be paid every day, and they expect a night on the town every 8 days. If morale is 2 or less, things go wrong more often. After a hard fight, they need 3 days to recover, or 1 with a medical bay, and until then they fight at half strength. In some bars you can hire a mercenary for 400 cr, two at most. If we lose someone, look for a replacement in a bar."
   },
   {
    "name": "quarrel",

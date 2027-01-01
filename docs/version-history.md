@@ -6,10 +6,10 @@ One entry per released version, newest first. Rules: `docs/project-guide.md` ("R
 
 ## Versions
 
-### 0.2.0 (2027-01-01), tags `v0.2.0`, `v0.2.0-build2` and `v0.2.0-build3`
+### 0.2.0 (2027-01-01), tags `v0.2.0`, `v0.2.0-build2`, `v0.2.0-build3` and `v0.2.0-build4`
 Save format 40 (39 in the first build): older saves load, and a save from this version should not be opened in an older one. Packs: Linux, Windows, macOS (unsigned).
-- Built three times on 2027-01-01, before anybody had been given one: tag `v0.2.0` is the first build, without G90; `v0.2.0-build2` has G90 but not the careers section of the guide; `v0.2.0-build3` is the one in the packs.
-- The player guide has a section, "Finding work in each career", and the ship's console gives the same answers (relics, following ships, contracts, piracy and smuggling are new there).
+- Built four times on 2027-01-01, before anybody had been given one: tag `v0.2.0` is the first build, without G90; `v0.2.0-build2` has G90 but not the careers section of the guide; `v0.2.0-build3` has that, but little about the crew; `v0.2.0-build4` is the one in the packs.
+- The player guide has a section, "Finding work in each career", and the ship's console gives the same answers (relics, following ships, contracts, piracy and smuggling are new there). The page about the crew now covers pay, morale, rest and hiring.
 - Mining and gas skimming (G90, `docs/plan-g90-command-and-the-rigs.md`, spoilers in its first part): a trip out from 18 places in 12 systems, turn by turn, by hand or with a mining rig or a gas skimmer; 25 orders for ore or gas; two more careers that Command may offer.
 - Passenger berths and the void liner can be bought, with 12 and 8 jobs of their own. If the ship goes under with passengers aboard, they talk about the drive, and more hunters come for 25 days.
 - The decryption core pod is gone: the ship breaks in by itself. It could never be bought.

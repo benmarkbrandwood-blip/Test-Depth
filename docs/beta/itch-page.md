@@ -53,7 +53,7 @@ It's a game of text and maps, with buttons, pictures and short film clips. You c
 - **Break-ins:** guide your ship through somebody else's computer, past the watchman, and out again. Twelve new jobs, some of them honest.
 - **Mine for ore, skim gas from the clouds, or carry passengers** for a living, with new pods for your ship and 45 new jobs.
 - **Look inside every pod** on the Ship map.
-- **A guide to every career:** where to start, what you need, and who pays. You can ask the ship, too.
+- **A guide to every career:** where to start, what you need, and who pays. You can ask the ship, too. There's more about looking after your crew as well.
 - **A quick scan on silent runs** that may hear the hunter coming.
 - Your saves still work.
 

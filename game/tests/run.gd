@@ -2732,11 +2732,20 @@ func test_guide_careers() -> void:
 	check(["haven", "kilnholm", "greenreach", "rafe"].all(func(p): return data.tracking.traces.any(func(t): return t.from == p)) and data.tracking.traces.any(func(t): return t.command < t.pay) and data.tracking.traces.any(func(t): return t.command > t.pay) and int(data.tracking.rig_pay) == 250, "ships to follow near Haven, and what it pays")
 	check(["", "snatch", "mark"].all(func(k): return data.bounty.warrants.any(func(w): return w.from == "haven" and w.get("kind", "") == k)), "warrants and contracts at Haven")
 	check(int(data.rules.bays) == 1 and int(data.rules.unfit_refund_percent) == 50 and int(data.pods.void_liner.hold) == 4, "one bay, half the price back, and four crates")
+	# the crew: pay, morale, rest and hiring
+	var crew: String = " ".join(guide.sections.filter(func(sec): return sec.id == "crew")[0].paragraphs)
+	var r: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rules.json"))      # as shipped: the tests play with other wages
+	for bit in ["%d cr a day" % r.wage_per_day, "every %d days" % r.treat_every, "It costs %d cr, and the button" % r.treat_cost, "tired for %d days" % data.peril.tired.days, "fit again after a day", "up costs %d cr" % r.wound_cost,
+			"It costs %d cr, at %s" % [data.pods.medibay.cost, listed.call(data.pods.medibay.yards, "or")], "%d days longer" % r.upgrades.proper_bunks.treat_days, "%d cr to hire" % data.bar.merc_fee, "you can have two"]:
+		check(crew.contains(bit), "the crew page: " + bit)
+	check(int(data.peril.tired.medibay_days) == 1 and int(data.bar.merc_most) == 2 and int(data.chances.sickness.days) == 2, "a day with a medical bay, two mercenaries, and two days of fever")
+	check(tell.crew.contains("every %d days" % r.treat_every) and tell.crew.contains("need %d days" % data.peril.tired.days) and tell.crew.contains("%d cr" % data.bar.merc_fee), "the console says the same")
+	check(FileAccess.get_file_as_string("res://ui/pages.gd").contains("Take the crew out for the night"), "the night out is on the Bar page")
 	var Voice = load("res://llm/ship_voice.gd")
 	for pair in [["how do I become a trader", "trade"], ["how do I become a miner", "rigs"], ["where can I get a gas skimmer", "rigs"], ["how do I become a botanist", "plants"], ["where do I sell plants", "plants"],
 			["how do I become a relic hunter", "relics"], ["where do I sell relics", "relics"], ["how do I become a bounty hunter", "bounty"], ["where can I get a brig", "bounty"], ["how do I become a tracker", "tracking"],
 			["how do I follow a ship", "tracking"], ["how do I carry passengers", "passengers"], ["how do I become a smuggler", "smuggling"], ["where can I get a void liner", "liner"], ["how do I become a pirate", "piracy"],
-			["how do I get a letter of marque", "piracy"], ["how do I start kidnapping", "contracts"], ["how do I become an assassin", "contracts"], ["how do I choose a career", "careers"]]:
+			["how do I get a letter of marque", "piracy"], ["how do I start kidnapping", "contracts"], ["how do I become an assassin", "contracts"], ["how do I choose a career", "careers"], ["how do I rest the crew", "crew"], ["how do I raise morale", "crew"], ["how do I hire a mercenary", "crew"]]:
 		for later in [false, true]:
 			var game = fresh()
 			if later:
